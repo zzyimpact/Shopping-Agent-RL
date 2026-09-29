@@ -9,7 +9,7 @@ raw accepted artifacts remain historical and unchanged.
 
 The current offline decision is a budgeted dataset freeze for
 `single_persona` only. It starts from 2673 candidate accepted unique tasks and
-freezes 2668 after offline terminal-integrity and target-id-exploitation gates;
+freezes 2659 after offline terminal-integrity and target-id-exploitation gates;
 there is one demonstration per task. Teacher models are retained as recorded.
 
 `persona-policy-sanitizer-v1` removes identifier-only persona fields (including
@@ -17,3 +17,29 @@ there is one demonstration per task. Teacher models are retained as recorded.
 contract; the historical Persona fixed-128 result is therefore historical only.
 Future Base, SFT, Direct GRPO, and SFT→GRPO Persona runs must use this same
 sanitizer version and a newly collected/evaluated sanitized Persona baseline.
+
+## Dual context-cap runtime views
+
+Correction: the immutable `single_persona_budgeted_v1` corpus freezes **2659**
+examples (not 2668). Its content SHA256 remains
+`e61bb4515d07da9a1c589454b9bfeefd31c57ed306675ac809998c1040e6646c`.
+
+The original SFT target was `max_length=32768`, with all 2659 frozen examples
+eligible and no trajectory truncation. Two Phase A GPU admissions OOMed on the
+real longest example (`model_input_tokens=29430`). The approved response is to
+keep the frozen teacher corpus unchanged and define two deterministic runtime
+views using production `model_input_tokens`. Eligibility excludes a whole
+example; trajectories are never truncated.
+
+- Primary 16K candidate: 2643 eligible, 16 excluded (0.6017% of the corpus),
+  898684/922052 supervised tokens retained (97.4657%). It removes all three
+  `action_steps==30` examples; maximum retained action steps is 27.
+- Fallback 12K candidate: 2629 eligible, 30 excluded (1.1282%),
+  884768/922052 supervised tokens retained (95.9564%). It removes all three
+  `action_steps==30` examples; maximum retained action steps is 24.
+
+Neither cap is GPU-proven. Run 16K first. Run 12K only if 16K fails specifically
+with CUDA OOM; correctness or preflight failures must be fixed instead. The
+historical directory
+`sft-gpu-admission-single-persona-v1-failed-eager-oom` is retained unchanged;
+its name is historical and the eager attribution was not runtime-proven.

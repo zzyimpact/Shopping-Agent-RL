@@ -18,11 +18,12 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNTIME_RUNS = (ROOT.parent / "runs").resolve()
-DATASET_VERSION = "single_persona_budgeted_v1"
-DATASET_SHA256 = "e61bb4515d07da9a1c589454b9bfeefd31c57ed306675ac809998c1040e6646c"
-SANITIZER_VERSION = "persona-policy-sanitizer-v1"
-SELECTION_SHA256 = "3e68e4aad2ebd1c7a0f236c3d19d6a390792cbf3a34d8059740eb12d8544af72"
-FORMAL_TOTAL_UPDATES = 336  # ceil(2659 / effective_batch=32) * 4 epochs
+sys.path.insert(0, str(ROOT / "src"))
+from training.sft_runtime_contract import (
+    DATASET_COUNT, DATASET_SHA256, DATASET_VERSION, SANITIZER_VERSION,
+    candidate_for_cap, canonical_hash, validate_selection_payload as validate_bound_selection,
+    validate_view_payload,
+)
 PINNED = {"torch": "2.8.0", "transformers": "4.57.6", "trl": "1.12.0",
           "peft": "0.19.1", "accelerate": "1.15.0", "datasets": "4.8.5"}
 MODEL_METADATA_SHA256 = {
@@ -30,11 +31,6 @@ MODEL_METADATA_SHA256 = {
     "model.safetensors.index.json": "f9fdbcb91c23971c13ec5d5f2573d2349e8f61f2f049371ec699281748fdb1bc",
     "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
 }
-
-
-def canonical_hash(value: object) -> str:
-    return hashlib.sha256(json.dumps(value, ensure_ascii=False, sort_keys=True,
-                                     separators=(",", ":")).encode()).hexdigest()
 
 
 def validate_dependency_version(package: str, actual: str, expected: str) -> None:
@@ -77,15 +73,9 @@ def run_phase_sequence(run_a, run_b, run_c) -> dict:
     return result
 
 
-def validate_selection_payload(selection: dict) -> None:
-    payload = dict(selection)
-    actual = payload.pop("selection_sha256", None)
-    if actual != SELECTION_SHA256 or canonical_hash(payload) != actual:
-        raise ValueError("ADMISSION_SELECTION_HASH_MISMATCH")
-    if payload.get("dataset_version") != DATASET_VERSION or payload.get("count") != 32:
-        raise ValueError("ADMISSION_SELECTION_IDENTITY_MISMATCH")
-    if payload.get("persona_sanitizer_version") != SANITIZER_VERSION:
-        raise ValueError("PERSONA_SANITIZER_VERSION_MISMATCH")
+def validate_selection_payload(selection: dict, *, context_cap: int, view_sha256: str,
+                               expected_hash: str) -> None:
+    validate_bound_selection(selection, context_cap, view_sha256, expected_hash)
     phase_plan(selection)
 
 
@@ -131,7 +121,7 @@ def validate_output_path(output: Path) -> None:
 
 def validate_dataset_identity(manifest: dict, train_jsonl: Path) -> None:
     if (manifest.get("dataset_version"), manifest.get("frozen_count"),
-            manifest.get("dataset_content_sha256")) != (DATASET_VERSION, 2659, DATASET_SHA256):
+            manifest.get("dataset_content_sha256")) != (DATASET_VERSION, DATASET_COUNT, DATASET_SHA256):
         raise RuntimeError("FROZEN_DATASET_IDENTITY_MISMATCH")
     if _sha256(train_jsonl) != DATASET_SHA256:
         raise RuntimeError("FROZEN_DATASET_CONTENT_HASH_MISMATCH")
@@ -140,7 +130,8 @@ def validate_dataset_identity(manifest: dict, train_jsonl: Path) -> None:
 
 
 def validate_success_report(report: dict) -> None:
-    required = {"status", "dataset_version", "dataset_sha256", "selection_sha256",
+    required = {"status", "dataset_version", "dataset_sha256", "context_cap", "view_sha256",
+                "selection_sha256",
                 "sanitizer_version", "candidate_runtime", "phase_a", "phase_b", "phase_c", "checkpoint"}
     if report.get("status") != "PASS" or not required.issubset(report):
         raise RuntimeError("ADMISSION_REPORT_SCHEMA_INCOMPLETE")
@@ -149,17 +140,25 @@ def validate_success_report(report: dict) -> None:
         raise RuntimeError("ADMISSION_REPORT_PHASE_C_INCOMPLETE")
 
 
-def _preflight(args, dataset: Path, selection: Path, output: Path) -> dict:
+def _preflight(args, dataset: Path, view_path: Path, selection: Path, output: Path) -> dict:
+    candidate = candidate_for_cap(args.context_cap)
     validate_output_path(output)
     if output.exists() and any(output.iterdir()):
         raise RuntimeError("OUTPUT_DIR_NOT_EMPTY_REFUSING_OVERWRITE")
-    for path in (dataset / "manifest.json", dataset / "train.jsonl", selection):
+    for path in (dataset / "manifest.json", dataset / "train.jsonl", view_path, selection):
         if not path.is_file():
             raise RuntimeError(f"MISSING_REQUIRED_ARTIFACT:{path}")
     manifest = json.loads((dataset / "manifest.json").read_text())
     validate_dataset_identity(manifest, dataset / "train.jsonl")
+    view = json.loads(view_path.read_text())
+    validate_view_payload(view, args.context_cap, candidate["view_sha256"])
     selected = json.loads(selection.read_text())
-    validate_selection_payload(selected)
+    validate_selection_payload(selected, context_cap=args.context_cap,
+                               view_sha256=candidate["view_sha256"],
+                               expected_hash=candidate["selection_sha256"])
+    eligible_ids = set(view["eligible_accepted_ids"])
+    if any(row["accepted_id"] not in eligible_ids for row in selected["examples"]):
+        raise RuntimeError("ADMISSION_SELECTION_NOT_IN_SFT_VIEW")
     accepted_root = (ROOT / "data/teacher_raw/single_persona" /
                      str(manifest["source_run_id"]) / "accepted").resolve()
     for row in selected["examples"]:
@@ -186,21 +185,31 @@ def _preflight(args, dataset: Path, selection: Path, output: Path) -> dict:
     disk_root = output.parent if output.parent.exists() else ROOT
     if shutil.disk_usage(disk_root).free < 10 * 1024**3:
         raise RuntimeError("INSUFFICIENT_DISK_SPACE")
-    return {"manifest": manifest, "selection": selected, "accepted_root": accepted_root,
-            "dependencies": dependencies}
+    return {"manifest": manifest, "view": view, "selection": selected,
+            "accepted_root": accepted_root, "dependencies": dependencies, "candidate": candidate}
 
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--model-path", required=True)
+    parser.add_argument("--context-cap", required=True, type=int, choices=(16384, 12288))
     parser.add_argument("--dataset", default=str(ROOT / "data/sft_frozen" / DATASET_VERSION))
-    parser.add_argument("--selection", default=str(ROOT / "configs/admission/single_persona_sft_gpu_admission_selection.json"))
-    parser.add_argument("--output-dir", default=str(RUNTIME_RUNS / "sft-gpu-admission-single-persona-v1"))
+    parser.add_argument("--view")
+    parser.add_argument("--selection")
+    parser.add_argument("--output-dir")
     args = parser.parse_args(argv)
-    dataset, selection, output = map(lambda x: Path(x).resolve(), (args.dataset, args.selection, args.output_dir))
+    candidate = candidate_for_cap(args.context_cap)
+    label = candidate["label"]
+    args.view = args.view or str(ROOT / "configs/sft_views" / f"single_persona_budgeted_v1_{label}.json")
+    args.selection = args.selection or str(ROOT / "configs/admission" /
+                                           f"single_persona_sft_gpu_admission_selection_{label}.json")
+    args.output_dir = args.output_dir or str(RUNTIME_RUNS /
+                                             f"sft-gpu-admission-single-persona-{label}-v1")
+    dataset, view_path, selection, output = map(
+        lambda x: Path(x).resolve(), (args.dataset, args.view, args.selection, args.output_dir))
     current_phase = "model_load"
     try:
-        context = _preflight(args, dataset, selection, output)
+        context = _preflight(args, dataset, view_path, selection, output)
     except Exception as exc:
         try:
             validate_output_path(output)
@@ -215,11 +224,15 @@ def main(argv=None) -> int:
     output.mkdir(parents=True)
     print("SFT_GPU_ADMISSION_PREFLIGHT: PASS", flush=True)
     report = {"status": "running", "dataset_version": DATASET_VERSION,
-              "dataset_sha256": DATASET_SHA256, "selection_sha256": SELECTION_SHA256,
+              "dataset_sha256": DATASET_SHA256, "context_cap": args.context_cap,
+              "view_sha256": candidate["view_sha256"],
+              "selection_sha256": candidate["selection_sha256"],
               "sanitizer_version": SANITIZER_VERSION, "dependencies": context["dependencies"],
               "attention_backend": "sdpa",
               "candidate_runtime": {
-                  "microbatch": 1, "gradient_accumulation": 32, "effective_batch": 32}}
+                  "microbatch": 1, "gradient_accumulation": 32, "effective_batch": 32,
+                  "max_length": args.context_cap,
+                  "formal_total_updates": candidate["formal_total_updates"]}}
     report_path = output / "sft_gpu_admission.json"
     _write_report(report_path, report)
     try:
@@ -237,19 +250,16 @@ def main(argv=None) -> int:
         for accepted_id in [x for phase in ("A", "B", "C") for x in phase_plan(context["selection"])[phase]]:
             source = context["accepted_root"] / by_id[accepted_id]["source_path"]
             record = json.loads(source.read_text())
-            encoded = tokenize_with_assistant_mask(tokenizer, project_messages(record), max_length=32768)
+            encoded = tokenize_with_assistant_mask(tokenizer, project_messages(record),
+                                                   max_length=args.context_cap)
             rows.append({"accepted_id": accepted_id, **encoded})
         unique = {row["accepted_id"]: row for row in rows}
-        # Qwen3 eager attention materializes an O(sequence_length^2) score
-        # tensor and OOMs at the real 29,741-token sample on 96 GB. SDPA
-        # preserves attention semantics while selecting a memory-efficient
-        # PyTorch CUDA kernel; this changes execution only.
         model = AutoModelForCausalLM.from_pretrained(
             args.model_path, dtype=torch.bfloat16, attn_implementation=SFT_ATTENTION_BACKEND,
             local_files_only=True)
         spec = SFTConfigSpec(output_dir=output, num_train_epochs=4, learning_rate=1e-5,
                              effective_batch_size=32, per_device_train_batch_size=1,
-                             gradient_accumulation_steps=32, max_length=32768, lora_r=8,
+                             gradient_accumulation_steps=32, max_length=args.context_cap, lora_r=8,
                              lora_alpha=16, target_modules=("q_proj", "k_proj", "v_proj", "o_proj"),
                              lora_dropout=0.0, gradient_checkpointing=True, save_steps=1, logging_steps=1)
         trainer = build_sft_trainer(model=model, tokenizer=tokenizer,
@@ -277,7 +287,7 @@ def main(argv=None) -> int:
             if not finite_grad:
                 raise RuntimeError("NONFINITE_GRADIENT")
             item = {"phase": phase, "accepted_id": accepted_id,
-                    "total_tokens": int(by_id[accepted_id]["total_tokens"]),
+                    "rendered_tokens": int(by_id[accepted_id]["rendered_tokens"]),
                     "model_input_tokens": len(row["input_ids"]),
                     "supervised_tokens": int(sum(x != -100 for x in row["labels"])),
                     "loss": float(loss.detach().cpu()), "grad_finite": finite_grad,
@@ -300,7 +310,7 @@ def main(argv=None) -> int:
         optimizer = torch.optim.AdamW((p for p in model.parameters() if p.requires_grad), lr=1e-5,
                                       betas=(0.9, 0.999), eps=1e-8, weight_decay=0.0)
         scheduler = torch.optim.lr_scheduler.LambdaLR(
-            optimizer, lr_lambda=lambda step: max(0.0, 1.0 - step / FORMAL_TOTAL_UPDATES))
+            optimizer, lr_lambda=lambda step: max(0.0, 1.0 - step / candidate["formal_total_updates"]))
         current_phase = "C"
         print("SFT_GPU_ADMISSION_PHASE_C: START", flush=True)
         torch.cuda.reset_peak_memory_stats()
@@ -315,7 +325,7 @@ def main(argv=None) -> int:
             if not torch.isfinite(loss): raise RuntimeError("NONFINITE_LOSS")
             micro_losses.append(float(loss.detach().cpu()))
             (loss / 32).backward()
-            total_tokens += int(by_id[row["accepted_id"]]["total_tokens"])
+            total_tokens += int(by_id[row["accepted_id"]]["rendered_tokens"])
             model_input_tokens += len(row["input_ids"])
             total_supervised += sum(x != -100 for x in row["labels"])
         grads = [p.grad for p in model.parameters() if p.grad is not None]
@@ -331,17 +341,18 @@ def main(argv=None) -> int:
         (checkpoint / "trainer_state.json").write_text(json.dumps({"global_step": 1, "effective_batch": 32}, indent=2) + "\n")
         (checkpoint / "admission_lineage.json").write_text(json.dumps({
             "dataset_version": DATASET_VERSION, "dataset_sha256": DATASET_SHA256,
-            "selection_sha256": SELECTION_SHA256, "sanitizer_version": SANITIZER_VERSION,
+            "context_cap": args.context_cap, "view_sha256": candidate["view_sha256"],
+            "selection_sha256": candidate["selection_sha256"], "sanitizer_version": SANITIZER_VERSION,
             "model_path": str(Path(args.model_path).resolve()), "candidate_runtime": report["candidate_runtime"],
         }, indent=2) + "\n")
-        report["phase_c"] = {"examples_processed": 32, "total_tokens": total_tokens,
+        report["phase_c"] = {"examples_processed": 32, "rendered_tokens": total_tokens,
                               "model_input_tokens": model_input_tokens,
                               "total_supervised_tokens": total_supervised, "effective_batch": 32,
                               "optimizer_step": 1, "loss_finite": True, "grad_finite": True,
                               "loss": sum(micro_losses) / len(micro_losses),
                               "grad_norm": grad_norm, "learning_rate_used": used_lr,
                               "learning_rate_after_scheduler_step": optimizer.param_groups[0]["lr"],
-                              "scheduler_horizon_updates": FORMAL_TOTAL_UPDATES,
+                              "scheduler_horizon_updates": candidate["formal_total_updates"],
                               "wall_seconds": time.monotonic() - started,
                               "lora_changed": True, "lora_sha256_before": before,
                               "lora_sha256_after": after, **_memory(torch)}
@@ -349,7 +360,8 @@ def main(argv=None) -> int:
         validate_success_report(report)
         _write_report(report_path, report)
         print("SFT_GPU_ADMISSION: PASS")
-        print(json.dumps({"longest_tokens": report["phase_a"]["total_tokens"],
+        print(json.dumps({"longest_model_input_tokens": report["phase_a"]["model_input_tokens"],
+                          "longest_rendered_tokens": report["phase_a"]["rendered_tokens"],
                           "longest_peak_allocated": report["phase_a"]["allocated"],
                           "longest_peak_reserved": report["phase_a"]["reserved"],
                           "update_wall_seconds": report["phase_c"]["wall_seconds"],

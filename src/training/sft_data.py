@@ -78,6 +78,8 @@ def _manifest_entries(value: Any) -> tuple[str | None, list[Mapping[str, Any]]]:
     if isinstance(value, Mapping):
         scenario = str(value["scenario"]) if value.get("scenario") is not None else None
         entries = value.get("artifacts")
+        if entries is None and value.get("artifact_type") == "sft_runtime_eligibility_view":
+            entries = value.get("eligible_examples")
     else:
         scenario, entries = None, value
     if not isinstance(entries, list):

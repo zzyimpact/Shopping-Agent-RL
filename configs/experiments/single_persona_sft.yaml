@@ -20,4 +20,6 @@ sft:
   gradient_checkpointing: true
   save_steps: 100
   logging_steps: 10
-# Candidate only: long-context fit must be proven by the user's GPU preflight.
+# Runtime cap/view is deliberately NOT selected here. Formal single_persona SFT
+# additionally requires --context-cap, --sft-view, and a matching GPU admission
+# PASS report. Approved candidates are 16384 primary and 12288 OOM-only fallback.

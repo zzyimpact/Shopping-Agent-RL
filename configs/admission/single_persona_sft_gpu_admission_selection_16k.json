@@ -1,0 +1,497 @@
+{
+  "artifact_type": "sft_gpu_admission_selection",
+  "dataset_version": "single_persona_budgeted_v1",
+  "parent_dataset_sha256": "e61bb4515d07da9a1c589454b9bfeefd31c57ed306675ac809998c1040e6646c",
+  "scenario": "single_persona",
+  "persona_sanitizer_version": "persona-policy-sanitizer-v1",
+  "context_cap": 16384,
+  "eligibility_metric": "model_input_tokens",
+  "view_sha256": "5468866a083bef513cd038c5c5d9b375a0ceb89e6061b823aba9507014f97d66",
+  "eligible_count": 2643,
+  "formal_total_updates": 332,
+  "count": 32,
+  "examples": [
+    {
+      "accepted_id": "a486aa30215646b2a1e8a285546e82a4",
+      "task_id": "844944976741",
+      "path": "a486aa30215646b2a1e8a285546e82a4.json",
+      "source_path": "a486aa30215646b2a1e8a285546e82a4.json",
+      "sha256": "0bd1364df1f1f3ac33cf29e297c2cd0502f7997f63af2759ad170a1584664aa8",
+      "source_sha256": "0bd1364df1f1f3ac33cf29e297c2cd0502f7997f63af2759ad170a1584664aa8",
+      "model_input_tokens": 16033,
+      "rendered_tokens": 16301,
+      "supervised_tokens": 1486,
+      "action_steps": 27,
+      "selection_roles": [
+        "longest"
+      ]
+    },
+    {
+      "accepted_id": "740b4deefa9841aead0a833c816446b0",
+      "task_id": "904385584071",
+      "path": "740b4deefa9841aead0a833c816446b0.json",
+      "source_path": "740b4deefa9841aead0a833c816446b0.json",
+      "sha256": "13fbef7053f85c75b055a20dd17b3c7c0f85190c2f058d6310a8e52858eeb36e",
+      "source_sha256": "13fbef7053f85c75b055a20dd17b3c7c0f85190c2f058d6310a8e52858eeb36e",
+      "model_input_tokens": 3495,
+      "rendered_tokens": 3771,
+      "supervised_tokens": 286,
+      "action_steps": 4,
+      "selection_roles": [
+        "p50",
+        "stratified"
+      ]
+    },
+    {
+      "accepted_id": "0acaa9c11ab946db83e883279c42bc9c",
+      "task_id": "851466403675",
+      "path": "0acaa9c11ab946db83e883279c42bc9c.json",
+      "source_path": "0acaa9c11ab946db83e883279c42bc9c.json",
+      "sha256": "e43211984ac7b3ea0f8069eb914b5626b34dd2a67ac32c22cda1067d95fc336d",
+      "source_sha256": "e43211984ac7b3ea0f8069eb914b5626b34dd2a67ac32c22cda1067d95fc336d",
+      "model_input_tokens": 5112,
+      "rendered_tokens": 5491,
+      "supervised_tokens": 344,
+      "action_steps": 5,
+      "selection_roles": [
+        "p90"
+      ]
+    },
+    {
+      "accepted_id": "6462e431dc504f14adef58900cc71206",
+      "task_id": "941762692958",
+      "path": "6462e431dc504f14adef58900cc71206.json",
+      "source_path": "6462e431dc504f14adef58900cc71206.json",
+      "sha256": "2cccb4185eec19716fbe8c94787a91b8af8798196fa3a96c5fde0029fdfd9d47",
+      "source_sha256": "2cccb4185eec19716fbe8c94787a91b8af8798196fa3a96c5fde0029fdfd9d47",
+      "model_input_tokens": 10509,
+      "rendered_tokens": 10838,
+      "supervised_tokens": 297,
+      "action_steps": 4,
+      "selection_roles": [
+        "p99"
+      ]
+    },
+    {
+      "accepted_id": "3294715690a349c1867acc3100be5f0d",
+      "task_id": "615346518723",
+      "path": "3294715690a349c1867acc3100be5f0d.json",
+      "source_path": "3294715690a349c1867acc3100be5f0d.json",
+      "sha256": "65fffb9037e95eaa5e10f90d1dc19b9d9197c1fd6e6766ad3c96620716241160",
+      "source_sha256": "65fffb9037e95eaa5e10f90d1dc19b9d9197c1fd6e6766ad3c96620716241160",
+      "model_input_tokens": 3011,
+      "rendered_tokens": 3267,
+      "supervised_tokens": 297,
+      "action_steps": 4,
+      "selection_roles": [
+        "stratified"
+      ]
+    },
+    {
+      "accepted_id": "84d79a84c9d74293bf0d744eae34dc04",
+      "task_id": "769808638478",
+      "path": "84d79a84c9d74293bf0d744eae34dc04.json",
+      "source_path": "84d79a84c9d74293bf0d744eae34dc04.json",
+      "sha256": "31500f3c675397847652e41b4795464a123b1d3f290e7a7e08d67ee8f0582b37",
+      "source_sha256": "31500f3c675397847652e41b4795464a123b1d3f290e7a7e08d67ee8f0582b37",
+      "model_input_tokens": 3046,
+      "rendered_tokens": 3306,
+      "supervised_tokens": 299,
+      "action_steps": 4,
+      "selection_roles": [
+        "stratified"
+      ]
+    },
+    {
+      "accepted_id": "8aab5272c3924b458e9e6c1e61374b18",
+      "task_id": "870074920981",
+      "path": "8aab5272c3924b458e9e6c1e61374b18.json",
+      "source_path": "8aab5272c3924b458e9e6c1e61374b18.json",
+      "sha256": "38cb76244703a3687d24240eeb308392cfa5de5ab3859557252bfb48e1e0396a",
+      "source_sha256": "38cb76244703a3687d24240eeb308392cfa5de5ab3859557252bfb48e1e0396a",
+      "model_input_tokens": 3071,
+      "rendered_tokens": 3319,
+      "supervised_tokens": 299,
+      "action_steps": 4,
+      "selection_roles": [
+        "stratified"
+      ]
+    },
+    {
+      "accepted_id": "baf6803e79014f61a7639d13b2cdb814",
+      "task_id": "942718855910",
+      "path": "baf6803e79014f61a7639d13b2cdb814.json",
+      "source_path": "baf6803e79014f61a7639d13b2cdb814.json",
+      "sha256": "9a94f5fc9ea4bccc540228218ceeae25762732a6b5d269be3cf302217893ae4f",
+      "source_sha256": "9a94f5fc9ea4bccc540228218ceeae25762732a6b5d269be3cf302217893ae4f",
+      "model_input_tokens": 3100,
+      "rendered_tokens": 3376,
+      "supervised_tokens": 251,
+      "action_steps": 4,
+      "selection_roles": [
+        "stratified"
+      ]
+    },
+    {
+      "accepted_id": "67f7758be01f46bebe8ad87ce45af778",
+      "task_id": "927361598680",
+      "path": "67f7758be01f46bebe8ad87ce45af778.json",
+      "source_path": "67f7758be01f46bebe8ad87ce45af778.json",
+      "sha256": "00310f5776459360c1dfa82a1ed69a24d3079972b5e08b06d8fc624e92780246",
+      "source_sha256": "00310f5776459360c1dfa82a1ed69a24d3079972b5e08b06d8fc624e92780246",
+      "model_input_tokens": 3130,
+      "rendered_tokens": 3404,
+      "supervised_tokens": 224,
+      "action_steps": 4,
+      "selection_roles": [
+        "stratified"
+      ]
+    },
+    {
+      "accepted_id": "5b1cdb54ef4d44d3a370906fb8fc7f0a",
+      "task_id": "912137122733",
+      "path": "5b1cdb54ef4d44d3a370906fb8fc7f0a.json",
+      "source_path": "5b1cdb54ef4d44d3a370906fb8fc7f0a.json",
+      "sha256": "19539b2eeb2a0887efe087a6a06be67f0951cfd5360a03223440afab79ebe9f7",
+      "source_sha256": "19539b2eeb2a0887efe087a6a06be67f0951cfd5360a03223440afab79ebe9f7",
+      "model_input_tokens": 3158,
+      "rendered_tokens": 3446,
+      "supervised_tokens": 248,
+      "action_steps": 4,
+      "selection_roles": [
+        "stratified"
+      ]
+    },
+    {
+      "accepted_id": "dc44af74d37143f1829c6ec6f19e2503",
+      "task_id": "682387708795",
+      "path": "dc44af74d37143f1829c6ec6f19e2503.json",
+      "source_path": "dc44af74d37143f1829c6ec6f19e2503.json",
+      "sha256": "90f54ffdcef809976a3b31b81302f94910573f78f7b4bd3414e2e94779b22ab2",
+      "source_sha256": "90f54ffdcef809976a3b31b81302f94910573f78f7b4bd3414e2e94779b22ab2",
+      "model_input_tokens": 3180,
+      "rendered_tokens": 3439,
+      "supervised_tokens": 281,
+      "action_steps": 4,
+      "selection_roles": [
+        "stratified"
+      ]
+    },
+    {
+      "accepted_id": "2d1be9f7c99b4746b4943605cbd1beb6",
+      "task_id": "669968830967",
+      "path": "2d1be9f7c99b4746b4943605cbd1beb6.json",
+      "source_path": "2d1be9f7c99b4746b4943605cbd1beb6.json",
+      "sha256": "3710e20bf9e428860caab308d0f9a6ee4ce4bf1c85d81ecf47c35b5bfdb0b3ad",
+      "source_sha256": "3710e20bf9e428860caab308d0f9a6ee4ce4bf1c85d81ecf47c35b5bfdb0b3ad",
+      "model_input_tokens": 3206,
+      "rendered_tokens": 3450,
+      "supervised_tokens": 237,
+      "action_steps": 4,
+      "selection_roles": [
+        "stratified"
+      ]
+    },
+    {
+      "accepted_id": "2eabbafd87ec4ea09d4f539648330bf0",
+      "task_id": "627347625514",
+      "path": "2eabbafd87ec4ea09d4f539648330bf0.json",
+      "source_path": "2eabbafd87ec4ea09d4f539648330bf0.json",
+      "sha256": "2821c15610b046a228614c06557cdc64f82aef60aa8f1c1d3949999c0ce408ba",
+      "source_sha256": "2821c15610b046a228614c06557cdc64f82aef60aa8f1c1d3949999c0ce408ba",
+      "model_input_tokens": 3238,
+      "rendered_tokens": 3513,
+      "supervised_tokens": 338,
+      "action_steps": 4,
+      "selection_roles": [
+        "stratified"
+      ]
+    },
+    {
+      "accepted_id": "2211477476274db7987b134feee66437",
+      "task_id": "725141857730",
+      "path": "2211477476274db7987b134feee66437.json",
+      "source_path": "2211477476274db7987b134feee66437.json",
+      "sha256": "81227d5418f4ef0a9f54dba01af9c917facc25d399bfb380a3cff6b3427196c7",
+      "source_sha256": "81227d5418f4ef0a9f54dba01af9c917facc25d399bfb380a3cff6b3427196c7",
+      "model_input_tokens": 3269,
+      "rendered_tokens": 3522,
+      "supervised_tokens": 303,
+      "action_steps": 4,
+      "selection_roles": [
+        "stratified"
+      ]
+    },
+    {
+      "accepted_id": "c49fb405417048e7ac38466e3bc5f9e0",
+      "task_id": "835252812401",
+      "path": "c49fb405417048e7ac38466e3bc5f9e0.json",
+      "source_path": "c49fb405417048e7ac38466e3bc5f9e0.json",
+      "sha256": "0e42f487cc9cd97d7803c66f008d7bb946708c2415bc2b1dbb376c9542905279",
+      "source_sha256": "0e42f487cc9cd97d7803c66f008d7bb946708c2415bc2b1dbb376c9542905279",
+      "model_input_tokens": 3308,
+      "rendered_tokens": 3569,
+      "supervised_tokens": 246,
+      "action_steps": 4,
+      "selection_roles": [
+        "stratified"
+      ]
+    },
+    {
+      "accepted_id": "b012e8a2db0c438c84fa28c9ae26c3d8",
+      "task_id": "941194562066",
+      "path": "b012e8a2db0c438c84fa28c9ae26c3d8.json",
+      "source_path": "b012e8a2db0c438c84fa28c9ae26c3d8.json",
+      "sha256": "8eca89b748ceedce6ab0be6ab025de98dde890c6fac059fa6fecf14262731abe",
+      "source_sha256": "8eca89b748ceedce6ab0be6ab025de98dde890c6fac059fa6fecf14262731abe",
+      "model_input_tokens": 3347,
+      "rendered_tokens": 3657,
+      "supervised_tokens": 295,
+      "action_steps": 4,
+      "selection_roles": [
+        "stratified"
+      ]
+    },
+    {
+      "accepted_id": "3a7f0fb94200402aa23b7fda7994252d",
+      "task_id": "933567951775",
+      "path": "3a7f0fb94200402aa23b7fda7994252d.json",
+      "source_path": "3a7f0fb94200402aa23b7fda7994252d.json",
+      "sha256": "b620394c8014d0ad3b1d153af6de24938d18917bc4e10a020823aead8479eb7d",
+      "source_sha256": "b620394c8014d0ad3b1d153af6de24938d18917bc4e10a020823aead8479eb7d",
+      "model_input_tokens": 3384,
+      "rendered_tokens": 3713,
+      "supervised_tokens": 278,
+      "action_steps": 4,
+      "selection_roles": [
+        "stratified"
+      ]
+    },
+    {
+      "accepted_id": "2f95fcf5f0364f88b93b60a20628391d",
+      "task_id": "706630191884",
+      "path": "2f95fcf5f0364f88b93b60a20628391d.json",
+      "source_path": "2f95fcf5f0364f88b93b60a20628391d.json",
+      "sha256": "308e78aece8358c2ddb0ce26c71d45788e57de0c64cabd4c91a63d060797c5a2",
+      "source_sha256": "308e78aece8358c2ddb0ce26c71d45788e57de0c64cabd4c91a63d060797c5a2",
+      "model_input_tokens": 3419,
+      "rendered_tokens": 3709,
+      "supervised_tokens": 291,
+      "action_steps": 5,
+      "selection_roles": [
+        "stratified"
+      ]
+    },
+    {
+      "accepted_id": "1b079a2bea9845cfa08667095a710bb0",
+      "task_id": "762377438875",
+      "path": "1b079a2bea9845cfa08667095a710bb0.json",
+      "source_path": "1b079a2bea9845cfa08667095a710bb0.json",
+      "sha256": "9ec693aa7d9e65d13f51c5da8d927eacdd80ce12471752a950f5e5449312222d",
+      "source_sha256": "9ec693aa7d9e65d13f51c5da8d927eacdd80ce12471752a950f5e5449312222d",
+      "model_input_tokens": 3455,
+      "rendered_tokens": 3774,
+      "supervised_tokens": 315,
+      "action_steps": 4,
+      "selection_roles": [
+        "stratified"
+      ]
+    },
+    {
+      "accepted_id": "d0f7a1a687644dfea54f8794e5351a45",
+      "task_id": "914152646888",
+      "path": "d0f7a1a687644dfea54f8794e5351a45.json",
+      "source_path": "d0f7a1a687644dfea54f8794e5351a45.json",
+      "sha256": "f9aadcd2000f787cd423364f26cff607166486642572606f0c9b20b5985bde14",
+      "source_sha256": "f9aadcd2000f787cd423364f26cff607166486642572606f0c9b20b5985bde14",
+      "model_input_tokens": 3537,
+      "rendered_tokens": 3824,
+      "supervised_tokens": 348,
+      "action_steps": 5,
+      "selection_roles": [
+        "stratified"
+      ]
+    },
+    {
+      "accepted_id": "c8c7681037bb430386f1bcc25e03a2e7",
+      "task_id": "900670328878",
+      "path": "c8c7681037bb430386f1bcc25e03a2e7.json",
+      "source_path": "c8c7681037bb430386f1bcc25e03a2e7.json",
+      "sha256": "7266f149c78113ea0bb0664029fcfa97c31c9fc20d8c796fda9b1d190e688615",
+      "source_sha256": "7266f149c78113ea0bb0664029fcfa97c31c9fc20d8c796fda9b1d190e688615",
+      "model_input_tokens": 3587,
+      "rendered_tokens": 3932,
+      "supervised_tokens": 306,
+      "action_steps": 4,
+      "selection_roles": [
+        "stratified"
+      ]
+    },
+    {
+      "accepted_id": "3544400e68564afd98e16cc15e46e5db",
+      "task_id": "918811090706",
+      "path": "3544400e68564afd98e16cc15e46e5db.json",
+      "source_path": "3544400e68564afd98e16cc15e46e5db.json",
+      "sha256": "848863a046dd1037f14a0bd9f1fbed80aa865d19c30de8d25a1cc14bf992bd27",
+      "source_sha256": "848863a046dd1037f14a0bd9f1fbed80aa865d19c30de8d25a1cc14bf992bd27",
+      "model_input_tokens": 3644,
+      "rendered_tokens": 3922,
+      "supervised_tokens": 338,
+      "action_steps": 4,
+      "selection_roles": [
+        "stratified"
+      ]
+    },
+    {
+      "accepted_id": "532fb37cfd264316be351dc933b93c4a",
+      "task_id": "889523932644",
+      "path": "532fb37cfd264316be351dc933b93c4a.json",
+      "source_path": "532fb37cfd264316be351dc933b93c4a.json",
+      "sha256": "bedda265404e42dfa75b5e461e820719f1e59eab5ead66331d844c8c3a225b69",
+      "source_sha256": "bedda265404e42dfa75b5e461e820719f1e59eab5ead66331d844c8c3a225b69",
+      "model_input_tokens": 3694,
+      "rendered_tokens": 3986,
+      "supervised_tokens": 340,
+      "action_steps": 5,
+      "selection_roles": [
+        "stratified"
+      ]
+    },
+    {
+      "accepted_id": "4e664413e5b549cf9ea05913dbe744e0",
+      "task_id": "876308958436",
+      "path": "4e664413e5b549cf9ea05913dbe744e0.json",
+      "source_path": "4e664413e5b549cf9ea05913dbe744e0.json",
+      "sha256": "33ebada92065896f76f54beb004d8d6cff0e506fc538bc339f2eac520cace66f",
+      "source_sha256": "33ebada92065896f76f54beb004d8d6cff0e506fc538bc339f2eac520cace66f",
+      "model_input_tokens": 3752,
+      "rendered_tokens": 4103,
+      "supervised_tokens": 320,
+      "action_steps": 5,
+      "selection_roles": [
+        "stratified"
+      ]
+    },
+    {
+      "accepted_id": "13e7b8898a8948a3b145739ab9e785b4",
+      "task_id": "809712412097",
+      "path": "13e7b8898a8948a3b145739ab9e785b4.json",
+      "source_path": "13e7b8898a8948a3b145739ab9e785b4.json",
+      "sha256": "e8ce2cdede2a79961d5b928c0869a99a0ba1b10d32987d3affc9e8393cc81c48",
+      "source_sha256": "e8ce2cdede2a79961d5b928c0869a99a0ba1b10d32987d3affc9e8393cc81c48",
+      "model_input_tokens": 3825,
+      "rendered_tokens": 4174,
+      "supervised_tokens": 352,
+      "action_steps": 5,
+      "selection_roles": [
+        "stratified"
+      ]
+    },
+    {
+      "accepted_id": "d6093565dd5546528738426e6d4a0a2a",
+      "task_id": "677349335894",
+      "path": "d6093565dd5546528738426e6d4a0a2a.json",
+      "source_path": "d6093565dd5546528738426e6d4a0a2a.json",
+      "sha256": "0656177451229381a8e9528b228d9cfd56123b131d021cc0da4de600c9270fc0",
+      "source_sha256": "0656177451229381a8e9528b228d9cfd56123b131d021cc0da4de600c9270fc0",
+      "model_input_tokens": 3915,
+      "rendered_tokens": 4223,
+      "supervised_tokens": 298,
+      "action_steps": 4,
+      "selection_roles": [
+        "stratified"
+      ]
+    },
+    {
+      "accepted_id": "19107433bfb44ffc8cb19ab4472a7a93",
+      "task_id": "923165155931",
+      "path": "19107433bfb44ffc8cb19ab4472a7a93.json",
+      "source_path": "19107433bfb44ffc8cb19ab4472a7a93.json",
+      "sha256": "340db3d461059daab85f0b402cef4a3a5e6d9446f76d6b73f21362840e8a41ff",
+      "source_sha256": "340db3d461059daab85f0b402cef4a3a5e6d9446f76d6b73f21362840e8a41ff",
+      "model_input_tokens": 4026,
+      "rendered_tokens": 4312,
+      "supervised_tokens": 386,
+      "action_steps": 4,
+      "selection_roles": [
+        "stratified"
+      ]
+    },
+    {
+      "accepted_id": "20d4bae922d2442b98daa87b1b9193c2",
+      "task_id": "856556294205",
+      "path": "20d4bae922d2442b98daa87b1b9193c2.json",
+      "source_path": "20d4bae922d2442b98daa87b1b9193c2.json",
+      "sha256": "c2f6f118f24099fb3072989baf8d09a1da1458ec2935b3c5c2dc4647abce145d",
+      "source_sha256": "c2f6f118f24099fb3072989baf8d09a1da1458ec2935b3c5c2dc4647abce145d",
+      "model_input_tokens": 4181,
+      "rendered_tokens": 4505,
+      "supervised_tokens": 346,
+      "action_steps": 4,
+      "selection_roles": [
+        "stratified"
+      ]
+    },
+    {
+      "accepted_id": "ef6aa9d52650432d8bcf964f33400685",
+      "task_id": "837459898022",
+      "path": "ef6aa9d52650432d8bcf964f33400685.json",
+      "source_path": "ef6aa9d52650432d8bcf964f33400685.json",
+      "sha256": "1a8115779f5343a6430b8bfb4a2017675ba8f569dce1742d86967cd2222712e2",
+      "source_sha256": "1a8115779f5343a6430b8bfb4a2017675ba8f569dce1742d86967cd2222712e2",
+      "model_input_tokens": 4337,
+      "rendered_tokens": 4640,
+      "supervised_tokens": 257,
+      "action_steps": 4,
+      "selection_roles": [
+        "stratified"
+      ]
+    },
+    {
+      "accepted_id": "4f2b044217594dc6aa647ace7567c9d7",
+      "task_id": "911824426042",
+      "path": "4f2b044217594dc6aa647ace7567c9d7.json",
+      "source_path": "4f2b044217594dc6aa647ace7567c9d7.json",
+      "sha256": "a4b787f5f4ad1356656251e26d92d6094b2f797abbc42910984decc2f982efd7",
+      "source_sha256": "a4b787f5f4ad1356656251e26d92d6094b2f797abbc42910984decc2f982efd7",
+      "model_input_tokens": 4541,
+      "rendered_tokens": 4830,
+      "supervised_tokens": 355,
+      "action_steps": 5,
+      "selection_roles": [
+        "stratified"
+      ]
+    },
+    {
+      "accepted_id": "bbd6be32663448589fdd390a25d8d75d",
+      "task_id": "940033786343",
+      "path": "bbd6be32663448589fdd390a25d8d75d.json",
+      "source_path": "bbd6be32663448589fdd390a25d8d75d.json",
+      "sha256": "b88f973f7ea646a854d4aafd7a7e15903b9aac683a1dd23f67f70648982bd370",
+      "source_sha256": "b88f973f7ea646a854d4aafd7a7e15903b9aac683a1dd23f67f70648982bd370",
+      "model_input_tokens": 4790,
+      "rendered_tokens": 5077,
+      "supervised_tokens": 383,
+      "action_steps": 6,
+      "selection_roles": [
+        "stratified"
+      ]
+    },
+    {
+      "accepted_id": "d3a8e0da4440488fbe2c2647e59fa9b3",
+      "task_id": "922448863195",
+      "path": "d3a8e0da4440488fbe2c2647e59fa9b3.json",
+      "source_path": "d3a8e0da4440488fbe2c2647e59fa9b3.json",
+      "sha256": "de610c5378d5c4bd21679b2f2e7020bc080cb34d7b32954a0ff11d52ec6d28b7",
+      "source_sha256": "de610c5378d5c4bd21679b2f2e7020bc080cb34d7b32954a0ff11d52ec6d28b7",
+      "model_input_tokens": 5191,
+      "rendered_tokens": 5465,
+      "supervised_tokens": 426,
+      "action_steps": 5,
+      "selection_roles": [
+        "stratified"
+      ]
+    }
+  ],
+  "selection_sha256": "293220f1258a514c332beac95bef5067c6c96d487ce6d5384a86626c16fe30ee"
+}

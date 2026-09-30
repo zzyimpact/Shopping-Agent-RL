@@ -15,6 +15,7 @@ from pathlib import Path
 import shutil
 import sys
 import time
+import traceback
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNTIME_RUNS = (ROOT.parent / "runs").resolve()
@@ -23,6 +24,9 @@ from training.sft_runtime_contract import (
     DATASET_COUNT, DATASET_SHA256, DATASET_VERSION, SANITIZER_VERSION,
     candidate_for_cap, canonical_hash, validate_selection_payload as validate_bound_selection,
     validate_view_payload,
+)
+from training.sft_diagnostics import (
+    OperationRecorder, build_phase_a_metadata, runtime_logits_metadata, runtime_model_provenance,
 )
 PINNED = {"torch": "2.8.0", "transformers": "4.57.6", "trl": "1.12.0",
           "peft": "0.19.1", "accelerate": "1.15.0", "datasets": "4.8.5"}
@@ -197,7 +201,10 @@ def main(argv=None) -> int:
     parser.add_argument("--view")
     parser.add_argument("--selection")
     parser.add_argument("--output-dir")
+    parser.add_argument("--phase-a-diagnostic-only", action="store_true")
     args = parser.parse_args(argv)
+    if args.phase_a_diagnostic_only and args.context_cap != 12288:
+        parser.error("Phase A diagnostic-only mode is approved only for context cap 12288")
     candidate = candidate_for_cap(args.context_cap)
     label = candidate["label"]
     args.view = args.view or str(ROOT / "configs/sft_views" / f"single_persona_budgeted_v1_{label}.json")
@@ -211,12 +218,17 @@ def main(argv=None) -> int:
     try:
         context = _preflight(args, dataset, view_path, selection, output)
     except Exception as exc:
+        traceback_text = traceback.format_exc()
         try:
             validate_output_path(output)
             if not output.exists():
                 output.mkdir(parents=True)
                 _write_report(output / "sft_gpu_admission.json", {
-                    "status": "FAIL", "failure_phase": "preflight", "failure_reason": str(exc)})
+                    "status": "FAIL", "failure_phase": "preflight",
+                    "failure_operation": "preflight", "last_completed_marker": None,
+                    "failure_reason": str(exc), "exception_type": type(exc).__name__,
+                    "exception_message": str(exc), "traceback": traceback_text,
+                    "memory_at_failure": {"available": False}})
         except Exception:
             pass
         print(f"SFT_GPU_ADMISSION: FAIL\nFAILURE_PHASE: preflight\nFAILURE_REASON: {exc}")
@@ -229,34 +241,56 @@ def main(argv=None) -> int:
               "selection_sha256": candidate["selection_sha256"],
               "sanitizer_version": SANITIZER_VERSION, "dependencies": context["dependencies"],
               "attention_backend": "sdpa",
+              "actual_sdpa_kernel_proven": False,
+              "run_mode": ("phase_a_diagnostic_only" if args.phase_a_diagnostic_only
+                           else "bounded_admission"),
               "candidate_runtime": {
                   "microbatch": 1, "gradient_accumulation": 32, "effective_batch": 32,
                   "max_length": args.context_cap,
                   "formal_total_updates": candidate["formal_total_updates"]}}
     report_path = output / "sft_gpu_admission.json"
     _write_report(report_path, report)
+    torch_module = None
+    recorder = None
     try:
         import torch
+        torch_module = torch
         from datasets import Dataset
         from transformers import AutoModelForCausalLM, AutoTokenizer, set_seed
         sys.path.insert(0, str(ROOT / "src"))
         from training.sft_data import project_messages, tokenize_with_assistant_mask
         from training.sft import SFT_ATTENTION_BACKEND, SFTConfigSpec, build_sft_trainer
+        recorder = OperationRecorder(report, report_path, _write_report, torch)
         set_seed(1)
-        print("SFT_GPU_ADMISSION_MODEL_LOADING: START", flush=True)
         tokenizer = AutoTokenizer.from_pretrained(args.model_path, use_fast=True, local_files_only=True)
         rows = []
+        source_records = {}
         by_id = {row["accepted_id"]: row for row in context["selection"]["examples"]}
         for accepted_id in [x for phase in ("A", "B", "C") for x in phase_plan(context["selection"])[phase]]:
             source = context["accepted_root"] / by_id[accepted_id]["source_path"]
             record = json.loads(source.read_text())
+            source_records[accepted_id] = record
             encoded = tokenize_with_assistant_mask(tokenizer, project_messages(record),
                                                    max_length=args.context_cap)
             rows.append({"accepted_id": accepted_id, **encoded})
         unique = {row["accepted_id"]: row for row in rows}
+        requested_lora = {
+            "r": 8, "lora_alpha": 16, "lora_dropout": 0.0,
+            "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj"],
+            "task_type": "CAUSAL_LM",
+        }
+        current_phase = "model_load"
+        recorder.marker("MODEL_LOAD_START", operation="model_load")
         model = AutoModelForCausalLM.from_pretrained(
             args.model_path, dtype=torch.bfloat16, attn_implementation=SFT_ATTENTION_BACKEND,
             local_files_only=True)
+        report["runtime_model_provenance_after_model_load"] = runtime_model_provenance(
+            model, torch, requested_dtype="torch.bfloat16",
+            requested_attention_backend=SFT_ATTENTION_BACKEND, requested_lora=requested_lora)
+        recorder.marker("MODEL_LOAD_DONE", completed=True)
+        recorder.snapshot("after_model_load")
+        current_phase = "trainer_build"
+        recorder.marker("TRAINER_BUILD_START", operation="trainer_build")
         spec = SFTConfigSpec(output_dir=output, num_train_epochs=4, learning_rate=1e-5,
                              effective_batch_size=32, per_device_train_batch_size=1,
                              gradient_accumulation_steps=32, max_length=args.context_cap, lora_r=8,
@@ -268,24 +302,71 @@ def main(argv=None) -> int:
         model = trainer.model
         model.gradient_checkpointing_enable()
         model.enable_input_require_grads()
+        report["runtime_model_provenance"] = runtime_model_provenance(
+            model, torch, requested_dtype="torch.bfloat16",
+            requested_attention_backend=SFT_ATTENTION_BACKEND, requested_lora=requested_lora)
+        recorder.marker("TRAINER_BUILD_DONE", completed=True)
+        recorder.snapshot("after_trainer_build")
+
         def run_one(accepted_id: str, phase: str) -> dict:
-            torch.cuda.reset_peak_memory_stats(); model.zero_grad(set_to_none=True)
             row = unique[accepted_id]
+            if phase == "A":
+                source_record = source_records[accepted_id]
+                selection_row = by_id[accepted_id]
+                report["phase_a"] = build_phase_a_metadata(
+                    accepted_id=accepted_id, selection_row=selection_row,
+                    source_record=source_record, input_ids=row["input_ids"], labels=row["labels"],
+                    context_cap=args.context_cap, view_sha256=candidate["view_sha256"],
+                    selection_sha256=candidate["selection_sha256"], model_config=model.config)
+                recorder.persist()
+                recorder.snapshot("before_phase_a")
+                recorder.reset_peak("immediately_before_phase_a_collate", "before_phase_a")
+                recorder.marker("PHASE_A_COLLATE_START", operation="phase_a_collate")
+            else:
+                torch.cuda.reset_peak_memory_stats()
+            model.zero_grad(set_to_none=True)
             batch = trainer.data_collator([{k: v for k, v in row.items() if k != "accepted_id"}])
+            if phase == "A":
+                recorder.marker("PHASE_A_COLLATE_DONE", completed=True)
+                recorder.snapshot("after_collate")
+                recorder.marker("PHASE_A_DEVICE_TRANSFER_START", operation="phase_a_device_transfer")
             batch = {key: value.to(model.device) for key, value in batch.items()}
+            if phase == "A":
+                recorder.marker("PHASE_A_DEVICE_TRANSFER_DONE", completed=True)
+                recorder.snapshot("after_device_transfer")
+                recorder.snapshot("immediately_before_forward_with_loss")
+                recorder.marker("PHASE_A_FORWARD_WITH_LOSS_START",
+                                operation="phase_a_forward_with_loss")
             started = time.monotonic(); forward_start = time.monotonic()
             with torch.autocast(device_type="cuda", dtype=torch.bfloat16):
                 outputs = model(**batch)
             forward = time.monotonic() - forward_start
+            if phase == "A":
+                report["phase_a"]["logits_runtime"] = runtime_logits_metadata(outputs)
+                recorder.snapshot("immediately_after_forward_with_loss")
+                recorder.marker("PHASE_A_FORWARD_WITH_LOSS_DONE", completed=True)
             loss = outputs.loss
+            if phase == "A":
+                report["phase_a"]["loss"] = float(loss.detach().cpu())
+                recorder.marker("PHASE_A_LOSS_OBSERVED", completed=True)
             if not torch.isfinite(loss):
                 raise RuntimeError("NONFINITE_LOSS")
-            backward_start = time.monotonic(); loss.backward()
+            if phase == "A":
+                recorder.snapshot("immediately_before_backward")
+                recorder.marker("PHASE_A_BACKWARD_START", operation="phase_a_backward")
+            backward_start = time.monotonic()
+            loss.backward()
             backward = time.monotonic() - backward_start
+            if phase == "A":
+                recorder.snapshot("immediately_after_backward")
+                recorder.marker("PHASE_A_BACKWARD_DONE", completed=True)
+                recorder.marker("PHASE_A_GRAD_CHECK_START", operation="phase_a_grad_check")
             finite_grad = all(parameter.grad is None or torch.isfinite(parameter.grad).all().item()
                                for parameter in model.parameters())
             if not finite_grad:
                 raise RuntimeError("NONFINITE_GRADIENT")
+            if phase == "A":
+                recorder.marker("PHASE_A_GRAD_CHECK_DONE", completed=True)
             item = {"phase": phase, "accepted_id": accepted_id,
                     "rendered_tokens": int(by_id[accepted_id]["rendered_tokens"]),
                     "model_input_tokens": len(row["input_ids"]),
@@ -293,15 +374,30 @@ def main(argv=None) -> int:
                     "loss": float(loss.detach().cpu()), "grad_finite": finite_grad,
                     "forward_seconds": forward, "backward_seconds": backward,
                     "phase_seconds": time.monotonic() - started, **_memory(torch)}
-            model.zero_grad(set_to_none=True); torch.cuda.empty_cache()
+            model.zero_grad(set_to_none=True)
+            # Preserve the pre-instrumentation bounded-admission cleanup, but
+            # never alter allocator state in the diagnostic-only Phase A run.
+            if not (phase == "A" and args.phase_a_diagnostic_only):
+                torch.cuda.empty_cache()
+            if phase == "A":
+                report["phase_a"].update(item)
+                report["phase_a"]["status"] = "PASS"
+                recorder.persist()
             return item
         phases = {"A": [phase_plan(context["selection"])["A"][0]],
                   "B": phase_plan(context["selection"])["B"]}
         current_phase = "A"
         print("SFT_GPU_ADMISSION_PHASE_A: START", flush=True)
-        report["phase_a"] = run_one(phases["A"][0], "A")
+        run_one(phases["A"][0], "A")
         _write_report(report_path, report)
         print("SFT_GPU_ADMISSION_PHASE_A: PASS", flush=True)
+        if args.phase_a_diagnostic_only:
+            report.update({"status": "DIAGNOSTIC_PHASE_A_PASS", "admission_pass": False,
+                           "phase_b": {"status": "NOT_RUN"}, "phase_c": {"status": "NOT_RUN"}})
+            _write_report(report_path, report)
+            print("SFT_GPU_DIAGNOSTIC_PHASE_A: PASS")
+            print("ADMISSION_PASS: NO")
+            return 0
         current_phase = "B"
         print("SFT_GPU_ADMISSION_PHASE_B: START", flush=True)
         report["phase_b"] = [run_one(accepted_id, "B") for accepted_id in phases["B"]]
@@ -370,9 +466,20 @@ def main(argv=None) -> int:
                           "lora_changed": True, "checkpoint": str(checkpoint)}, indent=2))
         return 0
     except Exception as exc:
-        report.update({"status": "FAIL", "failure_phase": current_phase, "failure_reason": str(exc)})
-        _write_report(report_path, report)
-        print(f"SFT_GPU_ADMISSION: FAIL\nFAILURE_PHASE: {current_phase}\nFAILURE_REASON: {exc}")
+        traceback_text = traceback.format_exc()
+        if recorder is not None:
+            recorder.record_failure(exc, failure_phase=current_phase, traceback_text=traceback_text)
+        else:
+            report.update({"status": "FAIL", "failure_phase": current_phase,
+                           "failure_operation": current_phase,
+                           "last_completed_marker": None,
+                           "failure_reason": str(exc), "exception_type": type(exc).__name__,
+                           "exception_message": str(exc), "traceback": traceback_text})
+            _write_report(report_path, report)
+        print(f"SFT_GPU_ADMISSION: FAIL\nFAILURE_PHASE: {current_phase}\n"
+              f"FAILURE_OPERATION: {report.get('failure_operation')}\n"
+              f"LAST_COMPLETED_MARKER: {report.get('last_completed_marker')}\n"
+              f"FAILURE_REASON: {exc}")
         return 3
 
 

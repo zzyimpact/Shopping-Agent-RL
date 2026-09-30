@@ -14,10 +14,11 @@ if [[ "$CONTEXT_CAP" != "16384" && "$CONTEXT_CAP" != "12288" ]]; then
   exit 2
 fi
 if [[ "$CONTEXT_CAP" == "16384" ]]; then LABEL="16k"; else LABEL="12k"; fi
-OUT_DIR="${OUT_DIR:-$ROOT/../runs/sft-gpu-admission-single-persona-${LABEL}-v1}"
+RUN_ID="${RUN_ID:-sft-gpu-admission-single-persona-${LABEL}-v1}"
+OUT_DIR="${OUT_DIR:-$ROOT/../runs/$RUN_ID}"
 LOG_DIR="${LOG_DIR:-$ROOT/logs}"
 mkdir -p "$LOG_DIR"
-LOG="$LOG_DIR/sft-gpu-admission-single-persona-${LABEL}-v1.log"
+LOG="$LOG_DIR/$RUN_ID.log"
 if [[ -e "$OUT_DIR" ]]; then
   echo "SFT_GPU_ADMISSION: FAIL"
   echo "FAILURE_PHASE: preflight"
@@ -26,8 +27,19 @@ if [[ -e "$OUT_DIR" ]]; then
 fi
 cd "$ROOT"
 set +e
+diagnostic_args=()
+if [[ "${PHASE_A_DIAGNOSTIC_ONLY:-0}" == "1" ]]; then
+  if [[ "$CONTEXT_CAP" != "12288" ]]; then
+    echo "SFT_GPU_ADMISSION: FAIL"
+    echo "FAILURE_PHASE: preflight"
+    echo "FAILURE_REASON: DIAGNOSTIC_MODE_REQUIRES_12K"
+    exit 2
+  fi
+  diagnostic_args+=(--phase-a-diagnostic-only)
+fi
 "$PYTHON_BIN" -u scripts/run_sft_gpu_admission.py \
-  --model-path "$MODEL_PATH" --context-cap "$CONTEXT_CAP" --output-dir "$OUT_DIR" 2>&1 | tee -a "$LOG"
+  --model-path "$MODEL_PATH" --context-cap "$CONTEXT_CAP" --output-dir "$OUT_DIR" \
+  "${diagnostic_args[@]}" 2>&1 | tee -a "$LOG"
 status=${PIPESTATUS[0]}
 set -e
 if [[ -d "$OUT_DIR" ]]; then

@@ -7,6 +7,10 @@ import pytest
 import scripts.run_sft_gpu_admission as admission
 from scripts.prepare_sft_gpu_admission import _write_immutable, select
 from training.sft import SFT_ATTENTION_BACKEND
+from training.sft_diagnostics import (
+    OperationRecorder, build_phase_a_metadata, capture_exception_diagnostics, cuda_memory_snapshot,
+    runtime_logits_metadata, runtime_model_provenance, theoretical_logits_metadata,
+)
 from training.sft_runtime_contract import (
     APPROVED_CANDIDATES, DATASET_SHA256, candidate_for_cap, canonical_hash,
     formal_total_updates, validate_selection_payload as validate_bound_selection,
@@ -201,3 +205,227 @@ def test_formal_sft_requires_explicit_matching_admission_contract(tmp_path):
               "--gpu-admission-report", str(bad_report)]
     with pytest.raises(SystemExit):
         parse_config(bound)
+
+
+class FakeCuda:
+    class OutOfMemoryError(RuntimeError):
+        pass
+
+    @staticmethod
+    def is_available(): return True
+    @staticmethod
+    def memory_allocated(): return 11
+    @staticmethod
+    def memory_reserved(): return 22
+    @staticmethod
+    def max_memory_allocated(): return 33
+    @staticmethod
+    def max_memory_reserved(): return 44
+    @staticmethod
+    def mem_get_info(): return (55, 66)
+    @staticmethod
+    def reset_peak_memory_stats(): return None
+    @staticmethod
+    def memory_stats(): return {"allocated_bytes.all.current": 11}
+    @staticmethod
+    def memory_summary(): return "CUDA MEMORY SUMMARY"
+
+
+class FakeTorch:
+    cuda = FakeCuda()
+
+
+def json_writer(path, report):
+    path.write_text(json.dumps(report))
+
+
+def test_memory_snapshots_are_byte_exact_and_json_serializable():
+    snapshot = cuda_memory_snapshot(FakeTorch())
+    assert snapshot == {"available": True, "memory_allocated": 11, "memory_reserved": 22,
+                        "max_memory_allocated": 33, "max_memory_reserved": 44,
+                        "mem_get_info_free": 55, "mem_get_info_total": 66}
+    json.dumps(snapshot)
+
+
+def test_forward_failure_records_operation_last_marker_metadata_and_traceback(tmp_path):
+    report = {"phase_a": {"status": "RUNNING", "accepted_id": "a", "task_id": "t",
+                          "model_input_tokens": 12, "supervised_tokens": 3}}
+    recorder = OperationRecorder(report, tmp_path / "report.json", json_writer, FakeTorch())
+    recorder.marker("PHASE_A_COLLATE_START", operation="phase_a_collate")
+    recorder.marker("PHASE_A_COLLATE_DONE", completed=True)
+    recorder.marker("PHASE_A_DEVICE_TRANSFER_START", operation="phase_a_device_transfer")
+    recorder.marker("PHASE_A_DEVICE_TRANSFER_DONE", completed=True)
+    recorder.marker("PHASE_A_FORWARD_WITH_LOSS_START", operation="phase_a_forward_with_loss")
+    assert recorder.diagnostics["markers"] == [
+        "PHASE_A_COLLATE_START", "PHASE_A_COLLATE_DONE",
+        "PHASE_A_DEVICE_TRANSFER_START", "PHASE_A_DEVICE_TRANSFER_DONE",
+        "PHASE_A_FORWARD_WITH_LOSS_START",
+    ]
+    error = FakeCuda.OutOfMemoryError("CUDA out of memory")
+    recorder.record_failure(error, failure_phase="A", traceback_text="full traceback sentinel")
+    persisted = json.loads((tmp_path / "report.json").read_text())
+    assert persisted["failure_operation"] == "phase_a_forward_with_loss"
+    assert persisted["last_completed_marker"] == "PHASE_A_DEVICE_TRANSFER_DONE"
+    assert persisted["phase_a"]["accepted_id"] == "a"
+    assert persisted["phase_a"]["status"] == "FAIL"
+    assert persisted["traceback"] == "full traceback sentinel"
+    assert persisted["memory_at_failure"]["memory_allocated"] == 11
+    assert persisted["cuda_memory_stats"]["allocated_bytes.all.current"] == 11
+    assert persisted["cuda_memory_summary"] == "CUDA MEMORY SUMMARY"
+
+
+def test_backward_failure_records_backward_and_loss_as_last_completed(tmp_path):
+    report = {"phase_a": {"status": "RUNNING", "metadata_survives": True}}
+    recorder = OperationRecorder(report, tmp_path / "report.json", json_writer, FakeTorch())
+    recorder.marker("PHASE_A_FORWARD_WITH_LOSS_START", operation="phase_a_forward_with_loss")
+    recorder.marker("PHASE_A_FORWARD_WITH_LOSS_DONE", completed=True)
+    recorder.marker("PHASE_A_LOSS_OBSERVED", completed=True)
+    recorder.marker("PHASE_A_BACKWARD_START", operation="phase_a_backward")
+    recorder.record_failure(RuntimeError("backward failed"), failure_phase="A",
+                            traceback_text="backward traceback")
+    assert report["failure_operation"] == "phase_a_backward"
+    assert report["last_completed_marker"] == "PHASE_A_LOSS_OBSERVED"
+    assert report["phase_a"]["metadata_survives"] is True
+
+
+def test_diagnostic_helpers_never_mask_primary_exception():
+    class BrokenCuda(FakeCuda):
+        @staticmethod
+        def memory_allocated(): raise RuntimeError("snapshot broke")
+        @staticmethod
+        def memory_stats(): raise RuntimeError("stats broke")
+        @staticmethod
+        def memory_summary(): raise RuntimeError("summary broke")
+    class BrokenTorch:
+        cuda = BrokenCuda()
+    snapshot = cuda_memory_snapshot(BrokenTorch())
+    assert snapshot["diagnostic_error"].endswith("snapshot broke")
+    primary = BrokenCuda.OutOfMemoryError("CUDA out of memory PRIMARY")
+    captured = capture_exception_diagnostics(primary, BrokenTorch(), traceback_text="primary traceback")
+    assert captured["exception_message"] == "CUDA out of memory PRIMARY"
+    assert captured["traceback"] == "primary traceback"
+    assert set(captured["secondary_diagnostic_errors"]) == {"memory_stats", "memory_summary"}
+
+
+def test_report_persistence_failure_does_not_interrupt_operation():
+    def broken_writer(_path, _report):
+        raise OSError("disk diagnostic failure")
+    report = {}
+    recorder = OperationRecorder(report, Path("unused"), broken_writer, FakeTorch())
+    recorder.marker("MODEL_LOAD_START", operation="model_load")
+    assert report["diagnostics"]["current_operation"] == "model_load"
+    assert report["diagnostics"]["persistence_errors"] == ["OSError: disk diagnostic failure"]
+
+
+def test_runtime_and_theoretical_logits_metadata_are_distinct():
+    theoretical = theoretical_logits_metadata(model_input_tokens=10, vocab_size=100)
+    assert theoretical == {"classification": "THEORETICAL",
+                           "theoretical_full_logits_elements": 1000,
+                           "theoretical_full_logits_bytes_bf16": 2000,
+                           "theoretical_full_logits_bytes_fp32": 4000}
+    assert runtime_logits_metadata(object()) == {"logits_metadata_available": False}
+    class Logits:
+        shape = (1, 10, 100)
+        dtype = "torch.bfloat16"
+        def numel(self): return 1000
+        def element_size(self): return 2
+    runtime = runtime_logits_metadata(type("Outputs", (), {"logits": Logits()})())
+    assert runtime["logits_metadata_available"] is True
+    assert runtime["estimated_logits_bytes"] == 2000
+
+
+def test_phase_a_metadata_is_complete_before_compute():
+    class Config:
+        vocab_size = 100
+        hidden_size = 64
+        num_hidden_layers = 8
+        num_attention_heads = 4
+        num_key_value_heads = 2
+    value = build_phase_a_metadata(
+        accepted_id="a", selection_row={"task_id": "t", "rendered_tokens": 14,
+                                         "action_steps": 5},
+        source_record={"teacher_config": {"model": "teacher", "reasoning_effort": "high"},
+                       "formal_work": {"source": "primary"}},
+        input_ids=list(range(12)), labels=[-100] * 9 + [1, 2, 3], context_cap=12288,
+        view_sha256="view", selection_sha256="selection", model_config=Config())
+    assert value["status"] == "RUNNING"
+    assert {"context_cap", "view_sha256", "selection_sha256", "accepted_id", "task_id",
+            "model_input_tokens", "total_tokens", "supervised_tokens", "action_steps",
+            "teacher_model", "reasoning_effort", "source"} <= set(value)
+    assert value["logits_runtime"] == {"logits_metadata_available": False}
+    assert value["logits_theoretical"]["classification"] == "THEORETICAL"
+
+
+def test_runtime_attention_requested_and_config_fields_are_distinct():
+    class Parameter:
+        dtype = "torch.bfloat16"
+        requires_grad = False
+        def numel(self): return 10
+    class Config:
+        _name_or_path = "/model"
+        model_type = "qwen3"
+        _attn_implementation = "sdpa-runtime"
+        use_cache = False
+    class Model:
+        config = Config()
+        is_gradient_checkpointing = True
+        peft_config = {}
+        def parameters(self): return [Parameter()]
+    class SDP:
+        flash_sdp_enabled = staticmethod(lambda: True)
+        mem_efficient_sdp_enabled = staticmethod(lambda: True)
+        math_sdp_enabled = staticmethod(lambda: True)
+    class Backends:
+        cuda = SDP()
+    class Torch:
+        backends = Backends()
+    value = runtime_model_provenance(Model(), Torch(), requested_dtype="torch.bfloat16",
+                                     requested_attention_backend="sdpa-requested",
+                                     requested_lora={"r": 8})
+    assert value["requested_attention_backend"] == "sdpa-requested"
+    assert value["model_config_attention_backend"] == "sdpa-runtime"
+    assert value["actual_sdpa_kernel_proven"] is False
+
+
+def test_instrumentation_keeps_contracts_and_forbidden_optimizations_absent():
+    for cap, view_hash, selection_hash in (
+        (16384, "5468866a083bef513cd038c5c5d9b375a0ceb89e6061b823aba9507014f97d66",
+         "293220f1258a514c332beac95bef5067c6c96d487ce6d5384a86626c16fe30ee"),
+        (12288, "ebe2e77c7ab90d38bf5180c031135fb1f5a86e72da5bb090ce9ac9c64cad721e",
+         "dfe216673dfebf3f210ab22af19f1dbd5e56d3ce53395363c01f14566ae35dae")):
+        view, selection = artifacts(cap)
+        assert view["view_sha256"] == view_hash
+        assert selection["selection_sha256"] == selection_hash
+    source = (ROOT / "scripts/run_sft_gpu_admission.py").read_text()
+    for forbidden in ("flash_attention_2", "logits_to_keep", "load_in_8bit", "cpu_offload"):
+        assert forbidden not in source
+    assert 'if not (phase == "A" and args.phase_a_diagnostic_only):' in source
+
+
+def test_phase_a_failure_prevents_later_phases_and_optimizer_step():
+    called = []
+    def phase_a():
+        called.append("A")
+        raise RuntimeError("phase A failed")
+    with pytest.raises(RuntimeError, match="phase A failed"):
+        run_phase_sequence(phase_a, lambda: called.append("B"),
+                           lambda: called.append("optimizer.step"))
+    assert called == ["A"]
+
+
+def test_required_markers_and_diagnostic_only_stop_are_wired_before_optimizer():
+    source = (ROOT / "scripts/run_sft_gpu_admission.py").read_text()
+    for marker in (
+        "MODEL_LOAD_START", "MODEL_LOAD_DONE", "TRAINER_BUILD_START", "TRAINER_BUILD_DONE",
+        "PHASE_A_COLLATE_START", "PHASE_A_COLLATE_DONE", "PHASE_A_DEVICE_TRANSFER_START",
+        "PHASE_A_DEVICE_TRANSFER_DONE", "PHASE_A_FORWARD_WITH_LOSS_START",
+        "PHASE_A_FORWARD_WITH_LOSS_DONE", "PHASE_A_LOSS_OBSERVED",
+        "PHASE_A_BACKWARD_START", "PHASE_A_BACKWARD_DONE", "PHASE_A_GRAD_CHECK_START",
+        "PHASE_A_GRAD_CHECK_DONE",
+    ):
+        assert marker in source
+    stop = source.index('if args.phase_a_diagnostic_only:')
+    optimizer = source.index('optimizer = torch.optim.AdamW')
+    assert stop < optimizer
+    shell = (ROOT / "scripts/run_sft_gpu_admission.sh").read_text()
+    assert "DIAGNOSTIC_MODE_REQUIRES_12K" in shell

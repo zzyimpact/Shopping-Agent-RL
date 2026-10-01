@@ -146,6 +146,7 @@ def test_original_selection_validates_against_full_32k_contract():
     assert (longest["accepted_id"], longest["task_id"], longest["total_tokens"],
             longest["supervised_tokens"]) == (
                 "b5a98c22ba2448e1917e8a391fd695c3", "855105325191", 29741, 2496)
+    assert "eligible_count" not in selection
 
 
 def test_full_32k_runner_uses_original_selection_filename():

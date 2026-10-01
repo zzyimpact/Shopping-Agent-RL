@@ -179,7 +179,7 @@ def _preflight(args, dataset: Path, view_path: Path, selection: Path, output: Pa
     if any(row["accepted_id"] not in eligible_ids for row in selected["examples"]):
         raise RuntimeError("ADMISSION_SELECTION_NOT_IN_SFT_VIEW")
     if candidate.get("full_corpus"):
-        if selected.get("eligible_count") != DATASET_COUNT:
+        if candidate["eligible_count"] != DATASET_COUNT or candidate["excluded_count"] != 0:
             raise RuntimeError("FULL_32K_ELIGIBLE_COUNT_MISMATCH")
         if selected.get("view_sha256") is not None:
             raise RuntimeError("FULL_32K_MUST_NOT_BIND_REDUCED_VIEW")

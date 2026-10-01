@@ -9,6 +9,15 @@ from pathlib import Path
 from typing import Any, Mapping
 
 
+PINNED = {"torch": "2.8.0", "transformers": "4.57.6", "trl": "1.12.0",
+          "peft": "0.19.1", "accelerate": "1.15.0", "datasets": "4.8.5"}
+MODEL_METADATA_SHA256 = {
+    "config.json": "f7c4eadfbbf522470667b797a3c89be2524832d2d599797248dc304fff447c30",
+    "model.safetensors.index.json": "f9fdbcb91c23971c13ec5d5f2573d2349e8f61f2f049371ec699281748fdb1bc",
+    "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+}
+
+
 DATASET_VERSION = "single_persona_budgeted_v1"
 DATASET_SHA256 = "e61bb4515d07da9a1c589454b9bfeefd31c57ed306675ac809998c1040e6646c"
 DATASET_COUNT = 2659

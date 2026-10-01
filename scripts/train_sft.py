@@ -14,9 +14,6 @@ sys.path.insert(0, str(PROJECT_ROOT / "src"))
 from training.eval import load_task_ids
 from training.sft import SFT_ATTENTION_BACKEND, SFTConfigSpec, build_sft_trainer, train_sft
 from training.sft_data import load_selected_examples, tokenize_with_assistant_mask
-from training.sft_runtime_contract import (
-    DATASET_SHA256, SANITIZER_VERSION, candidate_for_cap, load_json, validate_view_payload,
-)
 from training.runtime import json_hash, load_config, model_metadata, prepare_run, sha256_file
 
 
@@ -62,31 +59,12 @@ def parse_config(argv=None):
     if config.get("adapter_path"):
         parser.error("Round B SFT starts from base; resume uses --resume-from-checkpoint")
     if config["scenario"] == "single_persona":
-        if context_cap is None or not sft_view or not admission_report:
-            parser.error("single_persona formal SFT requires an explicitly admitted context/view contract")
-        candidate = candidate_for_cap(context_cap)
-        if candidate.get("full_corpus"):
-            parser.error("formal SFT 32K requires an explicit original full-corpus admission contract; runtime view is not valid")
-        view = load_json(sft_view)
-        validate_view_payload(view, context_cap, candidate["view_sha256"])
-        report = load_json(admission_report)
-        phase_c = report.get("phase_c") if isinstance(report.get("phase_c"), dict) else {}
-        runtime = report.get("candidate_runtime") if isinstance(report.get("candidate_runtime"), dict) else {}
-        if (report.get("status"), report.get("dataset_sha256"), report.get("sanitizer_version"),
-                report.get("context_cap"), report.get("view_sha256"), report.get("selection_sha256"),
-                runtime.get("max_length"), phase_c.get("optimizer_step"),
-                phase_c.get("effective_batch"), phase_c.get("lora_changed")) != (
-                    "PASS", DATASET_SHA256, SANITIZER_VERSION, context_cap, candidate["view_sha256"],
-                    candidate["selection_sha256"], context_cap, 1, 32, True):
-            parser.error("formal SFT candidate has no matching PASS GPU admission report")
-        if Path(config["selection_manifest"]).resolve() != Path(sft_view).resolve():
-            parser.error("formal SFT selection_manifest must be the admitted SFT view")
-        config["sft"]["max_length"] = context_cap
-        config["sft_runtime_contract"] = {
-            "context_cap": context_cap, "view_sha256": candidate["view_sha256"],
-            "selection_sha256": candidate["selection_sha256"],
-            "formal_total_updates": candidate["formal_total_updates"],
-        }
+        from training.sft_formal_gate import validate_formal_32k
+        try:
+            config["sft_runtime_contract"] = validate_formal_32k(
+                config, context_cap, sft_view, admission_report)
+        except (ValueError, OSError, KeyError, TypeError) as exc:
+            parser.error(str(exc))
     spec = SFTConfigSpec(output_dir=Path(config["output_dir"]).resolve(), seed=config["seed"], **config["sft"])
     spec.validate()  # Refuse an accidental full-parameter job before importing/loading any model.
     return config, spec, resume
@@ -94,11 +72,23 @@ def parse_config(argv=None):
 
 def main(argv=None) -> int:
     config, spec, resume = parse_config(argv)
+    if config["scenario"] == "single_persona":
+        from training.sft_formal_gate import validate_runtime_files
+        validate_runtime_files(config)
     allowed = set(load_task_ids(config["train_task_manifest"], scenario=config["scenario"], split="train"))
     examples = load_selected_examples(config["selection_manifest"], accepted_root=config["accepted_root"],
                                       scenario=config["scenario"])
     if any(example.task_id not in allowed for example in examples):
         raise ValueError("selected accepted artifact is not in this scenario's TRAIN split")
+    if config["scenario"] == "single_persona":
+        import json
+        frozen_path = Path(config["selection_manifest"]).parent / "train.jsonl"
+        with frozen_path.open() as handle:
+            frozen = [json.loads(line) for line in handle]
+        actual = [{"accepted_id": e.accepted_id, "task_id": e.task_id, "messages": e.messages}
+                  for e in examples]
+        if actual != frozen:
+            raise ValueError("formal projection differs from immutable frozen corpus")
     tokenizer_path = config["tokenizer_path"] or config["model_path"]
     inputs = {"selection_manifest_sha256": sha256_file(config["selection_manifest"]),
               "train_task_manifest_sha256": sha256_file(config["train_task_manifest"]),

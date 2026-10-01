@@ -20,6 +20,6 @@ sft:
   gradient_checkpointing: true
   save_steps: 100
   logging_steps: 10
-# Runtime cap/view is deliberately NOT selected here. Formal single_persona SFT
-# additionally requires --context-cap, --sft-view, and a matching GPU admission
-# PASS report. Approved candidates are 16384 primary and 12288 OOM-only fallback.
+# ORIGINAL_FULL_32K GPU admission PASS; formal training has not started.
+# Requires --context-cap 32768, the full frozen selection_manifest.json,
+# and --gpu-admission-report. Reduced views remain historical diagnostics.

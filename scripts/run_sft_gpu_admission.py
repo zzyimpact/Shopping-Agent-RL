@@ -29,13 +29,7 @@ from training.sft_diagnostics import (
     OperationRecorder, build_phase_a_metadata, decoder_training_gc_provenance,
     runtime_logits_metadata, runtime_model_provenance,
 )
-PINNED = {"torch": "2.8.0", "transformers": "4.57.6", "trl": "1.12.0",
-          "peft": "0.19.1", "accelerate": "1.15.0", "datasets": "4.8.5"}
-MODEL_METADATA_SHA256 = {
-    "config.json": "f7c4eadfbbf522470667b797a3c89be2524832d2d599797248dc304fff447c30",
-    "model.safetensors.index.json": "f9fdbcb91c23971c13ec5d5f2573d2349e8f61f2f049371ec699281748fdb1bc",
-    "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
-}
+from training.sft_runtime_contract import PINNED, MODEL_METADATA_SHA256
 
 
 def validate_dependency_version(package: str, actual: str, expected: str) -> None:

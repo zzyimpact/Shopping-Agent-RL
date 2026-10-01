@@ -148,6 +148,12 @@ def test_original_selection_validates_against_full_32k_contract():
                 "b5a98c22ba2448e1917e8a391fd695c3", "855105325191", 29741, 2496)
 
 
+def test_full_32k_runner_uses_original_selection_filename():
+    source = (ROOT / "scripts/run_sft_gpu_admission.py").read_text()
+    assert 'single_persona_sft_gpu_admission_selection.json' in source
+    assert 'single_persona_sft_gpu_admission_selection_{label}.json' in source
+
+
 def test_no_gpu_fails_fast():
     class Cuda:
         device_count = staticmethod(lambda: 0)

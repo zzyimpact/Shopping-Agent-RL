@@ -225,8 +225,10 @@ def main(argv=None) -> int:
     candidate = candidate_for_cap(args.context_cap)
     label = candidate["label"]
     args.view = args.view or str(ROOT / "configs/sft_views" / f"single_persona_budgeted_v1_{label}.json")
-    args.selection = args.selection or str(ROOT / "configs/admission" /
-                                           f"single_persona_sft_gpu_admission_selection_{label}.json")
+    default_selection = ("single_persona_sft_gpu_admission_selection.json"
+                         if candidate.get("full_corpus")
+                         else f"single_persona_sft_gpu_admission_selection_{label}.json")
+    args.selection = args.selection or str(ROOT / "configs/admission" / default_selection)
     args.output_dir = args.output_dir or str(RUNTIME_RUNS /
                                              f"sft-gpu-admission-single-persona-{label}-v1")
     dataset, view_path, selection, output = map(

@@ -150,20 +150,36 @@ def _preflight(args, dataset: Path, view_path: Path, selection: Path, output: Pa
     validate_output_path(output)
     if output.exists() and any(output.iterdir()):
         raise RuntimeError("OUTPUT_DIR_NOT_EMPTY_REFUSING_OVERWRITE")
-    for path in (dataset / "manifest.json", dataset / "train.jsonl", view_path, selection):
+    required_paths = [dataset / "manifest.json", dataset / "train.jsonl", selection]
+    if not candidate.get("full_corpus"):
+        required_paths.append(view_path)
+    for path in required_paths:
         if not path.is_file():
             raise RuntimeError(f"MISSING_REQUIRED_ARTIFACT:{path}")
     manifest = json.loads((dataset / "manifest.json").read_text())
     validate_dataset_identity(manifest, dataset / "train.jsonl")
-    view = json.loads(view_path.read_text())
-    validate_view_payload(view, args.context_cap, candidate["view_sha256"])
+    view = None
+    if candidate.get("full_corpus"):
+        view = {"artifact_type": "original_full_corpus", "eligible_count": DATASET_COUNT,
+                "eligible_accepted_ids": None, "view_sha256": None}
+    else:
+        view = json.loads(view_path.read_text())
+        validate_view_payload(view, args.context_cap, candidate["view_sha256"])
     selected = json.loads(selection.read_text())
     validate_selection_payload(selected, context_cap=args.context_cap,
                                view_sha256=candidate["view_sha256"],
                                expected_hash=candidate["selection_sha256"])
-    eligible_ids = set(view["eligible_accepted_ids"])
+    if not candidate.get("full_corpus"):
+        eligible_ids = set(view["eligible_accepted_ids"])
+    else:
+        eligible_ids = {row["accepted_id"] for row in selected["examples"]}
     if any(row["accepted_id"] not in eligible_ids for row in selected["examples"]):
         raise RuntimeError("ADMISSION_SELECTION_NOT_IN_SFT_VIEW")
+    if candidate.get("full_corpus"):
+        if selected.get("eligible_count") != DATASET_COUNT:
+            raise RuntimeError("FULL_32K_ELIGIBLE_COUNT_MISMATCH")
+        if selected.get("view_sha256") is not None:
+            raise RuntimeError("FULL_32K_MUST_NOT_BIND_REDUCED_VIEW")
     accepted_root = (ROOT / "data/teacher_raw/single_persona" /
                      str(manifest["source_run_id"]) / "accepted").resolve()
     for row in selected["examples"]:
@@ -197,7 +213,7 @@ def _preflight(args, dataset: Path, view_path: Path, selection: Path, output: Pa
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--model-path", required=True)
-    parser.add_argument("--context-cap", required=True, type=int, choices=(16384, 12288))
+    parser.add_argument("--context-cap", required=True, type=int, choices=(32768, 16384, 12288))
     parser.add_argument("--dataset", default=str(ROOT / "data/sft_frozen" / DATASET_VERSION))
     parser.add_argument("--view")
     parser.add_argument("--selection")

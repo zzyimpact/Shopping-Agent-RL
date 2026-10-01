@@ -61,6 +61,20 @@ def test_view_and_selection_contracts(cap, count, excluded, max_tokens, phase_a,
     assert all(row["model_input_tokens"] > cap for row in view["excluded_examples"])
 
 
+def test_original_full_32k_contract_is_explicit_and_derived():
+    candidate = candidate_for_cap(32768)
+    assert candidate["full_corpus"] is True
+    assert candidate["view_sha256"] is None
+    assert candidate["selection_sha256"] == EXPECTED_OLD_SELECTION_HASH
+    assert (candidate["eligible_count"], candidate["excluded_count"],
+            candidate["max_model_input_tokens"], candidate["phase_a_accepted_id"],
+            candidate["phase_a_task_id"], candidate["phase_a_supervised_tokens"]) == (
+                2659, 0, 29430, "b5a98c22ba2448e1917e8a391fd695c3", "855105325191", 2496)
+    assert candidate["formal_total_updates"] == formal_total_updates(2659, 32, 4) == 336
+    with pytest.raises(ValueError, match="FULL_32K"):
+        validate_view_payload({}, 32768)
+
+
 def test_view_and_selection_hashes_are_canonical_and_separate():
     identities = []
     for cap in (16384, 12288):
@@ -100,7 +114,9 @@ def test_selection_algorithm_uses_model_input_tokens_and_is_order_independent():
 def test_update_horizon_derived_from_current_contract():
     assert formal_total_updates(2643, 32, 4) == 332
     assert formal_total_updates(2629, 32, 4) == 332
-    assert all(candidate_for_cap(cap)["formal_total_updates"] == 332 for cap in APPROVED_CANDIDATES)
+    assert candidate_for_cap(16384)["formal_total_updates"] == 332
+    assert candidate_for_cap(12288)["formal_total_updates"] == 332
+    assert candidate_for_cap(32768)["formal_total_updates"] == formal_total_updates(2659, 32, 4) == 336
 
 
 def test_mismatched_cap_view_and_selection_fail_closed():
@@ -113,6 +129,23 @@ def test_mismatched_cap_view_and_selection_fail_closed():
                                  candidate12["selection_sha256"])
     with pytest.raises(ValueError, match="UNAPPROVED_CONTEXT_CAP"):
         candidate_for_cap(8192)
+
+
+def test_32k_reduced_view_mismatch_fails_closed():
+    view16, selection16 = artifacts(16384)
+    with pytest.raises(ValueError, match="FULL_32K"):
+        validate_view_payload(view16, 32768)
+    with pytest.raises(ValueError):
+        validate_bound_selection(selection16, 32768, "wrong", EXPECTED_OLD_SELECTION_HASH)
+
+
+def test_original_selection_validates_against_full_32k_contract():
+    selection = json.loads(OLD_SELECTION.read_text())
+    validated = validate_bound_selection(selection, 32768, None, EXPECTED_OLD_SELECTION_HASH)
+    longest = next(row for row in validated["examples"] if "longest" in row["selection_roles"])
+    assert (longest["accepted_id"], longest["task_id"], longest["total_tokens"],
+            longest["supervised_tokens"]) == (
+                "b5a98c22ba2448e1917e8a391fd695c3", "855105325191", 29741, 2496)
 
 
 def test_no_gpu_fails_fast():

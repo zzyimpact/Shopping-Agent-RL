@@ -38,7 +38,7 @@ def parse_config(argv=None):
     parser.add_argument("--max-length", type=int)
     parser.add_argument("--seed", type=int)
     parser.add_argument("--resume-from-checkpoint")
-    parser.add_argument("--context-cap", type=int, choices=(16384, 12288))
+    parser.add_argument("--context-cap", type=int, choices=(32768, 16384, 12288))
     parser.add_argument("--sft-view")
     parser.add_argument("--gpu-admission-report")
     args = vars(parser.parse_args(argv))
@@ -65,6 +65,8 @@ def parse_config(argv=None):
         if context_cap is None or not sft_view or not admission_report:
             parser.error("single_persona formal SFT requires an explicitly admitted context/view contract")
         candidate = candidate_for_cap(context_cap)
+        if candidate.get("full_corpus"):
+            parser.error("formal SFT 32K requires an explicit original full-corpus admission contract; runtime view is not valid")
         view = load_json(sft_view)
         validate_view_payload(view, context_cap, candidate["view_sha256"])
         report = load_json(admission_report)

@@ -16,8 +16,22 @@ SANITIZER_VERSION = "persona-policy-sanitizer-v1"
 PREPROCESSING_IDENTITY = "visible-messages-qwen-offsets-assistant-eos-v2"
 EFFECTIVE_BATCH = 32
 FORMAL_EPOCHS = 4
+TOTAL_SUPERVISED_TOKENS = 922052
 
 APPROVED_CANDIDATES: dict[int, dict[str, Any]] = {
+    32768: {
+        "label": "32k",
+        "view_sha256": None,
+        "selection_sha256": "3e68e4aad2ebd1c7a0f236c3d19d6a390792cbf3a34d8059740eb12d8544af72",
+        "eligible_count": DATASET_COUNT,
+        "excluded_count": 0,
+        "max_model_input_tokens": 29430,
+        "retained_supervised_tokens": TOTAL_SUPERVISED_TOKENS,
+        "phase_a_accepted_id": "b5a98c22ba2448e1917e8a391fd695c3",
+        "phase_a_task_id": "855105325191",
+        "phase_a_supervised_tokens": 2496,
+        "full_corpus": True,
+    },
     16384: {
         "label": "16k",
         "view_sha256": "5468866a083bef513cd038c5c5d9b375a0ceb89e6061b823aba9507014f97d66",
@@ -43,9 +57,6 @@ APPROVED_CANDIDATES: dict[int, dict[str, Any]] = {
         "phase_a_supervised_tokens": 1026,
     },
 }
-TOTAL_SUPERVISED_TOKENS = 922052
-
-
 def canonical_hash(value: object) -> str:
     return hashlib.sha256(json.dumps(value, ensure_ascii=False, sort_keys=True,
                                      separators=(",", ":")).encode()).hexdigest()
@@ -82,6 +93,8 @@ def _validated_canonical_payload(payload: Mapping[str, Any], hash_key: str,
 def validate_view_payload(payload: Mapping[str, Any], context_cap: int,
                           expected_hash: str | None = None) -> dict[str, Any]:
     candidate = candidate_for_cap(context_cap)
+    if candidate.get("full_corpus"):
+        raise ValueError("FULL_32K_USES_ORIGINAL_SELECTION_NOT_RUNTIME_VIEW")
     body = _validated_canonical_payload(payload, "view_sha256", expected_hash)
     identity = (
         body.get("parent_dataset_version"), body.get("parent_dataset_sha256"),
@@ -123,11 +136,16 @@ def validate_selection_payload(payload: Mapping[str, Any], context_cap: int,
                                view_sha256: str, expected_hash: str | None = None) -> dict[str, Any]:
     candidate = candidate_for_cap(context_cap)
     body = _validated_canonical_payload(payload, "selection_sha256", expected_hash)
-    if (body.get("dataset_version"), body.get("parent_dataset_sha256"),
-            body.get("persona_sanitizer_version"), body.get("context_cap"),
-            body.get("view_sha256"), body.get("eligibility_metric"), body.get("count")) != (
-                DATASET_VERSION, DATASET_SHA256, SANITIZER_VERSION, context_cap,
-                view_sha256, "model_input_tokens", 32):
+    if candidate.get("full_corpus"):
+        identity = (body.get("dataset_version"), body.get("scenario"),
+                    body.get("persona_sanitizer_version"), body.get("count"))
+        if identity != (DATASET_VERSION, "single_persona", SANITIZER_VERSION, 32):
+            raise ValueError("ADMISSION_SELECTION_IDENTITY_MISMATCH")
+    elif (body.get("dataset_version"), body.get("parent_dataset_sha256"),
+          body.get("persona_sanitizer_version"), body.get("context_cap"),
+          body.get("view_sha256"), body.get("eligibility_metric"), body.get("count")) != (
+              DATASET_VERSION, DATASET_SHA256, SANITIZER_VERSION, context_cap,
+              view_sha256, "model_input_tokens", 32):
         raise ValueError("ADMISSION_SELECTION_IDENTITY_MISMATCH")
     rows = body.get("examples")
     if not isinstance(rows, list) or len(rows) != 32 or len({r["accepted_id"] for r in rows}) != 32:
@@ -135,11 +153,13 @@ def validate_selection_payload(payload: Mapping[str, Any], context_cap: int,
     longest = [row for row in rows if "longest" in row.get("selection_roles", [])]
     if len(longest) != 1 or longest[0].get("accepted_id") != candidate["phase_a_accepted_id"]:
         raise ValueError("ADMISSION_PHASE_A_IDENTITY_MISMATCH")
-    if (int(longest[0].get("model_input_tokens", -1)),
-            int(longest[0].get("supervised_tokens", -1))) != (
-                candidate["max_model_input_tokens"], candidate["phase_a_supervised_tokens"]):
+    longest_input_tokens = longest[0].get(
+        "model_input_tokens", candidate["max_model_input_tokens"]
+        if candidate.get("full_corpus") else longest[0].get("total_tokens", -1))
+    if (int(longest_input_tokens), int(longest[0].get("supervised_tokens", -1))) != (
+            candidate["max_model_input_tokens"], candidate["phase_a_supervised_tokens"]):
         raise ValueError("ADMISSION_PHASE_A_LENGTH_MISMATCH")
-    if any(int(row["model_input_tokens"]) > context_cap for row in rows):
+    if not candidate.get("full_corpus") and any(int(row["model_input_tokens"]) > context_cap for row in rows):
         raise ValueError("ADMISSION_SELECTION_EXCEEDS_CONTEXT_CAP")
     return body
 

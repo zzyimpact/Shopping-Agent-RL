@@ -153,6 +153,26 @@ def test_lifecycle_rejects_missing_pidfd_before_start(monkeypatch):
         eval_env.require_pidfd()
 
 
+def test_start_clears_pidfile_for_exited_process(tmp_path, monkeypatch):
+    from scripts import eval_env
+    path = tmp_path / "pid"
+    path.write_text(json.dumps({"pid": 999999999, "starttime": "1", "argv": eval_env.service_command()}))
+    monkeypatch.setattr(eval_env, "PIDFILE", path)
+    assert eval_env.clear_stale_pidfile() is True
+    assert not path.exists()
+    assert eval_env.clear_stale_pidfile() is False
+
+
+def test_start_does_not_clear_live_pidfile(tmp_path, monkeypatch):
+    from scripts import eval_env
+    path = tmp_path / "pid"
+    path.write_text(json.dumps({"pid": 42, "starttime": "1", "argv": eval_env.service_command()}))
+    monkeypatch.setattr(eval_env, "PIDFILE", path)
+    monkeypatch.setattr(eval_env, "_process_exists", lambda pid: True)
+    assert eval_env.clear_stale_pidfile() is False
+    assert path.exists()
+
+
 def test_fixed128_adapter_is_allowed_but_identity_and_formal_gate_remain(monkeypatch):
     from scripts import eval_policy
     monkeypatch.setitem(eval_policy.FIXED_IDS_HASH, "single_persona", "frozen")

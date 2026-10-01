@@ -71,12 +71,34 @@ def owned_identity():
     return saved
 
 
+def clear_stale_pidfile() -> bool:
+    """Remove a pidfile only when its recorded process no longer exists."""
+    if not PIDFILE.exists():
+        return False
+    saved = json.loads(PIDFILE.read_text())
+    pid = saved.get("pid")
+    if not isinstance(pid, int) or _process_exists(pid):
+        return False
+    PIDFILE.unlink()
+    print(f"Removed stale TEST service pidfile for exited PID {pid}")
+    return True
+
+
+def _process_exists(pid: int) -> bool:
+    return Path(f"/proc/{pid}").exists()
+
+
 def start():
     if PIDFILE.exists():
-        owned_identity()
-        print(json.dumps(health()))
-        print("Already running; no restart")
-        return
+        try:
+            owned_identity()
+        except FileNotFoundError:
+            if not clear_stale_pidfile():
+                raise RuntimeError("owned TEST service pid disappeared during identity check")
+        else:
+            print(json.dumps(health()))
+            print("Already running; no restart")
+            return
     with socket.socket() as probe:
         probe.bind(("127.0.0.1", 5200))  # Fail on occupied port; never replace its owner.
     LOGFILE.parent.mkdir(parents=True, exist_ok=True)

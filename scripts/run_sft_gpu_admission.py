@@ -26,7 +26,8 @@ from training.sft_runtime_contract import (
     validate_view_payload,
 )
 from training.sft_diagnostics import (
-    OperationRecorder, build_phase_a_metadata, runtime_logits_metadata, runtime_model_provenance,
+    OperationRecorder, build_phase_a_metadata, decoder_training_gc_provenance,
+    runtime_logits_metadata, runtime_model_provenance,
 )
 PINNED = {"torch": "2.8.0", "transformers": "4.57.6", "trl": "1.12.0",
           "peft": "0.19.1", "accelerate": "1.15.0", "datasets": "4.8.5"}
@@ -302,6 +303,9 @@ def main(argv=None) -> int:
         model = trainer.model
         model.gradient_checkpointing_enable()
         model.enable_input_require_grads()
+        report["training_state_before_explicit_train"] = decoder_training_gc_provenance(model)
+        model.train()
+        report["training_state_after_explicit_train"] = decoder_training_gc_provenance(model)
         report["runtime_model_provenance"] = runtime_model_provenance(
             model, torch, requested_dtype="torch.bfloat16",
             requested_attention_backend=SFT_ATTENTION_BACKEND, requested_lora=requested_lora)

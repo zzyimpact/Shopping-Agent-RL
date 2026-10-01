@@ -256,3 +256,30 @@ def runtime_model_provenance(model: Any, torch_module: Any, *, requested_dtype: 
             sdp[name] = {"diagnostic_error": f"{type(exc).__name__}: {exc}"}
     provenance["sdp_backend_flags"] = sdp
     return provenance
+
+
+def decoder_training_gc_provenance(model: Any) -> dict[str, Any]:
+    """Inspect the actual PEFT forward object and its Qwen decoder layers."""
+    base = model.get_base_model() if hasattr(model, "get_base_model") else model
+    decoder = getattr(base, "model", None)
+    layers = list(getattr(decoder, "layers", ())) if decoder is not None else []
+    return {
+        "forward_object_type": f"{type(model).__module__}.{type(model).__name__}",
+        "forward_object_identity": f"{type(model).__qualname__}@{id(model)}",
+        "forward_object_training": bool(getattr(model, "training", False)),
+        "trainer_model_training": bool(getattr(model, "training", False)),
+        "peft_wrapper_present": hasattr(model, "get_base_model"),
+        "base_model_type": f"{type(base).__module__}.{type(base).__name__}",
+        "base_model_training": bool(getattr(base, "training", False)),
+        "decoder_layer_count": len(layers),
+        "decoder_layer0_training": bool(layers[0].training) if layers else None,
+        "decoder_last_training": bool(layers[-1].training) if layers else None,
+        "all_decoder_layers_training_unique_values": sorted({bool(layer.training) for layer in layers}),
+        "decoder_layer0_gradient_checkpointing": (bool(getattr(layers[0], "gradient_checkpointing", False))
+                                                  if layers else None),
+        "decoder_last_gradient_checkpointing": (bool(getattr(layers[-1], "gradient_checkpointing", False))
+                                                if layers else None),
+        "all_decoder_layers_gc_unique_values": sorted(
+            {bool(getattr(layer, "gradient_checkpointing", False)) for layer in layers}),
+        "model_config_use_cache": getattr(getattr(model, "config", None), "use_cache", None),
+    }

@@ -9,6 +9,7 @@ from scripts.prepare_sft_gpu_admission import _write_immutable, select
 from training.sft import SFT_ATTENTION_BACKEND
 from training.sft_diagnostics import (
     OperationRecorder, build_phase_a_metadata, capture_exception_diagnostics, cuda_memory_snapshot,
+    decoder_training_gc_provenance,
     runtime_logits_metadata, runtime_model_provenance, theoretical_logits_metadata,
 )
 from training.sft_runtime_contract import (
@@ -387,6 +388,32 @@ def test_runtime_attention_requested_and_config_fields_are_distinct():
     assert value["actual_sdpa_kernel_proven"] is False
 
 
+def test_decoder_training_gc_provenance_tracks_actual_forward_object():
+    class Layer:
+        gradient_checkpointing = True
+        training = False
+    class Decoder:
+        layers = [Layer(), Layer()]
+    class Base:
+        model = Decoder()
+        training = False
+    class Peft:
+        training = False
+        config = type("Config", (), {"use_cache": False})()
+        def get_base_model(self): return Base()
+    before = decoder_training_gc_provenance(Peft())
+    assert before["forward_object_training"] is False
+    assert before["decoder_layer0_training"] is False
+    assert before["decoder_last_gradient_checkpointing"] is True
+    Peft.training = True
+    Base.training = True
+    for layer in Decoder.layers: layer.training = True
+    after = decoder_training_gc_provenance(Peft())
+    assert after["forward_object_training"] is True
+    assert after["all_decoder_layers_training_unique_values"] == [True]
+    assert after["all_decoder_layers_gc_unique_values"] == [True]
+
+
 def test_instrumentation_keeps_contracts_and_forbidden_optimizations_absent():
     for cap, view_hash, selection_hash in (
         (16384, "5468866a083bef513cd038c5c5d9b375a0ceb89e6061b823aba9507014f97d66",
@@ -429,3 +456,6 @@ def test_required_markers_and_diagnostic_only_stop_are_wired_before_optimizer():
     assert stop < optimizer
     shell = (ROOT / "scripts/run_sft_gpu_admission.sh").read_text()
     assert "DIAGNOSTIC_MODE_REQUIRES_12K" in shell
+    train_call = source.index("model.train()")
+    forward_call = source.index("outputs = model(**batch)")
+    assert train_call < forward_call

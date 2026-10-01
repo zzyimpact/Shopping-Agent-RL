@@ -207,6 +207,7 @@ def test_checkpoint_output_path_and_shell_identity_are_safe():
     assert "UNAPPROVED_CONTEXT_CAP" in shell
     assert "single-persona-${LABEL}-v1" in shell
     assert "OUTPUT_DIR_ALREADY_EXISTS_REFUSING_OVERWRITE" in shell
+    assert 'prior.get("status") != "FAIL"' in (ROOT / "scripts/run_sft_gpu_admission.py").read_text()
 
 
 def test_success_report_schema_requires_bound_contract_and_real_update():

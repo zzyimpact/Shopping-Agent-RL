@@ -149,7 +149,10 @@ def _preflight(args, dataset: Path, view_path: Path, selection: Path, output: Pa
     candidate = candidate_for_cap(args.context_cap)
     validate_output_path(output)
     if output.exists() and any(output.iterdir()):
-        raise RuntimeError("OUTPUT_DIR_NOT_EMPTY_REFUSING_OVERWRITE")
+        report_path = output / "sft_gpu_admission.json"
+        prior = json.loads(report_path.read_text()) if report_path.is_file() else {}
+        if prior.get("status") != "FAIL":
+            raise RuntimeError("OUTPUT_DIR_NOT_EMPTY_REFUSING_OVERWRITE")
     required_paths = [dataset / "manifest.json", dataset / "train.jsonl", selection]
     if not candidate.get("full_corpus"):
         required_paths.append(view_path)

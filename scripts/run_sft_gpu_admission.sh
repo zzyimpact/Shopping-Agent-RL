@@ -20,10 +20,14 @@ LOG_DIR="${LOG_DIR:-$ROOT/logs}"
 mkdir -p "$LOG_DIR"
 LOG="$LOG_DIR/$RUN_ID.log"
 if [[ -e "$OUT_DIR" ]]; then
-  echo "SFT_GPU_ADMISSION: FAIL"
-  echo "FAILURE_PHASE: preflight"
-  echo "FAILURE_REASON: OUTPUT_DIR_ALREADY_EXISTS_REFUSING_OVERWRITE"
-  exit 2
+  REPORT="$OUT_DIR/sft_gpu_admission.json"
+  if [[ ! -f "$REPORT" ]] || ! grep -Eq '"status": "FAIL"' "$REPORT"; then
+    echo "SFT_GPU_ADMISSION: FAIL"
+    echo "FAILURE_PHASE: preflight"
+    echo "FAILURE_REASON: OUTPUT_DIR_ALREADY_EXISTS_REFUSING_OVERWRITE"
+    exit 2
+  fi
+  echo "SFT_GPU_ADMISSION_RETRYING_PRIOR_FAILURE: $OUT_DIR"
 fi
 cd "$ROOT"
 set +e

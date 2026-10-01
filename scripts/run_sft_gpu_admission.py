@@ -255,7 +255,9 @@ def main(argv=None) -> int:
             pass
         print(f"SFT_GPU_ADMISSION: FAIL\nFAILURE_PHASE: preflight\nFAILURE_REASON: {exc}")
         return 2
-    output.mkdir(parents=True)
+    # A retry may reuse a directory containing only a prior FAIL report. The
+    # shell preflight has already rejected PASS/running/unknown directories.
+    output.mkdir(parents=True, exist_ok=True)
     print("SFT_GPU_ADMISSION_PREFLIGHT: PASS", flush=True)
     report = {"status": "running", "dataset_version": DATASET_VERSION,
               "dataset_sha256": DATASET_SHA256, "context_cap": args.context_cap,

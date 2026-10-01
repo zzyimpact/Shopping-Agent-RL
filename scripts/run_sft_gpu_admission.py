@@ -298,6 +298,12 @@ def main(argv=None) -> int:
                                                    max_length=args.context_cap)
             rows.append({"accepted_id": accepted_id, **encoded})
         unique = {row["accepted_id"]: row for row in rows}
+        longest = unique[candidate["phase_a_accepted_id"]]
+        if (len(longest["input_ids"]), sum(x != -100 for x in longest["labels"]),
+                str(by_id[candidate["phase_a_accepted_id"]]["task_id"])) != (
+                candidate["max_model_input_tokens"], candidate["phase_a_supervised_tokens"],
+                candidate["phase_a_task_id"]):
+            raise RuntimeError("ADMISSION_PHASE_A_RUNTIME_IDENTITY_MISMATCH")
         requested_lora = {
             "r": 8, "lora_alpha": 16, "lora_dropout": 0.0,
             "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj"],
@@ -395,7 +401,7 @@ def main(argv=None) -> int:
             if phase == "A":
                 recorder.marker("PHASE_A_GRAD_CHECK_DONE", completed=True)
             item = {"phase": phase, "accepted_id": accepted_id,
-                    "rendered_tokens": int(by_id[accepted_id]["rendered_tokens"]),
+                    "rendered_tokens": int(by_id[accepted_id].get("rendered_tokens", by_id[accepted_id].get("total_tokens"))),
                     "model_input_tokens": len(row["input_ids"]),
                     "supervised_tokens": int(sum(x != -100 for x in row["labels"])),
                     "loss": float(loss.detach().cpu()), "grad_finite": finite_grad,
@@ -448,7 +454,7 @@ def main(argv=None) -> int:
             if not torch.isfinite(loss): raise RuntimeError("NONFINITE_LOSS")
             micro_losses.append(float(loss.detach().cpu()))
             (loss / 32).backward()
-            total_tokens += int(by_id[row["accepted_id"]]["rendered_tokens"])
+            total_tokens += int(by_id[row["accepted_id"]].get("rendered_tokens", by_id[row["accepted_id"]].get("total_tokens")))
             model_input_tokens += len(row["input_ids"])
             total_supervised += sum(x != -100 for x in row["labels"])
         grads = [p.grad for p in model.parameters() if p.grad is not None]

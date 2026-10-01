@@ -173,6 +173,9 @@ def build_phase_a_metadata(*, accepted_id: str, selection_row: Mapping[str, Any]
     formal_work = source_record.get("formal_work", {})
     model_input_tokens = len(input_ids)
     vocab_size = int(model_config.vocab_size)
+    rendered_tokens = selection_row.get("rendered_tokens", selection_row.get("total_tokens"))
+    if rendered_tokens is None:
+        raise KeyError("rendered_tokens")
     return {
         "status": "RUNNING",
         "accepted_id": accepted_id,
@@ -181,10 +184,11 @@ def build_phase_a_metadata(*, accepted_id: str, selection_row: Mapping[str, Any]
         "view_sha256": view_sha256,
         "selection_sha256": selection_sha256,
         "model_input_tokens": model_input_tokens,
-        "total_tokens": int(selection_row["rendered_tokens"]),
-        "rendered_tokens": int(selection_row["rendered_tokens"]),
+        "total_tokens": int(rendered_tokens),
+        "rendered_tokens": int(rendered_tokens),
         "supervised_tokens": sum(label != -100 for label in labels),
-        "action_steps": int(selection_row["action_steps"]),
+        "action_steps": (int(selection_row["action_steps"]) if "action_steps" in selection_row
+                         else len(source_record["actions"])),
         "teacher_model": teacher.get("model"),
         "reasoning_effort": teacher.get("reasoning_effort"),
         "source": formal_work.get("source"),

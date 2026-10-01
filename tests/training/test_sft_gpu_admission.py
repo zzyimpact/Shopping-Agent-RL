@@ -149,10 +149,40 @@ def test_original_selection_validates_against_full_32k_contract():
     assert "eligible_count" not in selection
 
 
+def test_phase_metadata_accepts_original_total_tokens_field():
+    value = build_phase_a_metadata(
+        accepted_id="a", selection_row={"task_id": "t", "total_tokens": 14,
+                                         "supervised_tokens": 3, "action_steps": 1},
+        source_record={}, input_ids=list(range(10)), labels=[-100] * 7 + [1, 2, 3],
+        context_cap=32768, view_sha256=None, selection_sha256="s",
+        model_config=type("Config", (), {"vocab_size": 100, "hidden_size": 8,
+                                          "num_hidden_layers": 2, "num_attention_heads": 2,
+                                          "num_key_value_heads": 2})())
+    assert value["total_tokens"] == value["rendered_tokens"] == 14
+
+
 def test_full_32k_runner_uses_original_selection_filename():
     source = (ROOT / "scripts/run_sft_gpu_admission.py").read_text()
     assert 'single_persona_sft_gpu_admission_selection.json' in source
     assert 'single_persona_sft_gpu_admission_selection_{label}.json' in source
+
+
+def test_original_selection_rows_work_with_metadata_without_mutation():
+    from types import SimpleNamespace
+    selection = json.loads(OLD_SELECTION.read_text())
+    before = canonical_hash(selection)
+    config = SimpleNamespace(vocab_size=100, hidden_size=8, num_hidden_layers=2,
+                             num_attention_heads=2, num_key_value_heads=2)
+    for row in selection["examples"]:
+        assert "action_steps" not in row and "rendered_tokens" not in row
+        metadata = build_phase_a_metadata(
+            accepted_id=row["accepted_id"], selection_row=row,
+            source_record={"actions": ["a", "b"]}, input_ids=[1, 2], labels=[-100, 2],
+            context_cap=32768, view_sha256=None, selection_sha256=EXPECTED_OLD_SELECTION_HASH,
+            model_config=config)
+        assert metadata["rendered_tokens"] == row["total_tokens"]
+        assert metadata["action_steps"] == 2
+    assert canonical_hash(selection) == before
 
 
 def test_no_gpu_fails_fast():

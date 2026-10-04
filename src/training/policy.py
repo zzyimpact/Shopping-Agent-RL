@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from copy import deepcopy
+from contextlib import nullcontext
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
@@ -232,7 +233,9 @@ class QwenPolicy:
         import torch
         from transformers import GenerationConfig as HFGenerationConfig
 
-        ids = torch.tensor([list(input_ids)], dtype=torch.long, device=self._device())
+        perf = getattr(self, "performance", None)
+        with perf.scope("input_tensor_to_device") if perf else nullcontext():
+            ids = torch.tensor([list(input_ids)], dtype=torch.long, device=self._device())
         # A fresh config + use_model_defaults=False avoids HF replacing explicit
         # global defaults (temperature/top_p=1) with Qwen artifact settings.
         generation = HFGenerationConfig(
@@ -243,20 +246,27 @@ class QwenPolicy:
             return_dict_in_generate=True, output_scores=True,
         )
         with torch.inference_mode():
-            output = self.model.generate(input_ids=ids, attention_mask=torch.ones_like(ids),
-                                         generation_config=generation, use_model_defaults=False)
-            generated = output.sequences[0, len(input_ids):].tolist()
+            with perf.scope("model_generate") if perf else nullcontext():
+                output = self.model.generate(input_ids=ids, attention_mask=torch.ones_like(ids),
+                                             generation_config=generation, use_model_defaults=False)
+            with perf.scope("generated_ids_to_host", gpu=False) if perf else nullcontext():
+                generated = output.sequences[0, len(input_ids):].tolist()
             # Includes temperature/top-p processing and the sampled EOS. No text round-trip.
-            scores = self.model.compute_transition_scores(
-                output.sequences, output.scores, normalize_logits=True,
-            )[0].float().cpu().tolist()
+            with perf.scope("transition_scores") if perf else nullcontext():
+                scores = self.model.compute_transition_scores(
+                    output.sequences, output.scores, normalize_logits=True,
+                )[0].float()
+            with perf.scope("transition_scores_to_host", gpu=False) if perf else nullcontext():
+                scores = scores.cpu().tolist()
         self.last_usage = {"input_tokens": len(input_ids), "generated_tokens": len(generated)}
         eos_ids = self.tokenizer.eos_token_id
         eos_ids = eos_ids if isinstance(eos_ids, list) else [eos_ids]
         ended_with_eos = bool(generated and generated[-1] in eos_ids)
         effective = min(sampling.max_new_tokens, remaining)
+        with perf.scope("tokenizer_decode", gpu=False) if perf else nullcontext():
+            text = self.tokenizer.decode(generated, skip_special_tokens=True).strip()
         return PolicySample(
-            self.tokenizer.decode(generated, skip_special_tokens=True).strip(),
+            text,
             generated, scores,
             context_window_cap=(effective < sampling.max_new_tokens
                                  and len(generated) >= effective

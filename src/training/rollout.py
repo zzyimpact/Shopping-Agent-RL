@@ -75,10 +75,13 @@ class AgentRollout:
     def run(self, task_id: str, *, sampling: GenerationConfig | None = None) -> RolloutResult:
         started = time.monotonic()
         episode = RolloutResult(str(task_id), self.scenario)
+        profiling_enabled = getattr(self.policy, "performance", None) is not None
+        if profiling_enabled:
+            episode.profiling = {}
         if sampling is not None:
             if not sampling.do_sample:
                 raise ValueError("GRPO sampling must be stochastic")
-            episode.token_trace = TokenTrace()
+            episode.token_trace = TokenTrace(profiling_enabled=profiling_enabled)
         episode.reward_metrics = {key: 0.0 for key in (*METRIC_KEYS, "r_alpha")}
         env = self.env_factory()
         session_id = None
@@ -104,6 +107,9 @@ class AgentRollout:
                     response = self.policy.generate(episode.messages)
                 else:
                     sample = episode.token_trace.sample_turn(self.policy, episode.messages, sampling)
+                    if profiling_enabled:
+                        episode.profiling["generation_wall_s"] = (
+                            episode.profiling.get("generation_wall_s", 0.0) + time.monotonic() - tick)
                     if sample is None:
                         episode.status = "context_limit"
                         break
@@ -166,7 +172,10 @@ class AgentRollout:
                     episode.invalid_action_count += 1
                     break
                 if payload.get("done") or payload.get("over"):
+                    reward_started = time.perf_counter() if profiling_enabled else None
                     episode.reward_metrics = metrics_from_environment(payload, alpha=self.reward_alpha)
+                    if reward_started is not None:
+                        episode.profiling["reward_postprocess_cpu_wall_s"] = time.perf_counter() - reward_started
                     episode.status = ("success" if episode.reward_metrics["r_succ"] == 1.0
                                       else "terminal_unsuccessful")
                     break
@@ -181,3 +190,15 @@ class AgentRollout:
             finally:
                 env.close()
                 episode.wall_time_s = time.monotonic() - started
+                if profiling_enabled and episode.token_trace is not None:
+                    episode.profiling.update(episode.token_trace.profiling_summary())
+                    episode.profiling["rollout_wall_s"] = episode.wall_time_s
+                    episode.profiling["environment_action_steps"] = episode.steps
+                    episode.profiling["environment_wait_s"] = episode.environment_wait_s
+                    episode.profiling.setdefault("reward_postprocess_cpu_wall_s", 0.0)
+                    # 包含 context-cap 和无剩余预算的尝试；不改历史字段。
+                    episode.profiling.setdefault("generation_wall_s", 0.0)
+                    episode.profiling["other_rollout_cpu_wall_s_calculated"] = (
+                        episode.wall_time_s - episode.environment_wait_s
+                        - episode.profiling["generation_wall_s"]
+                        - episode.profiling["reward_postprocess_cpu_wall_s"])

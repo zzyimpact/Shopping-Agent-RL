@@ -60,6 +60,8 @@ def parse_config(argv=None):
     reward = parser.add_mutually_exclusive_group()
     reward.add_argument("--reward", choices=("strict", "loose"))
     reward.add_argument("--alpha", type=float)
+    parser.add_argument("--performance-profiling", choices=("off", "wall", "cuda"),
+                        help="P0 性能观测，默认关闭；仅 single_persona")
     parser.add_argument("--resume-from-checkpoint")
     parser.add_argument("--scheduler-horizon", type=int,
                         help="admission-only linear scheduler horizon; formal training uses max_steps")
@@ -89,6 +91,8 @@ def parse_config(argv=None):
             parser.error(f"{key} required via CLI or config")
     if config["scenario"] not in {"single", "single_persona"} or not 0 <= config["reward_alpha"] <= 1:
         parser.error("invalid scenario or reward_alpha")
+    if config.get("performance_profiling", "off") != "off" and config["scenario"] != "single_persona":
+        parser.error("P0 instrumentation requires single_persona")
     spec = GRPOSpec(**config["grpo"])
     spec.validate(config["init"])
     sampling = GenerationConfig(**config["sampling"])

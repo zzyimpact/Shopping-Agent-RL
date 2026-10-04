@@ -13,6 +13,7 @@ import time
 from typing import Any
 
 from rewards.shopsim_reward import METRIC_KEYS
+from training.performance import PerformanceRecorder, PerformanceTrainerMixin
 from training.policy import GenerationConfig, QwenPolicy
 from training.rollout import AgentRollout
 from training.runtime import PROJECT_ROOT, append_metrics, load_config, sha256_file
@@ -163,6 +164,8 @@ def collect_online_batch(prompts, trainer, *, policy, env_factory, scenario: str
     metadata = trainer._shop_batch
     if metadata is None or len(prompts) != len(metadata):
         raise ValueError("rollout_func must run inside the metadata bridge")
+    if getattr(trainer, "_shop_perf", None) is not None:
+        policy.performance = trainer._shop_perf
     runner = AgentRollout(policy=policy, env_factory=env_factory, scenario=scenario,
                           reward_alpha=reward_alpha, max_action_steps=max_action_steps)
     # Inputs are ALREADY repeated by TRL's RepeatSampler. Exactly one fresh session per row.
@@ -172,6 +175,21 @@ def collect_online_batch(prompts, trainer, *, policy, env_factory, scenario: str
     trainer._shop_last_metrics = {"event": "rollout", "update_index": trainer.state.global_step,
                                   "task_ids": [row["task_id"] for row in metadata],
                                   "schedule_indices": [row["schedule_index"] for row in metadata], **metrics}
+    if getattr(trainer, "_shop_perf", None) is not None:
+        profiles = [ep.profiling for ep in episodes]
+        sampled = sum(p["sampled_policy_tokens"] for p in profiles)
+        total = sum(p["completion_tokens"] for p in profiles)
+        trainer._shop_last_metrics["performance"] = {
+            "performance_protocol_version": "grpo-p0-v1",
+            "trajectory_profiles": profiles,
+            "sampled_policy_positions": sampled,
+            "environment_positions": total - sampled,
+            "completion_positions": total,
+            "sampled_token_density": sampled / total if total else None,
+            "cumulative_prefix_tokens": sum(p["cumulative_prefix_tokens"] for p in profiles),
+            "final_trajectory_tokens": sum(p["final_trajectory_tokens"] for p in profiles),
+            "agent_turns": sum(p["agent_turns"] for p in profiles),
+        }
     return {
         "prompt_ids": [ep.token_trace.prompt_ids for ep in episodes],
         "completion_ids": [ep.token_trace.completion_ids for ep in episodes],
@@ -184,8 +202,8 @@ def collect_online_batch(prompts, trainer, *, policy, env_factory, scenario: str
 
 
 def shop_trainer_class(base_class):
-    """One private method override; no copied generation/loss/sampler implementation."""
-    class ShopGRPOTrainer(base_class):
+    """保留 metadata bridge；P0 包装不复制 generation/loss/sampler 实现。"""
+    class ShopGRPOTrainer(PerformanceTrainerMixin, base_class):
         def _generate_and_score_completions(self, inputs):
             with metadata_bridge(self, inputs, scenario=self.shop_scenario, group_size=self.num_generations):
                 # Parent merges extra reward fields into rows, so do not mutate the Dataset batch.
@@ -256,6 +274,13 @@ def build_grpo_trainer(*, model, tokenizer, dataset, config, env_factory, use_cp
     from peft import LoraConfig
     from transformers import TrainerCallback
 
+    mode = config.get("performance_profiling", "off")
+    if mode not in {"off", "wall", "cuda"}:
+        raise ValueError("invalid performance_profiling mode")
+    if mode != "off" and version("transformers") != "4.57.6":
+        raise RuntimeError("P0 callback boundaries require transformers==4.57.6")
+    if mode != "off" and config["scenario"] != "single_persona":
+        raise ValueError("P0 instrumentation is scoped to single_persona")
     spec = GRPOSpec(**config["grpo"])
     spec.validate(config["init"])
     sampling = GenerationConfig(**config["sampling"])
@@ -287,6 +312,10 @@ def build_grpo_trainer(*, model, tokenizer, dataset, config, env_factory, use_cp
                           lora_dropout=spec.lora_dropout, task_type="CAUSAL_LM")
 
     def rollout(prompts, trainer):
+        perf = trainer._shop_perf
+        if perf is not None:
+            perf.begin_memory("rollout")
+            rollout_timer = perf.start("rollout", gpu=False)
         # Always unwrap the CURRENT trainer policy, including after checkpoint restore/update.
         live_model = trainer.accelerator.unwrap_model(trainer.model_wrapped)
         was_training = live_model.training
@@ -296,6 +325,12 @@ def build_grpo_trainer(*, model, tokenizer, dataset, config, env_factory, use_cp
             result = collect_online_batch(prompts, trainer, policy=policy, env_factory=env_factory,
                                            scenario=config["scenario"], sampling=sampling, spec=spec,
                                            reward_alpha=config["reward_alpha"], max_action_steps=config["max_action_steps"])
+            if perf is not None:
+                perf.stop(rollout_timer)
+                perf.resolve_events()
+                perf.end_memory("rollout")
+                perf.begin_memory("update")
+                trainer._shop_last_metrics["performance"].update(perf.report())
             append_metrics(output / "metrics.jsonl", trainer._shop_last_metrics)
             return result
         finally:
@@ -334,6 +369,18 @@ def build_grpo_trainer(*, model, tokenizer, dataset, config, env_factory, use_cp
                     **({"resume_lora_sha256_before": value} if state.global_step > 0 else {}),
                 })
 
+            if trainer._shop_perf is not None:
+                trainer._shop_perf.reset()
+                trainer._shop_completion_shapes = []
+
+        def on_pre_optimizer_step(self, args, state, control, **kwargs):
+            if trainer._shop_perf is not None:
+                self.optimizer_timer = trainer._shop_perf.start("optimizer_step")
+
+        def on_optimizer_step(self, args, state, control, **kwargs):
+            if trainer._shop_perf is not None:
+                trainer._shop_perf.stop(self.optimizer_timer)
+
         def on_step_end(self, args, state, control, **kwargs):
             update_wall = max(0.0, time.monotonic() - self.started - trainer._shop_rollout_seconds)
             metrics = {
@@ -341,10 +388,41 @@ def build_grpo_trainer(*, model, tokenizer, dataset, config, env_factory, use_cp
                 "update_wall_s": update_wall,
                 "optimizer_update_wall_s": update_wall,
             }
+            perf = trainer._shop_perf
+            if perf is not None:
+                measured_step_wall = time.perf_counter() - perf.started
+                prior_sync = perf.sync_wait_s
+                perf.resolve_events()
+                perf.end_memory("update")
+                report = perf.report()
+                wall = perf.wall
+                report["step_cpu_wall_s"] = measured_step_wall
+                report["step_wall_with_final_sync_s"] = measured_step_wall + perf.sync_wait_s - prior_sync
+                report["completion_microbatch_shapes"] = trainer._shop_completion_shapes
+                report["padded_completion_positions_calculated"] = sum(
+                    b * n for b, n in trainer._shop_completion_shapes)
+                # 嵌套 scope 只扣一次；带符号残差保留，便于发现边界错误。
+                report["residual_cpu_wall_s_calculated"] = {
+                    "logprob_entropy_after_model": wall.get("forward_logprob_entropy", 0) - wall.get("model_forward", 0),
+                    "loss_and_metrics": wall.get("loss_inclusive", 0) - wall.get("forward_logprob_entropy", 0),
+                    "preparation_excluding_rollout": wall.get("prepare_inputs_inclusive", 0) - wall.get("rollout", 0),
+                    "trainer_other": measured_step_wall - sum(wall.get(k, 0) for k in (
+                        "prepare_inputs_inclusive", "loss_inclusive", "backward", "optimizer_step")),
+                }
+                if perf.elapsed:
+                    report["logprob_entropy_after_model_cuda_stream_s_calculated"] = (
+                        perf.elapsed.get("forward_logprob_entropy", 0) - perf.elapsed.get("model_forward", 0))
+                    report["loss_and_metrics_cuda_stream_s_calculated"] = (
+                        perf.elapsed.get("loss_inclusive", 0) - perf.elapsed.get("forward_logprob_entropy", 0))
+                metrics["performance"] = report
             if args.device.type == "cuda":
                 import torch
                 metrics["gpu_peak_allocated_bytes"] = torch.cuda.max_memory_allocated()
                 metrics["gpu_peak_reserved_bytes"] = torch.cuda.max_memory_reserved()
+                if perf is not None:
+                    for kind in ("allocated", "reserved"):
+                        key = f"gpu_peak_{kind}_bytes"
+                        metrics[key] = max(metrics[key], perf.memory["rollout"][f"peak_{kind}_bytes"])
                 metrics["peak_vram_bytes"] = metrics["gpu_peak_allocated_bytes"]
             append_metrics(output / "metrics.jsonl", metrics)
             if config.get("admission_mode"):
@@ -358,7 +436,14 @@ def build_grpo_trainer(*, model, tokenizer, dataset, config, env_factory, use_cp
                 })
 
         def on_log(self, args, state, control, logs=None, **kwargs):
+            started = time.perf_counter() if trainer._shop_perf is not None else None
             append_metrics(output / "metrics.jsonl", {"event": "trl", "step": state.global_step, **(logs or {})})
+            if started is not None:
+                append_metrics(output / "metrics.jsonl", {
+                    "event": "performance_logging", "step": state.global_step,
+                    "performance_protocol_version": "grpo-p0-v1",
+                    "logging_append_cpu_wall_s": time.perf_counter() - started,
+                })
 
     TrainerBase = shop_trainer_class(GRPOTrainer)
     scheduler_horizon = spec.scheduler_horizon or spec.max_steps
@@ -372,6 +457,8 @@ def build_grpo_trainer(*, model, tokenizer, dataset, config, env_factory, use_cp
                       reward_funcs=rollout_reward, rollout_func=rollout, peft_config=peft,
                       callbacks=[MetricsCallback()])
     trainer.shop_scenario = config["scenario"]
+    trainer._shop_perf = PerformanceRecorder(mode, trainer.args.device) if mode != "off" else None
+    trainer._shop_completion_shapes = []
     if trainer.accelerator.num_processes != 1:
         raise ValueError("Round C correctness path requires one process/GPU")
     return trainer

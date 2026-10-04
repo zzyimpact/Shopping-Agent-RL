@@ -225,6 +225,10 @@ def test_real_unconstrained_sampling(runtime):
 
 
 def test_real_grpo_groups_masks_update_and_resume(runtime, tmp_path, monkeypatch):
+    _check_grpo_update_resume(runtime, tmp_path, monkeypatch)
+
+
+def _check_grpo_update_resume(runtime, tmp_path, monkeypatch, *, mode=None, scenario="single"):
     import torch
     from datasets import Dataset
     from transformers import TrainerCallback
@@ -234,13 +238,15 @@ def test_real_grpo_groups_masks_update_and_resume(runtime, tmp_path, monkeypatch
     from training.runtime import json_hash, prepare_run
 
     config = load_grpo_config()
-    config.update(scenario="single", output_dir=str(tmp_path))
+    config.update(scenario=scenario, output_dir=str(tmp_path))
+    if mode is not None:
+        config["performance_profiling"] = mode
     config["grpo"].update(num_generations=2, task_groups_per_update=2, max_steps=2,
                           per_device_train_batch_size=1, lora_r=2, lora_alpha=4,
                           target_modules=["q_proj", "v_proj"], save_steps=1, learning_rate=1e-3)
     config["sampling"].update(max_new_tokens=32, max_context_tokens=2048)
     schedule = ["TASK_A_PRIVATE", "TASK_B_PRIVATE", "TASK_A_PRIVATE", "TASK_B_PRIVATE"]
-    dataset = Dataset.from_list(task_dataset_rows(schedule, "single"))
+    dataset = Dataset.from_list(task_dataset_rows(schedule, scenario))
     identity = {"task_schedule_sha256": json_hash(schedule)}
     prepare_run(tmp_path, config=config, inputs=identity)
     envs, rewards, batches, loss_checks, next_models = [], [], [], [], []
@@ -412,6 +418,12 @@ def test_real_grpo_groups_masks_update_and_resume(runtime, tmp_path, monkeypatch
                     "env_resets": len(envs), "env_steps": sum(len(env.responses) for env in envs),
                     "old_per_token_logps": None})
 
+    parity = {
+        "batches": batches, "rewards": rewards.copy(), "loss_checks": loss_checks.copy(),
+        "final_hash": adapter_hash(resumed.model),
+        "rng": torch.get_rng_state().clone(),
+    }
+
     # Infrastructure error through the real parent's generation/reward path must escape.
     class Broken(Env):
         def step(self, *args, **kwargs):
@@ -425,6 +437,8 @@ def test_real_grpo_groups_masks_update_and_resume(runtime, tmp_path, monkeypatch
     with pytest.raises(TeacherEnvError, match="fixture disconnect"):
         broken._generate_and_score_completions(next(iter(broken.get_train_dataloader())))
     assert broken._shop_batch is None and envs[-1].closed and envs[-1].released
+    assert "backward" not in vars(resumed.accelerator)
+    return parity
 
 
 def test_runtime_reward_cli_and_callback():

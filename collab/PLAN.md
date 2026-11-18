@@ -12,12 +12,13 @@
 | T-001 | 搭建协作脚手架（`collab/` + `tools/handoff.py`） | Review | Claude → 学生 | 移植自 infomall-homogenization；验证改为测试、冻结合同、记录只追加、产物、密钥、代码增量 |
 | T-002 | 复核 `review/advisor-followups-v2` 的改动（少样本、错误分析、子集、教师参考、路径变量） | Backlog | 学生 / Codex | 约 1000 行，重点见 NOTES-claude 2026-11-18 |
 | T-003 | 少样本基线 k=2，固定 128 题 | Backlog | Claude | sulab；等卡规则见 T-007 |
-| T-004 | E0、E1 完整测试集（1343 题） | Backlog | Claude | sulab 或 AutoDL；各约 10–20 小时 |
+| T-004 | E0、E1 完整测试集（1343 题） | In progress | Claude | sulab 卡 1（UUID `GPU-14e198c1…`）与 PREREG33 共卡，11-18 19:55 开始 SFT，之后基础模型、少样本 |
 | T-005 | 数据量消融：25% / 50% 子集 SFT + 固定 128 题评测 | Backlog | 学生（触发训练）→ Claude（评测） | AutoDL 96 GB；子集用 `scripts/make_sft_subsets.py` |
 | T-006 | 教师参考上限 | Backlog | Claude | 需要 Mac 上完整的采集目录（`state.sqlite` + `attempts/`） |
-| T-007 | sulab 评测队列改为合规的等卡方式 | In progress | Claude | 不调 `nvidia-smi`、按 UUID、给 infomall 的 PREREG33/34 让路 |
+| T-007 | sulab 评测队列改为合规方式 | Done | Claude | 不调 `nvidia-smi`，用 `torch.cuda.mem_get_info` 查剩余显存，按 UUID 绑卡 |
 | T-008 | GRPO P0 性能观测（未提交的 instrumentation） | In progress | 学生 | AutoDL `code/` 工作区，分支 `p0/grpo-throughput-instrumentation` |
 | T-009 | 与导师确认 GRPO 决策日期与降级档位 | Backlog | 学生 | 见 `docs/THESIS_SCOPE_AND_PLAN.md` 第 4 节 |
+| T-010 | 强模型参考上限：Qwen3.8-27B-FP8 零样本，固定 128 题 | Backlog | Claude → Codex | 需一张 ≥35 GB 空闲卡（PREREG33/34 之后）；vLLM 服务 + 复用教师 API 客户端 |
 
 ## 任务合同
 
@@ -41,10 +42,22 @@ Forbidden:  调用 nvidia-smi；使用 --gpus all；动别人的进程或容器�
 Acceptance: 学生确认等待条件；队列日志能看出等待原因。
 ```
 
+## 任务合同（续）
+
+### T-010 强模型参考上限
+
+```text
+Goal:       用 sulab 共享缓存里的 Qwen3.8-27B-FP8 零样本跑固定 128 题，作为“强模型参考上限”。
+Allowed:    vLLM docker 服务（itutor-net 惯例，按 UUID 绑卡）；复用 src/rollout/teacher_client.py 的 OpenAI 兼容客户端；
+            新增最小的评测入口与测试。
+Must reuse: 正式评测的固定 128 题、TEST 服务、奖励与 8 项指标、画像脱敏。
+Forbidden:  升级训练环境的 transformers；改冻结合同；把该模型用于训练。
+Expected:   runs/sulab-qwen38-27b-fp8-128-single_persona/ 与对比表（Base / SFT / 27B）。
+Acceptance: 128 题完成；生成参数在文档中写明（不能与 Qwen3-8B 的合同完全一致时，作为偏差记录）。
+```
+
 ## 待拍板
 
-- `review/advisor-followups-v2` 是否合入 `main`（依赖 T-002）。
-- E0/E1 完整测试集放在 sulab（省钱，但要等卡）还是 AutoDL（快，按小时计费）。
 - AutoDL 上 sulab 的公钥何时删除。
 
 ## Decision Log
@@ -52,3 +65,6 @@ Acceptance: 学生确认等待条件；队列日志能看出等待原因。
 - 2026-11-18 · 毕业论文范围以开题审核表为准：single_persona，E0/E1 必做，GRPO 视条件而定（学生确认）；见 `docs/THESIS_SCOPE_AND_PLAN.md`。
 - 2026-11-18 · sulab 只跑评测类任务；训练（SFT 消融、GRPO）留在 AutoDL 96 GB 卡上，不写多卡并行。
 - 2026-11-18 · 模型用 sulab 共享缓存里的 Qwen3-8B（快照 `b968826d`），三个元数据文件哈希与项目锁定值一致。
+- 2026-11-18 · `review/advisor-followups-v2` 快进合入 `main`（`0377805`）；T-002 复核在合入后继续。
+- 2026-11-18 · E0/E1 完整测试集在 sulab 立即运行，与 infomall PREREG33 共用卡 1（老师拍板）。
+- 2026-11-18 · 不更换训练主模型；更大的开源模型只作零样本参考上限（T-010）。

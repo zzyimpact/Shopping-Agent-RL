@@ -45,3 +45,6 @@ experiments/*/
 *.tmp
 *.swp
 .DS_Store
+
+# collab review 包由 tools/handoff.py 生成
+collab/review-input.md

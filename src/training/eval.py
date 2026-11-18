@@ -173,7 +173,9 @@ def evaluate_policy(*, policy: Any, scenario: str, task_ids: Iterable[str], env_
             return getattr(policy, "last_generation", {})
 
         def generate(self, messages):
-            self.last_messages = [dict(m) for m in messages]
+            # 少样本基线会在生成前改写 system 消息；profiling 要统计实际输入。
+            inject = getattr(policy, "inject", None)
+            self.last_messages = [dict(m) for m in (inject(messages) if inject else messages)]
             response = policy.generate(messages)
             usage = getattr(policy, "last_usage", {})
             limit = getattr(getattr(policy, "generation", None), "max_new_tokens", None)

@@ -12,6 +12,9 @@ teacher 数据集、训练或实验结果，本文不宣称最终性能。
 
 项目定义见 [DESIGN.md](DESIGN.md)，实施顺序与验收边界见 [WORKFLOW.md](WORKFLOW.md)。
 
+**毕业论文范围**：以 [docs/THESIS_SCOPE_AND_PLAN.md](docs/THESIS_SCOPE_AND_PLAN.md) 为准——
+single_persona 场景，E0 基础模型与 E1 SFT 必做，GRPO 视条件而定（有决策日期和降级档位）。
+
 当前状态：P0/P1/P2 已完成；P3 teacher-data pipeline in progress。P3c 尚待 tiny smoke
 验收，训练、正式 teacher
 collection 与最终评测仍未开始。

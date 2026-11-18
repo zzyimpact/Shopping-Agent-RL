@@ -18,6 +18,7 @@ from env.teacher_env_client import TeacherEnvClient
 from env.evaluation_rng import ENVIRONMENT_RNG_STRATEGY, rng_contract
 from training.eval import (SAMPLING_SEED_STRATEGY, completed_rows, episode_seed,
                            evaluate_policy, load_task_ids)
+from training.few_shot import FEW_SHOT_FORMAT_VERSION, FewShotPolicy, select_demonstrations
 from training.policy import CONTEXT_BOUNDARY_STRATEGY, GenerationConfig, QwenPolicy
 from training.runtime import load_config, model_metadata, prepare_run, sha256_file, append_metrics
 
@@ -41,6 +42,9 @@ def parse_config(argv=None):
     parser.add_argument("--do-sample", action=argparse.BooleanOptionalAction, default=None)
     parser.add_argument("--temperature", type=float)
     parser.add_argument("--top-p", type=float)
+    parser.add_argument("--few-shot-data", help="少样本基线：冻结的 SFT train.jsonl（只含 TRAIN 任务）")
+    parser.add_argument("--few-shot-k", type=int, help="少样本示范条数；不传则为零样本")
+    parser.add_argument("--few-shot-seed", type=int, help="示范抽样种子，默认 1")
     reward = parser.add_mutually_exclusive_group()
     reward.add_argument("--reward", choices=("strict", "loose"))
     reward.add_argument("--alpha", type=float)
@@ -57,6 +61,13 @@ def parse_config(argv=None):
                               config.get("reward_alpha", 1.0))
     config["mode"] = "eval"
     config.pop("sft")
+    if config.get("few_shot_k") or config.get("few_shot_data"):
+        if not (config.get("few_shot_k") and config.get("few_shot_data")):
+            parser.error("--few-shot-data 与 --few-shot-k 必须同时给出")
+        if config.get("adapter_path"):
+            parser.error("少样本基线只用于基础模型，不与 --adapter 同用")
+        config.setdefault("few_shot_seed", 1)
+        config["few_shot_format"] = FEW_SHOT_FORMAT_VERSION
     config.setdefault("endpoint", "http://127.0.0.1:5500")
     for key in ("scenario", "model_path", "task_manifest", "output_dir"):
         if not config.get(key):
@@ -119,7 +130,20 @@ def validate_inputs(config):
             raise ValueError(f"missing local model/tokenizer metadata: {Path(root) / name}")
     inputs = {"task_manifest_sha256": sha256_file(config["task_manifest"]), "task_ids_sha256": ids_hash,
               "task_count": len(tasks), **model_metadata(config["model_path"], tokenizer)}
+    if config.get("few_shot_k"):
+        demos = few_shot_demonstrations(config, tasks)
+        inputs.update(few_shot_data_sha256=sha256_file(config["few_shot_data"]),
+                      few_shot_task_ids=[d["task_id"] for d in demos])
     return tasks, inputs
+
+
+def few_shot_demonstrations(config, eval_task_ids):
+    """确定性选取示范，并保证与被评测任务不相交。"""
+    demos = select_demonstrations(config["few_shot_data"], k=config["few_shot_k"],
+                                  seed=config["few_shot_seed"], exclude_task_ids=eval_task_ids)
+    if {d["task_id"] for d in demos} & set(eval_task_ids):
+        raise ValueError("few-shot demonstration overlaps evaluated tasks")
+    return demos
 
 
 def prepare_eval_run(config, inputs, *, resume):
@@ -185,6 +209,11 @@ def main(argv=None) -> int:
     policy = QwenPolicy(config["model_path"], tokenizer_path=config["tokenizer_path"] or config["model_path"],
                        adapter_path=config["adapter_path"], generation=GenerationConfig(**config["generation"]),
                        device_map={"": 0})
+    if config.get("few_shot_k"):
+        demos = few_shot_demonstrations(config, task_ids)
+        if [d["task_id"] for d in demos] != inputs["few_shot_task_ids"]:
+            raise ValueError("few-shot demonstrations changed since validation")
+        policy = FewShotPolicy(policy, demos)
     summary = evaluate_policy(policy=policy, scenario=config["scenario"], task_ids=task_ids,
                               env_factory=lambda: TeacherEnvClient(config["endpoint"], expected_evaluation_rng=(
                                   rng_contract(config["base_seed"]) if config.get("formal_evaluation") else None)),

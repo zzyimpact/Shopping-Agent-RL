@@ -12,7 +12,7 @@
 | T-001 | 搭建协作脚手架（`collab/` + `tools/handoff.py`） | Review | Claude → 学生 | 移植自 infomall-homogenization；验证改为测试、冻结合同、记录只追加、产物、密钥、代码增量 |
 | T-002 | 复核 `review/advisor-followups-v2` 的改动（少样本、错误分析、子集、教师参考、路径变量） | Backlog | 学生 / Codex | 约 1000 行，重点见 NOTES-claude 2026-11-18 |
 | T-003 | 少样本基线 k=2，固定 128 题 | Backlog | Claude | sulab；等卡规则见 T-007 |
-| T-004 | E0、E1 完整测试集（1343 题） | In progress | Claude | sulab 卡 1（UUID `GPU-14e198c1…`）与 PREREG33 共卡，11-18 19:55 开始 SFT，之后基础模型、少样本 |
+| T-004 | E0、E1 完整测试集（1343 题） | In progress | Claude | sulab 队列等 infomall PREREG33/34 结束且有 ≥40 GiB 整卡再跑；共卡试跑在第 10 条（上下文 25,854 token）OOM，已完成 9 条，续跑保留 |
 | T-005 | 数据量消融：25% / 50% 子集 SFT + 固定 128 题评测 | Backlog | 学生（触发训练）→ Claude（评测） | AutoDL 96 GB；子集用 `scripts/make_sft_subsets.py` |
 | T-006 | 教师参考上限 | Backlog | Claude | 需要 Mac 上完整的采集目录（`state.sqlite` + `attempts/`） |
 | T-007 | sulab 评测队列改为合规方式 | Done | Claude | 不调 `nvidia-smi`，用 `torch.cuda.mem_get_info` 查剩余显存，按 UUID 绑卡 |
@@ -67,4 +67,5 @@ Acceptance: 128 题完成；生成参数在文档中写明（不能与 Qwen3-8B 
 - 2026-11-18 · 模型用 sulab 共享缓存里的 Qwen3-8B（快照 `b968826d`），三个元数据文件哈希与项目锁定值一致。
 - 2026-11-18 · `review/advisor-followups-v2` 快进合入 `main`（`0377805`）；T-002 复核在合入后继续。
 - 2026-11-18 · E0/E1 完整测试集在 sulab 立即运行，与 infomall PREREG33 共用卡 1（老师拍板）。
+- 2026-11-18 · 共卡试跑 OOM，且使 PREREG33 的 q72c 每步从 91 s 变慢到 113–127 s；改为等 infomall 排队脚本全部结束、整卡空闲后再跑（老师选 B，不用 AutoDL）。
 - 2026-11-18 · 不更换训练主模型；更大的开源模型只作零样本参考上限（T-010）。

@@ -18,7 +18,41 @@
 只保留 `single_persona` 一个场景，正好对应题目里的「个性化」：任务带用户画像，
 智能体要从画像中推断偏好（预算、风格、使用场景等）再选商品和规格。
 
-## 2. 执行顺序与命令
+## 2. 当前进度（2026-11-18 核对 AutoDL 服务器）
+
+| 实验 | 状态 | run 目录（`$RUNS` 下） |
+|---|---|---|
+| E0 基础模型，固定 128 题 | **已完成** | `base-single-persona-fixed128-sanitized-post32k-v1` |
+| E1 SFT（2659 条，32K，4 epoch），固定 128 题 | **已完成** | 训练 `sft-single-persona-full32k-4epochs-v1`，评测 `sft-single-persona-fixed128-sanitized-v1` |
+| E0/E1 完整测试集 1343 题 | 未做 | — |
+| 少样本基线、数据量消融 | 未做 | — |
+| 教师参考上限 | 缺数据 | 服务器上只有 `accepted/`，`state.sqlite` 与 `attempts/` 在本地 Mac 的采集目录 |
+| GRPO | P0 性能观测（未提交） | `p0-grpo-persona-*` |
+
+固定 128 题结果（Rstrict 为训练目标，Rsucc 为完全成功率）：
+
+| 方法 | Rloose | Rstrict | Rsucc | Rfinish | Rcategory | Rattribute | Roption | Rprice |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Base | 0.236 | 0.082 | 0.070 | 0.398 | 0.398 | 0.255 | 0.098 | 0.352 |
+| SFT | 0.552 | 0.320 | 0.281 | 0.789 | 0.785 | 0.583 | 0.337 | 0.711 |
+
+错误分析（`scripts/analyze_errors.py`，同一批 128 题）：
+
+| 主类别 | Base | SFT |
+|---|---:|---:|
+| 成功 | 7.0% | 28.1% |
+| 无效动作 | 31.2% | 5.5% |
+| 步数耗尽（重复循环） | 22.7% | 10.9% |
+| 属性不符 | 23.4% | 32.0% |
+| 规格选错 | 9.4% | 18.0% |
+| 格式错误 / 超上下文 / 类目错误 | 6.2% | 5.4% |
+
+Base→SFT：修复 30 题，退化 3 题。SFT 主要修好的是**过程失败**（60.2%→21.1%）：
+无效动作和重复循环大幅减少，平均步数从 11.7 降到 7.6。但买到的商品里属性仍错 41.6%、
+规格仍错 62.4%，**结果失败**成为主要瓶颈。这正是 Rstrict 奖励直接针对的部分，
+可以作为论文中引出 GRPO 的动机。
+
+## 3. 执行顺序与命令
 
 以下命令都在远程机器上执行，延续 `docs/P6A_BASELINE_SEMANTICS_AUDIT.md` 的环境变量写法。
 公共前缀：
@@ -31,12 +65,12 @@ export CUDA_VISIBLE_DEVICES=0 OMP_NUM_THREADS=2 TOKENIZERS_PARALLELISM=false PYT
 PY=/root/autodl-tmp/shop-rl-preflight/.venv/bin/python
 RUNS=/root/autodl-tmp/shop-rl-eval/runs
 M128=/root/data/shopsim/manifests/eval_128_single_persona.json
-DATASET_DIR=<single_persona_budgeted_v1 冻结目录，含 selection_manifest.json 与 train.jsonl>
-ACCEPTED=<formal-20260909T035508Z-17af7151 的 accepted 目录>
-TRAIN_MANIFEST=/root/data/shopsim/manifests/single_persona_train.json
+DATASET_DIR=/root/autodl-tmp/shop-rl-eval/code/data/sft_frozen/single_persona_budgeted_v1
+ACCEPTED=/root/autodl-tmp/shop-rl-eval/code/data/teacher_raw/single_persona/formal-20260909T035508Z-17af7151/accepted
+TRAIN_MANIFEST=/root/data/shopsim/manifests/train_single_persona.json
 ```
 
-### 2.1 E0 基础模型（零样本）
+### 3.1 E0 基础模型（零样本）
 
 ```bash
 $PY -u scripts/eval_policy.py --config configs/training/eval_formal.yaml \
@@ -46,10 +80,10 @@ $PY -u scripts/eval_policy.py --config configs/training/eval_formal.yaml \
   --fixed-128 --seed 1 --reward strict
 ```
 
-跑完后记下 `eval/summary.json` 里的 `diagnostics.trajectories_per_hour`，第 3 节的 GRPO
+已完成的 run 里 `eval/summary.json` 的 `diagnostics.trajectories_per_hour`，第 4 节的 GRPO
 算力估算要用。
 
-### 2.2 少样本提示基线（k=2）
+### 3.2 少样本提示基线（k=2）
 
 ```bash
 $PY -u scripts/eval_policy.py --config configs/training/eval_formal.yaml \
@@ -64,11 +98,11 @@ $PY -u scripts/eval_policy.py --config configs/training/eval_formal.yaml \
 抽中的任务 ID 写入 `run_manifest.json`。示范只保留初始页面和每步 Thought/Action，
 中间页面省略；单条示范超过 6000 字符的会被跳过（偏向较短轨迹，论文里要说明）。
 
-### 2.3 教师参考上限（不花 API）
+### 3.3 教师参考上限（不花 API）
 
 ```bash
 $PY scripts/teacher_reference.py \
-  --run-root /root/data/shopsim/teacher_raw/single_persona/formal-20260909T035508Z-17af7151 \
+  --run-root <本地 Mac 上完整的 formal-20260909T035508Z-17af7151 目录，需含 state.sqlite 与 attempts/> \
   --output $RUNS/analysis/teacher_reference_single_persona.json
 ```
 
@@ -76,13 +110,14 @@ $PY scripts/teacher_reference.py \
 与学生模型的测试题不同，只能作为同分布参考。若要严格同题对比，需另花 API 额度
 让教师跑一遍固定 128 题（约 128 次轨迹）。
 
-### 2.4 E1 SFT（全量 2659 条）
+### 3.4 E1 SFT（全量 2659 条）——已完成
 
+以下为复现说明。
 按 `scripts/run_sft_gpu_admission.sh` 通过准入后，用正式参数训练（4 epoch，
-有效 batch 32，学习率 1e-5，LoRA），再用 `--adapter <checkpoints/final>` 跑 2.1 的评测命令，
+有效 batch 32，学习率 1e-5，LoRA），再用 `--adapter <checkpoints/final>` 跑 3.1 的评测命令，
 输出目录 `e1-sft100-128-single_persona-seed1`。
 
-### 2.5 数据量消融
+### 3.5 数据量消融
 
 ```bash
 $PY scripts/make_sft_subsets.py \
@@ -93,13 +128,13 @@ $PY scripts/make_sft_subsets.py \
 
 生成 `single_persona_budgeted_v1-frac025`（约 665 条）和 `-frac050`（约 1330 条），
 嵌套且按类目分层。分别用这两个 `selection_manifest.json` 训练，**其余超参数与 E1 完全相同**
-（同样 4 epoch，所以更新步数按比例减少），评测同 2.4。
+（同样 4 epoch，所以更新步数按比例减少），评测同 3.4。
 
-### 2.6 完整测试集
+### 3.6 完整测试集
 
 E0 与 E1 在完整测试集（1343 题）上各跑一次，作为论文主表；少样本和消融只跑固定 128 题即可。
 
-### 2.7 错误分析
+### 3.7 错误分析
 
 ```bash
 $PY scripts/analyze_errors.py \
@@ -116,14 +151,14 @@ $PY scripts/analyze_errors.py \
 超上下文、步数耗尽且循环 / 无循环）和「结果失败」（类目、属性、规格、预算），
 每条只归一个主类别，同时保留所有不满足的维度，便于统计组合错误。
 
-## 3. GRPO：截止日期与降级档位
+## 4. GRPO：截止日期与降级档位
 
 **以下日期是建议，需与导师确认后写入开题报告的进度安排。**
 
 | 日期 | 节点 |
 |---|---|
-| 2026-12-20 | E0、少样本、教师参考完成（固定 128 题） |
-| 2027-01-20 | E1 完成（固定 128 题 + 完整测试集），错误分析初版 |
+| 2026-12-20 | 少样本基线、教师参考完成（固定 128 题） |
+| 2027-01-20 | E0/E1 完整测试集完成 |
 | 2027-02-20 | 数据量消融完成 |
 | **2027-03-01** | **GRPO 决策点**：只有 E0/E1 完整测试集结果都已完成，才开始 GRPO |
 | **2027-04-15** | **GRPO 硬截止**：无论进度如何停止训练，用已有 checkpoint 写扩展实验一节 |
@@ -148,13 +183,13 @@ $PY scripts/analyze_errors.py \
 只做 E3（SFT→GRPO），不做 E2。任何档位都要在论文里写明与论文规模的差距，
 结论只说「在该预算下的趋势」。
 
-## 4. 与审核意见的对应
+## 5. 与审核意见的对应
 
 | 审核意见 | 落实位置 |
 |---|---|
 | 个性化体现 | 第 1 节；论文中说明画像字段与脱敏规则（`src/rollout/prompt.py`） |
 | 轨迹数据来源与筛选 | `experiments/deviations.md`、`DESIGN.md` 第 7–10 节 |
 | 指标与切分 | `DESIGN.md` 2.4、3.3、5.2 节；评测参数见 `configs/training/eval_formal.yaml` |
-| 提示词基线 / 上限 / 消融 | 2.2、2.3、2.5 节 |
-| 算力与降级 | 第 3 节 |
-| 错误分析 | 2.7 节 |
+| 提示词基线 / 上限 / 消融 | 3.2、3.3、3.5 节 |
+| 算力与降级 | 第 4 节 |
+| 错误分析 | 第 2 节（初版结果）、3.7 节 |

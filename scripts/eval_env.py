@@ -20,8 +20,10 @@ STATE = ROOT.parent / "run"
 PIDFILE = STATE / "shop_env_test_5200.pid"
 LOGFILE = ROOT.parent / "logs/shop_env_test_5200.log"
 URL = "http://127.0.0.1:5200"
-MANIFESTS = Path("/root/data/shopsim/manifests")
-INTERPRETER = "/root/miniconda3/bin/python"
+# AutoDL 默认 /root；非 root 机器用 SHOPRL_REMOTE_ROOT / SHOPRL_ENV_PYTHON 覆盖。
+REMOTE_ROOT = Path(os.environ.get("SHOPRL_REMOTE_ROOT", "/root"))
+MANIFESTS = REMOTE_ROOT / "data/shopsim/manifests"
+INTERPRETER = os.environ.get("SHOPRL_ENV_PYTHON", "/root/miniconda3/bin/python")
 
 
 def service_command():
@@ -105,7 +107,7 @@ def start():
     with LOGFILE.open("ab") as log:
         proc = subprocess.Popen(service_command(), cwd=ROOT, stdin=subprocess.DEVNULL,
                                 stdout=log, stderr=subprocess.STDOUT, start_new_session=True,
-                                env={**os.environ, "UPSTREAM_ROOT": "/root/ShopSimulator",
+                                env={**os.environ, "UPSTREAM_ROOT": str(REMOTE_ROOT / "ShopSimulator"),
                                      "OMP_NUM_THREADS": "2"})
     try:
         identity = process_identity(proc.pid)

@@ -108,8 +108,12 @@ def _extract_yaml_system_prompt(path: Path) -> str:
     return prompt
 
 
+# 远程根目录：AutoDL 上为 /root；非 root 机器（如 sulab）用 SHOPRL_REMOTE_ROOT 指向迁移目录。
+REMOTE_ROOT = Path(os.environ.get("SHOPRL_REMOTE_ROOT", "/root"))
+
+
 def _system_prompt_for(scenario: str) -> tuple[str, str]:
-    upstream_root = Path(os.environ.get("UPSTREAM_ROOT", "/root/ShopSimulator"))
+    upstream_root = Path(os.environ.get("UPSTREAM_ROOT", str(REMOTE_ROOT / "ShopSimulator")))
     config_name = "persona" if scenario == "single_persona" else "standard"
     path = upstream_root / "single_eval/configs" / config_name / "qwen3_235b.yaml"
     return _extract_yaml_system_prompt(path), str(path)
@@ -419,9 +423,9 @@ def release():
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--catalog", default="/root/data/shopsim/catalog-fine-runtime.json", type=Path)
-    parser.add_argument("--search-root", default="/root/data/shopsim/search_engine", type=Path)
-    parser.add_argument("--manifests", default="/root/data/shopsim/manifests", type=Path)
+    parser.add_argument("--catalog", default=REMOTE_ROOT / "data/shopsim/catalog-fine-runtime.json", type=Path)
+    parser.add_argument("--search-root", default=REMOTE_ROOT / "data/shopsim/search_engine", type=Path)
+    parser.add_argument("--manifests", default=REMOTE_ROOT / "data/shopsim/manifests", type=Path)
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", default=5100, type=int)
     parser.add_argument("--task-split", choices=("train", "test"), default="train")
@@ -438,7 +442,7 @@ def main() -> None:
     elif args.eval_seed is not None:
         parser.error("--eval-seed is TEST-only; TRAIN RNG semantics are unchanged")
     pools = load_admission(args.manifests)
-    upstream_root = Path(os.environ.get("UPSTREAM_ROOT", "/root/ShopSimulator"))
+    upstream_root = Path(os.environ.get("UPSTREAM_ROOT", str(REMOTE_ROOT / "ShopSimulator")))
     sys.path[:0] = [str(upstream_root / "shop_env"), str(upstream_root / "shop_env/shop_env")]
     os.environ["SHOPSIM_SEARCH_ROOT"] = str(args.search_root)
     os.environ.setdefault("JAVA_TOOL_OPTIONS", "-Xmx96m -XX:MaxDirectMemorySize=96m")

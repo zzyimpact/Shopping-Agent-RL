@@ -319,6 +319,9 @@ training_seed = 1
 
 # 4. 实验矩阵
 
+> 毕业论文范围已收窄：E0/E1 必做，GRPO 视条件而定，只做 single_persona。
+> 见 `docs/THESIS_SCOPE_AND_PLAN.md`；本节保留为原始论文复现目标。
+
 ## 4.1 最小必须完成 `[FROZEN / MUST]`
 
 对每个 scenario：

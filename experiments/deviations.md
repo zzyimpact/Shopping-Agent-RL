@@ -43,3 +43,12 @@ with CUDA OOM; correctness or preflight failures must be fixed instead. The
 historical directory
 `sft-gpu-admission-single-persona-v1-failed-eager-oom` is retained unchanged;
 its name is historical and the eager attribution was not runtime-proven.
+
+# Thesis scope (2026-11-18)
+
+The graduation-thesis proposal narrows the required work to E0 (Base) and E1
+(SFT) on `single_persona`, plus low-cost baselines (zero/few-shot, teacher
+reference, data-size ablation) and error analysis. GRPO (E3 first, then E2) is
+conditional on a dated decision gate and downgrade ladder. The DESIGN.md
+experiment matrix remains the original paper-reproduction target. See
+`docs/THESIS_SCOPE_AND_PLAN.md`.

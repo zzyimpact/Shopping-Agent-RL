@@ -193,3 +193,24 @@ $PY scripts/analyze_errors.py \
 | 提示词基线 / 上限 / 消融 | 3.2、3.3、3.5 节 |
 | 算力与降级 | 第 4 节 |
 | 错误分析 | 第 2 节（初版结果）、3.7 节 |
+
+## 6. 在 sulab 上跑评测（2026-11-18 搭建）
+
+训练（SFT 消融、GRPO）留在 AutoDL 的 96 GB 卡上；sulab（4 × RTX 4090 D 48 GB，与他人共用）
+只跑评测类任务，且只在有整卡空闲时运行。
+
+| 项目 | 位置 |
+|---|---|
+| AutoDL 数据镜像 | `~/yanhongfei/shop-rl/autodl-root/root/`（目录结构与 AutoDL 的 `/root` 一致，`rsync` 可增量更新） |
+| 代码 | `.../autodl-tmp/shop-rl-eval/code-sulab`（本分支；`data/` 软链到学生原 checkout 的 `code/data`） |
+| 模型 | sulab 的 HF 缓存 `models--Qwen--Qwen3-8B/snapshots/b968826d…`，三个元数据文件哈希与项目锁定值一致 |
+| 环境 | conda `yanhongfei_shoprl_train`（Python 3.10，训练/评测）、`yanhongfei_shoprl_env`（Python 3.12，ShopEnv 服务）；sulab 禁用 uv |
+| 公共变量 | `~/yanhongfei/shop-rl/shoprl_env.sh`：`SHOPRL_REMOTE_ROOT`、`SHOPRL_ENV_PYTHON`、`JAVA_HOME` 等 |
+| 评测队列 | `~/yanhongfei/shop-rl/run_queue.sh`，日志 `run_queue.log` |
+
+注意：
+
+- `scripts/eval_env.py` 需要 `os.pidfd_open`，conda 的 Python 没有，用系统的 `/usr/bin/python3` 运行它；
+- ShopEnv 服务需要 `JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64`，否则 reset 报 `Unable to find javac`；
+- 队列等一张卡显存占用 < 1 GB、利用率 < 5% 连续 3 分钟才启动，依次跑：少样本 k=2（固定 128 题）、
+  SFT 完整测试集、基础模型完整测试集；可重复启动，已完成的跳过，中断的自动 `--resume`。

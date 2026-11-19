@@ -1,0 +1,9 @@
+# T-011 独立 Mac 诊断环境；不用于远端正式训练/评测。
+# torch 2.8.0 MPS 已实测长上下文 OOM；其余依赖沿用原评测版本。
+torch==2.14.1
+transformers==4.57.6
+peft==0.19.1
+accelerate==1.15.0
+tokenizers==0.22.2
+PyYAML==6.0.3
+httpx==0.28.1

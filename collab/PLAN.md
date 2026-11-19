@@ -19,6 +19,7 @@
 | T-008 | GRPO P0 性能观测（未提交的 instrumentation） | In progress | 学生 | AutoDL `code/` 工作区，分支 `p0/grpo-throughput-instrumentation` |
 | T-009 | 与导师确认 GRPO 决策日期与降级档位 | Backlog | 学生 | 见 `docs/THESIS_SCOPE_AND_PLAN.md` 第 4 节 |
 | T-010 | 强模型参考上限：Qwen3.8-27B-FP8 零样本，固定 128 题 | Backlog | Claude → Codex | 需一张 ≥35 GB 空闲卡（PREREG33/34 之后）；vLLM 服务 + 复用教师 API 客户端 |
+| T-011 | Mac MPS 短、中、长轨迹测速及 2686 次评测耗时推算 | Review | Codex → 学生 | 18 条实测＋32K容量探针；中心约5天，排期约一周；见 docs/MAC_EVAL_BENCHMARK.md，SFT长尾为敏感性情景 |
 
 ## 任务合同
 
@@ -54,6 +55,16 @@ Must reuse: 正式评测的固定 128 题、TEST 服务、奖励与 8 项指标�
 Forbidden:  升级训练环境的 transformers；改冻结合同；把该模型用于训练。
 Expected:   runs/sulab-qwen38-27b-fp8-128-single_persona/ 与对比表（Base / SFT / 27B）。
 Acceptance: 128 题完成；生成参数在文档中写明（不能与 Qwen3-8B 的合同完全一致时，作为偏差记录）。
+```
+
+### T-011 Mac 轨迹测速
+
+```text
+Goal:       适配本机 Apple GPU，实测短、中、长轨迹，推算 E0/E1 共 2686 次评测耗时。
+Allowed:    独立 MPS 诊断入口、依赖环境、复制既有模型/adapter/轨迹统计；CPU TEST 服务与 SSH 隧道；测速报告。
+Must reuse: QwenPolicy、evaluate_policy、eval_formal.yaml 的生成参数、既有冻结 TEST 清单及原索引种子。
+Forbidden:  改正式 CUDA 入口或冻结合同；合并诊断结果到正式 run；启动远端 GPU 推理/训练；动他人任务。
+Acceptance: Base/SFT 各完成短中长各两题；报告每题时间、分层推算、样本及后端限制。
 ```
 
 ## 待拍板

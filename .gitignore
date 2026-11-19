@@ -8,6 +8,7 @@ __pycache__/
 
 # Local environments and secrets
 .venv/
+.venv-mps/
 venv/
 .env
 .env.*

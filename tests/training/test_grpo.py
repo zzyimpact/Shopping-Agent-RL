@@ -415,6 +415,7 @@ def test_trl_construction_explicit_semantics_current_policy_and_native_resume(tm
     assert args.num_iterations == 1 and not args.shuffle_dataset and not args.ignore_data_skip
     assert not args.remove_unused_columns and not args.mask_truncated_completions
     assert not args.use_vllm and not args.use_liger_kernel and args.disable_dropout
+    assert "use_liger_kernel" not in config["grpo"]  # 默认不进入 config 身份
     assert args.bf16 and not args.save_only_model and args.eval_strategy == "no"
     assert capture["peft_config"]["r"] == 8 and capture["peft_config"]["lora_dropout"] == 0
     assert capture["rollout_func"]([], trainer) == {"fake": True}
@@ -545,3 +546,16 @@ def test_admission_resume_manifest_json_guard(tmp_path, monkeypatch):
     with pytest.raises(ReachedAfterManifest):
         train_grpo_script.main([])
     assert any(value == [["A", "B"]] for value in captured["hashes"])
+
+
+def test_liger_switch_is_opt_in_and_reaches_trl(tmp_path, monkeypatch):
+    """T-011：只有显式打开时才传给 TRL；其余 GRPO 语义不变。"""
+    capture = {}
+    fake_training_modules(monkeypatch, capture)
+    config = configured(tmp_path)
+    config["grpo"]["use_liger_kernel"] = True
+    build_grpo_trainer(model=object(), tokenizer=object(), dataset=[], config=config,
+                       env_factory=lambda: pytest.fail("no real env"))
+    args = capture["args"]
+    assert args.use_liger_kernel
+    assert (args.loss_type, args.beta, args.num_generations, args.max_completion_length) == ("grpo", 0, 3, 32768)

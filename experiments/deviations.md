@@ -52,3 +52,18 @@ reference, data-size ablation) and error analysis. GRPO (E3 first, then E2) is
 conditional on a dated decision gate and downgrade ladder. The DESIGN.md
 experiment matrix remains the original paper-reproduction target. See
 `docs/THESIS_SCOPE_AND_PLAN.md`.
+
+# Optional Liger GRPO loss (T-011, 2026-11-20)
+
+GRPO OOMed on AutoDL when TRL materialized full-vocabulary logits for a
+~30K-token trajectory (a single 17.6 GiB allocation). `grpo.use_liger_kernel`
+(default false) switches to TRL 1.12's `LigerFusedLinearGRPOLoss`, which
+computes `lm_head` and the GRPO loss in chunks. Dependency: `liger-kernel==0.8.4`
+(0.8.5 requires transformers>=5). When enabled, transformers also swaps
+RMSNorm/RoPE/SwiGLU for Liger kernels, so it is a numerical-kernel deviation,
+not only a memory change. `scripts/check_liger_grpo.py` on a tiny Qwen3 with the
+real 151936 vocabulary (sulab 4090 D, separate model per path): loss identical,
+max relative LoRA-gradient difference 1e-5 at 1K/4K/8K tokens and accum 1/4;
+removing `tool_mask` changes Liger gradients (mask is applied); peak loss-path
+memory 30.1 GB -> 1.7 GB at 2 x 8192 tokens. Real Qwen3-8B admission on AutoDL
+is still required before any GRPO run uses it. Default runs are unchanged.

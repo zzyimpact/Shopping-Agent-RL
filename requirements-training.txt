@@ -12,3 +12,5 @@ tokenizers==0.22.2
 # Project config and ShopEnv protocol client (runtime tests use FakeEnv).
 PyYAML==6.0.3
 httpx==0.28.1
+# T-011：仅在 grpo.use_liger_kernel=true 时需要；0.8.5 起要求 transformers>=5，故固定 0.8.4（TRL 1.12 要求 >=0.8.2）。
+liger-kernel==0.8.4

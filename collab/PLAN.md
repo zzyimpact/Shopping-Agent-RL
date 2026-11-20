@@ -19,6 +19,7 @@
 | T-008 | GRPO P0 性能观测（未提交的 instrumentation） | In progress | 学生 | AutoDL `code/` 工作区，分支 `p0/grpo-throughput-instrumentation` |
 | T-009 | 与导师确认 GRPO 决策日期与降级档位 | Backlog | 学生 | 见 `docs/THESIS_SCOPE_AND_PLAN.md` 第 4 节 |
 | T-010 | 强模型参考上限：Qwen3.8-27B-FP8 零样本，固定 128 题 | Backlog | Claude → Codex | 需一张 ≥35 GB 空闲卡（PREREG33/34 之后）；vLLM 服务 + 复用教师 API 客户端 |
+| T-011 | GRPO 显存：可选的 Liger 融合损失（不生成整段 logits） | Review | Claude → 学生 / Codex | 分支 `feat/grpo-liger-T011`；sulab 小模型检查通过（1K–8K token，梯度相对差 ≤2e-5，8K 显存 30.1→1.7 GB）；待 AutoDL 真实 8B admission |
 
 ## 任务合同
 
@@ -54,6 +55,22 @@ Must reuse: 正式评测的固定 128 题、TEST 服务、奖励与 8 项指标�
 Forbidden:  升级训练环境的 transformers；改冻结合同；把该模型用于训练。
 Expected:   runs/sulab-qwen38-27b-fp8-128-single_persona/ 与对比表（Base / SFT / 27B）。
 Acceptance: 128 题完成；生成参数在文档中写明（不能与 Qwen3-8B 的合同完全一致时，作为偏差记录）。
+```
+
+### T-011 GRPO Liger 融合损失
+
+```text
+Goal:       给 GRPO 加一个默认关闭的开关 grpo.use_liger_kernel，打开后用 TRL 1.12 自带的 LigerFusedLinearGRPOLoss，
+            按块计算 lm_head 与损失，消除约 30K token 轨迹时一次性分配约 17.6 GiB 整段 logits 的 OOM。
+Allowed:    src/training/grpo.py（GRPOSpec 字段 + 传给 GRPOConfig）；tests/training/test_grpo.py；
+            新增 scripts/check_liger_grpo.py（GPU 正确性检查）；requirements-training.txt 增加 liger-kernel==0.8.5；
+            experiments/deviations.md 追加依赖偏差。
+Must reuse: TRL 1.12 的 use_liger_kernel 路径（env_mask → tool_mask 的损失掩码）；现有 GRPO 配置与测试。
+Forbidden:  改变默认行为或已有 run 的 config 身份；改 max_context / G / 步数；启动正式 GRPO；升级 trl / transformers / torch。
+Expected:   开关 + CPU 接线测试；check_liger_grpo.py 在小模型上对比标准路径与 Liger 路径。
+Acceptance: 小模型上两条路径 loss 与 LoRA 梯度一致（含 tool_mask，accum=1 与 accum>1 都一致）；
+            去掉 tool_mask 时 Liger 损失改变（证明掩码生效）；Liger 路径峰值显存明显更低；
+            之后由学生在 AutoDL 用真实 8B 与最长轨迹做一次 admission 验收（T-011 之外）。
 ```
 
 ## 待拍板

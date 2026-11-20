@@ -24,3 +24,41 @@
 - **Open decisions**：角色分工（Qwen 的定位）、`--verify` 的代码增量提醒阈值（当前 300 行）是否合适。
 - **Deviation from DESIGN.md**：None
 - **Next command**：`python3 tools/handoff.py --from claude --to codex --base origin/main`
+
+### 2026-11-20 · Claude → 学生、Codex · T-011 GRPO 可选 Liger 融合损失
+
+- **Implemented**：`GRPOSpec.use_liger_kernel`（默认 False，不设置时 config 身份不变）并传给 `GRPOConfig`；`scripts/check_liger_grpo.py`（GPU 正确性检查）；`liger-kernel==0.8.4` 依赖；`experiments/deviations.md` 追加偏差。
+- **Reused**：TRL 1.12 的 `use_liger_kernel` 路径与 `LigerFusedLinearGRPOLoss`；`env_mask → tool_mask` 的损失掩码由 TRL 在两条路径中同样处理。
+- **Files changed**：`src/training/grpo.py`（+4 行）、`tests/training/test_grpo.py`、`scripts/check_liger_grpo.py`、`requirements-training.txt`、`experiments/deviations.md`、`collab/*`。
+- **Validation**：
+  - sulab 4090 D（空闲卡 `GPU-14e198c1`）上 `check_liger_grpo.py`，小 Qwen3（真实词表 151936）+ LoRA q/k/v/o，每条路径独立构建模型：
+
+    | 序列（2 条） | 标准路径峰值 | Liger 峰值 | LoRA 梯度最大相对差 |
+    |---|---|---|---|
+    | 1,024 token | 3.7 GB | 0.17 GB | 1e-5 |
+    | 4,096 token | 14.8 GB | 0.68 GB | 7e-6 |
+    | 8,192 token | 30.1 GB | 1.7 GB | 2e-5 |
+
+    loss 完全一致；accum=4 时两条路径都除以 4（-0.25 → -0.0625），有效学习率不变；去掉 `tool_mask` 后 Liger 梯度变化 98%，且无掩码时两条路径也一致。
+  - `python3 tools/handoff.py --verify`：
+
+    ```
+测试：通过 274，失败 27（其中基线上同样失败 27，多为本机缺依赖或缺本地 data/），跳过 24；相对 HEAD 的回归 0
+冻结合同：未改动
+实验记录：只追加，通过
+数据/权重产物：未混入
+密钥：未发现
+代码增量：非测试 Python 净增 129 行，新增宽泛 except 0 处
+验证：通过
+    ```
+- **Artifacts**：None（检查脚本输出只在终端）。
+- **Open decisions**：
+  1. 打开开关后 transformers 还会把 RMSNorm、RoPE、SwiGLU 换成 Liger 内核，属于数值内核偏差（小模型上梯度差 1e-5 量级）；正式 GRPO 是否采用由学生拍板。
+  2. 0.8.5 要求 transformers ≥ 5，故固定 0.8.4。
+  3. 尚未在真实 Qwen3-8B、约 30K token 轨迹上验证显存（需 AutoDL 96 GB）。
+- **Deviation from DESIGN.md**：None（默认关闭；打开时的偏差已记入 `experiments/deviations.md`）。
+- **Next command**（学生在 AutoDL 执行）：
+  ```bash
+  /root/autodl-tmp/shop-rl-preflight/.venv/bin/python -m pip install --no-deps liger-kernel==0.8.4
+  # 在 GRPO admission 用的 YAML override 里加：grpo: {use_liger_kernel: true}，其余与 OOM 那次完全相同
+  ```

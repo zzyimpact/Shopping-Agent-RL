@@ -67,3 +67,28 @@ max relative LoRA-gradient difference 1e-5 at 1K/4K/8K tokens and accum 1/4;
 removing `tool_mask` changes Liger gradients (mask is applied); peak loss-path
 memory 30.1 GB -> 1.7 GB at 2 x 8192 tokens. Real Qwen3-8B admission on AutoDL
 is still required before any GRPO run uses it. Default runs are unchanged.
+
+# Liger adopted for formal GRPO (T-012, 2026-11-20)
+
+The student decided to enable `grpo.use_liger_kernel: true` in
+`configs/training/grpo.yaml`. The `GRPOSpec` default stays `False`, so older
+configs keep their identity; new formal GRPO runs get a new config identity.
+
+Numerical changes to keep on record:
+
+- The GRPO loss is computed by `LigerFusedLinearGRPOLoss` in chunks without
+  materializing full-vocabulary logits. On a small Qwen3 (real vocabulary) the
+  loss matched the standard TRL path exactly and LoRA gradients matched within
+  2e-5 max relative difference (1K/4K/8K tokens, accumulation 1 and 4).
+- Because `use_liger_kernel=True` also makes transformers patch RMSNorm, RoPE
+  and SwiGLU with Liger Triton kernels, forward numerics differ slightly from
+  the stock kernels in bf16. GRPO results are therefore not bit-comparable
+  with any earlier non-Liger GRPO attempt; evaluation (E0/E1) is unaffected.
+- `scripts/train_grpo.py` sets `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True`
+  unless already set (allocator only; no numerical effect).
+- Residual risk: the 32.5K-token worst-case probe peaked at 30.5 GiB on a 48 GB
+  card, but an untested longer or more fragmented trajectory could still OOM;
+  rely on checkpoint resume.
+
+`scripts/fingerprint_upstream.sh` now exports `LC_ALL=C`; sulab reproduces the
+AutoDL value `2c8373d7…`, so existing fingerprints are unchanged.

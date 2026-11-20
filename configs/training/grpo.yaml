@@ -22,6 +22,8 @@ grpo:
   target_modules: [q_proj, k_proj, v_proj, o_proj]
   save_steps: 20
   logging_steps: 1
+  # T-012（2026-11-20 学生决定）：Liger 融合损失，按块计算 lm_head 与 GRPO 损失，避免整段 logits OOM。
+  use_liger_kernel: true
 sampling:
   chat_template_kwargs:
     enable_thinking: false

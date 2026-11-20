@@ -414,8 +414,7 @@ def test_trl_construction_explicit_semantics_current_policy_and_native_resume(tm
     assert args.gradient_accumulation_steps == args.steps_per_generation == 3
     assert args.num_iterations == 1 and not args.shuffle_dataset and not args.ignore_data_skip
     assert not args.remove_unused_columns and not args.mask_truncated_completions
-    assert not args.use_vllm and not args.use_liger_kernel and args.disable_dropout
-    assert "use_liger_kernel" not in config["grpo"]  # 默认不进入 config 身份
+    assert not args.use_vllm and args.use_liger_kernel and args.disable_dropout  # T-012：正式配置打开 Liger
     assert args.bf16 and not args.save_only_model and args.eval_strategy == "no"
     assert capture["peft_config"]["r"] == 8 and capture["peft_config"]["lora_dropout"] == 0
     assert capture["rollout_func"]([], trainer) == {"fake": True}

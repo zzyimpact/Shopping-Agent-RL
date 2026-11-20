@@ -20,7 +20,7 @@
 | T-009 | 与导师确认 GRPO 决策日期与降级档位 | Backlog | 学生 | 见 `docs/THESIS_SCOPE_AND_PLAN.md` 第 4 节 |
 | T-010 | 强模型参考上限：Qwen3.8-27B-FP8 零样本，固定 128 题 | Backlog | Claude → Codex | 需一张 ≥35 GB 空闲卡（PREREG33/34 之后）；vLLM 服务 + 复用教师 API 客户端 |
 | T-011 | Mac MPS 短、中、长轨迹测速及 2686 次评测耗时推算 | Review | Codex → 学生 | 18 条实测＋32K容量探针；中心约5天，排期约一周；见 docs/MAC_EVAL_BENCHMARK.md，SFT长尾为敏感性情景 |
-| T-012 | GRPO 显存：可选的 Liger 融合损失（不生成整段 logits） | Review | Claude → 学生 / Codex | 分支 `feat/grpo-liger-T011`（提交里写作 T-011，与 Mac 测速撞号后改为 T-012）；小模型等价性、真实 8B 32.5K token 最坏探针（30.5 GiB）、sulab 在线 admission 4 步均通过；待学生决定是否用于正式 GRPO |
+| T-012 | GRPO 显存：Liger 融合损失（不生成整段 logits） | Done | Claude → 学生 | 提交里写作 T-011（与 Mac 测速撞号）；已合入 main；正式配置已打开（学生 2026-11-20 决定），见 deviations.md |
 
 ## 任务合同
 
@@ -86,9 +86,6 @@ Acceptance: 小模型上两条路径 loss 与 LoRA 梯度一致（含 tool_mask�
 
 ## 待拍板
 
-- `scripts/fingerprint_upstream.sh` 没有固定排序的区域设置：同一份上游源码，sulab（`en_US.UTF-8` 生效）算出 `8f6cd074…`，AutoDL（该区域设置未安装，退回 C 排序）算出 `2c8373d7…`。建议在脚本开头加 `export LC_ALL=C`，AutoDL 上的现有指纹不变（已在 sulab 用 `LC_ALL=C` 复现 `2c8373d7…`）。
-- 正式 GRPO 是否打开 `use_liger_kernel`（会连带替换 RMSNorm/RoPE/SwiGLU 内核，见 T-011）；48 GB 卡上是否同时设 `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True`。
-
 - AutoDL 上 sulab 的公钥何时删除。
 
 ## Decision Log
@@ -100,3 +97,6 @@ Acceptance: 小模型上两条路径 loss 与 LoRA 梯度一致（含 tool_mask�
 - 2026-11-18 · E0/E1 完整测试集在 sulab 立即运行，与 infomall PREREG33 共用卡 1（老师拍板）。
 - 2026-11-18 · 共卡试跑 OOM，且使 PREREG33 的 q72c 每步从 91 s 变慢到 113–127 s；改为等 infomall 排队脚本全部结束、整卡空闲后再跑（老师选 B，不用 AutoDL）。
 - 2026-11-18 · 不更换训练主模型；更大的开源模型只作零样本参考上限（T-010）。
+- 2026-11-20 · 正式 GRPO 打开 `use_liger_kernel`，`train_grpo.py` 默认设 `expandable_segments:True`；Liger 连带的内核数值变化留档于 deviations.md（学生决定）。
+- 2026-11-20 · `fingerprint_upstream.sh` 固定 `LC_ALL=C`，AutoDL 现有指纹不变（学生授权 Claude 自行修复）。
+- 2026-11-20 · 编号撞车：Codex 的 Mac 测速与 Claude 的 Liger 都写作 T-011；看板上 Liger 改为 T-012。

@@ -9,6 +9,9 @@ import os
 from pathlib import Path
 import sys
 
+# T-012：48 GB 卡上 reserved 接近上限，用可扩展段减少显存碎片（不改变数值）；外部已设置时不覆盖。
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
+
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT / "src"))
 

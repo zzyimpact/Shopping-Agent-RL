@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
+# 固定排序规则：sort 的结果依赖区域设置，否则不同机器（如 en_US.UTF-8 与 C）会得到不同指纹。
+export LC_ALL=C
 
 # 对 upstream source/config 做稳定 fingerprint；数据、索引、日志和缓存不计入。
 UPSTREAM_ROOT="${UPSTREAM_ROOT:-/root/ShopSimulator}"

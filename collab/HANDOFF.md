@@ -113,3 +113,25 @@
 - **Open decisions**：见 PLAN“待拍板”的指纹区域设置与正式 GRPO 是否采用 Liger。第 2 步保留显存 46.4 GiB 已接近 48 GB 卡上限（碎片约 16 GiB）；在 AutoDL 96 GB 上无影响，若在 48 GB 卡上跑正式 GRPO，建议加 `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True`（不改变数值）。
 - **Deviation from DESIGN.md**：None。
 - **Next command**：学生决定后，在 AutoDL 上用同一 override 跑一次 admission 确认（`pip install --no-deps liger-kernel==0.8.4`）。
+
+### 2026-11-20 · Claude → 学生 · T-012 采纳 Liger、指纹修复、T-013 归档工具
+
+- **Implemented**：Liger 分支合入 main；`configs/training/grpo.yaml` 打开 `use_liger_kernel`；`train_grpo.py` 默认 `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True`（外部已设置时不覆盖）；`fingerprint_upstream.sh` 固定 `LC_ALL=C`（sulab 修复后得到 `2c8373d7…`，与 AutoDL 一致）；新增 `scripts/archive_runs.py`。
+- **Reused**：run_manifest 已记录的 git commit/dirty 与依赖版本；评测输出目录结构。
+- **Files changed**：configs/training/grpo.yaml、scripts/train_grpo.py、scripts/fingerprint_upstream.sh、scripts/archive_runs.py、tests/training/test_grpo.py、tests/training/test_archive_runs.py、experiments/deviations.md、collab/PLAN.md。
+- **Validation**：sulab 上 `tools/handoff.py --verify --python $PY --base origin/main` 真实输出（净增行数含合入的 Liger 代码）：
+
+```text
+测试：通过 288，失败 17（其中基线上同样失败 17，多为本机缺依赖或缺本地 data/），跳过 23；相对 base 的回归 0
+冻结合同：未改动
+实验记录：只追加，通过
+数据/权重产物：未混入
+密钥：未发现
+代码增量：非测试 Python 净增 310 行，新增宽泛 except 0 处（偏大，请确认是否都必要）
+验证：通过
+```
+
+- **Artifacts**：少样本运行试归档：7 个文件，附件 0.3 MiB；environment.json 记录了 torch 2.8.0+cu128、CUDA 12.8、4 × RTX 4090 D、驱动 620、pip freeze 73 项、代码 `0377805`（仅未跟踪的 `data` 软链）。
+- **Open decisions**：T-014 GRPO 档位（见 PLAN 待拍板）。
+- **Deviation from DESIGN.md**：见 deviations.md “Liger adopted for formal GRPO (T-012)”。
+- **Next command**：sulab 评测全部完成后运行 archive_runs.py，再 `gh release create` 上传附件。

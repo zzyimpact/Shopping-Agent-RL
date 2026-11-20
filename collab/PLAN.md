@@ -21,6 +21,8 @@
 | T-010 | 强模型参考上限：Qwen3.8-27B-FP8 零样本，固定 128 题 | Backlog | Claude → Codex | 需一张 ≥35 GB 空闲卡（PREREG33/34 之后）；vLLM 服务 + 复用教师 API 客户端 |
 | T-011 | Mac MPS 短、中、长轨迹测速及 2686 次评测耗时推算 | Review | Codex → 学生 | 18 条实测＋32K容量探针；中心约5天，排期约一周；见 docs/MAC_EVAL_BENCHMARK.md，SFT长尾为敏感性情景 |
 | T-012 | GRPO 显存：Liger 融合损失（不生成整段 logits） | Done | Claude → 学生 | 提交里写作 T-011（与 Mac 测速撞号）；已合入 main；正式配置已打开（学生 2026-11-20 决定），见 deviations.md |
+| T-013 | 实验交接归档（小文件进 Git，原始文件作 Release 附件，超大文件列清单） | In progress | Claude → 学生 | `scripts/archive_runs.py` 已在少样本运行上试通；sulab 各评测跑完后统一归档到 `experiments/archive/` 与 Release |
+| T-014 | 正式 GRPO（Liger） | Backlog | 学生定档 → Claude 在 sulab 排队 | 4090D 实测每组 8 条约 1000 s：L0 约 70 天、L1 约 9 天、L2 约 3 天；需学生选档，见待拍板 |
 
 ## 任务合同
 
@@ -45,6 +47,17 @@ Acceptance: 学生确认等待条件；队列日志能看出等待原因。
 ```
 
 ## 任务合同（续）
+
+### T-013 实验交接归档
+
+```text
+Goal:       每个运行的原始日志、逐题结果、配置、命令、环境与校验和可交接：小文件进 Git，原始文件作 GitHub Release 附件，超大文件列清单。
+Allowed:    新增 scripts/archive_runs.py 与测试；在 sulab 生成归档；在本仓库建 Release 并上传附件；提交 experiments/archive/。
+Forbidden:  修改运行目录；把权重、checkpoint 或受限数据提交进 Git。
+Acceptance: INDEX.md 每个运行一行（完成情况、Rsucc、附件 sha256）；files.tsv 覆盖运行目录与日志全部文件；large_items.tsv 列出未打包文件与位置。
+已知缺口：评测只记录每轮模型输出与动作（responses.jsonl、episodes.jsonl），不记录环境观察原文；正在运行的评测不改代码，
+          观察原文可用 TEST 服务按 task_id 与 episode_seed 重放补齐，或在后续运行中加记录。
+```
 
 ### T-010 强模型参考上限
 
@@ -86,6 +99,7 @@ Acceptance: 小模型上两条路径 loss 与 LoRA 梯度一致（含 tool_mask�
 
 ## 待拍板
 
+- T-014 正式 GRPO 的规模档位（`docs/THESIS_SCOPE_AND_PLAN.md` 第 4 节 L0–L3）：按 sulab 4090D 实测（admission 4 步，每组 8 条 rollout 约 590–1340 s，平均约 1000 s，生成约 9 token/s），L0（200×32×8）约 70 天不可行，L1（50×16×8）约 9 天，L2（30×16×4）约 3 天。
 - AutoDL 上 sulab 的公钥何时删除。
 
 ## Decision Log

@@ -19,7 +19,7 @@
 | T-008 | GRPO P0 性能观测（未提交的 instrumentation） | In progress | 学生 | AutoDL `code/` 工作区，分支 `p0/grpo-throughput-instrumentation` |
 | T-009 | 与导师确认 GRPO 决策日期与降级档位 | Backlog | 学生 | 见 `docs/THESIS_SCOPE_AND_PLAN.md` 第 4 节 |
 | T-010 | 强模型参考上限：Qwen3.8-27B-FP8 零样本，固定 128 题 | Backlog | Claude → Codex | 需一张 ≥35 GB 空闲卡（PREREG33/34 之后）；vLLM 服务 + 复用教师 API 客户端 |
-| T-011 | GRPO 显存：可选的 Liger 融合损失（不生成整段 logits） | Review | Claude → 学生 / Codex | 分支 `feat/grpo-liger-T011`；sulab 小模型检查通过（1K–8K token，梯度相对差 ≤2e-5，8K 显存 30.1→1.7 GB）；待 AutoDL 真实 8B admission |
+| T-011 | GRPO 显存：可选的 Liger 融合损失（不生成整段 logits） | Review | Claude → 学生 / Codex | 分支 `feat/grpo-liger-T011`；小模型等价性、真实 8B 32.5K token 最坏探针（30.5 GiB）、sulab 在线 admission 4 步均通过；待学生决定是否用于正式 GRPO |
 
 ## 任务合同
 
@@ -74,6 +74,9 @@ Acceptance: 小模型上两条路径 loss 与 LoRA 梯度一致（含 tool_mask�
 ```
 
 ## 待拍板
+
+- `scripts/fingerprint_upstream.sh` 没有固定排序的区域设置：同一份上游源码，sulab（`en_US.UTF-8` 生效）算出 `8f6cd074…`，AutoDL（该区域设置未安装，退回 C 排序）算出 `2c8373d7…`。建议在脚本开头加 `export LC_ALL=C`，AutoDL 上的现有指纹不变（已在 sulab 用 `LC_ALL=C` 复现 `2c8373d7…`）。
+- 正式 GRPO 是否打开 `use_liger_kernel`（会连带替换 RMSNorm/RoPE/SwiGLU 内核，见 T-011）；48 GB 卡上是否同时设 `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True`。
 
 - AutoDL 上 sulab 的公钥何时删除。
 

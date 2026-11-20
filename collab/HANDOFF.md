@@ -62,3 +62,35 @@
   /root/autodl-tmp/shop-rl-preflight/.venv/bin/python -m pip install --no-deps liger-kernel==0.8.4
   # 在 GRPO admission 用的 YAML override 里加：grpo: {use_liger_kernel: true}，其余与 OOM 那次完全相同
   ```
+
+### 2026-11-20 · Claude → 学生、Codex · T-011 真实 8B 显存验收（sulab）
+
+- **Implemented**：`scripts/check_liger_grpo.py --model-path`：加载真实 Qwen3-8B（bf16）+ 与项目相同的 LoRA（q/k/v/o，r=8，alpha=16），开梯度检查点，把一条接近上下文上限的合成序列送进 Liger 路径做一次前向与反向。
+- **Validation**（sulab 4090 D 48 GB，空闲卡 `GPU-14e198c1`）：
+  - **A 最坏情况探针**：1,500 + 31,000 = 32,500 token，权重 15.3 GiB，峰值 **30.5 GiB 分配 / 30.8 GiB 保留**，无 OOM。
+  - **B 在线 admission**：与学生 OOM 那次相同的配置（single_persona，基座起步，G=8，1 组，4 步，LoRA r=8 q/k/v/o，32K 上下文，`--admission`），只加 `grpo.use_liger_kernel: true`；默认显存分配器。训练集服务用 `LC_ALL=C` 算出的指纹 `2c8373d7…` 启动。
+
+    | 步 | 峰值分配 | 峰值保留 | 更新耗时 | 平均步数 | 组内奖励 |
+    |---|---|---|---|---|---|
+    | 1 | 19.6 GiB | 21.8 GiB | 49 s | 5.1 | 0.125 |
+    | 2 | 30.3 GiB | 46.4 GiB | 279 s | 13.1 | 0.0（零方差组，grad_norm=0） |
+    | 3 | 19.4 GiB | 33.2 GiB | 42 s | 5.4 | 0.125 |
+    | 4 | 25.9 GiB | 33.2 GiB | 165 s | 9.5 | 0.125 |
+
+    无 Traceback/OOM；checkpoint-1…4 与 final 均写出；每步 LoRA 哈希都改变。对照：AutoDL 96 GB 上不开 Liger 时峰值 62 GB 分配 / 90 GB 保留并 OOM。
+  - 说明：rollout 记录里没有含观察 token 的完整轨迹长度；TRL 的 `completions/max_length`（最大 2,799）看起来只计模型生成部分。第 2 步平均 13.1 步、更新 279 s、峰值与 A 相当，推断含长轨迹，但未直接证实；最坏情况以 A 为准。
+  - `python3 tools/handoff.py --verify`：
+
+    ```
+测试：通过 274，失败 27（其中基线上同样失败 27，多为本机缺依赖或缺本地 data/），跳过 24；相对 HEAD 的回归 0
+冻结合同：未改动
+实验记录：只追加，通过
+数据/权重产物：未混入
+密钥：未发现
+代码增量：非测试 Python 净增 47 行，新增宽泛 except 0 处
+验证：通过
+    ```
+- **Artifacts**：sulab `runs/sulab-grpo-liger-admission-single_persona-seed1/`（admission 产物，不是正式训练）；训练集服务已停止。
+- **Open decisions**：见 PLAN“待拍板”的指纹区域设置与正式 GRPO 是否采用 Liger。第 2 步保留显存 46.4 GiB 已接近 48 GB 卡上限（碎片约 16 GiB）；在 AutoDL 96 GB 上无影响，若在 48 GB 卡上跑正式 GRPO，建议加 `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True`（不改变数值）。
+- **Deviation from DESIGN.md**：None。
+- **Next command**：学生决定后，在 AutoDL 上用同一 override 跑一次 admission 确认（`pip install --no-deps liger-kernel==0.8.4`）。

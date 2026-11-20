@@ -15,6 +15,12 @@
 
     CUDA_VISIBLE_DEVICES=GPU-xxxx python scripts/check_liger_grpo.py \
         --tokenizer <Qwen3-8B 目录> --tokens 1024 --accum 1 4
+
+另有真实模型探针（--model-path）：加载真实 Qwen3-8B（bf16）+ 与项目相同的 LoRA，开梯度检查点，
+把一条接近 32K 上下文上限的合成序列送进 Liger 路径做一次前向与反向，报告峰值显存（最坏情况，确定性）：
+
+    CUDA_VISIBLE_DEVICES=GPU-xxxx python scripts/check_liger_grpo.py \
+        --tokenizer <Qwen3-8B 目录> --model-path <Qwen3-8B 目录> --prompt 1500 --tokens 31000
 """
 
 from __future__ import annotations
@@ -39,6 +45,52 @@ def build_model(vocab: int, hidden: int, layers: int, seed: int):
     lora = LoraConfig(r=8, lora_alpha=16, target_modules=["q_proj", "k_proj", "v_proj", "o_proj"],
                       lora_dropout=0.0, init_lora_weights=False, task_type="CAUSAL_LM")
     return get_peft_model(model, lora)
+
+
+def load_real_model(path: str):
+    """与 src/training/grpo.py 的 Direct GRPO 相同：bf16 基座 + LoRA q/k/v/o（r=8，alpha=16），梯度检查点。"""
+    import torch
+    from peft import LoraConfig, get_peft_model
+    from transformers import AutoModelForCausalLM
+
+    model = AutoModelForCausalLM.from_pretrained(path, dtype=torch.bfloat16, local_files_only=True).to("cuda")
+    lora = LoraConfig(r=8, lora_alpha=16, target_modules=["q_proj", "k_proj", "v_proj", "o_proj"],
+                      lora_dropout=0.0, task_type="CAUSAL_LM")
+    model = get_peft_model(model, lora)
+    model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+    model.enable_input_require_grads()
+    model.config.use_cache = False
+    return model
+
+
+def real_model_probe(args, tokenizer) -> int:
+    import torch
+
+    model = load_real_model(args.model_path)
+    weights_gib = torch.cuda.memory_allocated() / 2**30
+    inputs = make_inputs(model.config.vocab_size, args.prompt, args.tokens, args.seed)
+    inputs = {k: v[:1] if v.dim() else v for k, v in inputs.items()}  # 正式 GRPO 的 microbatch 为 1
+    inputs["num_items_in_batch"] = (inputs["completion_mask"] * inputs["tool_mask"]).sum().float()
+    report = {"mode": "real_model_probe", "model_path": args.model_path, "prompt_tokens": args.prompt,
+              "completion_tokens": args.tokens, "total_tokens": args.prompt + args.tokens,
+              "weights_gib": round(weights_gib, 2),
+              "card_total_gib": round(torch.cuda.get_device_properties(0).total_memory / 2**30, 2)}
+    with tempfile.TemporaryDirectory() as out:
+        trainer = build_trainer(model, tokenizer, liger=True, accum=1, tokens=args.tokens, out=out)
+        model.train()
+        torch.cuda.reset_peak_memory_stats()
+        try:
+            loss = trainer.compute_loss(model, inputs)
+            loss.backward()
+            torch.cuda.synchronize()
+            report.update(loss=float(loss.detach()), oom=False)
+        except torch.OutOfMemoryError as exc:
+            report.update(oom=True, error=str(exc).split(". ")[0])
+    report["peak_allocated_gib"] = round(torch.cuda.max_memory_allocated() / 2**30, 2)
+    report["peak_reserved_gib"] = round(torch.cuda.max_memory_reserved() / 2**30, 2)
+    report["passed"] = not report["oom"]
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    return 0 if report["passed"] else 1
 
 
 def build_trainer(model, tokenizer, *, liger: bool, accum: int, tokens: int, out: str):
@@ -112,6 +164,7 @@ def main(argv=None) -> int:
     ap.add_argument("--layers", type=int, default=2)
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--rtol", type=float, default=1e-3)
+    ap.add_argument("--model-path", help="真实模型探针：只跑 Liger 路径，报告峰值显存")
     args = ap.parse_args(argv)
 
     import torch
@@ -119,6 +172,8 @@ def main(argv=None) -> int:
     if not torch.cuda.is_available():
         raise SystemExit("需要 GPU：Liger 是 Triton 内核")
     tokenizer = AutoTokenizer.from_pretrained(args.tokenizer, local_files_only=True)
+    if args.model_path:
+        return real_model_probe(args, tokenizer)
     inputs = make_inputs(args.vocab, args.prompt, args.tokens, args.seed)
     report, ok = {"tokens": args.tokens, "vocab": args.vocab, "checks": []}, True
     with tempfile.TemporaryDirectory() as out:

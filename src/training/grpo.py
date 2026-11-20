@@ -36,6 +36,9 @@ class GRPOSpec:
     logging_steps: int = 1
     # Admission-only override; formal training leaves this unset.
     scheduler_horizon: int | None = None
+    # T-011 显存：用 TRL 自带的 Liger 融合损失，按块计算 lm_head 与 GRPO 损失，不生成整段 logits。
+    # 默认关闭；不设置时 config 身份与既有 run 相同。
+    use_liger_kernel: bool = False
 
     def validate(self, init: str) -> None:
         if (self.loss_type, self.beta, self.scale_rewards) != ("grpo", 0.0, "group"):
@@ -272,7 +275,7 @@ def build_grpo_trainer(*, model, tokenizer, dataset, config, env_factory, use_cp
         seed=config["seed"], data_seed=config["seed"], dataloader_num_workers=0, ignore_data_skip=False,
         temperature=sampling.temperature, top_p=sampling.top_p, top_k=0,
         max_completion_length=sampling.max_context_tokens, mask_truncated_completions=False,
-        use_vllm=False, use_liger_kernel=False, disable_dropout=True,
+        use_vllm=False, use_liger_kernel=spec.use_liger_kernel, disable_dropout=True,
         use_cpu=use_cpu, bf16=not use_cpu, fp16=False, gradient_checkpointing=True,
         dataloader_pin_memory=not use_cpu,
         report_to="none", log_completions=False, save_only_model=False, eval_strategy="no",

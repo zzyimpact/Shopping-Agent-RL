@@ -20,6 +20,7 @@
 | T-009 | 与导师确认 GRPO 决策日期与降级档位 | Backlog | 学生 | 见 `docs/THESIS_SCOPE_AND_PLAN.md` 第 4 节 |
 | T-010 | 强模型参考上限：Qwen3.8-27B-FP8 零样本，固定 128 题 | Backlog | Claude → Codex | 需一张 ≥35 GB 空闲卡（PREREG33/34 之后）；vLLM 服务 + 复用教师 API 客户端 |
 | T-011 | Mac MPS 短、中、长轨迹测速及 2686 次评测耗时推算 | Review | Codex → 学生 | 18 条实测＋32K容量探针；中心约5天，排期约一周；见 docs/MAC_EVAL_BENCHMARK.md，SFT长尾为敏感性情景 |
+| T-012 | GRPO 显存：可选的 Liger 融合损失（不生成整段 logits） | Review | Claude → 学生 / Codex | 分支 `feat/grpo-liger-T011`（提交里写作 T-011，与 Mac 测速撞号后改为 T-012）；小模型等价性、真实 8B 32.5K token 最坏探针（30.5 GiB）、sulab 在线 admission 4 步均通过；待学生决定是否用于正式 GRPO |
 
 ## 任务合同
 
@@ -67,7 +68,26 @@ Forbidden:  改正式 CUDA 入口或冻结合同；合并诊断结果到正式 r
 Acceptance: Base/SFT 各完成短中长各两题；报告每题时间、分层推算、样本及后端限制。
 ```
 
+### T-012 GRPO Liger 融合损失
+
+```text
+Goal:       给 GRPO 加一个默认关闭的开关 grpo.use_liger_kernel，打开后用 TRL 1.12 自带的 LigerFusedLinearGRPOLoss，
+            按块计算 lm_head 与损失，消除约 30K token 轨迹时一次性分配约 17.6 GiB 整段 logits 的 OOM。
+Allowed:    src/training/grpo.py（GRPOSpec 字段 + 传给 GRPOConfig）；tests/training/test_grpo.py；
+            新增 scripts/check_liger_grpo.py（GPU 正确性检查）；requirements-training.txt 增加 liger-kernel==0.8.5；
+            experiments/deviations.md 追加依赖偏差。
+Must reuse: TRL 1.12 的 use_liger_kernel 路径（env_mask → tool_mask 的损失掩码）；现有 GRPO 配置与测试。
+Forbidden:  改变默认行为或已有 run 的 config 身份；改 max_context / G / 步数；启动正式 GRPO；升级 trl / transformers / torch。
+Expected:   开关 + CPU 接线测试；check_liger_grpo.py 在小模型上对比标准路径与 Liger 路径。
+Acceptance: 小模型上两条路径 loss 与 LoRA 梯度一致（含 tool_mask，accum=1 与 accum>1 都一致）；
+            去掉 tool_mask 时 Liger 损失改变（证明掩码生效）；Liger 路径峰值显存明显更低；
+            之后由学生在 AutoDL 用真实 8B 与最长轨迹做一次 admission 验收（T-011 之外）。
+```
+
 ## 待拍板
+
+- `scripts/fingerprint_upstream.sh` 没有固定排序的区域设置：同一份上游源码，sulab（`en_US.UTF-8` 生效）算出 `8f6cd074…`，AutoDL（该区域设置未安装，退回 C 排序）算出 `2c8373d7…`。建议在脚本开头加 `export LC_ALL=C`，AutoDL 上的现有指纹不变（已在 sulab 用 `LC_ALL=C` 复现 `2c8373d7…`）。
+- 正式 GRPO 是否打开 `use_liger_kernel`（会连带替换 RMSNorm/RoPE/SwiGLU 内核，见 T-011）；48 GB 卡上是否同时设 `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True`。
 
 - AutoDL 上 sulab 的公钥何时删除。
 

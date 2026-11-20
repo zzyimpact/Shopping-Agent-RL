@@ -52,3 +52,19 @@ reference, data-size ablation) and error analysis. GRPO (E3 first, then E2) is
 conditional on a dated decision gate and downgrade ladder. The DESIGN.md
 experiment matrix remains the original paper-reproduction target. See
 `docs/THESIS_SCOPE_AND_PLAN.md`.
+
+# Strong-model reference via vLLM (T-010, 2026-11-20)
+
+`Qwen/Qwen3.8-27B-FP8` (snapshot `017b9c7a`) is evaluated zero-shot on the
+fixed-128 `single_persona` TEST subset as a reference upper bound only; it is
+never used for training and its numbers are not merged into E0/E1 results.
+Prompting, persona sanitization, TEST service, rewards, 30 action steps and the
+frozen generation contract (non-thinking, temperature 0.7, top_p 0.8, top_k 20,
+min_p 0, 512 new tokens, 32768 context budget) are unchanged. Differences:
+
+- Generation runs in vLLM 0.34.0 (`vllm/vllm-openai:latest`, FP8 weights) through
+  `--policy-endpoint`; the per-episode local seed does not control server-side
+  sampling, so episodes are not seed-reproducible.
+- Prompt length for the context budget comes from vLLM `/tokenize` with the same
+  chat template; no local tokenizer is loaded, so `full_trajectory_tokens` and
+  `observation_header_tokens` are recorded as null.

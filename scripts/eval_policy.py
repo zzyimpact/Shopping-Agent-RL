@@ -45,6 +45,8 @@ def parse_config(argv=None):
     parser.add_argument("--few-shot-data", help="少样本基线：冻结的 SFT train.jsonl（只含 TRAIN 任务）")
     parser.add_argument("--few-shot-k", type=int, help="少样本示范条数；不传则为零样本")
     parser.add_argument("--few-shot-seed", type=int, help="示范抽样种子，默认 1")
+    parser.add_argument("--policy-endpoint", help="T-010 强模型参考：vLLM OpenAI 兼容服务地址；--model-path 仍指向本地快照（记录元数据）")
+    parser.add_argument("--served-model", help="与 --policy-endpoint 同用：vLLM 的 --served-model-name")
     reward = parser.add_mutually_exclusive_group()
     reward.add_argument("--reward", choices=("strict", "loose"))
     reward.add_argument("--alpha", type=float)
@@ -68,6 +70,10 @@ def parse_config(argv=None):
             parser.error("少样本基线只用于基础模型，不与 --adapter 同用")
         config.setdefault("few_shot_seed", 1)
         config["few_shot_format"] = FEW_SHOT_FORMAT_VERSION
+    if bool(config.get("policy_endpoint")) != bool(config.get("served_model")):
+        parser.error("--policy-endpoint 与 --served-model 必须同时给出")
+    if config.get("policy_endpoint") and (config.get("adapter_path") or config.get("few_shot_k")):
+        parser.error("强模型参考只做零样本，不与 --adapter 或少样本同用")
     config.setdefault("endpoint", "http://127.0.0.1:5500")
     for key in ("scenario", "model_path", "task_manifest", "output_dir"):
         if not config.get(key):
@@ -201,14 +207,19 @@ def main(argv=None) -> int:
     print(json.dumps({"event": "environment_health", "health": health}), flush=True)
     import torch
     from transformers import set_seed
-    if not torch.cuda.is_available() or torch.cuda.device_count() != 1:
+    remote = config.get("policy_endpoint")
+    if not remote and (not torch.cuda.is_available() or torch.cuda.device_count() != 1):
         raise ValueError("formal evaluator requires one visible CUDA GPU; no CPU fallback")
     root = prepare_eval_run(config, inputs, resume=resume)
     set_seed(config["seed"])
     print(json.dumps({"event": "model_loading", "path": config["model_path"], "run": str(root)}), flush=True)
-    policy = QwenPolicy(config["model_path"], tokenizer_path=config["tokenizer_path"] or config["model_path"],
-                       adapter_path=config["adapter_path"], generation=GenerationConfig(**config["generation"]),
-                       device_map={"": 0})
+    if remote:  # 采样在 vLLM 服务端进行，不受本地 per-episode 种子控制（见 deviations）
+        from training.remote_policy import OpenAICompatPolicy
+        policy = OpenAICompatPolicy(remote, config["served_model"], GenerationConfig(**config["generation"]))
+    else:
+        policy = QwenPolicy(config["model_path"], tokenizer_path=config["tokenizer_path"] or config["model_path"],
+                            adapter_path=config["adapter_path"], generation=GenerationConfig(**config["generation"]),
+                            device_map={"": 0})
     if config.get("few_shot_k"):
         demos = few_shot_demonstrations(config, task_ids)
         if [d["task_id"] for d in demos] != inputs["few_shot_task_ids"]:

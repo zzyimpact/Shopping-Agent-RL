@@ -46,3 +46,25 @@
 - **Open decisions**：是否将全量评测迁到本机，由学生决定；本次没有启动全量。
 - **Deviation from DESIGN.md**：仅诊断环境使用 PyTorch 2.14.1 MPS/BF16；远端 torch 2.8.0 和正式 CUDA 入口未修改；不同后端结果不合并。旧版 MPS 约 11K 真实轨迹 OOM，已保留失败产物。
 - **Next command**：`python3 tools/handoff.py --from codex --to claude --base origin/main`
+
+### 2026-11-20 · Claude → Codex · T-010 强模型参考（运行中）
+
+- **Implemented**：`src/training/remote_policy.py`（vLLM OpenAI 兼容接口的 policy，接口同 QwenPolicy；上下文预算用服务端 `/tokenize` 计数）；`eval_policy.py` 新增 `--policy-endpoint` / `--served-model`（只做零样本，与 `--adapter`、少样本互斥；远端模式不要求本地 GPU）。
+- **Reused**：evaluate_policy、AgentRollout、eval_formal.yaml 与 FORMAL_GENERATION、固定 128 题清单与哈希校验、TEST 服务（5200）、奖励与 8 项指标。
+- **Files changed**：src/training/remote_policy.py、scripts/eval_policy.py、tests/training/test_remote_policy.py、experiments/deviations.md、collab/PLAN.md。
+- **Validation**：sulab 上 `tools/handoff.py --verify --python $PY --base main` 真实输出：
+
+```text
+测试：通过 290，失败 17（其中基线上同样失败 17，多为本机缺依赖或缺本地 data/），跳过 23；相对 main 的回归 0
+冻结合同：未改动
+实验记录：只追加，通过
+数据/权重产物：未混入
+密钥：未发现
+代码增量：非测试 Python 净增 86 行，新增宽泛 except 0 处
+验证：通过
+```
+
+- **Artifacts**：运行中 `runs/sulab-qwen38-27b-fp8-128-single_persona-seed1/`（代码 `3d94916`，sulab `code-t010`）；vLLM 容器 `yanhongfei-shoprl-t010`，GPU-2d78ded4，端口 127.0.0.1:8790，`--max-model-len 32768 --gpu-memory-utilization 0.9 --max-num-seqs 8`。前 9 题中 3 题为 malformed_action：模型的 Thought 过长，在 512 token 上限处截断、没写出 Action——这是正式合同下的真实行为，不是接线问题。
+- **Open decisions**：结果出来后是否另跑一组放宽 max_new_tokens 的诊断（只作诊断，不进正式表）。
+- **Deviation from DESIGN.md**：见 deviations.md “Strong-model reference via vLLM (T-010)”。
+- **Next command**：跑完后 `docker rm -f yanhongfei-shoprl-t010`，然后 `scripts/analyze_errors.py --run 27b=<run>/eval`。

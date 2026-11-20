@@ -48,6 +48,11 @@ def run(cmd, cwd=None) -> str:
     return result.stdout.strip() if result.returncode == 0 else f"<failed: {result.stderr.strip()[-200:]}>"
 
 
+def probe_torch(python: str):
+    out = run([python, "-c", PROBE])
+    return json.loads(out) if out.startswith("{") else {"error": out}
+
+
 def capture_environment(code: Path, python: str) -> dict:
     driver = Path("/proc/driver/nvidia/version")
     return {
@@ -57,7 +62,7 @@ def capture_environment(code: Path, python: str) -> dict:
                  "branch": run(["git", "rev-parse", "--abbrev-ref", "HEAD"], code),
                  "dirty_files": run(["git", "status", "--porcelain"], code).splitlines()},
         "python": run([python, "--version"]),
-        "torch_cuda": json.loads(run([python, "-c", PROBE]) or "{}") if python else None,
+        "torch_cuda": probe_torch(python),
         "nvidia_driver": driver.read_text().splitlines()[0] if driver.exists() else None,
         "pip_freeze": run([python, "-m", "pip", "freeze"]).splitlines(),
     }

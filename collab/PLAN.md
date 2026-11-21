@@ -143,3 +143,9 @@ Acceptance: 配置解析为G8/K8/U50/m1/accum64、两init分开，原formal不�
 沿用既有归档任务，不新增重复编号、不重跑实验：交接Liger A/B已有配置、console、metrics、checkpoint索引；
 更新Base/SFT full-test、few-shot、T-010最新时间戳/summary与归档链接。最新main已有T-004分片合并与T-015复核完成，
 但不把合并脚本完成当成评测结果已完成。详细待交清单见本轮handoff。
+
+## 2026-11-21 · T-014 老师资源授权（Claude 记录）
+
+- 老师原话：“如果可能，4张空闲gpu卡都用上。”“可以，2张训练2张评测，先跑Direct”。即 sulab 4 卡：2 张训练（每路线单卡单进程），2 张评测（27B 诊断、checkpoint 中间评测）；当前评测跑完后先启动 Direct。
+- 协议不允许多卡训练单条路线，4 卡全用于训练需改方案，未做。
+- SFT-init 阻塞：正式 SFT run_manifest 记录的基础模型路径为 AutoDL 的 `/root/autodl-tmp/Qwen3-8B`，sulab 模型在 HF 缓存，`validate_lineage` 必然拒绝。可选方案（待老师/学生定）：sulab 上由管理员建同名软链接（不改代码），或经合同修改校验以认可 `SHOPRL_REMOTE_ROOT` 映射。未解决前不启动 SFT-init。

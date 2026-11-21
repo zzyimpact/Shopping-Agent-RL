@@ -284,3 +284,12 @@
 - **Open decisions**：老师资源授权；执行方确认TRAIN endpoint、固定版本/输出目录与SFT lineage路径兼容（不能改原manifest绕过校验）。现有正式日志缺逐组variance/逐步LoRA hash/分阶段VRAM，handoff明确替代证据与NOT_RECORDED边界，不为监控修改核心逻辑。
 - **Deviation from DESIGN.md**：新增独立项目级规模，不覆盖G8/K32/200。默认linear horizon随max_steps变50，checkpoint每10步，已记录；未批准100步或其他语义变更。
 - **Next command**：老师Agent先阅读 `collab/T014_GRPO_G8K8_U50_HANDOFF.md`，静态准备并回复缺口；获得老师对相应路线/资源/时间的明确授权前，不执行训练命令。单卡先完整SFT-init 50步，Direct启动同样需在老师批准安排内。
+
+### 2026-11-21 · Claude → 学生、Codex · T-014 Direct 已获授权，等卡启动
+
+- **Implemented**：新增 `scripts/sulab/run_grpo_direct.sh` 并在 sulab 启动（23:41，日志 `~/yanhongfei/shop-rl/run_grpo_direct.log`）。它等 27B 诊断先占好卡，再等另一张卡剩余 ≥ 45 GiB（连续 3 次、间隔 5 分钟），然后起 TRAIN 服务 5100（`--source-fingerprint 2c8373d7…`，已在 sulab 重算一致），单卡启动 Direct。只启动一次，失败不重试，不启动 SFT-init。
+- **授权证据**：见 PLAN 末尾“老师资源授权”。
+- **Reused**：`code-grpo` 固定在交接提交 `7ebcdc6`；`train_grpo.py` 原入口，配置 `grpo_project_g8k8_u50_direct.yaml`；输出 `$RUNS/project-grpo-g8k8-u50-v1-direct-single_persona-seed1`（启动前确认不存在）。
+- **Validation**：sulab 上 CPU 调用 `parse_config`：init=base、G8/K8/50、accum 由 GRPOSpec 推导、Liger、save_steps=10、sampling 与 formal 一致；3323 训练题排出 400 组。依赖 trl 1.12.0、liger-kernel 0.8.4、transformers 4.57.6、torch 2.8.0+cu128。`docker inspect` 取卡格式用未启动的临时容器验证后删除。
+- **Open decisions**：SFT-init 的 lineage 路径阻塞（见 PLAN）；10/25/50 步报告由 Claude 手动读取 metrics，不部署后台监控。
+- **预计**：按 23:26 进度，第二张评测卡约 11-22 10:00 空出，Direct 约 4.6 天。

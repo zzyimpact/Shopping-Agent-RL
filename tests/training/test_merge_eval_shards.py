@@ -49,6 +49,9 @@ def test_merge_drops_overshoot_and_covers_manifest(tmp_path, manifest):
     assert [json.loads(l)["manifest_index"] for l in responses] == [0, 1, 2, 3]
     sources = json.loads((tmp_path / "merged/merge.json").read_text())["sources"]
     assert [s["range"] for s in sources] == [[0, 2], [2, 4]]
+    from training.runtime import sha256_file
+    assert [s["episodes_sha256"] for s in sources] == [
+        sha256_file(main / "eval/episodes.jsonl"), sha256_file(shard / "eval/episodes.jsonl")]
 
 
 def test_merge_rejects_gap_and_config_mismatch(tmp_path, manifest):

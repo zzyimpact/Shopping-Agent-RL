@@ -14,3 +14,14 @@ MANIFESTS=$SHOPRL_REMOTE_ROOT/data/shopsim/manifests
 ADAPTER=$RUNS/sft-single-persona-full32k-4epochs-v1/checkpoints/final
 FEWSHOT_DATA=$CODE/data/sft_frozen/single_persona_budgeted_v1/train.jsonl
 export PYTHONPATH=$CODE/src
+
+# 申请了 GPU 的容器数（与 infomall 的 others() 同一判据）。docker 查询失败时返回非零、不输出，
+# 调用方必须把失败当作“忙”，不能当作没有容器（T-015）。
+gpu_containers() {
+  local ids out
+  ids=$(docker ps -q) || return 1
+  [ -z "$ids" ] && { echo 0; return 0; }
+  # shellcheck disable=SC2086
+  out=$(docker inspect $ids --format '{{json .HostConfig.DeviceRequests}}') || return 1
+  grep -c gpu <<< "$out" || true
+}

@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import signal
 import subprocess
 from dataclasses import asdict
 from pathlib import Path
@@ -184,7 +185,13 @@ def validate_eval_health(health, *, base_seed=None):
         raise ValueError("evaluation endpoint RNG strategy/base seed mismatch")
 
 
+def restore_sigint():
+    """非交互 bash 用 & 启动的进程继承“忽略 SIGINT”；恢复默认处理，kill -INT 才能保存进度后退出（T-015）。"""
+    signal.signal(signal.SIGINT, signal.default_int_handler)
+
+
 def main(argv=None) -> int:
+    restore_sigint()
     config = parse_config(argv)
     resume, dry_run = config.pop("resume"), config.pop("dry_run")
     reject_invalidated_run(config["output_dir"])

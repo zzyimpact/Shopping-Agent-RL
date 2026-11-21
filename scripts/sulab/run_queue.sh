@@ -12,9 +12,6 @@ cd "$CODE"
 log() { echo "== $(date '+%F %T') $*"; }
 
 infomall_busy() { pgrep -u "$(id -un)" -f "run_s[0-9]+\.sh" >/dev/null; }
-gpu_containers() {  # 与 infomall 的 others() 同一判据：任何申请了 GPU 的容器
-  for c in $(docker ps -q); do docker inspect "$c" --format '{{json .HostConfig.DeviceRequests}}'; done | grep -c gpu
-}
 free_cards() {  # 输出剩余 ≥ NEED_GIB 的卡的 UUID，按剩余显存从多到少
   timeout 120 $PY -c "
 import torch
@@ -26,7 +23,8 @@ wait_for_cards() {
   while true; do
     cards=$(free_cards)
     if infomall_busy; then reason="infomall 排队脚本仍在运行"
-    elif [ "$(gpu_containers)" != 0 ]; then reason="有 GPU 容器在运行"
+    elif ! n=$(gpu_containers); then reason="docker 查询失败，无法确认 GPU 容器"
+    elif [ "$n" != 0 ]; then reason="有 GPU 容器在运行"
     elif [ -z "$cards" ]; then reason="没有剩余 ≥ ${NEED_GIB} GiB 的卡"
     else reason=""
     fi

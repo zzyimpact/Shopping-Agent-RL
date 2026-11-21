@@ -7,7 +7,8 @@ source ~/yanhongfei/shop-rl/shoprl_env.sh
 log() { echo "== $(date "+%F %T") $*"; }
 cd $EVAL/code-shard
 pgrep -u "$(id -un)" -f "run_s[0-9]+\.sh" >/dev/null && { log "infomall 在运行，放弃"; exit 1; }
-[ "$(for c in $(docker ps -q); do docker inspect $c --format "{{json .HostConfig.DeviceRequests}}"; done | grep -c gpu)" != 0 ] && { log "有 GPU 容器，放弃"; exit 1; }
+n=$(gpu_containers) || { log "docker 查询失败，无法确认 GPU 容器，放弃"; exit 1; }
+[ "$n" != 0 ] && { log "有 GPU 容器，放弃"; exit 1; }
 COMMON=(--config configs/training/eval_formal.yaml --scenario single_persona --model-path "$MODEL"
         --endpoint http://127.0.0.1:5200 --seed 1 --reward strict --manifest $MANIFESTS/test_single_persona.json)
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
@@ -23,7 +24,10 @@ shard() {  # 名称 起点 UUID 额外参数...
   (  # 主运行到达分片起点就停
     while [ "$(wc -l < $main/eval/episodes.jsonl)" -lt "$s" ]; do sleep 30; done
     pid=$(pgrep -f "eval_policy.py.*--output-dir $main\$")
-    log "$n 主运行已到 $s 题，SIGINT $pid"; [ -n "$pid" ] && kill -INT $pid
+    log "$n 主运行已到 $s 题，SIGINT $pid"; [ -n "$pid" ] || exit 0
+    kill -INT $pid
+    for _ in $(seq 60); do kill -0 $pid 2>/dev/null || { log "$n 主运行已退出"; exit 0; }; sleep 10; done
+    log "$n 主运行 10 分钟未响应 SIGINT，改发 SIGTERM（已完成的题已逐行写入）"; kill -TERM $pid
   ) &
 }
 shard sft 860 GPU-2d78ded4-4e50-31ff-231b-051a940b8f05 --adapter "$ADAPTER"

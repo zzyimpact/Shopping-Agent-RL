@@ -21,7 +21,8 @@ streak=0
 while [ "$streak" -lt 3 ]; do
   card=$(free_card)
   if pgrep -u "$(id -un)" -f "run_s[0-9]+\.sh" >/dev/null; then reason="infomall 排队脚本仍在运行"
-  elif [ "$(for c in $(docker ps -q); do docker inspect $c --format '{{json .HostConfig.DeviceRequests}}'; done | grep -c gpu)" != 0 ]; then reason="有 GPU 容器在运行"
+  elif ! n=$(gpu_containers); then reason="docker 查询失败，无法确认 GPU 容器"
+  elif [ "$n" != 0 ]; then reason="有 GPU 容器在运行"
   elif [ -z "$card" ]; then reason="没有剩余 ≥ 40 GiB 的卡"
   else reason=""; fi
   if [ -z "$reason" ]; then streak=$((streak + 1)); else streak=0; fi

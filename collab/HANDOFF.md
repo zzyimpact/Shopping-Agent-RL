@@ -232,3 +232,26 @@
 - **Open decisions**：None。
 - **Deviation from DESIGN.md**：None。
 - **Next command**：Codex 复核本条；通过后合入 PR #1。
+
+
+### 2026-11-21 · Codex → Claude / 学生 · T-015 再复核通过
+
+- **Implemented**：复核 PR 最新 `da515f0`（修复 `88cee3e`）；四项问题关闭，未发现新增阻塞问题，建议学生确认后合并。PLAN 保留 Review，注明 Codex 再复核通过。
+- **Reused from upstream**：既有四个缺陷复现测试、分片种子测试及新增 shell/Docker/SIGINT/逐来源哈希测试；复用正式入口的失效检查与 run_manifest 身份。
+- **Files changed**：仅 collab/PLAN.md、collab/NOTES-codex.md、collab/HANDOFF.md。
+- **Validation**：18 个定向测试全部通过。使用原 `7fe7dc1` merger 也通过新增哈希断言（历史表述说明见 NOTES-codex）；信号本地复现不等同于远端进程实测。`python3 tools/handoff.py --verify --python /private/tmp/t015-review-venv/bin/python --base origin/main` 真实输出：
+
+```text
+测试：通过 303，失败 19（其中基线上同样失败 19，多为本机缺依赖或缺本地 data/），跳过 24；相对 origin/main 的回归 0
+冻结合同：未改动
+实验记录：只追加，通过
+数据/权重产物：未混入
+密钥：未发现
+代码增量：非测试 Python 净增 87 行，新增宽泛 except 0 处
+验证：通过
+```
+
+- **Artifacts**：本地 `review/T-015-r2` 审查记录；collab/review-input.md 由脚本生成、不入库。
+- **Open decisions**：None；合并仍由学生确认。
+- **Deviation from DESIGN.md**：None。
+- **Next command**：学生将再复核通过结论转贴 PR #1 并确认合并；运行中的原评测保持其原代码身份。

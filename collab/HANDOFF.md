@@ -306,3 +306,4 @@
 - **处理**：07:47 用 `eval_env.py start` 重启 TEST 服务，`scripts/sulab/resume_evals.sh` 在两张评测卡（2d78ded4、14e198c1）上每卡一个模型，依次 `--resume` 主运行与分片，完成后用 code-merge 合并；各段代码身份不变。27B 诊断待评测卡空出后再跑。
 - **GRPO**：两条路线已按 `run_grpo.sh` 启动（Direct 01:50 在 e2b6567f，SFT-init 02:00 在 9833282e）。07:45 时 Direct 完成 3 步（约 1.7 小时/步），SFT-init 完成 4 步（约 1.1 小时/步）；显存峰值 reserved 约 35–37 GiB。
 - **风险**：TRAIN 服务 5100 用的是同一份服务代码，可能同样泄漏线程，运行一两天后崩溃；Direct 还要约 3.5 天。崩溃后 GRPO 会退出，只能从最近的 checkpoint（每 10 步）续跑。待老师和学生决定应对方式。
+- **2026-11-22 补充**：老师选“崩了自动续跑”。`scripts/sulab/grpo_watchdog.sh` 07:55 起在 sulab 看守（日志 `~/yanhongfei/shop-rl/grpo_watchdog.log`）：训练进程退出、没有 final，且日志含 `endpoint unavailable` 或 TRAIN 服务不健康时，重启 5100，在原卡用原命令加 `--resume-from-checkpoint`（最近一个含 `trainer_state.json` 的 checkpoint）续跑；还没有 checkpoint 就把目录改名为 `-crashed-<时间>` 保留，再从头跑。每路线最多 3 次。其他原因只记日志。27B 诊断等卡脚本 07:55 重新挂上（旧日志 `run_27b_diagnostic.log.2`）。

@@ -13,5 +13,6 @@ sulab（4 × RTX 4090 D，与他人共用）上评测用的脚本，部署在 `~
 | `merge_when_done.sh` | T-004：主运行停在切点、分片完成后，用 `code-merge` 检出的合并脚本自动合并；只等待，不启停评测 |
 | `run_grpo.sh` | T-014：老师授权（2 卡训练、2 卡评测，先 Direct）。等 27B 诊断占好卡后，依次在空出 ≥ 45 GiB 的卡上单卡启动 Direct、SFT-init（`code-grpo` 固定提交，`COMMIT=` 指定）；每条只启动一次，不重试 |
 | `resume_evals.sh` | T-004：TEST 服务崩溃后，在 2 张评测卡上每卡一个模型，依次续跑主运行（旧监视进程在切点停下）与分片，完成后合并 |
+| `grpo_watchdog.sh` | T-014：每分钟检查两条 GRPO；因 TRAIN 服务故障退出时重启服务，在原卡从最近的完整 checkpoint 续跑（没有就改名保留后从头跑），每路线最多 3 次；其他原因不续跑 |
 
 约定（collab/README.md 红线 9）：不调用 `nvidia-smi`，用 `torch.cuda.mem_get_info` 查剩余显存；按 GPU UUID 绑卡；不抢他人排队任务的卡。

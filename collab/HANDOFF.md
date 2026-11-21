@@ -299,3 +299,10 @@
 - **Implemented**：`validate_lineage` 在基础模型/tokenizer 路径与 SFT manifest 不同时，改为要求 manifest 记录的 `model_config` / `model_index` / `tokenizer_config` 三个 sha256 全部存在且与当前模型一致，并在 lineage 里记 `base_model_match: config_sha256`；路径一致时 lineage 输出不变。学生同意由 Claude 直接修改，不另行复核。`run_grpo_direct.sh` 改为 `run_grpo.sh`：Direct 先启动，SFT-init 等下一张卡后启动，两条路线共用 TRAIN 服务 5100，代码同一提交。
 - **Validation**：sulab 上用真实正式 SFT run（`sft-single-persona-full32k-4epochs-v1/checkpoints/final`）调用 `validate_lineage` 通过，`base_model_match=config_sha256`。新增测试覆盖路径不同但 sha256 一致放行、sha256 不同或缺失拒绝。`--verify`（sulab 临时副本，`--base 7ebcdc6`）：通过 309，失败 17（基线同样 17），回归 0；冻结合同未改动；验证通过。
 - **注意**：训练进程由脚本后台启动，继承忽略 SIGINT；需要停时用 SIGTERM（会丢失最近 checkpoint 之后的进度）。
+
+### 2026-11-22 · Claude → 学生、Codex · TEST 服务 JVM 崩溃，评测续跑；GRPO 两路线在跑
+
+- **事故**：TEST 服务 5200（PID 275900，已连续运行 1 天 14 小时 54 分）于 2026-11-22 01:13 发生 JVM SIGSEGV（`jni_GetArrayLength`，见 `code-sulab/hs_err_pid275900.log`）。崩溃报告里有约 3470 个 `Thread-N` JavaThread，且都处于 `_thread_in_native`，疑似 Flask 每个请求的线程挂到 JVM 后从未解除，越积越多。四段评测（SFT 631/860、分片 205/483；基础 519/823、分片 183/520）均因 `ShopSimulator endpoint unavailable` 退出；`merge_when_done.sh` 按设计判失败退出；27B 诊断在 01:30 因 TEST 服务不可用而失败，容器已删除。
+- **处理**：07:47 用 `eval_env.py start` 重启 TEST 服务，`scripts/sulab/resume_evals.sh` 在两张评测卡（2d78ded4、14e198c1）上每卡一个模型，依次 `--resume` 主运行与分片，完成后用 code-merge 合并；各段代码身份不变。27B 诊断待评测卡空出后再跑。
+- **GRPO**：两条路线已按 `run_grpo.sh` 启动（Direct 01:50 在 e2b6567f，SFT-init 02:00 在 9833282e）。07:45 时 Direct 完成 3 步（约 1.7 小时/步），SFT-init 完成 4 步（约 1.1 小时/步）；显存峰值 reserved 约 35–37 GiB。
+- **风险**：TRAIN 服务 5100 用的是同一份服务代码，可能同样泄漏线程，运行一两天后崩溃；Direct 还要约 3.5 天。崩溃后 GRPO 会退出，只能从最近的 checkpoint（每 10 步）续跑。待老师和学生决定应对方式。

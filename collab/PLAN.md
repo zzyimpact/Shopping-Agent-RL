@@ -23,6 +23,7 @@
 | T-012 | GRPO 显存：Liger 融合损失（不生成整段 logits） | Done | Claude → 学生 | 提交里写作 T-011（与 Mac 测速撞号）；已合入 main；正式配置已打开（学生 2026-11-20 决定），见 deviations.md |
 | T-013 | 实验交接归档（小文件进 Git，原始文件作 Release 附件，超大文件列清单） | In progress | Claude → 学生 | `scripts/archive_runs.py` 已在少样本运行上试通；sulab 各评测跑完后统一归档到 `experiments/archive/` 与 Release |
 | T-014 | 正式 GRPO（Liger） | Backlog | 学生定档 → Claude 在 sulab 排队 | 4090D 实测每组 8 条约 1000 s：L0 约 70 天、L1 约 9 天、L2 约 3 天；需学生选档，见待拍板 |
+| T-015 | 复核 PR #1（评测分片、合并脚本、sulab 脚本入库、27B 诊断配置） | Review | Claude → Codex | 分支 `feat/eval-start-index-T004`；Codex 无 GitHub 账号，结论写 NOTES-codex 并在 PR 留言（学生转贴）；重点：续跑身份、合并校验、`run_queue.sh` 等卡判断 |
 
 ## 任务合同
 

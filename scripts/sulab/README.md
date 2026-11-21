@@ -1,0 +1,14 @@
+# sulab 运行脚本
+
+sulab（4 × RTX 4090 D，与他人共用）上评测用的脚本，部署在 `~/yanhongfei/shop-rl/`，从那里运行。
+仓库里的是存档与修改的源头：改动先在这里提交，再复制到 sulab；**正在运行的脚本不要覆盖**（bash 边读边执行）。
+
+| 脚本 | 用途 |
+|---|---|
+| `shoprl_env.sh` | 公共环境变量（路径、conda Python、模型与 adapter） |
+| `run_queue.sh` | T-004/T-007 评测队列：等 infomall 结束、无 GPU 容器、整卡空闲后按 UUID 绑卡并行跑 |
+| `run_shards.sh` | T-004 分片：在空卡上用 `--start-index` 跑后段题，主运行到切点后 SIGINT 停下 |
+| `t010_cleanup.sh` | T-010 评测结束后删除 vLLM 容器 |
+| `run_27b_diagnostic.sh` | T-010 诊断：27B 放宽 max_new_tokens=1024，等卡、起 vLLM、跑完删容器 |
+
+约定（collab/README.md 红线 9）：不调用 `nvidia-smi`，用 `torch.cuda.mem_get_info` 查剩余显存；按 GPU UUID 绑卡；不抢他人排队任务的卡。

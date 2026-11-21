@@ -135,3 +135,27 @@
 - **Open decisions**：T-014 GRPO 档位（见 PLAN 待拍板）。
 - **Deviation from DESIGN.md**：见 deviations.md “Liger adopted for formal GRPO (T-012)”。
 - **Next command**：sulab 评测全部完成后运行 archive_runs.py，再 `gh release create` 上传附件。
+
+### 2026-11-21 · Codex → 学生、Claude · T-013 / T-014 成果接收与 RTX-4 规模预算
+
+- **Implemented**：仅协调文档。新增 `collab/T014_RTX4_INTAKE_20261121.md`，追加 PLAN 本轮接收合同；在独立 `docs/t014-rtx4-intake-20261121` 分支交付，不改 main 或老师运行队列。
+- **Reused**：main `63dcc8d` 的 PLAN/HANDOFF/NOTES、已合入的 T-012 Liger 与 T-013 归档工具；RTX-4 既有 SFT/fixed128/P0 产物；论文附录 D.1 的 200×32×8。接收老师既有 A/B 成果，不重新审计其数值等价性。
+- **Files changed**：collab/PLAN.md（只追加）、collab/HANDOFF.md（只追加）、collab/T014_RTX4_INTAKE_20261121.md（新报告）。无核心代码、配置、冻结合同或原始实验文件改动。
+- **Validation**：本轮遵照学生“成果接收、不复做已完成实验/测试”的范围，未运行完整 `tools/handoff.py --verify`（它会对当前代码及基线各跑一遍 pytest），不声称全套验证通过。复用了该工具的静态检查函数，并检查预算算术；真实输出：
+
+  ```text
+  frozen_edits []
+  append_only_edits []
+  artifact_files []
+  secret_shape_matches 0
+  code_growth {'net_lines': 0, 'broad_excepts': 0}
+  coordination_append_only PASS
+  budget_table_arithmetic PASS (8 scenarios)
+  STATIC_CHECKS PASS; full --verify/pytest not run
+  ```
+
+  `git diff --cached --check` 通过；既有正文保持不变。没有新增训练/评测/GPU benchmark，远端只读，没有连接 sulab。
+- **Artifacts**：本文报告仅包含摘要与交接索引，不上传原始日志、逐轨迹数据、环境文件或 checkpoint。老师原始 A/B 和评测产物按 REPORTED_EXTERNAL / HANDOFF_PENDING 接收；GitHub Releases/Issues 的实时状态因本机 gh 未认证为 UNKNOWN，不能认定没有发布。
+- **Open decisions**：保留 Direct 与 SFT-init 两路线，学生选择 K/U 和预算；正式采用 Liger 已于 11-20 决定，不重开。RTX-4 尚未部署 Liger；P0 未合 main，后续观测需考虑 `compute_liger_loss` 路径。当前绝对耗时只有敏感性预算情景，不是已校准 ETA；下一轮用户开卡后只补缺失的目标机多组计时。
+- **Deviation from DESIGN.md**：None。K16×50、K8×50/100、K32×50 与 pilot 都是待决候选，没有启用或替换冻结配置，也不取消原200步目标。
+- **Next command**：先读报告 F 节，按 T-013/T-014 子项交接已有文件/时间戳/索引；无需 GPU、无需中断运行或重跑实验。当前分支只提交文档，未合并主线。

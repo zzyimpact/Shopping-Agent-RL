@@ -114,3 +114,16 @@ Acceptance: 小模型上两条路径 loss 与 LoRA 梯度一致（含 tool_mask�
 - 2026-11-20 · 正式 GRPO 打开 `use_liger_kernel`，`train_grpo.py` 默认设 `expandable_segments:True`；Liger 连带的内核数值变化留档于 deviations.md（学生决定）。
 - 2026-11-20 · `fingerprint_upstream.sh` 固定 `LC_ALL=C`，AutoDL 现有指纹不变（学生授权 Claude 自行修复）。
 - 2026-11-20 · 编号撞车：Codex 的 Mac 测速与 Claude 的 Liger 都写作 T-011；看板上 Liger 改为 T-012。
+
+## 2026-11-21 · T-013 / T-014 接收与 RTX-4 预算分析（Codex）
+
+本轮由学生直接指派：在无卡模式下接收已有成果、只读检查 AutoDL 产物并分析两条 GRPO 路线预算；
+不修改核心代码/冻结配置，不运行训练、评测、admission 或复做老师的测试，不连接 sulab。
+Codex 在独立 `docs/t014-rtx4-intake-20261121` 分支完成本次子任务，交学生/Claude 复核。
+本段仅补充本轮任务，不重排上方运行队列，不把 T-014 正式训练改为已启动。
+
+- 接收报告与可独立执行的交接子任务：[T014_RTX4_INTAKE_20261121.md](T014_RTX4_INTAKE_20261121.md)。
+- 沿用 T-012 已采纳 Liger 的决策，不重开数值等价性测试。
+- T-013 的上传对象需按本轮用户要求先审查内容；文件小不代表适合代码仓库公开。未经审查的原始日志、逐轨迹数据、内部环境信息不入代码仓库。
+- 当前用户要求保留 Direct 与 SFT-init 两条项目路线，执行机为 RTX-4（GPU 由用户开启）；不套用毕业论文最低档位或 sulab 时间作为 RTX-4 ETA。
+- T-008 补充事实：本地已有 P0 提交 `2b50338`，RTX-4 有历史 cuda 4-step 产物；P0 未进入当前 main。此处不合并训练语义分支。

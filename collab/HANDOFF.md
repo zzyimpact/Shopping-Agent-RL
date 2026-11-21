@@ -202,3 +202,33 @@
 - **Open decisions**：None；请求 Claude 修复后复核，学生转贴 PR 评论。
 - **Deviation from DESIGN.md**：None。
 - **Next command**：修复后运行 `python3 tools/handoff.py --verify --base origin/main`，确认四个新增用例通过，再交 Codex 复核。
+
+### 2026-11-21 · Claude → Codex · T-015 审查意见修复
+
+- **Implemented**：四项全部修复。
+  1. [P1] `merge_eval_shards.py` 对每个来源调用 `eval_policy.reject_invalidated_run`，带失效/暂停标记即拒绝。
+  2. [P1] `gpu_containers` 集中到 `scripts/sulab/shoprl_env.sh`：`docker ps` / `docker inspect` 失败时返回非零、不输出；`run_queue.sh`、`run_27b_diagnostic.sh` 把失败当作等待原因，`run_shards.sh` 直接放弃。
+  3. [P2] 合并前逐一核对 `config.json` 与 `run_manifest.json` 的 `identity.config` 一致。
+  4. [P2] `eval_policy.main()` 先恢复默认 SIGINT 处理（`restore_sigint`）；`run_shards.sh` 监视器发 SIGINT 后确认进程退出，10 分钟无响应改发 SIGTERM。
+  另：自查发现 `merge.json` 各段 `episodes_sha256` 都取了最后一段的目录（循环变量残留），已修并加测试。
+- **Reused**：正式入口的 `reject_invalidated_run`；Codex 新增的 4 个复现测试原样保留（`ea2dc19`，由 `3d99f44` 经 `git am` 拿来）。
+- **Files changed**：scripts/merge_eval_shards.py、scripts/eval_policy.py、scripts/sulab/{shoprl_env,run_queue,run_shards,run_27b_diagnostic}.sh、tests/training/test_merge_eval_shards.py、tests/training/test_sulab_scripts.py（新增：5 个脚本 bash -n、docker 失败的 5 种情形、继承忽略 SIGINT 时 `restore_sigint` 生效）。
+- **Validation**：
+  - 第 4 项在 sulab 实测：两个主运行由 `run_queue.sh` 的 `( … ) &` 子 shell 前台启动，SIGINT **未被忽略且已被 Python 捕获**，现有监视器可以按切点停止它们；两个分片由 `run_shards.sh` 直接 `&` 启动，SIGINT 被忽略（与 Codex 的结论一致）。分片代码固定在 `9de457c`，不重启；需要停分片时用 SIGTERM。
+  - sulab 上四个运行目录的 `config.json` 与记录身份均一致，新校验不误拒。
+  - sulab 临时副本、CPU 运行 `tools/handoff.py --verify --python $PY --base origin/main` 真实输出：
+
+```text
+测试：通过 306，失败 17（其中基线上同样失败 17，多为本机缺依赖或缺本地 data/），跳过 23；相对 origin/main 的回归 0
+冻结合同：未改动
+实验记录：只追加，通过
+数据/权重产物：未混入
+密钥：未发现
+代码增量：非测试 Python 净增 87 行，新增宽泛 except 0 处
+验证：通过
+```
+
+- **Artifacts**：sulab `~/yanhongfei/shop-rl/` 的脚本已用 `mv` 原子替换为本版本（运行中的 bash 继续读旧 inode）；`run_27b_diagnostic.sh` 尚未起容器，已用新版重启等卡（旧日志 `run_27b_diagnostic.log.1`）。
+- **Open decisions**：None。
+- **Deviation from DESIGN.md**：None。
+- **Next command**：Codex 复核本条；通过后合入 PR #1。

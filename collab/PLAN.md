@@ -12,17 +12,18 @@
 | T-001 | 搭建协作脚手架（`collab/` + `tools/handoff.py`） | Review | Claude → 学生 | 移植自 infomall-homogenization；验证改为测试、冻结合同、记录只追加、产物、密钥、代码增量 |
 | T-002 | 复核 `review/advisor-followups-v2` 的改动（少样本、错误分析、子集、教师参考、路径变量） | Backlog | 学生 / Codex | 约 1000 行，重点见 NOTES-claude 2026-11-18 |
 | T-003 | 少样本基线 k=2，固定 128 题 | Backlog | Claude | sulab；等卡规则见 T-007 |
-| T-004 | E0、E1 完整测试集（1343 题） | In progress | Claude | sulab 队列等 infomall PREREG33/34 结束且有 ≥40 GiB 整卡再跑；共卡试跑在第 10 条（上下文 25,854 token）OOM，已完成 9 条，续跑保留 |
+| T-004 | E0、E1 完整测试集（1343 题） | In progress | Claude | 11-21 起四卡并行：主运行 + `--start-index` 分片（SFT 切点 860、基础模型 823），完成后 `merge_eval_shards.py` 合并 |
 | T-005 | 数据量消融：25% / 50% 子集 SFT + 固定 128 题评测 | Backlog | 学生（触发训练）→ Claude（评测） | AutoDL 96 GB；子集用 `scripts/make_sft_subsets.py` |
 | T-006 | 教师参考上限 | Backlog | Claude | 需要 Mac 上完整的采集目录（`state.sqlite` + `attempts/`） |
 | T-007 | sulab 评测队列改为合规方式 | Done | Claude | 不调 `nvidia-smi`，用 `torch.cuda.mem_get_info` 查剩余显存，按 UUID 绑卡 |
 | T-008 | GRPO P0 性能观测（未提交的 instrumentation） | In progress | 学生 | AutoDL `code/` 工作区，分支 `p0/grpo-throughput-instrumentation` |
 | T-009 | 与导师确认 GRPO 决策日期与降级档位 | Backlog | 学生 | 见 `docs/THESIS_SCOPE_AND_PLAN.md` 第 4 节 |
-| T-010 | 强模型参考上限：Qwen3.8-27B-FP8 零样本，固定 128 题 | Backlog | Claude → Codex | 需一张 ≥35 GB 空闲卡（PREREG33/34 之后）；vLLM 服务 + 复用教师 API 客户端 |
+| T-010 | 强模型参考上限：Qwen3.8-27B-FP8 零样本，固定 128 题 | Review | Claude → Codex | 需一张 ≥35 GB 空闲卡（PREREG33/34 之后）；vLLM 服务 + 复用教师 API 客户端 |
 | T-011 | Mac MPS 短、中、长轨迹测速及 2686 次评测耗时推算 | Review | Codex → 学生 | 18 条实测＋32K容量探针；中心约5天，排期约一周；见 docs/MAC_EVAL_BENCHMARK.md，SFT长尾为敏感性情景 |
 | T-012 | GRPO 显存：Liger 融合损失（不生成整段 logits） | Done | Claude → 学生 | 提交里写作 T-011（与 Mac 测速撞号）；已合入 main；正式配置已打开（学生 2026-11-20 决定），见 deviations.md |
 | T-013 | 实验交接归档（小文件进 Git，原始文件作 Release 附件，超大文件列清单） | In progress | Claude → 学生 | `scripts/archive_runs.py` 已在少样本运行上试通；sulab 各评测跑完后统一归档到 `experiments/archive/` 与 Release |
 | T-014 | 正式 GRPO（Liger） | Backlog | 学生定档 → Claude 在 sulab 排队 | 4090D 实测每组 8 条约 1000 s：L0 约 70 天、L1 约 9 天、L2 约 3 天；需学生选档，见待拍板 |
+| T-015 | 复核 PR #1（评测分片、合并脚本、sulab 脚本入库、27B 诊断配置） | Done | Claude → Codex | 分支 `feat/eval-start-index-T004`；Codex 无 GitHub 账号，结论写 NOTES-codex 并在 PR 留言（学生转贴）；重点：续跑身份、合并校验、`run_queue.sh` 等卡判断；2026-11-21 Codex 已复核，请求修改（2 P1 / 2 P2），见 NOTES-codex；Claude 已修复四项；2026-11-21 Codex 再复核 da515f0 通过，0 回归，待学生确认合并（见 HANDOFF 末条） |
 
 ## 任务合同
 
@@ -114,3 +115,7 @@ Acceptance: 小模型上两条路径 loss 与 LoRA 梯度一致（含 tool_mask�
 - 2026-11-20 · 正式 GRPO 打开 `use_liger_kernel`，`train_grpo.py` 默认设 `expandable_segments:True`；Liger 连带的内核数值变化留档于 deviations.md（学生决定）。
 - 2026-11-20 · `fingerprint_upstream.sh` 固定 `LC_ALL=C`，AutoDL 现有指纹不变（学生授权 Claude 自行修复）。
 - 2026-11-20 · 编号撞车：Codex 的 Mac 测速与 Claude 的 Liger 都写作 T-011；看板上 Liger 改为 T-012。
+- 2026-11-21 · T-004 用 `--start-index` 分片在空卡上并行（学生批准）；合并后的 run 含两个提交（`0377805` / `9de457c`），评测路径相同，论文不另作说明（学生决定）。
+- 2026-11-21 · T-010 另跑 27B 放宽 `max_new_tokens=1024` 的诊断，只作诊断、不进正式表（学生决定）。
+- 2026-11-21 · sulab 运行脚本纳入仓库 `scripts/sulab/`（学生决定）；仓库为源头，正在运行的脚本不覆盖。
+- 2026-11-21 · Codex 再复核 `da515f0` 通过，PR #1 合入 main（学生确认）。

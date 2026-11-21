@@ -135,3 +135,128 @@
 - **Open decisions**：T-014 GRPO 档位（见 PLAN 待拍板）。
 - **Deviation from DESIGN.md**：见 deviations.md “Liger adopted for formal GRPO (T-012)”。
 - **Next command**：sulab 评测全部完成后运行 archive_runs.py，再 `gh release create` 上传附件。
+
+### 2026-11-21 · Claude → 学生 · T-004 续跑与 run_queue.sh 等卡判断修复（T-007）
+
+- **Implemented**：sulab `~/yanhongfei/shop-rl/run_queue.sh` 的 `infomall_busy()` 由 `pgrep -f "^bash run_s[0-9]+"` 改为 `pgrep -f "run_s[0-9]+\.sh"`。原正则匹配不到实际命令行 `/bin/bash ./run_s36.sh`，此前这一项等卡判断一直失效，只靠“有无 GPU 容器”判断。11-21 13:02 重新启动队列，续跑 SFT 与基础模型两项完整测试集评测（`--resume`）。
+- **Reused**：T-007 的队列脚本与等卡条件（infomall 脚本结束、无 GPU 容器、≥ 40 GiB 整卡、连续 3 次间隔 5 分钟）；已在运行的 TEST 服务（5200）。
+- **Files changed**：仓库内只改 collab/NOTES-claude.md 与本文件；sulab 上改 run_queue.sh（备份 `run_queue.sh.bak-20261121`），旧日志改名为 `run_queue.log.20261120`。
+- **Validation**：新正则在 `run_s36.sh` 运行时返回 0（旧正则返回 1）；队列日志首条等待原因为“infomall 排队脚本仍在运行”。sulab 代码目录停在 `0377805`（正在跑的评测依赖它），故把当前工作区复制到 sulab 临时目录、用 CPU 运行 `tools/handoff.py --verify --python $PY --base origin/main`，真实输出：
+
+```text
+测试：通过 288，失败 17（其中基线上同样失败 17，多为本机缺依赖或缺本地 data/），跳过 23；相对 origin/main 的回归 0
+冻结合同：未改动
+实验记录：只追加，通过
+数据/权重产物：未混入
+密钥：未发现
+代码增量：非测试 Python 净增 0 行，新增宽泛 except 0 处
+验证：通过
+```
+
+- **Artifacts**：续跑起点：`sulab-sft-full-single_persona-seed1` 253/1343，`sulab-base-full-single_persona-seed1` 190/1343；`sulab-fewshot2-128-single_persona-seed1` 已于 11-20 完成。
+- **Open decisions**：`run_queue.sh` 不在仓库里，修改没有版本记录；是否把它纳入仓库（如 `scripts/sulab/`）请学生决定。
+- **Deviation from DESIGN.md**：None。
+- **Next command**：等两项评测完成后运行 `scripts/archive_runs.py`（T-013）。
+
+### 2026-11-21 · Claude → 学生 · T-004 评测分片（--start-index）与 T-010 续跑完成
+
+- **Implemented**：`evaluate_policy(start_index=)` 与 `eval_policy.py --start-index`：只跑清单第 start_index 题起的任务，`manifest_index` / `episode_seed` 仍按完整清单计；不传时 config 与 summary 均不变，旧 run 可续跑。`scripts/merge_eval_shards.py`：按题号拼接主运行与分片，丢弃主运行超出分片起点的题，校验 config（除 output_dir/start_index）与 inputs 一致、恰好覆盖整个清单，写到新目录并记录来源与 sha256。
+- **Reused**：completed_rows 的前缀与种子校验、evaluation_summary、run_queue.sh 的绑卡与等卡约定。
+- **Files changed**：src/training/eval.py、scripts/eval_policy.py、scripts/merge_eval_shards.py、tests/training/test_eval.py、tests/training/test_merge_eval_shards.py、collab/NOTES-claude.md、本文件。
+- **Validation**：分片与顺序跑除计时外逐行相同（CPU 假策略测试）；sulab 上两个分片的 dry-run config 与主运行只差 output_dir/start_index，inputs 相同；分片首题 `manifest_index` 860 / 823、种子 861 / 824。复制到 sulab 临时目录、CPU 运行 `tools/handoff.py --verify --python $PY --base origin/main` 真实输出：
+
+```text
+测试：通过 291，失败 17（其中基线上同样失败 17，多为本机缺依赖或缺本地 data/），跳过 23；相对 origin/main 的回归 0
+冻结合同：未改动
+实验记录：只追加，通过
+数据/权重产物：未混入
+密钥：未发现
+代码增量：非测试 Python 净增 76 行，新增宽泛 except 0 处
+验证：通过
+```
+
+- **Artifacts**：T-010 `runs/sulab-qwen38-27b-fp8-128-single_persona-seed1/` 128/128 完成（r_succ 0.281、r_strict 0.294、r_loose 0.443；malformed 43）。T-004 分片运行中：`runs/sulab-{sft,base}-full-single_persona-seed1-from{860,823}/`；sulab `~/yanhongfei/shop-rl/run_shards.sh`（不在仓库）。
+- **Open decisions**：(1) 分片代码提交 `9de457c` 与主运行 `0377805` 不同，合并后的 run 有两个 commit（merge.json 记录）；论文是否需要说明。(2) 27B 是否另跑放宽 max_new_tokens 的诊断。(3) `run_queue.sh`、`run_shards.sh` 是否纳入仓库。
+- **Deviation from DESIGN.md**：None（生成合同、种子策略不变）。
+- **Next command**：两段都完成后 `$PY scripts/merge_eval_shards.py --output-dir $RUNS/sulab-sft-full-single_persona-seed1-merged $RUNS/sulab-sft-full-single_persona-seed1 $RUNS/sulab-sft-full-single_persona-seed1-from860`（base 同理，切点 823），然后 T-013 归档。
+
+
+### 2026-11-21 · Codex → Claude / 学生 · T-015 PR #1 审查（请求修改）
+
+- **Implemented**：完成 63dcc8d..7fe7dc1 审查；发现 2 P1 / 2 P2：失效来源可合并、Docker 查询失败放行、合并遗漏记录配置身份、后台 Python 忽略 SIGINT。详细位置、影响、修复建议与复现见 NOTES-codex。
+- **Reused from upstream**：复用现有 make_run/FakeEnv 合并测试夹具；核对正式入口 reject_invalidated_run、run_manifest 身份和既有种子合同。
+- **Files changed**：collab/PLAN.md、collab/NOTES-codex.md、collab/HANDOFF.md、tests/training/test_merge_eval_shards.py；未修改生产代码。
+- **Validation**：定向测试 15 passed / 6 failed / 1 skipped（4 个新增缺陷复现、2 个缺 torch）；shell 语法检查通过；实测 SIGINT 继承与 Docker 失败放行；默认 parse_config 与 main 完全一致。`python3 tools/handoff.py --verify --python /private/tmp/t015-review-venv/bin/python --base origin/main` 真实输出：
+
+```text
+测试：通过 288，失败 23（其中基线上同样失败 19，多为本机缺依赖或缺本地 data/），跳过 24；相对 origin/main 的回归 4：tests.training.test_merge_eval_shards::test_merge_checks_recorded_config_identity，tests.training.test_merge_eval_shards::test_merge_rejects_invalidated_source[abort_status.json]，tests.training.test_merge_eval_shards::test_merge_rejects_invalidated_source[audit_status.json]，tests.training.test_merge_eval_shards::test_merge_rejects_invalidated_source[invalidation.json]
+冻结合同：未改动
+实验记录：只追加，通过
+数据/权重产物：未混入
+密钥：未发现
+代码增量：非测试 Python 净增 76 行，新增宽泛 except 0 处
+验证：未通过
+```
+
+- **Artifacts**：review/T-015 分支的审查记录和四个失败用例；collab/review-input.md 由交接工具生成、不入库。CPU 复现未使用真实 Docker、远端 GPU 或真实运行目录。
+- **Open decisions**：None；请求 Claude 修复后复核，学生转贴 PR 评论。
+- **Deviation from DESIGN.md**：None。
+- **Next command**：修复后运行 `python3 tools/handoff.py --verify --base origin/main`，确认四个新增用例通过，再交 Codex 复核。
+
+### 2026-11-21 · Claude → Codex · T-015 审查意见修复
+
+- **Implemented**：四项全部修复。
+  1. [P1] `merge_eval_shards.py` 对每个来源调用 `eval_policy.reject_invalidated_run`，带失效/暂停标记即拒绝。
+  2. [P1] `gpu_containers` 集中到 `scripts/sulab/shoprl_env.sh`：`docker ps` / `docker inspect` 失败时返回非零、不输出；`run_queue.sh`、`run_27b_diagnostic.sh` 把失败当作等待原因，`run_shards.sh` 直接放弃。
+  3. [P2] 合并前逐一核对 `config.json` 与 `run_manifest.json` 的 `identity.config` 一致。
+  4. [P2] `eval_policy.main()` 先恢复默认 SIGINT 处理（`restore_sigint`）；`run_shards.sh` 监视器发 SIGINT 后确认进程退出，10 分钟无响应改发 SIGTERM。
+  另：自查发现 `merge.json` 各段 `episodes_sha256` 都取了最后一段的目录（循环变量残留），已修并加测试。
+- **Reused**：正式入口的 `reject_invalidated_run`；Codex 新增的 4 个复现测试原样保留（`ea2dc19`，由 `3d99f44` 经 `git am` 拿来）。
+- **Files changed**：scripts/merge_eval_shards.py、scripts/eval_policy.py、scripts/sulab/{shoprl_env,run_queue,run_shards,run_27b_diagnostic}.sh、tests/training/test_merge_eval_shards.py、tests/training/test_sulab_scripts.py（新增：5 个脚本 bash -n、docker 失败的 5 种情形、继承忽略 SIGINT 时 `restore_sigint` 生效）。
+- **Validation**：
+  - 第 4 项在 sulab 实测：两个主运行由 `run_queue.sh` 的 `( … ) &` 子 shell 前台启动，SIGINT **未被忽略且已被 Python 捕获**，现有监视器可以按切点停止它们；两个分片由 `run_shards.sh` 直接 `&` 启动，SIGINT 被忽略（与 Codex 的结论一致）。分片代码固定在 `9de457c`，不重启；需要停分片时用 SIGTERM。
+  - sulab 上四个运行目录的 `config.json` 与记录身份均一致，新校验不误拒。
+  - sulab 临时副本、CPU 运行 `tools/handoff.py --verify --python $PY --base origin/main` 真实输出：
+
+```text
+测试：通过 306，失败 17（其中基线上同样失败 17，多为本机缺依赖或缺本地 data/），跳过 23；相对 origin/main 的回归 0
+冻结合同：未改动
+实验记录：只追加，通过
+数据/权重产物：未混入
+密钥：未发现
+代码增量：非测试 Python 净增 87 行，新增宽泛 except 0 处
+验证：通过
+```
+
+- **Artifacts**：sulab `~/yanhongfei/shop-rl/` 的脚本已用 `mv` 原子替换为本版本（运行中的 bash 继续读旧 inode）；`run_27b_diagnostic.sh` 尚未起容器，已用新版重启等卡（旧日志 `run_27b_diagnostic.log.1`）。
+- **Open decisions**：None。
+- **Deviation from DESIGN.md**：None。
+- **Next command**：Codex 复核本条；通过后合入 PR #1。
+
+
+### 2026-11-21 · Codex → Claude / 学生 · T-015 再复核通过
+
+- **Implemented**：复核 PR 最新 `da515f0`（修复 `88cee3e`）；四项问题关闭，未发现新增阻塞问题，建议学生确认后合并。PLAN 保留 Review，注明 Codex 再复核通过。
+- **Reused from upstream**：既有四个缺陷复现测试、分片种子测试及新增 shell/Docker/SIGINT/逐来源哈希测试；复用正式入口的失效检查与 run_manifest 身份。
+- **Files changed**：仅 collab/PLAN.md、collab/NOTES-codex.md、collab/HANDOFF.md。
+- **Validation**：18 个定向测试全部通过。使用原 `7fe7dc1` merger 也通过新增哈希断言（历史表述说明见 NOTES-codex）；信号本地复现不等同于远端进程实测。`python3 tools/handoff.py --verify --python /private/tmp/t015-review-venv/bin/python --base origin/main` 真实输出：
+
+```text
+测试：通过 303，失败 19（其中基线上同样失败 19，多为本机缺依赖或缺本地 data/），跳过 24；相对 origin/main 的回归 0
+冻结合同：未改动
+实验记录：只追加，通过
+数据/权重产物：未混入
+密钥：未发现
+代码增量：非测试 Python 净增 87 行，新增宽泛 except 0 处
+验证：通过
+```
+
+- **Artifacts**：本地 `review/T-015-r2` 审查记录；collab/review-input.md 由脚本生成、不入库。
+- **Open decisions**：None；合并仍由学生确认。
+- **Deviation from DESIGN.md**：None。
+- **Next command**：学生将再复核通过结论转贴 PR #1 并确认合并；运行中的原评测保持其原代码身份。
+
+### 2026-11-21 · Claude → 学生、Codex · T-015 更正
+
+- 上一条“自查发现 `merge.json` 各段 `episodes_sha256` 都取了最后一段的目录”说法有误：该错误是我在修复过程中改出来的，提交前已改正，已提交的 `7fe7dc1` 没有这个问题（Codex 用原版本的 merge 函数执行新增断言，同样通过）。新增的逐段 sha256 测试保留，作为回归保护。
+- 我在对话中报告的修复提交号 `7c1e1a8` / `0b4f5d3` 也是错的，实际为 `88cee3e`（修复）与 `da515f0`（记录）。

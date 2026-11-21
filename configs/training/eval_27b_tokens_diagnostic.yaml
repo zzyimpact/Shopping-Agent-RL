@@ -1,0 +1,23 @@
+# T-010 诊断（学生 2026-11-21 决定）：27B 在正式合同 512 token 下有 43/128 题因 Thought 截断而没写出 Action。
+# 除 max_new_tokens 放宽到 1024 外与 eval_formal.yaml 相同；只作诊断，不并入正式结果表。
+formal_evaluation: false
+diagnostic_only: true
+merge_into_formal_results: false
+use_model_defaults: false
+seed: 1
+base_seed: 1
+sampling_seed_strategy: per_episode_manifest_index_v1
+environment_rng_strategy: test_runtime_task_session_sha256_v1
+context_boundary_strategy: remaining_context_budget_v1
+max_action_steps: 30
+reward_alpha: 1.0
+generation:
+  chat_template_kwargs:
+    enable_thinking: false
+  do_sample: true
+  temperature: 0.7
+  top_p: 0.8
+  top_k: 20
+  min_p: 0.0
+  max_new_tokens: 1024
+  max_context_tokens: 32768

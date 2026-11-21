@@ -1,0 +1,20 @@
+# T-014 项目级协议 v1；配置已批准不等于GPU授权。仅老师明确分配资源后执行。
+# 由 load_grpo_config 在 grpo.yaml 上合并；原论文规模配置不改。
+# 模型/manifest/endpoint/output由获授权的执行方填入CLI；SFT路线还需正式run/final adapter。
+scenario: single_persona
+init: base
+seed: 1
+max_action_steps: 30
+reward_alpha: 1.0
+training_seed_strategy: global_seed_schedule_v1
+use_model_defaults: false
+grpo:
+  num_generations: 8
+  task_groups_per_update: 8
+  max_steps: 50
+  per_device_train_batch_size: 1
+  use_liger_kernel: true
+  save_steps: 10
+  logging_steps: 1
+# accumulation=64由GRPOSpec推导，不另加不支持字段；linear horizon默认=max_steps=50。
+# reward/loss/optimizer/LR/LoRA/sampling继承同一固定commit的formal contract。

@@ -22,7 +22,7 @@
 | T-011 | Mac MPS 短、中、长轨迹测速及 2686 次评测耗时推算 | Review | Codex → 学生 | 18 条实测＋32K容量探针；中心约5天，排期约一周；见 docs/MAC_EVAL_BENCHMARK.md，SFT长尾为敏感性情景 |
 | T-012 | GRPO 显存：Liger 融合损失（不生成整段 logits） | Done | Claude → 学生 | 提交里写作 T-011（与 Mac 测速撞号）；已合入 main；正式配置已打开（学生 2026-11-20 决定），见 deviations.md |
 | T-013 | 实验交接归档（小文件进 Git，原始文件作 Release 附件，超大文件列清单） | In progress | Claude → 学生 | `scripts/archive_runs.py` 已在少样本运行上试通；sulab 各评测跑完后统一归档到 `experiments/archive/` 与 Release |
-| T-014 | 正式 GRPO（Liger） | Backlog | 学生定档 → Claude 在 sulab 排队 | 4090D 实测每组 8 条约 1000 s：L0 约 70 天、L1 约 9 天、L2 约 3 天；需学生选档，见待拍板 |
+| T-014 | 项目级 GRPO：G8/K8/50，两条路线 | Backlog | 学生定协议 → 老师定资源 → Claude执行 | 协议已定，GPU授权PENDING；不得按空闲卡自动启动或排队。见 T014_GRPO_G8K8_U50_HANDOFF.md |
 | T-015 | 复核 PR #1（评测分片、合并脚本、sulab 脚本入库、27B 诊断配置） | Done | Claude → Codex | 分支 `feat/eval-start-index-T004`；Codex 无 GitHub 账号，结论写 NOTES-codex 并在 PR 留言（学生转贴）；重点：续跑身份、合并校验、`run_queue.sh` 等卡判断；2026-11-21 Codex 已复核，请求修改（2 P1 / 2 P2），见 NOTES-codex；Claude 已修复四项；2026-11-21 Codex 再复核 da515f0 通过，0 回归，待学生确认合并（见 HANDOFF 末条） |
 
 ## 任务合同
@@ -100,7 +100,7 @@ Acceptance: 小模型上两条路径 loss 与 LoRA 梯度一致（含 tool_mask�
 
 ## 待拍板
 
-- T-014 正式 GRPO 的规模档位（`docs/THESIS_SCOPE_AND_PLAN.md` 第 4 节 L0–L3）：按 sulab 4090D 实测（admission 4 步，每组 8 条 rollout 约 590–1340 s，平均约 1000 s，生成约 9 token/s），L0（200×32×8）约 70 天不可行，L1（50×16×8）约 9 天，L2（30×16×4）约 3 天。
+- T-014 历史档位讨论（已由2026-11-21下述G8/K8/50决策回答；历史预算保留，不是GPU授权）：（`docs/THESIS_SCOPE_AND_PLAN.md` 第 4 节 L0–L3）：按 sulab 4090D 实测（admission 4 步，每组 8 条 rollout 约 590–1340 s，平均约 1000 s，生成约 9 token/s），L0（200×32×8）约 70 天不可行，L1（50×16×8）约 9 天，L2（30×16×4）约 3 天。
 - AutoDL 上 sulab 的公钥何时删除。
 
 ## Decision Log
@@ -119,3 +119,27 @@ Acceptance: 小模型上两条路径 loss 与 LoRA 梯度一致（含 tool_mask�
 - 2026-11-21 · T-010 另跑 27B 放宽 `max_new_tokens=1024` 的诊断，只作诊断、不进正式表（学生决定）。
 - 2026-11-21 · sulab 运行脚本纳入仓库 `scripts/sulab/`（学生决定）；仓库为源头，正在运行的脚本不覆盖。
 - 2026-11-21 · Codex 再复核 `da515f0` 通过，PR #1 合入 main（学生确认）。
+
+## 2026-11-21 · T-014 项目级方案已定，GPU 使用授权待老师决定
+
+- 学生明确批准 single_persona、Qwen3-8B、G8/K8/50、Liger，两条独立路线；本轮 Codex 只准备配置与交接，交学生/Claude复核。
+- 单路线64轨迹/update、3200轨迹、400 task groups；两路线合计6400轨迹。原G8/K32/200配置与记录保留，不称论文规模完整复现。
+- checkpoint每10步；10/25步只读健康报告不暂停，50步总结归档；正常单卡先完成SFT-init全部50步再考虑Direct。
+- **GPU授权仍为PENDING**：只有老师可分配卡、时间与并发数。禁止发现空闲即启动、排队、监听或把本任务加入已有自动队列；两卡仅是供老师考虑的偏好。
+- 本轮方案不构成对历史“sulab只跑评测”资源限制的无条件解除；老师明确授权对应GRPO路线和资源后才可执行。此前评测等卡授权不延伸到GRPO。
+- 当前协议与老师Agent直接交接入口：[T014_GRPO_G8K8_U50_HANDOFF.md](T014_GRPO_G8K8_U50_HANDOFF.md)。
+- 上轮接收报告 `4d18f34` 原样纳入本分支：[T014_RTX4_INTAKE_20261121.md](T014_RTX4_INTAKE_20261121.md)，其历史候选预算不覆盖本次决定。
+
+### T-014 本轮准备子任务合同
+
+Goal: 准备两路线独立配置、checkpoint/低干扰报告方案，发布协作说明。
+Allowed: 配置新增、协作文档与deviation追加、CPU配置验证；commit/push独立分支。
+Must reuse: 现有TRL/Liger训练入口、任务调度、metrics.jsonl、resume与TRAIN隔离合同。
+Forbidden: 启动/自动排队训练，决定GPU数量，修改核心训练逻辑、reward/loss/sampling/evaluator，扩大100步，覆盖历史记录。
+Acceptance: 配置解析为G8/K8/U50/m1/accum64、两init分开，原formal不变；GPU授权边界醒目；监控能力缺口如实记录。
+
+### T-013 继续接收已有成果
+
+沿用既有归档任务，不新增重复编号、不重跑实验：交接Liger A/B已有配置、console、metrics、checkpoint索引；
+更新Base/SFT full-test、few-shot、T-010最新时间戳/summary与归档链接。最新main已有T-004分片合并与T-015复核完成，
+但不把合并脚本完成当成评测结果已完成。详细待交清单见本轮handoff。

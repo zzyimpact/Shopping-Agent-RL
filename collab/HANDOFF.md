@@ -260,3 +260,27 @@
 
 - 上一条“自查发现 `merge.json` 各段 `episodes_sha256` 都取了最后一段的目录”说法有误：该错误是我在修复过程中改出来的，提交前已改正，已提交的 `7fe7dc1` 没有这个问题（Codex 用原版本的 merge 函数执行新增断言，同样通过）。新增的逐段 sha256 测试保留，作为回归保护。
 - 我在对话中报告的修复提交号 `7c1e1a8` / `0b4f5d3` 也是错的，实际为 `88cee3e`（修复）与 `da515f0`（记录）。
+
+### 2026-11-21 · Codex → 学生、老师Agent · T-014 G8/K8/50双路线准备完成，GPU授权待定
+
+- **Implemented**：学生已选project-level G8/K8/U50、Liger、single_persona，两条独立路线；新增两个配置，checkpoint每10步，10/25步旁路报告不中断，50步总结归档。PLAN沿用T-014，不创建重复编号。**GPU使用授权PENDING；禁止发现空闲即启动/排队/监听，只有老师决定卡数、时间及并行安排。**
+- **Reused**：main `533f8ed`（最新评测分片/合并），原TRL/Liger入口、metrics、checkpoint/resume；老师已完成A/B作为已有成果接收，不重跑。`4d18f34`接收报告原样纳入，不覆盖其历史内容；本轮新协议覆盖其候选建议。
+- **Files changed**：configs/training/grpo_project_g8k8_u50_{direct,sft_init}.yaml；collab/T014_GRPO_G8K8_U50_HANDOFF.md（老师直接阅读入口）；collab/T014_RTX4_INTAKE_20261121.md（原样接续）；PLAN、HANDOFF与experiments/deviations.md。核心代码、原formal YAML、DESIGN、评测配置均未改。
+- **Validation**：CPU调用现有parse_config/GRPOSpec：两init、G8/K8/U50、accum64、3200轨迹、400任务同序、horizon50、sampling/reward/其余训练参数继承一致；原formal/core无diff，历史报告字节一致，全部通过。`git diff --cached --check`通过。
+  `python3.14 -B tools/handoff.py --verify`真实输出：
+
+  ```text
+  测试：通过 289，失败 34（其中基线上同样失败 34，多为本机缺依赖或缺本地 data/），跳过 24；相对 HEAD 的回归 0
+  冻结合同：未改动
+  实验记录：只追加，通过
+  数据/权重产物：未混入
+  密钥：未发现
+  代码增量：非测试 Python 净增 0 行，新增宽泛 except 0 处
+  验证：通过
+  ```
+
+  本地Python无torch，未运行任何真实模型/GPU测试，也未重做老师测试。首次扫描将新文档中的多会话协议标识符误匹配为密钥；只改了该处文档措辞，复验如上；未修改扫描工具。
+- **Artifacts**：独立分支 `docs/t014-g8k8-u50-handoff`，未部署远端、未建训练队列、未上传原始产物。T-013继续交接已有Liger/评测日志索引，不要求重跑。
+- **Open decisions**：老师资源授权；执行方确认TRAIN endpoint、固定版本/输出目录与SFT lineage路径兼容（不能改原manifest绕过校验）。现有正式日志缺逐组variance/逐步LoRA hash/分阶段VRAM，handoff明确替代证据与NOT_RECORDED边界，不为监控修改核心逻辑。
+- **Deviation from DESIGN.md**：新增独立项目级规模，不覆盖G8/K32/200。默认linear horizon随max_steps变50，checkpoint每10步，已记录；未批准100步或其他语义变更。
+- **Next command**：老师Agent先阅读 `collab/T014_GRPO_G8K8_U50_HANDOFF.md`，静态准备并回复缺口；获得老师对相应路线/资源/时间的明确授权前，不执行训练命令。单卡先完整SFT-init 50步，Direct启动同样需在老师批准安排内。

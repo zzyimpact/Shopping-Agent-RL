@@ -92,3 +92,16 @@ Numerical changes to keep on record:
 
 `scripts/fingerprint_upstream.sh` now exports `LC_ALL=C`; sulab reproduces the
 AutoDL value `2c8373d7…`, so existing fingerprints are unchanged.
+
+# T-014 项目级 G8/K8/50 双路线协议（2026-11-21，学生决定）
+
+新增 `configs/training/grpo_project_g8k8_u50_{direct,sft_init}.yaml`，使用现有配置合并入口；
+保留 `grpo.yaml`、project spec、DESIGN 的 G8/K32/200 原合同及历史记录不变。
+本协议为 single_persona、Qwen3-8B、G8/K8/50、microbatch=1、accumulation=64、Liger=true；
+单路线3200轨迹/400任务组，Direct与正式SFT final初始化各一条独立路线，seed=1和任务顺序相同。
+预算缩减改变effective batch和总更新数；沿用linear scheduler规则，horizon随max_steps成为50，
+不使用admission-only horizon override。checkpoint从20改为10，logging=1；不改变reward、loss、
+optimizer/LR、sampling、32K/30/512、评测语义。不是paper-exact，不批准100步或更改算法。
+旧run不改配置续跑，新协议使用新目录与身份。10/25步报告不暂停；50步保存完整恢复点与final。
+**只批准协议与准备，老师GPU使用授权仍为PENDING；不能自动启动、排队或监听空闲卡。**
+详见 `collab/T014_GRPO_G8K8_U50_HANDOFF.md`；本轮没有训练或新实验结果。

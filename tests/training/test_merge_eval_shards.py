@@ -59,3 +59,25 @@ def test_merge_rejects_gap_and_config_mismatch(tmp_path, manifest):
     other = make_run(tmp_path, manifest, "other", 1, 4, adapter_path="x")
     with pytest.raises(ValueError, match="config"):
         merge([main, other], tmp_path / "out2")
+
+
+@pytest.mark.parametrize("marker", ["abort_status.json", "invalidation.json", "audit_status.json"])
+def test_merge_rejects_invalidated_source(tmp_path, manifest, marker):
+    """T-015：合并不能绕过正式入口的失效/暂停检查。"""
+    main = make_run(tmp_path, manifest, "main", 0, 2)
+    shard = make_run(tmp_path, manifest, "shard", 2, 4)
+    (shard / marker).write_text(json.dumps({"reason": "review reproduction"}))
+    with pytest.raises(ValueError):
+        merge([main, shard], tmp_path / "merged")
+
+
+def test_merge_checks_recorded_config_identity(tmp_path, manifest):
+    """T-015：外部 config 副本一致，不能掩盖真实运行配置不同。"""
+    main = make_run(tmp_path, manifest, "main", 0, 2)
+    shard = make_run(tmp_path, manifest, "shard", 2, 4)
+    path = shard / "run_manifest.json"
+    recorded = json.loads(path.read_text())
+    recorded["identity"]["config"]["adapter_path"] = "different-adapter"
+    path.write_text(json.dumps(recorded))
+    with pytest.raises(ValueError):
+        merge([main, shard], tmp_path / "merged")

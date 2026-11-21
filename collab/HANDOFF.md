@@ -179,3 +179,26 @@
 - **Open decisions**：(1) 分片代码提交 `9de457c` 与主运行 `0377805` 不同，合并后的 run 有两个 commit（merge.json 记录）；论文是否需要说明。(2) 27B 是否另跑放宽 max_new_tokens 的诊断。(3) `run_queue.sh`、`run_shards.sh` 是否纳入仓库。
 - **Deviation from DESIGN.md**：None（生成合同、种子策略不变）。
 - **Next command**：两段都完成后 `$PY scripts/merge_eval_shards.py --output-dir $RUNS/sulab-sft-full-single_persona-seed1-merged $RUNS/sulab-sft-full-single_persona-seed1 $RUNS/sulab-sft-full-single_persona-seed1-from860`（base 同理，切点 823），然后 T-013 归档。
+
+
+### 2026-11-21 · Codex → Claude / 学生 · T-015 PR #1 审查（请求修改）
+
+- **Implemented**：完成 63dcc8d..7fe7dc1 审查；发现 2 P1 / 2 P2：失效来源可合并、Docker 查询失败放行、合并遗漏记录配置身份、后台 Python 忽略 SIGINT。详细位置、影响、修复建议与复现见 NOTES-codex。
+- **Reused from upstream**：复用现有 make_run/FakeEnv 合并测试夹具；核对正式入口 reject_invalidated_run、run_manifest 身份和既有种子合同。
+- **Files changed**：collab/PLAN.md、collab/NOTES-codex.md、collab/HANDOFF.md、tests/training/test_merge_eval_shards.py；未修改生产代码。
+- **Validation**：定向测试 15 passed / 6 failed / 1 skipped（4 个新增缺陷复现、2 个缺 torch）；shell 语法检查通过；实测 SIGINT 继承与 Docker 失败放行；默认 parse_config 与 main 完全一致。`python3 tools/handoff.py --verify --python /private/tmp/t015-review-venv/bin/python --base origin/main` 真实输出：
+
+```text
+测试：通过 288，失败 23（其中基线上同样失败 19，多为本机缺依赖或缺本地 data/），跳过 24；相对 origin/main 的回归 4：tests.training.test_merge_eval_shards::test_merge_checks_recorded_config_identity，tests.training.test_merge_eval_shards::test_merge_rejects_invalidated_source[abort_status.json]，tests.training.test_merge_eval_shards::test_merge_rejects_invalidated_source[audit_status.json]，tests.training.test_merge_eval_shards::test_merge_rejects_invalidated_source[invalidation.json]
+冻结合同：未改动
+实验记录：只追加，通过
+数据/权重产物：未混入
+密钥：未发现
+代码增量：非测试 Python 净增 76 行，新增宽泛 except 0 处
+验证：未通过
+```
+
+- **Artifacts**：review/T-015 分支的审查记录和四个失败用例；collab/review-input.md 由交接工具生成、不入库。CPU 复现未使用真实 Docker、远端 GPU 或真实运行目录。
+- **Open decisions**：None；请求 Claude 修复后复核，学生转贴 PR 评论。
+- **Deviation from DESIGN.md**：None。
+- **Next command**：修复后运行 `python3 tools/handoff.py --verify --base origin/main`，确认四个新增用例通过，再交 Codex 复核。

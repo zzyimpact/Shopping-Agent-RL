@@ -135,3 +135,25 @@
 - **Open decisions**：T-014 GRPO 档位（见 PLAN 待拍板）。
 - **Deviation from DESIGN.md**：见 deviations.md “Liger adopted for formal GRPO (T-012)”。
 - **Next command**：sulab 评测全部完成后运行 archive_runs.py，再 `gh release create` 上传附件。
+
+### 2026-11-21 · Claude → 学生 · T-004 续跑与 run_queue.sh 等卡判断修复（T-007）
+
+- **Implemented**：sulab `~/yanhongfei/shop-rl/run_queue.sh` 的 `infomall_busy()` 由 `pgrep -f "^bash run_s[0-9]+"` 改为 `pgrep -f "run_s[0-9]+\.sh"`。原正则匹配不到实际命令行 `/bin/bash ./run_s36.sh`，此前这一项等卡判断一直失效，只靠“有无 GPU 容器”判断。11-21 13:02 重新启动队列，续跑 SFT 与基础模型两项完整测试集评测（`--resume`）。
+- **Reused**：T-007 的队列脚本与等卡条件（infomall 脚本结束、无 GPU 容器、≥ 40 GiB 整卡、连续 3 次间隔 5 分钟）；已在运行的 TEST 服务（5200）。
+- **Files changed**：仓库内只改 collab/NOTES-claude.md 与本文件；sulab 上改 run_queue.sh（备份 `run_queue.sh.bak-20261121`），旧日志改名为 `run_queue.log.20261120`。
+- **Validation**：新正则在 `run_s36.sh` 运行时返回 0（旧正则返回 1）；队列日志首条等待原因为“infomall 排队脚本仍在运行”。sulab 代码目录停在 `0377805`（正在跑的评测依赖它），故把当前工作区复制到 sulab 临时目录、用 CPU 运行 `tools/handoff.py --verify --python $PY --base origin/main`，真实输出：
+
+```text
+测试：通过 288，失败 17（其中基线上同样失败 17，多为本机缺依赖或缺本地 data/），跳过 23；相对 origin/main 的回归 0
+冻结合同：未改动
+实验记录：只追加，通过
+数据/权重产物：未混入
+密钥：未发现
+代码增量：非测试 Python 净增 0 行，新增宽泛 except 0 处
+验证：通过
+```
+
+- **Artifacts**：续跑起点：`sulab-sft-full-single_persona-seed1` 253/1343，`sulab-base-full-single_persona-seed1` 190/1343；`sulab-fewshot2-128-single_persona-seed1` 已于 11-20 完成。
+- **Open decisions**：`run_queue.sh` 不在仓库里，修改没有版本记录；是否把它纳入仓库（如 `scripts/sulab/`）请学生决定。
+- **Deviation from DESIGN.md**：None。
+- **Next command**：等两项评测完成后运行 `scripts/archive_runs.py`（T-013）。

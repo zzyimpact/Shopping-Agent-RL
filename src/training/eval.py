@@ -87,15 +87,15 @@ def prompt_profile(policy: Any, messages: list[dict[str, str]]) -> dict[str, int
 
 
 def completed_rows(path: Path, task_ids: list[str], scenario: str,
-                   *, base_seed: int | None = None) -> list[dict]:
+                   *, base_seed: int | None = None, start_index: int = 0) -> list[dict]:
     if not path.exists():
         return []
     rows = [json.loads(line) for line in path.read_text().splitlines()]
-    if ([str(row["task_id"]) for row in rows] != task_ids[:len(rows)]
+    if ([str(row["task_id"]) for row in rows] != task_ids[start_index:start_index + len(rows)]
             or any(row["scenario"] != scenario for row in rows)):
         raise ValueError("saved episodes are not a unique ordered prefix of this manifest")
     if base_seed is not None:
-        for index, row in enumerate(rows):
+        for index, row in enumerate(rows, start=start_index):
             if (row.get("manifest_index") != index
                     or row.get("episode_seed") != episode_seed(base_seed, index)):
                 raise ValueError("saved episode seed/manifest_index mismatch")
@@ -137,8 +137,9 @@ def evaluation_summary(rows, *, scenario, reward_alpha, expected, invocation_s, 
 def evaluate_policy(*, policy: Any, scenario: str, task_ids: Iterable[str], env_factory: Any,
                     reward_alpha: float = 1.0, max_action_steps: int = 30,
                     output_dir: str | Path | None = None, resume: bool = False,
-                    base_seed: int = 1,
+                    base_seed: int = 1, start_index: int = 0,
                     sampling_seed_strategy: str = SAMPLING_SEED_STRATEGY) -> dict[str, Any]:
+    """start_index>0 只跑 tasks[start_index:]（分片），题号与种子仍按完整清单计。"""
     from env.teacher_env_client import TeacherEnvError
     tasks = list(map(str, task_ids))
     if not tasks or len(tasks) != len(set(tasks)):
@@ -146,6 +147,8 @@ def evaluate_policy(*, policy: Any, scenario: str, task_ids: Iterable[str], env_
     if sampling_seed_strategy != SAMPLING_SEED_STRATEGY:
         raise ValueError("unsupported evaluation sampling_seed_strategy")
     episode_seed(base_seed, len(tasks) - 1)
+    if type(start_index) is not int or not 0 <= start_index < len(tasks):
+        raise ValueError("start_index must index into the manifest")
     path = Path(output_dir) if output_dir is not None else None
     if resume and path is None:
         raise ValueError("resume requires output_dir")
@@ -153,8 +156,8 @@ def evaluate_policy(*, policy: Any, scenario: str, task_ids: Iterable[str], env_
         path.mkdir(parents=True, exist_ok=True)
         if (path / "episodes.jsonl").exists() and not resume:
             raise FileExistsError("evaluation episodes already exist in output_dir")
-    rows = completed_rows(path / "episodes.jsonl", tasks, scenario,
-                          base_seed=base_seed) if path and resume else []
+    rows = completed_rows(path / "episodes.jsonl", tasks, scenario, base_seed=base_seed,
+                          start_index=start_index) if path and resume else []
     errors = ([json.loads(line) for line in (path / "errors.jsonl").read_text().splitlines()]
               if path and (path / "errors.jsonl").exists() else [])
 
@@ -209,8 +212,11 @@ def evaluate_policy(*, policy: Any, scenario: str, task_ids: Iterable[str], env_
     current_task = None
 
     def save_summary():
-        result = evaluation_summary(rows, scenario=scenario, reward_alpha=reward_alpha, expected=len(tasks),
+        result = evaluation_summary(rows, scenario=scenario, reward_alpha=reward_alpha,
+                                    expected=len(tasks) - start_index,
                                     invocation_s=time.monotonic() - started, errors=errors)
+        if start_index:
+            result["start_index"] = start_index
         if path:
             temp = path / "summary.json.tmp"
             temp.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
@@ -218,7 +224,8 @@ def evaluate_policy(*, policy: Any, scenario: str, task_ids: Iterable[str], env_
         return result
 
     try:
-        for manifest_index, current_task in enumerate(tasks[len(rows):], start=len(rows)):
+        begin = start_index + len(rows)
+        for manifest_index, current_task in enumerate(tasks[begin:], start=begin):
             current_seed = episode_seed(base_seed, manifest_index)
             seed_episode(current_seed)
             print(json.dumps({"event": "task_start", "task_id": current_task,

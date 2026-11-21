@@ -336,3 +336,37 @@ def test_real_eval_profile_native_template():
     counts = prompt_profile(policy, messages)
     assert counts["rendered_input_tokens"] == len(tokenizer.apply_chat_template(messages, tokenize=True, add_generation_prompt=True, enable_thinking=False))
     assert 0 < counts["observation_header_tokens"] < counts["rendered_input_tokens"]
+
+
+def test_start_index_shard_matches_sequential_run(tmp_path):
+    import random
+
+    class SamplingPolicy:
+        last_usage = {"input_tokens": 10, "generated_tokens": 5}
+
+        def generate(self, messages):
+            return f"Thought: {random.random()!r}\nAction: click[Buy]"
+
+    def fresh_env():
+        return FakeEnv([step_payload("next"), step_payload("done", done=True, success=True)])
+
+    def run(path, **kwargs):
+        return evaluate_policy(policy=SamplingPolicy(), scenario="single", task_ids=["t1", "t2", "t3"],
+                               env_factory=fresh_env, output_dir=path, base_seed=1, **kwargs)
+
+    def read(path):
+        return [json.loads(line) for line in (path / "episodes.jsonl").read_text().splitlines()]
+
+    run(tmp_path / "full")
+    summary = run(tmp_path / "shard", start_index=1)
+    assert summary["episodes"] == summary["expected_episodes"] == 2 and summary["complete"]
+    assert summary["start_index"] == 1
+    assert run(tmp_path / "shard", start_index=1, resume=True)["episodes"] == 2
+    drop = ("wall_time_s", "generation_time_s", "environment_wait_s")
+    strip = lambda rows: [{k: v for k, v in r.items() if k not in drop} for r in rows]
+    assert strip(read(tmp_path / "full"))[1:] == strip(read(tmp_path / "shard"))
+    assert "start_index" not in json.loads((tmp_path / "full" / "summary.json").read_text())
+    with pytest.raises(ValueError, match="ordered prefix"):
+        completed_rows(tmp_path / "shard" / "episodes.jsonl", ["t1", "t2", "t3"], "single")
+    with pytest.raises(ValueError, match="start_index"):
+        run(tmp_path / "bad", start_index=3)

@@ -38,6 +38,8 @@ def parse_config(argv=None):
     parser.add_argument("--dry-run", action="store_true", help="validate files/config only; no model, GPU, or environment calls")
     parser.add_argument("--fixed-128", action="store_true", help="enforce P2 frozen subset hash and Base evaluation defaults")
     parser.add_argument("--seed", type=int)
+    parser.add_argument("--start-index", type=int,
+                        help="分片：只跑清单第 start_index 题起的任务，题号与种子不变；不传时 run 身份不变")
     parser.add_argument("--max-new-tokens", type=int)
     parser.add_argument("--do-sample", action=argparse.BooleanOptionalAction, default=None)
     parser.add_argument("--temperature", type=float)
@@ -194,7 +196,7 @@ def main(argv=None) -> int:
     # Validate existing results before loading any weights. No environment is replayed.
     if resume:
         completed_rows(Path(config["output_dir"]) / "eval/episodes.jsonl", task_ids, config["scenario"],
-                       base_seed=config["base_seed"])
+                       base_seed=config["base_seed"], start_index=config.get("start_index", 0))
     with TeacherEnvClient(config["endpoint"]) as env:
         health = env.health().payload
     validate_eval_health(health, base_seed=config["base_seed"] if config.get("formal_evaluation") else None)
@@ -219,7 +221,8 @@ def main(argv=None) -> int:
                                   rng_contract(config["base_seed"]) if config.get("formal_evaluation") else None)),
                               reward_alpha=config["reward_alpha"],
                               max_action_steps=config["max_action_steps"], output_dir=root / "eval", resume=resume,
-                              base_seed=config["base_seed"], sampling_seed_strategy=config["sampling_seed_strategy"])
+                              base_seed=config["base_seed"], start_index=config.get("start_index", 0),
+                              sampling_seed_strategy=config["sampling_seed_strategy"])
     append_metrics(root / "metrics.jsonl", {"event": "eval", **summary})
     print(json.dumps({"event": "summary", **summary}, ensure_ascii=False), flush=True)
     return 0

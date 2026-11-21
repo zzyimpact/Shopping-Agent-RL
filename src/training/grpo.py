@@ -15,7 +15,7 @@ from typing import Any
 from rewards.shopsim_reward import METRIC_KEYS
 from training.policy import GenerationConfig, QwenPolicy
 from training.rollout import AgentRollout
-from training.runtime import PROJECT_ROOT, append_metrics, load_config, sha256_file
+from training.runtime import PROJECT_ROOT, append_metrics, load_config, model_metadata, sha256_file
 
 
 @dataclass(frozen=True)
@@ -229,15 +229,23 @@ def validate_lineage(config: dict) -> dict[str, Any]:
     source = identity["config"]
     if source["mode"] != "sft" or source["scenario"] != config["scenario"]:
         raise ValueError("SFT adapter scenario/mode mismatch")
-    if Path(identity["inputs"]["model_path"]).resolve() != Path(config["model_path"]).resolve():
-        raise ValueError("SFT-init base model path mismatch")
+    recorded = identity["inputs"]
     tokenizer_path = config.get("tokenizer_path") or config["model_path"]
-    if Path(identity["inputs"]["tokenizer_path"]).resolve() != Path(tokenizer_path).resolve():
-        raise ValueError("SFT-init tokenizer path mismatch")
+    same_paths = (Path(recorded["model_path"]).resolve() == Path(config["model_path"]).resolve()
+                  and Path(recorded["tokenizer_path"]).resolve() == Path(tokenizer_path).resolve())
+    match = None
+    if not same_paths:
+        # SFT 在别的机器训练时路径不同：改为要求 SFT manifest 记录的三个配置文件 sha256 全部存在且一致（T-014）
+        current = model_metadata(config["model_path"], tokenizer_path)
+        keys = ("model_config_sha256", "model_index_sha256", "tokenizer_config_sha256")
+        if any(not recorded.get(k) or recorded[k] != current[k] for k in keys):
+            raise ValueError("SFT-init base model/tokenizer path mismatch and config sha256 differ")
+        match = "config_sha256"
     if adapter.parent != root / "checkpoints" or not (adapter / "adapter_config.json").is_file():
         raise ValueError("adapter must belong to the declared SFT run")
-    return {"init": "sft_adapter", "sft_run_manifest_sha256": sha256_file(manifest),
-            "adapter_path": str(adapter), "adapter_config_sha256": sha256_file(adapter / "adapter_config.json")}
+    lineage = {"init": "sft_adapter", "sft_run_manifest_sha256": sha256_file(manifest),
+               "adapter_path": str(adapter), "adapter_config_sha256": sha256_file(adapter / "adapter_config.json")}
+    return {**lineage, "base_model_match": match} if match else lineage
 
 
 def initialize_grpo_model(model_path, *, init: str, adapter_path=None):

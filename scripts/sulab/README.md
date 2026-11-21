@@ -11,6 +11,6 @@ sulab（4 × RTX 4090 D，与他人共用）上评测用的脚本，部署在 `~
 | `t010_cleanup.sh` | T-010 评测结束后删除 vLLM 容器 |
 | `run_27b_diagnostic.sh` | T-010 诊断：27B 放宽 max_new_tokens=1024，等卡、起 vLLM、跑完删容器 |
 | `merge_when_done.sh` | T-004：主运行停在切点、分片完成后，用 `code-merge` 检出的合并脚本自动合并；只等待，不启停评测 |
-| `run_grpo_direct.sh` | T-014：老师授权（2 卡训练、2 卡评测，先 Direct）后，等 27B 诊断占好卡、另一张卡空出 ≥ 45 GiB 时单卡启动 Direct 路线（`code-grpo`@7ebcdc6）；只启动一次，不重试，不启动 SFT-init |
+| `run_grpo.sh` | T-014：老师授权（2 卡训练、2 卡评测，先 Direct）。等 27B 诊断占好卡后，依次在空出 ≥ 45 GiB 的卡上单卡启动 Direct、SFT-init（`code-grpo` 固定提交，`COMMIT=` 指定）；每条只启动一次，不重试 |
 
 约定（collab/README.md 红线 9）：不调用 `nvidia-smi`，用 `torch.cuda.mem_get_info` 查剩余显存；按 GPU UUID 绑卡；不抢他人排队任务的卡。

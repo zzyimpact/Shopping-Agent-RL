@@ -293,3 +293,9 @@
 - **Validation**：sulab 上 CPU 调用 `parse_config`：init=base、G8/K8/50、accum 由 GRPOSpec 推导、Liger、save_steps=10、sampling 与 formal 一致；3323 训练题排出 400 组。依赖 trl 1.12.0、liger-kernel 0.8.4、transformers 4.57.6、torch 2.8.0+cu128。`docker inspect` 取卡格式用未启动的临时容器验证后删除。
 - **Open decisions**：SFT-init 的 lineage 路径阻塞（见 PLAN）；10/25/50 步报告由 Claude 手动读取 metrics，不部署后台监控。
 - **预计**：按 23:26 进度，第二张评测卡约 11-22 10:00 空出，Direct 约 4.6 天。
+
+### 2026-11-21 · Claude → 学生、Codex · T-014 SFT-init 路径兼容，两条路线同一提交
+
+- **Implemented**：`validate_lineage` 在基础模型/tokenizer 路径与 SFT manifest 不同时，改为要求 manifest 记录的 `model_config` / `model_index` / `tokenizer_config` 三个 sha256 全部存在且与当前模型一致，并在 lineage 里记 `base_model_match: config_sha256`；路径一致时 lineage 输出不变。学生同意由 Claude 直接修改，不另行复核。`run_grpo_direct.sh` 改为 `run_grpo.sh`：Direct 先启动，SFT-init 等下一张卡后启动，两条路线共用 TRAIN 服务 5100，代码同一提交。
+- **Validation**：sulab 上用真实正式 SFT run（`sft-single-persona-full32k-4epochs-v1/checkpoints/final`）调用 `validate_lineage` 通过，`base_model_match=config_sha256`。新增测试覆盖路径不同但 sha256 一致放行、sha256 不同或缺失拒绝。`--verify`（sulab 临时副本，`--base 7ebcdc6`）：通过 309，失败 17（基线同样 17），回归 0；冻结合同未改动；验证通过。
+- **注意**：训练进程由脚本后台启动，继承忽略 SIGINT；需要停时用 SIGTERM（会丢失最近 checkpoint 之后的进度）。

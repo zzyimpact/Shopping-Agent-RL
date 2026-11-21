@@ -445,6 +445,9 @@ def test_sft_lineage_scenario_isolation_and_trainable_load(tmp_path, monkeypatch
     config.update(init="sft_adapter", model_path=str(tmp_path / "base"),
                   sft_run_dir=str(root), adapter_path=str(adapter))
     assert validate_lineage(config)["init"] == "sft_adapter"
+    assert "base_model_match" not in validate_lineage(config)  # 路径一致时 lineage 不变
+    with pytest.raises(ValueError, match="sha256 differ"):  # 路径不同且 manifest 没记 sha256
+        validate_lineage({**config, "model_path": str(tmp_path / "moved")})
     with pytest.raises(ValueError, match="scenario"):
         validate_lineage({**config, "scenario": "single_persona"})
     with pytest.raises(ValueError, match="fresh LoRA"):
@@ -558,3 +561,28 @@ def test_liger_switch_is_opt_in_and_reaches_trl(tmp_path, monkeypatch):
     args = capture["args"]
     assert args.use_liger_kernel
     assert (args.loss_type, args.beta, args.num_generations, args.max_completion_length) == ("grpo", 0, 3, 32768)
+
+
+def test_sft_lineage_accepts_moved_base_model_with_same_config_sha256(tmp_path):
+    """T-014：SFT 在 AutoDL 训练、GRPO 在 sulab 跑，基础模型路径不同但配置文件 sha256 一致。"""
+    def make_model(path, config_text):
+        path.mkdir()
+        (path / "config.json").write_text(config_text)
+        (path / "model.safetensors.index.json").write_text("{}")
+        (path / "tokenizer_config.json").write_text("{}")
+        return path
+    old, new, other = (make_model(tmp_path / n, t) for n, t in (("old", "a"), ("new", "a"), ("other", "b")))
+    root = tmp_path / "sft-run"
+    adapter = root / "checkpoints/final"
+    adapter.mkdir(parents=True)
+    (adapter / "adapter_config.json").write_text("{}")
+    from training.runtime import model_metadata
+    inputs = model_metadata(old, old)
+    inputs.update(model_path="/root/autodl-tmp/Qwen3-8B", tokenizer_path="/root/autodl-tmp/Qwen3-8B")
+    (root / "run_manifest.json").write_text(json.dumps(
+        {"identity": {"config": {"mode": "sft", "scenario": "single_persona"}, "inputs": inputs}}))
+    config = {"init": "sft_adapter", "scenario": "single_persona", "model_path": str(new),
+              "sft_run_dir": str(root), "adapter_path": str(adapter)}
+    assert validate_lineage(config)["base_model_match"] == "config_sha256"
+    with pytest.raises(ValueError, match="sha256 differ"):
+        validate_lineage({**config, "model_path": str(other)})

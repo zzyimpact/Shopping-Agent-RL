@@ -157,3 +157,25 @@
 - **Open decisions**：`run_queue.sh` 不在仓库里，修改没有版本记录；是否把它纳入仓库（如 `scripts/sulab/`）请学生决定。
 - **Deviation from DESIGN.md**：None。
 - **Next command**：等两项评测完成后运行 `scripts/archive_runs.py`（T-013）。
+
+### 2026-11-21 · Claude → 学生 · T-004 评测分片（--start-index）与 T-010 续跑完成
+
+- **Implemented**：`evaluate_policy(start_index=)` 与 `eval_policy.py --start-index`：只跑清单第 start_index 题起的任务，`manifest_index` / `episode_seed` 仍按完整清单计；不传时 config 与 summary 均不变，旧 run 可续跑。`scripts/merge_eval_shards.py`：按题号拼接主运行与分片，丢弃主运行超出分片起点的题，校验 config（除 output_dir/start_index）与 inputs 一致、恰好覆盖整个清单，写到新目录并记录来源与 sha256。
+- **Reused**：completed_rows 的前缀与种子校验、evaluation_summary、run_queue.sh 的绑卡与等卡约定。
+- **Files changed**：src/training/eval.py、scripts/eval_policy.py、scripts/merge_eval_shards.py、tests/training/test_eval.py、tests/training/test_merge_eval_shards.py、collab/NOTES-claude.md、本文件。
+- **Validation**：分片与顺序跑除计时外逐行相同（CPU 假策略测试）；sulab 上两个分片的 dry-run config 与主运行只差 output_dir/start_index，inputs 相同；分片首题 `manifest_index` 860 / 823、种子 861 / 824。复制到 sulab 临时目录、CPU 运行 `tools/handoff.py --verify --python $PY --base origin/main` 真实输出：
+
+```text
+测试：通过 291，失败 17（其中基线上同样失败 17，多为本机缺依赖或缺本地 data/），跳过 23；相对 origin/main 的回归 0
+冻结合同：未改动
+实验记录：只追加，通过
+数据/权重产物：未混入
+密钥：未发现
+代码增量：非测试 Python 净增 76 行，新增宽泛 except 0 处
+验证：通过
+```
+
+- **Artifacts**：T-010 `runs/sulab-qwen38-27b-fp8-128-single_persona-seed1/` 128/128 完成（r_succ 0.281、r_strict 0.294、r_loose 0.443；malformed 43）。T-004 分片运行中：`runs/sulab-{sft,base}-full-single_persona-seed1-from{860,823}/`；sulab `~/yanhongfei/shop-rl/run_shards.sh`（不在仓库）。
+- **Open decisions**：(1) 分片代码提交 `9de457c` 与主运行 `0377805` 不同，合并后的 run 有两个 commit（merge.json 记录）；论文是否需要说明。(2) 27B 是否另跑放宽 max_new_tokens 的诊断。(3) `run_queue.sh`、`run_shards.sh` 是否纳入仓库。
+- **Deviation from DESIGN.md**：None（生成合同、种子策略不变）。
+- **Next command**：两段都完成后 `$PY scripts/merge_eval_shards.py --output-dir $RUNS/sulab-sft-full-single_persona-seed1-merged $RUNS/sulab-sft-full-single_persona-seed1 $RUNS/sulab-sft-full-single_persona-seed1-from860`（base 同理，切点 823），然后 T-013 归档。

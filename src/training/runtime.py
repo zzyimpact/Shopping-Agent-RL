@@ -55,6 +55,15 @@ def append_metrics(path: str | Path, values: Mapping[str, Any]) -> None:
         handle.write(json.dumps(dict(values), ensure_ascii=False, allow_nan=False) + "\n")
 
 
+def _without_save_steps(identity: Mapping[str, Any]) -> dict[str, Any]:
+    result = deepcopy(dict(identity))
+    if "grpo" not in result.get("config", {}):
+        return result  # 只对 GRPO 放宽
+    result["config"]["grpo"].pop("save_steps", None)
+    result["inputs"].pop("config_sha256", None)
+    return result
+
+
 def prepare_run(
     output_dir: str | Path, *, config: Mapping[str, Any], inputs: Mapping[str, Any],
     resume_from_checkpoint: str | Path | None = None,
@@ -65,13 +74,18 @@ def prepare_run(
     identity = {"config": dict(config), "inputs": dict(inputs)}
     manifest_path = root / "run_manifest.json"
     checkpoint = Path(resume_from_checkpoint).resolve() if resume_from_checkpoint else None
+    save_steps_changed = None
     if checkpoint:
         if not checkpoint.is_dir() or checkpoint.parent != root / "checkpoints":
             raise ValueError("resume checkpoint must belong to this run's checkpoints directory")
         if not (checkpoint / "trainer_state.json").is_file():
             raise ValueError("resume requires an HF training checkpoint, not the final adapter export")
         previous = json.loads(manifest_path.read_text())
-        if previous["identity"] != identity:
+        if previous["identity"] != identity and _without_save_steps(previous["identity"]) == _without_save_steps(identity):
+            # 只改 GRPO checkpoint 保存间隔：不影响训练数值，允许续跑并在 resume 事件里记录（T-014）
+            save_steps_changed = [previous["identity"]["config"]["grpo"].get("save_steps"),
+                                  identity["config"]["grpo"].get("save_steps")]
+        elif previous["identity"] != identity:
             if not allow_admission_extension:
                 raise ValueError("resume scenario/model/config/dataset identity mismatch")
             old = previous["identity"]
@@ -107,6 +121,8 @@ def prepare_run(
     invocation = {"timestamp": datetime.now(timezone.utc).isoformat(), "git_commit": commit,
                   "git_dirty": dirty, "dependencies": dependency_versions(),
                   "resume_from_checkpoint": str(checkpoint) if checkpoint else None}
+    if save_steps_changed:
+        invocation["save_steps_changed"] = save_steps_changed
     if not checkpoint:
         manifest = {"identity": identity, **invocation,
                     "upstream_reference_commit": config.get("upstream_reference_commit"),

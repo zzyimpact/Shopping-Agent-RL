@@ -125,6 +125,29 @@ def test_admission_resume_allows_only_schedule_prefix_extension(tmp_path):
                     resume_from_checkpoint=checkpoint)
 
 
+def test_resume_allows_only_save_steps_change(tmp_path):
+    """T-014：从 checkpoint-10 续跑时把保存间隔从 10 改为 2，其余身份必须不变。"""
+    config = {"mode": "grpo", "scenario": "single", "init": "base", "grpo": {"max_steps": 50, "save_steps": 10}}
+    inputs = {"task_schedule_sha256": "s", "config_sha256": json_hash(config)}
+    root = prepare_run(tmp_path, config=config, inputs=inputs)
+    checkpoint = root / "checkpoints" / "checkpoint-10"
+    checkpoint.mkdir()
+    (checkpoint / "trainer_state.json").write_text("{}")
+    every2 = {**config, "grpo": {"max_steps": 50, "save_steps": 2}}
+    prepare_run(tmp_path, config=every2, inputs={**inputs, "config_sha256": json_hash(every2)},
+                resume_from_checkpoint=checkpoint)
+    resume = json.loads((root / "metrics.jsonl").read_text().splitlines()[-1])
+    assert resume["event"] == "resume" and resume["save_steps_changed"] == [10, 2]
+    assert json.loads((root / "run_manifest.json").read_text())["identity"]["config"] == config  # 原身份不改
+    for changed in ({**every2, "grpo": {"max_steps": 100, "save_steps": 2}}, {**every2, "seed": 2}):
+        with pytest.raises(ValueError, match="identity mismatch"):
+            prepare_run(tmp_path, config=changed, inputs={**inputs, "config_sha256": json_hash(changed)},
+                        resume_from_checkpoint=checkpoint)
+    with pytest.raises(ValueError, match="identity mismatch"):
+        prepare_run(tmp_path, config=every2, inputs={**inputs, "task_schedule_sha256": "other"},
+                    resume_from_checkpoint=checkpoint)
+
+
 def sample(text=BUY, ids=(90, 99), probs=(-0.2, -0.4)):
     return PolicySample(text, list(ids), list(probs))
 
@@ -427,6 +450,9 @@ def test_trl_construction_explicit_semantics_current_policy_and_native_resume(tm
     assert train_grpo(trainer, resume_from_checkpoint="checkpoint-2") == "hf-native-result"
     assert capture["resume"] == {"resume_from_checkpoint": "checkpoint-2"}
     assert capture["final"] == str(tmp_path / "checkpoints/final")
+    state = SimpleNamespace(save_steps=10)  # HF 续跑后 state 里是 checkpoint 的旧值
+    capture["callbacks"][0].on_train_begin(SimpleNamespace(save_steps=2), state, None)
+    assert state.save_steps == 2
     config["init"] = "sft_adapter"
     build_grpo_trainer(model=second, tokenizer=object(), dataset=[], config=config, env_factory=None)
     assert capture["peft_config"] is None  # Continue existing trainable adapter, do not stack a new one.

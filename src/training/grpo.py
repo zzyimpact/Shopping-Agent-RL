@@ -313,6 +313,10 @@ def build_grpo_trainer(*, model, tokenizer, dataset, config, env_factory, use_cp
             live_model.train(was_training)
 
     class MetricsCallback(TrainerCallback):
+        def on_train_begin(self, args, state, control, **kwargs):
+            # HF 续跑会用 checkpoint 里的 save_steps 覆盖参数；以本次参数为准（T-014 续跑改保存间隔）
+            state.save_steps = args.save_steps
+
         def on_step_begin(self, args, state, control, **kwargs):
             self.started = time.monotonic()
             trainer._shop_rollout_seconds = 0.0

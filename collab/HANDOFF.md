@@ -307,3 +307,9 @@
 - **GRPO**：两条路线已按 `run_grpo.sh` 启动（Direct 01:50 在 e2b6567f，SFT-init 02:00 在 9833282e）。07:45 时 Direct 完成 3 步（约 1.7 小时/步），SFT-init 完成 4 步（约 1.1 小时/步）；显存峰值 reserved 约 35–37 GiB。
 - **风险**：TRAIN 服务 5100 用的是同一份服务代码，可能同样泄漏线程，运行一两天后崩溃；Direct 还要约 3.5 天。崩溃后 GRPO 会退出，只能从最近的 checkpoint（每 10 步）续跑。待老师和学生决定应对方式。
 - **2026-11-22 补充**：老师选“崩了自动续跑”。`scripts/sulab/grpo_watchdog.sh` 07:55 起在 sulab 看守（日志 `~/yanhongfei/shop-rl/grpo_watchdog.log`）：训练进程退出、没有 final，且日志含 `endpoint unavailable` 或 TRAIN 服务不健康时，重启 5100，在原卡用原命令加 `--resume-from-checkpoint`（最近一个含 `trainer_state.json` 的 checkpoint）续跑；还没有 checkpoint 就把目录改名为 `-crashed-<时间>` 保留，再从头跑。每路线最多 3 次。其他原因只记日志。27B 诊断等卡脚本 07:55 重新挂上（旧日志 `run_27b_diagnostic.log.2`）。
+
+### 2026-11-22 · Claude → 学生、Codex · T-014 checkpoint 改为每 2 步保存
+
+- **Implemented**：学生要求在第一个 checkpoint（10）存完后改为每 2 步保存。HF 4.57 续跑时会用 checkpoint 里 `trainer_state.json` 的 `save_steps` 覆盖参数，所以要改两处：① `prepare_run` 续跑时，如果身份只差 `grpo.save_steps`（以及随之变化的 `config_sha256`），就允许续跑，并在 resume 事件里记 `save_steps_changed: [10, 2]`，`run_manifest.json` 里的原身份不改；其他差异照旧拒绝。② GRPO 回调在 `on_train_begin` 里把 `state.save_steps` 设成本次参数。`grpo_watchdog.sh`：进程仍按旧间隔保存、checkpoint-10 写完（`trainer_state.json` 是 HF 最后写的文件）1 分钟后，SIGTERM 停下，在原卡从 checkpoint-10 加 `--save-steps 2` 续跑（不计入 3 次）；之后的故障续跑也都带 `--save-steps 2`。只丢第 11 步已做的那一部分 rollout。
+- **Validation**：新增测试：只改 save_steps 时可以续跑并留记录，改 max_steps、seed、schedule 都拒绝；回调会覆盖 state 里的旧值。`--verify`（sulab 临时副本）：通过 312，失败 17（基线同样 17），回归 0；冻结合同未改动；验证通过。
+- **磁盘**：每个 checkpoint 约 104 MB，两条路线再存约 40 个，共约 4 GB。

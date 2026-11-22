@@ -150,3 +150,4 @@ Acceptance: 配置解析为G8/K8/U50/m1/accum64、两init分开，原formal不�
 - 协议不允许多卡训练单条路线，4 卡全用于训练需改方案，未做。
 - SFT-init 阻塞：正式 SFT run_manifest 记录的基础模型路径为 AutoDL 的 `/root/autodl-tmp/Qwen3-8B`，sulab 模型在 HF 缓存，`validate_lineage` 必然拒绝。可选方案（待老师/学生定）：sulab 上由管理员建同名软链接（不改代码），或经合同修改校验以认可 `SHOPRL_REMOTE_ROOT` 映射。未解决前不启动 SFT-init。
 - 2026-11-22 · T-014 TRAIN 服务若崩溃，自动重启服务并从最近的 checkpoint 续跑，每路线最多 3 次；非服务故障不续跑（老师决定，选项 1）。27B 诊断等评测卡空出后再跑（老师决定）。
+- 2026-11-22 · T-014 两条路线在 checkpoint-10 存完后改为每 2 步保存一次（学生要求）；只改保存间隔，不改训练数值。续跑时的身份校验只放宽 `grpo.save_steps` 这一项。

@@ -1,0 +1,4 @@
+path	bytes	sha256
+run/sft_gpu_admission.json	21230	8f92b90d5f083e9016f977442f9c82f0224b6d84ee09975e2c93f524e7f3a97a
+run/sft_gpu_admission.log	2006	ea5506c17f0bf02e3eb51649455542a828e302ca9fbdac42e68e4d949d75ae71
+logs/0/sft-phase-a-memory-diagnostic-single-persona-12k-v1.log	2006	ea5506c17f0bf02e3eb51649455542a828e302ca9fbdac42e68e4d949d75ae71

@@ -1,5 +1,29 @@
 [
   {
+    "name": "admission-direct-grpo-single-seed1",
+    "files": 30,
+    "large_items": 0,
+    "release_asset": "admission-direct-grpo-single-seed1.tar.gz",
+    "release_bytes": 59688473,
+    "release_sha256": "5d301c513700e93d1d6779da12b16f2a88f6cf7e7a4633ce070a0f1db3dbc591",
+    "complete": null,
+    "episodes": null,
+    "metrics": null,
+    "release_tag": "records-admission-early-evals-v1"
+  },
+  {
+    "name": "admission-direct-grpo-single-seed1-v2",
+    "files": 45,
+    "large_items": 0,
+    "release_asset": "admission-direct-grpo-single-seed1-v2.tar.gz",
+    "release_bytes": 100626746,
+    "release_sha256": "f09932ce01c8ea25448660c930a3e52cf1ab14f87629ec736d2fa5a930257e76",
+    "complete": null,
+    "episodes": null,
+    "metrics": null,
+    "release_tag": "records-admission-early-evals-v1"
+  },
+  {
     "name": "base-single-persona-fixed128-sanitized-post32k-v1",
     "files": 7,
     "large_items": 0,
@@ -63,6 +87,132 @@
     "release_tag": "t005-t014-fixed128-v1"
   },
   {
+    "name": "p6a-base-128-single-persona-seed1-v4",
+    "files": 7,
+    "large_items": 0,
+    "release_asset": "p6a-base-128-single-persona-seed1-v4.tar.gz",
+    "release_bytes": 293601,
+    "release_sha256": "b9757b043ff47d5685c7913e4ab1cadbbfe9d14874da9b800462adef33e7a875",
+    "complete": true,
+    "episodes": 128,
+    "metrics": {
+      "r_loose": 0.28604628878066385,
+      "r_strict": 0.13177083333333334,
+      "r_succ": 0.1171875,
+      "r_finish": 0.453125,
+      "r_category": 0.453125,
+      "r_attribute": 0.294593253968254,
+      "r_option": 0.15104166666666666,
+      "r_price": 0.3984375
+    },
+    "release_tag": "records-admission-early-evals-v1"
+  },
+  {
+    "name": "p6a-base-128-single-seed1",
+    "files": 8,
+    "large_items": 0,
+    "release_asset": "p6a-base-128-single-seed1.tar.gz",
+    "release_bytes": 11806,
+    "release_sha256": "5179a9851e486426656e512480c8daf8d91c498731536dfb35fbb3ac47f7ad5c",
+    "complete": false,
+    "episodes": 31,
+    "metrics": {
+      "r_loose": 0.0,
+      "r_strict": 0.0,
+      "r_succ": 0.0,
+      "r_finish": 0.0,
+      "r_category": 0.0,
+      "r_attribute": 0.0,
+      "r_option": 0.0,
+      "r_price": 0.0
+    },
+    "release_tag": "records-admission-early-evals-v1"
+  },
+  {
+    "name": "p6a-base-128-single-seed1-v2",
+    "files": 9,
+    "large_items": 0,
+    "release_asset": "p6a-base-128-single-seed1-v2.tar.gz",
+    "release_bytes": 132493,
+    "release_sha256": "4c1a8d4ec5b187c2ea629ff08876c8c52f558ecc2849ed06e11451161c1e5959",
+    "complete": false,
+    "episodes": 61,
+    "metrics": {
+      "r_loose": 0.25710382513661206,
+      "r_strict": 0.1098360655737705,
+      "r_succ": 0.09836065573770492,
+      "r_finish": 0.4098360655737705,
+      "r_category": 0.4016393442622951,
+      "r_attribute": 0.2674863387978142,
+      "r_option": 0.11475409836065574,
+      "r_price": 0.39344262295081966
+    },
+    "release_tag": "records-admission-early-evals-v1"
+  },
+  {
+    "name": "p6a-base-128-single-seed1-v3",
+    "files": 9,
+    "large_items": 0,
+    "release_asset": "p6a-base-128-single-seed1-v3.tar.gz",
+    "release_bytes": 37556,
+    "release_sha256": "7a3271b1e293610fc55f048a4d3faacc28378ac4af820532c5aec31ed123cf29",
+    "complete": false,
+    "episodes": 12,
+    "metrics": {
+      "r_loose": 0.22929292929292924,
+      "r_strict": 0.08333333333333333,
+      "r_succ": 0.08333333333333333,
+      "r_finish": 0.4166666666666667,
+      "r_category": 0.4166666666666667,
+      "r_attribute": 0.27314814814814814,
+      "r_option": 0.08333333333333333,
+      "r_price": 0.3333333333333333
+    },
+    "release_tag": "records-admission-early-evals-v1"
+  },
+  {
+    "name": "p6a-base-128-single-seed1-v4",
+    "files": 7,
+    "large_items": 0,
+    "release_asset": "p6a-base-128-single-seed1-v4.tar.gz",
+    "release_bytes": 337555,
+    "release_sha256": "fdd6beda1a450a3b4ce02bedc306ff447517e4fa1f36e44784400137de30bbf0",
+    "complete": true,
+    "episodes": 128,
+    "metrics": {
+      "r_loose": 0.2538639745670996,
+      "r_strict": 0.08574218749999998,
+      "r_succ": 0.0703125,
+      "r_finish": 0.4140625,
+      "r_category": 0.4140625,
+      "r_attribute": 0.2742745535714286,
+      "r_option": 0.09635416666666667,
+      "r_price": 0.375
+    },
+    "release_tag": "records-admission-early-evals-v1"
+  },
+  {
+    "name": "p6a-decoding-diagnostic-nonthinking-sampling-seed1",
+    "files": 7,
+    "large_items": 0,
+    "release_asset": "p6a-decoding-diagnostic-nonthinking-sampling-seed1.tar.gz",
+    "release_bytes": 16824,
+    "release_sha256": "22fa7e51cc4a53ba2b7fb89e3c975c2f823fd877e91c0b4a083562cf52d58304",
+    "complete": true,
+    "episodes": 6,
+    "metrics": {
+      "r_loose": 0.5317460317460317,
+      "r_strict": 0.16666666666666666,
+      "r_succ": 0.16666666666666666,
+      "r_finish": 0.6666666666666666,
+      "r_category": 0.6666666666666666,
+      "r_attribute": 0.5833333333333334,
+      "r_option": 0.16666666666666666,
+      "r_price": 0.6666666666666666
+    },
+    "release_tag": "records-admission-early-evals-v1"
+  },
+  {
     "name": "project-grpo-direct-checkpoint-14",
     "files": 15,
     "large_items": 0,
@@ -85,6 +235,102 @@
     "episodes": null,
     "metrics": null,
     "release_tag": "t005-t014-fixed128-v1"
+  },
+  {
+    "name": "sft-gpu-admission-single-persona-12k-v1",
+    "files": 3,
+    "large_items": 0,
+    "release_asset": "sft-gpu-admission-single-persona-12k-v1.tar.gz",
+    "release_bytes": 1315,
+    "release_sha256": "20820fc4a33f5b580bc5a6db71b38d0708b6aaedb119d07b2dc9b0e1b6fa12b4",
+    "complete": null,
+    "episodes": null,
+    "metrics": null,
+    "release_tag": "records-admission-early-evals-v1"
+  },
+  {
+    "name": "sft-gpu-admission-single-persona-16k-v1",
+    "files": 3,
+    "large_items": 0,
+    "release_asset": "sft-gpu-admission-single-persona-16k-v1.tar.gz",
+    "release_bytes": 1329,
+    "release_sha256": "af3060c5b96e3f023a67a9f2458cec7ffdf057e60c3ba5004ada1492590424cb",
+    "complete": null,
+    "episodes": null,
+    "metrics": null,
+    "release_tag": "records-admission-early-evals-v1"
+  },
+  {
+    "name": "sft-gpu-admission-single-persona-32k-trainmode-v1",
+    "files": 17,
+    "large_items": 0,
+    "release_asset": "sft-gpu-admission-single-persona-32k-trainmode-v1.tar.gz",
+    "release_bytes": 41268637,
+    "release_sha256": "55df181fd195296983eb165a18d599b654068902b8f7a2655607dc5c8850ee54",
+    "complete": null,
+    "episodes": null,
+    "metrics": null,
+    "release_tag": "records-admission-early-evals-v1"
+  },
+  {
+    "name": "sft-gpu-admission-single-persona-32k-trainmode-v1-prior-schema-failure-cfm_tmb3",
+    "files": 2,
+    "large_items": 0,
+    "release_asset": "sft-gpu-admission-single-persona-32k-trainmode-v1-prior-schema-failure-cfm_tmb3.tar.gz",
+    "release_bytes": 2707,
+    "release_sha256": "67c3a5da113e22219563f07829bbfd3fd69883a4b606ea3a6b31c23d3e352c94",
+    "complete": null,
+    "episodes": null,
+    "metrics": null,
+    "release_tag": "records-admission-early-evals-v1"
+  },
+  {
+    "name": "sft-gpu-admission-single-persona-v1",
+    "files": 3,
+    "large_items": 0,
+    "release_asset": "sft-gpu-admission-single-persona-v1.tar.gz",
+    "release_bytes": 1361,
+    "release_sha256": "5262779f891aa680469ed8caba5e06a93a600c7feae44b384c80333b93476d76",
+    "complete": null,
+    "episodes": null,
+    "metrics": null,
+    "release_tag": "records-admission-early-evals-v1"
+  },
+  {
+    "name": "sft-gpu-admission-single-persona-v1-failed-eager-oom",
+    "files": 2,
+    "large_items": 0,
+    "release_asset": "sft-gpu-admission-single-persona-v1-failed-eager-oom.tar.gz",
+    "release_bytes": 1266,
+    "release_sha256": "75d7968834be77052b497bec8e8a941496ad86eb12040b8f0b50fc71dd28876c",
+    "complete": null,
+    "episodes": null,
+    "metrics": null,
+    "release_tag": "records-admission-early-evals-v1"
+  },
+  {
+    "name": "sft-phase-a-memory-diagnostic-single-persona-12k-trainmode-v1",
+    "files": 3,
+    "large_items": 0,
+    "release_asset": "sft-phase-a-memory-diagnostic-single-persona-12k-trainmode-v1.tar.gz",
+    "release_bytes": 3052,
+    "release_sha256": "bba4a00d69a2423ec174dab376f5a0f8dfa2407efb18d8287aaf83b45471c169",
+    "complete": null,
+    "episodes": null,
+    "metrics": null,
+    "release_tag": "records-admission-early-evals-v1"
+  },
+  {
+    "name": "sft-phase-a-memory-diagnostic-single-persona-12k-v1",
+    "files": 3,
+    "large_items": 0,
+    "release_asset": "sft-phase-a-memory-diagnostic-single-persona-12k-v1.tar.gz",
+    "release_bytes": 5128,
+    "release_sha256": "0d752c2c13d4ac368cd5e291d3a5761f533114b26108ba7f89e1d2e9af5f30ba",
+    "complete": null,
+    "episodes": null,
+    "metrics": null,
+    "release_tag": "records-admission-early-evals-v1"
   },
   {
     "name": "sft-single-persona-fixed128-sanitized-v1",
@@ -249,6 +495,18 @@
     "release_tag": "t005-t014-fixed128-v1"
   },
   {
+    "name": "sulab-grpo-liger-admission-single_persona-seed1",
+    "files": 75,
+    "large_items": 0,
+    "release_asset": "sulab-grpo-liger-admission-single_persona-seed1.tar.gz",
+    "release_bytes": 291214237,
+    "release_sha256": "695210b6e8fb2c3115286836c2da5f99be87af000ce2e522b4cad557fe1fc7a8",
+    "complete": null,
+    "episodes": null,
+    "metrics": null,
+    "release_tag": "records-admission-early-evals-v1"
+  },
+  {
     "name": "sulab-grpo-sft-init-ckpt26-128-single_persona-seed1",
     "files": 8,
     "large_items": 0,
@@ -268,6 +526,48 @@
       "r_price": 0.7421875
     },
     "release_tag": "t005-t014-fixed128-v1"
+  },
+  {
+    "name": "sulab-qwen38-27b-fp8-128-single_persona-seed1",
+    "files": 8,
+    "large_items": 0,
+    "release_asset": "sulab-qwen38-27b-fp8-128-single_persona-seed1.tar.gz",
+    "release_bytes": 205425,
+    "release_sha256": "acd275f29ae43756aa6fc4f13d8cb6b0b9ee06eef25a3fdcf089102197641646",
+    "complete": true,
+    "episodes": 128,
+    "metrics": {
+      "r_loose": 0.44321338383838366,
+      "r_strict": 0.29366629464285715,
+      "r_succ": 0.28125,
+      "r_finish": 0.65625,
+      "r_category": 0.6484375,
+      "r_attribute": 0.43098958333333337,
+      "r_option": 0.33984375,
+      "r_price": 0.6015625
+    },
+    "release_tag": "t010-27b-reference-v1"
+  },
+  {
+    "name": "sulab-qwen38-27b-fp8-128-tokens1024-diagnostic",
+    "files": 7,
+    "large_items": 0,
+    "release_asset": "sulab-qwen38-27b-fp8-128-tokens1024-diagnostic.tar.gz",
+    "release_bytes": 265339,
+    "release_sha256": "97c573c95eb7c51daf4f5f26379b84d122be4ffbe4a1c7b72298dae3d66c1658",
+    "complete": true,
+    "episodes": 128,
+    "metrics": {
+      "r_loose": 0.611418876262626,
+      "r_strict": 0.4251767113095238,
+      "r_succ": 0.390625,
+      "r_finish": 0.8671875,
+      "r_category": 0.86328125,
+      "r_attribute": 0.5975105406746031,
+      "r_option": 0.4700520833333333,
+      "r_price": 0.8046875
+    },
+    "release_tag": "t010-27b-reference-v1"
   },
   {
     "name": "sulab-sft-full-single_persona-seed1",
@@ -403,5 +703,17 @@
     "episodes": null,
     "metrics": null,
     "release_tag": "t005-t014-fixed128-v1"
+  },
+  {
+    "name": "t010-27b-ops",
+    "files": 8,
+    "large_items": 0,
+    "release_asset": "t010-27b-ops.tar.gz",
+    "release_bytes": 5373,
+    "release_sha256": "faa28a3326f937edeb69339f70e136069e5f6aeaa3567d941eb52a1ac7e32425",
+    "complete": null,
+    "episodes": null,
+    "metrics": null,
+    "release_tag": "t010-27b-reference-v1"
   }
 ]

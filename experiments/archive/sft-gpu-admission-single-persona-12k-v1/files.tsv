@@ -1,0 +1,4 @@
+path	bytes	sha256
+run/sft_gpu_admission.json	1381	feff7bd27e07455964572487d78f9d4f3d5104bcc5a2ae575fdbdc7f34d5bc0b
+run/sft_gpu_admission.log	865	0046fa9008f4df2f0d70474f44b04dcbf193af847e7bc06ba455c33dacec0969
+logs/0/sft-gpu-admission-single-persona-12k-v1.log	865	0046fa9008f4df2f0d70474f44b04dcbf193af847e7bc06ba455c33dacec0969

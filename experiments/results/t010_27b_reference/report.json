@@ -1,0 +1,1086 @@
+{
+  "task_manifest_sha256": "0d9bfa893baead87362c01acf7c54e7fac4e452e95ff3b7f11f1f53ecafa6845",
+  "task_count": 128,
+  "runs": [
+    {
+      "name": "E0",
+      "dir": "base-single-persona-fixed128-sanitized-post32k-v1",
+      "git_commit": "7c028f7",
+      "git_dirty": false,
+      "dependencies": {
+        "torch": "2.8.0+cu128",
+        "transformers": "4.57.6",
+        "trl": "1.12.0",
+        "peft": "0.19.1",
+        "accelerate": "1.15.0",
+        "datasets": "4.8.5"
+      },
+      "adapter_path": null,
+      "config": {
+        "generation": {
+          "max_new_tokens": 512,
+          "temperature": 0.7,
+          "top_p": 0.8,
+          "top_k": 20,
+          "min_p": 0.0,
+          "do_sample": true,
+          "max_context_tokens": 32768,
+          "chat_template_kwargs": {
+            "enable_thinking": false
+          }
+        },
+        "seed": 1,
+        "base_seed": 1,
+        "max_action_steps": 30,
+        "reward_alpha": 1.0,
+        "formal_evaluation": true,
+        "sampling_seed_strategy": "per_episode_manifest_index_v1",
+        "environment_rng_strategy": "test_runtime_task_session_sha256_v1",
+        "context_boundary_strategy": "remaining_context_budget_v1",
+        "upstream_reference_commit": "51bb26012cee31aea7ac26177c5ffe807026ac07",
+        "fixed_128": true
+      },
+      "inputs": {
+        "task_manifest_sha256": "0d9bfa893baead87362c01acf7c54e7fac4e452e95ff3b7f11f1f53ecafa6845",
+        "task_ids_sha256": "68db6d538a6c06efe0e181957499bef470be73b01ae77ad2eb48174864ba3410",
+        "task_count": 128,
+        "model_path": "/root/autodl-tmp/Qwen3-8B",
+        "tokenizer_path": "/root/autodl-tmp/Qwen3-8B",
+        "model_config_sha256": "f7c4eadfbbf522470667b797a3c89be2524832d2d599797248dc304fff447c30",
+        "model_index_sha256": "f9fdbcb91c23971c13ec5d5f2573d2349e8f61f2f049371ec699281748fdb1bc",
+        "tokenizer_config_sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101"
+      },
+      "starts": 1,
+      "resumes": 0,
+      "errors": [],
+      "summary": {
+        "episodes": 128,
+        "complete": true,
+        "status_counts": {
+          "max_steps": 29,
+          "context_limit": 5,
+          "terminal_unsuccessful": 42,
+          "invalid_action": 40,
+          "success": 9,
+          "malformed_action": 3
+        },
+        "metrics": {
+          "r_loose": 0.2361156204906205,
+          "r_strict": 0.081640625,
+          "r_succ": 0.0703125,
+          "r_finish": 0.3984375,
+          "r_category": 0.3984375,
+          "r_attribute": 0.2550812251984127,
+          "r_option": 0.09765625,
+          "r_price": 0.3515625
+        }
+      },
+      "diagnostics": {
+        "invocation_wall_s": 3879.5152602959424,
+        "completed_episode_wall_s": 3875.3618419561535,
+        "infrastructure_errors": 0,
+        "error_count": 0,
+        "action_count": 1501,
+        "invalid_action_count": 40,
+        "malformed_action_count": 3,
+        "max_steps_count": 29,
+        "context_limit_count": 5,
+        "finish_count": 51,
+        "success_count": 9,
+        "trajectories_per_hour": 118.90502585105796,
+        "generation_tokens_per_second": 44.073385900829386,
+        "mean_steps": 11.7265625,
+        "total_steps": 1501,
+        "mean_wall_time_s": 30.27626439028245,
+        "total_wall_time_s": 3875.3618419561535,
+        "mean_generation_count": 11.75,
+        "total_generation_count": 1504,
+        "mean_generation_time_s": 29.89066498009197,
+        "total_generation_time_s": 3826.005117451772,
+        "mean_environment_wait_s": 0.3480002299620537,
+        "total_environment_wait_s": 44.544029435142875,
+        "mean_response_characters": 2144.46875,
+        "total_response_characters": 274492,
+        "mean_input_tokens": 98647.0234375,
+        "total_input_tokens": 12626819,
+        "mean_generated_tokens": 1317.3828125,
+        "total_generated_tokens": 168625,
+        "mean_full_trajectory_tokens": 8853.875,
+        "total_full_trajectory_tokens": 1133296,
+        "mean_observation_header_tokens": 7536.515625,
+        "total_observation_header_tokens": 964674,
+        "mean_generation_cap_count": 0.0,
+        "total_generation_cap_count": 0,
+        "mean_context_window_cap_count": 0.0,
+        "total_context_window_cap_count": 0
+      },
+      "checks": {
+        "summary_complete": true,
+        "manifest_index_0_to_n_once": true,
+        "task_order_matches_manifest": true,
+        "episode_seed_is_index_plus_base": true,
+        "metrics_equal_episode_means": true,
+        "task_ids_sha256_matches": true,
+        "task_manifest_sha256_matches": true
+      },
+      "config_diff_vs_first": {}
+    },
+    {
+      "name": "E1",
+      "dir": "sft-single-persona-fixed128-sanitized-v1",
+      "git_commit": "3cde585",
+      "git_dirty": false,
+      "dependencies": {
+        "torch": "2.8.0+cu128",
+        "transformers": "4.57.6",
+        "trl": "1.12.0",
+        "peft": "0.19.1",
+        "accelerate": "1.15.0",
+        "datasets": "4.8.5"
+      },
+      "adapter_path": "/root/autodl-tmp/shop-rl-eval/runs/sft-single-persona-full32k-4epochs-v1/checkpoints/final",
+      "config": {
+        "generation": {
+          "max_new_tokens": 512,
+          "temperature": 0.7,
+          "top_p": 0.8,
+          "top_k": 20,
+          "min_p": 0.0,
+          "do_sample": true,
+          "max_context_tokens": 32768,
+          "chat_template_kwargs": {
+            "enable_thinking": false
+          }
+        },
+        "seed": 1,
+        "base_seed": 1,
+        "max_action_steps": 30,
+        "reward_alpha": 1.0,
+        "formal_evaluation": true,
+        "sampling_seed_strategy": "per_episode_manifest_index_v1",
+        "environment_rng_strategy": "test_runtime_task_session_sha256_v1",
+        "context_boundary_strategy": "remaining_context_budget_v1",
+        "upstream_reference_commit": "51bb26012cee31aea7ac26177c5ffe807026ac07",
+        "fixed_128": true
+      },
+      "inputs": {
+        "task_manifest_sha256": "0d9bfa893baead87362c01acf7c54e7fac4e452e95ff3b7f11f1f53ecafa6845",
+        "task_ids_sha256": "68db6d538a6c06efe0e181957499bef470be73b01ae77ad2eb48174864ba3410",
+        "task_count": 128,
+        "model_path": "/root/autodl-tmp/Qwen3-8B",
+        "tokenizer_path": "/root/autodl-tmp/Qwen3-8B",
+        "model_config_sha256": "f7c4eadfbbf522470667b797a3c89be2524832d2d599797248dc304fff447c30",
+        "model_index_sha256": "f9fdbcb91c23971c13ec5d5f2573d2349e8f61f2f049371ec699281748fdb1bc",
+        "tokenizer_config_sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101"
+      },
+      "starts": 1,
+      "resumes": 0,
+      "errors": [],
+      "summary": {
+        "episodes": 128,
+        "complete": true,
+        "status_counts": {
+          "success": 36,
+          "max_steps": 14,
+          "terminal_unsuccessful": 65,
+          "malformed_action": 3,
+          "invalid_action": 7,
+          "context_limit": 3
+        },
+        "metrics": {
+          "r_loose": 0.5517862779581527,
+          "r_strict": 0.32035900297619047,
+          "r_succ": 0.28125,
+          "r_finish": 0.7890625,
+          "r_category": 0.78515625,
+          "r_attribute": 0.5828218005952381,
+          "r_option": 0.3372395833333333,
+          "r_price": 0.7109375
+        }
+      },
+      "diagnostics": {
+        "invocation_wall_s": 3076.3536171913147,
+        "completed_episode_wall_s": 3072.514696933329,
+        "infrastructure_errors": 0,
+        "error_count": 0,
+        "action_count": 974,
+        "invalid_action_count": 7,
+        "malformed_action_count": 3,
+        "max_steps_count": 14,
+        "context_limit_count": 3,
+        "finish_count": 101,
+        "success_count": 36,
+        "trajectories_per_hour": 149.9748725237746,
+        "generation_tokens_per_second": 29.347461502713863,
+        "mean_steps": 7.609375,
+        "total_steps": 974,
+        "mean_wall_time_s": 24.004021069791634,
+        "total_wall_time_s": 3072.514696933329,
+        "mean_generation_count": 7.6328125,
+        "total_generation_count": 977,
+        "mean_generation_time_s": 23.6831067121675,
+        "total_generation_time_s": 3031.43765915744,
+        "mean_environment_wait_s": 0.2842693867714843,
+        "total_environment_wait_s": 36.38648150674999,
+        "mean_response_characters": 1070.3984375,
+        "total_response_characters": 137011,
+        "mean_input_tokens": 61030.8125,
+        "total_input_tokens": 7811944,
+        "mean_generated_tokens": 695.0390625,
+        "total_generated_tokens": 88965,
+        "mean_full_trajectory_tokens": 6747.75,
+        "total_full_trajectory_tokens": 863712,
+        "mean_observation_header_tokens": 6052.765625,
+        "total_observation_header_tokens": 774754,
+        "mean_generation_cap_count": 0.0,
+        "total_generation_cap_count": 0,
+        "mean_context_window_cap_count": 0.0,
+        "total_context_window_cap_count": 0
+      },
+      "checks": {
+        "summary_complete": true,
+        "manifest_index_0_to_n_once": true,
+        "task_order_matches_manifest": true,
+        "episode_seed_is_index_plus_base": true,
+        "metrics_equal_episode_means": true,
+        "task_ids_sha256_matches": true,
+        "task_manifest_sha256_matches": true
+      },
+      "config_diff_vs_first": {}
+    },
+    {
+      "name": "27B",
+      "dir": "sulab-qwen38-27b-fp8-128-single_persona-seed1",
+      "git_commit": "3d94916",
+      "git_dirty": false,
+      "dependencies": {
+        "torch": "2.8.0+cu128",
+        "transformers": "4.57.6",
+        "trl": "1.12.0",
+        "peft": "0.19.1",
+        "accelerate": "1.15.0",
+        "datasets": "4.8.5"
+      },
+      "adapter_path": null,
+      "config": {
+        "generation": {
+          "max_new_tokens": 512,
+          "temperature": 0.7,
+          "top_p": 0.8,
+          "top_k": 20,
+          "min_p": 0.0,
+          "do_sample": true,
+          "max_context_tokens": 32768,
+          "chat_template_kwargs": {
+            "enable_thinking": false
+          }
+        },
+        "seed": 1,
+        "base_seed": 1,
+        "max_action_steps": 30,
+        "reward_alpha": 1.0,
+        "formal_evaluation": true,
+        "sampling_seed_strategy": "per_episode_manifest_index_v1",
+        "environment_rng_strategy": "test_runtime_task_session_sha256_v1",
+        "context_boundary_strategy": "remaining_context_budget_v1",
+        "upstream_reference_commit": "51bb26012cee31aea7ac26177c5ffe807026ac07",
+        "fixed_128": true
+      },
+      "inputs": {
+        "task_manifest_sha256": "0d9bfa893baead87362c01acf7c54e7fac4e452e95ff3b7f11f1f53ecafa6845",
+        "task_ids_sha256": "68db6d538a6c06efe0e181957499bef470be73b01ae77ad2eb48174864ba3410",
+        "task_count": 128,
+        "model_path": "/home/sulabuser/.cache/huggingface/hub/models--Qwen--Qwen3.8-27B-FP8/snapshots/017b9c7af6b5689d5dd426a76e0bc077eb5ca20a",
+        "tokenizer_path": "/home/sulabuser/.cache/huggingface/hub/models--Qwen--Qwen3.8-27B-FP8/snapshots/017b9c7af6b5689d5dd426a76e0bc077eb5ca20a",
+        "model_config_sha256": "74227dd615bf1ea975aa676bdf355a0379858c12f394b5365cd9dfa5fc2c70bc",
+        "model_index_sha256": "f0838c766951bdfe76d6afbdb2771a8f67aaa2231dedb3d33cebd817729843a2",
+        "tokenizer_config_sha256": "b11349aafa7cdc6a320767cf7ceb29ed82f7eda5d65e8e0819e76f0ce947bf27"
+      },
+      "starts": 1,
+      "resumes": 1,
+      "errors": [
+        "KeyboardInterrupt"
+      ],
+      "summary": {
+        "episodes": 128,
+        "complete": true,
+        "status_counts": {
+          "terminal_unsuccessful": 48,
+          "malformed_action": 43,
+          "success": 36,
+          "max_steps": 1
+        },
+        "metrics": {
+          "r_loose": 0.44321338383838366,
+          "r_strict": 0.29366629464285715,
+          "r_succ": 0.28125,
+          "r_finish": 0.65625,
+          "r_category": 0.6484375,
+          "r_attribute": 0.43098958333333337,
+          "r_option": 0.33984375,
+          "r_price": 0.6015625
+        }
+      },
+      "diagnostics": {
+        "invocation_wall_s": 1214.7711476950208,
+        "completed_episode_wall_s": 3844.9531556180154,
+        "infrastructure_errors": 0,
+        "error_count": 1,
+        "action_count": 543,
+        "invalid_action_count": 0,
+        "malformed_action_count": 43,
+        "max_steps_count": 1,
+        "context_limit_count": 0,
+        "finish_count": 84,
+        "success_count": 36,
+        "trajectories_per_hour": 119.84541328590873,
+        "generation_tokens_per_second": 29.990692859705867,
+        "mean_steps": 4.2421875,
+        "total_steps": 543,
+        "mean_wall_time_s": 30.038696528265746,
+        "total_wall_time_s": 3844.9531556180154,
+        "mean_generation_count": 4.578125,
+        "total_generation_count": 586,
+        "mean_generation_time_s": 29.74177911369361,
+        "total_generation_time_s": 3806.947726552782,
+        "mean_environment_wait_s": 0.2768259079236941,
+        "total_environment_wait_s": 35.433716214232845,
+        "mean_response_characters": 1334.546875,
+        "total_response_characters": 170822,
+        "mean_input_tokens": 18679.5546875,
+        "total_input_tokens": 2390983,
+        "mean_generated_tokens": 891.9765625,
+        "total_generated_tokens": 114173,
+        "mean_full_trajectory_tokens": null,
+        "total_full_trajectory_tokens": null,
+        "mean_observation_header_tokens": null,
+        "total_observation_header_tokens": null,
+        "mean_generation_cap_count": 0.3359375,
+        "total_generation_cap_count": 43,
+        "mean_context_window_cap_count": 0.0,
+        "total_context_window_cap_count": 0
+      },
+      "checks": {
+        "summary_complete": true,
+        "manifest_index_0_to_n_once": true,
+        "task_order_matches_manifest": true,
+        "episode_seed_is_index_plus_base": true,
+        "metrics_equal_episode_means": true,
+        "task_ids_sha256_matches": true,
+        "task_manifest_sha256_matches": true
+      },
+      "config_diff_vs_first": {
+        "policy_endpoint": "http://127.0.0.1:8790",
+        "served_model": "qwen38-27b-fp8"
+      }
+    },
+    {
+      "name": "27B-1024诊断",
+      "dir": "sulab-qwen38-27b-fp8-128-tokens1024-diagnostic",
+      "git_commit": "3d94916",
+      "git_dirty": false,
+      "dependencies": {
+        "torch": "2.8.0+cu128",
+        "transformers": "4.57.6",
+        "trl": "1.12.0",
+        "peft": "0.19.1",
+        "accelerate": "1.15.0",
+        "datasets": "4.8.5"
+      },
+      "adapter_path": null,
+      "config": {
+        "generation": {
+          "max_new_tokens": 1024,
+          "temperature": 0.7,
+          "top_p": 0.8,
+          "top_k": 20,
+          "min_p": 0.0,
+          "do_sample": true,
+          "max_context_tokens": 32768,
+          "chat_template_kwargs": {
+            "enable_thinking": false
+          }
+        },
+        "seed": 1,
+        "base_seed": 1,
+        "max_action_steps": 30,
+        "reward_alpha": 1.0,
+        "formal_evaluation": false,
+        "sampling_seed_strategy": "per_episode_manifest_index_v1",
+        "environment_rng_strategy": "test_runtime_task_session_sha256_v1",
+        "context_boundary_strategy": "remaining_context_budget_v1",
+        "upstream_reference_commit": "51bb26012cee31aea7ac26177c5ffe807026ac07",
+        "fixed_128": false
+      },
+      "inputs": {
+        "task_manifest_sha256": "0d9bfa893baead87362c01acf7c54e7fac4e452e95ff3b7f11f1f53ecafa6845",
+        "task_ids_sha256": "68db6d538a6c06efe0e181957499bef470be73b01ae77ad2eb48174864ba3410",
+        "task_count": 128,
+        "model_path": "/home/sulabuser/.cache/huggingface/hub/models--Qwen--Qwen3.8-27B-FP8/snapshots/017b9c7af6b5689d5dd426a76e0bc077eb5ca20a",
+        "tokenizer_path": "/home/sulabuser/.cache/huggingface/hub/models--Qwen--Qwen3.8-27B-FP8/snapshots/017b9c7af6b5689d5dd426a76e0bc077eb5ca20a",
+        "model_config_sha256": "74227dd615bf1ea975aa676bdf355a0379858c12f394b5365cd9dfa5fc2c70bc",
+        "model_index_sha256": "f0838c766951bdfe76d6afbdb2771a8f67aaa2231dedb3d33cebd817729843a2",
+        "tokenizer_config_sha256": "b11349aafa7cdc6a320767cf7ceb29ed82f7eda5d65e8e0819e76f0ce947bf27"
+      },
+      "starts": 1,
+      "resumes": 0,
+      "errors": [],
+      "summary": {
+        "episodes": 128,
+        "complete": true,
+        "status_counts": {
+          "terminal_unsuccessful": 61,
+          "max_steps": 4,
+          "malformed_action": 10,
+          "success": 50,
+          "invalid_action": 3
+        },
+        "metrics": {
+          "r_loose": 0.611418876262626,
+          "r_strict": 0.4251767113095238,
+          "r_succ": 0.390625,
+          "r_finish": 0.8671875,
+          "r_category": 0.86328125,
+          "r_attribute": 0.5975105406746031,
+          "r_option": 0.4700520833333333,
+          "r_price": 0.8046875
+        }
+      },
+      "diagnostics": {
+        "invocation_wall_s": 5563.196499601996,
+        "completed_episode_wall_s": 5562.749030436273,
+        "infrastructure_errors": 0,
+        "error_count": 0,
+        "action_count": 770,
+        "invalid_action_count": 3,
+        "malformed_action_count": 10,
+        "max_steps_count": 4,
+        "context_limit_count": 0,
+        "finish_count": 111,
+        "success_count": 50,
+        "trajectories_per_hour": 82.83674087735369,
+        "generation_tokens_per_second": 29.985348103732264,
+        "mean_steps": 6.015625,
+        "total_steps": 770,
+        "mean_wall_time_s": 43.45897680028338,
+        "total_wall_time_s": 5562.749030436273,
+        "mean_generation_count": 6.09375,
+        "total_generation_count": 780,
+        "mean_generation_time_s": 43.01788478618482,
+        "total_generation_time_s": 5506.289252631657,
+        "mean_environment_wait_s": 0.4190113287904751,
+        "total_environment_wait_s": 53.63345008518081,
+        "mean_response_characters": 1922.625,
+        "total_response_characters": 246096,
+        "mean_input_tokens": 32973.3671875,
+        "total_input_tokens": 4220591,
+        "mean_generated_tokens": 1289.90625,
+        "total_generated_tokens": 165108,
+        "mean_full_trajectory_tokens": null,
+        "total_full_trajectory_tokens": null,
+        "mean_observation_header_tokens": null,
+        "total_observation_header_tokens": null,
+        "mean_generation_cap_count": 0.078125,
+        "total_generation_cap_count": 10,
+        "mean_context_window_cap_count": 0.0,
+        "total_context_window_cap_count": 0
+      },
+      "checks": {
+        "summary_complete": true,
+        "manifest_index_0_to_n_once": true,
+        "task_order_matches_manifest": true,
+        "episode_seed_is_index_plus_base": true,
+        "metrics_equal_episode_means": true,
+        "task_ids_sha256_matches": true,
+        "task_manifest_sha256_matches": true
+      },
+      "config_diff_vs_first": {
+        "diagnostic_only": true,
+        "fixed_128": false,
+        "formal_evaluation": false,
+        "generation": {
+          "max_new_tokens": 1024,
+          "temperature": 0.7,
+          "top_p": 0.8,
+          "top_k": 20,
+          "min_p": 0.0,
+          "do_sample": true,
+          "max_context_tokens": 32768,
+          "chat_template_kwargs": {
+            "enable_thinking": false
+          }
+        },
+        "merge_into_formal_results": false,
+        "policy_endpoint": "http://127.0.0.1:8791",
+        "served_model": "qwen38-27b-fp8"
+      }
+    }
+  ],
+  "metrics": {
+    "E0": {
+      "r_succ": {
+        "mean": 0.0703125,
+        "ci": [
+          0.03125,
+          0.1171875
+        ]
+      },
+      "r_strict": {
+        "mean": 0.081640625,
+        "ci": [
+          0.0392578125,
+          0.128125
+        ]
+      },
+      "r_loose": {
+        "mean": 0.2361156204906205,
+        "ci": [
+          0.17912298205266955,
+          0.29418712797619045
+        ]
+      },
+      "r_finish": {
+        "mean": 0.3984375,
+        "ci": [
+          0.3125,
+          0.484375
+        ]
+      },
+      "r_category": {
+        "mean": 0.3984375,
+        "ci": [
+          0.3125,
+          0.484375
+        ]
+      },
+      "r_attribute": {
+        "mean": 0.2550812251984127,
+        "ci": [
+          0.19066220238095238,
+          0.3220269097222222
+        ]
+      },
+      "r_option": {
+        "mean": 0.09765625,
+        "ci": [
+          0.046875,
+          0.1484375
+        ]
+      },
+      "r_price": {
+        "mean": 0.3515625,
+        "ci": [
+          0.2734375,
+          0.4375
+        ]
+      }
+    },
+    "E1": {
+      "r_succ": {
+        "mean": 0.28125,
+        "ci": [
+          0.203125,
+          0.359375
+        ]
+      },
+      "r_strict": {
+        "mean": 0.32035900297619047,
+        "ci": [
+          0.244140625,
+          0.3968098958333333
+        ]
+      },
+      "r_loose": {
+        "mean": 0.5517862779581529,
+        "ci": [
+          0.484700238997114,
+          0.6186609397546897
+        ]
+      },
+      "r_finish": {
+        "mean": 0.7890625,
+        "ci": [
+          0.71875,
+          0.859375
+        ]
+      },
+      "r_category": {
+        "mean": 0.78515625,
+        "ci": [
+          0.71484375,
+          0.85546875
+        ]
+      },
+      "r_attribute": {
+        "mean": 0.5828218005952381,
+        "ci": [
+          0.5093936011904762,
+          0.6553013392857143
+        ]
+      },
+      "r_option": {
+        "mean": 0.3372395833333333,
+        "ci": [
+          0.2591145833333333,
+          0.4153645833333333
+        ]
+      },
+      "r_price": {
+        "mean": 0.7109375,
+        "ci": [
+          0.6328125,
+          0.7890625
+        ]
+      }
+    },
+    "27B": {
+      "r_succ": {
+        "mean": 0.28125,
+        "ci": [
+          0.203125,
+          0.359375
+        ]
+      },
+      "r_strict": {
+        "mean": 0.29366629464285715,
+        "ci": [
+          0.21749441964285715,
+          0.37081473214285715
+        ]
+      },
+      "r_loose": {
+        "mean": 0.4432133838383838,
+        "ci": [
+          0.37287129103535355,
+          0.5146453373015873
+        ]
+      },
+      "r_finish": {
+        "mean": 0.65625,
+        "ci": [
+          0.5703125,
+          0.734375
+        ]
+      },
+      "r_category": {
+        "mean": 0.6484375,
+        "ci": [
+          0.56640625,
+          0.73046875
+        ]
+      },
+      "r_attribute": {
+        "mean": 0.4309895833333333,
+        "ci": [
+          0.35562375992063494,
+          0.5059895833333333
+        ]
+      },
+      "r_option": {
+        "mean": 0.33984375,
+        "ci": [
+          0.26171875,
+          0.41796875
+        ]
+      },
+      "r_price": {
+        "mean": 0.6015625,
+        "ci": [
+          0.515625,
+          0.6875
+        ]
+      }
+    },
+    "27B-1024诊断": {
+      "r_succ": {
+        "mean": 0.390625,
+        "ci": [
+          0.3046875,
+          0.4765625
+        ]
+      },
+      "r_strict": {
+        "mean": 0.42517671130952384,
+        "ci": [
+          0.3408203125,
+          0.5085100446428571
+        ]
+      },
+      "r_loose": {
+        "mean": 0.6114188762626263,
+        "ci": [
+          0.5433872767857143,
+          0.6770647321428571
+        ]
+      },
+      "r_finish": {
+        "mean": 0.8671875,
+        "ci": [
+          0.8046875,
+          0.921875
+        ]
+      },
+      "r_category": {
+        "mean": 0.86328125,
+        "ci": [
+          0.80078125,
+          0.91796875
+        ]
+      },
+      "r_attribute": {
+        "mean": 0.5975105406746032,
+        "ci": [
+          0.5233165922619047,
+          0.6699776785714285
+        ]
+      },
+      "r_option": {
+        "mean": 0.4700520833333333,
+        "ci": [
+          0.3841145833333333,
+          0.5533854166666666
+        ]
+      },
+      "r_price": {
+        "mean": 0.8046875,
+        "ci": [
+          0.734375,
+          0.8671875
+        ]
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "a": "E0",
+      "b": "27B",
+      "r_succ": {
+        "delta": 0.2109375,
+        "ci": [
+          0.1328125,
+          0.2890625
+        ]
+      },
+      "r_strict": {
+        "delta": 0.21202566964285716,
+        "ci": [
+          0.13617931547619047,
+          0.28993675595238094
+        ]
+      },
+      "r_loose": {
+        "delta": 0.20709776334776334,
+        "ci": [
+          0.12493517766955264,
+          0.28977780032467537
+        ]
+      },
+      "r_finish": {
+        "delta": 0.2578125,
+        "ci": [
+          0.140625,
+          0.3671875
+        ]
+      },
+      "r_category": {
+        "delta": 0.25,
+        "ci": [
+          0.13671875,
+          0.359375
+        ]
+      },
+      "r_attribute": {
+        "delta": 0.17590835813492062,
+        "ci": [
+          0.083984375,
+          0.26704179067460315
+        ]
+      },
+      "r_option": {
+        "delta": 0.2421875,
+        "ci": [
+          0.1640625,
+          0.32421875
+        ]
+      },
+      "r_price": {
+        "delta": 0.25,
+        "ci": [
+          0.1484375,
+          0.3515625
+        ]
+      },
+      "mcnemar_r_succ": {
+        "both": 7,
+        "only_a": 2,
+        "only_b": 29,
+        "p_exact": 4.628673195838928e-07
+      }
+    },
+    {
+      "a": "E1",
+      "b": "27B",
+      "r_succ": {
+        "delta": 0.0,
+        "ci": [
+          -0.09375,
+          0.09375
+        ]
+      },
+      "r_strict": {
+        "delta": -0.026692708333333315,
+        "ci": [
+          -0.12272135416666669,
+          0.07161458333333337
+        ]
+      },
+      "r_loose": {
+        "delta": -0.10857289411976911,
+        "ci": [
+          -0.20089060245310242,
+          -0.01617091675685428
+        ]
+      },
+      "r_finish": {
+        "delta": -0.1328125,
+        "ci": [
+          -0.2421875,
+          -0.0234375
+        ]
+      },
+      "r_category": {
+        "delta": -0.13671875,
+        "ci": [
+          -0.25,
+          -0.02734375
+        ]
+      },
+      "r_attribute": {
+        "delta": -0.15183221726190482,
+        "ci": [
+          -0.2511594742063492,
+          -0.05267237103174599
+        ]
+      },
+      "r_option": {
+        "delta": 0.002604166666666685,
+        "ci": [
+          -0.09765625,
+          0.10546875
+        ]
+      },
+      "r_price": {
+        "delta": -0.109375,
+        "ci": [
+          -0.21875,
+          0.0
+        ]
+      },
+      "mcnemar_r_succ": {
+        "both": 16,
+        "only_a": 20,
+        "only_b": 20,
+        "p_exact": 1.0
+      }
+    },
+    {
+      "a": "27B",
+      "b": "27B-1024诊断",
+      "r_succ": {
+        "delta": 0.109375,
+        "ci": [
+          0.0390625,
+          0.1796875
+        ]
+      },
+      "r_strict": {
+        "delta": 0.13151041666666669,
+        "ci": [
+          0.0595703125,
+          0.205078125
+        ]
+      },
+      "r_loose": {
+        "delta": 0.16820549242424243,
+        "ci": [
+          0.09754069715007219,
+          0.239122812950938
+        ]
+      },
+      "r_finish": {
+        "delta": 0.2109375,
+        "ci": [
+          0.125,
+          0.296875
+        ]
+      },
+      "r_category": {
+        "delta": 0.21484375,
+        "ci": [
+          0.12890625,
+          0.30078125
+        ]
+      },
+      "r_attribute": {
+        "delta": 0.16652095734126987,
+        "ci": [
+          0.0880704365079365,
+          0.24536210317460316
+        ]
+      },
+      "r_option": {
+        "delta": 0.13020833333333331,
+        "ci": [
+          0.057291666666666685,
+          0.20442708333333337
+        ]
+      },
+      "r_price": {
+        "delta": 0.203125,
+        "ci": [
+          0.1171875,
+          0.2890625
+        ]
+      },
+      "mcnemar_r_succ": {
+        "both": 31,
+        "only_a": 5,
+        "only_b": 19,
+        "p_exact": 0.006610751152038574
+      }
+    },
+    {
+      "a": "E1",
+      "b": "27B-1024诊断",
+      "r_succ": {
+        "delta": 0.109375,
+        "ci": [
+          0.0078125,
+          0.2109375
+        ]
+      },
+      "r_strict": {
+        "delta": 0.10481770833333337,
+        "ci": [
+          0.002278645833333315,
+          0.20605468749999994
+        ]
+      },
+      "r_loose": {
+        "delta": 0.05963259830447332,
+        "ci": [
+          -0.027227069805194737,
+          0.14629469922438676
+        ]
+      },
+      "r_finish": {
+        "delta": 0.078125,
+        "ci": [
+          -0.0078125,
+          0.1640625
+        ]
+      },
+      "r_category": {
+        "delta": 0.078125,
+        "ci": [
+          -0.01171875,
+          0.1640625
+        ]
+      },
+      "r_attribute": {
+        "delta": 0.014688740079365048,
+        "ci": [
+          -0.07981770833333324,
+          0.11143353174603177
+        ]
+      },
+      "r_option": {
+        "delta": 0.1328125,
+        "ci": [
+          0.02734375,
+          0.234375
+        ]
+      },
+      "r_price": {
+        "delta": 0.09375,
+        "ci": [
+          0.0,
+          0.1875
+        ]
+      },
+      "mcnemar_r_succ": {
+        "both": 20,
+        "only_a": 16,
+        "only_b": 30,
+        "p_exact": 0.054076031858869555
+      }
+    }
+  ],
+  "training": [],
+  "by_domain_r_succ": {
+    "家居家装": {
+      "n": 27,
+      "E0": 0.037037037037037035,
+      "E1": 0.25925925925925924,
+      "27B": 0.3333333333333333,
+      "27B-1024诊断": 0.4074074074074074
+    },
+    "休闲娱乐文教": {
+      "n": 21,
+      "E0": 0.047619047619047616,
+      "E1": 0.2857142857142857,
+      "27B": 0.23809523809523808,
+      "27B-1024诊断": 0.38095238095238093
+    },
+    "美妆个护健康": {
+      "n": 21,
+      "E0": 0.14285714285714285,
+      "E1": 0.2857142857142857,
+      "27B": 0.2857142857142857,
+      "27B-1024诊断": 0.3333333333333333
+    },
+    "生产材料农用品": {
+      "n": 14,
+      "E0": 0.07142857142857142,
+      "E1": 0.07142857142857142,
+      "27B": 0.21428571428571427,
+      "27B-1024诊断": 0.5
+    },
+    "家用电器数码": {
+      "n": 13,
+      "E0": 0.0,
+      "E1": 0.3076923076923077,
+      "27B": 0.23076923076923078,
+      "27B-1024诊断": 0.23076923076923078
+    },
+    "服饰鞋包饰品": {
+      "n": 11,
+      "E0": 0.09090909090909091,
+      "E1": 0.45454545454545453,
+      "27B": 0.45454545454545453,
+      "27B-1024诊断": 0.6363636363636364
+    },
+    "食品饮品": {
+      "n": 9,
+      "E0": 0.2222222222222222,
+      "E1": 0.3333333333333333,
+      "27B": 0.2222222222222222,
+      "27B-1024诊断": 0.2222222222222222
+    },
+    "母婴儿童": {
+      "n": 6,
+      "E0": 0.0,
+      "E1": 0.5,
+      "27B": 0.0,
+      "27B-1024诊断": 0.3333333333333333
+    },
+    "运动户外交通": {
+      "n": 6,
+      "E0": 0.0,
+      "E1": 0.16666666666666666,
+      "27B": 0.5,
+      "27B-1024诊断": 0.5
+    }
+  },
+  "all_checks_pass": true
+}

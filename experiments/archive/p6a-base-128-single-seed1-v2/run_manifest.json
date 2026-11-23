@@ -1,0 +1,53 @@
+{
+  "identity": {
+    "config": {
+      "scenario": "single",
+      "model_path": "/root/autodl-tmp/Qwen3-8B",
+      "tokenizer_path": null,
+      "adapter_path": null,
+      "output_dir": "/root/autodl-tmp/shop-rl-eval/runs/p6a-base-128-single-seed1-v2",
+      "upstream_reference_commit": "51bb26012cee31aea7ac26177c5ffe807026ac07",
+      "generation": {
+        "max_new_tokens": 512,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "do_sample": false,
+        "max_context_tokens": 32768,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "seed": 1,
+      "max_action_steps": 30,
+      "task_manifest": "/root/data/shopsim/manifests/eval_128_single.json",
+      "endpoint": "http://127.0.0.1:5200",
+      "fixed_128": true,
+      "reward_alpha": 1.0,
+      "mode": "eval"
+    },
+    "inputs": {
+      "task_manifest_sha256": "3d4ddb3dc26cb9616e685e20997ed31a1f940c3bc52467b23ce6cd0cc62bf1a4",
+      "task_ids_sha256": "2bddabe94e2367fff581c771b2bee9d602906e5aa07e83be51a8c69624bd9155",
+      "task_count": 128,
+      "model_path": "/root/autodl-tmp/Qwen3-8B",
+      "tokenizer_path": "/root/autodl-tmp/Qwen3-8B",
+      "model_config_sha256": "f7c4eadfbbf522470667b797a3c89be2524832d2d599797248dc304fff447c30",
+      "model_index_sha256": "f9fdbcb91c23971c13ec5d5f2573d2349e8f61f2f049371ec699281748fdb1bc",
+      "tokenizer_config_sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101"
+    }
+  },
+  "timestamp": "2026-09-11T15:04:29.258522+00:00",
+  "git_commit": "282cdc2b3d28855487066438c05260d7aa52cd0a",
+  "git_dirty": false,
+  "dependencies": {
+    "torch": "2.8.0+cu128",
+    "transformers": "4.57.6",
+    "trl": "1.12.0",
+    "peft": "0.19.1",
+    "accelerate": "1.15.0",
+    "datasets": "4.8.5"
+  },
+  "resume_from_checkpoint": null,
+  "upstream_reference_commit": "51bb26012cee31aea7ac26177c5ffe807026ac07",
+  "upstream_reference_note": "audited reference pin, not a verified local checkout commit"
+}

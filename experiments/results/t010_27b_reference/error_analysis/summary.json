@@ -1,0 +1,265 @@
+{
+  "runs": {
+    "E0": "/tmp/claude-1000/-data-ubuntu-hongfei-1-Shopping-Agent-RL/284ce89e-82a1-41ba-8b8d-a35565f75b62/scratchpad/t010/x/base-single-persona-fixed128-sanitized-post32k-v1/run",
+    "E1": "/tmp/claude-1000/-data-ubuntu-hongfei-1-Shopping-Agent-RL/284ce89e-82a1-41ba-8b8d-a35565f75b62/scratchpad/t010/x/sft-single-persona-fixed128-sanitized-v1/run",
+    "27B": "/tmp/claude-1000/-data-ubuntu-hongfei-1-Shopping-Agent-RL/284ce89e-82a1-41ba-8b8d-a35565f75b62/scratchpad/t010/x/sulab-qwen38-27b-fp8-128-single_persona-seed1/run",
+    "27B-1024诊断": "/tmp/claude-1000/-data-ubuntu-hongfei-1-Shopping-Agent-RL/284ce89e-82a1-41ba-8b8d-a35565f75b62/scratchpad/t010/x/sulab-qwen38-27b-fp8-128-tokens1024-diagnostic/run"
+  },
+  "summaries": {
+    "E0": {
+      "episodes": 128,
+      "primary_counts": {
+        "success": 9,
+        "wrong_category": 0,
+        "attribute_mismatch": 30,
+        "option_mismatch": 12,
+        "over_budget": 0,
+        "other_unsuccessful": 0,
+        "format_error": 3,
+        "invalid_action": 40,
+        "context_limit": 5,
+        "step_limit_loop": 29,
+        "step_limit_wander": 0
+      },
+      "primary_rates": {
+        "success": 0.0703125,
+        "wrong_category": 0.0,
+        "attribute_mismatch": 0.234375,
+        "option_mismatch": 0.09375,
+        "over_budget": 0.0,
+        "other_unsuccessful": 0.0,
+        "format_error": 0.0234375,
+        "invalid_action": 0.3125,
+        "context_limit": 0.0390625,
+        "step_limit_loop": 0.2265625,
+        "step_limit_wander": 0.0
+      },
+      "process_failure_rate": 0.6015625,
+      "outcome_failure_rate": 0.328125,
+      "finished_mismatch_rates": {
+        "category": 0.0,
+        "attribute": 0.5882352941176471,
+        "option": 0.7647058823529411,
+        "price": 0.11764705882352941
+      },
+      "finished_mismatch_combinations": {
+        "attribute+option": 21,
+        "option": 12,
+        "attribute+option+price": 6,
+        "attribute": 3
+      },
+      "looping_rate": 0.34375,
+      "never_searched_rate": 0.0,
+      "mean_steps": 11.7265625,
+      "mean_distinct_searches": 1.1171875
+    },
+    "E1": {
+      "episodes": 128,
+      "primary_counts": {
+        "success": 36,
+        "wrong_category": 1,
+        "attribute_mismatch": 41,
+        "option_mismatch": 23,
+        "over_budget": 0,
+        "other_unsuccessful": 0,
+        "format_error": 3,
+        "invalid_action": 7,
+        "context_limit": 3,
+        "step_limit_loop": 14,
+        "step_limit_wander": 0
+      },
+      "primary_rates": {
+        "success": 0.28125,
+        "wrong_category": 0.0078125,
+        "attribute_mismatch": 0.3203125,
+        "option_mismatch": 0.1796875,
+        "over_budget": 0.0,
+        "other_unsuccessful": 0.0,
+        "format_error": 0.0234375,
+        "invalid_action": 0.0546875,
+        "context_limit": 0.0234375,
+        "step_limit_loop": 0.109375,
+        "step_limit_wander": 0.0
+      },
+      "process_failure_rate": 0.2109375,
+      "outcome_failure_rate": 0.5078125,
+      "finished_mismatch_rates": {
+        "category": 0.009900990099009901,
+        "attribute": 0.4158415841584158,
+        "option": 0.6237623762376238,
+        "price": 0.09900990099009901
+      },
+      "finished_mismatch_combinations": {
+        "attribute+option": 30,
+        "option": 22,
+        "attribute+option+price": 9,
+        "attribute": 2,
+        "category+attribute+option": 1,
+        "option+price": 1
+      },
+      "looping_rate": 0.15625,
+      "never_searched_rate": 0.0,
+      "mean_steps": 7.609375,
+      "mean_distinct_searches": 1.015625
+    },
+    "27B": {
+      "episodes": 128,
+      "primary_counts": {
+        "success": 36,
+        "wrong_category": 2,
+        "attribute_mismatch": 42,
+        "option_mismatch": 4,
+        "over_budget": 0,
+        "other_unsuccessful": 0,
+        "format_error": 43,
+        "invalid_action": 0,
+        "context_limit": 0,
+        "step_limit_loop": 1,
+        "step_limit_wander": 0
+      },
+      "primary_rates": {
+        "success": 0.28125,
+        "wrong_category": 0.015625,
+        "attribute_mismatch": 0.328125,
+        "option_mismatch": 0.03125,
+        "over_budget": 0.0,
+        "other_unsuccessful": 0.0,
+        "format_error": 0.3359375,
+        "invalid_action": 0.0,
+        "context_limit": 0.0,
+        "step_limit_loop": 0.0078125,
+        "step_limit_wander": 0.0
+      },
+      "process_failure_rate": 0.34375,
+      "outcome_failure_rate": 0.375,
+      "finished_mismatch_rates": {
+        "category": 0.023809523809523808,
+        "attribute": 0.5238095238095238,
+        "option": 0.5119047619047619,
+        "price": 0.08333333333333333
+      },
+      "finished_mismatch_combinations": {
+        "attribute+option": 31,
+        "attribute+option+price": 6,
+        "option": 4,
+        "attribute": 4,
+        "category+attribute+option": 2,
+        "attribute+price": 1
+      },
+      "looping_rate": 0.0234375,
+      "never_searched_rate": 0.0,
+      "mean_steps": 4.2421875,
+      "mean_distinct_searches": 1.15625
+    },
+    "27B-1024诊断": {
+      "episodes": 128,
+      "primary_counts": {
+        "success": 50,
+        "wrong_category": 1,
+        "attribute_mismatch": 51,
+        "option_mismatch": 9,
+        "over_budget": 0,
+        "other_unsuccessful": 0,
+        "format_error": 10,
+        "invalid_action": 3,
+        "context_limit": 0,
+        "step_limit_loop": 4,
+        "step_limit_wander": 0
+      },
+      "primary_rates": {
+        "success": 0.390625,
+        "wrong_category": 0.0078125,
+        "attribute_mismatch": 0.3984375,
+        "option_mismatch": 0.0703125,
+        "over_budget": 0.0,
+        "other_unsuccessful": 0.0,
+        "format_error": 0.078125,
+        "invalid_action": 0.0234375,
+        "context_limit": 0.0,
+        "step_limit_loop": 0.03125,
+        "step_limit_wander": 0.0
+      },
+      "process_failure_rate": 0.1328125,
+      "outcome_failure_rate": 0.4765625,
+      "finished_mismatch_rates": {
+        "category": 0.009009009009009009,
+        "attribute": 0.46846846846846846,
+        "option": 0.4954954954954955,
+        "price": 0.07207207207207207
+      },
+      "finished_mismatch_combinations": {
+        "attribute+option": 38,
+        "option": 9,
+        "attribute+option+price": 7,
+        "attribute": 5,
+        "attribute+price": 1,
+        "category+attribute+option": 1
+      },
+      "looping_rate": 0.09375,
+      "never_searched_rate": 0.0,
+      "mean_steps": 6.015625,
+      "mean_distinct_searches": 1.40625
+    }
+  },
+  "transitions": {
+    "E1 → 27B": {
+      "common_tasks": 128,
+      "fixed": 20,
+      "broken": 20,
+      "matrix": {
+        "attribute_mismatch->attribute_mismatch": 22,
+        "attribute_mismatch->format_error": 14,
+        "attribute_mismatch->option_mismatch": 2,
+        "attribute_mismatch->success": 2,
+        "attribute_mismatch->wrong_category": 1,
+        "context_limit->format_error": 1,
+        "context_limit->success": 2,
+        "format_error->attribute_mismatch": 2,
+        "format_error->success": 1,
+        "invalid_action->attribute_mismatch": 3,
+        "invalid_action->format_error": 2,
+        "invalid_action->success": 2,
+        "option_mismatch->attribute_mismatch": 8,
+        "option_mismatch->format_error": 7,
+        "option_mismatch->option_mismatch": 1,
+        "option_mismatch->success": 7,
+        "step_limit_loop->attribute_mismatch": 3,
+        "step_limit_loop->format_error": 5,
+        "step_limit_loop->success": 6,
+        "success->attribute_mismatch": 4,
+        "success->format_error": 14,
+        "success->option_mismatch": 1,
+        "success->success": 16,
+        "success->wrong_category": 1,
+        "wrong_category->step_limit_loop": 1
+      }
+    },
+    "27B → 27B-1024诊断": {
+      "common_tasks": 128,
+      "fixed": 19,
+      "broken": 5,
+      "matrix": {
+        "attribute_mismatch->attribute_mismatch": 30,
+        "attribute_mismatch->format_error": 3,
+        "attribute_mismatch->invalid_action": 1,
+        "attribute_mismatch->option_mismatch": 1,
+        "attribute_mismatch->success": 7,
+        "format_error->attribute_mismatch": 16,
+        "format_error->format_error": 6,
+        "format_error->invalid_action": 2,
+        "format_error->option_mismatch": 7,
+        "format_error->step_limit_loop": 2,
+        "format_error->success": 10,
+        "option_mismatch->attribute_mismatch": 1,
+        "option_mismatch->option_mismatch": 1,
+        "option_mismatch->success": 2,
+        "step_limit_loop->format_error": 1,
+        "success->attribute_mismatch": 4,
+        "success->step_limit_loop": 1,
+        "success->success": 31,
+        "wrong_category->step_limit_loop": 1,
+        "wrong_category->wrong_category": 1
+      }
+    }
+  }
+}

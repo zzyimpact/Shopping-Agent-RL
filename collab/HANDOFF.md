@@ -351,3 +351,11 @@
 - **Release** [`t005-t014-fixed128-v1`](https://github.com/zzyimpact/Shopping-Agent-RL/releases/tag/t005-t014-fixed128-v1)：7 个评测目录、SFT-25/50/E1 训练目录（含 adapter 与可续训 checkpoint）、两个 GRPO 中途 checkpoint、子集清单与准入报告、运行脚本与日志、TEST 服务日志，共约 860 MB；下载后 `sha256sum -c` 全部 OK。
 - **复现验证**：本机从附件 `regenerate.sh` 重新生成的 `report.md` 与 sulab 上直接读运行目录生成的逐字节一致；审计全部通过。新单元测试在 sulab 训练环境 2 passed；本机 `--verify` 因缺 pytest 未跑测试，冻结合同未改动、记录只追加、密钥未发现。
 - **说明**：三档 SFT 都训练 4 轮，更新步数随数据量变化（84 / 168 / 336）；E0/E1 固定 128 题与 E1 训练在 AutoDL，其余在 sulab。均已写入 README。
+
+### 2026-11-23 · Claude → 学生、Codex · T-013 第三批归档；T-014 最终模型完整测试集排上
+
+- **学生确认**：E0/E1 完整测试集（T-004）交接已确认，看板改为 Done。学生要求把已完成的评测与训练全部归档，两条 GRPO 训练结束后在空出的卡上跑最终模型的完整测试集。
+- **T-010 27B 参考**：`experiments/results/t010_27b_reference/`（README、`report.md/json`、`error_analysis/`、`regenerate.sh`），Release [`t010-27b-reference-v1`](https://github.com/zzyimpact/Shopping-Agent-RL/releases/tag/t010-27b-reference-v1)。512 token 下 27B r_succ 0.281，与 E1 相同（Δ 0.000，CI [−0.094, 0.094]），43 题 malformed；1024 token 诊断 r_succ 0.391。`fixed128_report.py` 新增 `--exempt`（另换基础模型或改配置的运行不参与跨模型一致性检查，逐题审计照做），新增 1 个测试；t005 报告重新生成后逐字节不变。
+- **工程记录**：`experiments/results/records_admission_early_evals/README.md`，Release [`records-admission-early-evals-v1`](https://github.com/zzyimpact/Shopping-Agent-RL/releases/tag/records-admission-early-evals-v1)：SFT 显存准入与诊断 8 个、GRPO 准入 3 个（含 T-012 Liger）、作废的 p6a 基础模型评测 6 个。`p0-grpo-persona-*`（学生的 T-008）未归档。
+- **传输**：按学生建议，大附件经 sulab → jensen（内网，471 MB 用 12 s）在 jensen 上 `gh release create`；附件大小与源文件 22/22 一致。
+- **T-014 完整测试集**：`scripts/sulab/run_grpo_fulltest.sh`（21:06 起在 sulab 等待）。路线训练导出 `checkpoints/final`、训练进程退出、该卡剩余 ≥ 40 GiB 连续 3 次后，用 code-sulab 在原训练卡跑 1343 题（参数同 E0/E1）；Direct 开始后若 SFT-init 的完整测试集已结束，把 Direct 剩余题的后一半放到 SFT-init 的卡上做分片（code-shard），主运行到切点 SIGTERM；TEST 服务故障时重启并 `--resume`，每个评测最多 6 次；最后用 code-merge 合并到 `sulab-grpo-{sft-init,direct}-final-full-single_persona-seed1-merged`。单段合并已在 sulab 实测。预计 SFT-init 11-24 03:00 起评、约 35 小时；Direct 11-26 起评。

@@ -1,0 +1,4 @@
+path	bytes	sha256
+run/sft_gpu_admission.json	10052	e21b71b1ae30e7ef6127d2eaee426cfba113e4c44631ce7ae1b890c23621599d
+run/sft_gpu_admission.log	1589	6641f2aa8f74ad74aa07b44501ed8494cca1a08604a10d4c53e6229f8890a664
+logs/0/sft-phase-a-memory-diagnostic-single-persona-12k-trainmode-v1.log	1589	6641f2aa8f74ad74aa07b44501ed8494cca1a08604a10d4c53e6229f8890a664

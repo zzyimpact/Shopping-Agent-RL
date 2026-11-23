@@ -70,3 +70,22 @@ def test_report_flags_wrong_seed(tmp_path, report):
     data = json.loads((out / "r.json").read_text())
     assert not data["all_checks_pass"]
     assert data["runs"][0]["checks"]["episode_seed_is_index_plus_base"] is False
+
+
+def test_exempt_run_skips_cross_model_checks(tmp_path, report):
+    tasks = [{"task_id": f"t{i}"} for i in range(3)]
+    manifest = tmp_path / "m.json"
+    manifest.write_text(json.dumps(tasks))
+    sha = hashlib.sha256(manifest.read_bytes()).hexdigest()
+    a = _write_run(tmp_path, "a", tasks, [0, 1, 0], sha)
+    big = _write_run(tmp_path, "big", tasks, [1, 1, 0], sha)
+    m = json.loads((big / "run_manifest.json").read_text())
+    m["identity"]["inputs"]["model_config_sha256"] = "d" * 64
+    (big / "run_manifest.json").write_text(json.dumps(m))
+    out = tmp_path / "out"
+    common = ["--task-manifest", str(manifest), "--run", f"A={a}", "--run", f"Big={big}",
+              "--out-md", str(out / "r.md"), "--out-json", str(out / "r.json")]
+    report.main(common)
+    assert not json.loads((out / "r.json").read_text())["all_checks_pass"]
+    report.main(common + ["--exempt", "Big"])
+    assert json.loads((out / "r.json").read_text())["all_checks_pass"]

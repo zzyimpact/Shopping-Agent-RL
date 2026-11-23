@@ -1,0 +1,30 @@
+{
+  "scenario": "single",
+  "model_path": "/root/autodl-tmp/Qwen3-8B",
+  "tokenizer_path": null,
+  "adapter_path": null,
+  "output_dir": "/root/autodl-tmp/shop-rl-eval/runs/p6a-decoding-diagnostic-nonthinking-sampling-seed1",
+  "upstream_reference_commit": "51bb26012cee31aea7ac26177c5ffe807026ac07",
+  "generation": {
+    "max_new_tokens": 512,
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0.0,
+    "do_sample": true,
+    "max_context_tokens": 32768,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "seed": 1,
+  "max_action_steps": 30,
+  "diagnostic_only": true,
+  "evaluation_purpose": "nonthinking_sampling_six_task_behavior_diagnostic",
+  "merge_into_formal_results": false,
+  "task_manifest": "configs/eval/diagnostic_6_single.json",
+  "endpoint": "http://127.0.0.1:5200",
+  "fixed_128": false,
+  "reward_alpha": 1.0,
+  "mode": "eval"
+}

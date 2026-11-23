@@ -88,6 +88,8 @@ def main(argv=None) -> int:
     ap.add_argument("--run", action="append", required=True, help="NAME=评测目录（按表格顺序）")
     ap.add_argument("--compare", action="append", default=[], help="A:B，报告 B−A 的配对差")
     ap.add_argument("--train", action="append", default=[], help="NAME=SFT 训练目录（可选）")
+    ap.add_argument("--exempt", action="append", default=[],
+                    help="NAME：不参与基础模型与核心评测配置一致性检查（如强模型参考、诊断运行），逐题审计照做")
     ap.add_argument("--task-manifest", required=True, type=Path)
     ap.add_argument("--title", default="固定 128 题结果")
     ap.add_argument("--out-md", required=True, type=Path)
@@ -184,18 +186,23 @@ def main(argv=None) -> int:
               f"- 任务清单 sha256 `{manifest_sha}`，题号列表 sha256 `{infos[0]['inputs']['task_ids_sha256']}`。",
               f"- 基础模型 Qwen3-8B，config / index / tokenizer_config sha256：`{infos[0]['inputs']['model_config_sha256'][:16]}…` / "
               f"`{infos[0]['inputs']['model_index_sha256'][:16]}…` / `{infos[0]['inputs']['tokenizer_config_sha256'][:16]}…`。"]
-    same_model = all(i["inputs"][k] == infos[0]["inputs"][k] for i in infos
+    checked = [i for i in infos if i["name"] not in args.exempt]
+    same_model = all(i["inputs"][k] == infos[0]["inputs"][k] for i in checked
                      for k in ("model_config_sha256", "model_index_sha256", "tokenizer_config_sha256"))
-    lines.append(f"- 所有模型的基础模型文件 sha256 一致：{'是' if same_model else '**否**'}。")
+    if args.exempt:
+        lines.append(f"- 不参与下面两项一致性检查（另换基础模型或改了评测配置，逐题审计照做）：{', '.join(args.exempt)}。")
+    lines.append(f"- {'其余' if args.exempt else '所有'}模型的基础模型文件 sha256 一致：{'是' if same_model else '**否**'}。")
     same_cfg = True
     for i in infos:
         diff = sorted(k for k in set(base) | set(i["config_full"])
                       if k not in VOLATILE and base.get(k) != i["config_full"].get(k))
         i["config_diff_vs_first"] = {k: i["config_full"].get(k) for k in diff}
-        same_cfg &= all(i["config"][k] == infos[0]["config"][k] for k in CONFIG_KEYS)
+        if i["name"] not in args.exempt:
+            same_cfg &= all(i["config"][k] == infos[0]["config"][k] for k in CONFIG_KEYS)
         lines.append(f"- {i['name']}：adapter `{i['adapter_path'] or '无（基础模型）'}`；"
                      f"与 {names[0]} 不同的配置键：{', '.join(f'`{k}`' for k in diff) or '无'}。")
-    lines.append(f"- 核心评测配置（{', '.join(CONFIG_KEYS)}）全部一致：{'是' if same_cfg else '**否**'}。")
+    lines.append(f"- 核心评测配置（{', '.join(CONFIG_KEYS)}）{'除豁免运行外' if args.exempt else ''}全部一致："
+                 f"{'是' if same_cfg else '**否**'}。")
 
     lines += ["", "## 运行清单与审计", "",
               "| 模型 | 目录 | 代码 | dirty | 启动/续跑 | errors.jsonl | " + " | ".join(infos[0]["checks"]) + " |",

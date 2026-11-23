@@ -1,0 +1,96 @@
+{
+  "identity": {
+    "config": {
+      "scenario": "single",
+      "model_path": "/root/autodl-tmp/Qwen3-8B",
+      "tokenizer_path": null,
+      "adapter_path": null,
+      "output_dir": "/root/autodl-tmp/shop-rl-eval/runs/admission-direct-grpo-single-seed1-v2",
+      "upstream_reference_commit": "51bb26012cee31aea7ac26177c5ffe807026ac07",
+      "seed": 1,
+      "max_action_steps": 30,
+      "mode": "grpo",
+      "init": "base",
+      "reward_alpha": 1.0,
+      "endpoint": "http://127.0.0.1:5100",
+      "train_task_manifest": "/root/data/shopsim/manifests/train_single.json",
+      "sft_run_dir": null,
+      "training_seed_strategy": "global_seed_schedule_v1",
+      "use_model_defaults": false,
+      "grpo": {
+        "loss_type": "grpo",
+        "num_generations": 8,
+        "beta": 0.0,
+        "scale_rewards": "group",
+        "learning_rate": 1e-06,
+        "task_groups_per_update": 1,
+        "max_steps": 1,
+        "per_device_train_batch_size": 1,
+        "lora_r": 8,
+        "lora_alpha": 16,
+        "lora_dropout": 0.0,
+        "target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj"
+        ],
+        "save_steps": 1,
+        "logging_steps": 1,
+        "scheduler_horizon": 200
+      },
+      "sampling": {
+        "max_new_tokens": 512,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0,
+        "min_p": 0.0,
+        "do_sample": true,
+        "max_context_tokens": 32768,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "admission_mode": true
+    },
+    "inputs": {
+      "train_task_manifest_sha256": "6b3e7efa656a1d81bc015346323c09dba23b157cf1184649b30a24041e2a3c7b",
+      "task_schedule_sha256": "ae6ff2f3a4645235487477b1dc6a4d5aee39fc5c01478866bf9d522a26f6c38f",
+      "scheduled_groups": 1,
+      "task_schedule_prefix_sha256": "ae6ff2f3a4645235487477b1dc6a4d5aee39fc5c01478866bf9d522a26f6c38f",
+      "token_contract": "qwen-append-only-sampled-ids-v1",
+      "trl_contract": "1.12.0",
+      "config_sha256": "cdc006426ced628bc8ab667606dbed72ad2cab6259ddf69ea8bb0e6a4a30fa4a",
+      "train_endpoint_health": {
+        "status": "ok",
+        "task_split": "train",
+        "environment_version": "task-scoped-v3-multisession",
+        "policy_observation_version": "single-eval-policy-v1",
+        "profiler_protocol_version": "p3a-visible-action-v2",
+        "source_fingerprint": "2c8373d721766f0c1c5c98292bc59bbea2f6bbaef139eb20ac00fb09fd5ef67b"
+      },
+      "lineage": {
+        "init": "base"
+      },
+      "model_path": "/root/autodl-tmp/Qwen3-8B",
+      "tokenizer_path": "/root/autodl-tmp/Qwen3-8B",
+      "model_config_sha256": "f7c4eadfbbf522470667b797a3c89be2524832d2d599797248dc304fff447c30",
+      "model_index_sha256": "f9fdbcb91c23971c13ec5d5f2573d2349e8f61f2f049371ec699281748fdb1bc",
+      "tokenizer_config_sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101"
+    }
+  },
+  "timestamp": "2026-09-13T13:02:22.618855+00:00",
+  "git_commit": "62396929a1964303d8742d364c0af6b426c46064",
+  "git_dirty": false,
+  "dependencies": {
+    "torch": "2.8.0+cu128",
+    "transformers": "4.57.6",
+    "trl": "1.12.0",
+    "peft": "0.19.1",
+    "accelerate": "1.15.0",
+    "datasets": "4.8.5"
+  },
+  "resume_from_checkpoint": null,
+  "upstream_reference_commit": "51bb26012cee31aea7ac26177c5ffe807026ac07",
+  "upstream_reference_note": "audited reference pin, not a verified local checkout commit"
+}

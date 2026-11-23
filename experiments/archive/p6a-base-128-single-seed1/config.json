@@ -1,0 +1,22 @@
+{
+  "scenario": "single",
+  "model_path": "/root/autodl-tmp/Qwen3-8B",
+  "tokenizer_path": null,
+  "adapter_path": null,
+  "output_dir": "/root/autodl-tmp/shop-rl-eval/runs/p6a-base-128-single-seed1",
+  "upstream_reference_commit": "51bb26012cee31aea7ac26177c5ffe807026ac07",
+  "generation": {
+    "max_new_tokens": 512,
+    "max_context_tokens": 32768,
+    "do_sample": false,
+    "temperature": 1.0,
+    "top_p": 1.0
+  },
+  "seed": 1,
+  "max_action_steps": 30,
+  "task_manifest": "/root/data/shopsim/manifests/eval_128_single.json",
+  "endpoint": "http://127.0.0.1:5200",
+  "fixed_128": true,
+  "reward_alpha": 1.0,
+  "mode": "eval"
+}

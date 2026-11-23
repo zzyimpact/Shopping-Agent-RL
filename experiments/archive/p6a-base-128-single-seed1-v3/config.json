@@ -1,0 +1,32 @@
+{
+  "scenario": "single",
+  "model_path": "/root/autodl-tmp/Qwen3-8B",
+  "tokenizer_path": null,
+  "adapter_path": null,
+  "output_dir": "/root/autodl-tmp/shop-rl-eval/runs/p6a-base-128-single-seed1-v3",
+  "upstream_reference_commit": "51bb26012cee31aea7ac26177c5ffe807026ac07",
+  "generation": {
+    "max_new_tokens": 512,
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0.0,
+    "do_sample": true,
+    "max_context_tokens": 32768,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "seed": 1,
+  "max_action_steps": 30,
+  "formal_evaluation": true,
+  "use_model_defaults": false,
+  "base_seed": 1,
+  "sampling_seed_strategy": "per_episode_manifest_index_v1",
+  "environment_rng_strategy": "test_runtime_task_session_sha256_v1",
+  "reward_alpha": 1.0,
+  "task_manifest": "/root/data/shopsim/manifests/eval_128_single.json",
+  "endpoint": "http://127.0.0.1:5200",
+  "fixed_128": true,
+  "mode": "eval"
+}

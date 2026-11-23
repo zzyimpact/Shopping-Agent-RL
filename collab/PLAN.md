@@ -12,7 +12,7 @@
 | T-001 | 搭建协作脚手架（`collab/` + `tools/handoff.py`） | Review | Claude → 学生 | 移植自 infomall-homogenization；验证改为测试、冻结合同、记录只追加、产物、密钥、代码增量 |
 | T-002 | 复核 `review/advisor-followups-v2` 的改动（少样本、错误分析、子集、教师参考、路径变量） | Backlog | 学生 / Codex | 约 1000 行，重点见 NOTES-claude 2026-11-18 |
 | T-003 | 少样本基线 k=2，固定 128 题 | Backlog | Claude | sulab；等卡规则见 T-007 |
-| T-004 | E0、E1 完整测试集（1343 题） | In progress | Claude | 11-21 起四卡并行：主运行 + `--start-index` 分片（SFT 切点 860、基础模型 823），完成后 `merge_eval_shards.py` 合并 |
+| T-004 | E0、E1 完整测试集（1343 题） | Done | Claude | 11-21 起四卡并行：主运行 + `--start-index` 分片（SFT 切点 860、基础模型 823），完成后 `merge_eval_shards.py` 合并；11-23 完成，学生已确认交接（Release `t004-full-test-v1`） |
 | T-005 | 数据量消融：25% / 50% 子集 SFT + 固定 128 题评测 | Review | 学生（触发训练）→ Claude（评测） | sulab 4090D（2026-11-23 学生拍板，原定 AutoDL 96 GB）；子集用 `scripts/make_sft_subsets.py`，`scripts/sulab/run_sft_ablation.sh`；11-23 完成，r_succ SFT-25 0.117 / SFT-50 0.141（E1 0.281），报告 `experiments/results/t005_t014_fixed128/` |
 | T-006 | 教师参考上限 | Backlog | Claude | 需要 Mac 上完整的采集目录（`state.sqlite` + `attempts/`） |
 | T-007 | sulab 评测队列改为合规方式 | Done | Claude | 不调 `nvidia-smi`，用 `torch.cuda.mem_get_info` 查剩余显存，按 UUID 绑卡 |
@@ -21,8 +21,8 @@
 | T-010 | 强模型参考上限：Qwen3.8-27B-FP8 零样本，固定 128 题 | Review | Claude → Codex | 需一张 ≥35 GB 空闲卡（PREREG33/34 之后）；vLLM 服务 + 复用教师 API 客户端 |
 | T-011 | Mac MPS 短、中、长轨迹测速及 2686 次评测耗时推算 | Review | Codex → 学生 | 18 条实测＋32K容量探针；中心约5天，排期约一周；见 docs/MAC_EVAL_BENCHMARK.md，SFT长尾为敏感性情景 |
 | T-012 | GRPO 显存：Liger 融合损失（不生成整段 logits） | Done | Claude → 学生 | 提交里写作 T-011（与 Mac 测速撞号）；已合入 main；正式配置已打开（学生 2026-11-20 决定），见 deviations.md |
-| T-013 | 实验交接归档（小文件进 Git，原始文件作 Release 附件，超大文件列清单） | In progress | Claude → 学生 | `scripts/archive_runs.py` 已在少样本运行上试通；E0/E1 完整测试集已归档（Release `t004-full-test-v1`，报告 `experiments/results/t004_full_test/`）；SFT 数据量消融、GRPO 中途评测及 E0/少样本/E1 固定 128 题已归档（Release `t005-t014-fixed128-v1`，报告 `experiments/results/t005_t014_fixed128/`）；GRPO 训练、27B 待归档 |
-| T-014 | 项目级 GRPO：G8/K8/50，两条路线 | Backlog | 学生定协议 → 老师定资源 → Claude执行 | 协议已定，GPU授权PENDING；不得按空闲卡自动启动或排队。见 T014_GRPO_G8K8_U50_HANDOFF.md |
+| T-013 | 实验交接归档（小文件进 Git，原始文件作 Release 附件，超大文件列清单） | In progress | Claude → 学生 | `scripts/archive_runs.py` 已在少样本运行上试通；E0/E1 完整测试集已归档（Release `t004-full-test-v1`，报告 `experiments/results/t004_full_test/`）；SFT 数据量消融、GRPO 中途评测及 E0/少样本/E1 固定 128 题已归档（Release `t005-t014-fixed128-v1`，报告 `experiments/results/t005_t014_fixed128/`）；27B 参考（`t010-27b-reference-v1`）与准入/诊断/早期评测记录（`records-admission-early-evals-v1`）已归档；GRPO 训练与最终模型完整测试集待完成后归档 |
+| T-014 | 项目级 GRPO：G8/K8/50，两条路线 | Backlog | 学生定协议 → 老师定资源 → Claude执行 | 协议已定，GPU授权PENDING；不得按空闲卡自动启动或排队。见 T014_GRPO_G8K8_U50_HANDOFF.md；最终模型完整测试集由 `scripts/sulab/run_grpo_fulltest.sh` 在训练结束、卡空出后自动开始（学生 2026-11-23 拍板） |
 | T-015 | 复核 PR #1（评测分片、合并脚本、sulab 脚本入库、27B 诊断配置） | Done | Claude → Codex | 分支 `feat/eval-start-index-T004`；Codex 无 GitHub 账号，结论写 NOTES-codex 并在 PR 留言（学生转贴）；重点：续跑身份、合并校验、`run_queue.sh` 等卡判断；2026-11-21 Codex 已复核，请求修改（2 P1 / 2 P2），见 NOTES-codex；Claude 已修复四项；2026-11-21 Codex 再复核 da515f0 通过，0 回归，待学生确认合并（见 HANDOFF 末条） |
 
 ## 任务合同

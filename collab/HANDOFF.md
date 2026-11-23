@@ -321,3 +321,11 @@
 - **27B 1024 token 诊断（固定 128 题，不进正式表）**：11-23 02:23 完成，r_loose 0.611 / r_strict 0.425 / r_succ 0.391 / r_finish 0.867，容器已删除。
 - **GRPO 第 1 次故障续跑**：11-23 04:49 TRAIN 服务 5100 故障，看守脚本重启服务，Direct 从 checkpoint-14、SFT-init 从 checkpoint-24 续跑（各用掉 3 次中的 1 次）。
 - **中途评测（学生 2026-11-23 拍板）**：`scripts/sulab/run_grpo_midevals.sh` 07:20 在两张空出的评测卡上评 SFT-init checkpoint-26、Direct checkpoint-14（固定 128 题，参数同 E0/E1，code-sulab）。只看趋势，不用来挑 checkpoint，论文只报第 50 步的最终模型。
+
+### 2026-11-23 · Claude → 学生、Codex · T-005 数据量消融在 sulab 启动
+
+- **Implemented**：`sft_formal_gate.validate_formal_32k` 新增子集通道：选择清单不是全量时，必须位于 `<冻结数据集>/subsets/<版本>/`，`subset_fraction` ∈ {0.25, 0.5}、seed 1、分层策略与父版本一致，表头与全量相同，条目逐一取自全量清单、不重复，数量为 round(2659 × fraction)。沿用全量 GPU 准入报告（仍按 336 步校验），合同名 `ORIGINAL_FULL_32K_FRAC025/050`，记录子集版本、清单 sha256 与按子集计算的更新步数（84 / 168）。全量 E1 的合同输出不变。`train_sft.py` 的冻结语料比对对子集按 accepted_id 逐条比对。
+- **授权**：学生 2026-11-23 拍板批准冻结门禁改动（`--ack-frozen T-005`）并在 sulab 两张评测卡上训练。
+- **Validation**：sulab `code-sft`（`5b0e3b8`，真实冻结数据）上 `--verify --base 817bd0b --ack-frozen T-005`：通过 327，失败 10（基线同样 10），回归 0；冻结合同改动 7 处，已由 T-005 拍板；验证通过。新增测试：生成的两个子集被接受（665/84、1330/168，准入 336）；改 fraction、seed、删/重复条目、改条目 sha256 均拒绝。子集已生成（frac025 `5c615b8f…`，frac050 `7945202b…`），CPU 上 `parse_config` 与依赖/模型元数据检查均通过，超参数与 E1 一致。
+- **运行**：`scripts/sulab/run_sft_ablation.sh`（08:41 起）等中途评测结束、卡剩余 ≥ 45 GiB 后，frac050 在 2d78ded4、frac025 在 14e198c1 单卡训练，输出 `sulab-sft-single-persona-frac0{25,50}-32k-4epochs-v1`，完成后评固定 128 题到 `e1-sft0{25,50}-128-single_persona-seed1`。失败不重试。E1 准入峰值 reserved 约 30 GiB，4090 D 上未另做准入。
+- **偏差**：硬件与 E1 不同，见 `experiments/deviations.md`。

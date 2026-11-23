@@ -105,3 +105,11 @@ optimizer/LR、sampling、32K/30/512、评测语义。不是paper-exact，不批
 旧run不改配置续跑，新协议使用新目录与身份。10/25步报告不暂停；50步保存完整恢复点与final。
 **只批准协议与准备，老师GPU使用授权仍为PENDING；不能自动启动、排队或监听空闲卡。**
 详见 `collab/T014_GRPO_G8K8_U50_HANDOFF.md`；本轮没有训练或新实验结果。
+
+# T-005 数据量消融（2026-11-23，学生决定）
+
+SFT-25 / SFT-50 用 `make_sft_subsets.py`（seed 1，按类目分层嵌套）生成 665 / 1330 条子集，
+超参数与 E1 完全相同（4 epoch、有效 batch 32、lr 1e-5、LoRA r8/α16、32K），更新步数随数据量变为 84 / 168。
+与 E1 的差别：训练在 sulab RTX 4090 D 48 GB（E1 在 AutoDL RTX PRO 6000 96 GB），沿用 E1 的 32K GPU 准入报告，
+没有在 4090 D 上另做准入；`PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True`（只影响显存分配）。
+固定 128 题评测在 sulab 上跑（E0 / E1 的固定 128 题评测在 AutoDL），比较时需注明硬件不同。

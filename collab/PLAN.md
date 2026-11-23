@@ -13,7 +13,7 @@
 | T-002 | 复核 `review/advisor-followups-v2` 的改动（少样本、错误分析、子集、教师参考、路径变量） | Backlog | 学生 / Codex | 约 1000 行，重点见 NOTES-claude 2026-11-18 |
 | T-003 | 少样本基线 k=2，固定 128 题 | Backlog | Claude | sulab；等卡规则见 T-007 |
 | T-004 | E0、E1 完整测试集（1343 题） | In progress | Claude | 11-21 起四卡并行：主运行 + `--start-index` 分片（SFT 切点 860、基础模型 823），完成后 `merge_eval_shards.py` 合并 |
-| T-005 | 数据量消融：25% / 50% 子集 SFT + 固定 128 题评测 | Backlog | 学生（触发训练）→ Claude（评测） | AutoDL 96 GB；子集用 `scripts/make_sft_subsets.py` |
+| T-005 | 数据量消融：25% / 50% 子集 SFT + 固定 128 题评测 | In progress | 学生（触发训练）→ Claude（评测） | sulab 4090D（2026-11-23 学生拍板，原定 AutoDL 96 GB）；子集用 `scripts/make_sft_subsets.py`，`scripts/sulab/run_sft_ablation.sh` |
 | T-006 | 教师参考上限 | Backlog | Claude | 需要 Mac 上完整的采集目录（`state.sqlite` + `attempts/`） |
 | T-007 | sulab 评测队列改为合规方式 | Done | Claude | 不调 `nvidia-smi`，用 `torch.cuda.mem_get_info` 查剩余显存，按 UUID 绑卡 |
 | T-008 | GRPO P0 性能观测（未提交的 instrumentation） | In progress | 学生 | AutoDL `code/` 工作区，分支 `p0/grpo-throughput-instrumentation` |
@@ -151,3 +151,4 @@ Acceptance: 配置解析为G8/K8/U50/m1/accum64、两init分开，原formal不�
 - SFT-init 阻塞：正式 SFT run_manifest 记录的基础模型路径为 AutoDL 的 `/root/autodl-tmp/Qwen3-8B`，sulab 模型在 HF 缓存，`validate_lineage` 必然拒绝。可选方案（待老师/学生定）：sulab 上由管理员建同名软链接（不改代码），或经合同修改校验以认可 `SHOPRL_REMOTE_ROOT` 映射。未解决前不启动 SFT-init。
 - 2026-11-22 · T-014 TRAIN 服务若崩溃，自动重启服务并从最近的 checkpoint 续跑，每路线最多 3 次；非服务故障不续跑（老师决定，选项 1）。27B 诊断等评测卡空出后再跑（老师决定）。
 - 2026-11-22 · T-014 两条路线在 checkpoint-10 存完后改为每 2 步保存一次（学生要求）；只改保存间隔，不改训练数值。续跑时的身份校验只放宽 `grpo.save_steps` 这一项。
+- 2026-11-23 · T-005 数据量消融在 sulab 两张评测卡上训练（学生拍板，改变 2026-11-18“训练留在 AutoDL”的安排）；SFT 冻结门禁新增子集通道（`--ack-frozen T-005`）：子集须由 `make_sft_subsets.py` 从冻结全量清单生成，沿用全量 GPU 准入报告，超参数与 E1 相同，更新步数按子集数量（84 / 168）。

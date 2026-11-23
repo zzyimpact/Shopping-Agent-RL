@@ -329,3 +329,8 @@
 - **Validation**：sulab `code-sft`（`5b0e3b8`，真实冻结数据）上 `--verify --base 817bd0b --ack-frozen T-005`：通过 327，失败 10（基线同样 10），回归 0；冻结合同改动 7 处，已由 T-005 拍板；验证通过。新增测试：生成的两个子集被接受（665/84、1330/168，准入 336）；改 fraction、seed、删/重复条目、改条目 sha256 均拒绝。子集已生成（frac025 `5c615b8f…`，frac050 `7945202b…`），CPU 上 `parse_config` 与依赖/模型元数据检查均通过，超参数与 E1 一致。
 - **运行**：`scripts/sulab/run_sft_ablation.sh`（08:41 起）等中途评测结束、卡剩余 ≥ 45 GiB 后，frac050 在 2d78ded4、frac025 在 14e198c1 单卡训练，输出 `sulab-sft-single-persona-frac0{25,50}-32k-4epochs-v1`，完成后评固定 128 题到 `e1-sft0{25,50}-128-single_persona-seed1`。失败不重试。E1 准入峰值 reserved 约 30 GiB，4090 D 上未另做准入。
 - **偏差**：硬件与 E1 不同，见 `experiments/deviations.md`。
+
+### 2026-11-23 · Claude → 学生、Codex · TEST 服务第二次 JVM 崩溃；GRPO 续跑上限提到 6 次
+
+- **事故**：TEST 服务 5200（PID 870011，11-22 07:47 启动）于 11-23 09:56 再次 JVM 崩溃（`code-sulab/hs_err_pid870011.log`），约 26 小时一次。两个中途评测中断：SFT-init checkpoint-26 115/128，Direct checkpoint-14 55/128，已完成的题保留。TRAIN 服务 5100 在 04:49 的故障应为同一原因。学生判断这是上游 ShopSimulator 环境的问题，与本项目代码无关，处理方案由 Claude 决定。
+- **处理**：① `grpo_watchdog.sh` 的续跑上限改为可由 `MAX_RESUMES` 指定，11:42 以 `MAX_RESUMES=6` 重启看守（计数从 0 开始；训练进程不受影响）。Direct 还剩约 2.7 天，按每天一次估计够用。② 消融脚本评测前会检查 TEST 服务并在需要时重启。③ 消融结束后自动用 `run_grpo_midevals.sh --resume` 续跑两个中途评测（等待进程盯消融脚本的 PID）。

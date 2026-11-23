@@ -6,14 +6,15 @@
 # 把崩溃的目录改名保留（-crashed-<时间>），在原目录从头重跑（同样计入 3 次）。不调用 nvidia-smi。
 # 保存间隔（学生 2026-11-22 要求）：仍按每 10 步保存的进程，在 checkpoint-10 完整写出 1 分钟后停下，
 # 从 checkpoint-10 加 --save-steps 2 续跑（不计入 3 次）；之后所有续跑都带 --save-steps 2。
-# 用法：COMMIT=<短提交号> nohup setsid bash grpo_watchdog.sh > grpo_watchdog.log 2>&1 < /dev/null &
+# 重启看守时计数从 0 开始。
+# 用法：COMMIT=<短提交号> [MAX_RESUMES=6] nohup setsid bash grpo_watchdog.sh > grpo_watchdog.log 2>&1 < /dev/null &
 set -u
 source ~/yanhongfei/shop-rl/shoprl_env.sh
 log() { echo "== $(date '+%F %T') $*"; }
 CODE=$EVAL/code-grpo
 ENDPOINT=http://127.0.0.1:5100
 SFT_RUN=$(dirname "$(dirname "$ADAPTER")")
-MAX_RESUMES=3
+MAX_RESUMES=${MAX_RESUMES:-3}   # 2026-11-23 起以 MAX_RESUMES=6 重启看守（环境服务约一天崩一次）
 SAVE_STEPS=2 SWITCH_AT=10
 declare -A CARD=([direct]=GPU-e2b6567f-cc9e-b745-298e-56ed60a80e2b [sft-init]=GPU-9833282e-b27a-4fec-7907-5ac6f2318c3f)
 declare -A EXTRA=([direct]="--save-steps $SAVE_STEPS" [sft-init]="--save-steps $SAVE_STEPS --sft-run-dir $SFT_RUN --adapter-path $ADAPTER")

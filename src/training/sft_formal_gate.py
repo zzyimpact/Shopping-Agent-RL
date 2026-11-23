@@ -5,6 +5,7 @@ by the exact frozen corpus and full training manifest, not invented in the repor
 """
 from __future__ import annotations
 
+import json
 import math
 import importlib.metadata
 from pathlib import Path
@@ -16,6 +17,9 @@ from training.sft_runtime_contract import (
 )
 
 FULL_TRAIN_SELECTION_SHA256 = 'ef3d8afa38f551732af3f1da3e33efc26e9c58f5444a8339cfac6f3bd8a6a497'
+# T-005 数据量消融：scripts/make_sft_subsets.py 生成的嵌套子集，位于 <冻结数据集>/subsets/<版本>/。
+SUBSET_FRACTIONS = {0.25, 0.5}
+SUBSET_STRATEGY = 'category-stratified-nested-sha256-v1'
 
 
 def require(ok, reason):
@@ -103,8 +107,14 @@ def validate_formal_32k(config, context_cap, sft_view, admission_path):
     require(not config.get('tokenizer_path') or Path(config['tokenizer_path']).resolve() ==
             Path(config['model_path']).resolve(), 'separate tokenizer not admitted')
     selection_path = Path(config['selection_manifest'])
-    require(sha256_file(selection_path) == FULL_TRAIN_SELECTION_SHA256, 'full training selection hash')
-    dataset = selection_path.parent
+    selected = load_json(selection_path)
+    subset = sha256_file(selection_path) != FULL_TRAIN_SELECTION_SHA256
+    dataset = frozen_dataset_dir(selection_path)
+    if subset:
+        require(selection_path.parent.parent.name == 'subsets', 'full training selection hash')
+        validate_subset(selected, dataset)
+    else:
+        require(len(selected['artifacts']) == DATASET_COUNT, 'full training count')
     manifest = load_json(dataset / 'manifest.json')
     for key, expected in {'dataset_version': DATASET_VERSION, 'scenario': 'single_persona',
                           'frozen_count': DATASET_COUNT, 'dataset_content_sha256': DATASET_SHA256,
@@ -112,18 +122,54 @@ def validate_formal_32k(config, context_cap, sft_view, admission_path):
         require(manifest.get(key) == expected, 'frozen ' + key)
     require(sha256_file(dataset / 'train.jsonl') == DATASET_SHA256, 'frozen content hash')
     require(sha256_file(config['train_task_manifest']) == manifest['train_manifest_sha256'], 'TRAIN split')
-    selected = load_json(selection_path)
-    require(len(selected['artifacts']) == DATASET_COUNT, 'full training count')
     updates = formal_total_updates(DATASET_COUNT, sft['effective_batch_size'], int(sft['num_train_epochs']))
     require(updates == candidate_for_cap(32768)['formal_total_updates'], 'update horizon')
     report = load_json(admission_path)
-    validate_admission(report, updates)
-    return {'name': 'ORIGINAL_FULL_32K', 'context_cap': 32768, 'eligible_count': DATASET_COUNT,
-            'dataset_version': DATASET_VERSION, 'dataset_sha256': DATASET_SHA256,
-            'selection_sha256': candidate_for_cap(32768)['selection_sha256'],
-            'full_training_selection_sha256': FULL_TRAIN_SELECTION_SHA256,
-            'trajectory_truncation': False, 'whole_example_context_exclusion': 'none',
-            'formal_total_updates': updates, 'admission_report_sha256': sha256_file(admission_path)}
+    validate_admission(report, updates)  # 准入证明的是 32K 最长样本的显存与训练状态，子集沿用全量的报告
+    contract = {'name': 'ORIGINAL_FULL_32K', 'context_cap': 32768, 'eligible_count': DATASET_COUNT,
+                'dataset_version': DATASET_VERSION, 'dataset_sha256': DATASET_SHA256,
+                'selection_sha256': candidate_for_cap(32768)['selection_sha256'],
+                'full_training_selection_sha256': FULL_TRAIN_SELECTION_SHA256,
+                'trajectory_truncation': False, 'whole_example_context_exclusion': 'none',
+                'formal_total_updates': updates, 'admission_report_sha256': sha256_file(admission_path)}
+    if subset:
+        count = len(selected['artifacts'])
+        contract.update(name=f"ORIGINAL_FULL_32K_{selected['dataset_version'].rsplit('-', 1)[1].upper()}",
+                        eligible_count=count, subset_dataset_version=selected['dataset_version'],
+                        subset_fraction=selected['subset_fraction'], subset_seed=selected['subset_seed'],
+                        subset_selection_sha256=sha256_file(selection_path),
+                        formal_total_updates=formal_total_updates(count, sft['effective_batch_size'],
+                                                                  int(sft['num_train_epochs'])),
+                        admission_total_updates=updates)
+    return contract
+
+
+def frozen_dataset_dir(selection_path):
+    """全量清单在冻结数据集目录；子集在 <冻结数据集>/subsets/<版本>/。"""
+    parent = Path(selection_path).parent
+    return parent.parent.parent if parent.parent.name == 'subsets' else parent
+
+
+def validate_subset(selected, dataset):
+    """子集必须是 make_sft_subsets.py 从冻结全量清单生成的：字段一致、条目逐一取自全量、数量为四舍五入。"""
+    full_path = dataset / 'selection_manifest.json'
+    require(sha256_file(full_path) == FULL_TRAIN_SELECTION_SHA256, 'full training selection hash')
+    full = load_json(full_path)
+    fraction = selected.get('subset_fraction')
+    require(fraction in SUBSET_FRACTIONS and selected.get('subset_seed') == 1
+            and selected.get('subset_strategy') == SUBSET_STRATEGY
+            and selected.get('parent_dataset_version') == DATASET_VERSION
+            and selected.get('dataset_version') == f'{DATASET_VERSION}-frac{round(fraction * 100):03d}',
+            'subset identity')
+    require({k: v for k, v in full.items() if k not in ('artifacts', 'dataset_version')} ==
+            {k: v for k, v in selected.items() if k not in ('artifacts', 'dataset_version', 'parent_dataset_version',
+                                                            'subset_fraction', 'subset_seed', 'subset_strategy',
+                                                            'category_counts')}, 'subset header')
+    artifacts = selected['artifacts']
+    pool = {json.dumps(a, sort_keys=True) for a in full['artifacts']}
+    keys = [json.dumps(a, sort_keys=True) for a in artifacts]
+    require(len(set(keys)) == len(keys) and set(keys) <= pool, 'subset artifacts from full selection')
+    require(len(artifacts) == round(DATASET_COUNT * fraction), 'subset count')
 
 
 def validate_runtime_files(config):

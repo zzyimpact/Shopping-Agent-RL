@@ -82,11 +82,15 @@ def main(argv=None) -> int:
         raise ValueError("selected accepted artifact is not in this scenario's TRAIN split")
     if config["scenario"] == "single_persona":
         import json
-        frozen_path = Path(config["selection_manifest"]).parent / "train.jsonl"
+        from training.sft_formal_gate import frozen_dataset_dir
+        frozen_path = frozen_dataset_dir(config["selection_manifest"]) / "train.jsonl"
         with frozen_path.open() as handle:
             frozen = [json.loads(line) for line in handle]
         actual = [{"accepted_id": e.accepted_id, "task_id": e.task_id, "messages": e.messages}
                   for e in examples]
+        if "subset_fraction" in config["sft_runtime_contract"]:  # T-005 子集：逐条等于冻结语料中的同一条
+            by_id = {row["accepted_id"]: row for row in frozen}
+            frozen = [by_id.get(row["accepted_id"]) for row in actual]
         if actual != frozen:
             raise ValueError("formal projection differs from immutable frozen corpus")
     tokenizer_path = config["tokenizer_path"] or config["model_path"]

@@ -157,3 +157,41 @@ def test_installed_metadata_check_is_cpu_only(contract,monkeypatch):
     gate.validate_runtime_files(config)
     monkeypatch.setattr(gate.importlib.metadata,'version',lambda name: 'wrong')
     with pytest.raises(ValueError,match='dependency'): gate.validate_runtime_files(config)
+
+
+def _subsets(tmp_path, config):
+    import subprocess, sys
+    data = tmp_path/'frozen'; data.mkdir()
+    for name in ['selection_manifest.json', 'manifest.json', 'train.jsonl']:
+        (data/name).symlink_to(DATA/name)
+    subprocess.run([sys.executable, str(ROOT/'scripts/make_sft_subsets.py'), '--selection-manifest',
+                    str(data/'selection_manifest.json'), '--train-task-manifest', config['train_task_manifest'],
+                    '--fractions', '0.25', '0.5', '--seed', '1', '--output-dir', str(data/'subsets')],
+                   check=True, capture_output=True)
+    return data
+
+
+@pytest.mark.parametrize('frac,count,updates', [('frac025', 665, 84), ('frac050', 1330, 168)])
+def test_subset_contract_accepts_generated_subsets(contract, tmp_path, frac, count, updates):
+    config, artifact = contract
+    data = _subsets(tmp_path, config)
+    config['selection_manifest'] = str(data/f'subsets/{DATASET_VERSION}-{frac}/selection_manifest.json')
+    result = validate_formal_32k(config, 32768, None, artifact)
+    assert result['name'] == f'ORIGINAL_FULL_32K_{frac.upper()}'
+    assert (result['eligible_count'], result['formal_total_updates'], result['admission_total_updates']) == (count, updates, 336)
+
+
+@pytest.mark.parametrize('mutate', [
+    lambda m: m.update(subset_fraction=0.3),
+    lambda m: m.update(subset_seed=2),
+    lambda m: m['artifacts'].pop(),
+    lambda m: m['artifacts'].append(m['artifacts'][0]),
+    lambda m: m['artifacts'][0].update(sha256='0'*64),
+])
+def test_subset_drift_rejected(contract, tmp_path, mutate):
+    config, artifact = contract
+    data = _subsets(tmp_path, config)
+    path = data/f'subsets/{DATASET_VERSION}-frac025/selection_manifest.json'
+    manifest = json.loads(path.read_text()); mutate(manifest); path.write_text(json.dumps(manifest))
+    config['selection_manifest'] = str(path)
+    with pytest.raises(ValueError): validate_formal_32k(config, 32768, None, artifact)

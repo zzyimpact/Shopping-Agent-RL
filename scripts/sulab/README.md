@@ -15,6 +15,7 @@ sulab（4 × RTX 4090 D，与他人共用）上评测与训练用的脚本，部
 | `resume_evals.sh` | T-004：TEST 服务崩溃后，在 2 张评测卡上每卡一个模型，依次续跑主运行与分片（不会在切点停主运行，需手动停），完成后合并 |
 | `grpo_watchdog.sh` | T-014：每分钟检查两条 GRPO；因 TRAIN 服务故障退出时重启服务，在原卡从最近的完整 checkpoint 续跑（没有就改名保留后从头跑），每路线最多 3 次；其他原因不续跑；checkpoint-10 写完后停下，从 checkpoint-10 加 `--save-steps 2` 续跑 |
 | `run_grpo_midevals.sh` | T-014 中途观察：GRPO 中间 checkpoint（SFT-init 26、Direct 14）在固定 128 题上各评一次，每卡一个，参数同 E0/E1；只看趋势，不挑 checkpoint |
+| `run_grpo_fulltest.sh` | T-014 最终模型完整测试集：两条 GRPO 路线导出 final、卡空出后在原训练卡评 1343 题（参数同 E0/E1）；Direct 可在 SFT-init 评完后分片到它的卡；TEST 服务故障时重启并续跑（最多 6 次），最后合并 |
 | `run_sft_ablation.sh` | T-005 数据量消融：每卡一个子集（frac050、frac025），等卡空出后用 `code-sft`（`COMMIT=` 指定）单卡训练，参数同 E1，完成后用 `code-sulab` 评固定 128 题；不重试 |
 
 约定（collab/README.md 红线 9）：不调用 `nvidia-smi`，用 `torch.cuda.mem_get_info` 查剩余显存；按 GPU UUID 绑卡；不抢他人排队任务的卡。

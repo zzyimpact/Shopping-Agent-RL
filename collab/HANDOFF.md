@@ -359,3 +359,9 @@
 - **工程记录**：`experiments/results/records_admission_early_evals/README.md`，Release [`records-admission-early-evals-v1`](https://github.com/zzyimpact/Shopping-Agent-RL/releases/tag/records-admission-early-evals-v1)：SFT 显存准入与诊断 8 个、GRPO 准入 3 个（含 T-012 Liger）、作废的 p6a 基础模型评测 6 个。`p0-grpo-persona-*`（学生的 T-008）未归档。
 - **传输**：按学生建议，大附件经 sulab → jensen（内网，471 MB 用 12 s）在 jensen 上 `gh release create`；附件大小与源文件 22/22 一致。
 - **T-014 完整测试集**：`scripts/sulab/run_grpo_fulltest.sh`（21:06 起在 sulab 等待）。路线训练导出 `checkpoints/final`、训练进程退出、该卡剩余 ≥ 40 GiB 连续 3 次后，用 code-sulab 在原训练卡跑 1343 题（参数同 E0/E1）；Direct 开始后若 SFT-init 的完整测试集已结束，把 Direct 剩余题的后一半放到 SFT-init 的卡上做分片（code-shard），主运行到切点 SIGTERM；TEST 服务故障时重启并 `--resume`，每个评测最多 6 次；最后用 code-merge 合并到 `sulab-grpo-{sft-init,direct}-final-full-single_persona-seed1-merged`。单段合并已在 sulab 实测。预计 SFT-init 11-24 03:00 起评、约 35 小时；Direct 11-26 起评。
+
+### 2026-11-23 · Claude → 学生 · 方案 B：完整测试集队列（SFT-25/50 与 GRPO 最终模型）
+
+- **学生拍板（方案 B）**：两张空出的评测卡立即跑 SFT-50 / SFT-25 的完整测试集（1343 题，参数同 E0/E1），补上固定 128 题上不显著的数据量比较；GRPO 两条路线训练结束后在原训练卡评最终模型，空出的卡给剩余最多的评测做分片。
+- **脚本**：`scripts/sulab/run_fulltest_queue.sh` 取代上一条的 `run_grpo_fulltest.sh`（后者只在等待、未启动任何评测，已停止并删除）。主运行 code-sulab，分片 code-shard（`--start-index`，原段到新起点 SIGTERM），合并 code-merge；TEST 服务故障重启并续跑，每段最多 6 次；段的起止记在 sulab `fulltest_jobs.tsv`，可重复启动（接管在跑的进程）。
+- **运行**：22:45 起 SFT-50 在 2d78ded4、SFT-25 在 14e198c1，输出 `sulab-sft0{50,25}-full-single_persona-seed1`，合并后 `…-merged`。GRPO 路线输出 `sulab-grpo-{sft-init,direct}-final-full-single_persona-seed1`。第一次启动有个计数 bug（拆分检查把待启动段的卡的空闲计数清零，主运行起不来），10 分钟后发现并修复重启，未影响任何评测。

@@ -1,7 +1,9 @@
 #!/bin/bash
 # T-004 续跑：TEST 服务 5200 于 2026-11-22 01:13 JVM 崩溃（SIGSEGV），四段评测同时中断。
-# 老师授权的 2 张评测卡上，每张卡一个模型：先续跑主运行（run_shards.sh 留下的监视进程在切点 SIGINT 停它），
-# 再续跑分片，两段都完成后用 code-merge 合并。身份不变：主运行用 code-sulab，分片用 code-shard，均 --resume。
+# 老师授权的 2 张评测卡上，每张卡一个模型：先续跑主运行，再续跑分片，两段都完成后用 code-merge 合并。
+# 注意：run_shards.sh 的切点监视进程在崩溃后已不在，本脚本不会在切点停下主运行（2026-11-22 18:18 手动 SIGTERM）；
+# 主运行越过切点的题合并时丢弃。
+# 身份不变：主运行用 code-sulab，分片用 code-shard，均 --resume。
 # 用法：nohup setsid bash resume_evals.sh > resume_evals.log 2>&1 < /dev/null &
 set -u
 source ~/yanhongfei/shop-rl/shoprl_env.sh

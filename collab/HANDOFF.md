@@ -313,3 +313,11 @@
 - **Implemented**：学生要求在第一个 checkpoint（10）存完后改为每 2 步保存。HF 4.57 续跑时会用 checkpoint 里 `trainer_state.json` 的 `save_steps` 覆盖参数，所以要改两处：① `prepare_run` 续跑时，如果身份只差 `grpo.save_steps`（以及随之变化的 `config_sha256`），就允许续跑，并在 resume 事件里记 `save_steps_changed: [10, 2]`，`run_manifest.json` 里的原身份不改；其他差异照旧拒绝。② GRPO 回调在 `on_train_begin` 里把 `state.save_steps` 设成本次参数。`grpo_watchdog.sh`：进程仍按旧间隔保存、checkpoint-10 写完（`trainer_state.json` 是 HF 最后写的文件）1 分钟后，SIGTERM 停下，在原卡从 checkpoint-10 加 `--save-steps 2` 续跑（不计入 3 次）；之后的故障续跑也都带 `--save-steps 2`。只丢第 11 步已做的那一部分 rollout。
 - **Validation**：新增测试：只改 save_steps 时可以续跑并留记录，改 max_steps、seed、schedule 都拒绝；回调会覆盖 state 里的旧值。`--verify`（sulab 临时副本）：通过 312，失败 17（基线同样 17），回归 0；冻结合同未改动；验证通过。
 - **磁盘**：每个 checkpoint 约 104 MB，两条路线再存约 40 个，共约 4 GB。
+
+### 2026-11-23 · Claude → 学生、Codex · T-004 完整测试集完成；T-010 诊断完成；T-014 中途评测
+
+- **评测越过切点（2026-11-22）**：`resume_evals.sh` 假设 `run_shards.sh` 的切点监视进程还在，实际崩溃后已不在，两个主运行从 07:47 起越过切点（SFT 到 1029、基础到 899）。18:18 手动 SIGTERM 两个主运行，脚本随即续跑分片。合并只取主运行切点前的题，结果不受影响；多跑的题浪费约 4.5 小时/卡。脚本注释已更正。
+- **完整测试集（1343 题，合并后 complete=true）**：E0 base r_loose 0.252 / r_strict 0.117 / r_succ 0.103 / r_finish 0.403；E1 SFT r_loose 0.537 / r_strict 0.315 / r_succ 0.271 / r_finish 0.774。目录 `sulab-{base,sft}-full-single_persona-seed1-merged`。
+- **27B 1024 token 诊断（固定 128 题，不进正式表）**：11-23 02:23 完成，r_loose 0.611 / r_strict 0.425 / r_succ 0.391 / r_finish 0.867，容器已删除。
+- **GRPO 第 1 次故障续跑**：11-23 04:49 TRAIN 服务 5100 故障，看守脚本重启服务，Direct 从 checkpoint-14、SFT-init 从 checkpoint-24 续跑（各用掉 3 次中的 1 次）。
+- **中途评测（学生 2026-11-23 拍板）**：`scripts/sulab/run_grpo_midevals.sh` 07:20 在两张空出的评测卡上评 SFT-init checkpoint-26、Direct checkpoint-14（固定 128 题，参数同 E0/E1，code-sulab）。只看趋势，不用来挑 checkpoint，论文只报第 50 步的最终模型。

@@ -1,0 +1,492 @@
+{
+  "task_manifest_sha256": "610997d5cf8fadf611caf14fc8155a60d7ccbaae6391520d69b388f8270d3b09",
+  "runs": [
+    {
+      "name": "E0",
+      "dir": "sulab-base-full-single_persona-seed1-merged",
+      "config": {
+        "generation": {
+          "max_new_tokens": 512,
+          "temperature": 0.7,
+          "top_p": 0.8,
+          "top_k": 20,
+          "min_p": 0.0,
+          "do_sample": true,
+          "max_context_tokens": 32768,
+          "chat_template_kwargs": {
+            "enable_thinking": false
+          }
+        },
+        "seed": 1,
+        "base_seed": 1,
+        "max_action_steps": 30,
+        "reward_alpha": 1.0,
+        "formal_evaluation": true,
+        "sampling_seed_strategy": "per_episode_manifest_index_v1",
+        "environment_rng_strategy": "test_runtime_task_session_sha256_v1",
+        "context_boundary_strategy": "remaining_context_budget_v1",
+        "upstream_reference_commit": "51bb26012cee31aea7ac26177c5ffe807026ac07",
+        "fixed_128": false
+      },
+      "adapter_path": null,
+      "inputs": {
+        "task_manifest_sha256": "610997d5cf8fadf611caf14fc8155a60d7ccbaae6391520d69b388f8270d3b09",
+        "task_ids_sha256": "5400fccd1319241d940368297d356ba36ab2c21e7d6d8a4698c8d5991195c4f1",
+        "task_count": 1343,
+        "model_path": "/home/sulabuser/.cache/huggingface/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218",
+        "tokenizer_path": "/home/sulabuser/.cache/huggingface/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218",
+        "model_config_sha256": "f7c4eadfbbf522470667b797a3c89be2524832d2d599797248dc304fff447c30",
+        "model_index_sha256": "f9fdbcb91c23971c13ec5d5f2573d2349e8f61f2f049371ec699281748fdb1bc",
+        "tokenizer_config_sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101"
+      },
+      "summary": {
+        "episodes": 1343,
+        "complete": true,
+        "status_counts": {
+          "success": 138,
+          "terminal_unsuccessful": 403,
+          "invalid_action": 395,
+          "max_steps": 328,
+          "context_limit": 57,
+          "malformed_action": 22
+        },
+        "metrics": {
+          "r_loose": 0.25231094296619233,
+          "r_strict": 0.11695608623196115,
+          "r_succ": 0.10275502606105734,
+          "r_finish": 0.4028294862248697,
+          "r_category": 0.3991064780342517,
+          "r_attribute": 0.2627043222352233,
+          "r_option": 0.12496897493174483,
+          "r_price": 0.37230081906180196
+        }
+      },
+      "diagnostics": {
+        "invocation_wall_s": 72616.60039813799,
+        "completed_episode_wall_s": 144631.94580753526,
+        "infrastructure_errors": 2,
+        "error_count": 2,
+        "action_count": 16685,
+        "invalid_action_count": 395,
+        "malformed_action_count": 22,
+        "max_steps_count": 328,
+        "context_limit_count": 57,
+        "finish_count": 541,
+        "success_count": 138,
+        "trajectories_per_hour": 33.42829948809352,
+        "generation_tokens_per_second": 12.905428240519631,
+        "mean_steps": 12.423678332092331,
+        "total_steps": 16685,
+        "mean_wall_time_s": 107.69318377329506,
+        "total_wall_time_s": 144631.94580753526,
+        "mean_generation_count": 12.442293373045421,
+        "total_generation_count": 16710,
+        "mean_generation_time_s": 106.95938472236871,
+        "total_generation_time_s": 143646.45368214117,
+        "mean_environment_wait_s": 0.7196767702828298,
+        "total_environment_wait_s": 966.5259024898405,
+        "mean_response_characters": 2249.7684288905434,
+        "total_response_characters": 3021439,
+        "mean_input_tokens": 110349.41027550261,
+        "total_input_tokens": 148199258,
+        "mean_generated_tokens": 1380.3566641846612,
+        "total_generated_tokens": 1853819,
+        "mean_full_trajectory_tokens": 9496.8808637379,
+        "total_full_trajectory_tokens": 12754311,
+        "mean_observation_header_tokens": 8116.561429635145,
+        "total_observation_header_tokens": 10900542,
+        "mean_generation_cap_count": 0.004467609828741623,
+        "total_generation_cap_count": 6,
+        "mean_context_window_cap_count": 0.0022338049143708115,
+        "total_context_window_cap_count": 3
+      },
+      "segments": [
+        {
+          "dir": "sulab-base-full-single_persona-seed1",
+          "range": [
+            0,
+            823
+          ],
+          "git_commit": "0377805",
+          "git_dirty": false,
+          "episodes_recorded": 899,
+          "episodes_used": 823,
+          "episodes_discarded_beyond_range": 76,
+          "episodes_sha256_matches": true,
+          "starts": 1,
+          "resumes": 2,
+          "errors": [
+            "TeacherEnvError"
+          ]
+        },
+        {
+          "dir": "sulab-base-full-single_persona-seed1-from823",
+          "range": [
+            823,
+            1343
+          ],
+          "git_commit": "9de457c",
+          "git_dirty": false,
+          "episodes_recorded": 520,
+          "episodes_used": 520,
+          "episodes_discarded_beyond_range": 0,
+          "episodes_sha256_matches": true,
+          "starts": 1,
+          "resumes": 1,
+          "errors": [
+            "TeacherEnvError"
+          ]
+        }
+      ],
+      "checks": {
+        "summary_complete": true,
+        "manifest_index_0_to_n_once": true,
+        "task_order_matches_manifest": true,
+        "episode_seed_is_index_plus_base": true,
+        "metrics_equal_episode_means": true,
+        "task_ids_sha256_matches": true,
+        "segment_episodes_sha256_match": true
+      }
+    },
+    {
+      "name": "E1",
+      "dir": "sulab-sft-full-single_persona-seed1-merged",
+      "config": {
+        "generation": {
+          "max_new_tokens": 512,
+          "temperature": 0.7,
+          "top_p": 0.8,
+          "top_k": 20,
+          "min_p": 0.0,
+          "do_sample": true,
+          "max_context_tokens": 32768,
+          "chat_template_kwargs": {
+            "enable_thinking": false
+          }
+        },
+        "seed": 1,
+        "base_seed": 1,
+        "max_action_steps": 30,
+        "reward_alpha": 1.0,
+        "formal_evaluation": true,
+        "sampling_seed_strategy": "per_episode_manifest_index_v1",
+        "environment_rng_strategy": "test_runtime_task_session_sha256_v1",
+        "context_boundary_strategy": "remaining_context_budget_v1",
+        "upstream_reference_commit": "51bb26012cee31aea7ac26177c5ffe807026ac07",
+        "fixed_128": false
+      },
+      "adapter_path": "/home/sulabuser/yanhongfei/shop-rl/autodl-root/root/autodl-tmp/shop-rl-eval/runs/sft-single-persona-full32k-4epochs-v1/checkpoints/final",
+      "inputs": {
+        "task_manifest_sha256": "610997d5cf8fadf611caf14fc8155a60d7ccbaae6391520d69b388f8270d3b09",
+        "task_ids_sha256": "5400fccd1319241d940368297d356ba36ab2c21e7d6d8a4698c8d5991195c4f1",
+        "task_count": 1343,
+        "model_path": "/home/sulabuser/.cache/huggingface/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218",
+        "tokenizer_path": "/home/sulabuser/.cache/huggingface/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218",
+        "model_config_sha256": "f7c4eadfbbf522470667b797a3c89be2524832d2d599797248dc304fff447c30",
+        "model_index_sha256": "f9fdbcb91c23971c13ec5d5f2573d2349e8f61f2f049371ec699281748fdb1bc",
+        "tokenizer_config_sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101"
+      },
+      "summary": {
+        "episodes": 1343,
+        "complete": true,
+        "status_counts": {
+          "success": 364,
+          "terminal_unsuccessful": 676,
+          "invalid_action": 63,
+          "max_steps": 182,
+          "context_limit": 42,
+          "malformed_action": 16
+        },
+        "metrics": {
+          "r_loose": 0.5371201903499008,
+          "r_strict": 0.3151978512924158,
+          "r_succ": 0.2710349962769918,
+          "r_finish": 0.774385703648548,
+          "r_category": 0.7643335815338794,
+          "r_attribute": 0.5643994997308478,
+          "r_option": 0.33866964507321917,
+          "r_price": 0.7110945644080418
+        }
+      },
+      "diagnostics": {
+        "invocation_wall_s": 60468.640427354956,
+        "completed_episode_wall_s": 125570.53698730888,
+        "infrastructure_errors": 2,
+        "error_count": 3,
+        "action_count": 11232,
+        "invalid_action_count": 63,
+        "malformed_action_count": 16,
+        "max_steps_count": 182,
+        "context_limit_count": 42,
+        "finish_count": 1040,
+        "success_count": 364,
+        "trajectories_per_hour": 38.50266245567335,
+        "generation_tokens_per_second": 7.961142064254269,
+        "mean_steps": 8.363365599404318,
+        "total_steps": 11232,
+        "mean_wall_time_s": 93.50002754081078,
+        "total_wall_time_s": 125570.53698730888,
+        "mean_generation_count": 8.376768428890543,
+        "total_generation_count": 11250,
+        "mean_generation_time_s": 92.91117665330287,
+        "total_generation_time_s": 124779.71024538577,
+        "mean_environment_wait_s": 0.5763638693424569,
+        "total_environment_wait_s": 774.0566765269195,
+        "mean_response_characters": 1154.9851079672376,
+        "total_response_characters": 1551145,
+        "mean_input_tokens": 69474.70811615785,
+        "total_input_tokens": 93304533,
+        "mean_generated_tokens": 739.6790766939687,
+        "total_generated_tokens": 993389,
+        "mean_full_trajectory_tokens": 7312.84139985108,
+        "total_full_trajectory_tokens": 9821146,
+        "mean_observation_header_tokens": 6573.201042442293,
+        "total_observation_header_tokens": 8827809,
+        "mean_generation_cap_count": 0.0007446016381236039,
+        "total_generation_cap_count": 1,
+        "mean_context_window_cap_count": 0.0014892032762472078,
+        "total_context_window_cap_count": 2
+      },
+      "segments": [
+        {
+          "dir": "sulab-sft-full-single_persona-seed1",
+          "range": [
+            0,
+            860
+          ],
+          "git_commit": "0377805",
+          "git_dirty": false,
+          "episodes_recorded": 1029,
+          "episodes_used": 860,
+          "episodes_discarded_beyond_range": 169,
+          "episodes_sha256_matches": true,
+          "starts": 1,
+          "resumes": 3,
+          "errors": [
+            "OutOfMemoryError",
+            "TeacherEnvError"
+          ]
+        },
+        {
+          "dir": "sulab-sft-full-single_persona-seed1-from860",
+          "range": [
+            860,
+            1343
+          ],
+          "git_commit": "9de457c",
+          "git_dirty": false,
+          "episodes_recorded": 483,
+          "episodes_used": 483,
+          "episodes_discarded_beyond_range": 0,
+          "episodes_sha256_matches": true,
+          "starts": 1,
+          "resumes": 1,
+          "errors": [
+            "TeacherEnvError"
+          ]
+        }
+      ],
+      "checks": {
+        "summary_complete": true,
+        "manifest_index_0_to_n_once": true,
+        "task_order_matches_manifest": true,
+        "episode_seed_is_index_plus_base": true,
+        "metrics_equal_episode_means": true,
+        "task_ids_sha256_matches": true,
+        "segment_episodes_sha256_match": true
+      }
+    }
+  ],
+  "metrics": {
+    "r_succ": {
+      "E0": 0.10275502606105734,
+      "E1": 0.2710349962769918,
+      "E0_ci": [
+        0.08711839166046165,
+        0.11913626209977662
+      ],
+      "E1_ci": [
+        0.24720774385703648,
+        0.2956068503350707
+      ],
+      "delta": 0.16827997021593444,
+      "delta_ci": [
+        0.14296351451973194,
+        0.19434102755026061
+      ]
+    },
+    "r_strict": {
+      "E0": 0.11695608623196115,
+      "E1": 0.31519785129241573,
+      "E0_ci": [
+        0.10086161046697159,
+        0.13369809949296174
+      ],
+      "E1_ci": [
+        0.2921479984398823,
+        0.33930964790979684
+      ],
+      "delta": 0.1982417650604546,
+      "delta_ci": [
+        0.1728504059851789,
+        0.22387246037655573
+      ]
+    },
+    "r_loose": {
+      "E0": 0.2523109429661924,
+      "E1": 0.5371201903499,
+      "E0_ci": [
+        0.23335089250949265,
+        0.27179207199683747
+      ],
+      "E1_ci": [
+        0.5162984539659894,
+        0.5584723231595905
+      ],
+      "delta": 0.2848092473837076,
+      "delta_ci": [
+        0.2584871899838393,
+        0.31061692712846833
+      ]
+    },
+    "r_finish": {
+      "E0": 0.4028294862248697,
+      "E1": 0.774385703648548,
+      "E0_ci": [
+        0.37676842889054357,
+        0.4288905435591958
+      ],
+      "E1_ci": [
+        0.7520476545048399,
+        0.7959791511541325
+      ],
+      "delta": 0.3715562174236783,
+      "delta_ci": [
+        0.3380491437081162,
+        0.4043186895011169
+      ]
+    },
+    "r_category": {
+      "E0": 0.3991064780342517,
+      "E1": 0.7643335815338794,
+      "E0_ci": [
+        0.37341772151898733,
+        0.42553983618763963
+      ],
+      "E1_ci": [
+        0.7419955323901712,
+        0.7862993298585257
+      ],
+      "delta": 0.3652271034996277,
+      "delta_ci": [
+        0.3317200297840655,
+        0.39761727475800446
+      ]
+    },
+    "r_attribute": {
+      "E0": 0.2627043222352232,
+      "E1": 0.5643994997308475,
+      "E0_ci": [
+        0.24167257620347718,
+        0.2841786925740761
+      ],
+      "E1_ci": [
+        0.5411905728919877,
+        0.5879721854219248
+      ],
+      "delta": 0.30169517749562424,
+      "delta_ci": [
+        0.273001528958342,
+        0.3297280323713682
+      ]
+    },
+    "r_option": {
+      "E0": 0.12496897493174486,
+      "E1": 0.33866964507321917,
+      "E0_ci": [
+        0.10833953834698436,
+        0.14221891288160834
+      ],
+      "E1_ci": [
+        0.31471829238024324,
+        0.36324149913129805
+      ],
+      "delta": 0.2137006701414743,
+      "delta_ci": [
+        0.18788781335318938,
+        0.24013402829486222
+      ]
+    },
+    "r_price": {
+      "E0": 0.37230081906180196,
+      "E1": 0.7110945644080418,
+      "E0_ci": [
+        0.3462397617274758,
+        0.3983618763961281
+      ],
+      "E1_ci": [
+        0.6865227103499628,
+        0.7349218168279971
+      ],
+      "delta": 0.3387937453462398,
+      "delta_ci": [
+        0.304542069992554,
+        0.37230081906180196
+      ]
+    }
+  },
+  "mcnemar_r_succ": {
+    "both": 78,
+    "only_E0": 60,
+    "only_E1": 286,
+    "p_exact": 2.0372377814913892e-36
+  },
+  "by_domain_r_succ": {
+    "家居家装": {
+      "n": 247,
+      "E0": 0.0931174089068826,
+      "E1": 0.27530364372469635
+    },
+    "生产材料农用品": {
+      "n": 189,
+      "E0": 0.1164021164021164,
+      "E1": 0.2698412698412698
+    },
+    "美妆个护健康": {
+      "n": 183,
+      "E0": 0.15300546448087432,
+      "E1": 0.3770491803278688
+    },
+    "休闲娱乐文教": {
+      "n": 179,
+      "E0": 0.061452513966480445,
+      "E1": 0.16759776536312848
+    },
+    "服饰鞋包饰品": {
+      "n": 161,
+      "E0": 0.13043478260869565,
+      "E1": 0.2111801242236025
+    },
+    "家用电器数码": {
+      "n": 150,
+      "E0": 0.07333333333333333,
+      "E1": 0.32666666666666666
+    },
+    "食品饮品": {
+      "n": 86,
+      "E0": 0.11627906976744186,
+      "E1": 0.27906976744186046
+    },
+    "运动户外交通": {
+      "n": 81,
+      "E0": 0.09876543209876543,
+      "E1": 0.2839506172839506
+    },
+    "母婴儿童": {
+      "n": 67,
+      "E0": 0.05970149253731343,
+      "E1": 0.23880597014925373
+    }
+  },
+  "all_checks_pass": true
+}

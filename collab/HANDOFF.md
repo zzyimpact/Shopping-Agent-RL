@@ -334,3 +334,11 @@
 
 - **事故**：TEST 服务 5200（PID 870011，11-22 07:47 启动）于 11-23 09:56 再次 JVM 崩溃（`code-sulab/hs_err_pid870011.log`），约 26 小时一次。两个中途评测中断：SFT-init checkpoint-26 115/128，Direct checkpoint-14 55/128，已完成的题保留。TRAIN 服务 5100 在 04:49 的故障应为同一原因。学生判断这是上游 ShopSimulator 环境的问题，与本项目代码无关，处理方案由 Claude 决定。
 - **处理**：① `grpo_watchdog.sh` 的续跑上限改为可由 `MAX_RESUMES` 指定，11:42 以 `MAX_RESUMES=6` 重启看守（计数从 0 开始；训练进程不受影响）。Direct 还剩约 2.7 天，按每天一次估计够用。② 消融脚本评测前会检查 TEST 服务并在需要时重启。③ 消融结束后自动用 `run_grpo_midevals.sh --resume` 续跑两个中途评测（等待进程盯消融脚本的 PID）。
+
+### 2026-11-23 · Claude → 学生、Codex · T-013 E0/E1 完整测试集交接归档
+
+- **Git**：`experiments/results/t004_full_test/`（README 交接说明、`report.md/json` 结果汇总与审计、`error_analysis/` 错误分类与逐题分类）；`experiments/archive/`（9 个归档单元的 run_manifest、config、summary、metrics、errors、files.tsv 全文件 sha256，`environment.json`，INDEX.md）。`.gitignore` 放开 `experiments/archive/` 与 `experiments/results/`（T-013 合同允许提交）。
+- **Release** [`t004-full-test-v1`](https://github.com/zzyimpact/Shopping-Agent-RL/releases/tag/t004-full-test-v1)：E0/E1 主运行、分片、合并目录与控制台日志，运行脚本与日志，TEST 服务日志与两次 JVM 崩溃报告，测试任务清单，E1 LoRA adapter（约 45 MB），`SHA256SUMS`；共约 43 MB。下载后 `sha256sum -c` 全部 OK。
+- **新增** `scripts/full_test_report.py`：只读合并目录，输出 8 项指标与配对自助法 95% CI、Δ、r_succ 精确 McNemar、终止状态、按领域、诊断、配置与运行清单；审计题号覆盖、题序、逐题种子、指标与逐题均值一致、各段 episodes sha256。全部审计项通过。
+- **复现验证**：本机从 Release 下载解压后重新生成，`report.md`、错误分析 `report.md` 与 `classified.jsonl` 与提交版本逐字节一致。
+- **已知缺口**：评测不记录环境观察原文（T-013 已知），README 中写明可按 task_id / episode_seed 重放补齐。密钥扫描未发现；本机 `--verify` 因缺 pytest 未跑测试，新脚本未加单元测试。

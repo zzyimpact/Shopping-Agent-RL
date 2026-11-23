@@ -21,7 +21,7 @@
 | T-010 | 强模型参考上限：Qwen3.8-27B-FP8 零样本，固定 128 题 | Review | Claude → Codex | 需一张 ≥35 GB 空闲卡（PREREG33/34 之后）；vLLM 服务 + 复用教师 API 客户端 |
 | T-011 | Mac MPS 短、中、长轨迹测速及 2686 次评测耗时推算 | Review | Codex → 学生 | 18 条实测＋32K容量探针；中心约5天，排期约一周；见 docs/MAC_EVAL_BENCHMARK.md，SFT长尾为敏感性情景 |
 | T-012 | GRPO 显存：Liger 融合损失（不生成整段 logits） | Done | Claude → 学生 | 提交里写作 T-011（与 Mac 测速撞号）；已合入 main；正式配置已打开（学生 2026-11-20 决定），见 deviations.md |
-| T-013 | 实验交接归档（小文件进 Git，原始文件作 Release 附件，超大文件列清单） | In progress | Claude → 学生 | `scripts/archive_runs.py` 已在少样本运行上试通；sulab 各评测跑完后统一归档到 `experiments/archive/` 与 Release |
+| T-013 | 实验交接归档（小文件进 Git，原始文件作 Release 附件，超大文件列清单） | In progress | Claude → 学生 | `scripts/archive_runs.py` 已在少样本运行上试通；E0/E1 完整测试集已归档（Release `t004-full-test-v1`，报告 `experiments/results/t004_full_test/`），其余运行待归档 |
 | T-014 | 项目级 GRPO：G8/K8/50，两条路线 | Backlog | 学生定协议 → 老师定资源 → Claude执行 | 协议已定，GPU授权PENDING；不得按空闲卡自动启动或排队。见 T014_GRPO_G8K8_U50_HANDOFF.md |
 | T-015 | 复核 PR #1（评测分片、合并脚本、sulab 脚本入库、27B 诊断配置） | Done | Claude → Codex | 分支 `feat/eval-start-index-T004`；Codex 无 GitHub 账号，结论写 NOTES-codex 并在 PR 留言（学生转贴）；重点：续跑身份、合并校验、`run_queue.sh` 等卡判断；2026-11-21 Codex 已复核，请求修改（2 P1 / 2 P2），见 NOTES-codex；Claude 已修复四项；2026-11-21 Codex 再复核 da515f0 通过，0 回归，待学生确认合并（见 HANDOFF 末条） |
 

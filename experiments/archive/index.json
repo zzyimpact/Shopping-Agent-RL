@@ -1,0 +1,155 @@
+[
+  {
+    "name": "sft-single-persona-full32k-4epochs-v1-final-adapter",
+    "files": 11,
+    "large_items": 0,
+    "release_asset": "sft-single-persona-full32k-4epochs-v1-final-adapter.tar.gz",
+    "release_bytes": 32173934,
+    "release_sha256": "db308bac6aa94c12dd7c368f698c620482eafdcdb4ff6bbdec823d720d2a6ee2",
+    "complete": null,
+    "episodes": null,
+    "metrics": null
+  },
+  {
+    "name": "sulab-base-full-single_persona-seed1",
+    "files": 8,
+    "large_items": 0,
+    "release_asset": "sulab-base-full-single_persona-seed1.tar.gz",
+    "release_bytes": 2137995,
+    "release_sha256": "545d641939944da443daf4f37085eb01379769f1250bf5b8b3e525c4d3040082",
+    "complete": false,
+    "episodes": 899,
+    "metrics": {
+      "r_loose": 0.25179805363342633,
+      "r_strict": 0.11654351395730705,
+      "r_succ": 0.10344827586206896,
+      "r_finish": 0.40155728587319245,
+      "r_category": 0.3971078976640712,
+      "r_attribute": 0.26249315818281327,
+      "r_option": 0.12495365220615498,
+      "r_price": 0.37263626251390436
+    }
+  },
+  {
+    "name": "sulab-base-full-single_persona-seed1-from823",
+    "files": 8,
+    "large_items": 0,
+    "release_asset": "sulab-base-full-single_persona-seed1-from823.tar.gz",
+    "release_bytes": 1300979,
+    "release_sha256": "d2867f7bdbae937af4d398eedf076caa8bb6d631b953ce9a3dd707a11d47b65c",
+    "complete": true,
+    "episodes": 520,
+    "metrics": {
+      "r_loose": 0.24488141666026272,
+      "r_strict": 0.10826808608058608,
+      "r_succ": 0.09423076923076923,
+      "r_finish": 0.38846153846153847,
+      "r_category": 0.38653846153846155,
+      "r_attribute": 0.2578060134310134,
+      "r_option": 0.11442307692307692,
+      "r_price": 0.35192307692307695
+    }
+  },
+  {
+    "name": "sulab-base-full-single_persona-seed1-merged",
+    "files": 6,
+    "large_items": 0,
+    "release_asset": "sulab-base-full-single_persona-seed1-merged.tar.gz",
+    "release_bytes": 2839707,
+    "release_sha256": "81d54415a9903ac0f73db792c4dfb2300a2af37031b3ff98a619259081649e8f",
+    "complete": true,
+    "episodes": 1343,
+    "metrics": {
+      "r_loose": 0.25231094296619233,
+      "r_strict": 0.11695608623196115,
+      "r_succ": 0.10275502606105734,
+      "r_finish": 0.4028294862248697,
+      "r_category": 0.3991064780342517,
+      "r_attribute": 0.2627043222352233,
+      "r_option": 0.12496897493174483,
+      "r_price": 0.37230081906180196
+    }
+  },
+  {
+    "name": "sulab-full-test-ops",
+    "files": 11,
+    "large_items": 0,
+    "release_asset": "sulab-full-test-ops.tar.gz",
+    "release_bytes": 8449,
+    "release_sha256": "b66c9758027b1a8b6d0b76adacaa1daed8ca1454a689d7a287bebe99d2b767b7",
+    "complete": null,
+    "episodes": null,
+    "metrics": null
+  },
+  {
+    "name": "sulab-sft-full-single_persona-seed1",
+    "files": 8,
+    "large_items": 0,
+    "release_asset": "sulab-sft-full-single_persona-seed1.tar.gz",
+    "release_bytes": 1660054,
+    "release_sha256": "63e435cfefb419b12955c7aa8ff04e555f9664cbea1a2c639cb0482d36535d4d",
+    "complete": false,
+    "episodes": 1029,
+    "metrics": {
+      "r_loose": 0.5419947480443114,
+      "r_strict": 0.3209704289879217,
+      "r_succ": 0.27793974732750243,
+      "r_finish": 0.7677356656948494,
+      "r_category": 0.7575315840621963,
+      "r_attribute": 0.5714513242938901,
+      "r_option": 0.344185293164885,
+      "r_price": 0.7055393586005831
+    }
+  },
+  {
+    "name": "sulab-sft-full-single_persona-seed1-from860",
+    "files": 8,
+    "large_items": 0,
+    "release_asset": "sulab-sft-full-single_persona-seed1-from860.tar.gz",
+    "release_bytes": 820924,
+    "release_sha256": "3760e05d572bf9a877c275fa9ffab56fb3db3cc1e0dbda946cc2ca849f76e7f5",
+    "complete": true,
+    "episodes": 483,
+    "metrics": {
+      "r_loose": 0.5290178162072575,
+      "r_strict": 0.3026890466331459,
+      "r_succ": 0.2608695652173913,
+      "r_finish": 0.7784679089026915,
+      "r_category": 0.7712215320910973,
+      "r_attribute": 0.5545013877312015,
+      "r_option": 0.32539682539682535,
+      "r_price": 0.7122153209109731
+    }
+  },
+  {
+    "name": "sulab-sft-full-single_persona-seed1-merged",
+    "files": 6,
+    "large_items": 0,
+    "release_asset": "sulab-sft-full-single_persona-seed1-merged.tar.gz",
+    "release_bytes": 1854527,
+    "release_sha256": "247ee584cc4d63294389d86ca65f14a358a8554061abe5b974320396689ddfe5",
+    "complete": true,
+    "episodes": 1343,
+    "metrics": {
+      "r_loose": 0.5371201903499008,
+      "r_strict": 0.3151978512924158,
+      "r_succ": 0.2710349962769918,
+      "r_finish": 0.774385703648548,
+      "r_category": 0.7643335815338794,
+      "r_attribute": 0.5643994997308478,
+      "r_option": 0.33866964507321917,
+      "r_price": 0.7110945644080418
+    }
+  },
+  {
+    "name": "sulab-test-service-5200",
+    "files": 3,
+    "large_items": 0,
+    "release_asset": "sulab-test-service-5200.tar.gz",
+    "release_bytes": 785956,
+    "release_sha256": "8da3f2d08dc98c2f448b8869a79a8ae498d75f9c8e4049ebbf87b247645cd385",
+    "complete": null,
+    "episodes": null,
+    "metrics": null
+  }
+]

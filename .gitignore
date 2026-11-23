@@ -34,6 +34,9 @@ experiments/*/
 !experiments/.gitkeep
 !experiments/datasets/
 !experiments/datasets/*.json
+# T-013 交接：归档小文件与结果报告进 Git（原始数据在 Release）
+!experiments/archive/
+!experiments/results/
 *.log
 *.sqlite
 *.sqlite-*

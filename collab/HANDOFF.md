@@ -342,3 +342,12 @@
 - **新增** `scripts/full_test_report.py`：只读合并目录，输出 8 项指标与配对自助法 95% CI、Δ、r_succ 精确 McNemar、终止状态、按领域、诊断、配置与运行清单；审计题号覆盖、题序、逐题种子、指标与逐题均值一致、各段 episodes sha256。全部审计项通过。
 - **复现验证**：本机从 Release 下载解压后重新生成，`report.md`、错误分析 `report.md` 与 `classified.jsonl` 与提交版本逐字节一致。
 - **已知缺口**：评测不记录环境观察原文（T-013 已知），README 中写明可按 task_id / episode_seed 重放补齐。密钥扫描未发现；本机 `--verify` 因缺 pytest 未跑测试，新脚本未加单元测试。
+
+### 2026-11-23 · Claude → 学生、Codex · T-005 数据量消融完成；T-014 中途评测完成；T-013 第二批归档
+
+- **结果（固定 128 题）**：r_succ E0 0.070 / 少样本-2 0.094 / SFT-25 0.117 / SFT-50 0.141 / E1 0.281；GRPO-SFT@26 0.234，GRPO-Direct@14 0.062。E0→SFT-25、SFT-25→SFT-50 在 128 题上不显著，SFT-50→E1 显著（Δ +0.141，配对 95% CI [0.055, 0.227]，McNemar p = 0.004）。GRPO 中途 checkpoint 与各自起点无显著差异（只看趋势，不挑 checkpoint）。
+- **运行**：SFT-25 训练 10:07–11:20、SFT-50 10:07–12:34（sulab 单卡，代码 `5b0e3b8`），评测 16:49 / 16:33 完成，无中断。中途评测 09:56 因 TEST JVM 崩溃中断，16:53 `--resume` 续跑，17:14 / 20:18 完成。
+- **Git**：`experiments/results/t005_t014_fixed128/`（README 交接说明、`report.md/json`、`error_analysis/`、`regenerate.sh`）；`experiments/archive/` 新增 15 个归档单元与 `environment-t005-t014.json`，索引加“Release”列。新增 `scripts/fixed128_report.py`（多模型 CI、配对 Δ、McNemar、SFT 训练摘要、配置差异、审计）及 `tests/analysis/test_fixed128_report.py`。
+- **Release** [`t005-t014-fixed128-v1`](https://github.com/zzyimpact/Shopping-Agent-RL/releases/tag/t005-t014-fixed128-v1)：7 个评测目录、SFT-25/50/E1 训练目录（含 adapter 与可续训 checkpoint）、两个 GRPO 中途 checkpoint、子集清单与准入报告、运行脚本与日志、TEST 服务日志，共约 860 MB；下载后 `sha256sum -c` 全部 OK。
+- **复现验证**：本机从附件 `regenerate.sh` 重新生成的 `report.md` 与 sulab 上直接读运行目录生成的逐字节一致；审计全部通过。新单元测试在 sulab 训练环境 2 passed；本机 `--verify` 因缺 pytest 未跑测试，冻结合同未改动、记录只追加、密钥未发现。
+- **说明**：三档 SFT 都训练 4 轮，更新步数随数据量变化（84 / 168 / 336）；E0/E1 固定 128 题与 E1 训练在 AutoDL，其余在 sulab。均已写入 README。

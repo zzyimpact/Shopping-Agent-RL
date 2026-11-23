@@ -114,12 +114,12 @@ def write_index(git_out: Path, entries: list[dict]) -> None:
     merged.update({e["name"]: e for e in entries})
     entries = sorted(merged.values(), key=lambda e: e["name"])
     lines = ["# 实验归档索引", "", "由 `scripts/archive_runs.py` 生成。每个运行目录下有 files.tsv（全部文件的 sha256）、"
-             "large_items.tsv（未打包的大文件及位置）；完整原始文件见同名 GitHub Release 附件。", "",
-             "| 运行 | 完成 | 题数 | Rsucc | Release 附件 | 大小 | sha256 |", "| --- | --- | --- | --- | --- | --- | --- |"]
+             "large_items.tsv（未打包的大文件及位置）；完整原始文件见“Release”列所示 GitHub Release 中的同名附件。", "",
+             "| 运行 | 完成 | 题数 | Rsucc | Release | 附件 | 大小 | sha256 |", "| --- | --- | --- | --- | --- | --- | --- | --- |"]
     for e in entries:
         rsucc = (e.get("metrics") or {}).get("r_succ")
         lines.append(f"| {e['name']} | {e['complete']} | {e['episodes']} | "
-                     f"{'' if rsucc is None else f'{rsucc:.3f}'} | {e['release_asset']} | "
+                     f"{'' if rsucc is None else f'{rsucc:.3f}'} | {e.get('release_tag', '')} | {e['release_asset']} | "
                      f"{e['release_bytes'] / 2**20:.1f} MiB | `{e['release_sha256'][:16]}…` |")
     (git_out / "INDEX.md").write_text("\n".join(lines) + "\n")
     (git_out / "index.json").write_text(json.dumps(entries, ensure_ascii=False, indent=2) + "\n")
@@ -142,6 +142,7 @@ def main(argv=None) -> int:
     ap.add_argument("--python", default="python3", help="运行时使用的解释器（记录依赖与 CUDA）")
     ap.add_argument("--git-out", type=Path, default=Path("experiments/archive"))
     ap.add_argument("--release-out", type=Path, required=True)
+    ap.add_argument("--release-tag", help="这批附件所在的 GitHub Release 标签，写入索引")
     ap.add_argument("--small-mb", type=float, default=2.0, help="进 Git 的单个小文件上限")
     ap.add_argument("--large-mb", type=float, default=1024.0, help="超过此大小的文件不打包，只列出")
     args = ap.parse_args(argv)
@@ -155,6 +156,9 @@ def main(argv=None) -> int:
         entries.append(archive_run(name, run_dir, run_logs, git_out=args.git_out, release_out=args.release_out,
                                    small_mb=args.small_mb, large_mb=args.large_mb))
         print(json.dumps({k: v for k, v in entries[-1].items() if k != "metrics"}, ensure_ascii=False), flush=True)
+    if args.release_tag:
+        for entry in entries:
+            entry["release_tag"] = args.release_tag
     write_index(args.git_out, entries)
     return 0
 

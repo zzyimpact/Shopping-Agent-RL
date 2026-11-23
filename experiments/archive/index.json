@@ -1,5 +1,125 @@
 [
   {
+    "name": "base-single-persona-fixed128-sanitized-post32k-v1",
+    "files": 7,
+    "large_items": 0,
+    "release_asset": "base-single-persona-fixed128-sanitized-post32k-v1.tar.gz",
+    "release_bytes": 310924,
+    "release_sha256": "9d920b5e539b17d0f7ae768a35a00364946cdc6fce9029bd514dd354c420643a",
+    "complete": true,
+    "episodes": 128,
+    "metrics": {
+      "r_loose": 0.2361156204906205,
+      "r_strict": 0.081640625,
+      "r_succ": 0.0703125,
+      "r_finish": 0.3984375,
+      "r_category": 0.3984375,
+      "r_attribute": 0.2550812251984127,
+      "r_option": 0.09765625,
+      "r_price": 0.3515625
+    },
+    "release_tag": "t005-t014-fixed128-v1"
+  },
+  {
+    "name": "e1-sft025-128-single_persona-seed1",
+    "files": 7,
+    "large_items": 0,
+    "release_asset": "e1-sft025-128-single_persona-seed1.tar.gz",
+    "release_bytes": 294466,
+    "release_sha256": "10265ea2163eaa4ff9a7b66ef90f25787bb5cf7304c07171c9972f7988ba91be",
+    "complete": true,
+    "episodes": 128,
+    "metrics": {
+      "r_loose": 0.29986725514069257,
+      "r_strict": 0.1232421875,
+      "r_succ": 0.1171875,
+      "r_finish": 0.46875,
+      "r_category": 0.46875,
+      "r_attribute": 0.3216951884920635,
+      "r_option": 0.1328125,
+      "r_price": 0.421875
+    },
+    "release_tag": "t005-t014-fixed128-v1"
+  },
+  {
+    "name": "e1-sft050-128-single_persona-seed1",
+    "files": 7,
+    "large_items": 0,
+    "release_asset": "e1-sft050-128-single_persona-seed1.tar.gz",
+    "release_bytes": 266015,
+    "release_sha256": "aa457c459ba45d0e76a00aa18dc4b75fc849240d1b93f99f034c7bc11cb34c80",
+    "complete": true,
+    "episodes": 128,
+    "metrics": {
+      "r_loose": 0.33915156024531024,
+      "r_strict": 0.16870349702380952,
+      "r_succ": 0.140625,
+      "r_finish": 0.578125,
+      "r_category": 0.5703125,
+      "r_attribute": 0.331600322420635,
+      "r_option": 0.1953125,
+      "r_price": 0.5390625
+    },
+    "release_tag": "t005-t014-fixed128-v1"
+  },
+  {
+    "name": "project-grpo-direct-checkpoint-14",
+    "files": 15,
+    "large_items": 0,
+    "release_asset": "project-grpo-direct-checkpoint-14.tar.gz",
+    "release_bytes": 88097111,
+    "release_sha256": "37f606075db08e3da19a45b7a006ed6d3800c907d6cfc79f6af286dc802e1428",
+    "complete": null,
+    "episodes": null,
+    "metrics": null,
+    "release_tag": "t005-t014-fixed128-v1"
+  },
+  {
+    "name": "project-grpo-sft-init-checkpoint-26",
+    "files": 15,
+    "large_items": 0,
+    "release_asset": "project-grpo-sft-init-checkpoint-26.tar.gz",
+    "release_bytes": 88625472,
+    "release_sha256": "fc9035f7c4540a72d2bd4f9532a3f09231288108f0a63b150bcba5dc552d0181",
+    "complete": null,
+    "episodes": null,
+    "metrics": null,
+    "release_tag": "t005-t014-fixed128-v1"
+  },
+  {
+    "name": "sft-single-persona-fixed128-sanitized-v1",
+    "files": 7,
+    "large_items": 0,
+    "release_asset": "sft-single-persona-fixed128-sanitized-v1.tar.gz",
+    "release_bytes": 212423,
+    "release_sha256": "d47dbf1d78dd06d406fc5d68750459130bdfd0ba2e412f0e0f5422b3732c2350",
+    "complete": true,
+    "episodes": 128,
+    "metrics": {
+      "r_loose": 0.5517862779581527,
+      "r_strict": 0.32035900297619047,
+      "r_succ": 0.28125,
+      "r_finish": 0.7890625,
+      "r_category": 0.78515625,
+      "r_attribute": 0.5828218005952381,
+      "r_option": 0.3372395833333333,
+      "r_price": 0.7109375
+    },
+    "release_tag": "t005-t014-fixed128-v1"
+  },
+  {
+    "name": "sft-single-persona-full32k-4epochs-v1",
+    "files": 75,
+    "large_items": 0,
+    "release_asset": "sft-single-persona-full32k-4epochs-v1.tar.gz",
+    "release_bytes": 388573945,
+    "release_sha256": "ccda91cd21cb567d509b458fb4313d87391e5445bfe3bec36d465ca59751cd34",
+    "complete": null,
+    "episodes": null,
+    "metrics": null,
+    "release_tag": "t005-t014-fixed128-v1"
+  },
+  {
     "name": "sft-single-persona-full32k-4epochs-v1-final-adapter",
     "files": 11,
     "large_items": 0,
@@ -8,7 +128,8 @@
     "release_sha256": "db308bac6aa94c12dd7c368f698c620482eafdcdb4ff6bbdec823d720d2a6ee2",
     "complete": null,
     "episodes": null,
-    "metrics": null
+    "metrics": null,
+    "release_tag": "t004-full-test-v1"
   },
   {
     "name": "sulab-base-full-single_persona-seed1",
@@ -28,7 +149,8 @@
       "r_attribute": 0.26249315818281327,
       "r_option": 0.12495365220615498,
       "r_price": 0.37263626251390436
-    }
+    },
+    "release_tag": "t004-full-test-v1"
   },
   {
     "name": "sulab-base-full-single_persona-seed1-from823",
@@ -48,7 +170,8 @@
       "r_attribute": 0.2578060134310134,
       "r_option": 0.11442307692307692,
       "r_price": 0.35192307692307695
-    }
+    },
+    "release_tag": "t004-full-test-v1"
   },
   {
     "name": "sulab-base-full-single_persona-seed1-merged",
@@ -68,7 +191,29 @@
       "r_attribute": 0.2627043222352233,
       "r_option": 0.12496897493174483,
       "r_price": 0.37230081906180196
-    }
+    },
+    "release_tag": "t004-full-test-v1"
+  },
+  {
+    "name": "sulab-fewshot2-128-single_persona-seed1",
+    "files": 7,
+    "large_items": 0,
+    "release_asset": "sulab-fewshot2-128-single_persona-seed1.tar.gz",
+    "release_bytes": 299435,
+    "release_sha256": "b1c959d03a069032b6d5ab9f6b39ca1809f80f16a5d9c112ee7547cba084becf",
+    "complete": true,
+    "episodes": 128,
+    "metrics": {
+      "r_loose": 0.2520850243506494,
+      "r_strict": 0.1046781994047619,
+      "r_succ": 0.09375,
+      "r_finish": 0.453125,
+      "r_category": 0.453125,
+      "r_attribute": 0.24929625496031743,
+      "r_option": 0.12109375,
+      "r_price": 0.3984375
+    },
+    "release_tag": "t005-t014-fixed128-v1"
   },
   {
     "name": "sulab-full-test-ops",
@@ -79,7 +224,50 @@
     "release_sha256": "b66c9758027b1a8b6d0b76adacaa1daed8ca1454a689d7a287bebe99d2b767b7",
     "complete": null,
     "episodes": null,
-    "metrics": null
+    "metrics": null,
+    "release_tag": "t004-full-test-v1"
+  },
+  {
+    "name": "sulab-grpo-direct-ckpt14-128-single_persona-seed1",
+    "files": 8,
+    "large_items": 0,
+    "release_asset": "sulab-grpo-direct-ckpt14-128-single_persona-seed1.tar.gz",
+    "release_bytes": 298313,
+    "release_sha256": "84c9045d0e1e7d3cd0cc357cbf571c0cdbe0ad96f2184eda8fc19804517d007b",
+    "complete": true,
+    "episodes": 128,
+    "metrics": {
+      "r_loose": 0.2332205988455989,
+      "r_strict": 0.07779947916666667,
+      "r_succ": 0.0625,
+      "r_finish": 0.3671875,
+      "r_category": 0.36328125,
+      "r_attribute": 0.24565352182539682,
+      "r_option": 0.08723958333333333,
+      "r_price": 0.328125
+    },
+    "release_tag": "t005-t014-fixed128-v1"
+  },
+  {
+    "name": "sulab-grpo-sft-init-ckpt26-128-single_persona-seed1",
+    "files": 8,
+    "large_items": 0,
+    "release_asset": "sulab-grpo-sft-init-ckpt26-128-single_persona-seed1.tar.gz",
+    "release_bytes": 182192,
+    "release_sha256": "4bb335eb084c3758d9a538a245f79316d1cfde21cf0f1195a2d83ca57531e0ff",
+    "complete": true,
+    "episodes": 128,
+    "metrics": {
+      "r_loose": 0.5469984442640689,
+      "r_strict": 0.2784319196428572,
+      "r_succ": 0.234375,
+      "r_finish": 0.796875,
+      "r_category": 0.796875,
+      "r_attribute": 0.5734995039682541,
+      "r_option": 0.2994791666666667,
+      "r_price": 0.7421875
+    },
+    "release_tag": "t005-t014-fixed128-v1"
   },
   {
     "name": "sulab-sft-full-single_persona-seed1",
@@ -99,7 +287,8 @@
       "r_attribute": 0.5714513242938901,
       "r_option": 0.344185293164885,
       "r_price": 0.7055393586005831
-    }
+    },
+    "release_tag": "t004-full-test-v1"
   },
   {
     "name": "sulab-sft-full-single_persona-seed1-from860",
@@ -119,7 +308,8 @@
       "r_attribute": 0.5545013877312015,
       "r_option": 0.32539682539682535,
       "r_price": 0.7122153209109731
-    }
+    },
+    "release_tag": "t004-full-test-v1"
   },
   {
     "name": "sulab-sft-full-single_persona-seed1-merged",
@@ -139,7 +329,32 @@
       "r_attribute": 0.5643994997308478,
       "r_option": 0.33866964507321917,
       "r_price": 0.7110945644080418
-    }
+    },
+    "release_tag": "t004-full-test-v1"
+  },
+  {
+    "name": "sulab-sft-single-persona-frac025-32k-4epochs-v1",
+    "files": 30,
+    "large_items": 0,
+    "release_asset": "sulab-sft-single-persona-frac025-32k-4epochs-v1.tar.gz",
+    "release_bytes": 120968200,
+    "release_sha256": "b530caf0b7fdec52c1de6d3ee849804aeaea4aeb4b3ca2b0c5cde0409bf0e175",
+    "complete": null,
+    "episodes": null,
+    "metrics": null,
+    "release_tag": "t005-t014-fixed128-v1"
+  },
+  {
+    "name": "sulab-sft-single-persona-frac050-32k-4epochs-v1",
+    "files": 45,
+    "large_items": 0,
+    "release_asset": "sulab-sft-single-persona-frac050-32k-4epochs-v1.tar.gz",
+    "release_bytes": 210551211,
+    "release_sha256": "400265aaf2d331bc48b79630fd370316caefb0432074a0bca6e9fc4e1773beee",
+    "complete": null,
+    "episodes": null,
+    "metrics": null,
+    "release_tag": "t005-t014-fixed128-v1"
   },
   {
     "name": "sulab-test-service-5200",
@@ -150,6 +365,43 @@
     "release_sha256": "8da3f2d08dc98c2f448b8869a79a8ae498d75f9c8e4049ebbf87b247645cd385",
     "complete": null,
     "episodes": null,
-    "metrics": null
+    "metrics": null,
+    "release_tag": "t004-full-test-v1"
+  },
+  {
+    "name": "sulab-test-service-5200-20261123",
+    "files": 1,
+    "large_items": 0,
+    "release_asset": "sulab-test-service-5200-20261123.tar.gz",
+    "release_bytes": 628943,
+    "release_sha256": "32ff75d8830d2db36abfa0101f17bcb778b7a93bca7424d806490f651a14c4eb",
+    "complete": null,
+    "episodes": null,
+    "metrics": null,
+    "release_tag": "t005-t014-fixed128-v1"
+  },
+  {
+    "name": "t005-t014-fixed128-ops",
+    "files": 6,
+    "large_items": 0,
+    "release_asset": "t005-t014-fixed128-ops.tar.gz",
+    "release_bytes": 8412,
+    "release_sha256": "54d5fd8bd33178c7c6c8ad474aee5742ccef6b4fb2f9447d7715f943f423214b",
+    "complete": null,
+    "episodes": null,
+    "metrics": null,
+    "release_tag": "t005-t014-fixed128-v1"
+  },
+  {
+    "name": "t005-t014-inputs",
+    "files": 5,
+    "large_items": 0,
+    "release_asset": "t005-t014-inputs.tar.gz",
+    "release_bytes": 557637,
+    "release_sha256": "9ddac36ec73c65d06da580348e01477e9e8f23157b7e20a2c8c0491179963315",
+    "complete": null,
+    "episodes": null,
+    "metrics": null,
+    "release_tag": "t005-t014-fixed128-v1"
   }
 ]

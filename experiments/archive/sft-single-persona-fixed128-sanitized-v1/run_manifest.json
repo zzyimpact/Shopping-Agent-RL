@@ -1,0 +1,61 @@
+{
+  "identity": {
+    "config": {
+      "scenario": "single_persona",
+      "model_path": "/root/autodl-tmp/Qwen3-8B",
+      "tokenizer_path": null,
+      "adapter_path": "/root/autodl-tmp/shop-rl-eval/runs/sft-single-persona-full32k-4epochs-v1/checkpoints/final",
+      "output_dir": "/root/autodl-tmp/shop-rl-eval/runs/sft-single-persona-fixed128-sanitized-v1",
+      "upstream_reference_commit": "51bb26012cee31aea7ac26177c5ffe807026ac07",
+      "generation": {
+        "max_new_tokens": 512,
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0.0,
+        "do_sample": true,
+        "max_context_tokens": 32768,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "seed": 1,
+      "max_action_steps": 30,
+      "formal_evaluation": true,
+      "use_model_defaults": false,
+      "base_seed": 1,
+      "sampling_seed_strategy": "per_episode_manifest_index_v1",
+      "environment_rng_strategy": "test_runtime_task_session_sha256_v1",
+      "context_boundary_strategy": "remaining_context_budget_v1",
+      "reward_alpha": 1.0,
+      "task_manifest": "/root/data/shopsim/manifests/eval_128_single_persona.json",
+      "endpoint": "http://127.0.0.1:5200",
+      "fixed_128": true,
+      "mode": "eval"
+    },
+    "inputs": {
+      "task_manifest_sha256": "0d9bfa893baead87362c01acf7c54e7fac4e452e95ff3b7f11f1f53ecafa6845",
+      "task_ids_sha256": "68db6d538a6c06efe0e181957499bef470be73b01ae77ad2eb48174864ba3410",
+      "task_count": 128,
+      "model_path": "/root/autodl-tmp/Qwen3-8B",
+      "tokenizer_path": "/root/autodl-tmp/Qwen3-8B",
+      "model_config_sha256": "f7c4eadfbbf522470667b797a3c89be2524832d2d599797248dc304fff447c30",
+      "model_index_sha256": "f9fdbcb91c23971c13ec5d5f2573d2349e8f61f2f049371ec699281748fdb1bc",
+      "tokenizer_config_sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101"
+    }
+  },
+  "timestamp": "2026-10-01T17:15:29.125751+00:00",
+  "git_commit": "3cde5854d63fd489b9e8a1843196cdd91dd5cb8a",
+  "git_dirty": false,
+  "dependencies": {
+    "torch": "2.8.0+cu128",
+    "transformers": "4.57.6",
+    "trl": "1.12.0",
+    "peft": "0.19.1",
+    "accelerate": "1.15.0",
+    "datasets": "4.8.5"
+  },
+  "resume_from_checkpoint": null,
+  "upstream_reference_commit": "51bb26012cee31aea7ac26177c5ffe807026ac07",
+  "upstream_reference_note": "audited reference pin, not a verified local checkout commit"
+}

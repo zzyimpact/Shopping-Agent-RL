@@ -1,0 +1,77 @@
+{
+  "identity": {
+    "config": {
+      "scenario": "single_persona",
+      "model_path": "/root/autodl-tmp/Qwen3-8B",
+      "tokenizer_path": null,
+      "adapter_path": null,
+      "output_dir": "/root/autodl-tmp/shop-rl-eval/runs/sft-single-persona-full32k-4epochs-v1",
+      "upstream_reference_commit": "51bb26012cee31aea7ac26177c5ffe807026ac07",
+      "sft": {
+        "num_train_epochs": 4.0,
+        "learning_rate": 1e-05,
+        "effective_batch_size": 32,
+        "max_length": 32768,
+        "per_device_train_batch_size": 1,
+        "gradient_accumulation_steps": 32,
+        "lora_r": 8,
+        "lora_alpha": 16,
+        "target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj"
+        ],
+        "lora_dropout": 0.0,
+        "gradient_checkpointing": true,
+        "save_steps": 100,
+        "logging_steps": 10
+      },
+      "seed": 1,
+      "max_action_steps": 30,
+      "mode": "sft",
+      "selection_manifest": "data/sft_frozen/single_persona_budgeted_v1/selection_manifest.json",
+      "accepted_root": "data/teacher_raw/single_persona/formal-20260909T035508Z-17af7151/accepted",
+      "train_task_manifest": "/root/data/shopsim/manifests/train_single_persona.json",
+      "sft_runtime_contract": {
+        "name": "ORIGINAL_FULL_32K",
+        "context_cap": 32768,
+        "eligible_count": 2659,
+        "dataset_version": "single_persona_budgeted_v1",
+        "dataset_sha256": "e61bb4515d07da9a1c589454b9bfeefd31c57ed306675ac809998c1040e6646c",
+        "selection_sha256": "3e68e4aad2ebd1c7a0f236c3d19d6a390792cbf3a34d8059740eb12d8544af72",
+        "full_training_selection_sha256": "ef3d8afa38f551732af3f1da3e33efc26e9c58f5444a8339cfac6f3bd8a6a497",
+        "trajectory_truncation": false,
+        "whole_example_context_exclusion": "none",
+        "formal_total_updates": 336,
+        "admission_report_sha256": "8dd3be9bab579d5ecd29d81ef4a8f458ca7920f0a96724398925cdae71b143a9"
+      }
+    },
+    "inputs": {
+      "selection_manifest_sha256": "ef3d8afa38f551732af3f1da3e33efc26e9c58f5444a8339cfac6f3bd8a6a497",
+      "train_task_manifest_sha256": "0f876a79a07e1055a7dc8e1b308ad10cca0984ba1f0f30a39d9d6ad2e494d633",
+      "selected_count": 2659,
+      "sft_projection": "visible-messages-qwen-offsets-assistant-eos-v2",
+      "selected_content_sha256": "7b526e5061bc33ac017e4b80cc00f99c71b5fa6af729bffd4f58992bc5f837fc",
+      "model_path": "/root/autodl-tmp/Qwen3-8B",
+      "tokenizer_path": "/root/autodl-tmp/Qwen3-8B",
+      "model_config_sha256": "f7c4eadfbbf522470667b797a3c89be2524832d2d599797248dc304fff447c30",
+      "model_index_sha256": "f9fdbcb91c23971c13ec5d5f2573d2349e8f61f2f049371ec699281748fdb1bc",
+      "tokenizer_config_sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101"
+    }
+  },
+  "timestamp": "2026-10-01T13:16:40.938928+00:00",
+  "git_commit": "7c028f791ae9b1820c6098a3613b04a69ae1542b",
+  "git_dirty": false,
+  "dependencies": {
+    "torch": "2.8.0+cu128",
+    "transformers": "4.57.6",
+    "trl": "1.12.0",
+    "peft": "0.19.1",
+    "accelerate": "1.15.0",
+    "datasets": "4.8.5"
+  },
+  "resume_from_checkpoint": null,
+  "upstream_reference_commit": "51bb26012cee31aea7ac26177c5ffe807026ac07",
+  "upstream_reference_note": "audited reference pin, not a verified local checkout commit"
+}

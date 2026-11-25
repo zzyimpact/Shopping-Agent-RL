@@ -43,4 +43,4 @@ gh release download records-admission-early-evals-v1 -R zzyimpact/Shopping-Agent
 ## 未归档
 
 - `p0-grpo-persona-*`：学生的 T-008 GRPO 性能观测（进行中，归学生），不在本次归档范围。
-- GRPO 正式训练（T-014）与最终模型的完整测试集评测：训练与评测结束后另行归档。
+- GRPO 正式训练（T-014）与最终模型的完整测试集评测：已在 2026-11-25 停机时归档，见 [`t014_grpo_fulltest`](../t014_grpo_fulltest/README.md)。

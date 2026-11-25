@@ -1,0 +1,100 @@
+{
+  "identity": {
+    "config": {
+      "scenario": "single_persona",
+      "model_path": "/home/sulabuser/.cache/huggingface/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218",
+      "tokenizer_path": null,
+      "adapter_path": "/home/sulabuser/yanhongfei/shop-rl/autodl-root/root/autodl-tmp/shop-rl-eval/runs/sft-single-persona-full32k-4epochs-v1/checkpoints/final",
+      "output_dir": "/home/sulabuser/yanhongfei/shop-rl/autodl-root/root/autodl-tmp/shop-rl-eval/runs/project-grpo-g8k8-u50-v1-sft-init-single_persona-seed1",
+      "upstream_reference_commit": "51bb26012cee31aea7ac26177c5ffe807026ac07",
+      "seed": 1,
+      "max_action_steps": 30,
+      "mode": "grpo",
+      "init": "sft_adapter",
+      "reward_alpha": 1.0,
+      "endpoint": "http://127.0.0.1:5100",
+      "train_task_manifest": "/home/sulabuser/yanhongfei/shop-rl/autodl-root/root/data/shopsim/manifests/train_single_persona.json",
+      "sft_run_dir": "/home/sulabuser/yanhongfei/shop-rl/autodl-root/root/autodl-tmp/shop-rl-eval/runs/sft-single-persona-full32k-4epochs-v1",
+      "training_seed_strategy": "global_seed_schedule_v1",
+      "use_model_defaults": false,
+      "grpo": {
+        "loss_type": "grpo",
+        "num_generations": 8,
+        "beta": 0.0,
+        "scale_rewards": "group",
+        "learning_rate": 1e-06,
+        "task_groups_per_update": 8,
+        "max_steps": 50,
+        "per_device_train_batch_size": 1,
+        "lora_r": 8,
+        "lora_alpha": 16,
+        "lora_dropout": 0.0,
+        "target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj"
+        ],
+        "save_steps": 10,
+        "logging_steps": 1,
+        "use_liger_kernel": true
+      },
+      "sampling": {
+        "max_new_tokens": 512,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0,
+        "min_p": 0.0,
+        "do_sample": true,
+        "max_context_tokens": 32768,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "admission_mode": false
+    },
+    "inputs": {
+      "train_task_manifest_sha256": "0f876a79a07e1055a7dc8e1b308ad10cca0984ba1f0f30a39d9d6ad2e494d633",
+      "task_schedule_sha256": "5678365c184055673da4c2dcbb42bf26c3d5ae2de98ee4eaa4004918ead7b16f",
+      "scheduled_groups": 400,
+      "task_schedule_prefix_sha256": "5678365c184055673da4c2dcbb42bf26c3d5ae2de98ee4eaa4004918ead7b16f",
+      "token_contract": "qwen-append-only-sampled-ids-v1",
+      "trl_contract": "1.12.0",
+      "config_sha256": "5d4d80a6c9cdf6a5be858c1e8dd9b15e3e56c91b7b0f23b304f16641547e6e0c",
+      "train_endpoint_health": {
+        "status": "ok",
+        "task_split": "train",
+        "environment_version": "task-scoped-v3-multisession",
+        "policy_observation_version": "single-eval-policy-v1",
+        "profiler_protocol_version": "p3a-visible-action-v2",
+        "source_fingerprint": "2c8373d721766f0c1c5c98292bc59bbea2f6bbaef139eb20ac00fb09fd5ef67b"
+      },
+      "lineage": {
+        "init": "sft_adapter",
+        "sft_run_manifest_sha256": "4fbfbcc4ab31f275274ce6f2f8451614f9e20aea39ddead437072d8aba014e36",
+        "adapter_path": "/home/sulabuser/yanhongfei/shop-rl/autodl-root/root/autodl-tmp/shop-rl-eval/runs/sft-single-persona-full32k-4epochs-v1/checkpoints/final",
+        "adapter_config_sha256": "6d7523addf5f7c55c543d286ab95b9eb0378b7d4bfb5e423ec8148bc3ef9c231",
+        "base_model_match": "config_sha256"
+      },
+      "model_path": "/home/sulabuser/.cache/huggingface/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218",
+      "tokenizer_path": "/home/sulabuser/.cache/huggingface/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218",
+      "model_config_sha256": "f7c4eadfbbf522470667b797a3c89be2524832d2d599797248dc304fff447c30",
+      "model_index_sha256": "f9fdbcb91c23971c13ec5d5f2573d2349e8f61f2f049371ec699281748fdb1bc",
+      "tokenizer_config_sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101"
+    }
+  },
+  "timestamp": "2026-11-21T18:00:18.946310+00:00",
+  "git_commit": "20e5c4a3c1c50b235cdf464c3106a8769769781a",
+  "git_dirty": false,
+  "dependencies": {
+    "torch": "2.8.0+cu128",
+    "transformers": "4.57.6",
+    "trl": "1.12.0",
+    "peft": "0.19.1",
+    "accelerate": "1.15.0",
+    "datasets": "4.8.5"
+  },
+  "resume_from_checkpoint": null,
+  "upstream_reference_commit": "51bb26012cee31aea7ac26177c5ffe807026ac07",
+  "upstream_reference_note": "audited reference pin, not a verified local checkout commit"
+}

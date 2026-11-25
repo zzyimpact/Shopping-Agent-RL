@@ -365,3 +365,12 @@
 - **学生拍板（方案 B）**：两张空出的评测卡立即跑 SFT-50 / SFT-25 的完整测试集（1343 题，参数同 E0/E1），补上固定 128 题上不显著的数据量比较；GRPO 两条路线训练结束后在原训练卡评最终模型，空出的卡给剩余最多的评测做分片。
 - **脚本**：`scripts/sulab/run_fulltest_queue.sh` 取代上一条的 `run_grpo_fulltest.sh`（后者只在等待、未启动任何评测，已停止并删除）。主运行 code-sulab，分片 code-shard（`--start-index`，原段到新起点 SIGTERM），合并 code-merge；TEST 服务故障重启并续跑，每段最多 6 次；段的起止记在 sulab `fulltest_jobs.tsv`，可重复启动（接管在跑的进程）。
 - **运行**：22:45 起 SFT-50 在 2d78ded4、SFT-25 在 14e198c1，输出 `sulab-sft0{50,25}-full-single_persona-seed1`，合并后 `…-merged`。GRPO 路线输出 `sulab-grpo-{sft-init,direct}-final-full-single_persona-seed1`。第一次启动有个计数 bug（拆分检查把待启动段的卡的空闲计数清零，主运行起不来），10 分钟后发现并修复重启，未影响任何评测。
+
+### 2026-11-25 · Claude → 学生 · 他人需用卡，sulab 全部停机；T-014 / 方案 B 交接归档
+
+- **停机**（用户要求，16:21）：先停 `run_fulltest_queue.sh` 与 `grpo_watchdog.sh`，再停 3 个评测与 GRPO Direct 训练（SIGINT 未退出，改 SIGTERM），并停 TRAIN/TEST 服务；四张卡剩余显存均 47.1/47.4 GiB。sulab 上运行目录与全部 checkpoint 保留。
+- **停机时状态**：GRPO SFT-init 训练完成（50/50，`final`）；GRPO Direct 42/50（`checkpoint-42`）；SFT-init 最终模型完整测试集完成 1343/1343 并合并；SFT-50 1164/1343；SFT-25 前段 863/1090、后段 30/253；Direct 最终模型完整测试集未开始。
+- **结果**：GRPO-SFT初始化 vs E1（完整测试集）r_succ 0.282 vs 0.271，Δ +0.011，配对 95% CI [−0.010, 0.033]，McNemar p = 0.34；8 项指标 Δ 的 CI 均含 0，**GRPO 未显著优于 E1**。审计全部通过。训练采样 r_succ：SFT-init 前 10 步 0.361 → 后段约 0.43；Direct 0.19–0.23，无明显上升。
+- **Git**：`experiments/results/t014_grpo_fulltest/`（README：状态、结果、训练趋势、附件、续跑方法；`report.md/json`；`error_analysis/`），`experiments/archive/` 新增 9 个归档单元与 `environment-t014-grpo.json`、`environment-fulltest-b.json`。
+- **Release** `t014-grpo-fulltest-handoff-v1`（经 jensen 上传）：两条 GRPO 训练目录（含 checkpoint 与优化器状态，1.8 GB + 1.4 GB）、5 个评测目录、队列/看守脚本与日志、服务日志；附件在 jensen 上 `sha256sum -c` 全部 OK，上传后 10 个附件大小与源文件一致；本机从附件重新生成报告与错误分析逐字节一致（`summary.json` 仅输入路径不同）。`--verify`：冻结合同未改、记录只追加、无产物与密钥，本机缺 pytest 未跑测试（本次无代码改动）。
+- **续跑**：有卡后在 sulab 重新启动 `run_fulltest_queue.sh` 即按 `fulltest_jobs.tsv` 自动 `--resume`；Direct 训练需人工用看守脚本中的命令加 `--resume-from-checkpoint checkpoint-42 --save-steps 2` 续跑。剩余单卡工作量约：SFT-50 7 小时，SFT-25 20 小时，Direct 训练 14 小时 + 其完整测试集 35 小时。

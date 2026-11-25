@@ -16,6 +16,8 @@
 | p6a-base-128-single-seed1-v4 | True | 128 | 0.070 | records-admission-early-evals-v1 | p6a-base-128-single-seed1-v4.tar.gz | 0.3 MiB | `fdd6beda1a450a3b…` |
 | p6a-decoding-diagnostic-nonthinking-sampling-seed1 | True | 6 | 0.167 | records-admission-early-evals-v1 | p6a-decoding-diagnostic-nonthinking-sampling-seed1.tar.gz | 0.0 MiB | `22fa7e51cc4a53ba…` |
 | project-grpo-direct-checkpoint-14 | None | None |  | t005-t014-fixed128-v1 | project-grpo-direct-checkpoint-14.tar.gz | 84.0 MiB | `37f606075db08e3d…` |
+| project-grpo-g8k8-u50-v1-direct-single_persona-seed1 | None | None |  | t014-grpo-fulltest-handoff-v1 | project-grpo-g8k8-u50-v1-direct-single_persona-seed1.tar.gz | 1431.6 MiB | `26326f2d33be71bc…` |
+| project-grpo-g8k8-u50-v1-sft-init-single_persona-seed1 | None | None |  | t014-grpo-fulltest-handoff-v1 | project-grpo-g8k8-u50-v1-sft-init-single_persona-seed1.tar.gz | 1805.7 MiB | `013f420aef07d273…` |
 | project-grpo-sft-init-checkpoint-26 | None | None |  | t005-t014-fixed128-v1 | project-grpo-sft-init-checkpoint-26.tar.gz | 84.5 MiB | `fc9035f7c4540a72…` |
 | sft-gpu-admission-single-persona-12k-v1 | None | None |  | records-admission-early-evals-v1 | sft-gpu-admission-single-persona-12k-v1.tar.gz | 0.0 MiB | `20820fc4a33f5b58…` |
 | sft-gpu-admission-single-persona-16k-v1 | None | None |  | records-admission-early-evals-v1 | sft-gpu-admission-single-persona-16k-v1.tar.gz | 0.0 MiB | `af3060c5b96e3f02…` |
@@ -36,15 +38,22 @@
 | sulab-grpo-direct-ckpt14-128-single_persona-seed1 | True | 128 | 0.062 | t005-t014-fixed128-v1 | sulab-grpo-direct-ckpt14-128-single_persona-seed1.tar.gz | 0.3 MiB | `84c9045d0e1e7d3c…` |
 | sulab-grpo-liger-admission-single_persona-seed1 | None | None |  | records-admission-early-evals-v1 | sulab-grpo-liger-admission-single_persona-seed1.tar.gz | 277.7 MiB | `695210b6e8fb2c31…` |
 | sulab-grpo-sft-init-ckpt26-128-single_persona-seed1 | True | 128 | 0.234 | t005-t014-fixed128-v1 | sulab-grpo-sft-init-ckpt26-128-single_persona-seed1.tar.gz | 0.2 MiB | `4bb335eb084c3758…` |
+| sulab-grpo-sft-init-final-full-single_persona-seed1 | True | 1343 | 0.282 | t014-grpo-fulltest-handoff-v1 | sulab-grpo-sft-init-final-full-single_persona-seed1.tar.gz | 2.2 MiB | `864c2d287044e661…` |
+| sulab-grpo-sft-init-final-full-single_persona-seed1-merged | True | 1343 | 0.282 | t014-grpo-fulltest-handoff-v1 | sulab-grpo-sft-init-final-full-single_persona-seed1-merged.tar.gz | 1.8 MiB | `2b00bd11817021f0…` |
 | sulab-qwen38-27b-fp8-128-single_persona-seed1 | True | 128 | 0.281 | t010-27b-reference-v1 | sulab-qwen38-27b-fp8-128-single_persona-seed1.tar.gz | 0.2 MiB | `acd275f29ae43756…` |
 | sulab-qwen38-27b-fp8-128-tokens1024-diagnostic | True | 128 | 0.391 | t010-27b-reference-v1 | sulab-qwen38-27b-fp8-128-tokens1024-diagnostic.tar.gz | 0.3 MiB | `97c573c95eb7c51d…` |
+| sulab-services-20261125 | None | None |  | t014-grpo-fulltest-handoff-v1 | sulab-services-20261125.tar.gz | 1.7 MiB | `07de77e0ee1f2979…` |
 | sulab-sft-full-single_persona-seed1 | False | 1029 | 0.278 | t004-full-test-v1 | sulab-sft-full-single_persona-seed1.tar.gz | 1.6 MiB | `63e435cfefb419b1…` |
 | sulab-sft-full-single_persona-seed1-from860 | True | 483 | 0.261 | t004-full-test-v1 | sulab-sft-full-single_persona-seed1-from860.tar.gz | 0.8 MiB | `3760e05d572bf9a8…` |
 | sulab-sft-full-single_persona-seed1-merged | True | 1343 | 0.271 | t004-full-test-v1 | sulab-sft-full-single_persona-seed1-merged.tar.gz | 1.8 MiB | `247ee584cc4d6329…` |
 | sulab-sft-single-persona-frac025-32k-4epochs-v1 | None | None |  | t005-t014-fixed128-v1 | sulab-sft-single-persona-frac025-32k-4epochs-v1.tar.gz | 115.4 MiB | `b530caf0b7fdec52…` |
 | sulab-sft-single-persona-frac050-32k-4epochs-v1 | None | None |  | t005-t014-fixed128-v1 | sulab-sft-single-persona-frac050-32k-4epochs-v1.tar.gz | 200.8 MiB | `400265aaf2d331bc…` |
+| sulab-sft025-full-single_persona-seed1 | False | 863 | 0.109 | t014-grpo-fulltest-handoff-v1 | sulab-sft025-full-single_persona-seed1.tar.gz | 2.0 MiB | `e4bdb145c90cbce5…` |
+| sulab-sft025-full-single_persona-seed1-from1090 | False | 30 | 0.067 | t014-grpo-fulltest-handoff-v1 | sulab-sft025-full-single_persona-seed1-from1090.tar.gz | 0.1 MiB | `9b544b4a6962fb55…` |
+| sulab-sft050-full-single_persona-seed1 | False | 1164 | 0.145 | t014-grpo-fulltest-handoff-v1 | sulab-sft050-full-single_persona-seed1.tar.gz | 2.4 MiB | `3f9028eb279ee0f7…` |
 | sulab-test-service-5200 | None | None |  | t004-full-test-v1 | sulab-test-service-5200.tar.gz | 0.7 MiB | `8da3f2d08dc98c2f…` |
 | sulab-test-service-5200-20261123 | None | None |  | t005-t014-fixed128-v1 | sulab-test-service-5200-20261123.tar.gz | 0.6 MiB | `32ff75d8830d2db3…` |
 | t005-t014-fixed128-ops | None | None |  | t005-t014-fixed128-v1 | t005-t014-fixed128-ops.tar.gz | 0.0 MiB | `54d5fd8bd33178c7…` |
 | t005-t014-inputs | None | None |  | t005-t014-fixed128-v1 | t005-t014-inputs.tar.gz | 0.5 MiB | `9ddac36ec73c65d0…` |
 | t010-27b-ops | None | None |  | t010-27b-reference-v1 | t010-27b-ops.tar.gz | 0.0 MiB | `faa28a3326f937ed…` |
+| t014-fulltest-ops | None | None |  | t014-grpo-fulltest-handoff-v1 | t014-fulltest-ops.tar.gz | 0.0 MiB | `b5b7be89ae42926c…` |

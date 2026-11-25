@@ -1,0 +1,1 @@
+{"event": "start", "timestamp": "2026-11-25T07:02:06.029522+00:00", "git_commit": "9de457cffe4e97da47f5fa16b7602832210c97cf", "git_dirty": false, "dependencies": {"torch": "2.8.0+cu128", "transformers": "4.57.6", "trl": "1.12.0", "peft": "0.19.1", "accelerate": "1.15.0", "datasets": "4.8.5"}, "resume_from_checkpoint": null}

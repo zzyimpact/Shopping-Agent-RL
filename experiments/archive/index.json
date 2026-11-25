@@ -225,6 +225,30 @@
     "release_tag": "t005-t014-fixed128-v1"
   },
   {
+    "name": "project-grpo-g8k8-u50-v1-direct-single_persona-seed1",
+    "files": 259,
+    "large_items": 0,
+    "release_asset": "project-grpo-g8k8-u50-v1-direct-single_persona-seed1.tar.gz",
+    "release_bytes": 1501106685,
+    "release_sha256": "26326f2d33be71bc0f312049f87ee4ff9b9fff648c04b09c552bebd53fe3231a",
+    "complete": null,
+    "episodes": null,
+    "metrics": null,
+    "release_tag": "t014-grpo-fulltest-handoff-v1"
+  },
+  {
+    "name": "project-grpo-g8k8-u50-v1-sft-init-single_persona-seed1",
+    "files": 330,
+    "large_items": 0,
+    "release_asset": "project-grpo-g8k8-u50-v1-sft-init-single_persona-seed1.tar.gz",
+    "release_bytes": 1893419656,
+    "release_sha256": "013f420aef07d273b8930df3157618917ef635f2e04465d98c34e016b5f39f6a",
+    "complete": null,
+    "episodes": null,
+    "metrics": null,
+    "release_tag": "t014-grpo-fulltest-handoff-v1"
+  },
+  {
     "name": "project-grpo-sft-init-checkpoint-26",
     "files": 15,
     "large_items": 0,
@@ -528,6 +552,48 @@
     "release_tag": "t005-t014-fixed128-v1"
   },
   {
+    "name": "sulab-grpo-sft-init-final-full-single_persona-seed1",
+    "files": 8,
+    "large_items": 0,
+    "release_asset": "sulab-grpo-sft-init-final-full-single_persona-seed1.tar.gz",
+    "release_bytes": 2257367,
+    "release_sha256": "864c2d287044e6617c6c29dea133935016edd170eaf788c7986dc021926b20ba",
+    "complete": true,
+    "episodes": 1343,
+    "metrics": {
+      "r_loose": 0.5449607416658798,
+      "r_strict": 0.33081143849945044,
+      "r_succ": 0.2822040208488459,
+      "r_finish": 0.7661950856291884,
+      "r_category": 0.7598659717051377,
+      "r_attribute": 0.5716307581720834,
+      "r_option": 0.3500868701911144,
+      "r_price": 0.7125837676842889
+    },
+    "release_tag": "t014-grpo-fulltest-handoff-v1"
+  },
+  {
+    "name": "sulab-grpo-sft-init-final-full-single_persona-seed1-merged",
+    "files": 6,
+    "large_items": 0,
+    "release_asset": "sulab-grpo-sft-init-final-full-single_persona-seed1-merged.tar.gz",
+    "release_bytes": 1859697,
+    "release_sha256": "2b00bd11817021f0a0707ff5c7a6dfe9265889ba357ba381bd8a674bc59c7b0a",
+    "complete": true,
+    "episodes": 1343,
+    "metrics": {
+      "r_loose": 0.5449607416658798,
+      "r_strict": 0.33081143849945044,
+      "r_succ": 0.2822040208488459,
+      "r_finish": 0.7661950856291884,
+      "r_category": 0.7598659717051377,
+      "r_attribute": 0.5716307581720834,
+      "r_option": 0.3500868701911144,
+      "r_price": 0.7125837676842889
+    },
+    "release_tag": "t014-grpo-fulltest-handoff-v1"
+  },
+  {
     "name": "sulab-qwen38-27b-fp8-128-single_persona-seed1",
     "files": 8,
     "large_items": 0,
@@ -568,6 +634,18 @@
       "r_price": 0.8046875
     },
     "release_tag": "t010-27b-reference-v1"
+  },
+  {
+    "name": "sulab-services-20261125",
+    "files": 4,
+    "large_items": 0,
+    "release_asset": "sulab-services-20261125.tar.gz",
+    "release_bytes": 1799578,
+    "release_sha256": "07de77e0ee1f29796d07bc38a5b22fe85fd6444fe8fdadd1f8918ce166bdbc9a",
+    "complete": null,
+    "episodes": null,
+    "metrics": null,
+    "release_tag": "t014-grpo-fulltest-handoff-v1"
   },
   {
     "name": "sulab-sft-full-single_persona-seed1",
@@ -657,6 +735,69 @@
     "release_tag": "t005-t014-fixed128-v1"
   },
   {
+    "name": "sulab-sft025-full-single_persona-seed1",
+    "files": 8,
+    "large_items": 0,
+    "release_asset": "sulab-sft025-full-single_persona-seed1.tar.gz",
+    "release_bytes": 2139357,
+    "release_sha256": "e4bdb145c90cbce5d3a52b43f2487721d2fc316e2e0f8f20a06641855546cfe9",
+    "complete": false,
+    "episodes": 863,
+    "metrics": {
+      "r_loose": 0.25166394214771975,
+      "r_strict": 0.1287978137051138,
+      "r_succ": 0.10892236384704519,
+      "r_finish": 0.39745075318655854,
+      "r_category": 0.3922363847045191,
+      "r_attribute": 0.2611373208997775,
+      "r_option": 0.141753572808034,
+      "r_price": 0.36616454229432216
+    },
+    "release_tag": "t014-grpo-fulltest-handoff-v1"
+  },
+  {
+    "name": "sulab-sft025-full-single_persona-seed1-from1090",
+    "files": 8,
+    "large_items": 0,
+    "release_asset": "sulab-sft025-full-single_persona-seed1-from1090.tar.gz",
+    "release_bytes": 88396,
+    "release_sha256": "9b544b4a6962fb5541cba34116f794ccc2ff5757ff5ae512b6da523830adde20",
+    "complete": false,
+    "episodes": 30,
+    "metrics": {
+      "r_loose": 0.26771339771339775,
+      "r_strict": 0.10818181818181818,
+      "r_succ": 0.06666666666666667,
+      "r_finish": 0.5666666666666667,
+      "r_category": 0.5666666666666667,
+      "r_attribute": 0.2637373737373737,
+      "r_option": 0.15,
+      "r_price": 0.4666666666666667
+    },
+    "release_tag": "t014-grpo-fulltest-handoff-v1"
+  },
+  {
+    "name": "sulab-sft050-full-single_persona-seed1",
+    "files": 8,
+    "large_items": 0,
+    "release_asset": "sulab-sft050-full-single_persona-seed1.tar.gz",
+    "release_bytes": 2466824,
+    "release_sha256": "3f9028eb279ee0f7e2d2c966cb0b15194ab17fc8434149ef2f6cab2bef053dbe",
+    "complete": false,
+    "episodes": 1164,
+    "metrics": {
+      "r_loose": 0.34146196610758467,
+      "r_strict": 0.169747177221404,
+      "r_succ": 0.14518900343642613,
+      "r_finish": 0.5326460481099656,
+      "r_category": 0.5257731958762887,
+      "r_attribute": 0.35924593257067483,
+      "r_option": 0.1845647193585338,
+      "r_price": 0.4793814432989691
+    },
+    "release_tag": "t014-grpo-fulltest-handoff-v1"
+  },
+  {
     "name": "sulab-test-service-5200",
     "files": 3,
     "large_items": 0,
@@ -715,5 +856,17 @@
     "episodes": null,
     "metrics": null,
     "release_tag": "t010-27b-reference-v1"
+  },
+  {
+    "name": "t014-fulltest-ops",
+    "files": 12,
+    "large_items": 0,
+    "release_asset": "t014-fulltest-ops.tar.gz",
+    "release_bytes": 16092,
+    "release_sha256": "b5b7be89ae42926cc26c6333ac08bd1cd2018087fc0e3b0269abf9c94d995462",
+    "complete": null,
+    "episodes": null,
+    "metrics": null,
+    "release_tag": "t014-grpo-fulltest-handoff-v1"
   }
 ]

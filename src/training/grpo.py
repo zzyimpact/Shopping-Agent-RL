@@ -392,6 +392,12 @@ def build_grpo_trainer(*, model, tokenizer, dataset, config, env_factory, use_cp
     scheduler_horizon = spec.scheduler_horizon or spec.max_steps
 
     class Trainer(TrainerBase):
+        def compute_loss(self, model, inputs, *args, **kwargs):
+            if ascend.chunked_mode():
+                with ascend.offload_hidden_states(model.config.hidden_size):
+                    return super().compute_loss(model, inputs, *args, **kwargs)
+            return super().compute_loss(model, inputs, *args, **kwargs)
+
         def _load_rng_state(self, checkpoint):
             if ascend.selected() and checkpoint and ascend.restore_rng(self, checkpoint):
                 return

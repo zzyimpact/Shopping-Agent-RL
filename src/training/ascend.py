@@ -27,6 +27,23 @@ def chunked_mode():
     return selected() and os.environ.get("SHOPRL_NPU_LOSS") == "liger-eager"
 
 
+def offload_hidden_states(hidden_size):
+    """将长序列 checkpoint 的隐藏状态逐个搬到主存，反向时恢复相同字节。"""
+    import torch
+    def pack(t):
+        if t.device.type == "npu" and t.ndim == 3 and t.shape[-1] == hidden_size and t.shape[1] >= 2048:
+            return (t.device, t.detach().to("cpu"))
+        return t.detach()
+
+    def unpack(obj):
+        if isinstance(obj, tuple):
+            device, host = obj
+            return host.to(device)
+        return obj
+
+    return torch.autograd.graph.saved_tensors_hooks(pack, unpack)
+
+
 def attach_chunked_loss(trainer):
     from shoprl_liger.grpo_loss import LigerFusedLinearGRPOLoss
     from trl.models.utils import _ForwardRedirection

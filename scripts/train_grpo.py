@@ -10,7 +10,8 @@ from pathlib import Path
 import sys
 
 # T-012：48 GB 卡上 reserved 接近上限，用可扩展段减少显存碎片（不改变数值）；外部已设置时不覆盖。
-os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
+if os.environ.get("SHOPRL_DEVICE") != "npu":
+    os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT / "src"))
@@ -139,7 +140,9 @@ def main(argv=None) -> int:
         raise RuntimeError("train_grpo requires the independent training environment; do not install into teacher env") from exc
     if version("trl") != "1.12.0":
         raise RuntimeError("custom rollout glue requires pinned trl==1.12.0")
-    if torch.cuda.device_count() != 1 or int(os.environ.get("WORLD_SIZE", "1")) != 1:
+    from training import ascend
+    ascend.device(torch)
+    if int(os.environ.get("WORLD_SIZE", "1")) != 1:
         raise ValueError("select one training GPU with CUDA_VISIBLE_DEVICES for GRPO group semantics")
     set_seed(config["seed"])
     tokenizer = AutoTokenizer.from_pretrained(tokenizer_path, use_fast=True, local_files_only=True)

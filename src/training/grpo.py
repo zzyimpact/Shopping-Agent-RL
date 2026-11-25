@@ -13,6 +13,7 @@ import time
 from typing import Any
 
 from rewards.shopsim_reward import METRIC_KEYS
+from training import ascend
 from training.policy import GenerationConfig, QwenPolicy
 from training.rollout import AgentRollout
 from training.runtime import PROJECT_ROOT, append_metrics, load_config, model_metadata, sha256_file
@@ -166,6 +167,11 @@ def collect_online_batch(prompts, trainer, *, policy, env_factory, scenario: str
     metadata = trainer._shop_batch
     if metadata is None or len(prompts) != len(metadata):
         raise ValueError("rollout_func must run inside the metadata bridge")
+    if ascend.selected():
+        first = trainer.state.global_step * spec.task_groups_per_update
+        expected = [i for i in range(first, first + spec.task_groups_per_update) for _ in range(spec.num_generations)]
+        if [row["schedule_index"] for row in metadata] != expected:
+            raise ValueError("恢复后的任务 cursor 错位")
     runner = AgentRollout(policy=policy, env_factory=env_factory, scenario=scenario,
                           reward_alpha=reward_alpha, max_action_steps=max_action_steps)
     # Inputs are ALREADY repeated by TRL's RepeatSampler. Exactly one fresh session per row.
@@ -283,7 +289,7 @@ def build_grpo_trainer(*, model, tokenizer, dataset, config, env_factory, use_cp
         seed=config["seed"], data_seed=config["seed"], dataloader_num_workers=0, ignore_data_skip=False,
         temperature=sampling.temperature, top_p=sampling.top_p, top_k=0,
         max_completion_length=sampling.max_context_tokens, mask_truncated_completions=False,
-        use_vllm=False, use_liger_kernel=spec.use_liger_kernel, disable_dropout=True,
+        use_vllm=False, use_liger_kernel=spec.use_liger_kernel and not ascend.chunked_mode(), disable_dropout=True,
         use_cpu=use_cpu, bf16=not use_cpu, fp16=False, gradient_checkpointing=True,
         dataloader_pin_memory=not use_cpu,
         report_to="none", log_completions=False, save_only_model=False, eval_strategy="no",
@@ -323,6 +329,9 @@ def build_grpo_trainer(*, model, tokenizer, dataset, config, env_factory, use_cp
             if args.device.type == "cuda":
                 import torch
                 torch.cuda.reset_peak_memory_stats()
+            if args.device.type == "npu":
+                import torch
+                torch.npu.reset_peak_memory_stats()
             if config.get("admission_mode"):
                 model_for_hash = kwargs.get("model") or trainer.model
                 value = trainable_lora_sha256(model_for_hash)
@@ -361,6 +370,10 @@ def build_grpo_trainer(*, model, tokenizer, dataset, config, env_factory, use_cp
                 metrics["gpu_peak_allocated_bytes"] = torch.cuda.max_memory_allocated()
                 metrics["gpu_peak_reserved_bytes"] = torch.cuda.max_memory_reserved()
                 metrics["peak_vram_bytes"] = metrics["gpu_peak_allocated_bytes"]
+            if args.device.type == "npu":
+                import torch
+                metrics["npu_peak_allocated_bytes"] = torch.npu.max_memory_allocated()
+                metrics["npu_peak_reserved_bytes"] = torch.npu.max_memory_reserved()
             append_metrics(output / "metrics.jsonl", metrics)
             if config.get("admission_mode"):
                 model_for_hash = kwargs.get("model") or trainer.model
@@ -379,6 +392,16 @@ def build_grpo_trainer(*, model, tokenizer, dataset, config, env_factory, use_cp
     scheduler_horizon = spec.scheduler_horizon or spec.max_steps
 
     class Trainer(TrainerBase):
+        def _load_rng_state(self, checkpoint):
+            if ascend.selected() and checkpoint and ascend.restore_rng(self, checkpoint):
+                return
+            return super()._load_rng_state(checkpoint)
+
+        def _load_optimizer_and_scheduler(self, checkpoint):
+            super()._load_optimizer_and_scheduler(checkpoint)
+            if ascend.selected() and checkpoint:
+                ascend.verify_loaded(self, checkpoint)
+
         def create_scheduler(self, num_training_steps, optimizer=None):
             # Admission stops at 1/2 updates but follows formal 200-step LR.
             return super().create_scheduler(scheduler_horizon, optimizer=optimizer)
@@ -387,6 +410,10 @@ def build_grpo_trainer(*, model, tokenizer, dataset, config, env_factory, use_cp
                       reward_funcs=rollout_reward, rollout_func=rollout, peft_config=peft,
                       callbacks=[MetricsCallback()])
     trainer.shop_scenario = config["scenario"]
+    if ascend.chunked_mode():
+        if not spec.use_liger_kernel:
+            raise ValueError("分块路径要求正式 Liger 配置")
+        ascend.attach_chunked_loss(trainer)
     if trainer.accelerator.num_processes != 1:
         raise ValueError("Round C correctness path requires one process/GPU")
     return trainer

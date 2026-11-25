@@ -210,14 +210,14 @@ def main(argv=None) -> int:
     print(json.dumps({"event": "environment_health", "health": health}), flush=True)
     import torch
     from transformers import set_seed
-    if not torch.cuda.is_available() or torch.cuda.device_count() != 1:
-        raise ValueError("formal evaluator requires one visible CUDA GPU; no CPU fallback")
+    from training import ascend
+    target = ascend.device(torch)
     root = prepare_eval_run(config, inputs, resume=resume)
     set_seed(config["seed"])
     print(json.dumps({"event": "model_loading", "path": config["model_path"], "run": str(root)}), flush=True)
     policy = QwenPolicy(config["model_path"], tokenizer_path=config["tokenizer_path"] or config["model_path"],
                        adapter_path=config["adapter_path"], generation=GenerationConfig(**config["generation"]),
-                       device_map={"": 0})
+                       device_map={"": target if ascend.selected() else 0})
     if config.get("few_shot_k"):
         demos = few_shot_demonstrations(config, task_ids)
         if [d["task_id"] for d in demos] != inputs["few_shot_task_ids"]:

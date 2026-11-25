@@ -64,6 +64,29 @@ def _without_save_steps(identity: Mapping[str, Any]) -> dict[str, Any]:
     return result
 
 
+def ascend_relocated_identity(old, new):
+    """仅处理已验 hash 的 Direct run 本地路径。双方 config digest 均须独立成立。"""
+    from training import ascend
+    if not ascend.selected() or old["config"].get("init") != "base":
+        return old
+    if old["config"].get("mode") != "grpo" or old["config"].get("tokenizer_path") is not None:
+        return old
+    for identity in (old, new):
+        if identity["inputs"]["config_sha256"] != json_hash(identity["config"]):
+            raise ValueError("配置哈希无效")
+        if not all(identity["inputs"].get(k) for k in (
+                "train_task_manifest_sha256", "task_schedule_sha256", "model_config_sha256",
+                "model_index_sha256", "tokenizer_config_sha256")):
+            raise ValueError("路径迁移缺少输入指纹")
+    result = deepcopy(old)
+    for k in ("model_path", "output_dir", "train_task_manifest"):
+        result["config"][k] = new["config"][k]
+    for k in ("model_path", "tokenizer_path"):
+        result["inputs"][k] = new["inputs"][k]
+    result["inputs"]["config_sha256"] = json_hash(result["config"])
+    return result
+
+
 def prepare_run(
     output_dir: str | Path, *, config: Mapping[str, Any], inputs: Mapping[str, Any],
     resume_from_checkpoint: str | Path | None = None,
@@ -75,12 +98,17 @@ def prepare_run(
     manifest_path = root / "run_manifest.json"
     checkpoint = Path(resume_from_checkpoint).resolve() if resume_from_checkpoint else None
     save_steps_changed = None
+    path_changes = {}
     if checkpoint:
         if not checkpoint.is_dir() or checkpoint.parent != root / "checkpoints":
             raise ValueError("resume checkpoint must belong to this run's checkpoints directory")
         if not (checkpoint / "trainer_state.json").is_file():
             raise ValueError("resume requires an HF training checkpoint, not the final adapter export")
         previous = json.loads(manifest_path.read_text())
+        original = previous["identity"]
+        previous["identity"] = ascend_relocated_identity(original, identity)
+        path_changes = {k: [v, previous["identity"]["config"][k]] for k, v in original["config"].items()
+                        if v != previous["identity"]["config"][k]}
         if previous["identity"] != identity and _without_save_steps(previous["identity"]) == _without_save_steps(identity):
             # 只改 GRPO checkpoint 保存间隔：不影响训练数值，允许续跑并在 resume 事件里记录（T-014）
             save_steps_changed = [previous["identity"]["config"]["grpo"].get("save_steps"),
@@ -123,6 +151,8 @@ def prepare_run(
                   "resume_from_checkpoint": str(checkpoint) if checkpoint else None}
     if save_steps_changed:
         invocation["save_steps_changed"] = save_steps_changed
+    if path_changes:
+        invocation["path_changes"] = path_changes
     if not checkpoint:
         manifest = {"identity": identity, **invocation,
                     "upstream_reference_commit": config.get("upstream_reference_commit"),

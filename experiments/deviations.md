@@ -113,3 +113,13 @@ SFT-25 / SFT-50 用 `make_sft_subsets.py`（seed 1，按类目分层嵌套）生
 与 E1 的差别：训练在 sulab RTX 4090 D 48 GB（E1 在 AutoDL RTX PRO 6000 96 GB），沿用 E1 的 32K GPU 准入报告，
 没有在 4090 D 上另做准入；`PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True`（只影响显存分配）。
 固定 128 题评测在 sulab 上跑（E0 / E1 的固定 128 题评测在 AutoDL），比较时需注明硬件不同。
+
+# T-014 Direct GRPO Ascend 迁移与停止节点（2026-11-28）
+
+Direct 的第 45–50 次 updates 在 Ascend 910B4 上完成，软件为 Python 3.12、torch 2.7.1+cpu、torch_npu 2.7.1.post2、CANN 8.5.2。原生 CUDA/Liger-Triton 组合没有机械迁移；实际路径为 Transformers 原生 Qwen3、SDPA、`liger-eager` 分块损失，以及 saved_tensors_hooks 将长序列 checkpoint 隐状态按原 dtype 卸载到主存。NPU allocator 使用 `expandable_segments:True`。这些后端、随机流和 kernel 差异不保证与 CUDA 逐 bit 一致。
+
+从 NVIDIA checkpoint-44 恢复时逐项核对 288 个 AdamW 参数状态、LoRA、scheduler 和 LR。首次 NPU rollout 按既定迁移规则重新初始化 NPU RNG（seed=45），后续 NPU checkpoint 使用设备 RNG 状态；任务 schedule 和 global_step 保持连续。首次 Ascend 尝试曾完成第 45 步计算但未保存，随后 TRAIN Java 服务崩溃；正式进度按完整 checkpoint 计数，因此第 45 步从 checkpoint-44 重算。追加式 metrics 保留历史重复 rollout 和 resume 记录，不删除。
+
+学生授权 Ascend 阶段仅把 `save_steps` 调为 1；G/K、context、reward、LR、算法和采样预算未变。最终 full-test 继续使用原 evaluator、manifest、逐题 seed 和生成合同，但实际推理后端为 Ascend Transformers，跨设备数值差异不隐藏。
+
+2026-11-28 23:45 按学生计划在 506/1343 的完整前缀处停止评测。唯一 error 是人工 `KeyboardInterrupt`，`infrastructure_errors=0`；summary 保持 `complete=false`，506 题指标不得作为最终 full-test 结果。下一题为 manifest_index=506、episode_seed=507、task_id=941032515498。最终远端快照及训练资产已取回本机并校验，之后不再使用该 Ascend 实例。

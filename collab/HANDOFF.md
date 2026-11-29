@@ -374,3 +374,26 @@
 - **Git**：`experiments/results/t014_grpo_fulltest/`（README：状态、结果、训练趋势、附件、续跑方法；`report.md/json`；`error_analysis/`），`experiments/archive/` 新增 9 个归档单元与 `environment-t014-grpo.json`、`environment-fulltest-b.json`。
 - **Release** `t014-grpo-fulltest-handoff-v1`（经 jensen 上传）：两条 GRPO 训练目录（含 checkpoint 与优化器状态，1.8 GB + 1.4 GB）、5 个评测目录、队列/看守脚本与日志、服务日志；附件在 jensen 上 `sha256sum -c` 全部 OK，上传后 10 个附件大小与源文件一致；本机从附件重新生成报告与错误分析逐字节一致（`summary.json` 仅输入路径不同）。`--verify`：冻结合同未改、记录只追加、无产物与密钥，本机缺 pytest 未跑测试（本次无代码改动）。
 - **续跑**：有卡后在 sulab 重新启动 `run_fulltest_queue.sh` 即按 `fulltest_jobs.tsv` 自动 `--resume`；Direct 训练需人工用看守脚本中的命令加 `--resume-from-checkpoint checkpoint-42 --save-steps 2` 续跑。剩余单卡工作量约：SFT-50 7 小时，SFT-25 20 小时，Direct 训练 14 小时 + 其完整测试集 35 小时。
+
+### 2026-11-28 · Qoder → 学生 · T-014 Direct GRPO Ascend 续训完成，506/1343 部分评测归档
+
+- **Implemented**：从完整 checkpoint-44 恢复同一个 Direct run，在 Ascend 完成第 45–50 次 updates；每步保存完整 checkpoint，导出 final adapter 和 checkpoint-50。正式 full-test 多次按完整前缀恢复，最终按学生安排在 2026-11-28 23:45 停止于 506/1343，`complete=false`；集中取回并校验全部最新产物，README 与任务状态已更新。
+- **Reused**：原 optimizer/scheduler/trainer/RNG/task schedule resume contract；正式 TEST manifest、逐题 seed、evaluator、strict reward 与生成配置。Ascend 实际计算路径为 `liger-eager + SDPA` 和主存 saved-tensor offload，没有恢复旧 CUDA 配置或改变训练/评测预算。
+- **Files changed**：README.md、collab/PLAN.md、collab/HANDOFF.md、experiments/deviations.md。另保留 `ascend/direct-grpo-44`（`dd1d8f38dd6bcfcefb5a5355ded24af5fb5362b2`）代码分支；未把权重、checkpoint 或逐题运行数据放进 Git。
+- **Validation**：`python3 tools/handoff.py --verify --python python3.14` 真实输出：
+
+```text
+测试：通过 315，失败 27（其中基线上同样失败 27，多为本机缺依赖或缺本地 data/），跳过 23；相对 HEAD 的回归 0
+冻结合同：未改动
+实验记录：只追加，通过
+数据/权重产物：未混入
+密钥：未发现
+代码增量：非测试 Python 净增 0 行，新增宽泛 except 0 处
+验证：通过
+```
+
+  训练 checkpoint-50、final adapter 和 metrics 已先完成逐文件 SHA-256 校验。最终远端快照另有 50 个文件、24,488,654 字节，全部与远端 SHA-256 一致。506 个 episode 的 task_id、manifest_index 0…505 和 episode_seed 1…506 均与 TEST manifest 一致；`infrastructure_errors=0`，唯一 error 是人工停止产生的 `KeyboardInterrupt`。
+- **Artifacts**：本机 `/Users/zzy/Desktop/Coding/shop-rl/direct-grpo-ascend-20261126/`；最终远端快照 `remote-final-20261128-2345/`，恢复说明 `HANDOFF.json`。压缩归档 `direct-grpo-ascend-remote-final-20261128-2345.tar.gz` 的 SHA-256 为 `42345dfa3a70a914df9e6025c689f823227880379336353dfed4d8d89071e739`。
+- **Open decisions**：剩余 837 题在本机还是其他服务器续评，由学生决定。506 题部分 Rsucc=0.11067193675889328，不是最终 Direct full-test 指标，不做正式模型优劣结论。
+- **Deviation from DESIGN.md**：Ascend 后端、RNG、SDPA、主存 offload 和停止节点见 `experiments/deviations.md` 末节；未改变 G/K、reward、LR、context、采样预算或 evaluator。
+- **Next command**：在选定环境完成合法路径映射后，沿用同一 `fulltest` 目录和正式入口 `--resume`，从 manifest_index=506、episode_seed=507、task_id=941032515498 续评；不要重跑前 506 个有效 episode，也不要重新训练 Direct。

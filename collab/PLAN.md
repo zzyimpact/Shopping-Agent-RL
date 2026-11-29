@@ -22,7 +22,7 @@
 | T-011 | Mac MPS 短、中、长轨迹测速及 2686 次评测耗时推算 | Review | Codex → 学生 | 18 条实测＋32K容量探针；中心约5天，排期约一周；见 docs/MAC_EVAL_BENCHMARK.md，SFT长尾为敏感性情景 |
 | T-012 | GRPO 显存：Liger 融合损失（不生成整段 logits） | Done | Claude → 学生 | 提交里写作 T-011（与 Mac 测速撞号）；已合入 main；正式配置已打开（学生 2026-11-20 决定），见 deviations.md |
 | T-013 | 实验交接归档（小文件进 Git，原始文件作 Release 附件，超大文件列清单） | In progress | Claude → 学生 | `scripts/archive_runs.py` 已在少样本运行上试通；E0/E1 完整测试集已归档（Release `t004-full-test-v1`，报告 `experiments/results/t004_full_test/`）；SFT 数据量消融、GRPO 中途评测及 E0/少样本/E1 固定 128 题已归档（Release `t005-t014-fixed128-v1`，报告 `experiments/results/t005_t014_fixed128/`）；27B 参考（`t010-27b-reference-v1`）与准入/诊断/早期评测记录（`records-admission-early-evals-v1`）已归档；11-25 他人需用卡停机，GRPO 两条训练（含全部 checkpoint）与方案 B 完整测试集（含未完成部分）已归档（`t014-grpo-fulltest-handoff-v1`，`experiments/results/t014_grpo_fulltest/`） |
-| T-014 | 项目级 GRPO：G8/K8/50，两条路线 | Backlog | 学生定协议 → 老师定资源 → Claude执行 | 协议已定，GPU授权PENDING；不得按空闲卡自动启动或排队。见 T014_GRPO_G8K8_U50_HANDOFF.md；最终模型完整测试集由 `scripts/sulab/run_fulltest_queue.sh` 在训练结束、卡空出后自动开始（学生 2026-11-23 拍板）；11-25 16:21 他人需用卡停机：SFT-init 完成（最终模型完整测试集 r_succ 0.282，E1 0.271，Δ 不显著），Direct 停在 checkpoint-42（42/50），续跑方法见 `experiments/results/t014_grpo_fulltest/README.md` |
+| T-014 | 项目级 GRPO：G8/K8/50，两条路线 | Review | 学生定协议 → Claude/Qoder 执行 → 学生复核 | 两条训练路线均已完成 50/50 updates；SFT-init 正式 full-test 已完成（Rsucc 0.282）。Direct 于 2026-11-26 从 checkpoint-44 恢复至 Ascend，11-27 完成 final adapter 与 checkpoint-50；正式 full-test 当前为 506/1343 的连续有效前缀，`complete=false`，11-28 23:45 按学生安排停止并取回，后续从 manifest_index=506、episode_seed=507 续评。详见本文件 2026-11-28 交接节与 HANDOFF |
 | T-015 | 复核 PR #1（评测分片、合并脚本、sulab 脚本入库、27B 诊断配置） | Done | Claude → Codex | 分支 `feat/eval-start-index-T004`；Codex 无 GitHub 账号，结论写 NOTES-codex 并在 PR 留言（学生转贴）；重点：续跑身份、合并校验、`run_queue.sh` 等卡判断；2026-11-21 Codex 已复核，请求修改（2 P1 / 2 P2），见 NOTES-codex；Claude 已修复四项；2026-11-21 Codex 再复核 da515f0 通过，0 回归，待学生确认合并（见 HANDOFF 末条） |
 
 ## 任务合同
@@ -152,3 +152,12 @@ Acceptance: 配置解析为G8/K8/U50/m1/accum64、两init分开，原formal不�
 - 2026-11-22 · T-014 TRAIN 服务若崩溃，自动重启服务并从最近的 checkpoint 续跑，每路线最多 3 次；非服务故障不续跑（老师决定，选项 1）。27B 诊断等评测卡空出后再跑（老师决定）。
 - 2026-11-22 · T-014 两条路线在 checkpoint-10 存完后改为每 2 步保存一次（学生要求）；只改保存间隔，不改训练数值。续跑时的身份校验只放宽 `grpo.save_steps` 这一项。
 - 2026-11-23 · T-005 数据量消融在 sulab 两张评测卡上训练（学生拍板，改变 2026-11-18“训练留在 AutoDL”的安排）；SFT 冻结门禁新增子集通道（`--ack-frozen T-005`）：子集须由 `make_sft_subsets.py` 从冻结全量清单生成，沿用全量 GPU 准入报告，超参数与 E1 相同，更新步数按子集数量（84 / 168）。
+
+## 2026-11-28 · T-014 Direct GRPO Ascend 续训与部分 full-test 交接
+
+- Direct 同一个 run 已完成 50/50 updates。第 45–50 步在 Ascend 910B4 从完整 checkpoint-44 恢复，使用 `liger-eager + SDPA`、主存 saved-tensor offload 和既定跨设备 RNG 处理；没有重算第 43–44 步，也没有从 adapter warm start。
+- 学生明确授权此阶段 `save_steps=1`；checkpoint-45…50 都包含 adapter、optimizer、scheduler、trainer、RNG 和任务进度。六步实测约 12 小时 07 分。final adapter 与 checkpoint-50 已在本机逐文件校验。
+- 正式评测沿用原 1343 题 manifest 和生成合同。多次实例重启均按完整前缀 `--resume`，没有把未完成题计为模型失败。2026-11-28 23:45 按学生决定停止时共有 506/1343，`complete=false`；唯一 error 为人工 `KeyboardInterrupt`，`infrastructure_errors=0`。
+- 部分指标仅用于进度监控：Rsucc 0.11067193675889328，不得写成最终 Direct full-test 结果。下一题为 manifest_index=506、episode_seed=507、task_id=941032515498，剩余 837 题。
+- 最终远端快照共 50 个文件、24,488,654 字节，与远端 SHA-256 全部一致；本机交接根目录 `/Users/zzy/Desktop/Coding/shop-rl/direct-grpo-ascend-20261126/`，包含压缩归档及 `HANDOFF.json`。训练和已评数据均已取回，Ascend 可安全关闭。
+- 本轮 Git 仅更新 README、协作与偏差记录，并保留 `ascend/direct-grpo-44` 代码分支；不把权重、checkpoint 或逐题运行数据提交到仓库。

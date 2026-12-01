@@ -1,0 +1,979 @@
+{
+  "denominators": {
+    "frozen": 2659,
+    "accepted": 2673,
+    "genuine_failures": 1378,
+    "terminal_unsuccessful": 1261,
+    "all_attempts": 5997
+  },
+  "status_counts": {
+    "provider_config_error": 344,
+    "infrastructure_interrupted": 1381,
+    "accepted": 2673,
+    "invalid_action": 43,
+    "terminal_unsuccessful": 1261,
+    "max_steps": 24,
+    "malformed_action": 43,
+    "environment_fatal_error": 221,
+    "hygiene_reject": 7
+  },
+  "frozen": {
+    "n": 2659,
+    "steps": {
+      "n": 2659,
+      "mean": 4.727,
+      "min": 4,
+      "p25": 4.0,
+      "p50": 4.0,
+      "p75": 5.0,
+      "p90": 6.0,
+      "p99": 14.0,
+      "max": 30
+    },
+    "n_search": {
+      "n": 2659,
+      "mean": 1.087,
+      "min": 0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 1.0,
+      "p99": 3.0,
+      "max": 11
+    },
+    "n_distinct_products": {
+      "n": 2659,
+      "mean": 1.035,
+      "min": 0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 1.0,
+      "p99": 2.0,
+      "max": 6
+    },
+    "n_back_to_search": {
+      "n": 2659,
+      "mean": 0.089,
+      "min": 0,
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.0,
+      "p90": 0.0,
+      "p99": 2.0,
+      "max": 10
+    },
+    "n_detail_views": {
+      "n": 2659,
+      "mean": 0.078,
+      "min": 0,
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.0,
+      "p90": 0.0,
+      "p99": 2.0,
+      "max": 6
+    },
+    "n_option_clicks": {
+      "n": 2659,
+      "mean": 1.278,
+      "min": 1,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 2.0,
+      "p99": 3.0,
+      "max": 19
+    },
+    "ctx_chars": {
+      "n": 2659,
+      "mean": 6738.647,
+      "min": 5129,
+      "p25": 5578.0,
+      "p50": 6037.0,
+      "p75": 6803.5,
+      "p90": 8296.2,
+      "p99": 18865.0,
+      "max": 40984
+    },
+    "out_chars": {
+      "n": 2659,
+      "mean": 538.756,
+      "min": 298,
+      "p25": 435.5,
+      "p50": 482.0,
+      "p75": 551.0,
+      "p90": 684.0,
+      "p99": 1610.88,
+      "max": 3898
+    },
+    "teacher_input_tokens": {
+      "n": 2659,
+      "mean": 35231.287,
+      "min": 8432,
+      "p25": 13546.5,
+      "p50": 23239.0,
+      "p75": 54705.0,
+      "p90": 62379.8,
+      "p99": 189478.02,
+      "max": 606027
+    },
+    "teacher_output_tokens": {
+      "n": 2659,
+      "mean": 1549.194,
+      "min": 187,
+      "p25": 550.0,
+      "p50": 774.0,
+      "p75": 1801.0,
+      "p90": 3494.2,
+      "p99": 10125.66,
+      "max": 28385
+    },
+    "share_with_invalid_step": 0.0,
+    "share_with_next_page": 0.0226,
+    "share_single_search": 0.9451,
+    "share_first_product_click_is_goal": 0.9752,
+    "target_rank_first_page": {
+      "1": 1703,
+      "2": 285,
+      "3": 124,
+      "4": 93,
+      "0": 85,
+      "5": 65,
+      "6": 42,
+      "8": 37,
+      "7": 36,
+      "10": 29,
+      "9": 25,
+      "12": 23
+    },
+    "share_first_query_uses_persona_kw": 0.0711,
+    "share_persona_kw_in_goal_name": 0.0508,
+    "teacher_model": {
+      "gpt-5.6-sol|high": 1739,
+      "grok-4.6|high": 647,
+      "gpt-6-sol|high": 2,
+      "gpt-6-astra|medium": 271
+    }
+  },
+  "genuine_failures": {
+    "n": 1378,
+    "steps": {
+      "n": 1378,
+      "mean": 6.284,
+      "min": 0,
+      "p25": 4.0,
+      "p50": 4.0,
+      "p75": 6.0,
+      "p90": 11.0,
+      "p99": 30.0,
+      "max": 30
+    },
+    "n_search": {
+      "n": 1378,
+      "mean": 1.337,
+      "min": 0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 2.0,
+      "p99": 7.0,
+      "max": 10
+    },
+    "n_distinct_products": {
+      "n": 1378,
+      "mean": 1.279,
+      "min": 0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 2.0,
+      "p99": 7.0,
+      "max": 11
+    },
+    "n_back_to_search": {
+      "n": 1378,
+      "mean": 0.353,
+      "min": 0,
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.0,
+      "p90": 1.0,
+      "p99": 6.0,
+      "max": 10
+    },
+    "n_detail_views": {
+      "n": 1378,
+      "mean": 0.179,
+      "min": 0,
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.0,
+      "p90": 1.0,
+      "p99": 3.0,
+      "max": 8
+    },
+    "n_option_clicks": {
+      "n": 1378,
+      "mean": 1.617,
+      "min": 0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 2.0,
+      "p90": 3.0,
+      "p99": 8.0,
+      "max": 16
+    },
+    "ctx_chars": {
+      "n": 1378,
+      "mean": 8809.563,
+      "min": 1586,
+      "p25": 5858.75,
+      "p50": 6619.5,
+      "p75": 8712.75,
+      "p90": 13618.2,
+      "p99": 38689.76,
+      "max": 55380
+    },
+    "out_chars": {
+      "n": 1378,
+      "mean": 734.933,
+      "min": 11,
+      "p25": 457.0,
+      "p50": 532.0,
+      "p75": 754.75,
+      "p90": 1249.7,
+      "p99": 3379.92,
+      "max": 4116
+    },
+    "teacher_input_tokens": {
+      "n": 1378,
+      "mean": 53303.349,
+      "min": 0,
+      "p25": 13845.75,
+      "p50": 23571.5,
+      "p75": 56342.5,
+      "p90": 104991.3,
+      "p99": 511788.13,
+      "max": 813805
+    },
+    "teacher_output_tokens": {
+      "n": 1378,
+      "mean": 1927.942,
+      "min": 0,
+      "p25": 690.0,
+      "p50": 970.0,
+      "p75": 1826.0,
+      "p90": 4645.4,
+      "p99": 14665.45,
+      "max": 23900
+    },
+    "share_with_invalid_step": 0.0312,
+    "share_with_next_page": 0.0762,
+    "share_single_search": 0.8062,
+    "share_first_product_click_is_goal": 0.418,
+    "target_rank_first_page": {
+      "1": 567,
+      "0": 311,
+      "2": 130,
+      "3": 78,
+      "4": 50,
+      "5": 37,
+      "8": 24,
+      "6": 23,
+      "9": 22,
+      "7": 18,
+      "15": 13,
+      "17": 13
+    },
+    "share_first_query_uses_persona_kw": 0.0486,
+    "share_persona_kw_in_goal_name": 0.0377,
+    "teacher_model": {
+      "gpt-5.6-sol|high": 1011,
+      "grok-4.6|high": 146,
+      "gpt-6-sol|high": 7,
+      "gpt-6-astra|medium": 214
+    }
+  },
+  "terminal_unsuccessful": {
+    "n": 1261,
+    "steps": {
+      "n": 1261,
+      "mean": 5.967,
+      "min": 4,
+      "p25": 4.0,
+      "p50": 4.0,
+      "p75": 6.0,
+      "p90": 10.0,
+      "p99": 23.0,
+      "max": 30
+    },
+    "n_search": {
+      "n": 1261,
+      "mean": 1.255,
+      "min": 0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 2.0,
+      "p99": 4.0,
+      "max": 9
+    },
+    "n_distinct_products": {
+      "n": 1261,
+      "mean": 1.22,
+      "min": 0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 2.0,
+      "p99": 4.0,
+      "max": 9
+    },
+    "n_back_to_search": {
+      "n": 1261,
+      "mean": 0.259,
+      "min": 0,
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.0,
+      "p90": 1.0,
+      "p99": 3.0,
+      "max": 8
+    },
+    "n_detail_views": {
+      "n": 1261,
+      "mean": 0.158,
+      "min": 0,
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.0,
+      "p90": 1.0,
+      "p99": 3.0,
+      "max": 8
+    },
+    "n_option_clicks": {
+      "n": 1261,
+      "mean": 1.619,
+      "min": 1,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 2.0,
+      "p90": 3.0,
+      "p99": 7.0,
+      "max": 16
+    },
+    "ctx_chars": {
+      "n": 1261,
+      "mean": 8363.865,
+      "min": 5291,
+      "p25": 5880.0,
+      "p50": 6610.0,
+      "p75": 8597.0,
+      "p90": 12979.0,
+      "p99": 31788.0,
+      "max": 43438
+    },
+    "out_chars": {
+      "n": 1261,
+      "mean": 694.217,
+      "min": 297,
+      "p25": 459.0,
+      "p50": 530.0,
+      "p75": 720.0,
+      "p90": 1168.0,
+      "p99": 2626.8,
+      "max": 3642
+    },
+    "teacher_input_tokens": {
+      "n": 1261,
+      "mean": 46185.939,
+      "min": 8803,
+      "p25": 13924.0,
+      "p50": 23567.0,
+      "p75": 55893.0,
+      "p90": 89410.0,
+      "p99": 327529.4,
+      "max": 751134
+    },
+    "teacher_output_tokens": {
+      "n": 1261,
+      "mean": 1872.191,
+      "min": 319,
+      "p25": 693.0,
+      "p50": 967.0,
+      "p75": 1709.0,
+      "p90": 4152.0,
+      "p99": 15027.6,
+      "max": 23900
+    },
+    "share_with_invalid_step": 0.0,
+    "share_with_next_page": 0.0603,
+    "share_single_search": 0.8232,
+    "share_first_product_click_is_goal": 0.3989,
+    "target_rank_first_page": {
+      "1": 506,
+      "0": 298,
+      "2": 119,
+      "3": 70,
+      "4": 45,
+      "5": 36,
+      "8": 23,
+      "6": 23,
+      "9": 20,
+      "7": 18,
+      "15": 13,
+      "14": 12
+    },
+    "share_first_query_uses_persona_kw": 0.0531,
+    "share_persona_kw_in_goal_name": 0.0412,
+    "teacher_model": {
+      "gpt-5.6-sol|high": 928,
+      "grok-4.6|high": 141,
+      "gpt-6-sol|high": 7,
+      "gpt-6-astra|medium": 185
+    }
+  },
+  "frozen_steps_hist": {
+    "4": 1883,
+    "5": 460,
+    "6": 135,
+    "7": 40,
+    "8": 42,
+    "9": 23,
+    "10": 22,
+    "11": 10,
+    "12": 6,
+    "13": 7,
+    "14": 6,
+    "15": 2,
+    "16": 1,
+    "17": 4,
+    "18": 3,
+    "19": 2,
+    "20": 3,
+    "21": 1,
+    "22": 1,
+    "23": 1,
+    "24": 1,
+    "27": 2,
+    "28": 1,
+    "30": 3
+  },
+  "frozen_action_type_totals": {
+    "search": 2891,
+    "product_click": 2770,
+    "option_click": 3399,
+    "detail_views": 208,
+    "back_to_search": 237,
+    "next_page": 183,
+    "prev": 196,
+    "buy_now": 2659,
+    "unparsed": 27
+  },
+  "frozen_invalid_step_total": 0,
+  "frozen_with_invalid_step_recovered": 0,
+  "frozen_token_stats_from_manifest": {
+    "total_tokens": {
+      "min": 3084,
+      "p50": 3790.0,
+      "p75": 4343.0,
+      "p90": 5490.200000000001,
+      "p95": 6880.5,
+      "p99": 13453.280000000028,
+      "max": 29741,
+      "mean": 4315.561489281685
+    },
+    "supervised_tokens": {
+      "min": 184,
+      "p50": 312.0,
+      "p75": 359.5,
+      "p90": 440.0,
+      "p95": 569.0,
+      "p99": 985.6800000000003,
+      "max": 2496,
+      "mean": 346.76645355396766
+    },
+    "threshold_counts": {
+      "8192": 74,
+      "16384": 16,
+      "24576": 4,
+      "32768": 0
+    },
+    "longest": [
+      {
+        "accepted_id": "b5a98c22ba2448e1917e8a391fd695c3",
+        "task_id": "855105325191",
+        "teacher_model": "gpt-5.6-sol",
+        "total_tokens": 29741,
+        "supervised_tokens": 2496,
+        "action_steps": 30,
+        "rendered_chars": 42845
+      },
+      {
+        "accepted_id": "a13d3e92e799467a97534c30a1d0097c",
+        "task_id": "693432980616",
+        "teacher_model": "gpt-5.6-sol",
+        "total_tokens": 29193,
+        "supervised_tokens": 1890,
+        "action_steps": 30,
+        "rendered_chars": 41417
+      },
+      {
+        "accepted_id": "5aafc52304a14aa99947a2f3e0fda842",
+        "task_id": "825512421597",
+        "teacher_model": "gpt-6-astra",
+        "total_tokens": 25985,
+        "supervised_tokens": 1701,
+        "action_steps": 30,
+        "rendered_chars": 39028
+      },
+      {
+        "accepted_id": "5eb07cb5283d4be4a4b86d6bffe69ebd",
+        "task_id": "850918505541",
+        "teacher_model": "gpt-5.6-sol",
+        "total_tokens": 25255,
+        "supervised_tokens": 1819,
+        "action_steps": 28,
+        "rendered_chars": 38582
+      },
+      {
+        "accepted_id": "82876c4db7de41b8b82b0f9025054525",
+        "task_id": "892855843943",
+        "teacher_model": "gpt-5.6-sol",
+        "total_tokens": 24221,
+        "supervised_tokens": 1796,
+        "action_steps": 23,
+        "rendered_chars": 35838
+      },
+      {
+        "accepted_id": "e6765a9054fd4cf09373a031f7582ec7",
+        "task_id": "798232642355",
+        "teacher_model": "gpt-5.6-sol",
+        "total_tokens": 23226,
+        "supervised_tokens": 1843,
+        "action_steps": 22,
+        "rendered_chars": 33622
+      },
+      {
+        "accepted_id": "2b187514b949457b930b933ac7429304",
+        "task_id": "917708559237",
+        "teacher_model": "gpt-5.6-sol",
+        "total_tokens": 20802,
+        "supervised_tokens": 860,
+        "action_steps": 17,
+        "rendered_chars": 29277
+      },
+      {
+        "accepted_id": "c29a8b71aeb14f85a1328b7dc561ebf0",
+        "task_id": "921274846431",
+        "teacher_model": "gpt-5.6-sol",
+        "total_tokens": 20606,
+        "supervised_tokens": 1414,
+        "action_steps": 19,
+        "rendered_chars": 30122
+      },
+      {
+        "accepted_id": "6731865dcec1416091e69a17a2350dd3",
+        "task_id": "871036220870",
+        "teacher_model": "gpt-5.6-sol",
+        "total_tokens": 20381,
+        "supervised_tokens": 953,
+        "action_steps": 18,
+        "rendered_chars": 29156
+      },
+      {
+        "accepted_id": "4a926b19e4e74c86b59dbd0aa8ddb1b4",
+        "task_id": "874500609645",
+        "teacher_model": "gpt-5.6-sol",
+        "total_tokens": 19745,
+        "supervised_tokens": 1836,
+        "action_steps": 21,
+        "rendered_chars": 29163
+      },
+      {
+        "accepted_id": "0db9a296ed004e61befb208158e2f1a7",
+        "task_id": "856440247265",
+        "teacher_model": "gpt-5.6-sol",
+        "total_tokens": 19616,
+        "supervised_tokens": 1120,
+        "action_steps": 19,
+        "rendered_chars": 28516
+      },
+      {
+        "accepted_id": "8c6a39e62f5a4f1e8f7acaf79296c091",
+        "task_id": "860802470823",
+        "teacher_model": "grok-4.6",
+        "total_tokens": 18408,
+        "supervised_tokens": 1281,
+        "action_steps": 17,
+        "rendered_chars": 26065
+      },
+      {
+        "accepted_id": "0d58a6212c514323b3b6dba3936bb53a",
+        "task_id": "907327530073",
+        "teacher_model": "gpt-5.6-sol",
+        "total_tokens": 17801,
+        "supervised_tokens": 994,
+        "action_steps": 18,
+        "rendered_chars": 26513
+      },
+      {
+        "accepted_id": "fb8fbcfeb4634f379acf470a0980d35e",
+        "task_id": "666594761770",
+        "teacher_model": "gpt-5.6-sol",
+        "total_tokens": 17668,
+        "supervised_tokens": 1560,
+        "action_steps": 27,
+        "rendered_chars": 27607
+      },
+      {
+        "accepted_id": "58afa4e041b647cbb45bf8445440e00d",
+        "task_id": "940170811892",
+        "teacher_model": "gpt-5.6-sol",
+        "total_tokens": 17015,
+        "supervised_tokens": 1109,
+        "action_steps": 20,
+        "rendered_chars": 25322
+      },
+      {
+        "accepted_id": "508c9cf4500f40ea8c97b316e5c883a7",
+        "task_id": "943555780048",
+        "teacher_model": "gpt-5.6-sol",
+        "total_tokens": 16906,
+        "supervised_tokens": 696,
+        "action_steps": 14,
+        "rendered_chars": 24396
+      },
+      {
+        "accepted_id": "a486aa30215646b2a1e8a285546e82a4",
+        "task_id": "844944976741",
+        "teacher_model": "grok-4.6",
+        "total_tokens": 16301,
+        "supervised_tokens": 1486,
+        "action_steps": 27,
+        "rendered_chars": 26500
+      },
+      {
+        "accepted_id": "76fe635132e646f18f80f6f189d8d04f",
+        "task_id": "898896501432",
+        "teacher_model": "gpt-5.6-sol",
+        "total_tokens": 16105,
+        "supervised_tokens": 949,
+        "action_steps": 16,
+        "rendered_chars": 23800
+      },
+      {
+        "accepted_id": "f93edec080644f7da52d701c5ad1c09f",
+        "task_id": "624039222690",
+        "teacher_model": "gpt-5.6-sol",
+        "total_tokens": 15836,
+        "supervised_tokens": 1176,
+        "action_steps": 17,
+        "rendered_chars": 23445
+      },
+      {
+        "accepted_id": "e8c748031f8645918bcedcd87935350c",
+        "task_id": "714158226241",
+        "teacher_model": "gpt-6-astra",
+        "total_tokens": 15628,
+        "supervised_tokens": 691,
+        "action_steps": 14,
+        "rendered_chars": 22965
+      }
+    ]
+  },
+  "frozen_domain": {
+    "美妆个护健康": 418,
+    "生产材料农用品": 394,
+    "家居家装": 393,
+    "服饰鞋包饰品": 383,
+    "休闲娱乐文教": 324,
+    "家用电器数码": 301,
+    "运动户外交通": 177,
+    "食品饮品": 166,
+    "母婴儿童": 103
+  },
+  "frozen_category_count": 196,
+  "frozen_category_top10": {
+    "电玩/配件/游戏/攻略›游戏手柄": 23,
+    "书籍/杂志/报纸›进口原版书(含港台)›原版其它": 23,
+    "服饰配件/皮带/帽子/围巾›制衣面料›毛线": 23,
+    "彩妆/香水/美妆工具›面部彩妆›隔离/妆前/素颜霜": 22,
+    "珠宝/钻石/翡翠›小众天然玉石›珊瑚": 22,
+    "居家布艺›窗帘门帘及配件›定制窗帘": 22,
+    "农用物资›农用/环境用卫生农药": 21,
+    "箱包皮具/热销女包/男包›女士包袋新›手拿包": 21,
+    "农用物资›农药›杀菌剂": 20,
+    "彩妆/香水/美妆工具›唇部彩妆›唇彩/唇蜜/唇釉/唇泥/唇霜": 20
+  },
+  "persona": {
+    "gender": {
+      "frozen": {
+        "女": 1372,
+        "男": 1280,
+        "未知": 7
+      },
+      "genuine_failures": {
+        "女": 673,
+        "男": 587,
+        "None": 117,
+        "未知": 1
+      }
+    },
+    "age_band": {
+      "frozen": {
+        "25-34": 833,
+        "35-44": 564,
+        "35+": 405,
+        "30-35": 237,
+        "28-35": 142,
+        "30-39": 120,
+        "45-54": 112,
+        "18-24": 94
+      },
+      "genuine_failures": {
+        "25-34": 392,
+        "35-44": 293,
+        "35+": 174,
+        "30-35": 138,
+        "": 117,
+        "18-24": 60,
+        "30-39": 57,
+        "28-35": 46
+      }
+    },
+    "member_level": {
+      "frozen": {
+        "黄金会员": 1969,
+        "铂金会员": 377,
+        "钻石会员": 173,
+        "普通会员": 140
+      },
+      "genuine_failures": {
+        "黄金会员": 928,
+        "铂金会员": 194,
+        "None": 117,
+        "普通会员": 84,
+        "钻石会员": 55
+      }
+    },
+    "spend_level": {
+      "frozen": {
+        "中": 2113,
+        "高": 456,
+        "低": 89,
+        "中高": 1
+      },
+      "genuine_failures": {
+        "中": 994,
+        "高": 214,
+        "None": 117,
+        "低": 53
+      }
+    },
+    "promo_sensitive": {
+      "frozen": {
+        "False": 2030,
+        "True": 429,
+        "None": 200
+      },
+      "genuine_failures": {
+        "False": 946,
+        "True": 228,
+        "None": 204
+      }
+    }
+  },
+  "termination": {
+    "genuine": {
+      "accepted|candidate_success": 2673,
+      "invalid_action|invalid_action": 43,
+      "terminal_unsuccessful|terminal_unsuccessful": 1261,
+      "max_steps|max_steps": 24,
+      "malformed_action|malformed_action": 43,
+      "hygiene_reject|hygiene_reject": 7
+    },
+    "infra": {
+      "provider_config_error|config": 344,
+      "infrastructure_interrupted|provider_protocol_error": 70,
+      "infrastructure_interrupted|infrastructure": 92,
+      "environment_fatal_error|infrastructure": 69,
+      "infrastructure_interrupted|global_stop": 1173,
+      "environment_fatal_error|environment": 152,
+      "infrastructure_interrupted|None": 46
+    }
+  },
+  "retry_value": {
+    "tasks_with_genuine_first_attempt": 3271,
+    "first_attempt_accepted": 2491,
+    "first_attempt_accept_rate": 0.7615,
+    "tasks_with_genuine_second_attempt": 780,
+    "second_attempt_accepted": 182,
+    "second_attempt_accept_rate": 0.2333,
+    "tasks_ever_accepted": 2673,
+    "frozen_from_second_attempt": 181,
+    "frozen_from_reserve": 205,
+    "primary_tasks_accepted": 2466,
+    "primary_tasks": 3000,
+    "reserve_tasks": 271,
+    "reserve_tasks_accepted": 207,
+    "reserve_exhausted_strata": 121,
+    "max_genuine_A_attempts_per_task": 2,
+    "tasks_with_>2_genuine_A_attempts": 0,
+    "pass_b_attempts": 6,
+    "pass_b_statuses": {
+      "infrastructure_interrupted": 6
+    },
+    "pass_c_attempts": 0,
+    "state_current_pass": "B",
+    "state_status": "stopped",
+    "scheduler_resumes": 131,
+    "distinct_git_commits_in_resumes": 6,
+    "target": 6000
+  },
+  "first_attempt_accept_by_domain": {
+    "美妆个护健康": {
+      "n": 500,
+      "accepted": 394,
+      "rate": 0.788
+    },
+    "家居家装": {
+      "n": 498,
+      "accepted": 369,
+      "rate": 0.741
+    },
+    "服饰鞋包饰品": {
+      "n": 476,
+      "accepted": 354,
+      "rate": 0.744
+    },
+    "生产材料农用品": {
+      "n": 471,
+      "accepted": 373,
+      "rate": 0.792
+    },
+    "休闲娱乐文教": {
+      "n": 411,
+      "accepted": 298,
+      "rate": 0.725
+    },
+    "家用电器数码": {
+      "n": 381,
+      "accepted": 283,
+      "rate": 0.743
+    },
+    "运动户外交通": {
+      "n": 210,
+      "accepted": 170,
+      "rate": 0.81
+    },
+    "食品饮品": {
+      "n": 198,
+      "accepted": 160,
+      "rate": 0.808
+    },
+    "母婴儿童": {
+      "n": 126,
+      "accepted": 90,
+      "rate": 0.714
+    }
+  },
+  "genuine_outcome_by_teacher": {
+    "gpt-5.6-sol|high|responses": {
+      "n": 1647,
+      "accepted": 994,
+      "rate": 0.604,
+      "statuses": {
+        "accepted": 994,
+        "invalid_action": 23,
+        "terminal_unsuccessful": 604,
+        "max_steps": 13,
+        "malformed_action": 13
+      }
+    },
+    "gpt-5.6-sol|high|chat_completions": {
+      "n": 1113,
+      "accepted": 755,
+      "rate": 0.678,
+      "statuses": {
+        "terminal_unsuccessful": 324,
+        "accepted": 755,
+        "malformed_action": 8,
+        "invalid_action": 18,
+        "max_steps": 8
+      }
+    },
+    "grok-4.6|high|responses": {
+      "n": 797,
+      "accepted": 651,
+      "rate": 0.817,
+      "statuses": {
+        "accepted": 651,
+        "terminal_unsuccessful": 141,
+        "malformed_action": 5
+      }
+    },
+    "gpt-6-sol|high|chat_completions": {
+      "n": 9,
+      "accepted": 2,
+      "rate": 0.222,
+      "statuses": {
+        "terminal_unsuccessful": 7,
+        "accepted": 2
+      }
+    },
+    "gpt-6-astra|medium|chat_completions": {
+      "n": 485,
+      "accepted": 271,
+      "rate": 0.559,
+      "statuses": {
+        "terminal_unsuccessful": 185,
+        "accepted": 271,
+        "max_steps": 3,
+        "hygiene_reject": 7,
+        "invalid_action": 2,
+        "malformed_action": 17
+      }
+    }
+  },
+  "returned_model_mismatch_attempts": 0,
+  "teacher_config_timeline": {
+    "gpt-5.6-sol|high|chat_completions": {
+      "first_started": "2026-09-09T03:55:08.125863+00:00",
+      "last_started": "2026-09-25T11:31:06.577987+00:00",
+      "attempts": 1576
+    },
+    "gpt-5.6-sol|high|responses": {
+      "first_started": "2026-09-09T04:51:38.986015+00:00",
+      "last_started": "2026-09-11T03:24:24.703544+00:00",
+      "attempts": 1840
+    },
+    "grok-4.6|high|responses": {
+      "first_started": "2026-09-11T03:32:46.588277+00:00",
+      "last_started": "2026-09-25T11:53:14.505029+00:00",
+      "attempts": 1989
+    },
+    "gpt-6-sol|high|chat_completions": {
+      "first_started": "2026-09-25T11:33:10.303766+00:00",
+      "last_started": "2026-09-27T16:12:58.723844+00:00",
+      "attempts": 79
+    },
+    "gpt-6-astra|median|chat_completions": {
+      "first_started": "2026-09-27T14:51:38.206841+00:00",
+      "last_started": "2026-09-27T14:51:38.259705+00:00",
+      "attempts": 6
+    },
+    "gpt-6-astra|medium|chat_completions": {
+      "first_started": "2026-09-27T14:52:47.971017+00:00",
+      "last_started": "2026-09-28T04:57:19.932678+00:00",
+      "attempts": 507
+    }
+  },
+  "frozen_visible_format": {
+    "assistant_turns": 12570,
+    "one_action_line": 12560,
+    "multi_action_lines": 10
+  },
+  "frozen_traj_with_noisy_action_text": 14
+}

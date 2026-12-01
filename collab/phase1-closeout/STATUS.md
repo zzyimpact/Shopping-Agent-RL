@@ -23,7 +23,7 @@
 | ID | Work package | Owner | Status | Evidence / next action |
 |---|---|---|---|---|
 | WP01 | 接收资产与剩余正式实验 | Claude（主） | IN_PROGRESS | 四段补评运行中，见 §3 |
-| WP02 | 工程与数据审计 | TBD | TODO | 待定位代码及原始数据 |
+| WP02 | 工程与数据审计 | Claude（主）+ 子 Agent | IN_PROGRESS | §2 Teacher 审计完成待复核：`experiments/results/phase1_final/teacher_audit/`（16 条 findings）；工程审计、训练与评测证据审计待做 |
 | WP03 | 实验分析与研究结论 | TBD | TODO | 依赖最终结果及审计证据 |
 | WP04 | Agent 诊断与 Phase II 建议 | TBD | TODO | 依赖轨迹与配对数据 |
 | WP05 | 报告、复现和完整资产交接 | TBD | TODO | 归档可随各阶段持续进行 |
@@ -53,6 +53,8 @@
 | 2026-12-01 19:35 | WP01 | sulab SSH 恢复（中断约 30 分钟，原因未知，未影响任何运行） | — | blocker 解除 |
 | 2026-12-01 19:45 | WP01 | 部署核对：adapter 首次 scp 被截断（20.6/30.7 MB，哈希不符），已删除并用 rsync 重传，11 文件 `sha256sum -c` 全 OK；code-direct 在 sulab 训练环境 `test_eval.py`+`test_merge_eval_shards.py` 21 passed / 1 skipped；`--dry-run --start-index 506` 的 config/inputs 与 Ascend 段除路径外逐键相同；TEST 环境 20 个外部文件（原始 gzip、runtime catalog、19 个 Lucene 索引）与学生 `external-files.sha256` 全部一致。sulab health 的 `source_fingerprint` 为 `unknown`：该字段是启动参数标签而非现算，sulab 历史 E3/SFT 评测同样为 unknown，Ascend 启动时传入 `2c8373d7…` | `shopsimulator-replay-inputs/external-files.sha256`；评测日志 environment_health | 合并条件 ① 成立；报告中注明 source_fingerprint 为标签差异 |
 | 2026-12-01 19:51 | WP01 | 队列以新脚本重启（旧脚本备份 `run_fulltest_queue.sh.bak-20261125`，段表备份 `fulltest_jobs.tsv.bak-20261201`），四段同时启动 | `run_fulltest_queue.log` | 监控 |
+| 2026-12-01 21:10 | WP01 | 跨后端合并工具 `scripts/merge_cross_backend_eval.py`（复用 `merge_eval_shards.merge()`，只规范化路径字段，另记各段后端/代码/依赖/分段指标）；sulab 训练环境 10 passed（新 4 + 原 6）；真实 Ascend 段 + 运行中 NVIDIA 段预演：身份校验全部通过，仅因覆盖不全（7/837）停止，符合预期 | `tests/training/test_merge_cross_backend_eval.py` | 评测完成后执行正式合并 |
+| 2026-12-01 21:10 | WP02 | Teacher 审计（子 Agent，主 Agent 已独立抽查模型分布与冻结集“用户ID”计数）：attempts 5997 / genuine 4051 / accepted 2673 / frozen 2659；**TA-01 Teacher 实为多模型混合**（冻结集 gpt-5.6-sol 1739、grok-4.6 647、gpt-6-astra 271、gpt-6-sol 2），与配置声明的单一 gpt-5.6-sol 不符；TA-02 采集期用户ID=“U”+目标商品ID 泄漏，冻结集已清零；TA-08 示范高度同质（70.8% 恰 4 步、97.5% 首点即目标、无恢复示范） | `experiments/results/phase1_final/teacher_audit/findings.csv` | 写入最终报告的数据审计与局限；TA-01 影响论文对 Teacher 的描述，需告知学生 |
 | 2026-12-01 19:40 | WP01 | BLOCKER：sulab SSH（100.100.56.83:2200）连接超时，公网入口 banner 超时 | 本机 ssh 重试多次 | 等待恢复；期间做本地资产接收与 CPU 审计 |
 
 ## 5. Sub-agent and session handoff

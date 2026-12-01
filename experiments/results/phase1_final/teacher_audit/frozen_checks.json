@@ -1,0 +1,23 @@
+{
+  "rows": 2659,
+  "unique_accepted_id": 2659,
+  "unique_task_id": 2659,
+  "projection_mismatch_vs_accepted": 0,
+  "projection_mismatch_examples": [],
+  "system_persona_has_userid": 0,
+  "system_has___reasoning__": 0,
+  "any_message_contains_U+goal_asin": 0,
+  "replayed_gate_exclusions": {
+    "target_id_exploitation": 10,
+    "invalid_terminal": 4
+  },
+  "manifest_exclusions": {
+    "target_id_exploitation": 10,
+    "invalid_terminal": 4
+  },
+  "replay_matches_manifest": true,
+  "frozen_equals_accepted_minus_exclusions": true,
+  "sanitizer_version_in_manifest": "persona-policy-sanitizer-v1",
+  "sanitizer_version_in_repo": "persona-policy-sanitizer-v1",
+  "rendered_message_sha256": "未验证：本机无 Qwen3 tokenizer/chat template"
+}

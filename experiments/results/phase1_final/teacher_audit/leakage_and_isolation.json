@@ -1,0 +1,123 @@
+{
+  "historical_raw_prompt": {
+    "attempts_with_persona_in_system": 5841,
+    "attempts_system_has_userid": 5841,
+    "attempts_userid_equals_goal_asin": 4670,
+    "attempts_userid_placeholder_or_other": 1171,
+    "placeholder_values_top": {
+      "U98765432": 482,
+      "U78901234": 248,
+      "U12345678": 50,
+      "U78945612": 24,
+      "U20230512": 23
+    },
+    "accepted_userid_placeholder": 545,
+    "denominator_attempts": 5997,
+    "accepted_userid_equals_goal_asin": 2128,
+    "note": "采集时（git 131e10e/…）尚无 persona-policy-sanitizer：Teacher 看到的 用户ID=U+目标商品ID"
+  },
+  "exploitation_signals_by_group": {
+    "frozen": {
+      "n": 2659,
+      "search_contains_goal_asin": 0,
+      "assistant_mentions_userid": 0,
+      "assistant_mentions_U+asin": 0,
+      "pre_observation_goal_mention": 0,
+      "first_product_click_is_goal": 2593,
+      "target_rank1_on_first_page": 1703,
+      "first_query_uses_persona_kw": 189,
+      "persona_kw_substring_of_goal_name": 135
+    },
+    "accepted": {
+      "n": 2673,
+      "search_contains_goal_asin": 1,
+      "assistant_mentions_userid": 9,
+      "assistant_mentions_U+asin": 0,
+      "pre_observation_goal_mention": 0,
+      "first_product_click_is_goal": 2601,
+      "target_rank1_on_first_page": 1709,
+      "first_query_uses_persona_kw": 190,
+      "persona_kw_substring_of_goal_name": 135
+    },
+    "genuine_failures": {
+      "n": 1378,
+      "search_contains_goal_asin": 1,
+      "assistant_mentions_userid": 5,
+      "assistant_mentions_U+asin": 0,
+      "pre_observation_goal_mention": 0,
+      "first_product_click_is_goal": 576,
+      "target_rank1_on_first_page": 567,
+      "first_query_uses_persona_kw": 67,
+      "persona_kw_substring_of_goal_name": 52
+    }
+  },
+  "sanitized_persona_contains_goal_asin": {
+    "frozen": 0,
+    "denominator": 2659
+  },
+  "frozen_checks": {
+    "system_persona_has_userid": 0,
+    "system_has___reasoning__": 0,
+    "any_message_contains_U+goal_asin": 0
+  },
+  "train_test_isolation": {
+    "test_tasks": 1343,
+    "train_manifest_tasks": 3323,
+    "train_manifest_identical_to_teacher_copy": true,
+    "train_manifest_test_overlap": 0,
+    "sft_primary_test_overlap": 0,
+    "attempt_tasks_test_overlap": 0,
+    "attempt_tasks_not_in_train_manifest": 0,
+    "frozen_tasks_test_overlap": 0,
+    "frozen_traj_clicking_a_test_target": 6,
+    "distinct_test_targets_clicked_in_frozen": 6,
+    "frozen_traj_purchasing_a_test_target": 0,
+    "frozen_traj_with_test_target_in_observation": 1975,
+    "note": "task_id 即目标商品 ID；TEST 指令文本未随交接提供，TRAIN↔TEST 指令级近重复无法检查"
+  },
+  "within_frozen_duplicates": {
+    "duplicate_instruction_texts": 0,
+    "distinct_instruction_texts": 2659,
+    "duplicate_goal_names": 12,
+    "distinct_goal_names": 2653
+  },
+  "frozen_userid_mention_snippets": [],
+  "userid_natural_experiment": {
+    "userid_equals_goal": {
+      "genuine_attempts": 3230,
+      "accepted": 2128,
+      "accept_rate": 0.6588,
+      "target_not_rank1_on_first_page": 1405,
+      "first_product_click_is_goal_when_not_rank1": 898,
+      "rate_first_click_goal_when_not_rank1": 0.6391,
+      "teacher_model": {
+        "gpt-5.6-sol": 2177,
+        "grok-4.6": 645,
+        "gpt-6-sol": 7,
+        "gpt-6-astra": 401
+      }
+    },
+    "userid_placeholder": {
+      "genuine_attempts": 821,
+      "accepted": 545,
+      "accept_rate": 0.6638,
+      "target_not_rank1_on_first_page": 352,
+      "first_product_click_is_goal_when_not_rank1": 218,
+      "rate_first_click_goal_when_not_rank1": 0.6193,
+      "teacher_model": {
+        "gpt-5.6-sol": 583,
+        "grok-4.6": 152,
+        "gpt-6-sol": 2,
+        "gpt-6-astra": 84
+      }
+    },
+    "tasks_with_mixed_userid_kind": 0,
+    "note": "占位符由 persona 数据本身决定（按任务固定），非随机分配；仅为观察性对照"
+  },
+  "terminal_integrity": {
+    "r_succ=1.0|purchase_is_goal=True|accepted": 2669,
+    "r_succ=0.0|purchase_is_goal=True|terminal_unsuccessful": 458,
+    "r_succ=0.0|purchase_is_goal=False|terminal_unsuccessful": 803,
+    "r_succ=1.0|purchase_is_goal=False|accepted": 4
+  }
+}

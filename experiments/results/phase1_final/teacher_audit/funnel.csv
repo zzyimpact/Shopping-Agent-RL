@@ -1,0 +1,12 @@
+stage,count,denominator,note
+S0 primary coverage slots (Pass A),3000,,sft_task_manifest_single_persona.json 3000 任务
+S0a slots fulfilled (有 accepted),2673,3000,summary 的 coverage_slots_completed=3000 实为 fulfilled+exhausted
+S0b slots exhausted (同层 reserve 用尽仍未成功),327,3000,
+S0c slots unresolved,0,3000,
+S1 unique tasks touched (primary+reserve),3271,,reserve 任务 271
+S2 all attempt records (DB=文件),5997,,含基础设施中断
+S2x infra attempts (不计 genuine),1946,5997,infrastructure_interrupted/provider_config_error/environment_fatal_error
+S3 genuine attempts,4051,5997,= summary.genuine_attempts
+S3a genuine tasks,3271,3271,
+"S4 accepted (candidate success, 每任务≤1)",2673,4051,唯一任务 2673
+S5 frozen train.jsonl,2659,2673,"剔除: {""target_id_exploitation"": 10, ""invalid_terminal"": 4}"

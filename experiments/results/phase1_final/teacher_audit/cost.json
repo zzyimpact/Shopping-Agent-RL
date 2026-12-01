@@ -1,0 +1,117 @@
+{
+  "all": {
+    "attempts": 5997,
+    "api_calls": 26905,
+    "input_tokens": 227223861,
+    "output_tokens": 12277889,
+    "http_429": 332,
+    "http_5xx": 256,
+    "infra_retries": 1241
+  },
+  "accepted": {
+    "attempts": 2673,
+    "api_calls": 12664,
+    "input_tokens": 94670141,
+    "output_tokens": 4158186,
+    "http_429": 172,
+    "http_5xx": 6,
+    "infra_retries": 286
+  },
+  "frozen": {
+    "attempts": 2659,
+    "api_calls": 12570,
+    "input_tokens": 93679991,
+    "output_tokens": 4119307,
+    "http_429": 172,
+    "http_5xx": 6,
+    "infra_retries": 286
+  },
+  "genuine_failures": {
+    "attempts": 1378,
+    "api_calls": 8702,
+    "input_tokens": 73452015,
+    "output_tokens": 2656704,
+    "http_429": 96,
+    "http_5xx": 3,
+    "infra_retries": 135
+  },
+  "infra": {
+    "attempts": 1946,
+    "api_calls": 5539,
+    "input_tokens": 59101705,
+    "output_tokens": 5462999,
+    "http_429": 64,
+    "http_5xx": 247,
+    "infra_retries": 820
+  },
+  "by_teacher": {
+    "gpt-5.6-sol|high": {
+      "attempts": 3416,
+      "api_calls": 16817,
+      "input_tokens": 101757913,
+      "output_tokens": 3816110,
+      "http_429": 326,
+      "http_5xx": 76,
+      "infra_retries": 605
+    },
+    "gpt-6-astra|median": {
+      "attempts": 6,
+      "api_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "http_429": 0,
+      "http_5xx": 0,
+      "infra_retries": 0
+    },
+    "gpt-6-astra|medium": {
+      "attempts": 507,
+      "api_calls": 2575,
+      "input_tokens": 24411102,
+      "output_tokens": 416058,
+      "http_429": 0,
+      "http_5xx": 0,
+      "infra_retries": 0
+    },
+    "gpt-6-sol|high": {
+      "attempts": 79,
+      "api_calls": 135,
+      "input_tokens": 1077509,
+      "output_tokens": 22758,
+      "http_429": 0,
+      "http_5xx": 0,
+      "infra_retries": 0
+    },
+    "grok-4.6|high": {
+      "attempts": 1989,
+      "api_calls": 7378,
+      "input_tokens": 99977337,
+      "output_tokens": 8022963,
+      "http_429": 6,
+      "http_5xx": 180,
+      "infra_retries": 636
+    }
+  },
+  "summary_json": {
+    "api_calls": 26905,
+    "input_tokens": 227223861,
+    "output_tokens": 12277889,
+    "http_429": 332,
+    "http_5xx": 256,
+    "retries": 1241,
+    "elapsed_seconds": 1645361.074675
+  },
+  "per_frozen_sample": {
+    "input_tokens": 85455,
+    "output_tokens": 4617,
+    "api_calls": 10.12
+  },
+  "monetary_bill": "未提供：交接中无供应商金额账单，只有 token/调用次数",
+  "summary_matches_recount": {
+    "api_calls": true,
+    "input_tokens": true,
+    "output_tokens": true,
+    "http_429": true,
+    "http_5xx": true,
+    "retries": true
+  }
+}

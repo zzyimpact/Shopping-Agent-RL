@@ -1,0 +1,13 @@
+{
+ "n_checkpoint_rows": 44,
+ "sft_e1_final_adapter_sha256": "7669546df261ca3bb1012ba466c746c133580f29d7ca8e2d5cde7c960944f0fe",
+ "direct_final_eq_ckpt50": true,
+ "direct_final_adapter_sha256": "52027b0d13c0c63703ab58c4abdf0375aecfcd0b1ae074a788fa204ff6ba27b0",
+ "direct_final_matches_handoff_sha": true,
+ "sft_init_final_eq_ckpt50": true,
+ "copies_identical": {
+  "direct-14": true,
+  "sft_init-26": true
+ },
+ "sft_run_manifest_sha256": "4fbfbcc4ab31f275274ce6f2f8451614f9e20aea39ddead437072d8aba014e36"
+}

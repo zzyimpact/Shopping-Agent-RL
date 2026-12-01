@@ -1,0 +1,53 @@
+{
+ "tokens": [
+  {
+   "run": "E1_full_2659",
+   "examples": 2659,
+   "missing_in_frozen": 0,
+   "model_input_tokens_per_epoch": 10707313,
+   "supervised_tokens_per_epoch": 922052,
+   "supervised_tokens_4_epochs": 3688208,
+   "model_input_tokens_4_epochs": 42829252,
+   "supervised_fraction": 0.08611422865848789,
+   "supervised_mean": 346.76645355396766,
+   "supervised_p50": 312,
+   "supervised_max": 2496,
+   "input_mean": 4026.8194810078976,
+   "input_max": 29430,
+   "subset_nested_in_parent": null
+  },
+  {
+   "run": "SFT50_1330",
+   "examples": 1330,
+   "missing_in_frozen": 0,
+   "model_input_tokens_per_epoch": 5330444,
+   "supervised_tokens_per_epoch": 458687,
+   "supervised_tokens_4_epochs": 1834748,
+   "model_input_tokens_4_epochs": 21321776,
+   "supervised_fraction": 0.0860504303206262,
+   "supervised_mean": 344.8774436090226,
+   "supervised_p50": 312.0,
+   "supervised_max": 1836,
+   "input_mean": 4007.8526315789472,
+   "input_max": 23839,
+   "subset_nested_in_parent": null
+  },
+  {
+   "run": "SFT25_665",
+   "examples": 665,
+   "missing_in_frozen": 0,
+   "model_input_tokens_per_epoch": 2669438,
+   "supervised_tokens_per_epoch": 229720,
+   "supervised_tokens_4_epochs": 918880,
+   "model_input_tokens_4_epochs": 10677752,
+   "supervised_fraction": 0.08605556675225272,
+   "supervised_mean": 345.4436090225564,
+   "supervised_p50": 311,
+   "supervised_max": 1836,
+   "input_mean": 4014.1924812030074,
+   "input_max": 20118,
+   "subset_nested_in_parent": true
+  }
+ ],
+ "tokenizer_dir": "t005-t014-fixed128-v1/x/sft-single-persona-full32k-4epochs-v1/sft-single-persona-full32k-4epochs-v1/run/checkpoints/final"
+}

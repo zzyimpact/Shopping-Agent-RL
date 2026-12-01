@@ -1,0 +1,8 @@
+route,step,line,status,device_segment,same_task_ids_as_effective,reward_mean,effective_reward_mean,generated_tokens,effective_generated_tokens,identical_rollout_metrics,rollout_wall_s,grad_norm,effective_grad_norm,learning_rate,effective_learning_rate
+direct,15,45,superseded_by_resume,sulab_RTX4090D,True,0.0859375,0.1171875,50612,50612,False,5636.164399,,,,
+direct,15,47,superseded_by_resume(trl),sulab_RTX4090D,,0.0859375,0.1171875,,,,,0.02911379002,0.03022899292,7.2e-07,7.2e-07
+direct,29,91,superseded_by_resume,sulab_RTX4090D,True,0.203125,0.203125,42796,42796,True,4833.295746,,,,
+direct,29,93,superseded_by_resume(trl),sulab_RTX4090D,,0.203125,0.203125,,,,,0.025233889,0.02525399812,4.4e-07,4.4e-07
+direct,45,145,rollout_not_consumed,RTX-4_AutoDL_RTXPRO6000,True,0.078125,0.15625,49513,39977,False,1836.079945,,,,
+direct,45,147,superseded_by_resume,Ascend_910B4,True,0.15625,0.15625,39977,39977,True,5004.943326,,,,
+direct,45,149,superseded_by_resume(trl),Ascend_910B4,,0.15625,0.15625,,,,,0.02082969621,0.02083406225,1.2e-07,1.2e-07

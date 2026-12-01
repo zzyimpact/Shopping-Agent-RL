@@ -1,0 +1,4 @@
+run,examples,missing_in_frozen,model_input_tokens_per_epoch,supervised_tokens_per_epoch,supervised_tokens_4_epochs,model_input_tokens_4_epochs,supervised_fraction,supervised_mean,supervised_p50,supervised_max,input_mean,input_max,subset_nested_in_parent
+E1_full_2659,2659,0,10707313,922052,3688208,42829252,0.08611422866,346.7664536,312,2496,4026.819481,29430,
+SFT50_1330,1330,0,5330444,458687,1834748,21321776,0.08605043032,344.8774436,312,1836,4007.852632,23839,
+SFT25_665,665,0,2669438,229720,918880,10677752,0.08605556675,345.443609,311,1836,4014.192481,20118,True

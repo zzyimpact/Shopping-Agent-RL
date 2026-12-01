@@ -1,0 +1,13 @@
+route,session,line,kind,timestamp,resume_from_step,device_segment,git_commit,git_dirty,torch,save_steps_changed,path_changes,rollouts_logged,updates_logged,resume_checkpoint
+direct,0,1,start,2026-11-21T17:50:08.528368+00:00,0,sulab_RTX4090D,20e5c4a3c1c50b235cdf464c3106a8769769781a,False,2.8.0+cu128,,[],10,10,
+direct,1,32,resume,2026-11-22T11:33:51.244033+00:00,10,sulab_RTX4090D,2e2d75c68fae079225c41f2971bd4e550501947b,False,2.8.0+cu128,"[10, 2]",[],5,5,checkpoint-10
+direct,2,48,resume,2026-11-22T20:49:47.288199+00:00,14,sulab_RTX4090D,2e2d75c68fae079225c41f2971bd4e550501947b,False,2.8.0+cu128,"[10, 2]",[],15,15,checkpoint-14
+direct,3,94,resume,2026-11-24T04:30:39.700294+00:00,28,sulab_RTX4090D,2e2d75c68fae079225c41f2971bd4e550501947b,False,2.8.0+cu128,"[10, 2]",[],14,14,checkpoint-28
+direct,4,137,resume,2026-11-25T12:24:47.245805+00:00,42,RTX-4_AutoDL_RTXPRO6000,2e2d75c68fae079225c41f2971bd4e550501947b,False,2.8.0+cu128,"[10, 2]",[],0,0,checkpoint-42
+direct,5,138,resume,2026-11-25T12:33:03.988704+00:00,42,RTX-4_AutoDL_RTXPRO6000,2e2d75c68fae079225c41f2971bd4e550501947b,False,2.8.0+cu128,"[10, 2]",[],3,2,checkpoint-42
+direct,6,146,resume,2026-11-25T16:48:49.792115+00:00,44,Ascend_910B4,dd1d8f38dd6bcfcefb5a5355ded24af5fb5362b2,False,2.7.1,"[10, 2]","[""model_path"", ""output_dir"", ""train_task_manifest""]",1,1,checkpoint-44
+direct,7,150,resume,2026-11-26T04:44:55.647526+00:00,44,Ascend_910B4,dd1d8f38dd6bcfcefb5a5355ded24af5fb5362b2,False,2.7.1,"[10, 1]","[""model_path"", ""output_dir"", ""train_task_manifest""]",0,0,checkpoint-44
+direct,8,151,resume,2026-11-26T05:06:48.666777+00:00,44,Ascend_910B4,dd1d8f38dd6bcfcefb5a5355ded24af5fb5362b2,False,2.7.1,"[10, 1]","[""model_path"", ""output_dir"", ""train_task_manifest""]",6,6,checkpoint-44
+sft_init,0,1,start,2026-11-21T18:00:18.946310+00:00,0,sulab_RTX4090D,20e5c4a3c1c50b235cdf464c3106a8769769781a,False,2.8.0+cu128,,[],10,10,
+sft_init,1,32,resume,2026-11-22T05:42:29.919862+00:00,10,sulab_RTX4090D,2e2d75c68fae079225c41f2971bd4e550501947b,False,2.8.0+cu128,"[10, 2]",[],14,14,checkpoint-10
+sft_init,2,75,resume,2026-11-22T20:50:19.752611+00:00,24,sulab_RTX4090D,2e2d75c68fae079225c41f2971bd4e550501947b,False,2.8.0+cu128,"[10, 2]",[],26,26,checkpoint-24

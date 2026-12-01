@@ -1,0 +1,44 @@
+test_file,covered_module,result_base_env,result_extended_env,extra_mounted_data_run,failure_or_skip_category,real_code_failure
+tests/analysis/test_error_taxonomy.py,src/analysis/error_taxonomy.py（错误分类）,16通过/0失败/0跳过,16通过/0失败/0跳过,,无,否
+tests/analysis/test_fixed128_report.py,scripts/fixed128_report.py（fixed-128 报表）,3通过/0失败/0跳过,3通过/0失败/0跳过,,无,否
+tests/analysis/test_teacher_reference.py,scripts/teacher_reference.py,2通过/0失败/0跳过,2通过/0失败/0跳过,,无,否
+tests/env/test_eval_admission.py,scripts/remote_teacher_env_service.py split 准入/会话；scripts/eval_env.py 生命周期；eval_policy 门控,5通过/0失败/6跳过,11通过/0失败/0跳过,,skip:缺依赖 flask,否
+tests/env/test_evaluation_rng.py,src/env/evaluation_rng.py；服务冷/热启动 RNG（夹具）,1通过/0失败/2跳过,1通过/0失败/2跳过,,skip:需 SHOPSIM_RNG_SOURCE 上游夹具,否
+tests/env/test_remote_teacher_env_service.py,scripts/remote_teacher_env_service.py（reset/step/release、persona 字段过滤）,0通过/0失败/6跳过,6通过/0失败/0跳过,,skip:缺依赖 flask,否
+tests/env/test_teacher_env_client.py,src/env/teacher_env_client.py（错误分类、身份校验）,7通过/0失败/0跳过,7通过/0失败/0跳过,,无,否
+tests/rewards/test_shopsim_reward.py,src/rewards/shopsim_reward.py 与上游 goal.py 一致性,2通过/10失败/0跳过,2通过/10失败/0跳过,,fail:缺依赖 web_agent_site,否
+tests/rollout/test_collection_policy.py,src/rollout/collection_policy.py,12通过/0失败/1跳过,12通过/0失败/1跳过,,skip:需未入库的付费 P3a 产物,否
+tests/rollout/test_concurrency.py,src/rollout/concurrency.py,3通过/0失败/0跳过,3通过/0失败/0跳过,,无,否
+tests/rollout/test_formal_collector.py,src/rollout/formal_collector.py（接受/拒绝、恢复、计数）,15通过/0失败/0跳过,15通过/0失败/0跳过,,无,否
+tests/rollout/test_p3a_prompt_diversity.py,src/rollout/diversity.py,4通过/0失败/0跳过,4通过/0失败/0跳过,,无,否
+tests/rollout/test_probe_configs.py,configs/teacher 探针清单,2通过/0失败/0跳过,2通过/0失败/0跳过,,无,否
+tests/rollout/test_profile_summary.py,scripts/summarize_teacher_profile.py,3通过/0失败/0跳过,3通过/0失败/0跳过,,无,否
+tests/rollout/test_profiler.py,src/rollout/profiler.py,8通过/0失败/0跳过,8通过/0失败/0跳过,,无,否
+tests/rollout/test_protocol_parity.py,src/rollout/protocol.py 与上游动作解析/观察格式一致性,7通过/0失败/0跳过,7通过/0失败/0跳过,,无,否
+tests/rollout/test_runtime.py,src/rollout/runtime.py,2通过/0失败/0跳过,2通过/0失败/0跳过,,无,否
+tests/rollout/test_storage.py,src/rollout/storage.py（TeacherLedger）,9通过/0失败/0跳过,9通过/0失败/0跳过,,无,否
+tests/rollout/test_teacher_client.py,src/rollout/teacher_client.py,8通过/0失败/0跳过,8通过/0失败/0跳过,,无,否
+tests/rollout/test_teacher_env_transfer.py,scripts/teacher_env_transfer.py,7通过/0失败/0跳过,7通过/0失败/0跳过,,无,否
+tests/rollout/test_teacher_rollout_script.py,scripts/test_teacher_rollout.py,5通过/0失败/0跳过,5通过/0失败/0跳过,,无,否
+tests/rollout/test_upstream_prompt.py,src/rollout/upstream_prompt.py、prompt.py,4通过/0失败/0跳过,4通过/0失败/0跳过,,无,否
+tests/tools/test_handoff.py,tools/handoff.py,3通过/0失败/0跳过,3通过/0失败/0跳过,,无,否
+tests/training/runtime/test_cpu_preflight.py,真实 TRL/PEFT + 小型 Qwen3：SFT 更新/续训、无约束采样、GRPO 组/掩码/更新/续训,0通过/0失败/5跳过,0通过/0失败/5跳过,,skip:需 RUN_TRAINING_PREFLIGHT=1 与本地 Qwen3-8B,否
+tests/training/test_archive_runs.py,scripts/archive_runs.py,1通过/0失败/0跳过,1通过/0失败/0跳过,,无,否
+tests/training/test_eval.py,src/training/eval.py（聚合、续跑、分片、逐题 seed、上下文边界）,4通过/11失败/1跳过,16通过/0失败/0跳过,,fail:缺依赖 torch；fail:缺依赖 transformers；skip:需 QWEN_TOKENIZER_PATH,否
+tests/training/test_few_shot.py,src/training/few_shot.py,5通过/0失败/0跳过,5通过/0失败/0跳过,,无,否
+tests/training/test_freeze_dataset.py,scripts/freeze_sft_dataset.py（冻结门）,2通过/0失败/0跳过,2通过/0失败/0跳过,,无,否
+tests/training/test_generation_contract.py,生成合同（非思考、贪心/采样参数）；真实 tokenizer 下 SFT 标签与生成前缀,1通过/0失败/2跳过,3通过/0失败/0跳过,,skip:需 QWEN_TOKENIZER_PATH,否
+tests/training/test_gpu_gate.py,scripts/gpu_preflight.py / 卡选择,6通过/0失败/0跳过,6通过/0失败/0跳过,,无,否
+tests/training/test_grpo.py,src/training/grpo.py、token_trace.py（组元数据、env_mask、调度、谱系、配置）,26通过/0失败/1跳过,27通过/0失败/0跳过,,skip:缺依赖 torch,否
+tests/training/test_mac_benchmark.py,scripts/benchmark_mac_eval.py,2通过/0失败/0跳过,2通过/0失败/0跳过,,无,否
+tests/training/test_merge_cross_backend_eval.py,scripts/merge_cross_backend_eval.py,0通过/4失败/0跳过,4通过/0失败/0跳过,,fail:缺依赖 transformers,否
+tests/training/test_merge_eval_shards.py,scripts/merge_eval_shards.py,0通过/6失败/0跳过,6通过/0失败/0跳过,,fail:缺依赖 transformers,否
+tests/training/test_policy.py,src/training/policy.py（生成边界、上下文预算、采样）,19通过/0失败/0跳过,19通过/0失败/0跳过,,无,否
+tests/training/test_rollout.py,src/training/rollout.py（终止、错误恢复、泄漏断言）,9通过/0失败/0跳过,9通过/0失败/0跳过,,无,否
+tests/training/test_runtime_sft.py,src/training/runtime.py、sft.py（run 身份/续跑）,5通过/0失败/0跳过,5通过/0失败/0跳过,,无,否
+tests/training/test_sft_data.py,src/training/sft_data.py（投影、persona 清洗、assistant 掩码）,12通过/0失败/0跳过,12通过/0失败/0跳过,,无,否
+tests/training/test_sft_formal_gate.py,src/training/sft_formal_gate.py（32K 正式门控、子集）,27通过/13失败/0跳过,27通过/13失败/0跳过,挂载交接冻结数据后：32 通过 / 8 失败（写死 /root/data）,fail:写死 /root/data 路径；fail:缺本地冻结数据,否
+tests/training/test_sft_gpu_admission.py,scripts/run_sft_gpu_admission.py / prepare_sft_gpu_admission.py,32通过/1失败/0跳过,32通过/1失败/0跳过,挂载交接冻结数据后：33 通过 / 0 失败,fail:缺本地冻结数据,否
+tests/training/test_sft_subsets.py,scripts/make_sft_subsets.py,3通过/0失败/0跳过,3通过/0失败/0跳过,,无,否
+tests/training/test_sulab_scripts.py,scripts/sulab/*.sh（队列/看守的静态与桩测试）,18通过/0失败/0跳过,18通过/0失败/0跳过,,无,否
+合计,,300通过/45失败/24跳过,337通过/24失败/8跳过,,,

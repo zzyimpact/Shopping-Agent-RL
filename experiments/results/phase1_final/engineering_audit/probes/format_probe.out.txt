@@ -1,0 +1,9 @@
+# 命令：QWEN_TOKENIZER_PATH=<Qwen3-8B tokenizer 目录> PYTHONPATH=src python probes/format_probe.py
+# tokenizer 来源：huggingface.co/Qwen/Qwen3-8B 公开文件；config.json/model.safetensors.index.json/tokenizer_config.json 的 sha256 与 src/training/sft_runtime_contract.py:MODEL_METADATA_SHA256 完全一致
+=== SFT training text ===
+'<|im_start|>system\nSYS<|im_end|>\n<|im_start|>user\nOBS1<|im_end|>\n<|im_start|>assistant\nThought: a\nAction: search[x]<|im_end|>\n<|im_start|>user\nOBS2<|im_end|>\n<|im_start|>assistant\nThought: b\nAction: click[y]<|im_end|>'
+=== EVAL turn-2 prompt ===
+'<|im_start|>system\nSYS<|im_end|>\n<|im_start|>user\nOBS1<|im_end|>\n<|im_start|>assistant\nThought: a\nAction: search[x]<|im_end|>\n<|im_start|>user\nOBS2<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n'
+=== GRPO turn-2 conditioning ===
+'<|im_start|>system\nSYS<|im_end|>\n<|im_start|>user\nOBS1<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\nThought: a\nAction: search[x]<|im_end|>\n<|im_start|>user\nOBS2<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n'
+eval==grpo: False

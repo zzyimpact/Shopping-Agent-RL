@@ -26,7 +26,7 @@
 | WP02 | 工程与数据审计 | Claude（主）+ 子 Agent | READY_FOR_REVIEW | 四项审计均已交回并经主 Agent 抽查：`experiments/results/phase1_final/{teacher_audit,training_audit,eval_audit,engineering_audit}/`；待补：新补评 run 登记入 eval_audit、Observation 重放抽样 |
 | WP03 | 实验分析与研究结论 | Claude（主）+ 子 Agent | IN_PROGRESS | 流水线与初稿完成（E0/E1/E3 + fixed-128），待 E2/SFT-25/50 完整结果重跑 |
 | WP04 | Agent 诊断与 Phase II 建议 | Claude（主）+ 子 Agent | IN_PROGRESS | 第一版完成（E0/E1/E3 + E2 部分），待 E2 带观测新数据重跑 |
-| WP05 | 报告、复现和完整资产交接 | TBD | TODO | 归档可随各阶段持续进行 |
+| WP05 | 报告、复现和完整资产交接 | Claude（主）+ 子 Agent | IN_PROGRESS | 资产盘点与 manifest 草稿完成；待补评完成后打包发布 |
 
 ## 3. GPU job registry
 
@@ -66,6 +66,7 @@
 | 2026-12-01 ~21:55 | WP01/WP05 | 本轮 sulab 部分结果（四段运行目录 + 评测日志 + 队列日志/段表/脚本）备份到 yb `/data/ubuntu/hongfei_1/phase1-closeout/sulab-partial-20261201/`，14 个 eval 文件与 sulab sha256 逐一相同；Direct 427 条 responses 全部带 `policy_observation` | `local.sha`/`remote.sha` | 交付时归档 |
 | 2026-12-01 ~21:55 | WP02/WP05 | 启动两个只用 CPU 的子任务：① 资产盘点（sulab 只读）→ `experiments/results/phase1_final/assets/`；② 环境重放试点：sulab 上以 CPU 启动 TEST 服务（5200），先用 Direct 36 题带 Observation 原文的新数据做逐字对照，再抽样 E0/E1/E3，完成后停服务 → `replay_pilot/`。均不占 GPU | — | 交回后复核 |
 | 2026-12-01 22:06 | WP02 | 环境重放试点（子 Agent，sulab 仅 CPU，21:59–22:01 起停 TEST 服务；主 Agent 22:06 复核 5200 不可达、pidfile 已删、无残留进程，并复核对照表 457/457 逐字一致）：Direct 新评测 36 题逐轮 Observation 427/427 逐字一致，冷启动首题 30/30 一致；E0/E1/E3 抽样 38 题终局/步数/动作/8 指标与逐轮 token 数全部一致 → 定级“经验证可重建”。全量重放 E0/E1/E3 约 1.1 小时 CPU。补充：报告所列“Ascend 环境是否同 sulab”已由主 Agent 19:45 用学生 `external-files.sha256` 校验 20 个环境文件全部一致；仅 AutoDL 段（fixed-128 E0/E1）未核 | `experiments/results/phase1_final/replay_pilot/`；sulab `~/yanhongfei/shop-rl/replay-pilot-20261201/` | 全量重放（CPU，约 1–4 小时）作为 WP04 B2“没检索到 vs 没选中”的辨别依据，待定执行时机 |
+| 2026-12-01 ~22:20 | WP05 | 资产盘点（子 Agent，sulab 只读；主 Agent 复核 P0 目录 117 文件 / 696,085,423 B）：老师侧独有约 0.70 GB——**T-008 P0 吞吐原始运行在 sulab `runs/p0-grpo-persona-20261004-161129/`**（学生清单记为“AutoDL 未定位”）、零散日志约 5.3 MB；Liger A 32500-token 探针 console 不在 sulab，仅存于 yb 旧会话记录（拟只摘录命令与 JSON 输出）。sulab 50 个运行目录中 39 个与 Release 归档一致。73 个已发布附件中学生自传 13 个记 RECEIVED_VERIFIED，其余 RECEIPT_PENDING。最终新上传约 300 MB（上限约 730 MB），拟 tag `phase1-final-closeout-v1` 四包（Direct 完整 / SFT-25·50 完整 / 老师侧历史 / 分析包），大附件按惯例 sulab→jensen 上传。说明：子 Agent 为确认代码版本在 sulab code 副本执行了 `git status`（不改工作树，可能刷新 `.git/index` stat 缓存），超出给定的只读命令范围，已记录 | `experiments/results/phase1_final/assets/`（README、manifest 96 行、inventory 189 行） | 补评结束后重采并定稿；打包与上传在交付阶段执行 |
 | 2026-12-01 21:15 | 全局 | **更正**：本表此前若干条时间由主 Agent 估写，晚于实际（曾写到 12-02 00:30）。已按 sulab `date` 与事件先后改为近似真实时间（带 ~）；合并规则确在 19:51 启动补评之前写定 | sulab `date`；git 提交顺序 | 之后时间一律取 sulab `date` |
 | 2026-12-01 19:40 | WP01 | BLOCKER：sulab SSH（100.100.56.83:2200）连接超时，公网入口 banner 超时 | 本机 ssh 重试多次 | 等待恢复；期间做本地资产接收与 CPU 审计 |
 

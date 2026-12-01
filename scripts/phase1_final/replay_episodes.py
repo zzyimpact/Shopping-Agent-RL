@@ -175,11 +175,10 @@ class TokenCounter:
 
 def replay_one(item: dict, endpoint: str, counter: TokenCounter | None, max_action_steps: int) -> dict:
     scenario, task_id = item["scenario"], item["task_id"]
-    health = http(endpoint, "GET", "/health")
     result = {
         "provenance": "replay-derived", "run": item["run"], "task_id": task_id,
         "manifest_index": item["manifest_index"], "scenario": scenario,
-        "cold_start": not health.get("runtime_loaded"),
+        "cold_start": None,
         "replay_started_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
         "status": "max_steps", "steps": 0, "actions": [], "invalid_action_count": 0,
         "malformed_action_count": 0, "reward_metrics": {k: 0.0 for k in METRICS},
@@ -188,6 +187,7 @@ def replay_one(item: dict, endpoint: str, counter: TokenCounter | None, max_acti
     started = time.monotonic()
     session_id = None
     try:
+        result["cold_start"] = not http(endpoint, "GET", "/health").get("runtime_loaded")
         reset = http(endpoint, "POST", "/reset", {"scenario": scenario, "task_id": task_id})
         session_id = reset.get("session_id")
         if (reset.get("evaluation_rng") != EVALUATION_RNG or reset.get("task_id") != task_id
@@ -267,26 +267,207 @@ def replay_one(item: dict, endpoint: str, counter: TokenCounter | None, max_acti
     return result
 
 
+EXIT_STOP_FILE, EXIT_SERVICE_DOWN = 4, 3
+
+
+def service_healthy(endpoint: str) -> bool:
+    try:
+        return http(endpoint, "GET", "/health", timeout=10).get("status") == "ok"
+    except Exception:
+        return False
+
+
+def done_keys(out: Path) -> set:
+    """已写盘的 (run, manifest_index, tag)；容忍中断时写了一半的末行。"""
+    keys = set()
+    if out.exists():
+        for line in out.read_text(encoding="utf-8").splitlines():
+            try:
+                row = json.loads(line)
+            except ValueError:
+                continue
+            keys.add((row["run"], row["manifest_index"], row.get("tag")))
+    return keys
+
+
 def cmd_run(args: argparse.Namespace) -> None:
     counter = TokenCounter(args.tokenizer) if args.tokenizer else None
+    endpoint = args.endpoint.rstrip("/")
     out = Path(args.out)
-    done = set()
-    if out.exists():  # 只追加；已完成的 (run, manifest_index, tag) 跳过
-        done = {(r["run"], r["manifest_index"], r.get("tag")) for r in read_jsonl(out)}
+    done = done_keys(out)  # 断点续跑：只追加，已完成的 (run, manifest_index, tag) 跳过
+    if out.exists() and out.stat().st_size and not out.read_bytes().endswith(b"\n"):
+        with out.open("a", encoding="utf-8") as handle:
+            handle.write("\n")  # 截断的半行单独成行，读取时被忽略
     items = []
     for path in args.input:
         items += read_jsonl(Path(path))
+    stop_file = Path(args.stop_file) if args.stop_file else None
     with out.open("a", encoding="utf-8") as handle:
         for item in items:
             key = (item["run"], item["manifest_index"], args.tag)
             if key in done:
                 continue
-            row = replay_one(item, args.endpoint.rstrip("/"), counter, args.max_action_steps)
+            if stop_file is not None and stop_file.exists():
+                print(json.dumps({"event": "stop_file", "next": key}), flush=True)
+                sys.exit(EXIT_STOP_FILE)
+            row = replay_one(item, endpoint, counter, args.max_action_steps)
             row["tag"] = args.tag
+            if row["status"] == "replay_error" and not service_healthy(endpoint):
+                # 服务掉线：该题不写盘，由驱动重启服务后续跑（重启后首题为冷启动，已逐题记录）。
+                print(json.dumps({"event": "service_down", "next": key, "error": row["error"]}), flush=True)
+                sys.exit(EXIT_SERVICE_DOWN)
             handle.write(json.dumps(row, ensure_ascii=False) + "\n")
             handle.flush()
             print(json.dumps({k: row.get(k) for k in ("run", "manifest_index", "task_id", "cold_start",
                                                     "status", "steps", "error", "wall_time_s")}), flush=True)
+
+
+# ---------------------------------------------------------------- derive（不含原文的派生表）
+
+NAV_BUTTONS = {"back to search", "next >", "< prev"}
+ITEM_BUTTONS = {"back to search", "< prev", "description", "features", "reviews", "buy now"}
+PAGE_RE = __import__("re").compile(r"^Page (\d+) \(Total results: (\d+)\)$")
+PAGE_SIZE = 20  # 上游 TEST 服务每页结果数；compare 时校验每页不超过该值
+
+
+def split_policy_observation(text: str) -> tuple[list[str], bool | None, list[str]]:
+    """policy_observation = 页面文本 + "\\n\\n搜索功能是否可用: X" + "\\n\\n可点击的按钮: <JSON>"。"""
+    main, clickables, search = text, [], None
+    if "\n\n可点击的按钮: " in main:
+        main, raw = main.rsplit("\n\n可点击的按钮: ", 1)
+        try:
+            clickables = [str(x) for x in json.loads(raw)]
+        except ValueError:
+            clickables = []
+    if "\n\n搜索功能是否可用: " in main:
+        main, raw = main.rsplit("\n\n搜索功能是否可用: ", 1)
+        search = raw.strip() == "True"
+    return main.split(" [SEP] "), search, clickables
+
+
+def parse_page(text: str) -> dict:
+    """按固定规则从一页 Observation 抽取结构化字段（不返回原文）。"""
+    segs, search, clickables = split_policy_observation(text)
+    lower = [c.lower() for c in clickables]
+    info: dict = {"page_type": "other", "search_available": search, "result_ids": [],
+                  "results_page": None, "results_total": None, "option_groups": None}
+    if segs and segs[0].startswith("Thank you for shopping"):
+        info["page_type"] = "purchase_done"
+        if "Purchased" in segs:
+            i = segs.index("Purchased")
+            if i + 2 < len(segs) and segs[i + 1] == "asin":
+                info["purchased_id"] = segs[i + 2]
+        return info
+    pages = [PAGE_RE.match(s) for s in segs]
+    page = next((m for m in pages if m), None)
+    if page:
+        info.update(page_type="search_results", results_page=int(page.group(1)),
+                    results_total=int(page.group(2)),
+                    result_ids=[c for c, lc in zip(clickables, lower) if lc not in NAV_BUTTONS])
+        return info
+    if "buy now" in lower:
+        info["page_type"] = "item_detail"
+        option_values = {lc for lc in lower if lc not in ITEM_BUTTONS}
+        try:
+            start = segs.index("< Prev") + 1
+            price = next(i for i in range(start, len(segs)) if segs[i].startswith("价格:"))
+        except (ValueError, StopIteration):
+            return info  # 无法定位规格区：option_groups 记为 None（不可解析）
+        groups: dict[str, list[str]] = {}
+        current = None
+        for seg in segs[start:price - 1]:  # price-1 是商品标题
+            if seg.lower() in option_values:
+                groups.setdefault(current if current is not None else "?", []).append(seg)
+            else:
+                current = seg
+                groups.setdefault(current, [])
+        info["option_groups"] = groups
+        return info
+    if "< prev" in lower:
+        info["page_type"] = "item_subpage"  # Description / Features / Reviews
+    elif search and (len(segs) == 1 or segs[0] == "WebShop"):
+        info["page_type"] = "search_home"  # 首轮指令页，或 Back to Search 后的搜索首页
+    return info
+
+
+def action_arg(action: str | None) -> tuple[str | None, str | None]:
+    if not action or "[" not in action or not action.endswith("]"):
+        return None, None
+    name, arg = action.split("[", 1)
+    return name, arg[:-1]
+
+
+def derive_episode(replay: dict) -> tuple[list[dict], dict]:
+    """逐轮派生行 + 题级曝光汇总。行对应“第 k 轮生成前模型看到的页面”及该轮执行的动作。"""
+    target = str(replay["task_id"])
+    observations = [t["observation_before"] for t in replay["turns"]]
+    actions = [t.get("action") for t in replay["turns"]]
+    if replay.get("final_observation") is not None and replay["steps"] == len(replay["turns"]):
+        observations.append(replay["final_observation"])  # 最后一步执行后的页面
+        actions.append(None)
+    rows, last_results, product, selected, query = [], [], None, {}, None
+    summary = {"target_ever_in_results": False, "target_first_rank_global": None,
+               "target_ever_clicked": False, "target_detail_visited": False, "purchased_id": None,
+               "n_search_actions": 0, "n_result_pages_seen": 0, "distinct_ids_seen": 0,
+               "max_page_size": 0}
+    seen: set[str] = set()
+    for k, (text, action) in enumerate(zip(observations, actions), start=1):
+        info = parse_page(text)
+        ids = info["result_ids"]
+        rank = ids.index(target) + 1 if target in ids else None
+        rank_global = ((info["results_page"] - 1) * PAGE_SIZE + rank) if rank and info["results_page"] else None
+        on_detail = info["page_type"] == "item_detail"
+        if info["page_type"] == "search_results":
+            last_results = ids
+            summary["n_result_pages_seen"] += 1
+            summary["max_page_size"] = max(summary["max_page_size"], len(ids))
+            seen.update(ids)
+            if rank:
+                summary["target_ever_in_results"] = True
+                if summary["target_first_rank_global"] is None:
+                    summary["target_first_rank_global"] = rank_global
+        if info.get("purchased_id"):
+            summary["purchased_id"] = info["purchased_id"]
+        detail_product = product if info["page_type"] in {"item_detail", "item_subpage"} else None
+        if on_detail and detail_product == target:
+            summary["target_detail_visited"] = True
+        groups = info["option_groups"]
+        rows.append({
+            "run": replay["run"], "manifest_index": replay["manifest_index"], "task_id": target,
+            "turn": k, "is_final_observation": action is None and k > len(replay["turns"]),
+            "page_type": info["page_type"], "last_search_query": query,
+            "results_page": info["results_page"], "results_total": info["results_total"],
+            "n_results": len(ids), "result_ids": " ".join(ids),
+            "target_in_results": rank is not None, "target_rank_in_page": rank,
+            "target_rank_global": rank_global,
+            "on_detail_page": on_detail, "detail_product_id": detail_product,
+            "detail_is_target": detail_product == target if detail_product else None,
+            "option_groups": (json.dumps({g: len(v) for g, v in groups.items()}, ensure_ascii=False)
+                              if groups is not None else None),
+            "selected_options": json.dumps(selected, ensure_ascii=False) if detail_product else None,
+            "action": action, "action_clicks_target": action == f"click[{target}]",
+        })
+        # 按本轮动作更新导航状态（供下一轮使用）
+        name, arg = action_arg(action)
+        if name == "search":
+            query, product, selected = arg, None, {}
+            summary["n_search_actions"] += 1
+        elif name == "click" and arg is not None:
+            if info["page_type"] == "search_results" and arg in ids:
+                product, selected = arg, {}
+                if arg == target:
+                    summary["target_ever_clicked"] = True
+            elif on_detail and groups:
+                for group, values in groups.items():
+                    if arg.lower() in {v.lower() for v in values}:
+                        selected[group] = next(v for v in values if v.lower() == arg.lower())
+            elif arg.lower() == "back to search":
+                product, selected = None, {}
+            elif arg.lower() == "< prev" and info["page_type"] == "item_detail":
+                product, selected = None, {}  # 详情页 < Prev 回到结果页
+    summary["distinct_ids_seen"] = len(seen)
+    summary["target_shown_not_clicked"] = summary["target_ever_in_results"] and not summary["target_ever_clicked"]
+    return rows, summary
 
 
 # ---------------------------------------------------------------- compare
@@ -296,11 +477,19 @@ def cmd_compare(args: argparse.Namespace) -> None:
     for path in args.input:
         for item in read_jsonl(Path(path)):
             inputs[(item["run"], item["manifest_index"])] = item
-    replays = read_jsonl(Path(args.replay))
     out = Path(args.out_dir)
     out.mkdir(parents=True, exist_ok=True)
     episode_rows, obs_rows = [], []
-    for replay in replays:
+    exposure_writer = exposure_handle = None
+    if args.exposure_out:
+        import gzip
+        exposure_handle = gzip.open(args.exposure_out, "wt", encoding="utf-8", newline="")
+    lines = (line for path in args.replay for line in Path(path).open(encoding="utf-8"))
+    for line in lines:
+        try:
+            replay = json.loads(line)
+        except ValueError:
+            continue  # 中断时写了一半的末行
         item = inputs[(replay["run"], replay["manifest_index"])]
         orig = item["original"]
         metric_diffs = [k for k in METRICS if abs(float(orig["reward_metrics"][k])
@@ -355,10 +544,22 @@ def cmd_compare(args: argparse.Namespace) -> None:
             "replay_error": replay.get("error"), "replay_wall_time_s": round(replay["wall_time_s"], 3),
             "grade": grade,
         })
-    for name, rows in (("replay_results.csv", episode_rows), ("observation_match.csv", obs_rows)):
-        if rows:
+        if exposure_handle is not None:
+            rows, exposure = derive_episode(replay)
+            if exposure_writer is None:
+                exposure_writer = csv.DictWriter(exposure_handle, fieldnames=list(rows[0]))
+                exposure_writer.writeheader()
+            exposure_writer.writerows(rows)
+            episode_rows[-1].update({"orig_r_succ_is_fail": float(orig["reward_metrics"]["r_succ"]) != 1.0,
+                                     **{f"exp_{k}": v for k, v in exposure.items()}})
+    if exposure_handle is not None:
+        exposure_handle.close()
+    mismatches = [row for row in episode_rows if not row["grade"].startswith(("经验证", "原始记录"))]
+    for name, rows in ((args.results_name, episode_rows), ("observation_match.csv", obs_rows),
+                       ("mismatches_" + args.results_name, mismatches)):
+        if rows or (name.startswith("mismatches_") and episode_rows):  # 不一致清单即使为空也写表头
             with (out / name).open("w", encoding="utf-8", newline="") as handle:
-                writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
+                writer = csv.DictWriter(handle, fieldnames=list((rows or episode_rows)[0]))
                 writer.writeheader()
                 writer.writerows(rows)
     summary: dict = {}
@@ -375,6 +576,12 @@ def cmd_compare(args: argparse.Namespace) -> None:
         s["grade:" + row["grade"]] += 1
         s["replay_wall_time_s"] += row["replay_wall_time_s"]
         s["replay_steps"] += row["replay_steps"]
+        if "exp_target_ever_in_results" in row and row["orig_r_succ_is_fail"]:
+            s["fail_episodes"] += 1
+            s["fail_target_never_in_results"] += not row["exp_target_ever_in_results"]
+            s["fail_target_shown_not_clicked"] += bool(row["exp_target_shown_not_clicked"])
+            s["fail_target_clicked"] += bool(row["exp_target_ever_clicked"])
+            s["max_page_size"] = max(s["max_page_size"], row["exp_max_page_size"])
     print(json.dumps({k: dict(v) for k, v in summary.items()}, ensure_ascii=False, indent=1))
 
 
@@ -398,10 +605,13 @@ def main() -> None:
     r.add_argument("--endpoint", default="http://127.0.0.1:5200")
     r.add_argument("--tokenizer")
     r.add_argument("--max-action-steps", type=int, default=30)
+    r.add_argument("--stop-file", help="该文件存在时，在下一题开始前安全退出（退出码 4）")
     c = sub.add_parser("compare")
     c.add_argument("--input", nargs="+", required=True)
-    c.add_argument("--replay", required=True)
+    c.add_argument("--replay", nargs="+", required=True)
     c.add_argument("--out-dir", required=True)
+    c.add_argument("--results-name", default="replay_results.csv")
+    c.add_argument("--exposure-out", help="写逐轮派生表（不含原文，.csv.gz），并在逐题表中加曝光列")
     args = parser.parse_args()
     {"prepare": cmd_prepare, "run": cmd_run, "compare": cmd_compare}[args.command](args)
 

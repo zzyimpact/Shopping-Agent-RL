@@ -27,12 +27,12 @@
    - fixed-128 的 E0/E1 在 AutoDL，其余在 sulab；
    - Direct 第 45–50 步在 NPU 数值路径上训练。
 5. GRPO 的 400 个调度任务中，322 个属于 SFT 冻结示范任务（CL-12）。
-6. 历史评测没有保存 Observation 原文。已验证环境重放可以逐字还原（427/427 轮），可作为“经验证可重建”的补充，与原始记录分开标注。
+6. 历史评测没有保存 Observation 原文。环境重放已验证可逐字还原（Direct 新数据 427/427 轮），并已对 E0/E1/E3 全量重放：4029/4029 题的终局与逐轮 token 数全部一致，定级为“经验证可重建”，与原始记录分开标注（`replay_full/`）。
 
 **模型行为的主要发现（WP04）。** 是否点开过目标商品，几乎决定了成败：E1 点开过目标的占 46.7%，其中 56% 成功。主要瓶颈如下：
 
 - **B1 目标页上的规格处理**：E1 点开目标后仍失败的 273 题中，262 题与规格有关。
-- **B2 到达目标前不探索、不恢复**：SFT 之后看详情页的比例从 54% 降到 3.5%，复刻了 Teacher 的直达路径。
+- **B2 到达目标前不探索、不恢复**：SFT 之后看详情页的比例从 54% 降到 3.5%，复刻了 Teacher 的直达路径。全量环境重放显示，这类失败中约 **72%** 的目标已经出现在模型看过的结果页（名次中位数 3），只有约 28% 是没检索到。所以 B2 以**选择失败**为主，不是检索失败。
 - **B3 状态跟踪与工具使用不稳**。
 
 两条 GRPO 都没有改变这些失败机制。
@@ -56,7 +56,7 @@
 | Data Audit · Teacher | `teacher_audit/` | attempts 5997 → genuine 4051 → accepted 2673 → frozen 2659 的流转、泄漏与隔离、子集、成本，16 条 findings |
 | Data Audit · Training | `training_audit/` | 两条 GRPO 逐步时间线、跨设备续训连续性、同调度配对、LoRA 漂移、SFT 三档，11 条 findings |
 | Data Audit · Evaluation | `eval_audit/` | 可比性矩阵、548 项指标复算、统一逐题长表 `episodes_long.csv.gz`，17 条 findings |
-| Replay | `replay_pilot/`、`replay_full/`（进行中） | 重放方法、逐字一致性验证、证据分级 |
+| Replay | `replay_pilot/`、`replay_full/` | 重放方法、逐字一致性验证、E0/E1/E3 全量重放（4029 题全部一致）、逐轮目标曝光派生表 `search_exposure.csv.gz`（不含原文；原文约 84 MB 在 sulab，交付时进 Release） |
 | Agent Behavior & Badcase | `diagnosis/` | 能力画像、taxonomy、同题对照、Badcase Bank（3623 条，规则标签全覆盖，LLM 语义审查 60 条，非人工金标准）、业务指标 |
 | Phase II Proposal | `diagnosis/phase2_proposal.md` | 优先瓶颈、首个 V1→V2 方案、对照与验收、数据治理（Dev / Hard-case / Fresh Holdout） |
 | Asset Handoff | `assets/` | sulab 盘点、Master Artifact Manifest 草稿（96 行）、拆包上传方案、Liger A 探针摘录；接收脚本 `scripts/phase1_final/receive_assets.sh` |

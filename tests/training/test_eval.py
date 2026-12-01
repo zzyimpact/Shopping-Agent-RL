@@ -26,6 +26,8 @@ def test_aggregation_and_episode_output(tmp_path):
     responses = [json.loads(line) for line in (tmp_path / "responses.jsonl").read_text().splitlines()]
     assert [row["task_id"] for row in responses] == ["t1", "t2"]
     assert all(row["visible_response"].startswith("Thought:") for row in responses)
+    assert all(row["policy_observation_role"] == "user" and row["policy_observation"] for row in responses)
+    assert "Instruction: buy shoes" in responses[0]["policy_observation"]
 
 
 def test_manifest_split_and_scenario_are_not_interchangeable(tmp_path):

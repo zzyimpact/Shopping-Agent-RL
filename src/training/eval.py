@@ -191,6 +191,9 @@ def evaluate_policy(*, policy: Any, scenario: str, task_ids: Iterable[str], env_
                 append_metrics(path / "responses.jsonl", {
                     "task_id": current_task, "turn": self.turn, "captured_at_ns": time.time_ns(),
                     "manifest_index": manifest_index, "episode_seed": current_seed,
+                    # 只记录：本轮生成前模型实际看到的最后一条消息（即当时的 Observation 原文），不改变输入与随机流（Phase I 收尾）
+                    "policy_observation": self.last_messages[-1]["content"],
+                    "policy_observation_role": self.last_messages[-1]["role"],
                     "visible_response": response, "generated_tokens": usage.get("generated_tokens"),
                     "at_token_cap": normal_cap,
                     **generation,

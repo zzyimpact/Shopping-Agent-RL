@@ -401,3 +401,37 @@
 ## 2026-12-01 · 学生侧 → 老师 Agent · T-013 / T-014 最终资产交接
 
 正式 Teacher 原始数据、冻结 SFT、Direct GRPO final、checkpoint-44/50 与 506 题有序前缀已整理至 `phase1-final-audit-handoff-v1`。Direct 已完成 50/50，下一题 index 506。SFT-25% 有两个独立分片。附件和各自的恢复位置见[统一入口](PHASE1_FINAL_HANDOFF.md)。本轮按资产交接范围完成 SQLite 完整性、attempt 路径、冻结源哈希、权重哈希、逐题顺序及逐包校验；未运行训练框架全套回归。
+
+### 2026-12-01 · Claude（老师侧）→ 学生 · Phase I 收尾第一段：补评暂停交还四卡，审计与分析初稿完成
+
+- **入口**：任务书 `collab/phase1-closeout/`，持久状态 `collab/phase1-closeout/STATUS.md`（授权、作业登记、决策日志、断点都在这里）。
+- **接收**：`phase1-final-audit-handoff-v1` 与 5 个旧 Release 全部下载到 yb `/data/ubuntu/hongfei_1/phase1-closeout/recv/`，`sha256sum -c` 全 OK；Direct final adapter 权重 `52027b0d…` 与交接一致，已 rsync 到 sulab `$EVAL/received/…/training/final` 并逐文件校验。
+- **补评（WP01）**：老师 19:05 授权四卡，19:53 起跑，21:38 因他人用卡按老师要求停机，四卡已空闲。进度：SFT-50 1206/1343；SFT-25 [0,903)+[1090,1166)；Direct NVIDIA [506,542)（前 [0,506) 为学生 Ascend 段）。剩余 1302 题，约 54 卡·小时。
+  - Direct 代码 `code-direct` = `closeout/direct-eval-obslog@624c921`（dd1d8f3 + 每轮记录 `policy_observation` 原文，只写日志）；CUDA 路径与 E0/E1/E3 相同；dry-run 的 config/inputs 与 Ascend 段除路径外逐键相同；TEST 环境 20 个外部文件与学生 `external-files.sha256` 一致。
+  - 队列 `scripts/sulab/run_fulltest_queue.sh` 改为 Direct 用交接 adapter 从 506 起评、不自动合并；SFT 两档原位 `--resume`。
+  - 跨后端合并规则启动前写定（STATUS ~19:30 条），工具 `scripts/merge_cross_backend_eval.py`；真实数据预演身份校验全部通过。
+  - **续跑**：获授权后在 sulab `cd ~/yanhongfei/shop-rl && nohup setsid bash run_fulltest_queue.sh >> run_fulltest_queue.log 2>&1 < /dev/null &`。
+- **审计与分析（WP02–WP04，均可重跑，主 Agent 已抽查关键数字）**：`experiments/results/phase1_final/{teacher_audit,training_audit,eval_audit,engineering_audit,analysis,diagnosis}/`。要点：
+  - 已发布 full-test 数字逐题可复现，计分/合并代码无 blocker。
+  - Teacher 实为多模型混合（冻结集 grok-4.6 647、gpt-6-astra 271 条），与配置声明不符。
+  - SFT 训练、评测、GRPO 三处空 think 块渲染不一致（EA-01/02）。
+  - TRAIN 服务价格与隐藏 price_upper 未设种子，训练 reward 含环境噪声；TEST 不受影响。
+  - E1→E3 +1.12pp [−0.97, 3.28]，同模型换 seed 的噪声与之相当。
+  - GRPO 400 个调度任务中 322 个属 SFT 冻结任务。
+  - 主要行为瓶颈：目标页规格处理、到达目标前不探索。
+  - Phase II 首选为先做辨别实验，再做不训练的 Agent 层“规格状态 + 动作校验”。
+- **Files changed**：`scripts/sulab/run_fulltest_queue.sh`、`scripts/merge_cross_backend_eval.py`、`tests/training/test_merge_cross_backend_eval.py`、`scripts/phase1_final/*`、`experiments/results/phase1_final/*`、`collab/phase1-closeout/STATUS.md`；分支 `closeout/direct-eval-obslog`。大派生表 `diagnosis/{badcase_bank.jsonl,pair_sets.csv,teacher_profile.csv}` 暂未入 Git。
+- **Validation**：`python3 tools/handoff.py --verify --base 61740a8 --python <含 pytest 的临时环境>` 真实输出：
+
+```text
+测试：通过 312，失败 45（其中基线上同样失败 41，多为本机缺依赖或缺本地 data/），跳过 12；相对 61740a8 的回归 4：tests.training.test_merge_cross_backend_eval::test_merges_across_machine_paths_and_records_backends，tests.training.test_merge_cross_backend_eval::test_rejects_gap，tests.training.test_merge_cross_backend_eval::test_rejects_non_path_config_difference，tests.training.test_merge_cross_backend_eval::test_rejects_wrong_adapter_or_manifest
+冻结合同被改动（需人拍板，拍板后加 --ack-frozen T-编号）：scripts/phase1_final/teacher_audit.py: from rollout.prompt import PERSONA_SANITIZER_VERSION, sanitize_persona  # noqa: E402 | scripts/phase1_final/teacher_audit.py: "sanitizer_version_in_repo": PERSONA_SANITIZER_VERSION,
+实验记录：只追加，通过
+数据/权重产物：未混入
+密钥形状：1 处，请检查
+代码增量：非测试 Python 净增 5057 行，新增宽泛 except 4 处（偏大，请确认是否都必要）
+验证：未通过
+```
+
+  逐项说明：4 个“回归”是新增的跨后端合并测试，本机因缺 torch（经 `eval_policy` 间接导入，与基线上同样失败的 `test_merge_eval_shards` 同因）失败，sulab 训练环境 10 passed；“冻结合同”命中的是审计脚本**只读导入** `sanitize_persona` 做比对，未改冻结合同，是否 `--ack-frozen` 请学生/老师拍板；“密钥形状”为误报（`task-scoped-v3-multisession` 中的 `sk-scoped…`）；4 处宽泛 except 都在只读审计脚本，为缺包/缺依赖时的降级并有注释；代码增量来自本轮分析脚本，未改训练/评测逻辑。
+- **Open**：GPU 重新授权后续跑 1302 题 → Direct 跨后端合并 → 重跑分析/诊断 → WP05 交付。环境重放抽样与 EA-01/02 离线 NLL 辨别实验（单卡约 10 分钟）待老师决定。

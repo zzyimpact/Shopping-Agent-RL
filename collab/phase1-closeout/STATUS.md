@@ -6,13 +6,13 @@
 
 | Field | Value |
 |---|---|
-| Last updated (with timezone) | 2026-12-01 21:15 CST（以 sulab `date` 为准；本机时钟/时区不可靠） |
+| Last updated (with timezone) | 2026-12-01 21:45 CST（sulab `date`） |
 | Coordinator / session | Claude（老师侧主 Agent，yb 机器 `/data/ubuntu/hongfei_1/Shopping-Agent-RL`） |
 | Repository commit / active branches | main `61740a8`；Direct 原评测代码 `ascend/direct-grpo-44@dd1d8f3` |
 | Latest student handoff document / release | `collab/PHASE1_FINAL_HANDOFF.md`；Release `phase1-final-audit-handoff-v1`（13 附件，已下载至 yb `/data/ubuntu/hongfei_1/phase1-closeout/recv/`，`sha256sum -c` 12/12 OK） |
-| Authorized GPUs / time window | 老师 2026-12-01 确认：sulab 四卡（2d78ded4 / 14e198c1 / 9833282e / e2b6567f）全部用于本轮，跑完为止；老师要求归还时安全暂停 |
-| Active run directories / monitoring entry | sulab 队列 `~/yanhongfei/shop-rl/run_fulltest_queue.sh`（PID 202595，日志 `run_fulltest_queue.log`，段表 `fulltest_jobs.tsv`）；评测日志 `$EVAL/logs/<run>.log`；运行目录 `$RUNS/sulab-{sft050,sft025}-full-single_persona-seed1[-from1090]`、`$RUNS/sulab-grpo-direct-final-full-single_persona-seed1-from506` |
-| Next concrete action | 监控队列；SFT-50 完成后其卡自动拆分 Direct 剩余题；编写跨后端合并包装；并行 CPU 审计 |
+| Authorized GPUs / time window | 老师 2026-12-01 19:05 授权四卡；**21:38 老师要求归还（他人用卡），已全部停止、四卡 47.1/47.4 GiB 空闲**。重新开跑需老师再次明确授权 |
+| Active run directories / monitoring entry | 无运行中任务。断点：sulab `~/yanhongfei/shop-rl/fulltest_jobs.tsv`（四段），运行目录见 §3 |
+| Next concrete action | GPU：获授权后在 sulab 执行 `cd ~/yanhongfei/shop-rl && nohup setsid bash run_fulltest_queue.sh >> run_fulltest_queue.log 2>&1 < /dev/null &`（自动按段表 `--resume`；首次续跑请确认 Direct 段在 code-direct 下以 `--resume --start-index 506` 恢复成功）。CPU：继续审计/分析/交付准备 |
 | Blocking decisions | 无 |
 | Final report / artifact index | 待生成 |
 
@@ -22,7 +22,7 @@
 
 | ID | Work package | Owner | Status | Evidence / next action |
 |---|---|---|---|---|
-| WP01 | 接收资产与剩余正式实验 | Claude（主） | IN_PROGRESS | 四段补评运行中，见 §3 |
+| WP01 | 接收资产与剩余正式实验 | Claude（主） | BLOCKED | 21:38 交还四卡暂停；剩余 1302 题，断点完整，见 §3 与 Next action |
 | WP02 | 工程与数据审计 | Claude（主）+ 子 Agent | READY_FOR_REVIEW | 四项审计均已交回并经主 Agent 抽查：`experiments/results/phase1_final/{teacher_audit,training_audit,eval_audit,engineering_audit}/`；待补：新补评 run 登记入 eval_audit、Observation 重放抽样 |
 | WP03 | 实验分析与研究结论 | Claude（主）+ 子 Agent | IN_PROGRESS | 流水线与初稿完成（E0/E1/E3 + fixed-128），待 E2/SFT-25/50 完整结果重跑 |
 | WP04 | Agent 诊断与 Phase II 建议 | Claude（主）+ 子 Agent | IN_PROGRESS | 第一版完成（E0/E1/E3 + E2 部分），待 E2 带观测新数据重跑 |
@@ -34,10 +34,10 @@
 
 | Job / model | Run identity | GPU / UUID | Assigned task set | Completed valid | Process / log | Status / ETA / last check |
 |---|---|---|---|---|---|---|
-| sft050@0 | SFT-50 full-test，code-sulab `0377805`，原位 `--resume` | 2d78ded4 | [0,1343)，缺 [1164,1343) | 1164 → 运行中 | 队列子进程，`logs/sulab-sft050-full-single_persona-seed1.log` | 2026-12-01 19:53 起 |
-| sft025@0 | SFT-25 full-test 主段，code-sulab，`--resume` | 14e198c1 | [0,1090)，缺 [863,1090) | 863 → 运行中 | `logs/sulab-sft025-full-single_persona-seed1.log` | 19:53 起 |
-| sft025@1090 | SFT-25 分段，code-shard `9de457c`，`--resume` | 9833282e | [1090,1343)，缺 [1120,1343) | 30 → 运行中 | `logs/sulab-sft025-full-single_persona-seed1-from1090.log` | 19:53 起 |
-| grpo-direct@506 | Direct final（adapter sha `52027b0d…`），code-direct `624c921`，新目录 `--start-index 506` | e2b6567f | [506,1343) | 0 → 运行中；首题 506/seed 507/`941032515498` 与交接一致 | `logs/sulab-grpo-direct-final-full-single_persona-seed1-from506.log` | 19:53 起；SFT-50 完成后队列自动拆分 |
+| sft050@0 | SFT-50 full-test，code-sulab `0377805`，原位 `--resume` | 2d78ded4 | [0,1343)，缺 [1206,1343) 共 137 | 1206（本轮 +42） | `logs/sulab-sft050-full-single_persona-seed1.log` | 19:53 起，21:38 停 |
+| sft025@0 | SFT-25 full-test 主段，code-sulab，`--resume` | 14e198c1 | [0,1090)，缺 [903,1090) 共 187 | 903（本轮 +40） | `logs/sulab-sft025-full-single_persona-seed1.log` | 19:53 起，21:38 停 |
+| sft025@1090 | SFT-25 分段，code-shard `9de457c`，`--resume` | 9833282e | [1090,1343)，缺 [1166,1343) 共 177 | 76（本轮 +46） | `logs/sulab-sft025-full-single_persona-seed1-from1090.log` | 19:53 起，21:38 停 |
+| grpo-direct@506 | Direct final（adapter sha `52027b0d…`），code-direct `624c921`，新目录 `--start-index 506` | e2b6567f | [506,1343) | 36：[506,542)，缺 [542,1343) 共 801；首题 506/seed 507/`941032515498` 与交接一致 | `logs/sulab-grpo-direct-final-full-single_persona-seed1-from506.log` | 19:53 起，21:38 停 |
 
 ## 4. Evidence / decision / blocker log
 
@@ -61,6 +61,8 @@
 | 2026-12-01 ~20:55 | WP02 | 工程代码审计（子 Agent，18 条 findings，无 blocker；计分/聚合/续跑/合并代码正确）。主 Agent 复核探针输出确认 **EA-01/02 格式不一致**：SFT 训练文本 assistant 前无 think 块，评测生成前缀为空 `<think>\n\n</think>\n\n`，GRPO 追加式 token 流每个历史回合都带空 think 块而评测重渲染的历史没有。影响 E1/SFT-25/50/E3/E2 的训练-推理一致性，大小未测。EA-03 补充 TR-04：TRAIN reset 时隐藏的 `price_upper` 亦取自未设种子的全局随机流。EA-04 Direct 45–50 步与评测代码不在 main。EA-05（suspected）JVM 崩溃疑与 Flask threaded 线程经 JNI 挂接累积有关。EA-06 GRPO 实际等价组内标准化 REINFORCE（ratio≡1、beta=0），方法描述需按此写 | `experiments/results/phase1_final/engineering_audit/`、`probes/format_probe.out.txt` | EA-01/02 列为 Phase II 首要辨别实验（离线 teacher forcing NLL，单卡约 10 分钟，评测结束后提议，不擅自执行）；EA-04 交付时合并说明分支 |
 | 2026-12-01 21:12 | WP03 | 分析流水线与报告初稿（子 Agent；自检复现 t004 E0→E1 ΔCI，主 Agent 核实 CL-12）：C1 Base→SFT +16.83pp [14.30,19.43]；C2 SFT→SFT-init GRPO +1.12pp [−0.97,3.28]，p=0.34；同模型换 seed 逐题翻转率 15.9%（同设备），n=1343 时同模型配对差 SD≈1.1–1.3pp。**CL-12**：GRPO 400 个调度任务中 322 个属 SFT 冻结示范任务（主 Agent 复核 schedule.json 与 train.jsonl 交集 = 322）。E2/SFT-25/50 以 partial 占位 | `experiments/results/phase1_final/analysis/`、`claims.csv` | 补评合并后改 `analysis_runs.json` 并 `REAUDIT=1 bash .../regenerate.sh` |
 | 2026-12-01 ~21:40 | WP04 | 行为诊断第一版（子 Agent；主 Agent 从原始动作复算 E1 点过目标 46.7%、其中成功 56.3%、未点目标判成功 11 题，与报告一致）：瓶颈 B1 目标页规格处理（E1 点过目标仍失败 273 题中 262 题与规格相关）、B2 到达目标前不探索/不恢复（SFT 后看详情页 54%→3.5%）、B3 状态跟踪/工具鲁棒性；GRPO 未改变失败机制。Badcase Bank 3623 条，规则标签全覆盖、LLM 语义审查 60 条（非人工金标准）。Phase II 首选：P0 三个辨别实验（think 格式 NLL、新 E2 观测统计目标是否出现在结果页、TRAIN 价格固定种子）→ P1 不训练的 Agent 层“规格状态 + 动作校验” | `experiments/results/phase1_final/diagnosis/`；大表 `badcase_bank.jsonl`/`pair_sets.csv`/`teacher_profile.csv` 暂不入 Git，最终版压缩后提交或入 Release | 补评后按报告命令重跑 |
+| 2026-12-01 21:38 | WP01 | **按老师要求停机交还四卡**：先停队列，再 SIGTERM 四个评测（10 秒内全部退出），TEST 服务因 4 个孤儿会话被 `eval_env.py stop` 拒绝，核对 pidfile 的 pid/starttime/argv 后 SIGTERM 停止并删 pidfile；四卡 47.1/47.4 GiB 空闲，无我方进程。本轮实测速度：SFT 约 2.3 分钟/题，Direct 约 2.6 分钟/题。剩余 137+187+177+801 = 1302 题，单卡约 2.3×501+2.6×801 ≈ 54 卡·小时（四卡约 14–18 小时，Direct 为长板）。停机中断题未落盘，续跑从头执行；errors.jsonl 中 SFT 两段的 infrastructure_error 均为 11-25 历史记录，本次停机未新增（SIGTERM 不写 errors，见 EV-10） | `run_fulltest_queue.log` 末行；torch `mem_get_info` | 卡归还；CPU 审计继续 |
+| 2026-12-01 21:45 | 全局 | 老师指示：卡先停，审计等不需 GPU 的工作继续由 Agent 推进 | — | 继续 WP02–WP05 的 CPU 部分 |
 | 2026-12-01 21:15 | 全局 | **更正**：本表此前若干条时间由主 Agent 估写，晚于实际（曾写到 12-02 00:30）。已按 sulab `date` 与事件先后改为近似真实时间（带 ~）；合并规则确在 19:51 启动补评之前写定 | sulab `date`；git 提交顺序 | 之后时间一律取 sulab `date` |
 | 2026-12-01 19:40 | WP01 | BLOCKER：sulab SSH（100.100.56.83:2200）连接超时，公网入口 banner 超时 | 本机 ssh 重试多次 | 等待恢复；期间做本地资产接收与 CPU 审计 |
 

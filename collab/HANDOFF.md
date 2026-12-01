@@ -397,3 +397,7 @@
 - **Open decisions**：剩余 837 题在本机还是其他服务器续评，由学生决定。506 题部分 Rsucc=0.11067193675889328，不是最终 Direct full-test 指标，不做正式模型优劣结论。
 - **Deviation from DESIGN.md**：Ascend 后端、RNG、SDPA、主存 offload 和停止节点见 `experiments/deviations.md` 末节；未改变 G/K、reward、LR、context、采样预算或 evaluator。
 - **Next command**：在选定环境完成合法路径映射后，沿用同一 `fulltest` 目录和正式入口 `--resume`，从 manifest_index=506、episode_seed=507、task_id=941032515498 续评；不要重跑前 506 个有效 episode，也不要重新训练 Direct。
+
+## 2026-12-01 · 学生侧 → 老师 Agent · T-013 / T-014 最终资产交接
+
+正式 Teacher 原始数据、冻结 SFT、Direct GRPO final、checkpoint-44/50 与 506 题有序前缀已整理至 `phase1-final-audit-handoff-v1`。Direct 已完成 50/50，下一题 index 506。SFT-25% 有两个独立分片。附件和各自的恢复位置见[统一入口](PHASE1_FINAL_HANDOFF.md)。本轮按资产交接范围完成 SQLite 完整性、attempt 路径、冻结源哈希、权重哈希、逐题顺序及逐包校验；未运行训练框架全套回归。

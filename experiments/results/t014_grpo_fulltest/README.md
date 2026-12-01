@@ -1,5 +1,7 @@
 # T-014 GRPO 训练与完整测试集交接（2026-11-25 停机）
 
+> 2026-12-01 更新：Direct 已完成第 50 次 update。下文的 checkpoint-42 续训命令属于 11 月 25 日历史现场。当前 506 题前缀、最终 adapter 与剩余评测入口见[最终交接](../../../collab/PHASE1_FINAL_HANDOFF.md)。
+
 2026-11-25 16:21 他人需用卡，按用户要求停下 sulab 上的全部任务（方案 B 完整测试集队列、GRPO 看守与直接训练），
 已完成与未完成的部分都归档到 GitHub Release `t014-grpo-fulltest-handoff-v1`。sulab 上的运行目录与全部 checkpoint 保留未删。
 

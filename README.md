@@ -2,6 +2,8 @@
 
 基于 [ShopSimulator](https://github.com/ShopAgent-Team/ShopSimulator) 的 Qwen3-8B 购物智能体 post-training 项目，覆盖 teacher trajectory collection、成功轨迹筛选、SFT、真实多步 online GRPO 和 held-out evaluation。当前只推进 `single_persona` 场景；`single` 场景暂缓。
 
+**2026-12-01 老师 Agent 接收入口**　[Phase I 最终资产与续评说明](collab/PHASE1_FINAL_HANDOFF.md) · [新旧 Release 附件索引](collab/PHASE1_RELEASE_ASSETS.tsv)
+
 ## 当前状态（2026-11-28）
 
 - Teacher 数据已冻结：`single_persona_budgeted_v1`，共 **2659** 条 SFT 样本。

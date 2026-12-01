@@ -1,0 +1,16 @@
+experiment,identity,task_set,n,success,wrong_category,attribute_mismatch,option_mismatch,over_budget,other_unsuccessful,format_error,invalid_action,context_limit,step_limit_loop,step_limit_wander
+E0,formal,full1343,1343,138,10,275,118,0,0,22,395,57,328,0
+E1,formal,full1343,1343,364,27,417,232,0,0,16,63,42,180,2
+E3,formal,full1343,1343,379,17,403,230,0,0,23,63,37,190,1
+E2,partial,full1343,506,56,11,93,57,0,0,11,146,20,112,0
+SFT-25,partial,full1343,893,96,9,173,82,0,0,16,265,25,227,0
+SFT-50,partial,full1343,1164,169,16,292,143,0,0,21,264,41,218,0
+E0@128,aux,fixed128,128,9,0,30,12,0,0,3,40,5,29,0
+SFT-25@128,aux,fixed128,128,15,0,31,14,0,0,1,37,4,26,0
+SFT-50@128,aux,fixed128,128,18,2,44,10,0,0,4,27,4,19,0
+E1@128,aux,fixed128,128,36,1,41,23,0,0,3,7,3,14,0
+few-shot-2@128,aux,fixed128,128,12,0,38,8,0,0,5,33,5,27,0
+E2@ckpt14@128,aux,fixed128,128,8,1,25,13,0,0,4,42,8,27,0
+E3@ckpt26@128,aux,fixed128,128,30,0,48,24,0,0,1,8,2,15,0
+27B-ref@128,aux,fixed128,128,36,2,42,4,0,0,43,0,0,1,0
+27B-1024diag@128,diagnostic,fixed128,128,50,1,51,9,0,0,10,3,0,4,0

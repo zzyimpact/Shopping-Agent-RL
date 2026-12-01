@@ -1,0 +1,7 @@
+kind,model_a,model_b,same_device,note,n,both_success,only_a,only_b,both_fail,discordant,discordance_rate,disc_ci_lo,disc_ci_hi,mean_abs_diff_r_strict,identical_action_sequences,implied_null_sd_pp_n1343
+同模型·换 seed（fixed-128 vs full-test 同题）,E0,E0@128,False,fixed-128 在 AutoDL，full 在 sulab,128,2,13,7,106,20,0.15625,0.103484,0.229048,0.163672,2,1.07863
+同模型·换 seed（fixed-128 vs full-test 同题）,E1,E1@128,False,fixed-128 在 AutoDL，full 在 sulab,128,23,17,13,75,30,0.234375,0.169394,0.314835,0.261505,7,1.32105
+同模型·换 seed（fixed-128 vs full-test 同题）,SFT-25,SFT-25@128,True,均为 sulab、同 commit 0377805,83,4,5,5,69,10,0.120482,0.0667769,0.207763,0.12992,0,0.947159
+同模型·换 seed（fixed-128 vs full-test 同题）,SFT-50,SFT-50@128,True,均为 sulab、同 commit 0377805,112,6,10,11,85,21,0.1875,0.126035,0.269691,0.212617,4,1.18158
+不同模型·同 seed（full-test 正式）,E0,E1,True,Base→SFT,1343,78,60,286,919,346,0.257632,0.234957,0.28169,0.288391,17,
+不同模型·同 seed（full-test 正式）,E1,E3,True,SFT→SFT-init GRPO,1343,264,100,115,864,215,0.160089,0.141451,0.180666,0.186897,401,

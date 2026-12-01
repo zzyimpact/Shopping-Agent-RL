@@ -1,0 +1,241 @@
+experiment,identity,task_set,dimension,value,n,share,mean_steps,mean_generated_tokens,r_strict,r_succ
+E0,formal,full1343,status,success,138,0.102755,5.60145,619.167,1,
+E0,formal,full1343,status,terminal_unsuccessful,403,0.300074,6.8933,788.628,0.0473251,
+E0,formal,full1343,status,invalid_action,395,0.294118,4.71646,563.327,0,
+E0,formal,full1343,status,malformed_action,22,0.0163812,2.86364,581.909,0,
+E0,formal,full1343,status,max_steps,328,0.244229,30,3194.66,0,
+E0,formal,full1343,status,context_limit,57,0.0424423,24,2936.74,0,
+E0,formal,full1343,steps_bucket,≤4,469,0.349218,,,0.179673,0.157783
+E0,formal,full1343,steps_bucket,5–6,223,0.166046,,,0.153144,0.139013
+E0,formal,full1343,steps_bucket,7–10,192,0.142964,,,0.155131,0.135417
+E0,formal,full1343,steps_bucket,11–20,78,0.0580789,,,0.113706,0.0897436
+E0,formal,full1343,steps_bucket,21–29,53,0.0394639,,,0,0
+E0,formal,full1343,steps_bucket,30,328,0.244229,,,0,0
+E0,formal,full1343,generated_tokens_quartile,"(123.999, 485.5]",336,0.250186,,,0.185466,0.166667
+E0,formal,full1343,generated_tokens_quartile,"(485.5, 709.0]",336,0.250186,,,0.180531,0.157738
+E0,formal,full1343,generated_tokens_quartile,"(709.0, 2455.0]",335,0.249442,,,0.0987971,0.0835821
+E0,formal,full1343,generated_tokens_quartile,"(2455.0, 6766.0]",336,0.250186,,,0.00297619,0.00297619
+E1,formal,full1343,status,success,364,0.271035,4.23626,370.06,1,
+E1,formal,full1343,status,terminal_unsuccessful,676,0.503351,4.40533,394.195,0.0877377,
+E1,formal,full1343,status,invalid_action,63,0.0469099,4.11111,404.651,0,
+E1,formal,full1343,status,malformed_action,16,0.0119136,3,402.25,0,
+E1,formal,full1343,status,max_steps,182,0.135517,30,2556.22,0,
+E1,formal,full1343,status,context_limit,42,0.0312733,22.5,2263.1,0,
+E1,formal,full1343,steps_bucket,≤4,932,0.693969,,,0.394467,0.341202
+E1,formal,full1343,steps_bucket,5–6,123,0.091586,,,0.356039,0.292683
+E1,formal,full1343,steps_bucket,7–10,53,0.0394639,,,0.205189,0.169811
+E1,formal,full1343,steps_bucket,11–20,26,0.0193596,,,0.0384615,0.0384615
+E1,formal,full1343,steps_bucket,21–29,27,0.0201042,,,0,0
+E1,formal,full1343,steps_bucket,30,182,0.135517,,,0,0
+E1,formal,full1343,generated_tokens_quartile,"(105.999, 318.0]",340,0.253165,,,0.397934,0.35
+E1,formal,full1343,generated_tokens_quartile,"(318.0, 382.0]",335,0.249442,,,0.376354,0.316418
+E1,formal,full1343,generated_tokens_quartile,"(382.0, 521.0]",334,0.248697,,,0.417843,0.356287
+E1,formal,full1343,generated_tokens_quartile,"(521.0, 4888.0]",334,0.248697,,,0.066991,0.0598802
+E3,formal,full1343,status,success,379,0.282204,4.29024,374.902,1,
+E3,formal,full1343,status,terminal_unsuccessful,650,0.483991,4.46,400.475,0.10043,
+E3,formal,full1343,status,invalid_action,63,0.0469099,4.19048,379.905,0,
+E3,formal,full1343,status,malformed_action,23,0.0171258,3.3913,423.565,0,
+E3,formal,full1343,status,max_steps,191,0.142219,30,2635.23,0,
+E3,formal,full1343,status,context_limit,37,0.0275503,21.4595,2261.16,0,
+E3,formal,full1343,steps_bucket,≤4,923,0.687267,,,0.410974,0.353196
+E3,formal,full1343,steps_bucket,5–6,122,0.0908414,,,0.413193,0.344262
+E3,formal,full1343,steps_bucket,7–10,53,0.0394639,,,0.205189,0.150943
+E3,formal,full1343,steps_bucket,11–20,31,0.0230827,,,0.11828,0.0967742
+E3,formal,full1343,steps_bucket,21–29,23,0.0171258,,,0,0
+E3,formal,full1343,steps_bucket,30,191,0.142219,,,0,0
+E3,formal,full1343,generated_tokens_quartile,"(140.999, 319.0]",338,0.251675,,,0.42357,0.372781
+E3,formal,full1343,generated_tokens_quartile,"(319.0, 380.0]",334,0.248697,,,0.4427,0.377246
+E3,formal,full1343,generated_tokens_quartile,"(380.0, 530.5]",335,0.249442,,,0.371272,0.307463
+E3,formal,full1343,generated_tokens_quartile,"(530.5, 5500.0]",336,0.250186,,,0.0859375,0.0714286
+E2,partial,full1343,status,success,56,0.110672,5.53571,638.732,1,
+E2,partial,full1343,status,terminal_unsuccessful,161,0.318182,7.04969,809.019,0.0507476,
+E2,partial,full1343,status,invalid_action,146,0.288538,4.87671,578.404,0,
+E2,partial,full1343,status,malformed_action,11,0.0217391,2.45455,560.182,0,
+E2,partial,full1343,status,max_steps,112,0.221344,30,3305.21,0,
+E2,partial,full1343,status,context_limit,20,0.0395257,24.65,3040.9,0,
+E2,partial,full1343,steps_bucket,≤4,183,0.36166,,,0.199454,0.174863
+E2,partial,full1343,steps_bucket,5–6,82,0.162055,,,0.168744,0.146341
+E2,partial,full1343,steps_bucket,7–10,71,0.140316,,,0.124413,0.112676
+E2,partial,full1343,steps_bucket,11–20,41,0.0810277,,,0.121951,0.097561
+E2,partial,full1343,steps_bucket,21–29,17,0.0335968,,,0,0
+E2,partial,full1343,steps_bucket,30,112,0.221344,,,0,0
+E2,partial,full1343,generated_tokens_quartile,"(166.999, 485.0]",129,0.254941,,,0.189922,0.162791
+E2,partial,full1343,generated_tokens_quartile,"(485.0, 709.5]",124,0.245059,,,0.18417,0.16129
+E2,partial,full1343,generated_tokens_quartile,"(709.5, 2172.5]",126,0.249012,,,0.133598,0.119048
+E2,partial,full1343,generated_tokens_quartile,"(2172.5, 6324.0]",127,0.250988,,,0,0
+SFT-25,partial,full1343,status,success,96,0.107503,5.76042,622.156,1,
+SFT-25,partial,full1343,status,terminal_unsuccessful,264,0.295633,6.51894,753.943,0.0696893,
+SFT-25,partial,full1343,status,invalid_action,265,0.296753,4.84528,563.011,0,
+SFT-25,partial,full1343,status,malformed_action,16,0.0179171,2.8125,579.625,0,
+SFT-25,partial,full1343,status,max_steps,227,0.254199,30,3189.67,0,
+SFT-25,partial,full1343,status,context_limit,25,0.0279955,23.48,3058.2,0,
+SFT-25,partial,full1343,steps_bucket,≤4,343,0.384099,,,0.20117,0.174927
+SFT-25,partial,full1343,steps_bucket,5–6,144,0.161254,,,0.141386,0.125
+SFT-25,partial,full1343,steps_bucket,7–10,102,0.114222,,,0.145789,0.0980392
+SFT-25,partial,full1343,steps_bucket,11–20,52,0.0582307,,,0.157051,0.115385
+SFT-25,partial,full1343,steps_bucket,21–29,25,0.0279955,,,0.08,0.08
+SFT-25,partial,full1343,steps_bucket,30,227,0.254199,,,0,0
+SFT-25,partial,full1343,generated_tokens_quartile,"(126.999, 464.0]",225,0.25196,,,0.205926,0.182222
+SFT-25,partial,full1343,generated_tokens_quartile,"(464.0, 667.0]",222,0.2486,,,0.184358,0.157658
+SFT-25,partial,full1343,generated_tokens_quartile,"(667.0, 2407.0]",223,0.24972,,,0.117207,0.0852018
+SFT-25,partial,full1343,generated_tokens_quartile,"(2407.0, 5725.0]",223,0.24972,,,0.0044843,0.0044843
+SFT-50,partial,full1343,status,success,169,0.145189,4.80473,499.462,1,
+SFT-50,partial,full1343,status,terminal_unsuccessful,451,0.387457,5.02882,548.257,0.063383,
+SFT-50,partial,full1343,status,invalid_action,264,0.226804,4.55303,498.288,0,
+SFT-50,partial,full1343,status,malformed_action,21,0.0180412,3.28571,595.238,0,
+SFT-50,partial,full1343,status,max_steps,218,0.187285,30,3122.5,0,
+SFT-50,partial,full1343,status,context_limit,41,0.0352234,22.9268,2777.39,0,
+SFT-50,partial,full1343,steps_bucket,≤4,610,0.524055,,,0.239867,0.206557
+SFT-50,partial,full1343,steps_bucket,5–6,162,0.139175,,,0.193651,0.160494
+SFT-50,partial,full1343,steps_bucket,7–10,104,0.0893471,,,0.146314,0.134615
+SFT-50,partial,full1343,steps_bucket,11–20,38,0.032646,,,0.12312,0.0789474
+SFT-50,partial,full1343,steps_bucket,21–29,32,0.0274914,,,0,0
+SFT-50,partial,full1343,steps_bucket,30,218,0.187285,,,0,0
+SFT-50,partial,full1343,generated_tokens_quartile,"(114.999, 397.75]",291,0.25,,,0.207446,0.185567
+SFT-50,partial,full1343,generated_tokens_quartile,"(397.75, 515.5]",291,0.25,,,0.241409,0.199313
+SFT-50,partial,full1343,generated_tokens_quartile,"(515.5, 1112.25]",291,0.25,,,0.215202,0.189003
+SFT-50,partial,full1343,generated_tokens_quartile,"(1112.25, 6598.0]",291,0.25,,,0.0149321,0.00687285
+E0@128,aux,fixed128,status,success,9,0.0703125,5.22222,607.333,1,
+E0@128,aux,fixed128,status,terminal_unsuccessful,42,0.328125,6.38095,773.667,0.0345238,
+E0@128,aux,fixed128,status,invalid_action,40,0.3125,4.45,506.05,0,
+E0@128,aux,fixed128,status,malformed_action,3,0.0234375,8,915,0,
+E0@128,aux,fixed128,status,max_steps,29,0.226562,30,3174.79,0,
+E0@128,aux,fixed128,status,context_limit,5,0.0390625,22.8,3121.8,0,
+E0@128,aux,fixed128,steps_bucket,≤4,50,0.390625,,,0.09,0.08
+E0@128,aux,fixed128,steps_bucket,5–6,21,0.164062,,,0.160714,0.142857
+E0@128,aux,fixed128,steps_bucket,7–10,17,0.132812,,,0.151471,0.117647
+E0@128,aux,fixed128,steps_bucket,11–20,7,0.0546875,,,0,0
+E0@128,aux,fixed128,steps_bucket,21–29,4,0.03125,,,0,0
+E0@128,aux,fixed128,steps_bucket,30,29,0.226562,,,0,0
+E0@128,aux,fixed128,generated_tokens_quartile,"(228.999, 474.25]",32,0.25,,,0.078125,0.0625
+E0@128,aux,fixed128,generated_tokens_quartile,"(474.25, 669.5]",32,0.25,,,0.136719,0.125
+E0@128,aux,fixed128,generated_tokens_quartile,"(669.5, 2079.5]",32,0.25,,,0.111719,0.09375
+E0@128,aux,fixed128,generated_tokens_quartile,"(2079.5, 7093.0]",32,0.25,,,0,0
+SFT-25@128,aux,fixed128,status,success,15,0.117188,5.46667,571.533,1,
+SFT-25@128,aux,fixed128,status,terminal_unsuccessful,45,0.351562,5.28889,624.667,0.0172222,
+SFT-25@128,aux,fixed128,status,invalid_action,37,0.289062,4.45946,536.297,0,
+SFT-25@128,aux,fixed128,status,malformed_action,1,0.0078125,2,267,0,
+SFT-25@128,aux,fixed128,status,max_steps,26,0.203125,30,3151.77,0,
+SFT-25@128,aux,fixed128,status,context_limit,4,0.03125,23.75,2373.25,0,
+SFT-25@128,aux,fixed128,steps_bucket,≤4,57,0.445312,,,0.136404,0.122807
+SFT-25@128,aux,fixed128,steps_bucket,5–6,23,0.179688,,,0.26087,0.26087
+SFT-25@128,aux,fixed128,steps_bucket,7–10,13,0.101562,,,0.0769231,0.0769231
+SFT-25@128,aux,fixed128,steps_bucket,11–20,6,0.046875,,,0.166667,0.166667
+SFT-25@128,aux,fixed128,steps_bucket,21–29,3,0.0234375,,,0,0
+SFT-25@128,aux,fixed128,steps_bucket,30,26,0.203125,,,0,0
+SFT-25@128,aux,fixed128,generated_tokens_quartile,"(119.999, 426.5]",32,0.25,,,0.117969,0.09375
+SFT-25@128,aux,fixed128,generated_tokens_quartile,"(426.5, 577.5]",32,0.25,,,0.25,0.25
+SFT-25@128,aux,fixed128,generated_tokens_quartile,"(577.5, 1486.25]",32,0.25,,,0.125,0.125
+SFT-25@128,aux,fixed128,generated_tokens_quartile,"(1486.25, 4280.0]",32,0.25,,,0,0
+SFT-50@128,aux,fixed128,status,success,18,0.140625,4.27778,457.111,1,
+SFT-50@128,aux,fixed128,status,terminal_unsuccessful,56,0.4375,5.32143,557.696,0.0641794,
+SFT-50@128,aux,fixed128,status,invalid_action,27,0.210938,4.92593,526.741,0,
+SFT-50@128,aux,fixed128,status,malformed_action,4,0.03125,3.25,521.25,0,
+SFT-50@128,aux,fixed128,status,max_steps,19,0.148438,30,3030.89,0,
+SFT-50@128,aux,fixed128,status,context_limit,4,0.03125,24.25,2641.25,0,
+SFT-50@128,aux,fixed128,steps_bucket,≤4,64,0.5,,,0.231027,0.203125
+SFT-50@128,aux,fixed128,steps_bucket,5–6,24,0.1875,,,0.208333,0.208333
+SFT-50@128,aux,fixed128,steps_bucket,7–10,12,0.09375,,,0.100694,0
+SFT-50@128,aux,fixed128,steps_bucket,11–20,5,0.0390625,,,0.12,0
+SFT-50@128,aux,fixed128,steps_bucket,21–29,4,0.03125,,,0,0
+SFT-50@128,aux,fixed128,steps_bucket,30,19,0.148438,,,0,0
+SFT-50@128,aux,fixed128,generated_tokens_quartile,"(216.999, 399.75]",32,0.25,,,0.219866,0.1875
+SFT-50@128,aux,fixed128,generated_tokens_quartile,"(399.75, 509.0]",32,0.25,,,0.242188,0.21875
+SFT-50@128,aux,fixed128,generated_tokens_quartile,"(509.0, 864.25]",32,0.25,,,0.182292,0.15625
+SFT-50@128,aux,fixed128,generated_tokens_quartile,"(864.25, 4208.0]",32,0.25,,,0.0304687,0
+E1@128,aux,fixed128,status,success,36,0.28125,4.22222,359.444,1,
+E1@128,aux,fixed128,status,terminal_unsuccessful,65,0.507812,4.4,391.092,0.0770147,
+E1@128,aux,fixed128,status,invalid_action,7,0.0546875,4.57143,433.571,0,
+E1@128,aux,fixed128,status,malformed_action,3,0.0234375,1.66667,242.333,0,
+E1@128,aux,fixed128,status,max_steps,14,0.109375,30,2889.79,0,
+E1@128,aux,fixed128,status,context_limit,3,0.0234375,26.3333,2128.33,0,
+E1@128,aux,fixed128,steps_bucket,≤4,94,0.734375,,,0.341755,0.308511
+E1@128,aux,fixed128,steps_bucket,5–6,12,0.09375,,,0.722222,0.583333
+E1@128,aux,fixed128,steps_bucket,7–10,1,0.0078125,,,0,0
+E1@128,aux,fixed128,steps_bucket,11–20,4,0.03125,,,0.0535714,0
+E1@128,aux,fixed128,steps_bucket,21–29,3,0.0234375,,,0,0
+E1@128,aux,fixed128,steps_bucket,30,14,0.109375,,,0,0
+E1@128,aux,fixed128,generated_tokens_quartile,"(159.999, 310.75]",32,0.25,,,0.34375,0.3125
+E1@128,aux,fixed128,generated_tokens_quartile,"(310.75, 351.5]",32,0.25,,,0.427083,0.40625
+E1@128,aux,fixed128,generated_tokens_quartile,"(351.5, 468.0]",32,0.25,,,0.347656,0.28125
+E1@128,aux,fixed128,generated_tokens_quartile,"(468.0, 4549.0]",32,0.25,,,0.162946,0.125
+few-shot-2@128,aux,fixed128,status,success,12,0.09375,5.25,693.667,1,
+few-shot-2@128,aux,fixed128,status,terminal_unsuccessful,46,0.359375,5.15217,661.957,0.0304089,
+few-shot-2@128,aux,fixed128,status,invalid_action,33,0.257812,4.12121,539.061,0,
+few-shot-2@128,aux,fixed128,status,malformed_action,5,0.0390625,2.8,702.6,0,
+few-shot-2@128,aux,fixed128,status,max_steps,27,0.210938,30,3694.41,0,
+few-shot-2@128,aux,fixed128,status,context_limit,5,0.0390625,23.2,3424,0,
+few-shot-2@128,aux,fixed128,steps_bucket,≤4,71,0.554688,,,0.0850939,0.0704225
+few-shot-2@128,aux,fixed128,steps_bucket,5–6,11,0.0859375,,,0.363636,0.363636
+few-shot-2@128,aux,fixed128,steps_bucket,7–10,12,0.09375,,,0.279762,0.25
+few-shot-2@128,aux,fixed128,steps_bucket,11–20,4,0.03125,,,0,0
+few-shot-2@128,aux,fixed128,steps_bucket,21–29,3,0.0234375,,,0,0
+few-shot-2@128,aux,fixed128,steps_bucket,30,27,0.210938,,,0,0
+few-shot-2@128,aux,fixed128,generated_tokens_quartile,"(213.999, 475.5]",32,0.25,,,0.126302,0.09375
+few-shot-2@128,aux,fixed128,generated_tokens_quartile,"(475.5, 601.0]",32,0.25,,,0.09375,0.09375
+few-shot-2@128,aux,fixed128,generated_tokens_quartile,"(601.0, 2216.5]",32,0.25,,,0.198661,0.1875
+few-shot-2@128,aux,fixed128,generated_tokens_quartile,"(2216.5, 5251.0]",32,0.25,,,0,0
+E2@ckpt14@128,aux,fixed128,status,success,8,0.0625,4.5,497.75,1,
+E2@ckpt14@128,aux,fixed128,status,terminal_unsuccessful,39,0.304688,7.15385,774.513,0.0502137,
+E2@ckpt14@128,aux,fixed128,status,invalid_action,42,0.328125,4.71429,554.833,0,
+E2@ckpt14@128,aux,fixed128,status,malformed_action,4,0.03125,2.5,423.25,0,
+E2@ckpt14@128,aux,fixed128,status,max_steps,27,0.210938,30,3183.59,0,
+E2@ckpt14@128,aux,fixed128,status,context_limit,8,0.0625,24.125,2952.5,0,
+E2@ckpt14@128,aux,fixed128,steps_bucket,≤4,45,0.351562,,,0.122222,0.111111
+E2@ckpt14@128,aux,fixed128,steps_bucket,5–6,27,0.210938,,,0.154321,0.111111
+E2@ckpt14@128,aux,fixed128,steps_bucket,7–10,14,0.109375,,,0.00892857,0
+E2@ckpt14@128,aux,fixed128,steps_bucket,11–20,8,0.0625,,,0.0208333,0
+E2@ckpt14@128,aux,fixed128,steps_bucket,21–29,7,0.0546875,,,0,0
+E2@ckpt14@128,aux,fixed128,steps_bucket,30,27,0.210938,,,0,0
+E2@ckpt14@128,aux,fixed128,generated_tokens_quartile,"(263.999, 473.5]",32,0.25,,,0.09375,0.09375
+E2@ckpt14@128,aux,fixed128,generated_tokens_quartile,"(473.5, 659.0]",32,0.25,,,0.177083,0.125
+E2@ckpt14@128,aux,fixed128,generated_tokens_quartile,"(659.0, 2291.75]",32,0.25,,,0.0403646,0.03125
+E2@ckpt14@128,aux,fixed128,generated_tokens_quartile,"(2291.75, 7037.0]",32,0.25,,,0,0
+E3@ckpt26@128,aux,fixed128,status,success,30,0.234375,4.13333,373.433,1,
+E3@ckpt26@128,aux,fixed128,status,terminal_unsuccessful,72,0.5625,4.56944,407.764,0.0783234,
+E3@ckpt26@128,aux,fixed128,status,invalid_action,8,0.0625,4,374.5,0,
+E3@ckpt26@128,aux,fixed128,status,malformed_action,1,0.0078125,4,508,0,
+E3@ckpt26@128,aux,fixed128,status,max_steps,15,0.117188,30,2727.87,0,
+E3@ckpt26@128,aux,fixed128,status,context_limit,2,0.015625,19.5,1683,0,
+E3@ckpt26@128,aux,fixed128,steps_bucket,≤4,89,0.695312,,,0.337079,0.292135
+E3@ckpt26@128,aux,fixed128,steps_bucket,5–6,12,0.09375,,,0.39375,0.333333
+E3@ckpt26@128,aux,fixed128,steps_bucket,7–10,9,0.0703125,,,0.101587,0
+E3@ckpt26@128,aux,fixed128,steps_bucket,11–20,2,0.015625,,,0,0
+E3@ckpt26@128,aux,fixed128,steps_bucket,21–29,1,0.0078125,,,0,0
+E3@ckpt26@128,aux,fixed128,steps_bucket,30,15,0.117188,,,0,0
+E3@ckpt26@128,aux,fixed128,generated_tokens_quartile,"(137.999, 313.25]",32,0.25,,,0.3125,0.25
+E3@ckpt26@128,aux,fixed128,generated_tokens_quartile,"(313.25, 390.0]",32,0.25,,,0.390625,0.34375
+E3@ckpt26@128,aux,fixed128,generated_tokens_quartile,"(390.0, 507.25]",32,0.25,,,0.319531,0.28125
+E3@ckpt26@128,aux,fixed128,generated_tokens_quartile,"(507.25, 3819.0]",32,0.25,,,0.0910714,0.0625
+27B-ref@128,aux,fixed128,status,success,36,0.28125,4.27778,736.389,1,
+27B-ref@128,aux,fixed128,status,terminal_unsuccessful,48,0.375,6.20833,1051.31,0.0331101,
+27B-ref@128,aux,fixed128,status,invalid_action,0,0,,,,
+27B-ref@128,aux,fixed128,status,malformed_action,43,0.335938,1.4186,780.907,0,
+27B-ref@128,aux,fixed128,status,max_steps,1,0.0078125,30,3621,0,
+27B-ref@128,aux,fixed128,status,context_limit,0,0,,,,
+27B-ref@128,aux,fixed128,steps_bucket,≤4,96,0.75,,,0.302517,0.291667
+27B-ref@128,aux,fixed128,steps_bucket,5–6,19,0.148438,,,0.432331,0.421053
+27B-ref@128,aux,fixed128,steps_bucket,7–10,8,0.0625,,,0,0
+27B-ref@128,aux,fixed128,steps_bucket,11–20,3,0.0234375,,,0.111111,0
+27B-ref@128,aux,fixed128,steps_bucket,21–29,0,0,,,,
+27B-ref@128,aux,fixed128,steps_bucket,30,2,0.015625,,,0,0
+27B-ref@128,aux,fixed128,generated_tokens_quartile,"(358.999, 637.75]",32,0.25,,,0.3125,0.3125
+27B-ref@128,aux,fixed128,generated_tokens_quartile,"(637.75, 727.0]",32,0.25,,,0.208333,0.1875
+27B-ref@128,aux,fixed128,generated_tokens_quartile,"(727.0, 954.75]",32,0.25,,,0.506696,0.5
+27B-ref@128,aux,fixed128,generated_tokens_quartile,"(954.75, 3621.0]",32,0.25,,,0.147135,0.125
+27B-1024diag@128,diagnostic,fixed128,status,success,50,0.390625,5.1,948.44,1,
+27B-1024diag@128,diagnostic,fixed128,status,terminal_unsuccessful,61,0.476562,5.52459,1311.08,0.072502,
+27B-1024diag@128,diagnostic,fixed128,status,invalid_action,3,0.0234375,16,4184.33,0,
+27B-1024diag@128,diagnostic,fixed128,status,malformed_action,10,0.078125,1,1144.4,0,
+27B-1024diag@128,diagnostic,fixed128,status,max_steps,4,0.03125,30,3428.25,0,
+27B-1024diag@128,diagnostic,fixed128,status,context_limit,0,0,,,,
+27B-1024diag@128,diagnostic,fixed128,steps_bucket,≤4,80,0.625,,,0.452604,0.425
+27B-1024diag@128,diagnostic,fixed128,steps_bucket,5–6,24,0.1875,,,0.50372,0.416667
+27B-1024diag@128,diagnostic,fixed128,steps_bucket,7–10,12,0.09375,,,0.34375,0.333333
+27B-1024diag@128,diagnostic,fixed128,steps_bucket,11–20,7,0.0546875,,,0.285714,0.285714
+27B-1024diag@128,diagnostic,fixed128,steps_bucket,21–29,1,0.0078125,,,0,0
+27B-1024diag@128,diagnostic,fixed128,steps_bucket,30,4,0.03125,,,0,0
+27B-1024diag@128,diagnostic,fixed128,generated_tokens_quartile,"(318.999, 700.75]",32,0.25,,,0.651042,0.625
+27B-1024diag@128,diagnostic,fixed128,generated_tokens_quartile,"(700.75, 1019.0]",32,0.25,,,0.50651,0.4375
+27B-1024diag@128,diagnostic,fixed128,generated_tokens_quartile,"(1019.0, 1330.25]",32,0.25,,,0.266927,0.25
+27B-1024diag@128,diagnostic,fixed128,generated_tokens_quartile,"(1330.25, 5385.0]",32,0.25,,,0.276228,0.25

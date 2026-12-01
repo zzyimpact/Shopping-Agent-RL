@@ -1,0 +1,90 @@
+{
+  "_说明": [
+    "WP03 最终实验分析的运行登记。analysis.py 只按本文件取数，不自动猜测实验身份。",
+    "identity: formal=正式（必须完整覆盖 expected_n 题、题号 0..n-1 各一次，否则脚本报错退出）；partial=部分覆盖（只进描述性同题子集表，不进正式对比）；aux=辅助（fixed-128 等）；diagnostic=诊断（改变预算等，不与正式口径对照）。",
+    "source.type=long_table：从 eval_audit/episodes_long.csv.gz 取 experiment+task_set 且 canonical=True 的行（eval_evidence_audit.py 的 REGISTRY 须先登记新目录并重跑）。",
+    "source.type=episodes_dirs：直接读运行目录（含 eval/episodes.jsonl 与 eval/responses.jsonl），路径相对 recv_root 或绝对路径；device 为该目录的后端标签；可选 range=[lo,hi) 限定题号（跨后端合并后的单一目录可用 device_by_range）。",
+    "补跑完成后：把 E2/SFT-25/SFT-50 的 identity 改为 formal，并把 source 换成合并后的目录（见各条 _when_complete 示例），再运行 experiments/results/phase1_final/analysis/regenerate.sh（若新目录经 eval_evidence_audit REGISTRY 登记，则用 REAUDIT=1）。"
+  ],
+  "long_table": "experiments/results/phase1_final/eval_audit/episodes_long.csv.gz",
+  "recv_root": "/data/ubuntu/hongfei_1/phase1-closeout/recv",
+  "manifests": {
+    "full1343": "t004-full-test-v1/test_single_persona.json",
+    "fixed128": "t005-t014-fixed128-v1/eval_128_single_persona.json"
+  },
+  "training_audit": "experiments/results/phase1_final/training_audit",
+  "teacher_audit": "experiments/results/phase1_final/teacher_audit",
+  "bootstrap": {"n": 10000, "seed": 0, "note": "与 scripts/full_test_report.py / fixed128_report.py 相同：按题配对自助法，random.Random(0) 逐次 randrange 生成下标，同一题数的所有模型与指标共用同一组下标"},
+  "experiments": [
+    {"key": "E0", "label": "E0 Base", "task_set": "full1343", "identity": "formal", "expected_n": 1343,
+     "source": {"type": "long_table", "experiment": "E0"}},
+    {"key": "E1", "label": "E1 SFT-100%", "task_set": "full1343", "identity": "formal", "expected_n": 1343,
+     "source": {"type": "long_table", "experiment": "E1"}},
+    {"key": "E3", "label": "E3 SFT-init GRPO", "task_set": "full1343", "identity": "formal", "expected_n": 1343,
+     "source": {"type": "long_table", "experiment": "E3"}},
+    {"key": "E2", "label": "E2 Direct GRPO", "task_set": "full1343", "identity": "partial", "expected_n": 1343,
+     "source": {"type": "long_table", "experiment": "E2"},
+     "_when_complete": {"identity": "formal",
+       "source": {"type": "episodes_dirs", "dirs": [{"dir": "<跨后端合并输出目录（含 eval/episodes.jsonl、merge.json）>",
+         "device_by_range": [[0, 506, "Ascend 910B4（NPU）"], [506, 1343, "sulab RTX 4090 D 48GB（单卡）"]]}]}}},
+    {"key": "SFT-25", "label": "SFT-25%", "task_set": "full1343", "identity": "partial", "expected_n": 1343,
+     "source": {"type": "long_table", "experiment": "SFT-25"},
+     "_when_complete": {"identity": "formal",
+       "source": {"type": "episodes_dirs", "dirs": [{"dir": "<SFT-25 合并目录>", "device": "sulab RTX 4090 D 48GB（单卡）"}]}}},
+    {"key": "SFT-50", "label": "SFT-50%", "task_set": "full1343", "identity": "partial", "expected_n": 1343,
+     "source": {"type": "long_table", "experiment": "SFT-50"},
+     "_when_complete": {"identity": "formal",
+       "source": {"type": "episodes_dirs", "dirs": [{"dir": "<SFT-50 合并目录>", "device": "sulab RTX 4090 D 48GB（单卡）"}]}}},
+
+    {"key": "E0@128", "label": "E0 Base (fixed-128)", "task_set": "fixed128", "identity": "aux", "expected_n": 128,
+     "source": {"type": "long_table", "experiment": "E0"}},
+    {"key": "SFT-25@128", "label": "SFT-25% (fixed-128)", "task_set": "fixed128", "identity": "aux", "expected_n": 128,
+     "source": {"type": "long_table", "experiment": "SFT-25"}},
+    {"key": "SFT-50@128", "label": "SFT-50% (fixed-128)", "task_set": "fixed128", "identity": "aux", "expected_n": 128,
+     "source": {"type": "long_table", "experiment": "SFT-50"}},
+    {"key": "E1@128", "label": "E1 SFT-100% (fixed-128)", "task_set": "fixed128", "identity": "aux", "expected_n": 128,
+     "source": {"type": "long_table", "experiment": "E1"}},
+    {"key": "few-shot-2@128", "label": "Base few-shot-2 (fixed-128)", "task_set": "fixed128", "identity": "aux", "expected_n": 128,
+     "source": {"type": "long_table", "experiment": "few-shot-2"}},
+    {"key": "E2@ckpt14@128", "label": "Direct GRPO ckpt-14 (fixed-128)", "task_set": "fixed128", "identity": "aux", "expected_n": 128,
+     "source": {"type": "long_table", "experiment": "E2@ckpt14"}},
+    {"key": "E3@ckpt26@128", "label": "SFT-init GRPO ckpt-26 (fixed-128)", "task_set": "fixed128", "identity": "aux", "expected_n": 128,
+     "source": {"type": "long_table", "experiment": "E3@ckpt26"}},
+    {"key": "27B-ref@128", "label": "Qwen 27B FP8 参考, 512 tok (fixed-128)", "task_set": "fixed128", "identity": "aux", "expected_n": 128,
+     "source": {"type": "long_table", "experiment": "27B-ref"}},
+    {"key": "27B-1024diag@128", "label": "Qwen 27B FP8 诊断, 1024 tok (fixed-128)", "task_set": "fixed128", "identity": "diagnostic", "expected_n": 128,
+     "source": {"type": "long_table", "experiment": "27B-1024diag"}}
+  ],
+  "comparisons": [
+    {"id": "C1", "a": "E0", "b": "E1", "family": "primary", "question": "Q1", "label": "Base→SFT"},
+    {"id": "C2", "a": "E1", "b": "E3", "family": "primary", "question": "Q3", "label": "SFT→SFT-init GRPO"},
+    {"id": "C3", "a": "E0", "b": "E2", "family": "primary", "question": "Q3", "label": "Base→Direct GRPO"},
+    {"id": "C4", "a": "E2", "b": "E3", "family": "primary", "question": "Q3", "label": "Direct vs SFT-init GRPO"},
+    {"id": "C5", "a": "E0", "b": "SFT-25", "family": "primary", "question": "Q2", "label": "Base→SFT-25%"},
+    {"id": "C6", "a": "SFT-25", "b": "SFT-50", "family": "primary", "question": "Q2", "label": "SFT-25%→SFT-50%"},
+    {"id": "C7", "a": "SFT-50", "b": "E1", "family": "primary", "question": "Q2", "label": "SFT-50%→SFT-100%"},
+
+    {"id": "A1", "a": "E0@128", "b": "few-shot-2@128", "family": "aux_fixed128", "question": "Q4", "label": "Base→few-shot-2（跨设备）"},
+    {"id": "A2", "a": "SFT-25@128", "b": "SFT-50@128", "family": "aux_fixed128", "question": "Q2", "label": "SFT-25%→50%（同设备）"},
+    {"id": "A3", "a": "SFT-50@128", "b": "E1@128", "family": "aux_fixed128", "question": "Q2", "label": "SFT-50%→100%（跨设备）"},
+    {"id": "A4", "a": "E1@128", "b": "E3@ckpt26@128", "family": "aux_fixed128", "question": "Q3", "label": "SFT→SFT-init ckpt26（跨设备）"},
+    {"id": "A5", "a": "E0@128", "b": "E2@ckpt14@128", "family": "aux_fixed128", "question": "Q3", "label": "Base→Direct ckpt14（跨设备）"},
+    {"id": "A6", "a": "E1@128", "b": "27B-ref@128", "family": "aux_fixed128", "question": "Q4", "label": "SFT-8B→27B 参考（27B 不可逐题复现）"},
+    {"id": "A7", "a": "27B-ref@128", "b": "27B-1024diag@128", "family": "diagnostic", "question": "Q4", "label": "27B 512→1024 tok（诊断）"}
+  ],
+  "did": [
+    {"id": "D1", "label": "(E3−E1)−(E2−E0)：SFT-init 相对起点的增益 − Direct 相对起点的增益", "plus": ["E3", "E0"], "minus": ["E1", "E2"], "question": "Q3"}
+  ],
+  "noise_pairs": [
+    {"experiment_full": "E0", "experiment_128": "E0@128", "same_device": false, "note": "fixed-128 在 AutoDL，full 在 sulab"},
+    {"experiment_full": "E1", "experiment_128": "E1@128", "same_device": false, "note": "fixed-128 在 AutoDL，full 在 sulab"},
+    {"experiment_full": "SFT-25", "experiment_128": "SFT-25@128", "same_device": true, "note": "均为 sulab、同 commit 0377805"},
+    {"experiment_full": "SFT-50", "experiment_128": "SFT-50@128", "same_device": true, "note": "均为 sulab、同 commit 0377805"}
+  ],
+  "sft_dose": [
+    {"run": "E0", "examples": 0, "updates": 0, "full": "E0", "fixed": "E0@128"},
+    {"run": "SFT25_665", "examples": 665, "full": "SFT-25", "fixed": "SFT-25@128"},
+    {"run": "SFT50_1330", "examples": 1330, "full": "SFT-50", "fixed": "SFT-50@128"},
+    {"run": "E1_full_2659", "examples": 2659, "full": "E1", "fixed": "E1@128"}
+  ]
+}

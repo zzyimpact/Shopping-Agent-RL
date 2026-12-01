@@ -1,0 +1,9 @@
+class,n,model,mean_steps,mean_generated_tokens,clicked_target,first_product_is_target,bought,looping,n_search,n_option_clicks,n_detail_views,n_back_to_search,mean_thought_chars,top_primary
+fixed,286,E0,12.2797,1366.56,0.493007,0.454545,0.51049,0.34965,1.91608,2.25175,2.64336,0.895105,161.678,"{""invalid_action"": 110, ""step_limit_loop"": 68, ""attribute_mismatch"": 54, ""option_mismatch"": 36}"
+fixed,286,E1,4.25175,373.224,0.965035,0.933566,1,0.0034965,1.02448,1.12238,0.0104895,0.0244755,110.451,"{""success"": 286}"
+broken,60,E0,5.98333,651.633,0.983333,0.85,0.966667,0.0833333,1.05,1.46667,0.516667,0.05,150.949,"{""success"": 60}"
+broken,60,E1,12.95,1057.37,0.416667,0.416667,0.6,0.35,2.63333,6.18333,0,1.45,105.201,"{""option_mismatch"": 20, ""step_limit_loop"": 16, ""attribute_mismatch"": 12, ""context_limit"": 5}"
+both_success,78,E0,5.30769,594.192,0.987179,0.935897,0.923077,0.0769231,1.08974,1.20513,0.423077,0.0897436,150.587,"{""success"": 78}"
+both_success,78,E1,4.17949,358.462,0.987179,0.961538,1,0,1.01282,1.08974,0,0.0128205,106.143,"{""success"": 78}"
+both_fail,919,E0,13.4929,1498.95,0.247008,0.218716,0.457018,0.420022,1.80522,2.99238,2.72579,0.750816,161.879,"{""invalid_action"": 285, ""step_limit_loop"": 260, ""attribute_mismatch"": 221, ""option_mismatch"": 82}"
+both_fail,919,E1,9.69859,865.337,0.269859,0.256801,0.704026,0.23395,1.70511,4.55169,0.224157,0.635473,113.147,"{""attribute_mismatch"": 405, ""option_mismatch"": 212, ""step_limit_loop"": 164, ""invalid_action"": 62}"

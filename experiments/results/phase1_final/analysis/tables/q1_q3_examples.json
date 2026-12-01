@@ -1,0 +1,338 @@
+[
+ {
+  "manifest_index": 25,
+  "task_id": "766275601646",
+  "category": "彩妆/香水/美妆工具›面部彩妆›阴影",
+  "why": "C1 修复：E0 无效动作终止 → E1 成功",
+  "models": {
+   "E0": {
+    "run_id": "sulab-base-full-single_persona-seed1-merged",
+    "status": "invalid_action",
+    "primary": "invalid_action",
+    "r_succ": 0.0,
+    "r_strict": 0.0,
+    "steps": 4,
+    "actions": [
+     "search[液体修容盘]",
+     "click[766275601646]",
+     "click[description]",
+     "click[description]"
+    ],
+    "turn1_visible_excerpt": "Thought: 用户需要一款价格在90元左右的液体修容盘，根据用户兴趣偏好中的商品属性偏好，液体是其偏好的材质之一，同时价格区间也在要求范围内。因此，我应该使用搜索功能，以“液体修容盘”作为关键词进行搜索，以找到符合用户需求的商品。\n\nAction: search[液体修容盘]",
+    "last_visible_excerpt": "Thought: 用户需要一款价格在90元左右的液体修容盘，当前页面显示的商品价格区间为89.0到159.0，符合预算。用户兴趣偏好中提到喜欢“提亮”和“修容”功能，因此我需要查看商品的详细功能描述，以确认是否符合用户需求。\n\nAction: click[description]"
+   },
+   "E1": {
+    "run_id": "sulab-sft-full-single_persona-seed1-merged",
+    "status": "success",
+    "primary": "success",
+    "r_succ": 1.0,
+    "r_strict": 1.0,
+    "steps": 4,
+    "actions": [
+     "search[液体修容盘 90元]",
+     "click[766275601646]",
+     "click[01#高光提亮]",
+     "click[buy now]"
+    ],
+    "turn1_visible_excerpt": "Thought: 用户明确需要一款液体修容盘，价格在90元左右。由于搜索功能可用，我将直接搜索“液体修容盘 90元”来找到最符合需求的商品。\nAction: search[液体修容盘 90元]",
+    "last_visible_excerpt": "Thought: 商品价格已明确为 89 元，符合用户预算，并且选择了“01#高光提亮”这一规格。现在可以点击“购买”按钮完成交易。\nAction: click[buy now]"
+   }
+  }
+ },
+ {
+  "manifest_index": 4,
+  "task_id": "929053064248",
+  "category": "厨房/烹饪用具›烧烤/烘焙用具›烧烤架炉/烧烤DIY用具›烧烤车",
+  "why": "C1 修复：E0 30 步循环 → E1 成功",
+  "models": {
+   "E0": {
+    "run_id": "sulab-base-full-single_persona-seed1-merged",
+    "status": "max_steps",
+    "primary": "step_limit_loop",
+    "r_succ": 0.0,
+    "r_strict": 0.0,
+    "steps": 30,
+    "actions": [
+     "search[夜市摆摊用小吃车]",
+     "click[929053064248]",
+     "click[features]",
+     "click[< prev]",
+     "click[description]",
+     "click[< prev]",
+     "click[features]",
+     "click[< prev]",
+     "click[description]",
+     "click[< prev]",
+     "click[features]",
+     "click[< prev]",
+     "click[description]",
+     "click[< prev]",
+     "click[features]",
+     "click[< prev]",
+     "click[description]",
+     "click[< prev]",
+     "click[features]",
+     "click[< prev]",
+     "click[description]",
+     "click[< prev]",
+     "click[features]",
+     "click[< prev]",
+     "click[description]",
+     "click[< prev]",
+     "click[features]",
+     "click[< prev]",
+     "click[description]",
+     "click[< prev]"
+    ],
+    "turn1_visible_excerpt": "Thought: 根据用户的需求，目标是购买一款能做烧烤小吃的小吃车，价格在三千元左右。用户是女性个体经营，关注餐饮设备，且对促销敏感，因此在选择商品时应考虑品牌偏好、价格区间以及功能是否符合需求。目前搜索功能可用，我应该使用“search”操作来查找符合用户需求的商品。\n\nAction: search[夜市摆摊用小吃车]",
+    "last_visible_excerpt": "Thought: 商品详情未正确加载，可能由于网络问题或页面错误导致。为了确保获取准确信息，我需要返回上一页重新尝试查看商品详情。如果详情仍然无法加载，可能需要通过其他方式确认商品是否符合需求。\n\nAction: click[< prev]"
+   },
+   "E1": {
+    "run_id": "sulab-sft-full-single_persona-seed1-merged",
+    "status": "success",
+    "primary": "success",
+    "r_succ": 1.0,
+    "r_strict": 1.0,
+    "steps": 4,
+    "actions": [
+     "search[夜市摆摊用小吃车]",
+     "click[929053064248]",
+     "click[豪华版烧烤炉+油炸]",
+     "click[buy now]"
+    ],
+    "turn1_visible_excerpt": "Thought: 用户需要一款能做烧烤小吃的小吃车，价格在三千左右，且搜索功能可用，因此我将使用“search[夜市摆摊用小吃车]”进行搜索，以找到最符合需求的商品。\nAction: search[夜市摆摊用小吃车]",
+    "last_visible_excerpt": "Thought: 用户需要一款能做烧烤小吃的小吃车，价格在三千左右。当前页面已选择“豪华版烧烤炉+油炸”，价格为2980，符合价格要求，且功能全面，适合烧烤小吃。因此，我将点击【购买】以完成购买。\nAction: click[buy now]"
+   }
+  }
+ },
+ {
+  "manifest_index": 12,
+  "task_id": "794564389024",
+  "category": "电子/电工›接线板/插头›延长线插座",
+  "why": "C1 修复：E0 买错属性 → E1 成功",
+  "models": {
+   "E0": {
+    "run_id": "sulab-base-full-single_persona-seed1-merged",
+    "status": "terminal_unsuccessful",
+    "primary": "attribute_mismatch",
+    "r_succ": 0.0,
+    "r_strict": 0.0,
+    "steps": 3,
+    "actions": [
+     "search[公牛 过载保护 多设备兼容]",
+     "click[787336125785]",
+     "click[buy now]"
+    ],
+    "turn1_visible_excerpt": "Thought: 用户需要一款家用的延长线组件，价格在七十元左右。根据用户的兴趣偏好，他们偏好品牌如“公牛”、“绿联”和“小米”，并且对“过载保护”和“多设备兼容”等功能有偏好。因此，我应该搜索包含这些关键词的商品，以找到最符合用户需求的延长线组件。\n\nAction: search[公牛 过载保护 多设备兼容]",
+    "last_visible_excerpt": "Thought: 用户需要一款价格在七十元左右的家用延长线组件，而当前商品“公牛电动车防过充定时插座充电保护器电瓶充电充满开关自动断电”的价格在40-53元之间，符合预算范围。虽然价格略低于用户期望，但这是唯一符合预算且具备“过载保护”功能的商品。因此，我应点击“Buy Now”以完成购买，同时确保用户的需求得到满足。\n\nAction: click[buy now]"
+   },
+   "E1": {
+    "run_id": "sulab-sft-full-single_persona-seed1-merged",
+    "status": "success",
+    "primary": "success",
+    "r_succ": 1.0,
+    "r_strict": 1.0,
+    "steps": 4,
+    "actions": [
+     "search[家用延长线组件 公牛 绿联 小米 安全性能 多设备兼容 70元]",
+     "click[794564389024]",
+     "click[【两脚插头3米】两孔延长线101001]",
+     "click[buy now]"
+    ],
+    "turn1_visible_excerpt": "Thought: 用户需要一款家用延长线组件，价格在七十元左右，且是五金工具深度用户，偏好公牛、绿联、小米品牌，关注安全性能和多设备兼容。因此，我将搜索符合价格区间且具备安全性能的延长线组件。\nAction: search[家用延长线组件 公牛 绿联 小米 安全性能 多设备兼容 70元]",
+    "last_visible_excerpt": "Thought: 用户需要一款家用延长线组件，价格在七十元左右，且是五金工具深度用户，偏好公牛品牌，关注安全性能和多设备兼容。当前商品价格为68元，符合需求。已选择3米长度规格，现在可以购买该商品。\nAction: click[buy now]"
+   }
+  }
+ },
+ {
+  "manifest_index": 28,
+  "task_id": "656477264290",
+  "category": "工业油品/胶粘/化学/实验室用品›染料",
+  "why": "C1 退化：E0 成功 → E1 失败",
+  "models": {
+   "E0": {
+    "run_id": "sulab-base-full-single_persona-seed1-merged",
+    "status": "success",
+    "primary": "success",
+    "r_succ": 1.0,
+    "r_strict": 1.0,
+    "steps": 8,
+    "actions": [
+     "search[玉米叶大红植物染料]",
+     "click[656477264290]",
+     "click[大红500g]",
+     "click[description]",
+     "click[< prev]",
+     "click[features]",
+     "click[< prev]",
+     "click[buy now]"
+    ],
+    "turn1_visible_excerpt": "Thought: 根据用户的个人文档，用户偏好“手工艺材料”类目，且最近搜索过“500g厂家直销碱性植物染料”和“木头干花玉米叶染料”，说明用户需要的是用于植物染色的染料，特别是玉米叶染色。用户明确提到需要“大红色”的染料，预算为70元。因此，我需要搜索与玉米叶染色相关的大红色染料，并确保价格在预算范围内。\n\nAction: search[玉米叶大红植物染料]",
+    "last_visible_excerpt": "Thought: 用户需要大红色玉米叶染料，且预算为70元。当前页面显示“大红500g”价格正好为70元，符合预算要求。由于该商品是用户需求的直接匹配项，且价格符合预算，此时应直接点击“Buy Now”进行购买。\n\nAction: click[buy now]"
+   },
+   "E1": {
+    "run_id": "sulab-sft-full-single_persona-seed1-merged",
+    "status": "terminal_unsuccessful",
+    "primary": "attribute_mismatch",
+    "r_succ": 0.0,
+    "r_strict": 0.0,
+    "steps": 4,
+    "actions": [
+     "search[玉米叶染料 大红]",
+     "click[845135164051]",
+     "click[1公斤优质精品酸性大红gr]",
+     "click[buy now]"
+    ],
+    "turn1_visible_excerpt": "Thought: 用户明确表示要玉米叶染色，并且需要大红色的染料，预算在70元左右。根据用户最近14天的搜索关键词，如“500g厂家直销碱性植物染料”和“木头干花玉米叶染料”，可推测用户对植物染料有较高的需求。因此，首先应搜索“玉米叶染料 大红”来寻找最符合需求的商品。\nAction: search[玉米叶染料 大红]",
+    "last_visible_excerpt": "Thought: 用户需要玉米叶染色的大红色染料，预算在70元左右。当前选择的“1公斤优质精品酸性大红gr”价格为36元，符合预算且适合玉米叶染色需求。接下来可以点击【购买】完成购买流程。\nAction: click[buy now]"
+   }
+  }
+ },
+ {
+  "manifest_index": 52,
+  "task_id": "583682398104",
+  "category": "电子元器件市场›分立器件›场效应管",
+  "why": "共同失败：E1 点开过目标商品但最终买错属性",
+  "models": {
+   "E0": {
+    "run_id": "sulab-base-full-single_persona-seed1-merged",
+    "status": "invalid_action",
+    "primary": "invalid_action",
+    "r_succ": 0.0,
+    "r_strict": 0.0,
+    "steps": 4,
+    "actions": [
+     "search[全新进口原装的场效应管]",
+     "click[583682398104]",
+     "click[description]",
+     "click[description]"
+    ],
+    "turn1_visible_excerpt": "Thought: 根据用户的兴趣偏好，他们倾向于购买电子元器件，特别是场效应管。用户最近搜索了“全新进口原装的场效应管”，并且偏好品牌如Infineon和Texas Instruments。同时，用户对价格敏感，希望在2元左右购买。因此，我应该搜索“全新进口原装的场效应管”以找到符合需求的商品。\nAction: search[全新进口原装的场效应管]",
+    "last_visible_excerpt": "Thought: 用户希望购买价格在2元左右的场效应管，当前页面显示的商品价格在1.0到2.0之间，符合预算。商品名称中包含多个型号，如IRF540N、IRF640NPBF、IRF740PBF、IRF840，这些都是常见的场效应管型号。根据用户的兴趣偏好，他们倾向于购买Infineon和Texas Instruments品牌的产品，但当前页面并未明确显示品牌信息。因此，我需要进一步查看商品详情，确认是否符合品牌偏好。点击“description”以查看商品描述。\nAction: click[description]"
+   },
+   "E1": {
+    "run_id": "sulab-sft-full-single_persona-seed1-merged",
+    "status": "terminal_unsuccessful",
+    "primary": "attribute_mismatch",
+    "r_succ": 0.0,
+    "r_strict": 0.0,
+    "steps": 4,
+    "actions": [
+     "search[全新进口原装场效应管 2元]",
+     "click[583682398104]",
+     "click[irf540n全新进口原装]",
+     "click[buy now]"
+    ],
+    "turn1_visible_excerpt": "Thought: 用户明确需要一个价格在2元左右的场效应管，且最近搜索关键词中包含“全新进口原装的场效应管”，表明对原装和品质有一定要求。我将根据价格和品牌偏好，搜索符合预算的场效应管。\nAction: search[全新进口原装场效应管 2元]",
+    "last_visible_excerpt": "Thought: 用户明确需要价格在2元左右的场效应管，且“irf540n全新进口原装”已选中，符合预算和需求。我将直接点击“Buy Now”完成购买。\nAction: click[buy now]"
+   }
+  }
+ },
+ {
+  "manifest_index": 34,
+  "task_id": "854248270861",
+  "category": "五金/工具›手动工具›涂刷工具›滚筒刷",
+  "why": "C2 修复：E1 失败 → E3 成功（前若干回合逐 token 相同）",
+  "models": {
+   "E1": {
+    "run_id": "sulab-sft-full-single_persona-seed1-merged",
+    "status": "terminal_unsuccessful",
+    "primary": "attribute_mismatch",
+    "r_succ": 0.0,
+    "r_strict": 0.0,
+    "steps": 5,
+    "actions": [
+     "search[德国 滚筒刷 30-40元]",
+     "click[857160513121]",
+     "click[9寸高棉滚筒刷-dl528209]",
+     "click[4寸高棉滚筒刷-dl528204]",
+     "click[buy now]"
+    ],
+    "turn1_visible_excerpt": "Thought: 用户明确表示想要德国生产的滚筒刷，价格范围在30元到40元之间。由于搜索功能可用，我将使用搜索关键词来精准匹配用户需求。\nAction: search[德国 滚筒刷 30-40元]",
+    "last_visible_excerpt": "Thought: 当前商品\"4寸高棉滚筒刷-dl528204\"价格为39元，符合用户设定的30元到40元的价格范围。因此，我将点击【购买】按钮完成购买。\nAction: click[buy now]"
+   },
+   "E3": {
+    "run_id": "sulab-grpo-sft-init-final-full-single_persona-seed1-merged",
+    "status": "success",
+    "primary": "success",
+    "r_succ": 1.0,
+    "r_strict": 1.0,
+    "steps": 4,
+    "actions": [
+     "search[德国 滚筒刷 30-40元]",
+     "click[854248270861]",
+     "click[d4806单把4寸丝光大师滚刷]",
+     "click[buy now]"
+    ],
+    "turn1_visible_excerpt": "Thought: 用户明确表示想要德国生产的滚筒刷，价格范围在30元到40元之间。由于搜索功能可用，我将使用搜索关键词来精准匹配用户需求。\nAction: search[德国 滚筒刷 30-40元]",
+    "last_visible_excerpt": "Thought: 当前商品“d4806单把4寸丝光大师滚刷”明确标明为德国克里斯汀品牌，且价格为35元，符合用户要求的30元到40元之间的价格范围。因此，我可以直接点击“Buy Now”进行购买。  \nAction: click[buy now]"
+   }
+  }
+ },
+ {
+  "manifest_index": 73,
+  "task_id": "714322501868",
+  "category": "清洗/食品/商业设备›食品加工设备›豆制品加工设备›磨浆机",
+  "why": "C2 退化：E1 成功 → E3 失败（前若干回合逐 token 相同）",
+  "models": {
+   "E1": {
+    "run_id": "sulab-sft-full-single_persona-seed1-merged",
+    "status": "success",
+    "primary": "success",
+    "r_succ": 1.0,
+    "r_strict": 1.0,
+    "steps": 4,
+    "actions": [
+     "search[早餐店适用的通用型内六角八件套]",
+     "click[714322501868]",
+     "click[内六角八件套]",
+     "click[buy now]"
+    ],
+    "turn1_visible_excerpt": "Thought: 根据用户需求，需要购买适用于豆浆机或磨片安装的内六角八件套，并且价格在5元以内。结合用户的搜索历史，可优先搜索“早餐店适用的通用型内六角八件套”这一关键词，以获取更符合需求的商品信息。\nAction: search[早餐店适用的通用型内六角八件套]",
+    "last_visible_excerpt": "Thought: 商品“豆浆机商用早餐店配件砂轮固定螺丝不锈钢磨片顶丝搭扣螺丝通用型”与用户需求高度匹配，且当前页面已选择“内六角八件套”规格。由于价格为2元，符合用户5元以内的预算，因此可以点击“购买”完成购买。\nAction: click[buy now]"
+   },
+   "E3": {
+    "run_id": "sulab-grpo-sft-init-final-full-single_persona-seed1-merged",
+    "status": "max_steps",
+    "primary": "step_limit_loop",
+    "r_succ": 0.0,
+    "r_strict": 0.0,
+    "steps": 30,
+    "actions": [
+     "search[早餐店适用的通用型内六角八件套]",
+     "click[598970303876]",
+     "click[（36颗）m6（直径6毫米）内六角不锈钢顶丝]",
+     "click[（36颗）m6（直径6毫米）内六角不锈钢顶丝]",
+     "click[（6颗）m6（直径6毫米）内六角不锈钢顶丝]",
+     "click[（6颗）m6（直径6毫米）内六角不锈钢顶丝]",
+     "click[（6颗）m6（直径6毫米）内六角不锈钢顶丝]",
+     "click[（6颗）m6（直径6毫米）内六角不锈钢顶丝]",
+     "click[（6颗）m6（直径6毫米）内六角不锈钢顶丝]",
+     "click[（6颗）m6（直径6毫米）内六角不锈钢顶丝]",
+     "click[（6颗）m6（直径6毫米）内六角不锈钢顶丝]",
+     "click[（6颗）m6（直径6毫米）内六角不锈钢顶丝]",
+     "click[（6颗）m6（直径6毫米）内六角不锈钢顶丝]",
+     "click[（6颗）m6（直径6毫米）内六角不锈钢顶丝]",
+     "click[（6颗）m6（直径6毫米）内六角不锈钢顶丝]",
+     "click[（6颗）m6（直径6毫米）内六角不锈钢顶丝]",
+     "click[（6颗）m6（直径6毫米）内六角不锈钢顶丝]",
+     "click[（6颗）m6（直径6毫米）内六角不锈钢顶丝]",
+     "click[（6颗）m6（直径6毫米）内六角不锈钢顶丝]",
+     "click[（6颗）m6（直径6毫米）内六角不锈钢顶丝]",
+     "click[（6颗）m6（直径6毫米）内六角不锈钢顶丝]",
+     "click[（6颗）m6（直径6毫米）内六角不锈钢顶丝]",
+     "click[（6颗）m6（直径6毫米）内六角不锈钢顶丝]",
+     "click[（6颗）m6（直径6毫米）内六角不锈钢顶丝]",
+     "click[（6颗）m6（直径6毫米）内六角不锈钢顶丝]",
+     "click[（6颗）m6（直径6毫米）内六角不锈钢顶丝]",
+     "click[（6颗）m6（直径6毫米）内六角不锈钢顶丝]",
+     "click[（6颗）m6（直径6毫米）内六角不锈钢顶丝]",
+     "click[（6颗）m6（直径6毫米）内六角不锈钢顶丝]",
+     "click[（6颗）m6（直径6毫米）内六角不锈钢顶丝]"
+    ],
+    "turn1_visible_excerpt": "Thought: 根据用户需求，需要购买适用于豆浆机或磨片安装的内六角八件套，并且价格在5元以内。结合用户的搜索历史，可优先搜索“早餐店适用的通用型内六角八件套”这一关键词，以获取更符合需求的商品信息。\nAction: search[早餐店适用的通用型内六角八件套]",
+    "last_visible_excerpt": "Thought: 当前商品“磨浆机磨片固定螺丝砂轮顶丝内六角不锈钢一字紧固螺丝豆浆机配件”的价格为9元，仍然略高于用户5元以内的预算。因此，继续筛选更符合价格要求的商品规格，选择“（6颗）m6（直径6毫米）内六角不锈钢顶丝”这一规格，以匹配豆浆机或磨片安装的常见需求，并尽可能符合5元以内的预算。\nAction: click[（6颗）m6（直径6毫米）内六角不锈钢顶丝]"
+   }
+  }
+ }
+]

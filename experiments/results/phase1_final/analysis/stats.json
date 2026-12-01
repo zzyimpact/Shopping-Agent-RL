@@ -1,0 +1,2920 @@
+{
+ "generated_at": "2026-12-01 08:08:14",
+ "bootstrap": {
+  "n": 10000,
+  "seed": 0,
+  "note": "与 scripts/full_test_report.py / fixed128_report.py 相同：按题配对自助法，random.Random(0) 逐次 randrange 生成下标，同一题数的所有模型与指标共用同一组下标"
+ },
+ "selfcheck": {
+  "bootstrap_indices_identical_to_full_test_report": true,
+  "t004_delta_ci_reproduced": true,
+  "t004_delta_ci": {
+   "published": [
+    0.14296351451973194,
+    0.19434102755026061
+   ],
+   "recomputed": [
+    0.14296351451973194,
+    0.19434102755026061
+   ]
+  }
+ },
+ "main_metrics": {
+  "E0": {
+   "identity": "formal",
+   "task_set": "full1343",
+   "n": 1343,
+   "expected_n": 1343,
+   "complete": true,
+   "n_success": 138,
+   "r_succ": 0.10275502606105734,
+   "r_succ_ci_lo": 0.08711839166046165,
+   "r_succ_ci_hi": 0.11913626209977662,
+   "r_strict": 0.11695608623196112,
+   "r_strict_ci_lo": 0.10086161046697159,
+   "r_strict_ci_hi": 0.13369809949296171,
+   "r_loose": 0.25231094296619244,
+   "r_loose_ci_lo": 0.23335089250949265,
+   "r_loose_ci_hi": 0.27179207199683747,
+   "r_finish": 0.4028294862248697,
+   "r_finish_ci_lo": 0.37676842889054357,
+   "r_finish_ci_hi": 0.4288905435591958,
+   "r_category": 0.3991064780342517,
+   "r_category_ci_lo": 0.37341772151898733,
+   "r_category_ci_hi": 0.42553983618763963,
+   "r_attribute": 0.2627043222352232,
+   "r_attribute_ci_lo": 0.2416725762034772,
+   "r_attribute_ci_hi": 0.284178692574076,
+   "r_option": 0.12496897493174483,
+   "r_option_ci_lo": 0.10833953834698436,
+   "r_option_ci_hi": 0.14221891288160834,
+   "r_price": 0.37230081906180196,
+   "r_price_ci_lo": 0.3462397617274758,
+   "r_price_ci_hi": 0.3983618763961281
+  },
+  "E1": {
+   "identity": "formal",
+   "task_set": "full1343",
+   "n": 1343,
+   "expected_n": 1343,
+   "complete": true,
+   "n_success": 364,
+   "r_succ": 0.2710349962769918,
+   "r_succ_ci_lo": 0.24720774385703648,
+   "r_succ_ci_hi": 0.2956068503350707,
+   "r_strict": 0.31519785129241573,
+   "r_strict_ci_lo": 0.29214799843988226,
+   "r_strict_ci_hi": 0.33930964790979684,
+   "r_loose": 0.5371201903499,
+   "r_loose_ci_lo": 0.5162984539659894,
+   "r_loose_ci_hi": 0.5584723231595905,
+   "r_finish": 0.774385703648548,
+   "r_finish_ci_lo": 0.7520476545048399,
+   "r_finish_ci_hi": 0.7959791511541325,
+   "r_category": 0.7643335815338794,
+   "r_category_ci_lo": 0.7419955323901712,
+   "r_category_ci_hi": 0.7862993298585257,
+   "r_attribute": 0.5643994997308475,
+   "r_attribute_ci_lo": 0.5411905728919876,
+   "r_attribute_ci_hi": 0.5879721854219248,
+   "r_option": 0.33866964507321917,
+   "r_option_ci_lo": 0.31471829238024324,
+   "r_option_ci_hi": 0.36324149913129805,
+   "r_price": 0.7110945644080418,
+   "r_price_ci_lo": 0.6865227103499628,
+   "r_price_ci_hi": 0.7349218168279971
+  },
+  "E3": {
+   "identity": "formal",
+   "task_set": "full1343",
+   "n": 1343,
+   "expected_n": 1343,
+   "complete": true,
+   "n_success": 379,
+   "r_succ": 0.2822040208488459,
+   "r_succ_ci_lo": 0.25837676842889057,
+   "r_succ_ci_hi": 0.3067758749069248,
+   "r_strict": 0.3308114384994504,
+   "r_strict_ci_lo": 0.30716767719746124,
+   "r_strict_ci_hi": 0.3547778605112932,
+   "r_loose": 0.5449607416658794,
+   "r_loose_ci_lo": 0.5237612412407647,
+   "r_loose_ci_hi": 0.5662530073550177,
+   "r_finish": 0.7661950856291884,
+   "r_finish_ci_lo": 0.7431124348473567,
+   "r_finish_ci_hi": 0.7885331347728965,
+   "r_category": 0.7598659717051377,
+   "r_category_ci_lo": 0.736783320923306,
+   "r_category_ci_hi": 0.7825763216679077,
+   "r_attribute": 0.5716307581720835,
+   "r_attribute_ci_lo": 0.548524308073824,
+   "r_attribute_ci_hi": 0.5949430213205344,
+   "r_option": 0.35008687019111445,
+   "r_option_ci_lo": 0.32601141722511795,
+   "r_option_ci_hi": 0.37441052370315214,
+   "r_price": 0.7125837676842889,
+   "r_price_ci_lo": 0.68801191362621,
+   "r_price_ci_hi": 0.7364110201042442
+  },
+  "E2": {
+   "identity": "partial",
+   "task_set": "full1343",
+   "n": 506,
+   "expected_n": 1343,
+   "complete": false,
+   "n_success": 56,
+   "r_succ": 0.11067193675889328,
+   "r_succ_ci_lo": 0.08498023715415019,
+   "r_succ_ci_hi": 0.1383399209486166,
+   "r_strict": 0.12681891377543553,
+   "r_strict_ci_lo": 0.09948031034987556,
+   "r_strict_ci_hi": 0.15482359830185916,
+   "r_loose": 0.26824619166516406,
+   "r_loose_ci_lo": 0.23616907357025935,
+   "r_loose_ci_hi": 0.30028104306760434,
+   "r_finish": 0.4288537549407115,
+   "r_finish_ci_lo": 0.38735177865612647,
+   "r_finish_ci_hi": 0.4723320158102767,
+   "r_category": 0.41798418972332013,
+   "r_category_ci_lo": 0.37648221343873517,
+   "r_category_ci_hi": 0.46047430830039526,
+   "r_attribute": 0.28890143672752366,
+   "r_attribute_ci_lo": 0.25295501599849424,
+   "r_attribute_ci_hi": 0.3248706004140786,
+   "r_option": 0.1357048748353096,
+   "r_option_ci_lo": 0.10704874835309619,
+   "r_option_ci_hi": 0.16469038208168646,
+   "r_price": 0.3932806324110672,
+   "r_price_ci_lo": 0.35177865612648224,
+   "r_price_ci_hi": 0.43478260869565216
+  },
+  "SFT-25": {
+   "identity": "partial",
+   "task_set": "full1343",
+   "n": 893,
+   "expected_n": 1343,
+   "complete": false,
+   "n_success": 96,
+   "r_succ": 0.10750279955207166,
+   "r_succ_ci_lo": 0.08734602463605823,
+   "r_succ_ci_hi": 0.1276595744680851,
+   "r_strict": 0.1281052270693928,
+   "r_strict_ci_lo": 0.10790879519882879,
+   "r_strict_ci_hi": 0.14945029670673568,
+   "r_loose": 0.25220311758665626,
+   "r_loose_ci_lo": 0.22897047272747162,
+   "r_loose_ci_hi": 0.2765691226777453,
+   "r_finish": 0.40313549832026874,
+   "r_finish_ci_lo": 0.3717805151175812,
+   "r_finish_ci_hi": 0.43561030235162373,
+   "r_category": 0.3980963045912654,
+   "r_category_ci_lo": 0.36674132138857785,
+   "r_category_ci_hi": 0.4305711086226204,
+   "r_attribute": 0.2612246686994727,
+   "r_attribute_ci_lo": 0.2352588030359587,
+   "r_attribute_ci_hi": 0.28778062176718394,
+   "r_option": 0.14203060843598356,
+   "r_option_ci_lo": 0.12075401269130272,
+   "r_option_ci_hi": 0.16442702500933182,
+   "r_price": 0.36954087346024633,
+   "r_price_ci_lo": 0.3381858902575588,
+   "r_price_ci_hi": 0.4008958566629339
+  },
+  "SFT-50": {
+   "identity": "partial",
+   "task_set": "full1343",
+   "n": 1164,
+   "expected_n": 1343,
+   "complete": false,
+   "n_success": 169,
+   "r_succ": 0.14518900343642613,
+   "r_succ_ci_lo": 0.12457044673539519,
+   "r_succ_ci_hi": 0.16580756013745704,
+   "r_strict": 0.16974717722140403,
+   "r_strict_ci_lo": 0.14901611847488133,
+   "r_strict_ci_hi": 0.19056619211258388,
+   "r_loose": 0.34146196610758467,
+   "r_loose_ci_lo": 0.3187064832361224,
+   "r_loose_ci_hi": 0.36409105523151913,
+   "r_finish": 0.5326460481099656,
+   "r_finish_ci_lo": 0.5042955326460481,
+   "r_finish_ci_hi": 0.5609965635738832,
+   "r_category": 0.5257731958762887,
+   "r_category_ci_lo": 0.49699312714776633,
+   "r_category_ci_hi": 0.5541237113402062,
+   "r_attribute": 0.35924593257067483,
+   "r_attribute_ci_lo": 0.3343377317604122,
+   "r_attribute_ci_hi": 0.3846054742317629,
+   "r_option": 0.18456471935853377,
+   "r_option_ci_lo": 0.16280068728522337,
+   "r_option_ci_hi": 0.20618556701030927,
+   "r_price": 0.4793814432989691,
+   "r_price_ci_lo": 0.45017182130584193,
+   "r_price_ci_hi": 0.5085910652920962
+  },
+  "E0@128": {
+   "identity": "aux",
+   "task_set": "fixed128",
+   "n": 128,
+   "expected_n": 128,
+   "complete": true,
+   "n_success": 9,
+   "r_succ": 0.0703125,
+   "r_succ_ci_lo": 0.03125,
+   "r_succ_ci_hi": 0.1171875,
+   "r_strict": 0.081640625,
+   "r_strict_ci_lo": 0.0392578125,
+   "r_strict_ci_hi": 0.128125,
+   "r_loose": 0.2361156204906205,
+   "r_loose_ci_lo": 0.17912298205266958,
+   "r_loose_ci_hi": 0.29418712797619045,
+   "r_finish": 0.3984375,
+   "r_finish_ci_lo": 0.3125,
+   "r_finish_ci_hi": 0.484375,
+   "r_category": 0.3984375,
+   "r_category_ci_lo": 0.3125,
+   "r_category_ci_hi": 0.484375,
+   "r_attribute": 0.2550812251984127,
+   "r_attribute_ci_lo": 0.19066220238095238,
+   "r_attribute_ci_hi": 0.32202690972222225,
+   "r_option": 0.09765625,
+   "r_option_ci_lo": 0.046875,
+   "r_option_ci_hi": 0.1484375,
+   "r_price": 0.3515625,
+   "r_price_ci_lo": 0.2734375,
+   "r_price_ci_hi": 0.4375
+  },
+  "SFT-25@128": {
+   "identity": "aux",
+   "task_set": "fixed128",
+   "n": 128,
+   "expected_n": 128,
+   "complete": true,
+   "n_success": 15,
+   "r_succ": 0.1171875,
+   "r_succ_ci_lo": 0.0625,
+   "r_succ_ci_hi": 0.171875,
+   "r_strict": 0.1232421875,
+   "r_strict_ci_lo": 0.0703125,
+   "r_strict_ci_hi": 0.18125,
+   "r_loose": 0.2998672551406926,
+   "r_loose_ci_lo": 0.23616747835497837,
+   "r_loose_ci_hi": 0.3657515444624819,
+   "r_finish": 0.46875,
+   "r_finish_ci_lo": 0.3828125,
+   "r_finish_ci_hi": 0.5546875,
+   "r_category": 0.46875,
+   "r_category_ci_lo": 0.3828125,
+   "r_category_ci_hi": 0.5546875,
+   "r_attribute": 0.3216951884920635,
+   "r_attribute_ci_lo": 0.2513175843253968,
+   "r_attribute_ci_hi": 0.3944816468253968,
+   "r_option": 0.1328125,
+   "r_option_ci_lo": 0.078125,
+   "r_option_ci_hi": 0.1953125,
+   "r_price": 0.421875,
+   "r_price_ci_lo": 0.3359375,
+   "r_price_ci_hi": 0.5078125
+  },
+  "SFT-50@128": {
+   "identity": "aux",
+   "task_set": "fixed128",
+   "n": 128,
+   "expected_n": 128,
+   "complete": true,
+   "n_success": 18,
+   "r_succ": 0.140625,
+   "r_succ_ci_lo": 0.0859375,
+   "r_succ_ci_hi": 0.203125,
+   "r_strict": 0.16870349702380952,
+   "r_strict_ci_lo": 0.1099609375,
+   "r_strict_ci_hi": 0.23138020833333334,
+   "r_loose": 0.33915156024531024,
+   "r_loose_ci_lo": 0.27522941468253964,
+   "r_loose_ci_hi": 0.4053520698051948,
+   "r_finish": 0.578125,
+   "r_finish_ci_lo": 0.4921875,
+   "r_finish_ci_hi": 0.6640625,
+   "r_category": 0.5703125,
+   "r_category_ci_lo": 0.484375,
+   "r_category_ci_hi": 0.65625,
+   "r_attribute": 0.3316003224206349,
+   "r_attribute_ci_lo": 0.26118241567460315,
+   "r_attribute_ci_hi": 0.40413876488095235,
+   "r_option": 0.1953125,
+   "r_option_ci_lo": 0.1328125,
+   "r_option_ci_hi": 0.26171875,
+   "r_price": 0.5390625,
+   "r_price_ci_lo": 0.453125,
+   "r_price_ci_hi": 0.625
+  },
+  "E1@128": {
+   "identity": "aux",
+   "task_set": "fixed128",
+   "n": 128,
+   "expected_n": 128,
+   "complete": true,
+   "n_success": 36,
+   "r_succ": 0.28125,
+   "r_succ_ci_lo": 0.203125,
+   "r_succ_ci_hi": 0.359375,
+   "r_strict": 0.32035900297619047,
+   "r_strict_ci_lo": 0.244140625,
+   "r_strict_ci_hi": 0.3968098958333333,
+   "r_loose": 0.5517862779581528,
+   "r_loose_ci_lo": 0.484700238997114,
+   "r_loose_ci_hi": 0.6186609397546897,
+   "r_finish": 0.7890625,
+   "r_finish_ci_lo": 0.71875,
+   "r_finish_ci_hi": 0.859375,
+   "r_category": 0.78515625,
+   "r_category_ci_lo": 0.71484375,
+   "r_category_ci_hi": 0.85546875,
+   "r_attribute": 0.5828218005952381,
+   "r_attribute_ci_lo": 0.5093936011904762,
+   "r_attribute_ci_hi": 0.6553013392857143,
+   "r_option": 0.3372395833333333,
+   "r_option_ci_lo": 0.25911458333333337,
+   "r_option_ci_hi": 0.41536458333333337,
+   "r_price": 0.7109375,
+   "r_price_ci_lo": 0.6328125,
+   "r_price_ci_hi": 0.7890625
+  },
+  "few-shot-2@128": {
+   "identity": "aux",
+   "task_set": "fixed128",
+   "n": 128,
+   "expected_n": 128,
+   "complete": true,
+   "n_success": 12,
+   "r_succ": 0.09375,
+   "r_succ_ci_lo": 0.046875,
+   "r_succ_ci_hi": 0.1484375,
+   "r_strict": 0.1046781994047619,
+   "r_strict_ci_lo": 0.05519903273809523,
+   "r_strict_ci_hi": 0.15936569940476192,
+   "r_loose": 0.2520850243506494,
+   "r_loose_ci_lo": 0.19253556773088024,
+   "r_loose_ci_hi": 0.31318458017676765,
+   "r_finish": 0.453125,
+   "r_finish_ci_lo": 0.3671875,
+   "r_finish_ci_hi": 0.5390625,
+   "r_category": 0.453125,
+   "r_category_ci_lo": 0.3671875,
+   "r_category_ci_hi": 0.5390625,
+   "r_attribute": 0.2492962549603175,
+   "r_attribute_ci_lo": 0.1849113343253968,
+   "r_attribute_ci_hi": 0.31529637896825397,
+   "r_option": 0.12109375,
+   "r_option_ci_lo": 0.06640625,
+   "r_option_ci_hi": 0.1796875,
+   "r_price": 0.3984375,
+   "r_price_ci_lo": 0.3125,
+   "r_price_ci_hi": 0.484375
+  },
+  "E2@ckpt14@128": {
+   "identity": "aux",
+   "task_set": "fixed128",
+   "n": 128,
+   "expected_n": 128,
+   "complete": true,
+   "n_success": 8,
+   "r_succ": 0.0625,
+   "r_succ_ci_lo": 0.0234375,
+   "r_succ_ci_hi": 0.109375,
+   "r_strict": 0.07779947916666666,
+   "r_strict_ci_lo": 0.0361328125,
+   "r_strict_ci_hi": 0.12369791666666666,
+   "r_loose": 0.23322059884559884,
+   "r_loose_ci_lo": 0.1739752435064935,
+   "r_loose_ci_hi": 0.29377451975108226,
+   "r_finish": 0.3671875,
+   "r_finish_ci_lo": 0.2890625,
+   "r_finish_ci_hi": 0.453125,
+   "r_category": 0.36328125,
+   "r_category_ci_lo": 0.28125,
+   "r_category_ci_hi": 0.44921875,
+   "r_attribute": 0.24565352182539685,
+   "r_attribute_ci_lo": 0.17980530753968255,
+   "r_attribute_ci_hi": 0.31244419642857146,
+   "r_option": 0.08723958333333333,
+   "r_option_ci_lo": 0.04296875,
+   "r_option_ci_hi": 0.13541666666666666,
+   "r_price": 0.328125,
+   "r_price_ci_lo": 0.25,
+   "r_price_ci_hi": 0.4140625
+  },
+  "E3@ckpt26@128": {
+   "identity": "aux",
+   "task_set": "fixed128",
+   "n": 128,
+   "expected_n": 128,
+   "complete": true,
+   "n_success": 30,
+   "r_succ": 0.234375,
+   "r_succ_ci_lo": 0.1640625,
+   "r_succ_ci_hi": 0.3046875,
+   "r_strict": 0.2784319196428572,
+   "r_strict_ci_lo": 0.20625,
+   "r_strict_ci_hi": 0.3515625,
+   "r_loose": 0.5469984442640692,
+   "r_loose_ci_lo": 0.48225812815656566,
+   "r_loose_ci_hi": 0.6107061124639249,
+   "r_finish": 0.796875,
+   "r_finish_ci_lo": 0.7265625,
+   "r_finish_ci_hi": 0.8671875,
+   "r_category": 0.796875,
+   "r_category_ci_lo": 0.7265625,
+   "r_category_ci_hi": 0.8671875,
+   "r_attribute": 0.573499503968254,
+   "r_attribute_ci_lo": 0.4998883928571429,
+   "r_attribute_ci_hi": 0.6439174107142858,
+   "r_option": 0.2994791666666667,
+   "r_option_ci_lo": 0.22526041666666669,
+   "r_option_ci_hi": 0.375,
+   "r_price": 0.7421875,
+   "r_price_ci_lo": 0.6640625,
+   "r_price_ci_hi": 0.8125
+  },
+  "27B-ref@128": {
+   "identity": "aux",
+   "task_set": "fixed128",
+   "n": 128,
+   "expected_n": 128,
+   "complete": true,
+   "n_success": 36,
+   "r_succ": 0.28125,
+   "r_succ_ci_lo": 0.203125,
+   "r_succ_ci_hi": 0.359375,
+   "r_strict": 0.29366629464285715,
+   "r_strict_ci_lo": 0.21749441964285715,
+   "r_strict_ci_hi": 0.37081473214285715,
+   "r_loose": 0.4432133838383838,
+   "r_loose_ci_lo": 0.37287129103535355,
+   "r_loose_ci_hi": 0.5146453373015873,
+   "r_finish": 0.65625,
+   "r_finish_ci_lo": 0.5703125,
+   "r_finish_ci_hi": 0.734375,
+   "r_category": 0.6484375,
+   "r_category_ci_lo": 0.56640625,
+   "r_category_ci_hi": 0.73046875,
+   "r_attribute": 0.43098958333333326,
+   "r_attribute_ci_lo": 0.35562375992063494,
+   "r_attribute_ci_hi": 0.5059895833333333,
+   "r_option": 0.33984375,
+   "r_option_ci_lo": 0.26171875,
+   "r_option_ci_hi": 0.41796875,
+   "r_price": 0.6015625,
+   "r_price_ci_lo": 0.515625,
+   "r_price_ci_hi": 0.6875
+  },
+  "27B-1024diag@128": {
+   "identity": "diagnostic",
+   "task_set": "fixed128",
+   "n": 128,
+   "expected_n": 128,
+   "complete": true,
+   "n_success": 50,
+   "r_succ": 0.390625,
+   "r_succ_ci_lo": 0.3046875,
+   "r_succ_ci_hi": 0.4765625,
+   "r_strict": 0.4251767113095238,
+   "r_strict_ci_lo": 0.3408203125,
+   "r_strict_ci_hi": 0.5085100446428571,
+   "r_loose": 0.6114188762626263,
+   "r_loose_ci_lo": 0.5433872767857143,
+   "r_loose_ci_hi": 0.6770647321428571,
+   "r_finish": 0.8671875,
+   "r_finish_ci_lo": 0.8046875,
+   "r_finish_ci_hi": 0.921875,
+   "r_category": 0.86328125,
+   "r_category_ci_lo": 0.80078125,
+   "r_category_ci_hi": 0.91796875,
+   "r_attribute": 0.5975105406746032,
+   "r_attribute_ci_lo": 0.5233165922619047,
+   "r_attribute_ci_hi": 0.6699776785714285,
+   "r_option": 0.47005208333333337,
+   "r_option_ci_lo": 0.3841145833333333,
+   "r_option_ci_hi": 0.5533854166666666,
+   "r_price": 0.8046875,
+   "r_price_ci_lo": 0.734375,
+   "r_price_ci_hi": 0.8671875
+  }
+ },
+ "coverage": {
+  "E0": {
+   "n": 1343,
+   "expected_n": 1343,
+   "complete": true,
+   "duplicates": 0,
+   "ranges": [
+    [
+     0,
+     1343
+    ]
+   ],
+   "missing_ranges": [],
+   "devices": {
+    "sulab RTX 4090 D 48GB（单卡）": 1343
+   },
+   "run_ids": [
+    "sulab-base-full-single_persona-seed1-merged"
+   ]
+  },
+  "E1": {
+   "n": 1343,
+   "expected_n": 1343,
+   "complete": true,
+   "duplicates": 0,
+   "ranges": [
+    [
+     0,
+     1343
+    ]
+   ],
+   "missing_ranges": [],
+   "devices": {
+    "sulab RTX 4090 D 48GB（单卡）": 1343
+   },
+   "run_ids": [
+    "sulab-sft-full-single_persona-seed1-merged"
+   ]
+  },
+  "E3": {
+   "n": 1343,
+   "expected_n": 1343,
+   "complete": true,
+   "duplicates": 0,
+   "ranges": [
+    [
+     0,
+     1343
+    ]
+   ],
+   "missing_ranges": [],
+   "devices": {
+    "sulab RTX 4090 D 48GB（单卡）": 1343
+   },
+   "run_ids": [
+    "sulab-grpo-sft-init-final-full-single_persona-seed1-merged"
+   ]
+  },
+  "E2": {
+   "n": 506,
+   "expected_n": 1343,
+   "complete": false,
+   "duplicates": 0,
+   "ranges": [
+    [
+     0,
+     506
+    ]
+   ],
+   "missing_ranges": [
+    [
+     506,
+     1343
+    ]
+   ],
+   "devices": {
+    "Ascend 910B4（NPU）": 506
+   },
+   "run_ids": [
+    "direct-grpo-final-fulltest-ascend-partial"
+   ]
+  },
+  "SFT-25": {
+   "n": 893,
+   "expected_n": 1343,
+   "complete": false,
+   "duplicates": 0,
+   "ranges": [
+    [
+     0,
+     863
+    ],
+    [
+     1090,
+     1120
+    ]
+   ],
+   "missing_ranges": [
+    [
+     863,
+     1090
+    ],
+    [
+     1120,
+     1343
+    ]
+   ],
+   "devices": {
+    "sulab RTX 4090 D 48GB（单卡）": 893
+   },
+   "run_ids": [
+    "sulab-sft025-full-single_persona-seed1",
+    "sulab-sft025-full-single_persona-seed1-from1090"
+   ]
+  },
+  "SFT-50": {
+   "n": 1164,
+   "expected_n": 1343,
+   "complete": false,
+   "duplicates": 0,
+   "ranges": [
+    [
+     0,
+     1164
+    ]
+   ],
+   "missing_ranges": [
+    [
+     1164,
+     1343
+    ]
+   ],
+   "devices": {
+    "sulab RTX 4090 D 48GB（单卡）": 1164
+   },
+   "run_ids": [
+    "sulab-sft050-full-single_persona-seed1"
+   ]
+  },
+  "E0@128": {
+   "n": 128,
+   "expected_n": 128,
+   "complete": true,
+   "duplicates": 0,
+   "ranges": [
+    [
+     0,
+     128
+    ]
+   ],
+   "missing_ranges": [],
+   "devices": {
+    "AutoDL RTX PRO 6000 96GB": 128
+   },
+   "run_ids": [
+    "base-single-persona-fixed128-sanitized-post32k-v1"
+   ]
+  },
+  "SFT-25@128": {
+   "n": 128,
+   "expected_n": 128,
+   "complete": true,
+   "duplicates": 0,
+   "ranges": [
+    [
+     0,
+     128
+    ]
+   ],
+   "missing_ranges": [],
+   "devices": {
+    "sulab RTX 4090 D 48GB（单卡）": 128
+   },
+   "run_ids": [
+    "e1-sft025-128-single_persona-seed1"
+   ]
+  },
+  "SFT-50@128": {
+   "n": 128,
+   "expected_n": 128,
+   "complete": true,
+   "duplicates": 0,
+   "ranges": [
+    [
+     0,
+     128
+    ]
+   ],
+   "missing_ranges": [],
+   "devices": {
+    "sulab RTX 4090 D 48GB（单卡）": 128
+   },
+   "run_ids": [
+    "e1-sft050-128-single_persona-seed1"
+   ]
+  },
+  "E1@128": {
+   "n": 128,
+   "expected_n": 128,
+   "complete": true,
+   "duplicates": 0,
+   "ranges": [
+    [
+     0,
+     128
+    ]
+   ],
+   "missing_ranges": [],
+   "devices": {
+    "AutoDL RTX PRO 6000 96GB": 128
+   },
+   "run_ids": [
+    "sft-single-persona-fixed128-sanitized-v1"
+   ]
+  },
+  "few-shot-2@128": {
+   "n": 128,
+   "expected_n": 128,
+   "complete": true,
+   "duplicates": 0,
+   "ranges": [
+    [
+     0,
+     128
+    ]
+   ],
+   "missing_ranges": [],
+   "devices": {
+    "sulab RTX 4090 D 48GB（单卡）": 128
+   },
+   "run_ids": [
+    "sulab-fewshot2-128-single_persona-seed1"
+   ]
+  },
+  "E2@ckpt14@128": {
+   "n": 128,
+   "expected_n": 128,
+   "complete": true,
+   "duplicates": 0,
+   "ranges": [
+    [
+     0,
+     128
+    ]
+   ],
+   "missing_ranges": [],
+   "devices": {
+    "sulab RTX 4090 D 48GB（单卡）": 128
+   },
+   "run_ids": [
+    "sulab-grpo-direct-ckpt14-128-single_persona-seed1"
+   ]
+  },
+  "E3@ckpt26@128": {
+   "n": 128,
+   "expected_n": 128,
+   "complete": true,
+   "duplicates": 0,
+   "ranges": [
+    [
+     0,
+     128
+    ]
+   ],
+   "missing_ranges": [],
+   "devices": {
+    "sulab RTX 4090 D 48GB（单卡）": 128
+   },
+   "run_ids": [
+    "sulab-grpo-sft-init-ckpt26-128-single_persona-seed1"
+   ]
+  },
+  "27B-ref@128": {
+   "n": 128,
+   "expected_n": 128,
+   "complete": true,
+   "duplicates": 0,
+   "ranges": [
+    [
+     0,
+     128
+    ]
+   ],
+   "missing_ranges": [],
+   "devices": {
+    "sulab RTX 4090 D（vLLM docker 服务，FP8 权重）": 128
+   },
+   "run_ids": [
+    "sulab-qwen38-27b-fp8-128-single_persona-seed1"
+   ]
+  },
+  "27B-1024diag@128": {
+   "n": 128,
+   "expected_n": 128,
+   "complete": true,
+   "duplicates": 0,
+   "ranges": [
+    [
+     0,
+     128
+    ]
+   ],
+   "missing_ranges": [],
+   "devices": {
+    "sulab RTX 4090 D（vLLM docker 服务，FP8 权重）": 128
+   },
+   "run_ids": [
+    "sulab-qwen38-27b-fp8-128-tokens1024-diagnostic"
+   ]
+  }
+ },
+ "paired": {
+  "C1": {
+   "status": "done",
+   "n": 1343,
+   "metrics": {
+    "r_succ": {
+     "a": 0.10275502606105734,
+     "b": 0.2710349962769918,
+     "delta": 0.16827997021593444,
+     "delta_ci": [
+      0.14296351451973194,
+      0.19434102755026061
+     ],
+     "improved": 286,
+     "worsened": 60,
+     "ties": 997
+    },
+    "r_strict": {
+     "a": 0.11695608623196112,
+     "b": 0.31519785129241573,
+     "delta": 0.1982417650604546,
+     "delta_ci": [
+      0.17285040598517887,
+      0.2238724603765557
+     ],
+     "improved": 378,
+     "worsened": 79,
+     "ties": 886
+    },
+    "r_loose": {
+     "a": 0.25231094296619244,
+     "b": 0.5371201903499,
+     "delta": 0.28480924738370755,
+     "delta_ci": [
+      0.2584871899838393,
+      0.31061692712846833
+     ],
+     "improved": 727,
+     "worsened": 185,
+     "ties": 431
+    },
+    "r_finish": {
+     "a": 0.4028294862248697,
+     "b": 0.774385703648548,
+     "delta": 0.3715562174236783,
+     "delta_ci": [
+      0.3380491437081162,
+      0.4043186895011169
+     ],
+     "improved": 598,
+     "worsened": 99,
+     "ties": 646
+    },
+    "r_category": {
+     "a": 0.3991064780342517,
+     "b": 0.7643335815338794,
+     "delta": 0.3652271034996277,
+     "delta_ci": [
+      0.3317200297840655,
+      0.39761727475800446
+     ],
+     "improved": 602,
+     "worsened": 107,
+     "ties": 634
+    },
+    "r_attribute": {
+     "a": 0.2627043222352232,
+     "b": 0.5643994997308475,
+     "delta": 0.30169517749562424,
+     "delta_ci": [
+      0.273001528958342,
+      0.3297280323713681
+     ],
+     "improved": 633,
+     "worsened": 142,
+     "ties": 568
+    },
+    "r_option": {
+     "a": 0.12496897493174483,
+     "b": 0.33866964507321917,
+     "delta": 0.21370067014147434,
+     "delta_ci": [
+      0.18788781335318935,
+      0.24013402829486225
+     ],
+     "improved": 391,
+     "worsened": 75,
+     "ties": 877
+    },
+    "r_price": {
+     "a": 0.37230081906180196,
+     "b": 0.7110945644080418,
+     "delta": 0.3387937453462398,
+     "delta_ci": [
+      0.304542069992554,
+      0.37230081906180196
+     ],
+     "improved": 565,
+     "worsened": 110,
+     "ties": 668
+    },
+    "steps": {
+     "a": 12.423678332092331,
+     "b": 8.363365599404318,
+     "delta": -4.060312732688013,
+     "delta_ci": [
+      -4.780342516753537,
+      -3.331347728965003
+     ],
+     "improved": 715,
+     "worsened": 309,
+     "ties": 319
+    },
+    "generated_tokens": {
+     "a": 1380.3566641846612,
+     "b": 739.6790766939687,
+     "delta": -640.6775874906925,
+     "delta_ci": [
+      -716.9650037230081,
+      -563.7892777364111
+     ],
+     "improved": 1070,
+     "worsened": 273,
+     "ties": 0
+    }
+   },
+   "mcnemar": {
+    "both": 78,
+    "only_a": 60,
+    "only_b": 286,
+    "neither": 919,
+    "p_exact": 2.0372377814913892e-36
+   },
+   "devices": {
+    "a": {
+     "sulab RTX 4090 D 48GB（单卡）": 1343
+    },
+    "b": {
+     "sulab RTX 4090 D 48GB（单卡）": 1343
+    }
+   }
+  },
+  "C2": {
+   "status": "done",
+   "n": 1343,
+   "metrics": {
+    "r_succ": {
+     "a": 0.2710349962769918,
+     "b": 0.2822040208488459,
+     "delta": 0.011169024571854091,
+     "delta_ci": [
+      -0.00967982129560685,
+      0.03276247207743854
+     ],
+     "improved": 115,
+     "worsened": 100,
+     "ties": 1128
+    },
+    "r_strict": {
+     "a": 0.31519785129241573,
+     "b": 0.3308114384994504,
+     "delta": 0.015613587207034652,
+     "delta_ci": [
+      -0.005553487217671904,
+      0.037595291281069365
+     ],
+     "improved": 171,
+     "worsened": 142,
+     "ties": 1030
+    },
+    "r_loose": {
+     "a": 0.5371201903499,
+     "b": 0.5449607416658794,
+     "delta": 0.007840551315979383,
+     "delta_ci": [
+      -0.0124468926870267,
+      0.02883063408007558
+     ],
+     "improved": 299,
+     "worsened": 273,
+     "ties": 771
+    },
+    "r_finish": {
+     "a": 0.774385703648548,
+     "b": 0.7661950856291884,
+     "delta": -0.008190618019359608,
+     "delta_ci": [
+      -0.03425167535368567,
+      0.017125837676842948
+     ],
+     "improved": 151,
+     "worsened": 162,
+     "ties": 1030
+    },
+    "r_category": {
+     "a": 0.7643335815338794,
+     "b": 0.7598659717051377,
+     "delta": -0.004467609828741725,
+     "delta_ci": [
+      -0.02978406552494417,
+      0.02084884586746094
+     ],
+     "improved": 158,
+     "worsened": 163,
+     "ties": 1022
+    },
+    "r_attribute": {
+     "a": 0.5643994997308475,
+     "b": 0.5716307581720835,
+     "delta": 0.007231258441236066,
+     "delta_ci": [
+      -0.015297964218291882,
+      0.03013194921236617
+     ],
+     "improved": 230,
+     "worsened": 214,
+     "ties": 899
+    },
+    "r_option": {
+     "a": 0.33866964507321917,
+     "b": 0.35008687019111445,
+     "delta": 0.01141722511789528,
+     "delta_ci": [
+      -0.010548523206751037,
+      0.034003474807644596
+     ],
+     "improved": 166,
+     "worsened": 150,
+     "ties": 1027
+    },
+    "r_price": {
+     "a": 0.7110945644080418,
+     "b": 0.7125837676842889,
+     "delta": 0.0014892032762471308,
+     "delta_ci": [
+      -0.024571854058078935,
+      0.027550260610573418
+     ],
+     "improved": 167,
+     "worsened": 165,
+     "ties": 1011
+    },
+    "steps": {
+     "a": 8.363365599404318,
+     "b": 8.481757259865972,
+     "delta": 0.11839166046165417,
+     "delta_ci": [
+      -0.4646314221891288,
+      0.6872673119880854
+     ],
+     "improved": 265,
+     "worsened": 271,
+     "ties": 807
+    },
+    "generated_tokens": {
+     "a": 739.6790766939687,
+     "b": 761.7751303052867,
+     "delta": 22.096053611317984,
+     "delta_ci": [
+      -34.07743857036485,
+      76.34623976172747
+     ],
+     "improved": 612,
+     "worsened": 611,
+     "ties": 120
+    }
+   },
+   "mcnemar": {
+    "both": 264,
+    "only_a": 100,
+    "only_b": 115,
+    "neither": 864,
+    "p_exact": 0.3397005675342433
+   },
+   "devices": {
+    "a": {
+     "sulab RTX 4090 D 48GB（单卡）": 1343
+    },
+    "b": {
+     "sulab RTX 4090 D 48GB（单卡）": 1343
+    }
+   }
+  },
+  "C3": {
+   "status": "pending_partial",
+   "partial_subset": {
+    "n": 506,
+    "metrics": {
+     "r_succ": {
+      "a": 0.10869565217391304,
+      "b": 0.11067193675889328,
+      "delta": 0.0019762845849802396,
+      "delta_ci": [
+       -0.03359683794466403,
+       0.03754940711462451
+      ],
+      "improved": 42,
+      "worsened": 41,
+      "ties": 423
+     },
+     "r_strict": {
+      "a": 0.12535526068134764,
+      "b": 0.12681891377543553,
+      "delta": 0.0014636530940878856,
+      "delta_ci": [
+       -0.034932659932659926,
+       0.03802491791622227
+      ],
+      "improved": 53,
+      "worsened": 55,
+      "ties": 398
+     },
+     "r_loose": {
+      "a": 0.257307048463175,
+      "b": 0.26824619166516406,
+      "delta": 0.010939143201989077,
+      "delta_ci": [
+       -0.03188920214611912,
+       0.05396782071683259
+      ],
+      "improved": 146,
+      "worsened": 129,
+      "ties": 231
+     },
+     "r_finish": {
+      "a": 0.41699604743083,
+      "b": 0.4288537549407115,
+      "delta": 0.011857707509881465,
+      "delta_ci": [
+       -0.045454545454545414,
+       0.06916996047430829
+      ],
+      "improved": 111,
+      "worsened": 105,
+      "ties": 290
+     },
+     "r_category": {
+      "a": 0.41205533596837945,
+      "b": 0.41798418972332013,
+      "delta": 0.005928853754940677,
+      "delta_ci": [
+       -0.04940711462450598,
+       0.06126482213438733
+      ],
+      "improved": 113,
+      "worsened": 109,
+      "ties": 284
+     },
+     "r_attribute": {
+      "a": 0.2634865738126608,
+      "b": 0.28890143672752366,
+      "delta": 0.02541486291486289,
+      "delta_ci": [
+       -0.02266688625384275,
+       0.07282608695652171
+      ],
+      "improved": 124,
+      "worsened": 114,
+      "ties": 268
+     },
+     "r_option": {
+      "a": 0.13405797101449274,
+      "b": 0.1357048748353096,
+      "delta": 0.001646903820816864,
+      "delta_ci": [
+       -0.03656126482213437,
+       0.03919631093544136
+      ],
+      "improved": 56,
+      "worsened": 56,
+      "ties": 394
+     },
+     "r_price": {
+      "a": 0.39723320158102765,
+      "b": 0.3932806324110672,
+      "delta": -0.0039525691699604515,
+      "delta_ci": [
+       -0.06126482213438733,
+       0.0513833992094862
+      ],
+      "improved": 105,
+      "worsened": 107,
+      "ties": 294
+     },
+     "steps": {
+      "a": 12.209486166007904,
+      "b": 11.930830039525691,
+      "delta": -0.27865612648221294,
+      "delta_ci": [
+       -1.5059288537549413,
+       0.9249011857707501
+      ],
+      "improved": 202,
+      "worsened": 196,
+      "ties": 108
+     },
+     "generated_tokens": {
+      "a": 1373.2154150197628,
+      "b": 1358.9565217391305,
+      "delta": -14.258893280632265,
+      "delta_ci": [
+       -152.46837944664026,
+       124.62252964426875
+      ],
+      "improved": 238,
+      "worsened": 268,
+      "ties": 0
+     }
+    },
+    "mcnemar": {
+     "both": 14,
+     "only_a": 41,
+     "only_b": 42,
+     "neither": 409,
+     "p_exact": 1.0
+    },
+    "devices": {
+     "a": {
+      "sulab RTX 4090 D 48GB（单卡）": 506
+     },
+     "b": {
+      "Ascend 910B4（NPU）": 506
+     }
+    }
+   }
+  },
+  "C4": {
+   "status": "pending_partial",
+   "partial_subset": {
+    "n": 506,
+    "metrics": {
+     "r_succ": {
+      "a": 0.11067193675889328,
+      "b": 0.30632411067193677,
+      "delta": 0.1956521739130435,
+      "delta_ci": [
+       0.15217391304347827,
+       0.2391304347826087
+      ],
+      "improved": 119,
+      "worsened": 20,
+      "ties": 367
+     },
+     "r_strict": {
+      "a": 0.12681891377543553,
+      "b": 0.3597826086956522,
+      "delta": 0.23296369492021668,
+      "delta_ci": [
+       0.18969038208168645,
+       0.27636876006441224
+      ],
+      "improved": 164,
+      "worsened": 26,
+      "ties": 316
+     },
+     "r_loose": {
+      "a": 0.26824619166516406,
+      "b": 0.5677089873236119,
+      "delta": 0.2994627956584478,
+      "delta_ci": [
+       0.25438931950789656,
+       0.3444572061666924
+      ],
+      "improved": 282,
+      "worsened": 70,
+      "ties": 154
+     },
+     "r_finish": {
+      "a": 0.4288537549407115,
+      "b": 0.7806324110671937,
+      "delta": 0.35177865612648224,
+      "delta_ci": [
+       0.2964426877470356,
+       0.40513833992094866
+      ],
+      "improved": 219,
+      "worsened": 41,
+      "ties": 246
+     },
+     "r_category": {
+      "a": 0.41798418972332013,
+      "b": 0.775691699604743,
+      "delta": 0.3577075098814229,
+      "delta_ci": [
+       0.30335968379446643,
+       0.4110671936758893
+      ],
+      "improved": 227,
+      "worsened": 42,
+      "ties": 237
+     },
+     "r_attribute": {
+      "a": 0.28890143672752366,
+      "b": 0.5941390186449474,
+      "delta": 0.3052375819174238,
+      "delta_ci": [
+       0.2545721187025535,
+       0.3554831203052547
+      ],
+      "improved": 252,
+      "worsened": 58,
+      "ties": 196
+     },
+     "r_option": {
+      "a": 0.1357048748353096,
+      "b": 0.37351778656126483,
+      "delta": 0.23781291172595523,
+      "delta_ci": [
+       0.1936758893280632,
+       0.28162055335968383
+      ],
+      "improved": 165,
+      "worsened": 30,
+      "ties": 311
+     },
+     "r_price": {
+      "a": 0.3932806324110672,
+      "b": 0.7351778656126482,
+      "delta": 0.341897233201581,
+      "delta_ci": [
+       0.28656126482213445,
+       0.3952569169960475
+      ],
+      "improved": 216,
+      "worsened": 43,
+      "ties": 247
+     },
+     "steps": {
+      "a": 11.930830039525691,
+      "b": 8.318181818181818,
+      "delta": -3.612648221343873,
+      "delta_ci": [
+       -4.792490118577076,
+       -2.4150197628458496
+      ],
+      "improved": 263,
+      "worsened": 133,
+      "ties": 110
+     },
+     "generated_tokens": {
+      "a": 1358.9565217391305,
+      "b": 740.3636363636364,
+      "delta": -618.5928853754941,
+      "delta_ci": [
+       -744.2588932806323,
+       -492.9980237154149
+      ],
+      "improved": 401,
+      "worsened": 104,
+      "ties": 1
+     }
+    },
+    "mcnemar": {
+     "both": 36,
+     "only_a": 20,
+     "only_b": 119,
+     "neither": 331,
+     "p_exact": 2.436195528507787e-18
+    },
+    "devices": {
+     "a": {
+      "Ascend 910B4（NPU）": 506
+     },
+     "b": {
+      "sulab RTX 4090 D 48GB（单卡）": 506
+     }
+    }
+   }
+  },
+  "C5": {
+   "status": "pending_partial",
+   "partial_subset": {
+    "n": 893,
+    "metrics": {
+     "r_succ": {
+      "a": 0.10526315789473684,
+      "b": 0.10750279955207166,
+      "delta": 0.002239641657334826,
+      "delta_ci": [
+       -0.02239641657334826,
+       0.026875699888017912
+      ],
+      "improved": 61,
+      "worsened": 59,
+      "ties": 773
+     },
+     "r_strict": {
+      "a": 0.11844638191222738,
+      "b": 0.1281052270693928,
+      "delta": 0.009658845157165433,
+      "delta_ci": [
+       -0.015033298375963552,
+       0.03430680720714316
+      ],
+      "improved": 92,
+      "worsened": 77,
+      "ties": 724
+     },
+     "r_loose": {
+      "a": 0.2521784393284954,
+      "b": 0.25220311758665626,
+      "delta": 2.467825816088176e-05,
+      "delta_ci": [
+       -0.029048645146069585,
+       0.029863372598535
+      ],
+      "improved": 221,
+      "worsened": 226,
+      "ties": 446
+     },
+     "r_finish": {
+      "a": 0.4053751399776036,
+      "b": 0.40313549832026874,
+      "delta": -0.0022396416573348676,
+      "delta_ci": [
+       -0.043673012318029114,
+       0.040313549832026896
+      ],
+      "improved": 192,
+      "worsened": 194,
+      "ties": 507
+     },
+     "r_category": {
+      "a": 0.4008958566629339,
+      "b": 0.3980963045912654,
+      "delta": -0.002799552071668543,
+      "delta_ci": [
+       -0.044232922732362845,
+       0.03919372900335949
+      ],
+      "improved": 193,
+      "worsened": 195,
+      "ties": 505
+     },
+     "r_attribute": {
+      "a": 0.2612270925540803,
+      "b": 0.2612246686994727,
+      "delta": -2.4238546075805445e-06,
+      "delta_ci": [
+       -0.032361246442993374,
+       0.03284387629292443
+      ],
+      "improved": 182,
+      "worsened": 194,
+      "ties": 517
+     },
+     "r_option": {
+      "a": 0.1269130272489735,
+      "b": 0.14203060843598356,
+      "delta": 0.015117581187010065,
+      "delta_ci": [
+       -0.01045166106756254,
+       0.04087346024636057
+      ],
+      "improved": 95,
+      "worsened": 76,
+      "ties": 722
+     },
+     "r_price": {
+      "a": 0.3762597984322508,
+      "b": 0.36954087346024633,
+      "delta": -0.006718924972004492,
+      "delta_ci": [
+       -0.04703247480403139,
+       0.033594624860022404
+      ],
+      "improved": 176,
+      "worsened": 182,
+      "ties": 535
+     },
+     "steps": {
+      "a": 12.382978723404255,
+      "b": 12.318029115341545,
+      "delta": -0.06494960806270988,
+      "delta_ci": [
+       -0.9910414333706594,
+       0.8510638297872344
+      ],
+      "improved": 343,
+      "worsened": 343,
+      "ties": 207
+     },
+     "generated_tokens": {
+      "a": 1377.1556550951848,
+      "b": 1363.6618141097424,
+      "delta": -13.493840985442375,
+      "delta_ci": [
+       -119.19596864501682,
+       90.2105263157896
+      ],
+      "improved": 457,
+      "worsened": 433,
+      "ties": 3
+     }
+    },
+    "mcnemar": {
+     "both": 35,
+     "only_a": 59,
+     "only_b": 61,
+     "neither": 738,
+     "p_exact": 0.9273150210898833
+    },
+    "devices": {
+     "a": {
+      "sulab RTX 4090 D 48GB（单卡）": 893
+     },
+     "b": {
+      "sulab RTX 4090 D 48GB（单卡）": 893
+     }
+    }
+   }
+  },
+  "C6": {
+   "status": "pending_partial",
+   "partial_subset": {
+    "n": 893,
+    "metrics": {
+     "r_succ": {
+      "a": 0.10750279955207166,
+      "b": 0.1444568868980963,
+      "delta": 0.036954087346024636,
+      "delta_ci": [
+       0.008958566629339318,
+       0.06494960806270997
+      ],
+      "improved": 95,
+      "worsened": 62,
+      "ties": 736
+     },
+     "r_strict": {
+      "a": 0.1281052270693928,
+      "b": 0.16762118061110223,
+      "delta": 0.03951595354170942,
+      "delta_ci": [
+       0.010839450873045525,
+       0.0680283881851631
+      ],
+      "improved": 125,
+      "worsened": 89,
+      "ties": 679
+     },
+     "r_loose": {
+      "a": 0.25220311758665626,
+      "b": 0.3428742760909614,
+      "delta": 0.09067115850430513,
+      "delta_ci": [
+       0.05733147342889783,
+       0.12283541859409719
+      ],
+      "improved": 317,
+      "worsened": 195,
+      "ties": 381
+     },
+     "r_finish": {
+      "a": 0.40313549832026874,
+      "b": 0.5431131019036954,
+      "delta": 0.1399776035834267,
+      "delta_ci": [
+       0.09518477043673013,
+       0.18365061590145582
+      ],
+      "improved": 269,
+      "worsened": 144,
+      "ties": 480
+     },
+     "r_category": {
+      "a": 0.3980963045912654,
+      "b": 0.5358342665173572,
+      "delta": 0.13773796192609183,
+      "delta_ci": [
+       0.09294512877939531,
+       0.18141097424412095
+      ],
+      "improved": 272,
+      "worsened": 147,
+      "ties": 474
+     },
+     "r_attribute": {
+      "a": 0.2612246686994727,
+      "b": 0.3611204025537732,
+      "delta": 0.0998957338543005,
+      "delta_ci": [
+       0.06318294123445295,
+       0.1353219040509074
+      ],
+      "improved": 280,
+      "worsened": 163,
+      "ties": 450
+     },
+     "r_option": {
+      "a": 0.14203060843598356,
+      "b": 0.177491601343785,
+      "delta": 0.03546099290780144,
+      "delta_ci": [
+       0.005785740948114987,
+       0.06513624486748787
+      ],
+      "improved": 127,
+      "worsened": 92,
+      "ties": 674
+     },
+     "r_price": {
+      "a": 0.36954087346024633,
+      "b": 0.49272116461366183,
+      "delta": 0.1231802911534155,
+      "delta_ci": [
+       0.07950727883538633,
+       0.16573348264277715
+      ],
+      "improved": 249,
+      "worsened": 139,
+      "ties": 505
+     },
+     "steps": {
+      "a": 12.318029115341545,
+      "b": 10.049272116461367,
+      "delta": -2.2687569988801783,
+      "delta_ci": [
+       -3.1847704367301226,
+       -1.352743561030234
+      ],
+      "improved": 427,
+      "worsened": 266,
+      "ties": 200
+     },
+     "generated_tokens": {
+      "a": 1363.6618141097424,
+      "b": 1078.6091825307951,
+      "delta": -285.0526315789473,
+      "delta_ci": [
+       -388.68197088465854,
+       -181.8533034714444
+      ],
+      "improved": 547,
+      "worsened": 346,
+      "ties": 0
+     }
+    },
+    "mcnemar": {
+     "both": 34,
+     "only_a": 62,
+     "only_b": 95,
+     "neither": 702,
+     "p_exact": 0.010422962029359092
+    },
+    "devices": {
+     "a": {
+      "sulab RTX 4090 D 48GB（单卡）": 893
+     },
+     "b": {
+      "sulab RTX 4090 D 48GB（单卡）": 893
+     }
+    }
+   }
+  },
+  "C7": {
+   "status": "pending_partial",
+   "partial_subset": {
+    "n": 1164,
+    "metrics": {
+     "r_succ": {
+      "a": 0.14518900343642613,
+      "b": 0.2706185567010309,
+      "delta": 0.12542955326460478,
+      "delta_ci": [
+       0.09707903780068727,
+       0.15378006872852235
+      ],
+      "improved": 221,
+      "worsened": 75,
+      "ties": 868
+     },
+     "r_strict": {
+      "a": 0.16974717722140403,
+      "b": 0.31433685157911967,
+      "delta": 0.14458967435771564,
+      "delta_ci": [
+       0.11630154639175252,
+       0.17318769432171494
+      ],
+      "improved": 292,
+      "worsened": 102,
+      "ties": 770
+     },
+     "r_loose": {
+      "a": 0.34146196610758467,
+      "b": 0.5360316063279981,
+      "delta": 0.1945696402204134,
+      "delta_ci": [
+       0.16603525340638742,
+       0.22321950434063825
+      ],
+      "improved": 543,
+      "worsened": 222,
+      "ties": 399
+     },
+     "r_finish": {
+      "a": 0.5326460481099656,
+      "b": 0.7689003436426117,
+      "delta": 0.2362542955326461,
+      "delta_ci": [
+       0.2010309278350515,
+       0.2723367697594502
+      ],
+      "improved": 396,
+      "worsened": 121,
+      "ties": 647
+     },
+     "r_category": {
+      "a": 0.5257731958762887,
+      "b": 0.759020618556701,
+      "delta": 0.23324742268041232,
+      "delta_ci": [
+       0.19716494845360832,
+       0.2693298969072164
+      ],
+      "improved": 399,
+      "worsened": 129,
+      "ties": 636
+     },
+     "r_attribute": {
+      "a": 0.35924593257067483,
+      "b": 0.5650498294183861,
+      "delta": 0.20580389684771128,
+      "delta_ci": [
+       0.17420684508313378,
+       0.23697272801654246
+      ],
+      "improved": 468,
+      "worsened": 178,
+      "ties": 518
+     },
+     "r_option": {
+      "a": 0.18456471935853377,
+      "b": 0.33734249713631154,
+      "delta": 0.15277777777777776,
+      "delta_ci": [
+       0.1237113402061856,
+       0.18241695303550975
+      ],
+      "improved": 293,
+      "worsened": 101,
+      "ties": 770
+     },
+     "r_price": {
+      "a": 0.4793814432989691,
+      "b": 0.7044673539518901,
+      "delta": 0.225085910652921,
+      "delta_ci": [
+       0.1890034364261169,
+       0.2611683848797251
+      ],
+      "improved": 386,
+      "worsened": 124,
+      "ties": 654
+     },
+     "steps": {
+      "a": 10.164089347079038,
+      "b": 8.390893470790378,
+      "delta": -1.7731958762886606,
+      "delta_ci": [
+       -2.5171821305841924,
+       -1.0395189003436425
+      ],
+      "improved": 438,
+      "worsened": 349,
+      "ties": 377
+     },
+     "generated_tokens": {
+      "a": 1091.3221649484535,
+      "b": 740.963058419244,
+      "delta": -350.3591065292095,
+      "delta_ci": [
+       -429.34793814432976,
+       -273.2671821305843
+      ],
+      "improved": 819,
+      "worsened": 343,
+      "ties": 2
+     }
+    },
+    "mcnemar": {
+     "both": 94,
+     "only_a": 75,
+     "only_b": 221,
+     "neither": 774,
+     "p_exact": 7.271239200853708e-18
+    },
+    "devices": {
+     "a": {
+      "sulab RTX 4090 D 48GB（单卡）": 1164
+     },
+     "b": {
+      "sulab RTX 4090 D 48GB（单卡）": 1164
+     }
+    }
+   }
+  },
+  "A1": {
+   "status": "done",
+   "n": 128,
+   "metrics": {
+    "r_succ": {
+     "a": 0.0703125,
+     "b": 0.09375,
+     "delta": 0.0234375,
+     "delta_ci": [
+      -0.0390625,
+      0.0859375
+     ],
+     "improved": 10,
+     "worsened": 7,
+     "ties": 111
+    },
+    "r_strict": {
+     "a": 0.081640625,
+     "b": 0.1046781994047619,
+     "delta": 0.02303757440476191,
+     "delta_ci": [
+      -0.038095238095238085,
+      0.08377976190476191
+     ],
+     "improved": 12,
+     "worsened": 7,
+     "ties": 109
+    },
+    "r_loose": {
+     "a": 0.2361156204906205,
+     "b": 0.2520850243506494,
+     "delta": 0.015969403860028902,
+     "delta_ci": [
+      -0.05867322781385284,
+      0.0894567888708514
+     ],
+     "improved": 36,
+     "worsened": 32,
+     "ties": 60
+    },
+    "r_finish": {
+     "a": 0.3984375,
+     "b": 0.453125,
+     "delta": 0.0546875,
+     "delta_ci": [
+      -0.0625,
+      0.171875
+     ],
+     "improved": 32,
+     "worsened": 25,
+     "ties": 71
+    },
+    "r_category": {
+     "a": 0.3984375,
+     "b": 0.453125,
+     "delta": 0.0546875,
+     "delta_ci": [
+      -0.0625,
+      0.171875
+     ],
+     "improved": 32,
+     "worsened": 25,
+     "ties": 71
+    },
+    "r_attribute": {
+     "a": 0.2550812251984127,
+     "b": 0.2492962549603175,
+     "delta": -0.005784970238095211,
+     "delta_ci": [
+      -0.08893849206349205,
+      0.07516741071428573
+     ],
+     "improved": 31,
+     "worsened": 30,
+     "ties": 67
+    },
+    "r_option": {
+     "a": 0.09765625,
+     "b": 0.12109375,
+     "delta": 0.0234375,
+     "delta_ci": [
+      -0.0390625,
+      0.0859375
+     ],
+     "improved": 11,
+     "worsened": 7,
+     "ties": 110
+    },
+    "r_price": {
+     "a": 0.3515625,
+     "b": 0.3984375,
+     "delta": 0.046875,
+     "delta_ci": [
+      -0.0625,
+      0.15625
+     ],
+     "improved": 28,
+     "worsened": 22,
+     "ties": 78
+    },
+    "steps": {
+     "a": 11.7265625,
+     "b": 10.75,
+     "delta": -0.9765625,
+     "delta_ci": [
+      -3.484375,
+      1.53125
+     ],
+     "improved": 60,
+     "worsened": 38,
+     "ties": 30
+    },
+    "generated_tokens": {
+     "a": 1317.3828125,
+     "b": 1382.3828125,
+     "delta": 65.0,
+     "delta_ci": [
+      -233.1875,
+      368.703125
+     ],
+     "improved": 66,
+     "worsened": 62,
+     "ties": 0
+    }
+   },
+   "mcnemar": {
+    "both": 2,
+    "only_a": 7,
+    "only_b": 10,
+    "neither": 109,
+    "p_exact": 0.629058837890625
+   },
+   "devices": {
+    "a": {
+     "AutoDL RTX PRO 6000 96GB": 128
+    },
+    "b": {
+     "sulab RTX 4090 D 48GB（单卡）": 128
+    }
+   }
+  },
+  "A2": {
+   "status": "done",
+   "n": 128,
+   "metrics": {
+    "r_succ": {
+     "a": 0.1171875,
+     "b": 0.140625,
+     "delta": 0.0234375,
+     "delta_ci": [
+      -0.046875,
+      0.09375
+     ],
+     "improved": 13,
+     "worsened": 10,
+     "ties": 105
+    },
+    "r_strict": {
+     "a": 0.1232421875,
+     "b": 0.16870349702380952,
+     "delta": 0.045461309523809515,
+     "delta_ci": [
+      -0.02656249999999999,
+      0.12031250000000002
+     ],
+     "improved": 18,
+     "worsened": 11,
+     "ties": 99
+    },
+    "r_loose": {
+     "a": 0.2998672551406926,
+     "b": 0.33915156024531024,
+     "delta": 0.03928430510461761,
+     "delta_ci": [
+      -0.04372745310245313,
+      0.12485400883838382
+     ],
+     "improved": 41,
+     "worsened": 37,
+     "ties": 50
+    },
+    "r_finish": {
+     "a": 0.46875,
+     "b": 0.578125,
+     "delta": 0.109375,
+     "delta_ci": [
+      -0.0078125,
+      0.2265625
+     ],
+     "improved": 38,
+     "worsened": 24,
+     "ties": 66
+    },
+    "r_category": {
+     "a": 0.46875,
+     "b": 0.5703125,
+     "delta": 0.1015625,
+     "delta_ci": [
+      -0.015625,
+      0.21875
+     ],
+     "improved": 38,
+     "worsened": 25,
+     "ties": 65
+    },
+    "r_attribute": {
+     "a": 0.3216951884920635,
+     "b": 0.3316003224206349,
+     "delta": 0.009905133928571397,
+     "delta_ci": [
+      -0.08278769841269845,
+      0.10475570436507936
+     ],
+     "improved": 36,
+     "worsened": 33,
+     "ties": 59
+    },
+    "r_option": {
+     "a": 0.1328125,
+     "b": 0.1953125,
+     "delta": 0.0625,
+     "delta_ci": [
+      -0.01171875,
+      0.140625
+     ],
+     "improved": 20,
+     "worsened": 10,
+     "ties": 98
+    },
+    "r_price": {
+     "a": 0.421875,
+     "b": 0.5390625,
+     "delta": 0.1171875,
+     "delta_ci": [
+      0.0,
+      0.234375
+     ],
+     "improved": 38,
+     "worsened": 23,
+     "ties": 67
+    },
+    "steps": {
+     "a": 10.640625,
+     "b": 9.28125,
+     "delta": -1.359375,
+     "delta_ci": [
+      -3.7421875,
+      0.9453125
+     ],
+     "improved": 46,
+     "worsened": 46,
+     "ties": 36
+    },
+    "generated_tokens": {
+     "a": 1158.0625,
+     "b": 968.109375,
+     "delta": -189.953125,
+     "delta_ci": [
+      -453.0234375,
+      62.921875
+     ],
+     "improved": 69,
+     "worsened": 59,
+     "ties": 0
+    }
+   },
+   "mcnemar": {
+    "both": 5,
+    "only_a": 10,
+    "only_b": 13,
+    "neither": 100,
+    "p_exact": 0.6776394844055176
+   },
+   "devices": {
+    "a": {
+     "sulab RTX 4090 D 48GB（单卡）": 128
+    },
+    "b": {
+     "sulab RTX 4090 D 48GB（单卡）": 128
+    }
+   }
+  },
+  "A3": {
+   "status": "done",
+   "n": 128,
+   "metrics": {
+    "r_succ": {
+     "a": 0.140625,
+     "b": 0.28125,
+     "delta": 0.140625,
+     "delta_ci": [
+      0.0546875,
+      0.2265625
+     ],
+     "improved": 27,
+     "worsened": 9,
+     "ties": 92
+    },
+    "r_strict": {
+     "a": 0.16870349702380952,
+     "b": 0.32035900297619047,
+     "delta": 0.15165550595238095,
+     "delta_ci": [
+      0.06184895833333337,
+      0.2397786458333333
+     ],
+     "improved": 36,
+     "worsened": 12,
+     "ties": 80
+    },
+    "r_loose": {
+     "a": 0.33915156024531024,
+     "b": 0.5517862779581528,
+     "delta": 0.2126347177128426,
+     "delta_ci": [
+      0.12402569218975479,
+      0.30012457160894657
+     ],
+     "improved": 67,
+     "worsened": 23,
+     "ties": 38
+    },
+    "r_finish": {
+     "a": 0.578125,
+     "b": 0.7890625,
+     "delta": 0.2109375,
+     "delta_ci": [
+      0.1015625,
+      0.3203125
+     ],
+     "improved": 42,
+     "worsened": 15,
+     "ties": 71
+    },
+    "r_category": {
+     "a": 0.5703125,
+     "b": 0.78515625,
+     "delta": 0.21484375,
+     "delta_ci": [
+      0.10546875,
+      0.32421875
+     ],
+     "improved": 43,
+     "worsened": 16,
+     "ties": 69
+    },
+    "r_attribute": {
+     "a": 0.3316003224206349,
+     "b": 0.5828218005952381,
+     "delta": 0.2512214781746032,
+     "delta_ci": [
+      0.15473400297619055,
+      0.34789186507936504
+     ],
+     "improved": 64,
+     "worsened": 20,
+     "ties": 44
+    },
+    "r_option": {
+     "a": 0.1953125,
+     "b": 0.3372395833333333,
+     "delta": 0.14192708333333331,
+     "delta_ci": [
+      0.048177083333333315,
+      0.23567708333333331
+     ],
+     "improved": 33,
+     "worsened": 12,
+     "ties": 83
+    },
+    "r_price": {
+     "a": 0.5390625,
+     "b": 0.7109375,
+     "delta": 0.171875,
+     "delta_ci": [
+      0.0625,
+      0.28125
+     ],
+     "improved": 38,
+     "worsened": 16,
+     "ties": 74
+    },
+    "steps": {
+     "a": 9.28125,
+     "b": 7.609375,
+     "delta": -1.671875,
+     "delta_ci": [
+      -3.6640625,
+      0.265625
+     ],
+     "improved": 55,
+     "worsened": 29,
+     "ties": 44
+    },
+    "generated_tokens": {
+     "a": 968.109375,
+     "b": 695.0390625,
+     "delta": -273.0703125,
+     "delta_ci": [
+      -480.1171875,
+      -73.90625
+     ],
+     "improved": 92,
+     "worsened": 35,
+     "ties": 1
+    }
+   },
+   "mcnemar": {
+    "both": 9,
+    "only_a": 9,
+    "only_b": 27,
+    "neither": 83,
+    "p_exact": 0.00393317302223295
+   },
+   "devices": {
+    "a": {
+     "sulab RTX 4090 D 48GB（单卡）": 128
+    },
+    "b": {
+     "AutoDL RTX PRO 6000 96GB": 128
+    }
+   }
+  },
+  "A4": {
+   "status": "done",
+   "n": 128,
+   "metrics": {
+    "r_succ": {
+     "a": 0.28125,
+     "b": 0.234375,
+     "delta": -0.046875,
+     "delta_ci": [
+      -0.125,
+      0.03125
+     ],
+     "improved": 9,
+     "worsened": 15,
+     "ties": 104
+    },
+    "r_strict": {
+     "a": 0.32035900297619047,
+     "b": 0.2784319196428572,
+     "delta": -0.04192708333333328,
+     "delta_ci": [
+      -0.11614583333333331,
+      0.03281249999999997
+     ],
+     "improved": 12,
+     "worsened": 18,
+     "ties": 98
+    },
+    "r_loose": {
+     "a": 0.5517862779581528,
+     "b": 0.5469984442640692,
+     "delta": -0.004787833694083643,
+     "delta_ci": [
+      -0.0790006651334777,
+      0.06895123106060597
+     ],
+     "improved": 31,
+     "worsened": 32,
+     "ties": 65
+    },
+    "r_finish": {
+     "a": 0.7890625,
+     "b": 0.796875,
+     "delta": 0.0078125,
+     "delta_ci": [
+      -0.0859375,
+      0.1015625
+     ],
+     "improved": 20,
+     "worsened": 19,
+     "ties": 89
+    },
+    "r_category": {
+     "a": 0.78515625,
+     "b": 0.796875,
+     "delta": 0.01171875,
+     "delta_ci": [
+      -0.08203125,
+      0.10546875
+     ],
+     "improved": 20,
+     "worsened": 19,
+     "ties": 89
+    },
+    "r_attribute": {
+     "a": 0.5828218005952381,
+     "b": 0.573499503968254,
+     "delta": -0.009322296626984139,
+     "delta_ci": [
+      -0.09117683531746024,
+      0.07043650793650791
+     ],
+     "improved": 25,
+     "worsened": 27,
+     "ties": 76
+    },
+    "r_option": {
+     "a": 0.3372395833333333,
+     "b": 0.2994791666666667,
+     "delta": -0.03776041666666663,
+     "delta_ci": [
+      -0.11197916666666669,
+      0.0390625
+     ],
+     "improved": 12,
+     "worsened": 18,
+     "ties": 98
+    },
+    "r_price": {
+     "a": 0.7109375,
+     "b": 0.7421875,
+     "delta": 0.03125,
+     "delta_ci": [
+      -0.0546875,
+      0.125
+     ],
+     "improved": 20,
+     "worsened": 16,
+     "ties": 92
+    },
+    "steps": {
+     "a": 7.609375,
+     "b": 7.640625,
+     "delta": 0.03125,
+     "delta_ci": [
+      -2.1015625,
+      2.15625
+     ],
+     "improved": 29,
+     "worsened": 39,
+     "ties": 60
+    },
+    "generated_tokens": {
+     "a": 695.0390625,
+     "b": 690.234375,
+     "delta": -4.8046875,
+     "delta_ci": [
+      -210.4296875,
+      199.9765625
+     ],
+     "improved": 53,
+     "worsened": 66,
+     "ties": 9
+    }
+   },
+   "mcnemar": {
+    "both": 21,
+    "only_a": 15,
+    "only_b": 9,
+    "neither": 83,
+    "p_exact": 0.30745625495910645
+   },
+   "devices": {
+    "a": {
+     "AutoDL RTX PRO 6000 96GB": 128
+    },
+    "b": {
+     "sulab RTX 4090 D 48GB（单卡）": 128
+    }
+   }
+  },
+  "A5": {
+   "status": "done",
+   "n": 128,
+   "metrics": {
+    "r_succ": {
+     "a": 0.0703125,
+     "b": 0.0625,
+     "delta": -0.0078125,
+     "delta_ci": [
+      -0.0546875,
+      0.046875
+     ],
+     "improved": 5,
+     "worsened": 6,
+     "ties": 117
+    },
+    "r_strict": {
+     "a": 0.081640625,
+     "b": 0.07779947916666666,
+     "delta": -0.003841145833333337,
+     "delta_ci": [
+      -0.05826822916666666,
+      0.05084635416666666
+     ],
+     "improved": 10,
+     "worsened": 10,
+     "ties": 108
+    },
+    "r_loose": {
+     "a": 0.2361156204906205,
+     "b": 0.23322059884559884,
+     "delta": -0.002895021645021645,
+     "delta_ci": [
+      -0.07824337121212122,
+      0.07216613681457432
+     ],
+     "improved": 28,
+     "worsened": 34,
+     "ties": 66
+    },
+    "r_finish": {
+     "a": 0.3984375,
+     "b": 0.3671875,
+     "delta": -0.03125,
+     "delta_ci": [
+      -0.140625,
+      0.078125
+     ],
+     "improved": 23,
+     "worsened": 27,
+     "ties": 78
+    },
+    "r_category": {
+     "a": 0.3984375,
+     "b": 0.36328125,
+     "delta": -0.03515625,
+     "delta_ci": [
+      -0.140625,
+      0.07421875
+     ],
+     "improved": 23,
+     "worsened": 28,
+     "ties": 77
+    },
+    "r_attribute": {
+     "a": 0.2550812251984127,
+     "b": 0.24565352182539685,
+     "delta": -0.00942770337301585,
+     "delta_ci": [
+      -0.0926432291666667,
+      0.07261284722222222
+     ],
+     "improved": 25,
+     "worsened": 31,
+     "ties": 72
+    },
+    "r_option": {
+     "a": 0.09765625,
+     "b": 0.08723958333333333,
+     "delta": -0.010416666666666671,
+     "delta_ci": [
+      -0.07291666666666667,
+      0.052083333333333315
+     ],
+     "improved": 10,
+     "worsened": 10,
+     "ties": 108
+    },
+    "r_price": {
+     "a": 0.3515625,
+     "b": 0.328125,
+     "delta": -0.0234375,
+     "delta_ci": [
+      -0.125,
+      0.078125
+     ],
+     "improved": 22,
+     "worsened": 25,
+     "ties": 81
+    },
+    "steps": {
+     "a": 11.7265625,
+     "b": 11.921875,
+     "delta": 0.1953125,
+     "delta_ci": [
+      -2.2421875,
+      2.640625
+     ],
+     "improved": 42,
+     "worsened": 52,
+     "ties": 34
+    },
+    "generated_tokens": {
+     "a": 1317.3828125,
+     "b": 1318.4453125,
+     "delta": 1.0625,
+     "delta_ci": [
+      -276.8671875,
+      287.125
+     ],
+     "improved": 60,
+     "worsened": 64,
+     "ties": 4
+    }
+   },
+   "mcnemar": {
+    "both": 3,
+    "only_a": 6,
+    "only_b": 5,
+    "neither": 114,
+    "p_exact": 1.0
+   },
+   "devices": {
+    "a": {
+     "AutoDL RTX PRO 6000 96GB": 128
+    },
+    "b": {
+     "sulab RTX 4090 D 48GB（单卡）": 128
+    }
+   }
+  },
+  "A6": {
+   "status": "done",
+   "n": 128,
+   "metrics": {
+    "r_succ": {
+     "a": 0.28125,
+     "b": 0.28125,
+     "delta": 0.0,
+     "delta_ci": [
+      -0.09375,
+      0.09375
+     ],
+     "improved": 20,
+     "worsened": 20,
+     "ties": 88
+    },
+    "r_strict": {
+     "a": 0.32035900297619047,
+     "b": 0.29366629464285715,
+     "delta": -0.026692708333333315,
+     "delta_ci": [
+      -0.12272135416666671,
+      0.07161458333333331
+     ],
+     "improved": 23,
+     "worsened": 29,
+     "ties": 76
+    },
+    "r_loose": {
+     "a": 0.5517862779581528,
+     "b": 0.4432133838383838,
+     "delta": -0.108572894119769,
+     "delta_ci": [
+      -0.20089060245310253,
+      -0.01617091675685428
+     ],
+     "improved": 36,
+     "worsened": 54,
+     "ties": 38
+    },
+    "r_finish": {
+     "a": 0.7890625,
+     "b": 0.65625,
+     "delta": -0.1328125,
+     "delta_ci": [
+      -0.2421875,
+      -0.0234375
+     ],
+     "improved": 19,
+     "worsened": 36,
+     "ties": 73
+    },
+    "r_category": {
+     "a": 0.78515625,
+     "b": 0.6484375,
+     "delta": -0.13671875,
+     "delta_ci": [
+      -0.25,
+      -0.02734375
+     ],
+     "improved": 19,
+     "worsened": 38,
+     "ties": 71
+    },
+    "r_attribute": {
+     "a": 0.5828218005952381,
+     "b": 0.43098958333333326,
+     "delta": -0.15183221726190488,
+     "delta_ci": [
+      -0.25115947420634926,
+      -0.05267237103174616
+     ],
+     "improved": 26,
+     "worsened": 52,
+     "ties": 50
+    },
+    "r_option": {
+     "a": 0.3372395833333333,
+     "b": 0.33984375,
+     "delta": 0.002604166666666685,
+     "delta_ci": [
+      -0.09765625,
+      0.10546875
+     ],
+     "improved": 25,
+     "worsened": 28,
+     "ties": 75
+    },
+    "r_price": {
+     "a": 0.7109375,
+     "b": 0.6015625,
+     "delta": -0.109375,
+     "delta_ci": [
+      -0.21875,
+      0.0
+     ],
+     "improved": 21,
+     "worsened": 35,
+     "ties": 72
+    },
+    "steps": {
+     "a": 7.609375,
+     "b": 4.2421875,
+     "delta": -3.3671875,
+     "delta_ci": [
+      -5.125,
+      -1.6796875
+     ],
+     "improved": 57,
+     "worsened": 31,
+     "ties": 40
+    },
+    "generated_tokens": {
+     "a": 695.0390625,
+     "b": 891.9765625,
+     "delta": 196.9375,
+     "delta_ci": [
+      21.875,
+      365.609375
+     ],
+     "improved": 22,
+     "worsened": 106,
+     "ties": 0
+    }
+   },
+   "mcnemar": {
+    "both": 16,
+    "only_a": 20,
+    "only_b": 20,
+    "neither": 72,
+    "p_exact": 1.0
+   },
+   "devices": {
+    "a": {
+     "AutoDL RTX PRO 6000 96GB": 128
+    },
+    "b": {
+     "sulab RTX 4090 D（vLLM docker 服务，FP8 权重）": 128
+    }
+   }
+  },
+  "A7": {
+   "status": "done",
+   "n": 128,
+   "metrics": {
+    "r_succ": {
+     "a": 0.28125,
+     "b": 0.390625,
+     "delta": 0.109375,
+     "delta_ci": [
+      0.0390625,
+      0.1796875
+     ],
+     "improved": 19,
+     "worsened": 5,
+     "ties": 104
+    },
+    "r_strict": {
+     "a": 0.29366629464285715,
+     "b": 0.4251767113095238,
+     "delta": 0.13151041666666663,
+     "delta_ci": [
+      0.0595703125,
+      0.20507812499999994
+     ],
+     "improved": 27,
+     "worsened": 6,
+     "ties": 95
+    },
+    "r_loose": {
+     "a": 0.4432133838383838,
+     "b": 0.6114188762626263,
+     "delta": 0.16820549242424243,
+     "delta_ci": [
+      0.09754069715007208,
+      0.239122812950938
+     ],
+     "improved": 44,
+     "worsened": 12,
+     "ties": 72
+    },
+    "r_finish": {
+     "a": 0.65625,
+     "b": 0.8671875,
+     "delta": 0.2109375,
+     "delta_ci": [
+      0.125,
+      0.296875
+     ],
+     "improved": 33,
+     "worsened": 6,
+     "ties": 89
+    },
+    "r_category": {
+     "a": 0.6484375,
+     "b": 0.86328125,
+     "delta": 0.21484375,
+     "delta_ci": [
+      0.12890625,
+      0.30078125
+     ],
+     "improved": 33,
+     "worsened": 6,
+     "ties": 89
+    },
+    "r_attribute": {
+     "a": 0.43098958333333326,
+     "b": 0.5975105406746032,
+     "delta": 0.16652095734126993,
+     "delta_ci": [
+      0.08807043650793644,
+      0.24536210317460316
+     ],
+     "improved": 38,
+     "worsened": 13,
+     "ties": 77
+    },
+    "r_option": {
+     "a": 0.33984375,
+     "b": 0.47005208333333337,
+     "delta": 0.13020833333333337,
+     "delta_ci": [
+      0.05729166666666663,
+      0.20442708333333337
+     ],
+     "improved": 25,
+     "worsened": 7,
+     "ties": 96
+    },
+    "r_price": {
+     "a": 0.6015625,
+     "b": 0.8046875,
+     "delta": 0.203125,
+     "delta_ci": [
+      0.1171875,
+      0.2890625
+     ],
+     "improved": 31,
+     "worsened": 5,
+     "ties": 92
+    },
+    "steps": {
+     "a": 4.2421875,
+     "b": 6.015625,
+     "delta": 1.7734375,
+     "delta_ci": [
+      0.6953125,
+      2.921875
+     ],
+     "improved": 20,
+     "worsened": 51,
+     "ties": 57
+    },
+    "generated_tokens": {
+     "a": 891.9765625,
+     "b": 1289.90625,
+     "delta": 397.9296875,
+     "delta_ci": [
+      233.46875,
+      576.171875
+     ],
+     "improved": 36,
+     "worsened": 92,
+     "ties": 0
+    }
+   },
+   "mcnemar": {
+    "both": 31,
+    "only_a": 5,
+    "only_b": 19,
+    "neither": 73,
+    "p_exact": 0.006610751152038574
+   },
+   "devices": {
+    "a": {
+     "sulab RTX 4090 D（vLLM docker 服务，FP8 权重）": 128
+    },
+    "b": {
+     "sulab RTX 4090 D（vLLM docker 服务，FP8 权重）": 128
+    }
+   }
+  }
+ },
+ "did": [
+  {
+   "id": "D1",
+   "label": "(E3−E1)−(E2−E0)：SFT-init 相对起点的增益 − Direct 相对起点的增益",
+   "status": "pending_partial",
+   "note": "【待 E2/SFT-25/50 完整结果】"
+  }
+ ],
+ "turn1_input_tokens_model_invariant": {
+  "equal": 1343,
+  "n": 1343
+ },
+ "responses_turns_match_generation_count": {
+  "E0": 1343,
+  "E1": 1343,
+  "E3": 1343,
+  "E2": 506,
+  "SFT-25": 893,
+  "SFT-50": 1164,
+  "E0@128": 128,
+  "SFT-25@128": 128,
+  "SFT-50@128": 128,
+  "E1@128": 128,
+  "few-shot-2@128": 128,
+  "E2@ckpt14@128": 128,
+  "E3@ckpt26@128": 128,
+  "27B-ref@128": 128,
+  "27B-1024diag@128": 128
+ },
+ "same_seed_similarity": {
+  "E0_E1": {
+   "identical_trajectories": 0,
+   "n": 1343,
+   "first_divergent_turn_counts": {
+    "1": 1342,
+    "2": 1
+   },
+   "identical_actions": 17
+  },
+  "E1_E3": {
+   "identical_trajectories": 92,
+   "n": 1343,
+   "first_divergent_turn_counts": {
+    "1": 765,
+    "2": 333,
+    "3": 112,
+    "4": 36,
+    "5": 3,
+    "6": 2
+   },
+   "identical_actions": 401
+  }
+ },
+ "noise": {
+  "pooled_same_device": {
+   "discordant": 31,
+   "n": 195,
+   "rate": 0.15897435897435896,
+   "wilson": [
+    0.11431415995360153,
+    0.21681124644668995
+   ],
+   "implied_null_sd_pp_n1343": 1.087991581364293
+  },
+  "pooled_all": {
+   "discordant": 81,
+   "n": 451,
+   "rate": 0.17960088691796008,
+   "wilson": [
+    0.14692679843533213,
+    0.21768697113877594
+   ],
+   "implied_null_sd_pp_n1343": 1.1564216990681437
+  },
+  "note": "单次采样下同一模型同一题换 seed 的 r_succ 翻转率 d；若两模型逐题成功概率相同且两次采样独立，配对 Rsucc 差的标准差约 sqrt(d/n)。E1/E3 使用相同 seed 且参数漂移极小，两者采样并不独立，因此该参照只用于量级判断，不作检验。"
+ },
+ "grpo_schedule_sft_overlap": {
+  "tasks": 400,
+  "in_sft_frozen": 322,
+  "sft_init_reward_mean": {
+   "pearson_r_vs_n_seen": 0.47976776446860186,
+   "ols_slope_per_seen_task": 0.040716137475609745
+  },
+  "direct_reward_mean": {
+   "pearson_r_vs_n_seen": 0.5098294243870316,
+   "ols_slope_per_seen_task": 0.03411750191258021
+  },
+  "diff_sft_minus_direct": {
+   "pearson_r_vs_n_seen": 0.09218341960446637,
+   "ols_slope_per_seen_task": 0.0065986355689794515
+  },
+  "note": "GRPO 400 组 TRAIN 任务中有多少在 SFT 冻结示范（2659 条）里出现过；逐步只有聚合 reward（TR-08），这里用每步 8 个任务中“见过”的个数与逐步 reward 做相关，仅描述性，n=50 步。Direct 未见过 SFT 数据，可作任务难度对照。"
+ },
+ "inputs_sha256": {
+  "experiments/results/phase1_final/eval_audit/episodes_long.csv.gz": "67052f9f4b1cf255ca44591f9a2e9aef40d6e29584afaeb66de856636c92c2c9"
+ },
+ "config_sha256": "4cb83d59eb9e7825a870e40d903093ec78a9c2c59c58f86b47c6a783fe358b46",
+ "identities": {
+  "E0": "formal",
+  "E1": "formal",
+  "E3": "formal",
+  "E2": "partial",
+  "SFT-25": "partial",
+  "SFT-50": "partial",
+  "E0@128": "aux",
+  "SFT-25@128": "aux",
+  "SFT-50@128": "aux",
+  "E1@128": "aux",
+  "few-shot-2@128": "aux",
+  "E2@ckpt14@128": "aux",
+  "E3@ckpt26@128": "aux",
+  "27B-ref@128": "aux",
+  "27B-1024diag@128": "diagnostic"
+ },
+ "pending": [
+  "E2",
+  "SFT-25",
+  "SFT-50"
+ ]
+}

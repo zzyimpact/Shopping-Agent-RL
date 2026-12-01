@@ -9,12 +9,18 @@
 # - 某个模型的各段都完成后，用 code-merge 的 merge_eval_shards.py 合并到 <主运行目录>-merged（只有一段也合并）。
 # - 各段的起止与卡记在 fulltest_jobs.tsv，脚本可重复启动：已在跑的评测进程会被接管，不会重复启动。
 # 不调用 nvidia-smi；按 UUID 绑卡；有 infomall 排队脚本或 GPU 容器时不占新卡。
+# 2026-12-01 Phase I 收尾：Direct 训练已在其他设备完成 50/50，前 [0, DIRECT_START) 题已在 Ascend 评完（学生交接）。
+#   Direct 不再等 sulab 训练目录，直接用交接的 final adapter（DIRECT_ADAPTER）从 DIRECT_START 起评，代码 code-direct
+#   （ascend/direct-grpo-44@dd1d8f3 + 只记录 Observation 的日志提交，CUDA 路径与 code-sulab 相同）；
+#   不自动合并（与 Ascend 前缀属跨后端，按 collab/phase1-closeout 写定的规则另行合并），各段完成后记为 segments_done。
 # 用法：nohup setsid bash run_fulltest_queue.sh > run_fulltest_queue.log 2>&1 < /dev/null &
 set -u
 source ~/yanhongfei/shop-rl/shoprl_env.sh
 log() { echo "== $(date '+%F %T') $*"; }
 MAX_RESUMES=${MAX_RESUMES:-6}
 TOTAL=1343 MIN_SPLIT=200
+DIRECT_START=${DIRECT_START:-506}
+DIRECT_ADAPTER=${DIRECT_ADAPTER:-$EVAL/received/phase1-final-audit-handoff-v1/direct-grpo-final-adapter/training/final}
 STATEF=~/yanhongfei/shop-rl/fulltest_jobs.tsv
 C_2D=GPU-2d78ded4-4e50-31ff-231b-051a940b8f05 C_14=GPU-14e198c1-8b10-57cc-af5c-81246f88a3e5
 C_98=GPU-9833282e-b27a-4fec-7907-5ac6f2318c3f C_E2=GPU-e2b6567f-cc9e-b745-298e-56ed60a80e2b
@@ -58,7 +64,10 @@ ensure_test() {
 declare -A J_MODEL=() J_START=() J_END=() J_CARD=() J_STATE=() J_PID=() J_TRIES=() MSTATE=() STREAK=() FREE=()  # STREAK：待启动段的卡连续空闲次数；FREE：空出可拆分的卡连续空闲次数
 JOBS=()
 jdir() { [ "${J_START[$1]}" = 0 ] && echo ${OUT[${J_MODEL[$1]}]} || echo ${OUT[${J_MODEL[$1]}]}-from${J_START[$1]}; }
-jcode() { [ "${J_START[$1]}" = 0 ] && echo $CODE || echo $EVAL/code-shard; }
+jcode() { [ "${J_MODEL[$1]}" = grpo-direct ] && { echo $EVAL/code-direct; return; }
+          [ "${J_START[$1]}" = 0 ] && echo $CODE || echo $EVAL/code-shard; }
+adapter() { [ $1 = grpo-direct ] && echo $DIRECT_ADAPTER || echo ${TRAIN[$1]}/checkpoints/final; }
+has_jobs() { local j; for j in "${JOBS[@]}"; do [ "${J_MODEL[$j]}" = $1 ] && return 0; done; return 1; }
 jdone_rows() { [ "$(rows $(jdir $1))" -ge $(( J_END[$1] - J_START[$1] )) ] || complete $(jdir $1); }
 add_job() {  # 模型 起点 终点 卡
   local id=$1@$2
@@ -74,7 +83,7 @@ launch() {
   local extra=(); [ "${J_START[$j]}" != 0 ] && extra=(--start-index ${J_START[$j]})
   log "开始 $j → [${J_START[$j]}, ${J_END[$j]}) ${resume[*]}（${J_CARD[$j]}，$out）"
   ( cd $(jcode $j) && CUDA_VISIBLE_DEVICES=${J_CARD[$j]} exec $PY -u scripts/eval_policy.py "${resume[@]}" "${COMMON[@]}" \
-      --adapter ${TRAIN[${J_MODEL[$j]}]}/checkpoints/final --output-dir $out "${extra[@]}" \
+      --adapter $(adapter ${J_MODEL[$j]}) --output-dir $out "${extra[@]}" \
       >> $EVAL/logs/$(basename $out).log 2>&1 < /dev/null ) &
   J_PID[$j]=$! J_STATE[$j]=running
 }
@@ -90,24 +99,26 @@ card_in_use() {  # 我们的某段在用这张卡，或它是还没开评的模�
     [ "${J_CARD[$j]}" = $c ] && { [ "${J_STATE[$j]}" = running ] || [ "${J_STATE[$j]}" = pending ]; } && return 0
   done
   for m in "${MODELS[@]}"; do
-    [ "${HOME[$m]}" = $c ] && [ "${MSTATE[$m]}" = waiting ] && [ -z "${J_MODEL[$m@0]:-}" ] && return 0
+    [ "${HOME[$m]}" = $c ] && [ "${MSTATE[$m]}" = waiting ] && ! has_jobs $m && return 0
   done
   return 1
 }
 
 for m in "${MODELS[@]}"; do MSTATE[$m]=waiting; [ -d ${OUT[$m]}-merged ] && MSTATE[$m]=merged; done
+[ -f $DIRECT_ADAPTER/adapter_model.safetensors ] || { log "缺少 Direct final adapter：$DIRECT_ADAPTER"; exit 1; }
 if [ -f $STATEF ]; then
   while IFS=$'\t' read -r m s e c; do [ "${MSTATE[$m]}" = merged ] || add_job $m $s $e $c; done < $STATEF
 fi
 for m in sft050 sft025; do  # 消融两个模型立即排上；GRPO 等训练完成
   [ "${MSTATE[$m]}" = merged ] || [ -n "${J_MODEL[$m@0]:-}" ] || add_job $m 0 $TOTAL ${HOME[$m]}
 done
+has_jobs grpo-direct || add_job grpo-direct $DIRECT_START $TOTAL ${HOME[grpo-direct]}
 save_state
 log "开始（MAX_RESUMES=$MAX_RESUMES，已有段：${JOBS[*]:-无}）"
 
 while true; do
   # 1. GRPO 训练完成后排上主运行
-  for m in grpo-sft-init grpo-direct; do
+  for m in grpo-sft-init; do  # Direct 已在上面按交接排上
     [ "${MSTATE[$m]}" = waiting ] && [ -z "${J_MODEL[$m@0]:-}" ] && ready $m || continue
     log "$m 训练已完成，排上完整测试集"; add_job $m 0 $TOTAL ${HOME[$m]}; save_state
   done
@@ -167,7 +178,7 @@ while true; do
 
   # 5. 合并
   for m in "${MODELS[@]}"; do
-    [ "${MSTATE[$m]}" = waiting ] && [ -n "${J_MODEL[$m@0]:-}" ] || continue
+    [ "${MSTATE[$m]}" = waiting ] && has_jobs $m || continue
     parts=() all_done=1 any_failed=0
     for j in "${JOBS[@]}"; do
       [ "${J_MODEL[$j]}" = $m ] || continue
@@ -175,6 +186,7 @@ while true; do
     done
     if [ $any_failed = 1 ] && [ $all_done = 1 ]; then log "$m 有段失败，放弃合并"; MSTATE[$m]=failed; continue; fi
     [ $all_done = 1 ] || continue
+    if [ $m = grpo-direct ]; then log "$m 各段完成，跨后端合并另行处理"; MSTATE[$m]=segments_done; continue; fi
     for j in $(for j in "${JOBS[@]}"; do [ "${J_MODEL[$j]}" = $m ] && echo "${J_START[$j]} $j"; done | sort -n | cut -d' ' -f2); do
       parts+=($(jdir $j))
     done

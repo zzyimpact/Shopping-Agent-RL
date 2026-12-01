@@ -6,14 +6,14 @@
 
 | Field | Value |
 |---|---|
-| Last updated (with timezone) | 待填写 |
-| Coordinator / session | 待填写 |
-| Repository commit / active branches | 待填写 |
-| Latest student handoff document / release | 待定位 |
-| Authorized GPUs / time window | 待老师明确确认 |
-| Active run directories / monitoring entry | 待填写 |
-| Next concrete action | 阅读 README 与工作包，接收最新资产，确认资源及启动条件 |
-| Blocking decisions | 待确认 |
+| Last updated (with timezone) | 2026-12-01 20:15 CST |
+| Coordinator / session | Claude（老师侧主 Agent，yb 机器 `/data/ubuntu/hongfei_1/Shopping-Agent-RL`） |
+| Repository commit / active branches | main `61740a8`；Direct 原评测代码 `ascend/direct-grpo-44@dd1d8f3` |
+| Latest student handoff document / release | `collab/PHASE1_FINAL_HANDOFF.md`；Release `phase1-final-audit-handoff-v1`（13 附件，已下载至 yb `/data/ubuntu/hongfei_1/phase1-closeout/recv/`，`sha256sum -c` 12/12 OK） |
+| Authorized GPUs / time window | 老师 2026-12-01 确认：sulab 四卡（2d78ded4 / 14e198c1 / 9833282e / e2b6567f）全部用于本轮，跑完为止；老师要求归还时安全暂停 |
+| Active run directories / monitoring entry | sulab 队列 `~/yanhongfei/shop-rl/run_fulltest_queue.sh`（PID 202595，日志 `run_fulltest_queue.log`，段表 `fulltest_jobs.tsv`）；评测日志 `$EVAL/logs/<run>.log`；运行目录 `$RUNS/sulab-{sft050,sft025}-full-single_persona-seed1[-from1090]`、`$RUNS/sulab-grpo-direct-final-full-single_persona-seed1-from506` |
+| Next concrete action | 监控队列；SFT-50 完成后其卡自动拆分 Direct 剩余题；编写跨后端合并包装；并行 CPU 审计 |
+| Blocking decisions | 无 |
 | Final report / artifact index | 待生成 |
 
 ## 2. Work packages
@@ -22,7 +22,7 @@
 
 | ID | Work package | Owner | Status | Evidence / next action |
 |---|---|---|---|---|
-| WP01 | 接收资产与剩余正式实验 | TBD | TODO | 最新交接、实际结果与 GPU 授权 |
+| WP01 | 接收资产与剩余正式实验 | Claude（主） | IN_PROGRESS | 四段补评运行中，见 §3 |
 | WP02 | 工程与数据审计 | TBD | TODO | 待定位代码及原始数据 |
 | WP03 | 实验分析与研究结论 | TBD | TODO | 依赖最终结果及审计证据 |
 | WP04 | Agent 诊断与 Phase II 建议 | TBD | TODO | 依赖轨迹与配对数据 |
@@ -34,7 +34,10 @@
 
 | Job / model | Run identity | GPU / UUID | Assigned task set | Completed valid | Process / log | Status / ETA / last check |
 |---|---|---|---|---|---|---|
-| 待登记 | — | — | — | — | — | — |
+| sft050@0 | SFT-50 full-test，code-sulab `0377805`，原位 `--resume` | 2d78ded4 | [0,1343)，缺 [1164,1343) | 1164 → 运行中 | 队列子进程，`logs/sulab-sft050-full-single_persona-seed1.log` | 2026-12-01 19:53 起 |
+| sft025@0 | SFT-25 full-test 主段，code-sulab，`--resume` | 14e198c1 | [0,1090)，缺 [863,1090) | 863 → 运行中 | `logs/sulab-sft025-full-single_persona-seed1.log` | 19:53 起 |
+| sft025@1090 | SFT-25 分段，code-shard `9de457c`，`--resume` | 9833282e | [1090,1343)，缺 [1120,1343) | 30 → 运行中 | `logs/sulab-sft025-full-single_persona-seed1-from1090.log` | 19:53 起 |
+| grpo-direct@506 | Direct final（adapter sha `52027b0d…`），code-direct `624c921`，新目录 `--start-index 506` | e2b6567f | [506,1343) | 0 → 运行中；首题 506/seed 507/`941032515498` 与交接一致 | `logs/sulab-grpo-direct-final-full-single_persona-seed1-from506.log` | 19:53 起；SFT-50 完成后队列自动拆分 |
 
 ## 4. Evidence / decision / blocker log
 
@@ -42,7 +45,15 @@
 
 | Date/time | ID / work package | Fact / decision / blocker | Evidence | Impact / owner / next action |
 |---|---|---|---|---|
-| 待登记 | — | — | — | — |
+| 2026-12-01 19:05 | WP01 | 老师授权 sulab 四卡、跑完为止；四卡空闲 47.1/47.4 GiB，无 GPU 容器，无我方残留进程 | torch `mem_get_info` 查询 | 可启动补评 |
+| 2026-12-01 19:30 | WP01 | 学生 Release 12 附件校验通过；Direct final adapter 权重 SHA-256 = `52027b0d…ba27b0`，与交接一致 | `recv/phase1-final-audit-handoff-v1/SHA256SUMS` | 可部署到 sulab |
+| 2026-12-01 19:35 | WP01 | 评测代码比对：`dd1d8f3` 相对 `2e2d75c` 只在 `eval_policy.py` 增加设备选择（未设 `SHOPRL_DEVICE=npu` 时走 CUDA:0，单卡检查等价）；`main` 相对 `2e2d75c` 只改 `sft_formal_gate.py`。NVIDIA 续评与 E0/E1/E3 的 sulab 计算路径相同 | `git diff 2e2d75c dd1d8f3 -- scripts/eval_policy.py src/training/runtime.py` | Direct 前 506 题（Ascend）+ 后 837 题（NVIDIA）按 mixed-backend 合并，保留各段来源；合并规则在启动前写定 |
+| 2026-12-01 20:10 | WP01 | **Direct 跨后端合并规则（启动补评前写定，不看新结果）**：① 纳入条件：两段 `config.json` 除 `model_path/adapter_path/output_dir/task_manifest/start_index` 外逐键相同；`identity.inputs` 除 `model_path/tokenizer_path` 外相同（manifest sha `610997d5…`、task_ids sha、模型 config/index/tokenizer 元数据哈希）；两段 adapter 权重 SHA-256 均为 `52027b0d…`；TEST 服务 health 的 split=test 与环境指纹一致；代码 Ascend 段 `dd1d8f3`、NVIDIA 段 `624c921`（=dd1d8f3 + 只记日志），CUDA 路径与 E0/E1/E3 相同。② 区间归属按起点固定：Ascend 负责 [0,506)，NVIDIA 各分段按 `fulltest_jobs.tsv` 起止；若出现重叠，按区间归属取舍，不看得分。③ 中断题从头执行，基础设施错误按原合同续跑，不计为模型失败；真实模型失败照记。④ 指标从 1343 条逐题记录重新计算，另列各段分段指标；结果标注 mixed-backend（Ascend 910B4 / NVIDIA RTX 4090 D），不宣称同设备严格复现。⑤ 任一条件不成立：不产出正式合并结果，只交付分段与限制说明。 | `fulltest/config.json`、`run_manifest.json`（学生 Release）；`scripts/merge_eval_shards.py` 现有校验只允许 output_dir/start_index 不同 | 需新写跨后端合并包装（WP01），不改原合并工具语义 |
+| 2026-12-01 20:10 | WP01 | 代码准备：分支 `closeout/direct-eval-obslog@624c921`（基于 dd1d8f3，responses.jsonl 每轮增记 `policy_observation`）；`scripts/sulab/run_fulltest_queue.sh` 改为 Direct 用交接 adapter 从 506 起评、`code-direct`、不自动合并。SFT-25/50 仍原位 `--resume`，代码不变 | 本机 worktree `/data/ubuntu/hongfei_1/phase1-closeout/wt-direct`；本机缺 torch，评测测试待在 sulab 训练环境验证 | sulab 恢复后部署 |
+| 2026-12-01 19:35 | WP01 | sulab SSH 恢复（中断约 30 分钟，原因未知，未影响任何运行） | — | blocker 解除 |
+| 2026-12-01 19:45 | WP01 | 部署核对：adapter 首次 scp 被截断（20.6/30.7 MB，哈希不符），已删除并用 rsync 重传，11 文件 `sha256sum -c` 全 OK；code-direct 在 sulab 训练环境 `test_eval.py`+`test_merge_eval_shards.py` 21 passed / 1 skipped；`--dry-run --start-index 506` 的 config/inputs 与 Ascend 段除路径外逐键相同；TEST 环境 20 个外部文件（原始 gzip、runtime catalog、19 个 Lucene 索引）与学生 `external-files.sha256` 全部一致。sulab health 的 `source_fingerprint` 为 `unknown`：该字段是启动参数标签而非现算，sulab 历史 E3/SFT 评测同样为 unknown，Ascend 启动时传入 `2c8373d7…` | `shopsimulator-replay-inputs/external-files.sha256`；评测日志 environment_health | 合并条件 ① 成立；报告中注明 source_fingerprint 为标签差异 |
+| 2026-12-01 19:51 | WP01 | 队列以新脚本重启（旧脚本备份 `run_fulltest_queue.sh.bak-20261125`，段表备份 `fulltest_jobs.tsv.bak-20261201`），四段同时启动 | `run_fulltest_queue.log` | 监控 |
+| 2026-12-01 19:40 | WP01 | BLOCKER：sulab SSH（100.100.56.83:2200）连接超时，公网入口 banner 超时 | 本机 ssh 重试多次 | 等待恢复；期间做本地资产接收与 CPU 审计 |
 
 ## 5. Sub-agent and session handoff
 

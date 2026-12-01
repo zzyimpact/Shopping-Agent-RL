@@ -65,6 +65,7 @@
 | 2026-12-01 21:45 | 全局 | 老师指示：卡先停，审计等不需 GPU 的工作继续由 Agent 推进 | — | 继续 WP02–WP05 的 CPU 部分 |
 | 2026-12-01 ~21:55 | WP01/WP05 | 本轮 sulab 部分结果（四段运行目录 + 评测日志 + 队列日志/段表/脚本）备份到 yb `/data/ubuntu/hongfei_1/phase1-closeout/sulab-partial-20261201/`，14 个 eval 文件与 sulab sha256 逐一相同；Direct 427 条 responses 全部带 `policy_observation` | `local.sha`/`remote.sha` | 交付时归档 |
 | 2026-12-01 ~21:55 | WP02/WP05 | 启动两个只用 CPU 的子任务：① 资产盘点（sulab 只读）→ `experiments/results/phase1_final/assets/`；② 环境重放试点：sulab 上以 CPU 启动 TEST 服务（5200），先用 Direct 36 题带 Observation 原文的新数据做逐字对照，再抽样 E0/E1/E3，完成后停服务 → `replay_pilot/`。均不占 GPU | — | 交回后复核 |
+| 2026-12-01 22:06 | WP02 | 环境重放试点（子 Agent，sulab 仅 CPU，21:59–22:01 起停 TEST 服务；主 Agent 22:06 复核 5200 不可达、pidfile 已删、无残留进程，并复核对照表 457/457 逐字一致）：Direct 新评测 36 题逐轮 Observation 427/427 逐字一致，冷启动首题 30/30 一致；E0/E1/E3 抽样 38 题终局/步数/动作/8 指标与逐轮 token 数全部一致 → 定级“经验证可重建”。全量重放 E0/E1/E3 约 1.1 小时 CPU。补充：报告所列“Ascend 环境是否同 sulab”已由主 Agent 19:45 用学生 `external-files.sha256` 校验 20 个环境文件全部一致；仅 AutoDL 段（fixed-128 E0/E1）未核 | `experiments/results/phase1_final/replay_pilot/`；sulab `~/yanhongfei/shop-rl/replay-pilot-20261201/` | 全量重放（CPU，约 1–4 小时）作为 WP04 B2“没检索到 vs 没选中”的辨别依据，待定执行时机 |
 | 2026-12-01 21:15 | 全局 | **更正**：本表此前若干条时间由主 Agent 估写，晚于实际（曾写到 12-02 00:30）。已按 sulab `date` 与事件先后改为近似真实时间（带 ~）；合并规则确在 19:51 启动补评之前写定 | sulab `date`；git 提交顺序 | 之后时间一律取 sulab `date` |
 | 2026-12-01 19:40 | WP01 | BLOCKER：sulab SSH（100.100.56.83:2200）连接超时，公网入口 banner 超时 | 本机 ssh 重试多次 | 等待恢复；期间做本地资产接收与 CPU 审计 |
 

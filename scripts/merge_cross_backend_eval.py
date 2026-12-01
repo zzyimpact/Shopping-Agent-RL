@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """跨后端合并同一逻辑评测的分段（Phase I 收尾：Direct GRPO 的 Ascend 前缀 + sulab NVIDIA 续评）。
 
-规则在启动续评前写定，见 collab/phase1-closeout/STATUS.md 2026-12-01 20:10 条：
+规则在启动续评前写定，见 collab/phase1-closeout/STATUS.md 2026-12-01 ~19:30「Direct 跨后端合并规则」条：
 - 各段 config 只允许 PATH_KEYS（机器相关路径）与 output_dir/start_index 不同，inputs 只允许
   model_path/tokenizer_path 不同；
 - 每段给出实际加载的 adapter 目录，其 adapter_model.safetensors 的 SHA-256 必须等于 --adapter-sha256；
@@ -32,7 +32,7 @@ from training.runtime import sha256_file
 
 PATH_KEYS = ("model_path", "adapter_path", "task_manifest")
 INPUT_PATH_KEYS = ("model_path", "tokenizer_path")
-RULE_REF = "collab/phase1-closeout/STATUS.md#2026-12-01-20:10"
+RULE_REF = "collab/phase1-closeout/STATUS.md#2026-12-01-1930-direct-merge-rule"
 
 
 def file_sha256(path: Path) -> str:

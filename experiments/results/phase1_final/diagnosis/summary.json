@@ -1,0 +1,1358 @@
+{
+ "coverage": {
+  "E0|full1343": {
+   "episodes": 1343,
+   "of": 1343,
+   "shards": [
+    [
+     "t004-full-test-v1/x/sulab-base-full-single_persona-seed1-merged/sulab-base-full-single_persona-seed1-merged/run",
+     null,
+     null
+    ]
+   ],
+   "devices": [
+    "sulab RTX 4090 D 48GB 单卡"
+   ]
+  },
+  "E1|full1343": {
+   "episodes": 1343,
+   "of": 1343,
+   "shards": [
+    [
+     "t004-full-test-v1/x/sulab-sft-full-single_persona-seed1-merged/sulab-sft-full-single_persona-seed1-merged/run",
+     null,
+     null
+    ]
+   ],
+   "devices": [
+    "sulab RTX 4090 D 48GB 单卡"
+   ]
+  },
+  "E2|full1343": {
+   "episodes": 506,
+   "of": 1343,
+   "shards": [
+    [
+     "phase1-final-audit-handoff-v1/x/direct-grpo-fulltest-partial-and-ascend-logs/remote-final-20261128-2345/fulltest",
+     0,
+     506
+    ]
+   ],
+   "devices": [
+    "Ascend 910B4"
+   ]
+  },
+  "E3|full1343": {
+   "episodes": 1343,
+   "of": 1343,
+   "shards": [
+    [
+     "t014-grpo-fulltest-handoff-v1/x/sulab-grpo-sft-init-final-full-single_persona-seed1-merged/sulab-grpo-sft-init-final-full-single_persona-seed1-merged/run",
+     null,
+     null
+    ]
+   ],
+   "devices": [
+    "sulab RTX 4090 D 48GB 单卡"
+   ]
+  },
+  "SFT-25|full1343": {
+   "episodes": 893,
+   "of": 1343,
+   "shards": [
+    [
+     "t014-grpo-fulltest-handoff-v1/x/sulab-sft025-full-single_persona-seed1/sulab-sft025-full-single_persona-seed1/run",
+     0,
+     863
+    ],
+    [
+     "t014-grpo-fulltest-handoff-v1/x/sulab-sft025-full-single_persona-seed1-from1090/sulab-sft025-full-single_persona-seed1-from1090/run",
+     1090,
+     1120
+    ]
+   ],
+   "devices": [
+    "sulab RTX 4090 D 48GB 单卡"
+   ]
+  },
+  "SFT-50|full1343": {
+   "episodes": 1164,
+   "of": 1343,
+   "shards": [
+    [
+     "t014-grpo-fulltest-handoff-v1/x/sulab-sft050-full-single_persona-seed1/sulab-sft050-full-single_persona-seed1/run",
+     0,
+     1164
+    ]
+   ],
+   "devices": [
+    "sulab RTX 4090 D 48GB 单卡"
+   ]
+  },
+  "E0|fixed128": {
+   "episodes": 128,
+   "of": 128,
+   "shards": [
+    [
+     "t005-t014-fixed128-v1/x/base-single-persona-fixed128-sanitized-post32k-v1/base-single-persona-fixed128-sanitized-post32k-v1/run",
+     null,
+     null
+    ]
+   ],
+   "devices": [
+    "AutoDL RTX PRO 6000 96GB"
+   ]
+  },
+  "E1|fixed128": {
+   "episodes": 128,
+   "of": 128,
+   "shards": [
+    [
+     "t005-t014-fixed128-v1/x/sft-single-persona-fixed128-sanitized-v1/sft-single-persona-fixed128-sanitized-v1/run",
+     null,
+     null
+    ]
+   ],
+   "devices": [
+    "AutoDL RTX PRO 6000 96GB"
+   ]
+  },
+  "SFT-25|fixed128": {
+   "episodes": 128,
+   "of": 128,
+   "shards": [
+    [
+     "t005-t014-fixed128-v1/x/e1-sft025-128-single_persona-seed1/e1-sft025-128-single_persona-seed1/run",
+     null,
+     null
+    ]
+   ],
+   "devices": [
+    "sulab RTX 4090 D 48GB 单卡"
+   ]
+  },
+  "SFT-50|fixed128": {
+   "episodes": 128,
+   "of": 128,
+   "shards": [
+    [
+     "t005-t014-fixed128-v1/x/e1-sft050-128-single_persona-seed1/e1-sft050-128-single_persona-seed1/run",
+     null,
+     null
+    ]
+   ],
+   "devices": [
+    "sulab RTX 4090 D 48GB 单卡"
+   ]
+  },
+  "few-shot-2|fixed128": {
+   "episodes": 128,
+   "of": 128,
+   "shards": [
+    [
+     "t005-t014-fixed128-v1/x/sulab-fewshot2-128-single_persona-seed1/sulab-fewshot2-128-single_persona-seed1/run",
+     null,
+     null
+    ]
+   ],
+   "devices": [
+    "sulab RTX 4090 D 48GB 单卡"
+   ]
+  },
+  "E3@ckpt26|fixed128": {
+   "episodes": 128,
+   "of": 128,
+   "shards": [
+    [
+     "t005-t014-fixed128-v1/x/sulab-grpo-sft-init-ckpt26-128-single_persona-seed1/sulab-grpo-sft-init-ckpt26-128-single_persona-seed1/run",
+     null,
+     null
+    ]
+   ],
+   "devices": [
+    "sulab RTX 4090 D 48GB 单卡"
+   ]
+  },
+  "E2@ckpt14|fixed128": {
+   "episodes": 128,
+   "of": 128,
+   "shards": [
+    [
+     "t005-t014-fixed128-v1/x/sulab-grpo-direct-ckpt14-128-single_persona-seed1/sulab-grpo-direct-ckpt14-128-single_persona-seed1/run",
+     null,
+     null
+    ]
+   ],
+   "devices": [
+    "sulab RTX 4090 D 48GB 单卡"
+   ]
+  },
+  "27B-ref|fixed128": {
+   "episodes": 128,
+   "of": 128,
+   "shards": [
+    [
+     "t010-27b-reference-v1/x/sulab-qwen38-27b-fp8-128-single_persona-seed1/sulab-qwen38-27b-fp8-128-single_persona-seed1/run",
+     null,
+     null
+    ]
+   ],
+   "devices": [
+    "sulab RTX 4090 D（vLLM FP8）"
+   ]
+  }
+ },
+ "label_counts": {
+  "E0|full1343": {
+   "SEARCH.NO_REWRITE_AFTER_FAIL": 607,
+   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 527,
+   "TOOL.INVALID": 395,
+   "EVAL.INVALID_TERMINATES": 395,
+   "STATE.LOOP": 392,
+   "TERM.NO_PURCHASE": 328,
+   "STATE.PAGE_CONFUSION": 286,
+   "GROUND.ATTRIBUTE_NONTARGET": 284,
+   "SEARCH.SINGLE_SHOT": 244,
+   "GROUND.NO_OPTION_SELECTED": 157,
+   "GROUND.LEFT_TARGET": 128,
+   "STATE.OPTION_RECLICK": 90,
+   "GROUND.OPTION_ON_TARGET": 86,
+   "STATE.CONTEXT_LIMIT": 57,
+   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 47,
+   "GROUND.OVER_BUDGET": 41,
+   "TERM.BUY_DESPITE_SELF_REPORTED_MISMATCH": 37,
+   "STATE.LEFT_TARGET_AFTER_OPTION": 34,
+   "TOOL.OPTION_QUOTED": 24,
+   "TOOL.MALFORMED": 22,
+   "RECOVERY.RECOVERED": 14,
+   "GROUND.WRONG_CATEGORY": 10,
+   "SYSTEM.INFRA_RETRY": 3,
+   "EVAL.SUCCESS_NONTARGET": 2,
+   "TOOL.NESTED_BRACKET": 1
+  },
+  "E1|full1343": {
+   "SEARCH.NO_REWRITE_AFTER_FAIL": 695,
+   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 605,
+   "SEARCH.SINGLE_SHOT": 462,
+   "GROUND.ATTRIBUTE_NONTARGET": 441,
+   "STATE.LOOP": 225,
+   "TERM.NO_PURCHASE": 182,
+   "GROUND.OPTION_ON_TARGET": 170,
+   "STATE.OPTION_RECLICK": 139,
+   "GROUND.OVER_BUDGET": 85,
+   "GROUND.LEFT_TARGET": 73,
+   "TOOL.INVALID": 63,
+   "EVAL.INVALID_TERMINATES": 63,
+   "GROUND.NO_OPTION_SELECTED": 61,
+   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 51,
+   "STATE.CONTEXT_LIMIT": 42,
+   "STATE.LEFT_TARGET_AFTER_OPTION": 31,
+   "TERM.BUY_DESPITE_SELF_REPORTED_MISMATCH": 28,
+   "GROUND.WRONG_CATEGORY": 27,
+   "STATE.PAGE_CONFUSION": 21,
+   "TOOL.MALFORMED": 16,
+   "TOOL.OPTION_QUOTED": 11,
+   "RECOVERY.RECOVERED": 11,
+   "EVAL.SUCCESS_NONTARGET": 11,
+   "TOOL.NESTED_BRACKET": 9,
+   "SYSTEM.INFRA_RETRY": 4
+  },
+  "E2|full1343": {
+   "SEARCH.NO_REWRITE_AFTER_FAIL": 205,
+   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 184,
+   "TOOL.INVALID": 146,
+   "EVAL.INVALID_TERMINATES": 146,
+   "STATE.LOOP": 135,
+   "TERM.NO_PURCHASE": 112,
+   "GROUND.ATTRIBUTE_NONTARGET": 104,
+   "STATE.PAGE_CONFUSION": 103,
+   "SEARCH.SINGLE_SHOT": 79,
+   "GROUND.NO_OPTION_SELECTED": 57,
+   "GROUND.LEFT_TARGET": 51,
+   "GROUND.OPTION_ON_TARGET": 48,
+   "STATE.OPTION_RECLICK": 29,
+   "STATE.CONTEXT_LIMIT": 20,
+   "GROUND.OVER_BUDGET": 18,
+   "STATE.LEFT_TARGET_AFTER_OPTION": 16,
+   "TERM.BUY_DESPITE_SELF_REPORTED_MISMATCH": 13,
+   "TOOL.OPTION_QUOTED": 11,
+   "GROUND.WRONG_CATEGORY": 11,
+   "TOOL.MALFORMED": 11,
+   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 10,
+   "RECOVERY.RECOVERED": 6,
+   "TOOL.NESTED_BRACKET": 3,
+   "SYSTEM.INFRA_RETRY": 2,
+   "EVAL.SUCCESS_NONTARGET": 2
+  },
+  "E3|full1343": {
+   "SEARCH.NO_REWRITE_AFTER_FAIL": 674,
+   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 591,
+   "SEARCH.SINGLE_SHOT": 432,
+   "GROUND.ATTRIBUTE_NONTARGET": 418,
+   "STATE.LOOP": 230,
+   "TERM.NO_PURCHASE": 191,
+   "GROUND.OPTION_ON_TARGET": 169,
+   "STATE.OPTION_RECLICK": 141,
+   "GROUND.LEFT_TARGET": 76,
+   "GROUND.OVER_BUDGET": 72,
+   "GROUND.NO_OPTION_SELECTED": 65,
+   "TOOL.INVALID": 63,
+   "EVAL.INVALID_TERMINATES": 63,
+   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 41,
+   "STATE.CONTEXT_LIMIT": 37,
+   "STATE.LEFT_TARGET_AFTER_OPTION": 31,
+   "STATE.PAGE_CONFUSION": 24,
+   "TOOL.MALFORMED": 23,
+   "TERM.BUY_DESPITE_SELF_REPORTED_MISMATCH": 22,
+   "GROUND.WRONG_CATEGORY": 17,
+   "RECOVERY.RECOVERED": 11,
+   "EVAL.SUCCESS_NONTARGET": 10,
+   "TOOL.NESTED_BRACKET": 9,
+   "TOOL.OPTION_QUOTED": 5,
+   "SYSTEM.INFRA_RETRY": 2,
+   "STATE.PAGE_MODEL_MISMATCH_IN_HISTORY": 1
+  },
+  "SFT-25|full1343": {
+   "SEARCH.NO_REWRITE_AFTER_FAIL": 376,
+   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 317,
+   "TOOL.INVALID": 265,
+   "EVAL.INVALID_TERMINATES": 265,
+   "STATE.LOOP": 259,
+   "TERM.NO_PURCHASE": 227,
+   "STATE.PAGE_CONFUSION": 189,
+   "GROUND.ATTRIBUTE_NONTARGET": 182,
+   "SEARCH.SINGLE_SHOT": 147,
+   "GROUND.LEFT_TARGET": 107,
+   "GROUND.NO_OPTION_SELECTED": 101,
+   "GROUND.OPTION_ON_TARGET": 63,
+   "STATE.OPTION_RECLICK": 53,
+   "GROUND.OVER_BUDGET": 30,
+   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 29,
+   "STATE.LEFT_TARGET_AFTER_OPTION": 27,
+   "TERM.BUY_DESPITE_SELF_REPORTED_MISMATCH": 25,
+   "STATE.CONTEXT_LIMIT": 25,
+   "TOOL.OPTION_QUOTED": 17,
+   "TOOL.MALFORMED": 16,
+   "RECOVERY.RECOVERED": 11,
+   "GROUND.WRONG_CATEGORY": 9,
+   "EVAL.SUCCESS_NONTARGET": 4,
+   "SYSTEM.INFRA_RETRY": 2,
+   "TOOL.NESTED_BRACKET": 2
+  },
+  "SFT-50|full1343": {
+   "SEARCH.NO_REWRITE_AFTER_FAIL": 514,
+   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 454,
+   "GROUND.ATTRIBUTE_NONTARGET": 308,
+   "SEARCH.SINGLE_SHOT": 266,
+   "STATE.LOOP": 264,
+   "TOOL.INVALID": 264,
+   "EVAL.INVALID_TERMINATES": 264,
+   "TERM.NO_PURCHASE": 218,
+   "STATE.PAGE_CONFUSION": 174,
+   "GROUND.NO_OPTION_SELECTED": 149,
+   "GROUND.OPTION_ON_TARGET": 113,
+   "GROUND.LEFT_TARGET": 102,
+   "STATE.OPTION_RECLICK": 85,
+   "GROUND.OVER_BUDGET": 62,
+   "STATE.CONTEXT_LIMIT": 41,
+   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 41,
+   "STATE.LEFT_TARGET_AFTER_OPTION": 31,
+   "TOOL.OPTION_QUOTED": 27,
+   "TOOL.MALFORMED": 21,
+   "TERM.BUY_DESPITE_SELF_REPORTED_MISMATCH": 20,
+   "GROUND.WRONG_CATEGORY": 16,
+   "RECOVERY.RECOVERED": 14,
+   "TOOL.NESTED_BRACKET": 4,
+   "EVAL.SUCCESS_NONTARGET": 4,
+   "SYSTEM.INFRA_RETRY": 2
+  },
+  "E0|fixed128": {
+   "SEARCH.NO_REWRITE_AFTER_FAIL": 55,
+   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 43,
+   "TOOL.INVALID": 40,
+   "EVAL.INVALID_TERMINATES": 40,
+   "STATE.LOOP": 34,
+   "STATE.PAGE_CONFUSION": 34,
+   "GROUND.ATTRIBUTE_NONTARGET": 30,
+   "TERM.NO_PURCHASE": 29,
+   "SEARCH.SINGLE_SHOT": 23,
+   "GROUND.NO_OPTION_SELECTED": 17,
+   "GROUND.LEFT_TARGET": 14,
+   "GROUND.OPTION_ON_TARGET": 10,
+   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 9,
+   "STATE.LEFT_TARGET_AFTER_OPTION": 6,
+   "GROUND.OVER_BUDGET": 6,
+   "STATE.OPTION_RECLICK": 6,
+   "STATE.CONTEXT_LIMIT": 5,
+   "TOOL.MALFORMED": 3,
+   "TERM.BUY_DESPITE_SELF_REPORTED_MISMATCH": 3,
+   "TOOL.OPTION_QUOTED": 1,
+   "TOOL.NESTED_BRACKET": 1,
+   "RECOVERY.RECOVERED": 1
+  },
+  "E1|fixed128": {
+   "SEARCH.NO_REWRITE_AFTER_FAIL": 61,
+   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 47,
+   "SEARCH.SINGLE_SHOT": 43,
+   "GROUND.ATTRIBUTE_NONTARGET": 42,
+   "GROUND.OPTION_ON_TARGET": 19,
+   "STATE.LOOP": 18,
+   "TERM.NO_PURCHASE": 14,
+   "STATE.OPTION_RECLICK": 12,
+   "GROUND.NO_OPTION_SELECTED": 11,
+   "GROUND.OVER_BUDGET": 10,
+   "GROUND.LEFT_TARGET": 9,
+   "TOOL.INVALID": 7,
+   "EVAL.INVALID_TERMINATES": 7,
+   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 7,
+   "STATE.LEFT_TARGET_AFTER_OPTION": 4,
+   "TOOL.OPTION_QUOTED": 4,
+   "TOOL.MALFORMED": 3,
+   "STATE.CONTEXT_LIMIT": 3,
+   "TOOL.NESTED_BRACKET": 2,
+   "STATE.PAGE_CONFUSION": 1,
+   "GROUND.WRONG_CATEGORY": 1,
+   "EVAL.SUCCESS_NONTARGET": 1,
+   "TERM.BUY_DESPITE_SELF_REPORTED_MISMATCH": 1
+  },
+  "SFT-25|fixed128": {
+   "SEARCH.NO_REWRITE_AFTER_FAIL": 54,
+   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 41,
+   "TOOL.INVALID": 37,
+   "EVAL.INVALID_TERMINATES": 37,
+   "SEARCH.SINGLE_SHOT": 31,
+   "GROUND.ATTRIBUTE_NONTARGET": 31,
+   "STATE.PAGE_CONFUSION": 30,
+   "STATE.LOOP": 30,
+   "TERM.NO_PURCHASE": 26,
+   "GROUND.NO_OPTION_SELECTED": 25,
+   "GROUND.LEFT_TARGET": 14,
+   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 10,
+   "GROUND.OPTION_ON_TARGET": 10,
+   "GROUND.OVER_BUDGET": 6,
+   "STATE.OPTION_RECLICK": 4,
+   "STATE.CONTEXT_LIMIT": 4,
+   "EVAL.SUCCESS_NONTARGET": 2,
+   "RECOVERY.RECOVERED": 2,
+   "STATE.LEFT_TARGET_AFTER_OPTION": 2,
+   "TOOL.OPTION_QUOTED": 1,
+   "TOOL.MALFORMED": 1
+  },
+  "SFT-50|fixed128": {
+   "SEARCH.NO_REWRITE_AFTER_FAIL": 61,
+   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 52,
+   "GROUND.ATTRIBUTE_NONTARGET": 46,
+   "SEARCH.SINGLE_SHOT": 39,
+   "TOOL.INVALID": 27,
+   "EVAL.INVALID_TERMINATES": 27,
+   "STATE.LOOP": 23,
+   "STATE.PAGE_CONFUSION": 21,
+   "TERM.NO_PURCHASE": 19,
+   "GROUND.NO_OPTION_SELECTED": 17,
+   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 11,
+   "GROUND.LEFT_TARGET": 8,
+   "STATE.OPTION_RECLICK": 8,
+   "GROUND.OPTION_ON_TARGET": 8,
+   "TERM.BUY_DESPITE_SELF_REPORTED_MISMATCH": 6,
+   "GROUND.OVER_BUDGET": 5,
+   "TOOL.MALFORMED": 4,
+   "STATE.CONTEXT_LIMIT": 4,
+   "STATE.LEFT_TARGET_AFTER_OPTION": 3,
+   "TOOL.OPTION_QUOTED": 3,
+   "GROUND.WRONG_CATEGORY": 2,
+   "TOOL.NESTED_BRACKET": 1
+  },
+  "few-shot-2|fixed128": {
+   "SEARCH.NO_REWRITE_AFTER_FAIL": 65,
+   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 54,
+   "GROUND.ATTRIBUTE_NONTARGET": 38,
+   "SEARCH.SINGLE_SHOT": 33,
+   "TOOL.INVALID": 33,
+   "EVAL.INVALID_TERMINATES": 33,
+   "STATE.LOOP": 32,
+   "TERM.NO_PURCHASE": 27,
+   "STATE.PAGE_CONFUSION": 23,
+   "GROUND.LEFT_TARGET": 15,
+   "STATE.OPTION_RECLICK": 14,
+   "GROUND.NO_OPTION_SELECTED": 14,
+   "GROUND.OPTION_ON_TARGET": 8,
+   "GROUND.OVER_BUDGET": 7,
+   "STATE.CONTEXT_LIMIT": 5,
+   "TOOL.MALFORMED": 5,
+   "STATE.LEFT_TARGET_AFTER_OPTION": 4,
+   "RECOVERY.RECOVERED": 3,
+   "TERM.BUY_DESPITE_SELF_REPORTED_MISMATCH": 3,
+   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 1
+  },
+  "E3@ckpt26|fixed128": {
+   "SEARCH.NO_REWRITE_AFTER_FAIL": 64,
+   "GROUND.ATTRIBUTE_NONTARGET": 48,
+   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 47,
+   "SEARCH.SINGLE_SHOT": 43,
+   "GROUND.OPTION_ON_TARGET": 21,
+   "STATE.LOOP": 17,
+   "TERM.NO_PURCHASE": 15,
+   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 11,
+   "STATE.OPTION_RECLICK": 11,
+   "GROUND.LEFT_TARGET": 10,
+   "GROUND.NO_OPTION_SELECTED": 8,
+   "TOOL.INVALID": 8,
+   "EVAL.INVALID_TERMINATES": 8,
+   "GROUND.OVER_BUDGET": 7,
+   "STATE.LEFT_TARGET_AFTER_OPTION": 4,
+   "STATE.PAGE_CONFUSION": 3,
+   "STATE.CONTEXT_LIMIT": 2,
+   "TERM.BUY_DESPITE_SELF_REPORTED_MISMATCH": 2,
+   "TOOL.OPTION_QUOTED": 1,
+   "TOOL.MALFORMED": 1,
+   "SYSTEM.INFRA_RETRY": 1
+  },
+  "E2@ckpt14|fixed128": {
+   "SEARCH.NO_REWRITE_AFTER_FAIL": 54,
+   "TOOL.INVALID": 42,
+   "EVAL.INVALID_TERMINATES": 42,
+   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 41,
+   "STATE.PAGE_CONFUSION": 37,
+   "STATE.LOOP": 35,
+   "TERM.NO_PURCHASE": 27,
+   "GROUND.ATTRIBUTE_NONTARGET": 26,
+   "SEARCH.SINGLE_SHOT": 19,
+   "GROUND.LEFT_TARGET": 16,
+   "GROUND.NO_OPTION_SELECTED": 14,
+   "GROUND.OPTION_ON_TARGET": 12,
+   "STATE.OPTION_RECLICK": 11,
+   "STATE.LEFT_TARGET_AFTER_OPTION": 9,
+   "STATE.CONTEXT_LIMIT": 8,
+   "GROUND.OVER_BUDGET": 5,
+   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 5,
+   "TERM.BUY_DESPITE_SELF_REPORTED_MISMATCH": 4,
+   "TOOL.MALFORMED": 4,
+   "TOOL.OPTION_QUOTED": 2,
+   "TOOL.NESTED_BRACKET": 1,
+   "SYSTEM.INFRA_RETRY": 1,
+   "GROUND.WRONG_CATEGORY": 1
+  },
+  "27B-ref|fixed128": {
+   "GROUND.ATTRIBUTE_NONTARGET": 44,
+   "TOOL.MALFORMED": 43,
+   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 39,
+   "SEARCH.NO_REWRITE_AFTER_FAIL": 33,
+   "SEARCH.SINGLE_SHOT": 32,
+   "TERM.BUY_DESPITE_SELF_REPORTED_MISMATCH": 13,
+   "GROUND.OVER_BUDGET": 7,
+   "GROUND.LEFT_TARGET": 7,
+   "STATE.LEFT_TARGET_AFTER_OPTION": 6,
+   "GROUND.OPTION_ON_TARGET": 3,
+   "GROUND.WRONG_CATEGORY": 2,
+   "STATE.LOOP": 1,
+   "STATE.OPTION_RECLICK": 1,
+   "TERM.NO_PURCHASE": 1,
+   "SYSTEM.INFRA_RETRY": 1,
+   "EVAL.SUCCESS_NONTARGET": 1
+  }
+ },
+ "primary_cause_counts": {
+  "E0|full1343": {
+   "TOOL.INVALID": 395,
+   "STATE.LOOP": 328,
+   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 274,
+   "SUCCESS": 136,
+   "GROUND.OPTION_ON_TARGET": 86,
+   "STATE.CONTEXT_LIMIT": 57,
+   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 24,
+   "TOOL.MALFORMED": 22,
+   "GROUND.LEFT_TARGET": 19,
+   "EVAL.SUCCESS_NONTARGET": 2
+  },
+  "E1|full1343": {
+   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 455,
+   "SUCCESS": 353,
+   "STATE.LOOP": 182,
+   "GROUND.OPTION_ON_TARGET": 170,
+   "TOOL.INVALID": 63,
+   "STATE.CONTEXT_LIMIT": 42,
+   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 39,
+   "TOOL.MALFORMED": 16,
+   "GROUND.LEFT_TARGET": 12,
+   "EVAL.SUCCESS_NONTARGET": 11
+  },
+  "E2|full1343": {
+   "TOOL.INVALID": 146,
+   "STATE.LOOP": 112,
+   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 100,
+   "SUCCESS": 54,
+   "GROUND.OPTION_ON_TARGET": 48,
+   "STATE.CONTEXT_LIMIT": 20,
+   "TOOL.MALFORMED": 11,
+   "GROUND.LEFT_TARGET": 9,
+   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 4,
+   "EVAL.SUCCESS_NONTARGET": 2
+  },
+  "E3|full1343": {
+   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 443,
+   "SUCCESS": 369,
+   "STATE.LOOP": 191,
+   "GROUND.OPTION_ON_TARGET": 169,
+   "TOOL.INVALID": 63,
+   "STATE.CONTEXT_LIMIT": 37,
+   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 29,
+   "TOOL.MALFORMED": 23,
+   "EVAL.SUCCESS_NONTARGET": 10,
+   "GROUND.LEFT_TARGET": 9
+  },
+  "SFT-25|full1343": {
+   "TOOL.INVALID": 265,
+   "STATE.LOOP": 227,
+   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 177,
+   "SUCCESS": 92,
+   "GROUND.OPTION_ON_TARGET": 63,
+   "STATE.CONTEXT_LIMIT": 25,
+   "TOOL.MALFORMED": 16,
+   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 13,
+   "GROUND.LEFT_TARGET": 11,
+   "EVAL.SUCCESS_NONTARGET": 4
+  },
+  "SFT-50|full1343": {
+   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 296,
+   "TOOL.INVALID": 264,
+   "STATE.LOOP": 218,
+   "SUCCESS": 165,
+   "GROUND.OPTION_ON_TARGET": 113,
+   "STATE.CONTEXT_LIMIT": 41,
+   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 27,
+   "TOOL.MALFORMED": 21,
+   "GROUND.LEFT_TARGET": 15,
+   "EVAL.SUCCESS_NONTARGET": 4
+  },
+  "E0|fixed128": {
+   "TOOL.INVALID": 40,
+   "STATE.LOOP": 29,
+   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 25,
+   "GROUND.OPTION_ON_TARGET": 10,
+   "SUCCESS": 9,
+   "STATE.CONTEXT_LIMIT": 5,
+   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 4,
+   "GROUND.LEFT_TARGET": 3,
+   "TOOL.MALFORMED": 3
+  },
+  "E1|fixed128": {
+   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 38,
+   "SUCCESS": 35,
+   "GROUND.OPTION_ON_TARGET": 19,
+   "STATE.LOOP": 14,
+   "TOOL.INVALID": 7,
+   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 6,
+   "TOOL.MALFORMED": 3,
+   "STATE.CONTEXT_LIMIT": 3,
+   "GROUND.LEFT_TARGET": 2,
+   "EVAL.SUCCESS_NONTARGET": 1
+  },
+  "SFT-25|fixed128": {
+   "TOOL.INVALID": 37,
+   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 27,
+   "STATE.LOOP": 26,
+   "SUCCESS": 13,
+   "GROUND.OPTION_ON_TARGET": 10,
+   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 7,
+   "STATE.CONTEXT_LIMIT": 4,
+   "EVAL.SUCCESS_NONTARGET": 2,
+   "GROUND.LEFT_TARGET": 1,
+   "TOOL.MALFORMED": 1
+  },
+  "SFT-50|fixed128": {
+   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 39,
+   "TOOL.INVALID": 27,
+   "STATE.LOOP": 19,
+   "SUCCESS": 18,
+   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 8,
+   "GROUND.OPTION_ON_TARGET": 8,
+   "TOOL.MALFORMED": 4,
+   "STATE.CONTEXT_LIMIT": 4,
+   "GROUND.LEFT_TARGET": 1
+  },
+  "few-shot-2|fixed128": {
+   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 36,
+   "TOOL.INVALID": 33,
+   "STATE.LOOP": 27,
+   "SUCCESS": 12,
+   "GROUND.OPTION_ON_TARGET": 8,
+   "STATE.CONTEXT_LIMIT": 5,
+   "TOOL.MALFORMED": 5,
+   "GROUND.LEFT_TARGET": 2
+  },
+  "E3@ckpt26|fixed128": {
+   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 41,
+   "SUCCESS": 30,
+   "GROUND.OPTION_ON_TARGET": 21,
+   "STATE.LOOP": 15,
+   "TOOL.INVALID": 8,
+   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 8,
+   "STATE.CONTEXT_LIMIT": 2,
+   "GROUND.LEFT_TARGET": 2,
+   "TOOL.MALFORMED": 1
+  },
+  "E2@ckpt14|fixed128": {
+   "TOOL.INVALID": 42,
+   "STATE.LOOP": 27,
+   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 19,
+   "GROUND.OPTION_ON_TARGET": 12,
+   "SUCCESS": 8,
+   "STATE.CONTEXT_LIMIT": 8,
+   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 5,
+   "TOOL.MALFORMED": 4,
+   "GROUND.LEFT_TARGET": 3
+  },
+  "27B-ref|fixed128": {
+   "TOOL.MALFORMED": 43,
+   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 38,
+   "SUCCESS": 35,
+   "GROUND.LEFT_TARGET": 7,
+   "GROUND.OPTION_ON_TARGET": 3,
+   "STATE.LOOP": 1,
+   "EVAL.SUCCESS_NONTARGET": 1
+  }
+ },
+ "invalid_kinds": {
+  "E0|full1343": {
+   "buy_now_on_subpage": 184,
+   "option_text_not_available": 63,
+   "features_unavailable_on_sub": 32,
+   "description_unavailable_on_sub": 24,
+   "option_text_quoted": 24,
+   "option_click_on_results": 20,
+   "option_click_on_sub": 19,
+   "product_id_not_on_page": 16,
+   "prev_on_first_results_page": 6,
+   "product_click_on_item": 5,
+   "option_click_on_search": 1,
+   "back_to_search_unavailable_on_search": 1
+  },
+  "E1|full1343": {
+   "option_text_not_available": 22,
+   "option_text_quoted": 11,
+   "buy_now_on_subpage": 8,
+   "product_id_not_on_page": 5,
+   "option_click_on_sub": 4,
+   "option_click_on_results": 4,
+   "prev_on_first_results_page": 4,
+   "description_unavailable_on_sub": 2,
+   "features_unavailable_on_sub": 2,
+   "product_click_on_item": 1
+  },
+  "E2|full1343": {
+   "buy_now_on_subpage": 72,
+   "option_text_not_available": 28,
+   "option_text_quoted": 11,
+   "features_unavailable_on_sub": 11,
+   "option_click_on_results": 8,
+   "option_click_on_sub": 7,
+   "product_click_on_item": 2,
+   "prev_on_first_results_page": 2,
+   "product_id_not_on_page": 2,
+   "description_unavailable_on_sub": 2,
+   "buy_now_on_search": 1
+  },
+  "E3|full1343": {
+   "option_text_not_available": 23,
+   "buy_now_on_subpage": 14,
+   "product_id_not_on_page": 9,
+   "option_text_quoted": 5,
+   "option_click_on_sub": 4,
+   "description_unavailable_on_sub": 3,
+   "prev_on_first_results_page": 2,
+   "product_click_on_item": 1,
+   "features_unavailable_on_sub": 1,
+   "option_click_on_results": 1
+  },
+  "SFT-25|full1343": {
+   "buy_now_on_subpage": 121,
+   "option_text_not_available": 45,
+   "features_unavailable_on_sub": 22,
+   "description_unavailable_on_sub": 17,
+   "option_text_quoted": 17,
+   "option_click_on_sub": 15,
+   "option_click_on_results": 10,
+   "product_id_not_on_page": 9,
+   "prev_on_first_results_page": 5,
+   "product_click_on_item": 3,
+   "reviews_unavailable_on_sub": 1
+  },
+  "SFT-50|full1343": {
+   "buy_now_on_subpage": 113,
+   "option_text_not_available": 49,
+   "option_text_quoted": 27,
+   "features_unavailable_on_sub": 26,
+   "option_click_on_sub": 15,
+   "description_unavailable_on_sub": 10,
+   "product_id_not_on_page": 10,
+   "option_click_on_results": 8,
+   "prev_on_first_results_page": 4,
+   "product_click_on_item": 2
+  },
+  "E0|fixed128": {
+   "buy_now_on_subpage": 22,
+   "description_unavailable_on_sub": 5,
+   "option_text_not_available": 5,
+   "features_unavailable_on_sub": 4,
+   "option_click_on_sub": 2,
+   "option_text_quoted": 1,
+   "option_click_on_results": 1
+  },
+  "E1|fixed128": {
+   "option_text_quoted": 4,
+   "buy_now_on_subpage": 1,
+   "option_text_not_available": 1,
+   "prev_on_first_results_page": 1
+  },
+  "SFT-25|fixed128": {
+   "buy_now_on_subpage": 16,
+   "option_click_on_results": 4,
+   "option_click_on_sub": 4,
+   "option_text_not_available": 4,
+   "features_unavailable_on_sub": 3,
+   "description_unavailable_on_sub": 2,
+   "product_id_not_on_page": 2,
+   "product_click_on_item": 1,
+   "option_text_quoted": 1
+  },
+  "SFT-50|fixed128": {
+   "buy_now_on_subpage": 14,
+   "features_unavailable_on_sub": 3,
+   "option_text_quoted": 3,
+   "option_click_on_sub": 2,
+   "option_text_not_available": 2,
+   "product_id_not_on_page": 1,
+   "option_click_on_results": 1,
+   "description_unavailable_on_sub": 1
+  },
+  "few-shot-2|fixed128": {
+   "buy_now_on_subpage": 12,
+   "option_text_not_available": 9,
+   "description_unavailable_on_sub": 6,
+   "features_unavailable_on_sub": 3,
+   "option_click_on_sub": 1,
+   "product_id_not_on_page": 1,
+   "option_click_on_results": 1
+  },
+  "E3@ckpt26|fixed128": {
+   "option_text_not_available": 3,
+   "buy_now_on_subpage": 2,
+   "product_id_not_on_page": 1,
+   "product_click_on_item": 1,
+   "option_text_quoted": 1
+  },
+  "E2@ckpt14|fixed128": {
+   "buy_now_on_subpage": 23,
+   "features_unavailable_on_sub": 6,
+   "option_click_on_sub": 4,
+   "option_text_quoted": 2,
+   "option_text_not_available": 2,
+   "buy_now_on_results": 1,
+   "product_id_not_on_page": 1,
+   "description_unavailable_on_sub": 1,
+   "option_click_on_results": 1,
+   "product_click_on_item": 1
+  },
+  "27B-ref|fixed128": {}
+ },
+ "malformed_kinds": {
+  "E0|full1343": {
+   "fullwidth_or_missing_bracket": 12,
+   "token_cap_truncated": 6,
+   "other_noncanonical": 2,
+   "nested_bracket_option": 1,
+   "unbalanced_bracket": 1
+  },
+  "E1|full1343": {
+   "nested_bracket_option": 9,
+   "fullwidth_or_missing_bracket": 6,
+   "token_cap_truncated": 1
+  },
+  "E2|full1343": {
+   "fullwidth_or_missing_bracket": 5,
+   "nested_bracket_option": 3,
+   "token_cap_truncated": 3
+  },
+  "E3|full1343": {
+   "fullwidth_or_missing_bracket": 11,
+   "nested_bracket_option": 9,
+   "token_cap_truncated": 2,
+   "other_noncanonical": 1
+  },
+  "SFT-25|full1343": {
+   "fullwidth_or_missing_bracket": 9,
+   "token_cap_truncated": 5,
+   "nested_bracket_option": 2
+  },
+  "SFT-50|full1343": {
+   "fullwidth_or_missing_bracket": 11,
+   "token_cap_truncated": 6,
+   "nested_bracket_option": 4
+  },
+  "E0|fixed128": {
+   "fullwidth_or_missing_bracket": 2,
+   "nested_bracket_option": 1
+  },
+  "E1|fixed128": {
+   "nested_bracket_option": 2,
+   "other_noncanonical": 1
+  },
+  "SFT-25|fixed128": {
+   "fullwidth_or_missing_bracket": 1
+  },
+  "SFT-50|fixed128": {
+   "nested_bracket_option": 1,
+   "fullwidth_or_missing_bracket": 1,
+   "other_noncanonical": 1,
+   "token_cap_truncated": 1
+  },
+  "few-shot-2|fixed128": {
+   "fullwidth_or_missing_bracket": 3,
+   "token_cap_truncated": 1,
+   "unbalanced_bracket": 1
+  },
+  "E3@ckpt26|fixed128": {
+   "fullwidth_or_missing_bracket": 1
+  },
+  "E2@ckpt14|fixed128": {
+   "fullwidth_or_missing_bracket": 3,
+   "nested_bracket_option": 1
+  },
+  "27B-ref|fixed128": {
+   "token_cap_truncated": 40,
+   "unbalanced_bracket": 3
+  }
+ },
+ "loop_types_in_max_steps_or_ctx": {
+  "E0|full1343": {
+   "detail_page_oscillation": 166,
+   "option_reclick": 90,
+   "identical_search_repeat": 51,
+   "product_hopping": 37,
+   "search_back_no_click": 30,
+   "search_back_cycle": 6,
+   "other": 5
+  },
+  "E1|full1343": {
+   "option_reclick": 139,
+   "search_back_no_click": 28,
+   "identical_search_repeat": 25,
+   "product_hopping": 16,
+   "detail_page_oscillation": 10,
+   "search_back_cycle": 4,
+   "other": 2
+  },
+  "E2|full1343": {
+   "detail_page_oscillation": 57,
+   "option_reclick": 29,
+   "identical_search_repeat": 16,
+   "product_hopping": 12,
+   "search_back_no_click": 11,
+   "search_back_cycle": 7
+  },
+  "E3|full1343": {
+   "option_reclick": 141,
+   "search_back_no_click": 36,
+   "identical_search_repeat": 26,
+   "product_hopping": 14,
+   "detail_page_oscillation": 10,
+   "other": 1
+  },
+  "SFT-25|full1343": {
+   "detail_page_oscillation": 102,
+   "identical_search_repeat": 52,
+   "option_reclick": 51,
+   "search_back_no_click": 24,
+   "product_hopping": 20,
+   "search_back_cycle": 3
+  },
+  "SFT-50|full1343": {
+   "option_reclick": 84,
+   "detail_page_oscillation": 60,
+   "identical_search_repeat": 59,
+   "product_hopping": 24,
+   "search_back_no_click": 22,
+   "other": 5,
+   "search_back_cycle": 5
+  },
+  "E0|fixed128": {
+   "detail_page_oscillation": 16,
+   "identical_search_repeat": 8,
+   "option_reclick": 6,
+   "search_back_no_click": 4
+  },
+  "E1|fixed128": {
+   "option_reclick": 12,
+   "product_hopping": 3,
+   "identical_search_repeat": 1,
+   "detail_page_oscillation": 1
+  },
+  "SFT-25|fixed128": {
+   "detail_page_oscillation": 14,
+   "identical_search_repeat": 6,
+   "option_reclick": 4,
+   "search_back_no_click": 3,
+   "search_back_cycle": 2,
+   "product_hopping": 1
+  },
+  "SFT-50|fixed128": {
+   "option_reclick": 8,
+   "detail_page_oscillation": 6,
+   "product_hopping": 5,
+   "identical_search_repeat": 4
+  },
+  "few-shot-2|fixed128": {
+   "option_reclick": 14,
+   "detail_page_oscillation": 9,
+   "identical_search_repeat": 4,
+   "product_hopping": 3,
+   "search_back_no_click": 1,
+   "search_back_cycle": 1
+  },
+  "E3@ckpt26|fixed128": {
+   "option_reclick": 11,
+   "search_back_no_click": 4,
+   "identical_search_repeat": 1,
+   "product_hopping": 1
+  },
+  "E2@ckpt14|fixed128": {
+   "detail_page_oscillation": 12,
+   "option_reclick": 11,
+   "product_hopping": 6,
+   "identical_search_repeat": 4,
+   "search_back_no_click": 2
+  },
+  "27B-ref|fixed128": {
+   "option_reclick": 1
+  }
+ },
+ "pair_stats": {
+  "Base→SFT": {
+   "left": "E0",
+   "right": "E1",
+   "common_tasks": 1343,
+   "both_success": 78,
+   "both_fail": 919,
+   "improved": 286,
+   "regressed": 60,
+   "net": 226,
+   "mcnemar_z": 12.149835270892629,
+   "coverage_note": "",
+   "top_transitions": [
+    [
+     "invalid_action->attribute_mismatch",
+     126
+    ],
+    [
+     "invalid_action->success",
+     110
+    ],
+    [
+     "step_limit_loop->attribute_mismatch",
+     106
+    ],
+    [
+     "invalid_action->option_mismatch",
+     75
+    ],
+    [
+     "step_limit_loop->success",
+     68
+    ],
+    [
+     "attribute_mismatch->success",
+     54
+    ],
+    [
+     "invalid_action->step_limit_loop",
+     46
+    ],
+    [
+     "step_limit_loop->option_mismatch",
+     45
+    ]
+   ]
+  },
+  "SFT→SFT-init GRPO": {
+   "left": "E1",
+   "right": "E3",
+   "common_tasks": 1343,
+   "both_success": 264,
+   "both_fail": 864,
+   "regressed": 100,
+   "improved": 115,
+   "net": 15,
+   "mcnemar_z": 1.0229915092057102,
+   "coverage_note": "",
+   "top_transitions": [
+    [
+     "step_limit_loop->attribute_mismatch",
+     52
+    ],
+    [
+     "attribute_mismatch->step_limit_loop",
+     50
+    ],
+    [
+     "attribute_mismatch->success",
+     43
+    ],
+    [
+     "success->attribute_mismatch",
+     34
+    ],
+    [
+     "option_mismatch->success",
+     33
+    ],
+    [
+     "success->step_limit_loop",
+     28
+    ],
+    [
+     "attribute_mismatch->option_mismatch",
+     27
+    ],
+    [
+     "success->option_mismatch",
+     24
+    ]
+   ]
+  },
+  "Base→Direct GRPO": {
+   "left": "E0",
+   "right": "E2",
+   "common_tasks": 506,
+   "regressed": 41,
+   "both_fail": 409,
+   "improved": 42,
+   "both_success": 14,
+   "net": 1,
+   "mcnemar_z": 0.10976425998969035,
+   "coverage_note": "仅 506 题同题子集",
+   "top_transitions": [
+    [
+     "step_limit_loop->invalid_action",
+     33
+    ],
+    [
+     "attribute_mismatch->invalid_action",
+     31
+    ],
+    [
+     "invalid_action->step_limit_loop",
+     27
+    ],
+    [
+     "invalid_action->attribute_mismatch",
+     24
+    ],
+    [
+     "step_limit_loop->attribute_mismatch",
+     19
+    ],
+    [
+     "invalid_action->option_mismatch",
+     18
+    ],
+    [
+     "success->invalid_action",
+     17
+    ],
+    [
+     "attribute_mismatch->step_limit_loop",
+     16
+    ],
+    [
+     "invalid_action->success",
+     15
+    ]
+   ]
+  },
+  "Base→SFT-init GRPO": {
+   "left": "E0",
+   "right": "E3",
+   "common_tasks": 1343,
+   "both_success": 83,
+   "both_fail": 909,
+   "improved": 296,
+   "regressed": 55,
+   "net": 241,
+   "mcnemar_z": 12.863628355675335,
+   "coverage_note": "",
+   "top_transitions": [
+    [
+     "invalid_action->success",
+     117
+    ],
+    [
+     "invalid_action->attribute_mismatch",
+     113
+    ],
+    [
+     "step_limit_loop->attribute_mismatch",
+     108
+    ],
+    [
+     "invalid_action->option_mismatch",
+     70
+    ],
+    [
+     "step_limit_loop->success",
+     64
+    ],
+    [
+     "attribute_mismatch->success",
+     61
+    ],
+    [
+     "step_limit_loop->option_mismatch",
+     54
+    ],
+    [
+     "invalid_action->step_limit_loop",
+     45
+    ]
+   ]
+  },
+  "three_model": {
+   "common_tasks": 1343,
+   "all_fail": 823,
+   "all_success": 64,
+   "e1_e3_same_cause_in_all_fail": 510,
+   "all_fail_e3_cause_counts": [
+    [
+     "RETR_OR_SELECT.TARGET_NEVER_CLICKED",
+     405
+    ],
+    [
+     "STATE.LOOP",
+     155
+    ],
+    [
+     "GROUND.OPTION_ON_TARGET",
+     133
+    ],
+    [
+     "TOOL.INVALID",
+     51
+    ],
+    [
+     "STATE.CONTEXT_LIMIT",
+     32
+    ],
+    [
+     "TOOL.MALFORMED",
+     21
+    ],
+    [
+     "SELECT.TARGET_EXPOSED_NOT_CLICKED",
+     18
+    ],
+    [
+     "GROUND.LEFT_TARGET",
+     8
+    ]
+   ]
+  },
+  "four_model": {
+   "common_tasks": 506,
+   "all_fail": 297,
+   "all_success": 7,
+   "note": "E2 未补齐前仅覆盖 E2 已评题"
+  }
+ },
+ "teacher": {
+  "genuine_attempts": 4044,
+  "success": 2673,
+  "fail": 1371,
+  "tasks": 3271,
+  "tasks_retry_success": 178,
+  "fail_status": [
+   [
+    "terminal_unsuccessful",
+    1261
+   ],
+   [
+    "invalid_action",
+    43
+   ],
+   [
+    "malformed_action",
+    43
+   ],
+   [
+    "max_steps",
+    24
+   ]
+  ],
+  "fail_target_exposed_rate": 0.7892049598832969,
+  "fail_target_clicked_rate": 0.42961342086068566,
+  "fail_purchased_target_rate_among_purchases": 0.36320380650277556,
+  "fail_target_exposed_not_clicked_rate": 0.3595915390226112,
+  "fail_target_not_exposed_rate": 0.21079504011670314,
+  "fail_option_on_target_among_purchases": 0.36161776367961934,
+  "fail_compromise_thought_among_wrong_purchases": 0.04203013481363997,
+  "success_target_exposed_rate": 1.0,
+  "success_first_product_is_target": 0.9730639730639731,
+  "success_steps_le4": 0.7078189300411523,
+  "success_nontarget": 4,
+  "option_fail_given_bought_target": 0.14582667093060442,
+  "option_fail_given_bought_target_by_n_goal_options": {
+   "0": [
+    0,
+    1
+   ],
+   "1": [
+    185,
+    2349
+   ],
+   "2": [
+    243,
+    731
+   ],
+   "3": [
+    24,
+    41
+   ],
+   "4": [
+    4,
+    5
+   ]
+  },
+  "success_with_backtrack": 0.056490834268612046,
+  "mean_steps_success": 4.73774784885896,
+  "mean_steps_fail": 6.274252370532458,
+  "invalid_steps_total": 43,
+  "note": "TRAIN 任务，与学生 TEST 不同题；只作独立对照。genuine = status∈{candidate_success, terminal_unsuccessful, invalid/malformed/max_steps}。"
+ },
+ "bank": {
+  "entries": 3623,
+  "by_experiment": {
+   "E0": 1207,
+   "E1": 990,
+   "E2": 452,
+   "E3": 974
+  },
+  "rule_labeled": 3623,
+  "agent_reviewed": 60,
+  "agent_reviewed_share": 0.016560861164780567,
+  "agent_reviewed_by_experiment": {
+   "E0": 10,
+   "E1": 20,
+   "E2": 10,
+   "E3": 20
+  },
+  "agent_review_agree_with_rule_primary": 48,
+  "orphan_reviews": [],
+  "confidence": {
+   "low": 1272,
+   "high": 1160,
+   "medium": 1191
+  }
+ },
+ "inputs": {
+  "recv": "/data/ubuntu/hongfei_1/phase1-closeout/recv",
+  "full_manifest_sha256": "610997d5cf8fadf611caf14fc8155a60d7ccbaae6391520d69b388f8270d3b09"
+ }
+}

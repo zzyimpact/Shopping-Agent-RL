@@ -25,7 +25,7 @@
 | WP01 | 接收资产与剩余正式实验 | Claude（主） | IN_PROGRESS | 四段补评运行中，见 §3 |
 | WP02 | 工程与数据审计 | Claude（主）+ 子 Agent | READY_FOR_REVIEW | 四项审计均已交回并经主 Agent 抽查：`experiments/results/phase1_final/{teacher_audit,training_audit,eval_audit,engineering_audit}/`；待补：新补评 run 登记入 eval_audit、Observation 重放抽样 |
 | WP03 | 实验分析与研究结论 | Claude（主）+ 子 Agent | IN_PROGRESS | 流水线与初稿完成（E0/E1/E3 + fixed-128），待 E2/SFT-25/50 完整结果重跑 |
-| WP04 | Agent 诊断与 Phase II 建议 | TBD | TODO | 依赖轨迹与配对数据 |
+| WP04 | Agent 诊断与 Phase II 建议 | Claude（主）+ 子 Agent | IN_PROGRESS | 第一版完成（E0/E1/E3 + E2 部分），待 E2 带观测新数据重跑 |
 | WP05 | 报告、复现和完整资产交接 | TBD | TODO | 归档可随各阶段持续进行 |
 
 ## 3. GPU job registry
@@ -60,6 +60,7 @@
 | 2026-12-01 ~20:50 | WP02 | GRPO/SFT 训练审计（子 Agent；主 Agent 复算两路线 reward 起止与 zero-std 比例一致）：两路线均 50 有效 update，共用 400 组调度；Direct reward 0.216→0.261 无显著趋势、zero-adv 26.8%，SFT-init 0.414→0.476；同调度配对 SFT-init 每步都高（均差 0.222）；LoRA 漂移极小（‖ΔW‖≈0.012 vs SFT 1.64）；Direct 跨设备续训 cursor/LR/optimizer/trainer_state/metrics 前缀链全部连续。**TR-04 已由主 Agent 核实**：上游价格 `random.uniform`，项目仅对 TEST 以固定种子包裹（`remote_teacher_env_service.py:269`），TRAIN 每次服务重启重新随机定价 → 训练 reward 含环境噪声；正式 TEST 不受影响 | `experiments/results/phase1_final/training_audit/` | 写入 Q3 解释与 Phase II 建议（TRAIN 也应固定价格种子） |
 | 2026-12-01 ~20:55 | WP02 | 工程代码审计（子 Agent，18 条 findings，无 blocker；计分/聚合/续跑/合并代码正确）。主 Agent 复核探针输出确认 **EA-01/02 格式不一致**：SFT 训练文本 assistant 前无 think 块，评测生成前缀为空 `<think>\n\n</think>\n\n`，GRPO 追加式 token 流每个历史回合都带空 think 块而评测重渲染的历史没有。影响 E1/SFT-25/50/E3/E2 的训练-推理一致性，大小未测。EA-03 补充 TR-04：TRAIN reset 时隐藏的 `price_upper` 亦取自未设种子的全局随机流。EA-04 Direct 45–50 步与评测代码不在 main。EA-05（suspected）JVM 崩溃疑与 Flask threaded 线程经 JNI 挂接累积有关。EA-06 GRPO 实际等价组内标准化 REINFORCE（ratio≡1、beta=0），方法描述需按此写 | `experiments/results/phase1_final/engineering_audit/`、`probes/format_probe.out.txt` | EA-01/02 列为 Phase II 首要辨别实验（离线 teacher forcing NLL，单卡约 10 分钟，评测结束后提议，不擅自执行）；EA-04 交付时合并说明分支 |
 | 2026-12-01 21:12 | WP03 | 分析流水线与报告初稿（子 Agent；自检复现 t004 E0→E1 ΔCI，主 Agent 核实 CL-12）：C1 Base→SFT +16.83pp [14.30,19.43]；C2 SFT→SFT-init GRPO +1.12pp [−0.97,3.28]，p=0.34；同模型换 seed 逐题翻转率 15.9%（同设备），n=1343 时同模型配对差 SD≈1.1–1.3pp。**CL-12**：GRPO 400 个调度任务中 322 个属 SFT 冻结示范任务（主 Agent 复核 schedule.json 与 train.jsonl 交集 = 322）。E2/SFT-25/50 以 partial 占位 | `experiments/results/phase1_final/analysis/`、`claims.csv` | 补评合并后改 `analysis_runs.json` 并 `REAUDIT=1 bash .../regenerate.sh` |
+| 2026-12-01 ~21:40 | WP04 | 行为诊断第一版（子 Agent；主 Agent 从原始动作复算 E1 点过目标 46.7%、其中成功 56.3%、未点目标判成功 11 题，与报告一致）：瓶颈 B1 目标页规格处理（E1 点过目标仍失败 273 题中 262 题与规格相关）、B2 到达目标前不探索/不恢复（SFT 后看详情页 54%→3.5%）、B3 状态跟踪/工具鲁棒性；GRPO 未改变失败机制。Badcase Bank 3623 条，规则标签全覆盖、LLM 语义审查 60 条（非人工金标准）。Phase II 首选：P0 三个辨别实验（think 格式 NLL、新 E2 观测统计目标是否出现在结果页、TRAIN 价格固定种子）→ P1 不训练的 Agent 层“规格状态 + 动作校验” | `experiments/results/phase1_final/diagnosis/`；大表 `badcase_bank.jsonl`/`pair_sets.csv`/`teacher_profile.csv` 暂不入 Git，最终版压缩后提交或入 Release | 补评后按报告命令重跑 |
 | 2026-12-01 21:15 | 全局 | **更正**：本表此前若干条时间由主 Agent 估写，晚于实际（曾写到 12-02 00:30）。已按 sulab `date` 与事件先后改为近似真实时间（带 ~）；合并规则确在 19:51 启动补评之前写定 | sulab `date`；git 提交顺序 | 之后时间一律取 sulab `date` |
 | 2026-12-01 19:40 | WP01 | BLOCKER：sulab SSH（100.100.56.83:2200）连接超时，公网入口 banner 超时 | 本机 ssh 重试多次 | 等待恢复；期间做本地资产接收与 CPU 审计 |
 

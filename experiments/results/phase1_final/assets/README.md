@@ -8,7 +8,21 @@
 |---|---|
 | `README.md` | 本说明：方法、分类结果、老师侧独有资产、缺口、拆包与上传方案、学生接收说明草稿 |
 | `sulab_inventory.csv` | sulab 盘点表，189 行：`runs/` 的每个运行目录、`logs/` 的每个文件、项目根目录的每个文件，以及代码、环境、缓存和暂存目录等目录级条目，并附与 Release、归档或 Git 的比对结果 |
-| `master_artifact_manifest.csv` | 总资产清单草稿，96 行：已发布的 73 个附件（R001–R073）和待交付、可重建或不回传的逻辑资产（N001–N023）。字段按 05 文件 §4 |
+| `master_artifact_manifest.csv` | 总资产清单草稿，102 行：已发布的 79 个附件（R001–R073 为 12-01 盘点时的 6 个 Release；R074–R079 为 12-04 阶段性 Release `phase1-closeout-interim-v1`）和待交付、可重建或不回传的逻辑资产（N001–N023）。字段按 05 文件 §4 |
+
+## 0. 更新（2026-12-04）：阶段性 Release
+
+学生侧要求在等待 GPU 再授权期间先发布已成形资产，已发布 `phase1-closeout-interim-v1`（6 个附件，R074–R079，tag 指向 `6dcf440`），即下文第 6 节 P3 的全部内容和 P4 中已就绪的部分：
+
+| 附件 | 对应 | 原始 → 压缩 |
+|---|---|---|
+| `teacher-side-history.tar.gz` | P3：N010、N011、N013、N014（164 文件） | 701,475,289 → 355,827,308 B |
+| `replay-full-and-pilot.tar.gz` | P4：N018（`replay-pilot-20261201/` 全目录，26 文件） | 114,215,670 → 13,701,333 B |
+| `phase1-final-diagnosis-large-tables.tar.gz` | P4：N017 中未入 Git 的 3 个大表（当前版） | 11,819,184 → 1,251,159 B |
+| `direct-grpo-from506-partial36.tar.gz` | P1 的阶段快照：N002、N003 的 12-01 停机版本 | 1,869,817 → 162,566 B |
+| `SHA256SUMS`、`files.tsv.gz` | 包级哈希与 206 行逐文件索引 | — |
+
+在 sulab 只读打包（暂存 `~/yanhongfei/shop-rl/handoff-interim-20261204/`），经 jensen（`~/handoff-interim-20261204/`）上传；打包前密钥扫描无命中；上传后从远端重新下载，`sha256sum -c` 4/4 OK。两处暂存副本保留到学生回执后再删。Liger A 摘录已在 Git（`liger_a_probe_excerpt.md`），未重复打包。第 6 节的 P1、P2 与 P4 最终版仍待补评完成后发布；届时 tag 可另起，本 Release 中的 Direct 36 题快照与诊断大表视为被取代。
 
 ## 1. 盘点方法
 

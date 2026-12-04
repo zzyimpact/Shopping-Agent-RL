@@ -1,0 +1,41 @@
+{
+  "catalog_test1343_option_and_price_trap_audit": {
+    "total_test_tasks": 1343,
+    "tasks_with_2plus_cust_groups": 338,
+    "tasks_with_2plus_goal_options": 338,
+    "tasks_with_divergent_goal_opt_prices": 213,
+    "tasks_where_any_goal_opt_exceeds_stated_budget": 335,
+    "tasks_with_any_underspecified_goal_option": 73,
+    "tasks_with_persona_only_goal_option": 633
+  },
+  "price_jump_events_observed_on_target_page": {
+    "E0": {
+      "n_events": 30,
+      "unique_tasks": 23,
+      "failed_rate_when_jumped": 0.7333
+    },
+    "E1": {
+      "n_events": 34,
+      "unique_tasks": 20,
+      "failed_rate_when_jumped": 0.8235
+    },
+    "E3": {
+      "n_events": 73,
+      "unique_tasks": 26,
+      "failed_rate_when_jumped": 0.8904
+    }
+  },
+  "direct_grpo_from506_partial36_D2a_audit": {
+    "total": 36,
+    "never_clicked_fail": 27,
+    "never_clicked_fail_never_exposed": 10,
+    "status_max_steps": 8,
+    "never_clicked_fail_target_exposed": 17,
+    "clicked_target": 9,
+    "status_terminal_unsuccessful": 13,
+    "status_invalid_action": 13,
+    "status_context_limit": 1,
+    "succ": 1,
+    "status_success": 1
+  }
+}

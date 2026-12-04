@@ -1,0 +1,5 @@
+teacher_model,genuine_attempts,genuine_succ_rate,genuine_mean_steps,frozen_count,frozen_share,frozen_mean_steps,frozen_exact_4steps_rate,frozen_first_click_is_target_rate,frozen_multi_product_rate,frozen_detail_view_rate
+gpt-5.6-sol,2760,0.6337,5.39,1739,0.654,4.75,0.7085,0.9689,0.0339,0.0472
+grok-4.6,797,0.8168,4.85,647,0.2433,4.71,0.6986,0.9923,0.0077,0.0896
+gpt-6-astra,478,0.5669,5.11,271,0.1019,4.63,0.7306,0.9742,0.0221,0.0406
+gpt-6-sol,9,0.2222,8.89,2,0.0008,4.5,0.5,1.0,0.0,0.0

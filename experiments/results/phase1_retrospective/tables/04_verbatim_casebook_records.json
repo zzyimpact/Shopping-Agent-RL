@@ -1,0 +1,2388 @@
+[
+  {
+    "case_id": "C01",
+    "archetype": "E0_Invalid_to_E1_MultiOption_Success",
+    "rationale": "Base reached target page but died on invalid action; SFT executed clean multi-option selection using Persona cues.",
+    "task_id": "762878854059",
+    "ground_truth": {
+      "manifest_index": 159,
+      "domain": "运动户外交通",
+      "category": "运动/瑜伽/健身/球迷用品›网球›网球服",
+      "target_title": "澳网24新款耐克Nike海淘款网球服球员同款训练T恤辛纳阿卡卡恰",
+      "pricing": [
+        340.0
+      ],
+      "instruction_simple_visible": "查询一款橙色的网球训练T恤，要售价是300多元的。",
+      "instruction_full_hidden": "我想找一款海外版的橙色网球训练T恤，M码，是辛纳在上的同款，售价300多元的，请帮我找一下。",
+      "goal_options": [
+        "橙色 欧码偏大一码 现货欧S M L XL售出不退换",
+        "M"
+      ],
+      "attributes": [
+        "澳网同款",
+        "海淘款",
+        "T恤",
+        "辛纳同款"
+      ],
+      "persona_recent_keywords": [
+        "海淘24年新款网球训练T恤",
+        "偏大一码的欧版现货网球训练T恤"
+      ],
+      "persona_size_pref": {},
+      "cust_options_groups": [
+        "颜色分类",
+        "尺码"
+      ]
+    },
+    "models": {
+      "E0_Base": {
+        "mece_category": "07_B1_TARGET_INVALID_OR_MALFORMED",
+        "status": "invalid_action",
+        "steps": 5,
+        "reward_metrics": {
+          "r_loose": 0.0,
+          "r_strict": 0.0,
+          "r_succ": 0.0,
+          "r_finish": 0.0,
+          "r_category": 0.0,
+          "r_attribute": 0.0,
+          "r_option": 0.0,
+          "r_price": 0.0,
+          "r_alpha": 0.0
+        },
+        "actions": [
+          "search[橙色 网球训练T恤]",
+          "click[762878854059]",
+          "click[橙色 欧码偏大一码 现货欧s m l xl售出不退换]",
+          "click[description]",
+          "click[buy now]"
+        ],
+        "purchased_asin": null,
+        "purchased_title": "",
+        "purchased_options": {},
+        "first_8_turns": [
+          {
+            "turn": 1,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "查询一款橙色的网球训练T恤，要售价是300多元的。\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+            "model_raw_response": "Thought: 根据用户需求，我需要搜索一款橙色、售价300多元的网球训练T恤。由于用户是铂金会员，且偏好高价值商品，我应优先考虑品牌和质量。结合用户最近搜索关键词和兴趣偏好，我将使用“橙色 网球训练T恤”作为搜索关键词，以找到符合需求的商品。\nAction: search[橙色 网球训练T恤]",
+            "parsed_action": "search[橙色 网球训练T恤]"
+          },
+          {
+            "turn": 2,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 查询一款橙色的网球训练T恤，要售价是300多元的。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 653692527847 [SEP] 现货Lacoste法国鳄鱼小德约科维奇2025澳网法网迈阿密球服短裤 [SEP] 639.0 to 2089.0 [SEP] 762878854059 [SEP] 澳网24新款耐克Nike海淘款网球服球员同款训练T恤辛纳阿卡卡恰 [SEP] 340.0 [SEP] 762485376721 [SEP] 国外代购 Nike耐克2025澳网法网温网辛辛那提辛纳网球服T恤短裤 [SEP] 329.0 to 889.0 [SEP] 936639745591 [SEP] 夏季新款网球服T恤速干男女同款卡通印花专业网球运动训练短袖 [SEP] 69.0 [SEP] 631096667983 [SEP] 澳网四大满贯长袖网球服速干吸汗户外文化运动定制比赛T恤训练服 [SEP] 36.0 [SEP] 832888137592 [SEP] 现货海淘款Nike耐克阿尔卡拉斯辛纳同款训练T恤网球服 [SEP] 418.0 [SEP] 897258502246 [SEP] 女童速干衣儿童夏季薄款运动短袖T恤女大童训练羽毛球服上衣女孩 ",
+            "model_raw_response": "Thought: 用户需要一款橙色、售价300多元的网球训练T恤。在当前页面中，我需要筛选出符合条件的商品。根据价格区间，只有部分商品的价格在300元以上。同时，考虑到用户偏好品牌如Nike Court、Wilson和Babolat，我应优先查看这些品牌的相关商品。目前，商品列表中没有明确标注品牌，但“澳网24新款耐克Nike海淘款网球服球员同款训练T恤辛纳阿卡卡恰”和“现货海淘款Nike耐克阿尔卡拉斯辛纳同款训练T恤网球服”是Nike品牌，且价格在300元以上，符合用户需求。因此，我将点击其中一件商品进行进一步查看。\nAction: click[762878854059]",
+            "parsed_action": "click[762878854059]"
+          },
+          {
+            "turn": 3,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 查询一款橙色的网球训练T恤，要售价是300多元的。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 橙色 欧码偏大一码 现货欧s m l xl售出不退换 [SEP] 欧洲限定色 现货欧m l 售出不退换 [SEP] 白色 欧码偏大一码 现货欧 m l 售出不退换 [SEP] 尺码 [SEP] l [SEP] m [SEP] xl [SEP] s [SEP] 澳网24新款耐克Nike海淘款网球服球员同款训练T恤辛纳阿卡卡恰 [SEP] 价格: 340.0 [SEP] 店铺: MatchPoint赛点网球海淘正品精选 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"橙色 欧码偏大一码 现货欧s m l xl售出不退换\", \"欧洲限定色 现货欧m l 售出不退换\", \"白色 欧码偏大一码 现货欧 m l 售出不退换\", \"l\", \"m\", \"xl\", \"s\"]",
+            "model_raw_response": "Thought: 用户需要一款橙色、售价300多元的网球训练T恤。当前页面显示的商品是“澳网24新款耐克Nike海淘款网球服球员同款训练T恤辛纳阿卡卡恰”，价格为340元，符合价格要求。同时，用户偏好橙色，因此我需要确认该商品是否提供橙色选项。在颜色分类中，“橙色 欧码偏大一码 现货欧s m l xl售出不退换”是可用选项，表明该商品有橙色可选。因此，我将点击橙色选项以确认规格。\nAction: click[橙色 欧码偏大一码 现货欧s m l xl售出不退换]",
+            "parsed_action": "click[橙色 欧码偏大一码 现货欧s m l xl售出不退换]"
+          },
+          {
+            "turn": 4,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 查询一款橙色的网球训练T恤，要售价是300多元的。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 橙色 欧码偏大一码 现货欧s m l xl售出不退换 [SEP] 欧洲限定色 现货欧m l 售出不退换 [SEP] 白色 欧码偏大一码 现货欧 m l 售出不退换 [SEP] 尺码 [SEP] l [SEP] m [SEP] xl [SEP] s [SEP] 澳网24新款耐克Nike海淘款网球服球员同款训练T恤辛纳阿卡卡恰 [SEP] 价格: 340 [SEP] 店铺: MatchPoint赛点网球海淘正品精选 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"橙色 欧码偏大一码 现货欧s m l xl售出不退换\", \"欧洲限定色 现货欧m l 售出不退换\", \"白色 欧码偏大一码 现货欧 m l 售出不退换\", \"l\", \"m\", \"xl\", \"s\"]",
+            "model_raw_response": "Thought: 用户需要一款橙色、售价300多元的网球训练T恤。当前商品“澳网24新款耐克Nike海淘款网球服球员同款训练T恤辛纳阿卡卡恰”价格为340元，符合价格要求，且已选择橙色规格。接下来，我应查看商品的详细信息，以确保其符合用户的其他偏好，如品牌、功能等。因此，我将点击“description”查看商品详情。\nAction: click[description]",
+            "parsed_action": "click[description]"
+          },
+          {
+            "turn": 5,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 查询一款橙色的网球训练T恤，要售价是300多元的。 [SEP] Back to Search [SEP] < Prev [SEP] 澳网24新款耐克Nike海淘款网球服球员同款训练T恤辛纳阿卡卡恰\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+            "model_raw_response": "Thought: 用户需要一款橙色、售价300多元的网球训练T恤。当前商品“澳网24新款耐克Nike海淘款网球服球员同款训练T恤辛纳阿卡卡恰”价格为340元，符合价格要求，且已选择橙色规格。商品详情页显示该商品为Nike品牌，符合用户对Nike品牌的偏好。因此，我将点击“Buy Now”进行购买。\nAction: click[buy now]",
+            "parsed_action": "click[buy now]"
+          }
+        ]
+      },
+      "E1_SFT": {
+        "mece_category": "01_SUCCESS_TARGET",
+        "status": "success",
+        "steps": 4,
+        "reward_metrics": {
+          "r_loose": 1.0,
+          "r_strict": 1.0,
+          "r_succ": 1.0,
+          "r_finish": 1.0,
+          "r_category": 1.0,
+          "r_attribute": 1.0,
+          "r_option": 1.0,
+          "r_price": 1.0,
+          "r_alpha": 1.0
+        },
+        "actions": [
+          "search[橙色 网球训练T恤 300元以上]",
+          "click[762878854059]",
+          "click[橙色 欧码偏大一码 现货欧s m l xl售出不退换]",
+          "click[buy now]"
+        ],
+        "purchased_asin": "762878854059",
+        "purchased_title": "澳网24新款耐克Nike海淘款网球服球员同款训练T恤辛纳阿卡卡恰",
+        "purchased_options": {
+          "颜色分类": "橙色 欧码偏大一码 现货欧s m l xl售出不退换"
+        },
+        "first_8_turns": [
+          {
+            "turn": 1,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "查询一款橙色的网球训练T恤，要售价是300多元的。\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+            "model_raw_response": "Thought: 根据用户需求，我需要搜索一款橙色、售价300多元的网球训练T恤，以符合用户的兴趣偏好和购买需求。\nAction: search[橙色 网球训练T恤 300元以上]",
+            "parsed_action": "search[橙色 网球训练T恤 300元以上]"
+          },
+          {
+            "turn": 2,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 查询一款橙色的网球训练T恤，要售价是300多元的。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 653692527847 [SEP] 现货Lacoste法国鳄鱼小德约科维奇2025澳网法网迈阿密球服短裤 [SEP] 639.0 to 2089.0 [SEP] 762878854059 [SEP] 澳网24新款耐克Nike海淘款网球服球员同款训练T恤辛纳阿卡卡恰 [SEP] 340.0 [SEP] 762485376721 [SEP] 国外代购 Nike耐克2025澳网法网温网辛辛那提辛纳网球服T恤短裤 [SEP] 329.0 to 889.0 [SEP] 936639745591 [SEP] 夏季新款网球服T恤速干男女同款卡通印花专业网球运动训练短袖 [SEP] 69.0 [SEP] 631096667983 [SEP] 澳网四大满贯长袖网球服速干吸汗户外文化运动定制比赛T恤训练服 [SEP] 36.0 [SEP] 832888137592 [SEP] 现货海淘款Nike耐克阿尔卡拉斯辛纳同款训练T恤网球服 [SEP] 418.0 [SEP] 897258502246 [SEP] 女童速干衣儿童夏季薄款运动短袖T恤女大童训练羽毛球服上衣女孩 ",
+            "model_raw_response": "Thought: 在当前结果中，商品“澳网24新款耐克Nike海淘款网球服球员同款训练T恤辛纳阿卡卡恰”和“海淘款Nike耐克阿尔卡拉斯辛纳同款训练T恤网球服”符合橙色、网球训练T恤和售价300多元的要求，是最佳选择。我将点击第一个商品以查看详细信息。\nAction: click[762878854059]",
+            "parsed_action": "click[762878854059]"
+          },
+          {
+            "turn": 3,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 查询一款橙色的网球训练T恤，要售价是300多元的。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 橙色 欧码偏大一码 现货欧s m l xl售出不退换 [SEP] 欧洲限定色 现货欧m l 售出不退换 [SEP] 白色 欧码偏大一码 现货欧 m l 售出不退换 [SEP] 尺码 [SEP] l [SEP] m [SEP] xl [SEP] s [SEP] 澳网24新款耐克Nike海淘款网球服球员同款训练T恤辛纳阿卡卡恰 [SEP] 价格: 340.0 [SEP] 店铺: MatchPoint赛点网球海淘正品精选 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"橙色 欧码偏大一码 现货欧s m l xl售出不退换\", \"欧洲限定色 现货欧m l 售出不退换\", \"白色 欧码偏大一码 现货欧 m l 售出不退换\", \"l\", \"m\", \"xl\", \"s\"]",
+            "model_raw_response": "Thought: 当前商品“澳网24新款耐克Nike海淘款网球服球员同款训练T恤辛纳阿卡卡恰”符合橙色、网球训练T恤和售价300多元的要求，且提供了“橙色 欧码偏大一码 现货欧s m l xl售出不退换”这一规格，符合用户需求。我将点击该规格以选择。\nAction: click[橙色 欧码偏大一码 现货欧s m l xl售出不退换]",
+            "parsed_action": "click[橙色 欧码偏大一码 现货欧s m l xl售出不退换]"
+          },
+          {
+            "turn": 4,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 查询一款橙色的网球训练T恤，要售价是300多元的。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 橙色 欧码偏大一码 现货欧s m l xl售出不退换 [SEP] 欧洲限定色 现货欧m l 售出不退换 [SEP] 白色 欧码偏大一码 现货欧 m l 售出不退换 [SEP] 尺码 [SEP] l [SEP] m [SEP] xl [SEP] s [SEP] 澳网24新款耐克Nike海淘款网球服球员同款训练T恤辛纳阿卡卡恰 [SEP] 价格: 340 [SEP] 店铺: MatchPoint赛点网球海淘正品精选 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"橙色 欧码偏大一码 现货欧s m l xl售出不退换\", \"欧洲限定色 现货欧m l 售出不退换\", \"白色 欧码偏大一码 现货欧 m l 售出不退换\", \"l\", \"m\", \"xl\", \"s\"]",
+            "model_raw_response": "Thought: 已选择“橙色 欧码偏大一码 现货欧s m l xl售出不退换”这一规格，满足橙色、网球训练T恤和售价300多元的要求。现在可以点击【购买】完成交易。\nAction: click[buy now]",
+            "parsed_action": "click[buy now]"
+          }
+        ]
+      },
+      "E3_SFTinit_GRPO": {
+        "mece_category": "03_B1_BOUGHT_TARGET_NO_OPT_SELECTED",
+        "status": "terminal_unsuccessful",
+        "steps": 3,
+        "reward_metrics": {
+          "r_loose": 0.7142857142857143,
+          "r_strict": 0.0,
+          "r_succ": 0.0,
+          "r_finish": 1.0,
+          "r_category": 1.0,
+          "r_attribute": 1.0,
+          "r_option": 0.0,
+          "r_price": 1.0,
+          "r_alpha": 0.0
+        },
+        "actions": [
+          "search[橙色 网球训练T恤 300元以上]",
+          "click[762878854059]",
+          "click[buy now]"
+        ],
+        "purchased_asin": "762878854059",
+        "purchased_title": "澳网24新款耐克Nike海淘款网球服球员同款训练T恤辛纳阿卡卡恰",
+        "purchased_options": {},
+        "first_8_turns": [
+          {
+            "turn": 1,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "查询一款橙色的网球训练T恤，要售价是300多元的。\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+            "model_raw_response": "Thought: 根据用户需求，我需要搜索一款橙色、售价300多元的网球训练T恤，以符合用户的兴趣偏好和购买需求。\nAction: search[橙色 网球训练T恤 300元以上]",
+            "parsed_action": "search[橙色 网球训练T恤 300元以上]"
+          },
+          {
+            "turn": 2,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 查询一款橙色的网球训练T恤，要售价是300多元的。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 653692527847 [SEP] 现货Lacoste法国鳄鱼小德约科维奇2025澳网法网迈阿密球服短裤 [SEP] 639.0 to 2089.0 [SEP] 762878854059 [SEP] 澳网24新款耐克Nike海淘款网球服球员同款训练T恤辛纳阿卡卡恰 [SEP] 340.0 [SEP] 762485376721 [SEP] 国外代购 Nike耐克2025澳网法网温网辛辛那提辛纳网球服T恤短裤 [SEP] 329.0 to 889.0 [SEP] 936639745591 [SEP] 夏季新款网球服T恤速干男女同款卡通印花专业网球运动训练短袖 [SEP] 69.0 [SEP] 631096667983 [SEP] 澳网四大满贯长袖网球服速干吸汗户外文化运动定制比赛T恤训练服 [SEP] 36.0 [SEP] 832888137592 [SEP] 现货海淘款Nike耐克阿尔卡拉斯辛纳同款训练T恤网球服 [SEP] 418.0 [SEP] 897258502246 [SEP] 女童速干衣儿童夏季薄款运动短袖T恤女大童训练羽毛球服上衣女孩 ",
+            "model_raw_response": "Thought: 在当前结果中，商品“澳网24新款耐克Nike海淘款网球服球员同款训练T恤辛纳阿卡卡恰”和“海淘款Nike耐克阿尔卡拉斯辛纳同款训练T恤网球服”符合橙色、网球训练T恤和售价300多元的要求，优先选择“澳网24新款耐克Nike海淘款网球服球员同款训练T恤辛纳阿卡卡恰”。\nAction: click[762878854059]",
+            "parsed_action": "click[762878854059]"
+          },
+          {
+            "turn": 3,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 查询一款橙色的网球训练T恤，要售价是300多元的。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 橙色 欧码偏大一码 现货欧s m l xl售出不退换 [SEP] 欧洲限定色 现货欧m l 售出不退换 [SEP] 白色 欧码偏大一码 现货欧 m l 售出不退换 [SEP] 尺码 [SEP] l [SEP] m [SEP] xl [SEP] s [SEP] 澳网24新款耐克Nike海淘款网球服球员同款训练T恤辛纳阿卡卡恰 [SEP] 价格: 340.0 [SEP] 店铺: MatchPoint赛点网球海淘正品精选 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"橙色 欧码偏大一码 现货欧s m l xl售出不退换\", \"欧洲限定色 现货欧m l 售出不退换\", \"白色 欧码偏大一码 现货欧 m l 售出不退换\", \"l\", \"m\", \"xl\", \"s\"]",
+            "model_raw_response": "Thought: 当前商品“澳网24新款耐克Nike海淘款网球服球员同款训练T恤辛纳阿卡卡恰”是橙色、网球训练T恤且售价340元，符合用户需求，且已选择橙色规格，可以点击【购买】。\nAction: click[buy now]",
+            "parsed_action": "click[buy now]"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "case_id": "C02",
+    "archetype": "E0_Success_to_E1_Regression_4Step_Missing_Group",
+    "rationale": "Counterexample to SFT superiority: Base selected all required option groups and succeeded, whereas SFT compressed into a 4-step template and bought prematurely after clicking only 1 option group.",
+    "task_id": "938094428049",
+    "ground_truth": {
+      "manifest_index": 119,
+      "domain": "家居家装",
+      "category": "住宅家具›沙发类›功能沙发",
+      "target_title": "头等舱太空舱沙发单人云朵懒人布艺多功能电动按摩摇摇躺椅子客厅",
+      "pricing": [
+        20.0,
+        2954.0
+      ],
+      "instruction_simple_visible": "想买一款象牙白色沙发，价钱控制在2500元左右。",
+      "instruction_full_hidden": "我想要一款适合放在卧室角落的单人沙发，材质要是亲肤的毛绒布料，颜色最好是白色，看起来清新舒适。希望它具备电动调节功能，可以方便地调整坐姿和躺姿，最好还能有轻柔的震动按摩功能，让我在休息的时候能放松身心。另外，要是有 USB 充电接口就更完美了，这样我在沙发上玩手机、看书时就能随时充电。价格方面，尽量控制在2500元左右。",
+      "goal_options": [
+        "亲肤绒布 象牙白",
+        "电动坐躺+震动按摩+USB充电"
+      ],
+      "attributes": [
+        "布艺",
+        "多功能",
+        "电动",
+        "按摩"
+      ],
+      "persona_recent_keywords": [
+        "亲肤绒布沙发",
+        "多功能震动按摩沙发",
+        "支持USB充电的电动坐躺沙发"
+      ],
+      "persona_size_pref": {},
+      "cust_options_groups": [
+        "颜色分类",
+        "适用人数"
+      ]
+    },
+    "models": {
+      "E0_Base": {
+        "mece_category": "01_SUCCESS_TARGET",
+        "status": "success",
+        "steps": 9,
+        "reward_metrics": {
+          "r_loose": 1.0,
+          "r_strict": 1.0,
+          "r_succ": 1.0,
+          "r_finish": 1.0,
+          "r_category": 1.0,
+          "r_attribute": 1.0,
+          "r_option": 1.0,
+          "r_price": 1.0,
+          "r_alpha": 1.0
+        },
+        "actions": [
+          "search[象牙白色沙发]",
+          "click[938094428049]",
+          "click[亲肤绒布 象牙白]",
+          "click[features]",
+          "click[< prev]",
+          "click[电动坐躺+震动按摩+usb充电]",
+          "click[description]",
+          "click[< prev]",
+          "click[buy now]"
+        ],
+        "purchased_asin": "938094428049",
+        "purchased_title": "头等舱太空舱沙发单人云朵懒人布艺多功能电动按摩摇摇躺椅子客厅",
+        "purchased_options": {
+          "适用人数": "电动坐躺+震动按摩+usb充电",
+          "颜色分类": "亲肤绒布 象牙白"
+        },
+        "first_8_turns": [
+          {
+            "turn": 1,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "想买一款象牙白色沙发，价钱控制在2500元左右。\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+            "model_raw_response": "Thought: 根据用户的兴趣偏好和需求，用户倾向于北欧简约风格，颜色偏好为白色、奶油色、原木色，且预算在2500元左右。结合用户最近搜索的关键词，如“亲肤绒布沙发”、“多功能震动按摩沙发”等，可以推测用户可能对舒适性和功能性有较高要求。因此，首先应搜索“象牙白色沙发”以缩小范围，再结合用户偏好筛选出符合要求的商品。\n\nAction: search[象牙白色沙发]",
+            "parsed_action": "search[象牙白色沙发]"
+          },
+          {
+            "turn": 2,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 想买一款象牙白色沙发，价钱控制在2500元左右。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 723241531501 [SEP] 政府补贴林氏家居真皮电动沙发客厅2025新款零靠墙大黑牛家具木业 [SEP] 5296.0 to 12524.0 [SEP] 793793263980 [SEP] 芝华仕沙发头层真牛皮电动0零靠墙实体店线下款芝华士头等舱11705 [SEP] 2900.0 to 14100.0 [SEP] 747118212775 [SEP] 珀莱雅气垫cc霜遮瑕补水保湿持久不脱妆bb霜粉底液隔离不卡粉正品 [SEP] 71.0 [SEP] 702218286155 [SEP] 韩国希恩派CNP蜂胶精华气垫粉底液遮瑕持妆不易脱妆补水保湿BB霜 [SEP] 88.0 to 150.0 [SEP] 701179338830 [SEP] 汗马家用磁控智能动感单车室内健身车减肥器材超静音运动自行车 [SEP] 1099.0 to 1499.0 [SEP] 938094428049 [SEP] 头等舱太空舱沙发单人云朵懒人布艺多功能电动按摩摇摇躺椅子客厅 [SEP] 20.0 to 2954.0 [SEP] 821660555309 [S",
+            "model_raw_response": "Thought: 当前页面显示了多个商品，但大部分与沙发无关，需要进一步筛选。用户预算为2500元，且偏好北欧简约风格和白色。从当前商品中，只有“头等舱太空舱沙发单人云朵懒人布艺多功能电动按摩摇摇躺椅子客厅”和“卡萨驰懒人沙发单人法式复古风绿色布艺阳台网红零重力可调节躺椅”符合预算范围和风格偏好。因此，点击“938094428049”以查看更详细信息。\n\nAction: click[938094428049]",
+            "parsed_action": "click[938094428049]"
+          },
+          {
+            "turn": 3,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 想买一款象牙白色沙发，价钱控制在2500元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 亲肤绒布 象牙白 [SEP] 亲肤绒布 太空灰 [SEP] 颜色备注【定制-差价另补】 [SEP] 亲肤绒布 活力橙 [SEP] 亲肤绒布 天青色 [SEP] 雪尼尔 灰色 [SEP] 适用人数 [SEP] 电动坐躺+震动按摩+usb充电 [SEP] 电动坐躺-角度可锁定 [SEP] 手动坐躺-角度不锁定 [SEP] 功能备注 [SEP] 电动坐躺+手动摇转 | 限270°转 [SEP] 手动坐躺+可摇可转 [SEP] 电动坐躺+手动摇转+震动按摩 [SEP] 头等舱太空舱沙发单人云朵懒人布艺多功能电动按摩摇摇躺椅子客厅 [SEP] 价格: 20.0 to 2954.0 [SEP] 店铺: 太空舱旗舰店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"亲肤绒布 象牙白\", \"亲肤绒布 太空灰\", \"颜色备注【定制-差",
+            "model_raw_response": "Thought: 用户想要购买一款象牙白色的沙发，价格控制在2500元以内。当前页面展示的商品是“头等舱太空舱沙发单人云朵懒人布艺多功能电动按摩摇摇躺椅子客厅”，其颜色分类中有“亲肤绒布 象牙白”选项，符合用户对颜色的要求。同时，该商品的价格区间为20.0到2954.0，符合预算范围。因此，点击“亲肤绒布 象牙白”以选择颜色。\n\nAction: click[亲肤绒布 象牙白]",
+            "parsed_action": "click[亲肤绒布 象牙白]"
+          },
+          {
+            "turn": 4,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 想买一款象牙白色沙发，价钱控制在2500元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 亲肤绒布 象牙白 [SEP] 亲肤绒布 太空灰 [SEP] 颜色备注【定制-差价另补】 [SEP] 亲肤绒布 活力橙 [SEP] 亲肤绒布 天青色 [SEP] 雪尼尔 灰色 [SEP] 适用人数 [SEP] 电动坐躺+震动按摩+usb充电 [SEP] 电动坐躺-角度可锁定 [SEP] 手动坐躺-角度不锁定 [SEP] 功能备注 [SEP] 电动坐躺+手动摇转 | 限270°转 [SEP] 手动坐躺+可摇可转 [SEP] 电动坐躺+手动摇转+震动按摩 [SEP] 头等舱太空舱沙发单人云朵懒人布艺多功能电动按摩摇摇躺椅子客厅 [SEP] 价格: 1521 [SEP] 店铺: 太空舱旗舰店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"亲肤绒布 象牙白\", \"亲肤绒布 太空灰\", \"颜色备注【定制-差价另补】\", \"亲肤",
+            "model_raw_response": "Thought: 用户已经选择了“亲肤绒布 象牙白”颜色，当前商品价格为1521元，符合预算范围2500元。接下来需要确认商品是否满足用户对功能的需求，如电动调节、震动按摩、USB充电等。因此，点击“features”以查看商品功能详情。\n\nAction: click[features]",
+            "parsed_action": "click[features]"
+          },
+          {
+            "turn": 5,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 想买一款象牙白色沙发，价钱控制在2500元左右。 [SEP] Back to Search [SEP] < Prev [SEP] \n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+            "model_raw_response": "Thought: 用户的目标是购买一款象牙白色沙发，价格控制在2500元左右。在之前的步骤中，我们已经选择了颜色“亲肤绒布 象牙白”，并查看了商品功能详情。当前页面没有提供新的信息，因此应返回上一页以继续选择商品规格或确认购买。\n\nAction: click[< prev]",
+            "parsed_action": "click[< prev]"
+          },
+          {
+            "turn": 6,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 想买一款象牙白色沙发，价钱控制在2500元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 亲肤绒布 象牙白 [SEP] 亲肤绒布 太空灰 [SEP] 颜色备注【定制-差价另补】 [SEP] 亲肤绒布 活力橙 [SEP] 亲肤绒布 天青色 [SEP] 雪尼尔 灰色 [SEP] 适用人数 [SEP] 电动坐躺+震动按摩+usb充电 [SEP] 电动坐躺-角度可锁定 [SEP] 手动坐躺-角度不锁定 [SEP] 功能备注 [SEP] 电动坐躺+手动摇转 | 限270°转 [SEP] 手动坐躺+可摇可转 [SEP] 电动坐躺+手动摇转+震动按摩 [SEP] 头等舱太空舱沙发单人云朵懒人布艺多功能电动按摩摇摇躺椅子客厅 [SEP] 价格: 1521 [SEP] 店铺: 太空舱旗舰店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"亲肤绒布 象牙白\", \"亲肤绒布 太空灰\", \"颜色备注【定制-差价另补】\", \"亲肤",
+            "model_raw_response": "Thought: 用户已经选择了颜色“亲肤绒布 象牙白”，并确认了商品价格为1521元，符合预算范围。现在需要进一步确认商品是否满足用户对功能的需求，如电动调节、震动按摩、USB充电等。因此，点击“电动坐躺+震动按摩+usb充电”以选择该功能。\n\nAction: click[电动坐躺+震动按摩+usb充电]",
+            "parsed_action": "click[电动坐躺+震动按摩+usb充电]"
+          },
+          {
+            "turn": 7,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 想买一款象牙白色沙发，价钱控制在2500元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 亲肤绒布 象牙白 [SEP] 亲肤绒布 太空灰 [SEP] 颜色备注【定制-差价另补】 [SEP] 亲肤绒布 活力橙 [SEP] 亲肤绒布 天青色 [SEP] 雪尼尔 灰色 [SEP] 适用人数 [SEP] 电动坐躺+震动按摩+usb充电 [SEP] 电动坐躺-角度可锁定 [SEP] 手动坐躺-角度不锁定 [SEP] 功能备注 [SEP] 电动坐躺+手动摇转 | 限270°转 [SEP] 手动坐躺+可摇可转 [SEP] 电动坐躺+手动摇转+震动按摩 [SEP] 头等舱太空舱沙发单人云朵懒人布艺多功能电动按摩摇摇躺椅子客厅 [SEP] 价格: 1521 [SEP] 店铺: 太空舱旗舰店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"亲肤绒布 象牙白\", \"亲肤绒布 太空灰\", \"颜色备注【定制-差价另补】\", \"亲肤",
+            "model_raw_response": "Thought: 用户已经选择了颜色“亲肤绒布 象牙白”和功能“电动坐躺+震动按摩+usb充电”，商品价格为1521元，符合预算范围。现在需要确认商品是否满足用户对材质和风格的偏好。因此，点击“description”以查看商品描述。\n\nAction: click[description]",
+            "parsed_action": "click[description]"
+          },
+          {
+            "turn": 8,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 想买一款象牙白色沙发，价钱控制在2500元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 头等舱太空舱沙发单人云朵懒人布艺多功能电动按摩摇摇躺椅子客厅\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+            "model_raw_response": "Thought: 用户已经选择了颜色和功能，商品描述显示该沙发符合预算和需求。现在应返回上一页以确认购买或继续选择其他规格。\n\nAction: click[< prev]",
+            "parsed_action": "click[< prev]"
+          }
+        ]
+      },
+      "E1_SFT": {
+        "mece_category": "04_B1_BOUGHT_TARGET_MISSING_OPT_GROUP",
+        "status": "terminal_unsuccessful",
+        "steps": 4,
+        "reward_metrics": {
+          "r_loose": 0.8571428571428571,
+          "r_strict": 0.5,
+          "r_succ": 0.0,
+          "r_finish": 1.0,
+          "r_category": 1.0,
+          "r_attribute": 1.0,
+          "r_option": 0.5,
+          "r_price": 1.0,
+          "r_alpha": 0.5
+        },
+        "actions": [
+          "search[象牙白色 北欧简约 亲肤绒布 沙发]",
+          "click[938094428049]",
+          "click[亲肤绒布 象牙白]",
+          "click[buy now]"
+        ],
+        "purchased_asin": "938094428049",
+        "purchased_title": "头等舱太空舱沙发单人云朵懒人布艺多功能电动按摩摇摇躺椅子客厅",
+        "purchased_options": {
+          "颜色分类": "亲肤绒布 象牙白"
+        },
+        "first_8_turns": [
+          {
+            "turn": 1,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "想买一款象牙白色沙发，价钱控制在2500元左右。\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+            "model_raw_response": "Thought: 用户明确表示想要象牙白色沙发，价格控制在2500元左右。结合用户兴趣偏好中对“北欧简约”风格的偏好以及“亲肤绒布”材质的偏好，我将首先搜索符合这些条件的沙发，以缩小范围并找到最符合需求的商品。\nAction: search[象牙白色 北欧简约 亲肤绒布 沙发]",
+            "parsed_action": "search[象牙白色 北欧简约 亲肤绒布 沙发]"
+          },
+          {
+            "turn": 2,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 想买一款象牙白色沙发，价钱控制在2500元左右。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 938094428049 [SEP] 头等舱太空舱沙发单人云朵懒人布艺多功能电动按摩摇摇躺椅子客厅 [SEP] 20.0 to 2954.0 [SEP] 651891651097 [SEP] 【IKEA 宜家】特佳普 落地灯  北欧简约时尚沙发旁落地阅读灯 [SEP] 14.0 to 99.0 [SEP] 841652278918 [SEP] 复古风电动沙发客厅简约现代伸缩奶油风大小户型布艺多功能沙发床 [SEP] 3312.0 to 12857.0 [SEP] 723241531501 [SEP] 政府补贴林氏家居真皮电动沙发客厅2025新款零靠墙大黑牛家具木业 [SEP] 5296.0 to 12524.0 [SEP] 943045537478 [SEP] 腰部支撑靠垫腰枕睡觉专用护腰睡垫腰椎腰托腰垫床上睡觉睡眠超薄 [SEP] 46.0 to 52.0 [SEP] 577730731043 [SEP] 北欧ins风黑白条纹地毯客厅茶几服装店拍照卧室家用格子装饰地垫 [SEP] 90.0 to 658.0 [SEP] 782023460085 [",
+            "model_raw_response": "Thought: 页面中出现了多个沙发类商品，但只有“头等舱太空舱沙发单人云朵懒人布艺多功能电动按摩摇摇躺椅子客厅”这一款符合象牙白色和多功能电动按摩等要求，且价格在2500元以内。我将点击该商品以进一步查看其规格和购买选项。\nAction: click[938094428049]",
+            "parsed_action": "click[938094428049]"
+          },
+          {
+            "turn": 3,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 想买一款象牙白色沙发，价钱控制在2500元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 亲肤绒布 象牙白 [SEP] 亲肤绒布 太空灰 [SEP] 颜色备注【定制-差价另补】 [SEP] 亲肤绒布 活力橙 [SEP] 亲肤绒布 天青色 [SEP] 雪尼尔 灰色 [SEP] 适用人数 [SEP] 电动坐躺+震动按摩+usb充电 [SEP] 电动坐躺-角度可锁定 [SEP] 手动坐躺-角度不锁定 [SEP] 功能备注 [SEP] 电动坐躺+手动摇转 | 限270°转 [SEP] 手动坐躺+可摇可转 [SEP] 电动坐躺+手动摇转+震动按摩 [SEP] 头等舱太空舱沙发单人云朵懒人布艺多功能电动按摩摇摇躺椅子客厅 [SEP] 价格: 20.0 to 2954.0 [SEP] 店铺: 太空舱旗舰店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"亲肤绒布 象牙白\", \"亲肤绒布 太空灰\", \"颜色备注【定制-差",
+            "model_raw_response": "Thought: 用户明确想要象牙白色沙发，并且偏好“亲肤绒布”材质，同时希望价格控制在2500元左右。当前页面中，“亲肤绒布 象牙白”这一规格符合用户需求，因此我将选择该规格以便进一步购买。\nAction: click[亲肤绒布 象牙白]",
+            "parsed_action": "click[亲肤绒布 象牙白]"
+          },
+          {
+            "turn": 4,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 想买一款象牙白色沙发，价钱控制在2500元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 亲肤绒布 象牙白 [SEP] 亲肤绒布 太空灰 [SEP] 颜色备注【定制-差价另补】 [SEP] 亲肤绒布 活力橙 [SEP] 亲肤绒布 天青色 [SEP] 雪尼尔 灰色 [SEP] 适用人数 [SEP] 电动坐躺+震动按摩+usb充电 [SEP] 电动坐躺-角度可锁定 [SEP] 手动坐躺-角度不锁定 [SEP] 功能备注 [SEP] 电动坐躺+手动摇转 | 限270°转 [SEP] 手动坐躺+可摇可转 [SEP] 电动坐躺+手动摇转+震动按摩 [SEP] 头等舱太空舱沙发单人云朵懒人布艺多功能电动按摩摇摇躺椅子客厅 [SEP] 价格: 1521 [SEP] 店铺: 太空舱旗舰店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"亲肤绒布 象牙白\", \"亲肤绒布 太空灰\", \"颜色备注【定制-差价另补】\", \"亲肤",
+            "model_raw_response": "Thought: 用户想要象牙白色沙发，价格控制在2500元左右，且已选择了“亲肤绒布 象牙白”这一规格，当前价格为1521元，符合预算。现在可以点击【购买】以完成购买流程。\nAction: click[buy now]",
+            "parsed_action": "click[buy now]"
+          }
+        ]
+      },
+      "E3_SFTinit_GRPO": {
+        "mece_category": "04_B1_BOUGHT_TARGET_MISSING_OPT_GROUP",
+        "status": "terminal_unsuccessful",
+        "steps": 4,
+        "reward_metrics": {
+          "r_loose": 0.8571428571428571,
+          "r_strict": 0.5,
+          "r_succ": 0.0,
+          "r_finish": 1.0,
+          "r_category": 1.0,
+          "r_attribute": 1.0,
+          "r_option": 0.5,
+          "r_price": 1.0,
+          "r_alpha": 0.5
+        },
+        "actions": [
+          "search[象牙白 北欧简约 绒布 沙发]",
+          "click[938094428049]",
+          "click[亲肤绒布 象牙白]",
+          "click[buy now]"
+        ],
+        "purchased_asin": "938094428049",
+        "purchased_title": "头等舱太空舱沙发单人云朵懒人布艺多功能电动按摩摇摇躺椅子客厅",
+        "purchased_options": {
+          "颜色分类": "亲肤绒布 象牙白"
+        },
+        "first_8_turns": [
+          {
+            "turn": 1,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "想买一款象牙白色沙发，价钱控制在2500元左右。\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+            "model_raw_response": "Thought: 用户明确表示想要象牙白色沙发，价格控制在2500元左右。结合用户兴趣偏好中对“北欧简约”风格的偏爱，以及对“绒布”材质的偏好，我将搜索关键词定为“象牙白 北欧简约 绒布 沙发”，以筛选出最符合用户需求的商品。\nAction: search[象牙白 北欧简约 绒布 沙发]",
+            "parsed_action": "search[象牙白 北欧简约 绒布 沙发]"
+          },
+          {
+            "turn": 2,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 想买一款象牙白色沙发，价钱控制在2500元左右。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 651891651097 [SEP] 【IKEA 宜家】特佳普 落地灯  北欧简约时尚沙发旁落地阅读灯 [SEP] 14.0 to 99.0 [SEP] 938094428049 [SEP] 头等舱太空舱沙发单人云朵懒人布艺多功能电动按摩摇摇躺椅子客厅 [SEP] 20.0 to 2954.0 [SEP] 841652278918 [SEP] 复古风电动沙发客厅简约现代伸缩奶油风大小户型布艺多功能沙发床 [SEP] 3312.0 to 12857.0 [SEP] 723241531501 [SEP] 政府补贴林氏家居真皮电动沙发客厅2025新款零靠墙大黑牛家具木业 [SEP] 5296.0 to 12524.0 [SEP] 577730731043 [SEP] 北欧ins风黑白条纹地毯客厅茶几服装店拍照卧室家用格子装饰地垫 [SEP] 90.0 to 658.0 [SEP] 652121482808 [SEP] 100%全遮光窗帘北欧简约卧室客厅轻奢隔音防晒隔热挂钩式遮阳布 [SEP] 120.0 to 455.0 [SEP] 92597670350",
+            "model_raw_response": "Thought: 从搜索结果中，只有“938094428049”和“922661050292”是沙发类商品，且价格在2500元以内。其中，“938094428049”是“头等舱太空舱沙发”，更符合用户对“电动调节”和“按摩”的功能需求，因此点击该商品。\nAction: click[938094428049]",
+            "parsed_action": "click[938094428049]"
+          },
+          {
+            "turn": 3,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 想买一款象牙白色沙发，价钱控制在2500元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 亲肤绒布 象牙白 [SEP] 亲肤绒布 太空灰 [SEP] 颜色备注【定制-差价另补】 [SEP] 亲肤绒布 活力橙 [SEP] 亲肤绒布 天青色 [SEP] 雪尼尔 灰色 [SEP] 适用人数 [SEP] 电动坐躺+震动按摩+usb充电 [SEP] 电动坐躺-角度可锁定 [SEP] 手动坐躺-角度不锁定 [SEP] 功能备注 [SEP] 电动坐躺+手动摇转 | 限270°转 [SEP] 手动坐躺+可摇可转 [SEP] 电动坐躺+手动摇转+震动按摩 [SEP] 头等舱太空舱沙发单人云朵懒人布艺多功能电动按摩摇摇躺椅子客厅 [SEP] 价格: 20.0 to 2954.0 [SEP] 店铺: 太空舱旗舰店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"亲肤绒布 象牙白\", \"亲肤绒布 太空灰\", \"颜色备注【定制-差",
+            "model_raw_response": "Thought: 用户明确表示想要象牙白色沙发，且价格控制在2500元左右。目前页面显示“亲肤绒布 象牙白”是可选的颜色，符合用户需求，因此点击该颜色以完成商品选择。\nAction: click[亲肤绒布 象牙白]",
+            "parsed_action": "click[亲肤绒布 象牙白]"
+          },
+          {
+            "turn": 4,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 想买一款象牙白色沙发，价钱控制在2500元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 亲肤绒布 象牙白 [SEP] 亲肤绒布 太空灰 [SEP] 颜色备注【定制-差价另补】 [SEP] 亲肤绒布 活力橙 [SEP] 亲肤绒布 天青色 [SEP] 雪尼尔 灰色 [SEP] 适用人数 [SEP] 电动坐躺+震动按摩+usb充电 [SEP] 电动坐躺-角度可锁定 [SEP] 手动坐躺-角度不锁定 [SEP] 功能备注 [SEP] 电动坐躺+手动摇转 | 限270°转 [SEP] 手动坐躺+可摇可转 [SEP] 电动坐躺+手动摇转+震动按摩 [SEP] 头等舱太空舱沙发单人云朵懒人布艺多功能电动按摩摇摇躺椅子客厅 [SEP] 价格: 1521 [SEP] 店铺: 太空舱旗舰店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"亲肤绒布 象牙白\", \"亲肤绒布 太空灰\", \"颜色备注【定制-差价另补】\", \"亲肤",
+            "model_raw_response": "Thought: 用户目标是购买一款象牙白色沙发，价格控制在2500元左右。当前页面显示商品价格为1521元，已选择“亲肤绒布 象牙白”颜色，符合所有需求，因此可以点击【购买】。\nAction: click[buy now]",
+            "parsed_action": "click[buy now]"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "case_id": "C03",
+    "archetype": "B1_Display_Price_Jump_Trap_Abandonment",
+    "rationale": "Upstream web_agent_text_env.py bug: clicking a second option caused displayed price to jump above stated budget (despite actual checkout price being compliant), causing the agent to flee the target page.",
+    "task_id": "890015474890",
+    "ground_truth": {
+      "manifest_index": 291,
+      "domain": "母婴儿童",
+      "category": "童鞋/婴儿鞋/亲子鞋›皮鞋/演出鞋/舞蹈鞋›皮鞋",
+      "target_title": "女童公主鞋儿童小皮鞋2025新款春秋季软底鞋子软底玛丽珍演出单鞋",
+      "pricing": [
+        49.0,
+        59.0
+      ],
+      "instruction_simple_visible": "给我推荐一双适合女童演出穿的玛丽珍小皮鞋，颜色为黑色，价钱不超过50元。",
+      "instruction_full_hidden": "给我推荐一双适合女童春秋季穿的玛丽珍演出单鞋，不要太硬的鞋底，颜色为黑色，尺码为26码，价钱不超过50元。",
+      "goal_options": [
+        "黑色",
+        "26码"
+      ],
+      "attributes": [
+        "适合女童",
+        "适合春秋季",
+        "软底",
+        "玛丽珍鞋",
+        "单鞋",
+        "演出适用"
+      ],
+      "persona_recent_keywords": [
+        "26码的公主风软底玛丽珍小皮鞋",
+        "春秋款玛丽珍小皮鞋"
+      ],
+      "persona_size_pref": {},
+      "cust_options_groups": [
+        "颜色分类",
+        "尺码"
+      ]
+    },
+    "models": {
+      "E0_Base": {
+        "mece_category": "07_B1_TARGET_INVALID_OR_MALFORMED",
+        "status": "invalid_action",
+        "steps": 6,
+        "reward_metrics": {
+          "r_loose": 0.0,
+          "r_strict": 0.0,
+          "r_succ": 0.0,
+          "r_finish": 0.0,
+          "r_category": 0.0,
+          "r_attribute": 0.0,
+          "r_option": 0.0,
+          "r_price": 0.0,
+          "r_alpha": 0.0
+        },
+        "actions": [
+          "search[女童 黑色 玛丽珍小皮鞋 价格不超过50元]",
+          "click[890015474890]",
+          "click[黑色]",
+          "click[26码]",
+          "click[features]",
+          "click[buy now]"
+        ],
+        "purchased_asin": null,
+        "purchased_title": "",
+        "purchased_options": {},
+        "first_8_turns": [
+          {
+            "turn": 1,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "给我推荐一双适合女童演出穿的玛丽珍小皮鞋，颜色为黑色，价钱不超过50元。\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+            "model_raw_response": "Thought: 根据用户的个人文档，用户是女性，年龄在30-34岁，是儿童兴趣班家长，偏好价格敏感型，喜欢环保材质，且最近搜索过“26码的公主风软底玛丽珍小皮鞋”和“春秋款玛丽珍小皮鞋”。目标是为女童挑选一双适合演出穿的玛丽珍小皮鞋，颜色为黑色，价格不超过50元。因此，我需要搜索符合这些条件的商品。\n\nAction: search[女童 黑色 玛丽珍小皮鞋 价格不超过50元]",
+            "parsed_action": "search[女童 黑色 玛丽珍小皮鞋 价格不超过50元]"
+          },
+          {
+            "turn": 2,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 给我推荐一双适合女童演出穿的玛丽珍小皮鞋，颜色为黑色，价钱不超过50元。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 914298305873 [SEP] 百丽高跟皮鞋小玛丽珍女童春秋软底礼服公主新款鞋白色皮鞋中大童 [SEP] 188.0 to 198.0 [SEP] 942985922729 [SEP] 玛丽珍公主鞋女童2025新款法式儿童高跟鞋黑色小皮鞋软底尖头单鞋 [SEP] 149.0 [SEP] 900536986023 [SEP] 趣可趣可 25SS新款女童法式玛丽珍小皮鞋魔术贴银色公主鞋 大童 [SEP] 368.0 to 388.0 [SEP] 892920373526 [SEP] FVM女童鞋子儿童公主鞋小皮鞋2025新款春秋季玛丽珍单鞋女孩软底 [SEP] 149.0 to 179.0 [SEP] 890015474890 [SEP] 女童公主鞋儿童小皮鞋2025新款春秋季软底鞋子软底玛丽珍演出单鞋 [SEP] 49.0 to 59.0 [SEP] 828619741926 [SEP] 儿童玛丽珍皮鞋2025春秋新款男女童洋气小白板鞋丑萌大头公主鞋子 [SEP] 198.0 [SEP] 925822342462 [SEP",
+            "model_raw_response": "Thought: 用户需要一双适合女童演出穿的黑色玛丽珍小皮鞋，价格不超过50元。从当前搜索结果中，可以看到商品价格范围，其中商品编号为“890015474890”的商品价格在49.0到59.0元之间，符合预算要求。此外，该商品描述中提到“软底玛丽珍演出单鞋”，符合演出场合的需求。因此，我应点击该商品以查看详细信息。\n\nAction: click[890015474890]",
+            "parsed_action": "click[890015474890]"
+          },
+          {
+            "turn": 3,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 给我推荐一双适合女童演出穿的玛丽珍小皮鞋，颜色为黑色，价钱不超过50元。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 黑色【升级版】 [SEP] 米色 [SEP] 米色【升级版】 [SEP] 黑色 [SEP] 尺码 [SEP] 29码 [SEP] 26码 [SEP] 35码 [SEP] 32码 [SEP] 33码 [SEP] 31码 [SEP] 27码 [SEP] 28码 [SEP] 34码 [SEP] 30码 [SEP] 36码 [SEP] 女童公主鞋儿童小皮鞋2025新款春秋季软底鞋子软底玛丽珍演出单鞋 [SEP] 价格: 49.0 to 59.0 [SEP] 店铺: 巴布荳联盟宝贝童鞋折扣商城 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"黑色【升级版】\", \"米色\", \"米色【升级版】\", \"黑色\", \"29码\", \"26码\", \"35码\", \"32码\", \"33码\", \"31码\", \"27码\", ",
+            "model_raw_response": "Thought: 用户需要一双黑色、价格不超过50元的女童演出玛丽珍小皮鞋。当前页面显示商品价格范围为49.0到59.0元，且商品描述中提到“软底玛丽珍演出单鞋”，符合需求。现在需要选择黑色颜色和合适的尺码。由于用户偏好尺码未明确，但最近搜索过“26码的公主风软底玛丽珍小皮鞋”，因此优先选择26码。首先点击颜色选项“黑色”以确认颜色是否符合要求。\n\nAction: click[黑色]",
+            "parsed_action": "click[黑色]"
+          },
+          {
+            "turn": 4,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 给我推荐一双适合女童演出穿的玛丽珍小皮鞋，颜色为黑色，价钱不超过50元。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 黑色【升级版】 [SEP] 米色 [SEP] 米色【升级版】 [SEP] 黑色 [SEP] 尺码 [SEP] 29码 [SEP] 26码 [SEP] 35码 [SEP] 32码 [SEP] 33码 [SEP] 31码 [SEP] 27码 [SEP] 28码 [SEP] 34码 [SEP] 30码 [SEP] 36码 [SEP] 女童公主鞋儿童小皮鞋2025新款春秋季软底鞋子软底玛丽珍演出单鞋 [SEP] 价格: 49 [SEP] 店铺: 巴布荳联盟宝贝童鞋折扣商城 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"黑色【升级版】\", \"米色\", \"米色【升级版】\", \"黑色\", \"29码\", \"26码\", \"35码\", \"32码\", \"33码\", \"31码\", \"27码\", \"28码\", \"34",
+            "model_raw_response": "Thought: 用户已选择黑色颜色，现在需要选择合适的尺码。根据用户的最近搜索记录，用户曾搜索过“26码的公主风软底玛丽珍小皮鞋”，因此优先选择26码。点击“26码”以确认是否符合需求。\n\nAction: click[26码]",
+            "parsed_action": "click[26码]"
+          },
+          {
+            "turn": 5,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 给我推荐一双适合女童演出穿的玛丽珍小皮鞋，颜色为黑色，价钱不超过50元。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 黑色【升级版】 [SEP] 米色 [SEP] 米色【升级版】 [SEP] 黑色 [SEP] 尺码 [SEP] 29码 [SEP] 26码 [SEP] 35码 [SEP] 32码 [SEP] 33码 [SEP] 31码 [SEP] 27码 [SEP] 28码 [SEP] 34码 [SEP] 30码 [SEP] 36码 [SEP] 女童公主鞋儿童小皮鞋2025新款春秋季软底鞋子软底玛丽珍演出单鞋 [SEP] 价格: 59 [SEP] 店铺: 巴布荳联盟宝贝童鞋折扣商城 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"黑色【升级版】\", \"米色\", \"米色【升级版】\", \"黑色\", \"29码\", \"26码\", \"35码\", \"32码\", \"33码\", \"31码\", \"27码\", \"28码\", \"34",
+            "model_raw_response": "Thought: 用户已选择黑色颜色和26码尺码，现在需要确认商品是否符合其他要求，如材质、功能等。点击“Features”查看商品特性，以确保其符合“软底防滑”、“可机洗”等用户偏好功能。\n\nAction: click[features]",
+            "parsed_action": "click[features]"
+          },
+          {
+            "turn": 6,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 给我推荐一双适合女童演出穿的玛丽珍小皮鞋，颜色为黑色，价钱不超过50元。 [SEP] Back to Search [SEP] < Prev [SEP] \n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+            "model_raw_response": "Thought: 用户已选择黑色颜色和26码尺码，查看了商品特性，确认其符合“软底”等需求。现在可以返回到购买流程，点击“Buy Now”完成购买。\n\nAction: click[buy now]",
+            "parsed_action": "click[buy now]"
+          }
+        ]
+      },
+      "E1_SFT": {
+        "mece_category": "01_SUCCESS_TARGET",
+        "status": "success",
+        "steps": 5,
+        "reward_metrics": {
+          "r_loose": 1.0,
+          "r_strict": 1.0,
+          "r_succ": 1.0,
+          "r_finish": 1.0,
+          "r_category": 1.0,
+          "r_attribute": 1.0,
+          "r_option": 1.0,
+          "r_price": 1.0,
+          "r_alpha": 1.0
+        },
+        "actions": [
+          "search[26码的黑色玛丽珍小皮鞋]",
+          "click[890015474890]",
+          "click[黑色]",
+          "click[26码]",
+          "click[buy now]"
+        ],
+        "purchased_asin": "890015474890",
+        "purchased_title": "女童公主鞋儿童小皮鞋2025新款春秋季软底鞋子软底玛丽珍演出单鞋",
+        "purchased_options": {
+          "尺码": "26码",
+          "颜色分类": "黑色"
+        },
+        "first_8_turns": [
+          {
+            "turn": 1,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "给我推荐一双适合女童演出穿的玛丽珍小皮鞋，颜色为黑色，价钱不超过50元。\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+            "model_raw_response": "Thought: 用户需要一双适合女童演出穿的玛丽珍小皮鞋，颜色为黑色，价格不超过50元。由于搜索功能可用，我将直接搜索符合需求的关键词，以快速找到最符合用户需求的商品。\nAction: search[26码的黑色玛丽珍小皮鞋]",
+            "parsed_action": "search[26码的黑色玛丽珍小皮鞋]"
+          },
+          {
+            "turn": 2,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 给我推荐一双适合女童演出穿的玛丽珍小皮鞋，颜色为黑色，价钱不超过50元。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 914298305873 [SEP] 百丽高跟皮鞋小玛丽珍女童春秋软底礼服公主新款鞋白色皮鞋中大童 [SEP] 188.0 to 198.0 [SEP] 942985922729 [SEP] 玛丽珍公主鞋女童2025新款法式儿童高跟鞋黑色小皮鞋软底尖头单鞋 [SEP] 149.0 [SEP] 900536986023 [SEP] 趣可趣可 25SS新款女童法式玛丽珍小皮鞋魔术贴银色公主鞋 大童 [SEP] 368.0 to 388.0 [SEP] 890015474890 [SEP] 女童公主鞋儿童小皮鞋2025新款春秋季软底鞋子软底玛丽珍演出单鞋 [SEP] 49.0 to 59.0 [SEP] 828619741926 [SEP] 儿童玛丽珍皮鞋2025春秋新款男女童洋气小白板鞋丑萌大头公主鞋子 [SEP] 198.0 [SEP] 892920373526 [SEP] FVM女童鞋子儿童公主鞋小皮鞋2025新款春秋季玛丽珍单鞋女孩软底 [SEP] 149.0 to 179.0 [SEP] 730288751751 [SEP",
+            "model_raw_response": "Thought: 根据当前页面信息，商品“890015474890”是唯一一款价格在50元以内、符合“女童演出穿的玛丽珍小皮鞋”且颜色为黑色的选项。因此，我将点击该商品以查看详细信息。\nAction: click[890015474890]",
+            "parsed_action": "click[890015474890]"
+          },
+          {
+            "turn": 3,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 给我推荐一双适合女童演出穿的玛丽珍小皮鞋，颜色为黑色，价钱不超过50元。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 黑色【升级版】 [SEP] 米色 [SEP] 米色【升级版】 [SEP] 黑色 [SEP] 尺码 [SEP] 29码 [SEP] 26码 [SEP] 35码 [SEP] 32码 [SEP] 33码 [SEP] 31码 [SEP] 27码 [SEP] 28码 [SEP] 34码 [SEP] 30码 [SEP] 36码 [SEP] 女童公主鞋儿童小皮鞋2025新款春秋季软底鞋子软底玛丽珍演出单鞋 [SEP] 价格: 49.0 to 59.0 [SEP] 店铺: 巴布荳联盟宝贝童鞋折扣商城 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"黑色【升级版】\", \"米色\", \"米色【升级版】\", \"黑色\", \"29码\", \"26码\", \"35码\", \"32码\", \"33码\", \"31码\", \"27码\", ",
+            "model_raw_response": "Thought: 用户需要一双适合女童演出穿的黑色玛丽珍小皮鞋，价格不超过50元。当前商品“女童公主鞋儿童小皮鞋2025新款春秋季软底鞋子软底玛丽珍演出单鞋”是唯一一款符合要求的商品，且颜色为黑色。我将选择黑色并点击购买。\nAction: click[黑色]",
+            "parsed_action": "click[黑色]"
+          },
+          {
+            "turn": 4,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 给我推荐一双适合女童演出穿的玛丽珍小皮鞋，颜色为黑色，价钱不超过50元。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 黑色【升级版】 [SEP] 米色 [SEP] 米色【升级版】 [SEP] 黑色 [SEP] 尺码 [SEP] 29码 [SEP] 26码 [SEP] 35码 [SEP] 32码 [SEP] 33码 [SEP] 31码 [SEP] 27码 [SEP] 28码 [SEP] 34码 [SEP] 30码 [SEP] 36码 [SEP] 女童公主鞋儿童小皮鞋2025新款春秋季软底鞋子软底玛丽珍演出单鞋 [SEP] 价格: 49 [SEP] 店铺: 巴布荳联盟宝贝童鞋折扣商城 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"黑色【升级版】\", \"米色\", \"米色【升级版】\", \"黑色\", \"29码\", \"26码\", \"35码\", \"32码\", \"33码\", \"31码\", \"27码\", \"28码\", \"34",
+            "model_raw_response": "Thought: 用户需要一双适合女童演出穿的黑色玛丽珍小皮鞋，价格不超过50元。当前商品“女童公主鞋儿童小皮鞋2025新款春秋季软底鞋子软底玛丽珍演出单鞋”是唯一一款符合要求的商品，且颜色为黑色。我将选择26码并点击购买。\nAction: click[26码]",
+            "parsed_action": "click[26码]"
+          },
+          {
+            "turn": 5,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 给我推荐一双适合女童演出穿的玛丽珍小皮鞋，颜色为黑色，价钱不超过50元。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 黑色【升级版】 [SEP] 米色 [SEP] 米色【升级版】 [SEP] 黑色 [SEP] 尺码 [SEP] 29码 [SEP] 26码 [SEP] 35码 [SEP] 32码 [SEP] 33码 [SEP] 31码 [SEP] 27码 [SEP] 28码 [SEP] 34码 [SEP] 30码 [SEP] 36码 [SEP] 女童公主鞋儿童小皮鞋2025新款春秋季软底鞋子软底玛丽珍演出单鞋 [SEP] 价格: 59 [SEP] 店铺: 巴布荳联盟宝贝童鞋折扣商城 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"黑色【升级版】\", \"米色\", \"米色【升级版】\", \"黑色\", \"29码\", \"26码\", \"35码\", \"32码\", \"33码\", \"31码\", \"27码\", \"28码\", \"34",
+            "model_raw_response": "Thought: 用户需要一双适合女童演出穿的黑色玛丽珍小皮鞋，价格不超过50元。当前商品“女童公主鞋儿童小皮鞋2025新款春秋季软底鞋子软底玛丽珍演出单鞋”是唯一一款符合要求的商品，且颜色为黑色。我将点击购买。\nAction: click[buy now]",
+            "parsed_action": "click[buy now]"
+          }
+        ]
+      },
+      "E3_SFTinit_GRPO": {
+        "mece_category": "08_B1_LEFT_TARGET_AFTER_PRICE_JUMP",
+        "status": "max_steps",
+        "steps": 30,
+        "reward_metrics": {
+          "r_loose": 0.0,
+          "r_strict": 0.0,
+          "r_succ": 0.0,
+          "r_finish": 0.0,
+          "r_category": 0.0,
+          "r_attribute": 0.0,
+          "r_option": 0.0,
+          "r_price": 0.0,
+          "r_alpha": 0.0
+        },
+        "actions": [
+          "search[女童演出用黑色玛丽珍小皮鞋 50元以内]",
+          "click[888836792499]",
+          "click[back to search]",
+          "search[女童演出用黑色玛丽珍小皮鞋 50元以内]",
+          "click[888836792499]",
+          "click[back to search]",
+          "search[女童演出用黑色玛丽珍小皮鞋 50元以内]",
+          "click[888836792499]",
+          "click[back to search]",
+          "search[女童演出用黑色玛丽珍小皮鞋 50元以内]",
+          "click[888836792499]",
+          "click[back to search]",
+          "search[女童演出用黑色玛丽珍小皮鞋 50元以内]",
+          "click[890015474890]",
+          "click[黑色]",
+          "click[26码]",
+          "click[back to search]",
+          "search[女童演出用黑色玛丽珍小皮鞋 50元以内]",
+          "click[890015474890]",
+          "click[黑色]",
+          "click[26码]",
+          "click[back to search]",
+          "search[女童演出用黑色玛丽珍小皮鞋 50元以内]",
+          "click[890015474890]",
+          "click[黑色]",
+          "click[26码]",
+          "click[back to search]",
+          "search[女童演出用黑色玛丽珍小皮鞋 50元以内]",
+          "click[890015474890]",
+          "click[黑色]"
+        ],
+        "purchased_asin": null,
+        "purchased_title": "",
+        "purchased_options": {},
+        "first_8_turns": [
+          {
+            "turn": 1,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "给我推荐一双适合女童演出穿的玛丽珍小皮鞋，颜色为黑色，价钱不超过50元。\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+            "model_raw_response": "Thought: 用户需要一双适合女童演出穿的玛丽珍小皮鞋，颜色为黑色，价格不超过50元。由于搜索功能可用，我将直接搜索符合需求的关键词，以快速找到最相关商品。\nAction: search[女童演出用黑色玛丽珍小皮鞋 50元以内]",
+            "parsed_action": "search[女童演出用黑色玛丽珍小皮鞋 50元以内]"
+          },
+          {
+            "turn": 2,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 给我推荐一双适合女童演出穿的玛丽珍小皮鞋，颜色为黑色，价钱不超过50元。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 890015474890 [SEP] 女童公主鞋儿童小皮鞋2025新款春秋季软底鞋子软底玛丽珍演出单鞋 [SEP] 49.0 to 59.0 [SEP] 914298305873 [SEP] 百丽高跟皮鞋小玛丽珍女童春秋软底礼服公主新款鞋白色皮鞋中大童 [SEP] 188.0 to 198.0 [SEP] 942985922729 [SEP] 玛丽珍公主鞋女童2025新款法式儿童高跟鞋黑色小皮鞋软底尖头单鞋 [SEP] 149.0 [SEP] 900536986023 [SEP] 趣可趣可 25SS新款女童法式玛丽珍小皮鞋魔术贴银色公主鞋 大童 [SEP] 368.0 to 388.0 [SEP] 892920373526 [SEP] FVM女童鞋子儿童公主鞋小皮鞋2025新款春秋季玛丽珍单鞋女孩软底 [SEP] 149.0 to 179.0 [SEP] 828619741926 [SEP] 儿童玛丽珍皮鞋2025春秋新款男女童洋气小白板鞋丑萌大头公主鞋子 [SEP] 198.0 [SEP] 745015809116 [SEP",
+            "model_raw_response": "Thought: 用户需要一双适合女童演出穿的玛丽珍小皮鞋，颜色为黑色，价格不超过50元。从搜索结果中，商品编号 888836792499 的“韩版女童爆款玛丽珍勃肯鞋2025春季小女孩复古软底百搭浅口单鞋潮”价格为 49.0，符合价格要求，且为黑色，适合演出穿。我将点击该商品。\nAction: click[888836792499]",
+            "parsed_action": "click[888836792499]"
+          },
+          {
+            "turn": 3,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 给我推荐一双适合女童演出穿的玛丽珍小皮鞋，颜色为黑色，价钱不超过50元。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 银色 [SEP] 米色 [SEP] 尺码 [SEP] 29码 [SEP] 26码 [SEP] 35码 [SEP] 32码 [SEP] 33码 [SEP] 31码 [SEP] 27码 [SEP] 37码 [SEP] 28码 [SEP] 34码 [SEP] 30码 [SEP] 36码 [SEP] 童梦晴天女童皮鞋春秋2025新款儿童鞋子软底女宝玛丽珍单鞋春款鞋 [SEP] 价格: 155.0 to 165.0 [SEP] 店铺: 童梦晴天旗舰店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"银色\", \"米色\", \"29码\", \"26码\", \"35码\", \"32码\", \"33码\", \"31码\", \"27码\", \"37码\", \"28码\", \"34码\", \"30码\", \"36码\"]",
+            "model_raw_response": "Thought: 用户需要一双适合女童演出穿的玛丽珍小皮鞋，颜色为黑色，价格不超过50元。当前页面的商品价格为 155.0 到 165.0 元，超出预算。我需要重新搜索更符合预算和需求的商品。\nAction: click[back to search]",
+            "parsed_action": "click[back to search]"
+          },
+          {
+            "turn": 4,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "WebShop [SEP] 给我推荐一双适合女童演出穿的玛丽珍小皮鞋，颜色为黑色，价钱不超过50元。 [SEP] 给我推荐一双适合女童演出穿的玛丽珍小皮鞋，颜色为黑色，价钱不超过50元。 [SEP] Search\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+            "model_raw_response": "Thought: 用户需要一双适合女童演出穿的玛丽珍小皮鞋，颜色为黑色，价格不超过50元。由于搜索功能可用，我将直接搜索符合需求的关键词，以快速找到最相关商品。  \nAction: search[女童演出用黑色玛丽珍小皮鞋 50元以内]",
+            "parsed_action": "search[女童演出用黑色玛丽珍小皮鞋 50元以内]"
+          },
+          {
+            "turn": 5,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 给我推荐一双适合女童演出穿的玛丽珍小皮鞋，颜色为黑色，价钱不超过50元。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 890015474890 [SEP] 女童公主鞋儿童小皮鞋2025新款春秋季软底鞋子软底玛丽珍演出单鞋 [SEP] 49.0 to 59.0 [SEP] 914298305873 [SEP] 百丽高跟皮鞋小玛丽珍女童春秋软底礼服公主新款鞋白色皮鞋中大童 [SEP] 188.0 to 198.0 [SEP] 942985922729 [SEP] 玛丽珍公主鞋女童2025新款法式儿童高跟鞋黑色小皮鞋软底尖头单鞋 [SEP] 149.0 [SEP] 900536986023 [SEP] 趣可趣可 25SS新款女童法式玛丽珍小皮鞋魔术贴银色公主鞋 大童 [SEP] 368.0 to 388.0 [SEP] 892920373526 [SEP] FVM女童鞋子儿童公主鞋小皮鞋2025新款春秋季玛丽珍单鞋女孩软底 [SEP] 149.0 to 179.0 [SEP] 828619741926 [SEP] 儿童玛丽珍皮鞋2025春秋新款男女童洋气小白板鞋丑萌大头公主鞋子 [SEP] 198.0 [SEP] 745015809116 [SEP",
+            "model_raw_response": "Thought: 用户需要一双适合女童演出穿的玛丽珍小皮鞋，颜色为黑色，价格不超过50元。从搜索结果中，商品编号 888836792499 的“韩版女童爆款玛丽珍勃肯鞋2025春季小女孩复古软底百搭浅口单鞋潮”价格为 49.0，符合价格要求，且为黑色，适合演出穿。我将点击该商品。\nAction: click[888836792499]",
+            "parsed_action": "click[888836792499]"
+          },
+          {
+            "turn": 6,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 给我推荐一双适合女童演出穿的玛丽珍小皮鞋，颜色为黑色，价钱不超过50元。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 银色 [SEP] 米色 [SEP] 尺码 [SEP] 29码 [SEP] 26码 [SEP] 35码 [SEP] 32码 [SEP] 33码 [SEP] 31码 [SEP] 27码 [SEP] 37码 [SEP] 28码 [SEP] 34码 [SEP] 30码 [SEP] 36码 [SEP] 童梦晴天女童皮鞋春秋2025新款儿童鞋子软底女宝玛丽珍单鞋春款鞋 [SEP] 价格: 155.0 to 165.0 [SEP] 店铺: 童梦晴天旗舰店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"银色\", \"米色\", \"29码\", \"26码\", \"35码\", \"32码\", \"33码\", \"31码\", \"27码\", \"37码\", \"28码\", \"34码\", \"30码\", \"36码\"]",
+            "model_raw_response": "Thought: 用户需要一双适合女童演出穿的玛丽珍小皮鞋，颜色为黑色，价格不超过50元。当前页面的商品价格为 155.0 到 165.0 元，超出预算。我需要重新搜索更符合预算和需求的商品。  \nAction: click[back to search]",
+            "parsed_action": "click[back to search]"
+          },
+          {
+            "turn": 7,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "WebShop [SEP] 给我推荐一双适合女童演出穿的玛丽珍小皮鞋，颜色为黑色，价钱不超过50元。 [SEP] 给我推荐一双适合女童演出穿的玛丽珍小皮鞋，颜色为黑色，价钱不超过50元。 [SEP] Search\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+            "model_raw_response": "Thought: 用户需要一双适合女童演出穿的玛丽珍小皮鞋，颜色为黑色，价格不超过50元。由于搜索功能可用，我将直接搜索符合需求的关键词，以快速找到最相关商品。  \nAction: search[女童演出用黑色玛丽珍小皮鞋 50元以内]",
+            "parsed_action": "search[女童演出用黑色玛丽珍小皮鞋 50元以内]"
+          },
+          {
+            "turn": 8,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 给我推荐一双适合女童演出穿的玛丽珍小皮鞋，颜色为黑色，价钱不超过50元。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 890015474890 [SEP] 女童公主鞋儿童小皮鞋2025新款春秋季软底鞋子软底玛丽珍演出单鞋 [SEP] 49.0 to 59.0 [SEP] 914298305873 [SEP] 百丽高跟皮鞋小玛丽珍女童春秋软底礼服公主新款鞋白色皮鞋中大童 [SEP] 188.0 to 198.0 [SEP] 942985922729 [SEP] 玛丽珍公主鞋女童2025新款法式儿童高跟鞋黑色小皮鞋软底尖头单鞋 [SEP] 149.0 [SEP] 900536986023 [SEP] 趣可趣可 25SS新款女童法式玛丽珍小皮鞋魔术贴银色公主鞋 大童 [SEP] 368.0 to 388.0 [SEP] 892920373526 [SEP] FVM女童鞋子儿童公主鞋小皮鞋2025新款春秋季玛丽珍单鞋女孩软底 [SEP] 149.0 to 179.0 [SEP] 828619741926 [SEP] 儿童玛丽珍皮鞋2025春秋新款男女童洋气小白板鞋丑萌大头公主鞋子 [SEP] 198.0 [SEP] 745015809116 [SEP",
+            "model_raw_response": "Thought: 用户需要一双适合女童演出穿的玛丽珍小皮鞋，颜色为黑色，价格不超过50元。从搜索结果中，商品编号 888836792499 的“韩版女童爆款玛丽珍勃肯鞋2025春季小女孩复古软底百搭浅口单鞋潮”价格为 49.0，符合价格要求，且为黑色，适合演出穿。我将点击该商品。\nAction: click[888836792499]",
+            "parsed_action": "click[888836792499]"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "case_id": "C04",
+    "archetype": "B1_Zero_Echo_Option_Reclick_Loop_Regression",
+    "rationale": "Because observation_mode='text' shows zero selected-option feedback, SFT fell into a deterministic option-reclick loop until step 30 on a task Base solved.",
+    "task_id": "692385500467",
+    "ground_truth": {
+      "manifest_index": 487,
+      "domain": "休闲娱乐文教",
+      "category": "ZIPPO/瑞士军刀/眼镜›功能眼镜›防蓝光镜",
+      "target_title": "超大框眼镜女大脸显瘦黑框近视眼镜可配度数素颜神器防蓝光眼睛架",
+      "pricing": [
+        59.0,
+        579.0
+      ],
+      "instruction_simple_visible": "我想要一款适合女大学生早八戴的黑框眼镜，价格在100元左右。",
+      "instruction_full_hidden": "帮我找一款适合女大学生早八素颜时戴的超大黑框眼镜，镜片要薄点而且防蓝光、防辐射的，适合300度以内的近视，看起来显脸小的那种，价格一百左右。",
+      "goal_options": [
+        "早八素颜黑框【店主推荐】",
+        "镜框+【微薄】1.56防蓝光防辐射镜片【适合0-300度】"
+      ],
+      "attributes": [
+        "女大学生",
+        "显瘦",
+        "超大框"
+      ],
+      "persona_recent_keywords": [
+        "素颜可戴的超大黑框眼镜",
+        "包含防蓝光防辐射镜片的黑框眼镜",
+        "适合0-300度的大脸显瘦黑框眼镜"
+      ],
+      "persona_size_pref": {},
+      "cust_options_groups": [
+        "颜色分类",
+        "镜片折射率"
+      ]
+    },
+    "models": {
+      "E0_Base": {
+        "mece_category": "01_SUCCESS_TARGET",
+        "status": "success",
+        "steps": 8,
+        "reward_metrics": {
+          "r_loose": 1.0,
+          "r_strict": 1.0,
+          "r_succ": 1.0,
+          "r_finish": 1.0,
+          "r_category": 1.0,
+          "r_attribute": 1.0,
+          "r_option": 1.0,
+          "r_price": 1.0,
+          "r_alpha": 1.0
+        },
+        "actions": [
+          "search[黑框眼镜 防蓝光 防辐射 韩系 复古 黑色 100元]",
+          "click[856410636661]",
+          "click[1.74防蓝光镜片]",
+          "click[< prev]",
+          "click[692385500467]",
+          "click[早八素颜黑框【店主推荐】]",
+          "click[镜框+【微薄】1.56防辐射镜片【适合0-300度】]",
+          "click[buy now]"
+        ],
+        "purchased_asin": "692385500467",
+        "purchased_title": "超大框眼镜女大脸显瘦黑框近视眼镜可配度数素颜神器防蓝光眼睛架",
+        "purchased_options": {
+          "镜片折射率": "镜框+【微薄】1.56防辐射镜片【适合0-300度】",
+          "颜色分类": "早八素颜黑框【店主推荐】"
+        },
+        "first_8_turns": [
+          {
+            "turn": 1,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "我想要一款适合女大学生早八戴的黑框眼镜，价格在100元左右。\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+            "model_raw_response": "Thought: 根据用户需求，目标是购买一款适合女大学生早八戴的黑框眼镜，价格在100元左右。结合用户的兴趣偏好，她偏好“韩系”和“复古”风格，颜色偏向“黑色”和“亚光银”，且关注“防蓝光”、“抗辐射”等功能。因此，首先需要搜索符合这些条件的商品。\n\nAction: search[黑框眼镜 防蓝光 防辐射 韩系 复古 黑色 100元]",
+            "parsed_action": "search[黑框眼镜 防蓝光 防辐射 韩系 复古 黑色 100元]"
+          },
+          {
+            "turn": 2,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 我想要一款适合女大学生早八戴的黑框眼镜，价格在100元左右。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 800139878949 [SEP] 超轻纯钛圆框近视眼镜女可配度数防蓝光抗辐射金丝素颜眼睛框镜架 [SEP] 238.0 to 1596.0 [SEP] 640127588744 [SEP] 超凡脱俗！高度数近视专属日系手工眼镜框架复古纯钛超轻小脸方框 [SEP] 278.0 to 988.0 [SEP] 917018748619 [SEP] 超轻韩系书呆子椭圆框眼镜近视可配度数女款2025新款黑框素颜眼镜 [SEP] 179.0 to 659.0 [SEP] 808606310773 [SEP] 韩系设计师超轻钛架金丝细边眼镜近视女可配有度数高级感大脸显瘦 [SEP] 169.0 to 719.0 [SEP] 670326326335 [SEP] 黑框眼镜女素颜神器大脸显瘦大框方框高级感显脸小复古黑色眼镜框 [SEP] 39.0 to 418.0 [SEP] 732389748473 [SEP] 威古氏黑框防蓝光眼镜女抗辐射护眼平光镜可配度数男款变色近视镜 [SEP] 299.0 to 899.0 [SEP] 781206010020",
+            "model_raw_response": "Thought: 用户需要一款适合女大学生早八戴的黑框眼镜，价格在100元左右。根据用户兴趣偏好，她喜欢“韩系”、“复古”风格，颜色偏好“黑色”和“亚光银”，并且关注“防蓝光”、“抗辐射”等功能。当前页面展示的商品中，商品编号为“856410636661”的商品“书呆子超轻中古老钱风眼镜可配度数复古韩系椭圆眼镜框女眼镜框男”符合“韩系”、“复古”风格，价格区间为209.0到799.0元，虽然价格略高于100元，但接近目标价格，且具有“可配度数”、“防蓝光”等需求特征，是一个比较符合用户需求的选项。因此，点击该商品进行进一步查看。\n\nAction: click[856410636661]",
+            "parsed_action": "click[856410636661]"
+          },
+          {
+            "turn": 3,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 我想要一款适合女大学生早八戴的黑框眼镜，价格在100元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 玳瑁色 [SEP] 闪亮黑 [SEP] 镜片折射率 [SEP] 1.74防蓝光镜片 [SEP] 升级依视路旗下万新1.67防蓝光镜片 [SEP] 1.61防蓝光镜片 [SEP] 升级依视路旗下万新1.56防蓝光镜片 [SEP] 1.56防蓝光镜片 [SEP] 升级依视路旗下万新1.60防蓝光镜片 [SEP] 单买镜框 [SEP] 1.56定制0度防蓝光镜片 [SEP] 1.67防蓝光镜片 [SEP] 升级依视路旗下万新1.74防蓝光镜片 [SEP] 书呆子超轻中古老钱风眼镜可配度数复古韩系椭圆眼镜框女眼镜框男 [SEP] 价格: 209.0 to 799.0 [SEP] 店铺: cocune眼镜店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"玳瑁色\", \"闪亮黑\", \"1.74防蓝光镜片\", \"升级依",
+            "model_raw_response": "Thought: 用户需要一款价格在100元左右的黑框眼镜，但当前商品价格区间为209.0到799.0元，略高于预算。然而，用户偏好“防蓝光”功能，因此需要查看是否有符合预算且具备防蓝光功能的选项。点击“1.74防蓝光镜片”可以查看是否能调整价格或找到更符合预算的选项。\n\nAction: click[1.74防蓝光镜片]",
+            "parsed_action": "click[1.74防蓝光镜片]"
+          },
+          {
+            "turn": 4,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 我想要一款适合女大学生早八戴的黑框眼镜，价格在100元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 玳瑁色 [SEP] 闪亮黑 [SEP] 镜片折射率 [SEP] 1.74防蓝光镜片 [SEP] 升级依视路旗下万新1.67防蓝光镜片 [SEP] 1.61防蓝光镜片 [SEP] 升级依视路旗下万新1.56防蓝光镜片 [SEP] 1.56防蓝光镜片 [SEP] 升级依视路旗下万新1.60防蓝光镜片 [SEP] 单买镜框 [SEP] 1.56定制0度防蓝光镜片 [SEP] 1.67防蓝光镜片 [SEP] 升级依视路旗下万新1.74防蓝光镜片 [SEP] 书呆子超轻中古老钱风眼镜可配度数复古韩系椭圆眼镜框女眼镜框男 [SEP] 价格: 609 [SEP] 店铺: cocune眼镜店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"玳瑁色\", \"闪亮黑\", \"1.74防蓝光镜片\", \"升级依视路旗下万新1.67防",
+            "model_raw_response": "Thought: 当前商品价格为609元，超出用户预算的100元范围。用户偏好“防蓝光”功能，因此需要寻找更符合预算的选项。点击“< prev”返回上一页，查看是否有更符合预算的商品。\n\nAction: click[< prev]",
+            "parsed_action": "click[< prev]"
+          },
+          {
+            "turn": 5,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 我想要一款适合女大学生早八戴的黑框眼镜，价格在100元左右。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 800139878949 [SEP] 超轻纯钛圆框近视眼镜女可配度数防蓝光抗辐射金丝素颜眼睛框镜架 [SEP] 238.0 to 1596.0 [SEP] 640127588744 [SEP] 超凡脱俗！高度数近视专属日系手工眼镜框架复古纯钛超轻小脸方框 [SEP] 278.0 to 988.0 [SEP] 917018748619 [SEP] 超轻韩系书呆子椭圆框眼镜近视可配度数女款2025新款黑框素颜眼镜 [SEP] 179.0 to 659.0 [SEP] 808606310773 [SEP] 韩系设计师超轻钛架金丝细边眼镜近视女可配有度数高级感大脸显瘦 [SEP] 169.0 to 719.0 [SEP] 670326326335 [SEP] 黑框眼镜女素颜神器大脸显瘦大框方框高级感显脸小复古黑色眼镜框 [SEP] 39.0 to 418.0 [SEP] 732389748473 [SEP] 威古氏黑框防蓝光眼镜女抗辐射护眼平光镜可配度数男款变色近视镜 [SEP] 299.0 to 899.0 [SEP] 781206010020",
+            "model_raw_response": "Thought: 用户需要一款价格在100元左右的黑框眼镜，且偏好“防蓝光”、“抗辐射”等功能。当前页面中，商品编号为“692385500467”的商品“超大框眼镜女大脸显瘦黑框近视眼镜可配度数素颜神器防蓝光眼睛架”价格区间为59.0到579.0元，符合预算，并且具备“防蓝光”功能，符合用户需求。因此，点击该商品进行进一步查看。\n\nAction: click[692385500467]",
+            "parsed_action": "click[692385500467]"
+          },
+          {
+            "turn": 6,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 我想要一款适合女大学生早八戴的黑框眼镜，价格在100元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 清冷灰【高品质】 [SEP] 冷茶色【高品质】 [SEP] 透明框【高品质】 [SEP] 复古玳瑁【高品质】 [SEP] 摩卡棕【显白棕色】 [SEP] 早八素颜黑框【店主推荐】 [SEP] 镜片折射率 [SEP] 镜框+【最薄】1.74防辐射镜片【适合0-1300度】 [SEP] 镜框+【微薄】1.56防辐射镜片【适合0-300度】 [SEP] 镜框+【较薄】1.61防辐射镜片【适合0-500度】 [SEP] 镜框+依视路旗下万新1.67多屏防蓝光镜片【适合0-800度】 [SEP] 镜框+依视路旗下万新1.67日常防辐射镜片【适合0-800度】 [SEP] 镜框+依视路旗下万新1.74多屏防蓝光镜片【适合0-1200度】 [SEP] 镜框+依视路旗下万新1.60多屏防蓝光镜片【适合0-500度】 [SEP] 镜框+依视路旗下万新1.56日常防辐射镜片【适合0-300度】 [SEP] 镜框+0度防蓝光镜片 [SEP] 镜框+【超薄】1.67防辐射镜片【适合0-800度】 [SEP] 镜框+依视路旗下万新1.60日常防辐射镜片【适合0-500度】 [SEP] 镜框+依视路旗下万新1.",
+            "model_raw_response": "Thought: 用户需要一款价格在100元左右的黑框眼镜，并且偏好“防蓝光”、“抗辐射”等功能。当前商品价格区间为59.0到579.0元，符合预算。商品名称为“超大框眼镜女大脸显瘦黑框近视眼镜可配度数素颜神器防蓝光眼睛架”，并且有“防蓝光”功能。点击“早八素颜黑框【店主推荐】”可以查看是否符合用户需求。\n\nAction: click[早八素颜黑框【店主推荐】]",
+            "parsed_action": "click[早八素颜黑框【店主推荐】]"
+          },
+          {
+            "turn": 7,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 我想要一款适合女大学生早八戴的黑框眼镜，价格在100元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 清冷灰【高品质】 [SEP] 冷茶色【高品质】 [SEP] 透明框【高品质】 [SEP] 复古玳瑁【高品质】 [SEP] 摩卡棕【显白棕色】 [SEP] 早八素颜黑框【店主推荐】 [SEP] 镜片折射率 [SEP] 镜框+【最薄】1.74防辐射镜片【适合0-1300度】 [SEP] 镜框+【微薄】1.56防辐射镜片【适合0-300度】 [SEP] 镜框+【较薄】1.61防辐射镜片【适合0-500度】 [SEP] 镜框+依视路旗下万新1.67多屏防蓝光镜片【适合0-800度】 [SEP] 镜框+依视路旗下万新1.67日常防辐射镜片【适合0-800度】 [SEP] 镜框+依视路旗下万新1.74多屏防蓝光镜片【适合0-1200度】 [SEP] 镜框+依视路旗下万新1.60多屏防蓝光镜片【适合0-500度】 [SEP] 镜框+依视路旗下万新1.56日常防辐射镜片【适合0-300度】 [SEP] 镜框+0度防蓝光镜片 [SEP] 镜框+【超薄】1.67防辐射镜片【适合0-800度】 [SEP] 镜框+依视路旗下万新1.60日常防辐射镜片【适合0-500度】 [SEP] 镜框+依视路旗下万新1.",
+            "model_raw_response": "Thought: 当前商品价格为559元，略高于用户预算的100元范围，但商品名称为“超大框眼镜女大脸显瘦黑框近视眼镜可配度数素颜神器防蓝光眼睛架”，具备“防蓝光”功能，符合用户需求。考虑到用户偏好“防蓝光”和“黑框”风格，且价格接近预算上限，可以尝试点击“镜框+【微薄】1.56防辐射镜片【适合0-300度】”查看是否有更符合预算的选项。\n\nAction: click[镜框+【微薄】1.56防辐射镜片【适合0-300度】]",
+            "parsed_action": "click[镜框+【微薄】1.56防辐射镜片【适合0-300度】]"
+          },
+          {
+            "turn": 8,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 我想要一款适合女大学生早八戴的黑框眼镜，价格在100元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 清冷灰【高品质】 [SEP] 冷茶色【高品质】 [SEP] 透明框【高品质】 [SEP] 复古玳瑁【高品质】 [SEP] 摩卡棕【显白棕色】 [SEP] 早八素颜黑框【店主推荐】 [SEP] 镜片折射率 [SEP] 镜框+【最薄】1.74防辐射镜片【适合0-1300度】 [SEP] 镜框+【微薄】1.56防辐射镜片【适合0-300度】 [SEP] 镜框+【较薄】1.61防辐射镜片【适合0-500度】 [SEP] 镜框+依视路旗下万新1.67多屏防蓝光镜片【适合0-800度】 [SEP] 镜框+依视路旗下万新1.67日常防辐射镜片【适合0-800度】 [SEP] 镜框+依视路旗下万新1.74多屏防蓝光镜片【适合0-1200度】 [SEP] 镜框+依视路旗下万新1.60多屏防蓝光镜片【适合0-500度】 [SEP] 镜框+依视路旗下万新1.56日常防辐射镜片【适合0-300度】 [SEP] 镜框+0度防蓝光镜片 [SEP] 镜框+【超薄】1.67防辐射镜片【适合0-800度】 [SEP] 镜框+依视路旗下万新1.60日常防辐射镜片【适合0-500度】 [SEP] 镜框+依视路旗下万新1.",
+            "model_raw_response": "Thought: 当前商品价格为79元，符合用户预算的100元范围，并且商品名称为“超大框眼镜女大脸显瘦黑框近视眼镜可配度数素颜神器防蓝光眼睛架”，具备“防蓝光”功能，符合用户需求。此外，用户偏好“黑框”风格，且商品颜色分类中有“早八素颜黑框【店主推荐】”，这进一步符合用户需求。因此，可以点击“buy now”进行购买。\n\nAction: click[buy now]",
+            "parsed_action": "click[buy now]"
+          }
+        ]
+      },
+      "E1_SFT": {
+        "mece_category": "06_B1_TARGET_OPT_RECLICK_LOOP",
+        "status": "context_limit",
+        "steps": 23,
+        "reward_metrics": {
+          "r_loose": 0.0,
+          "r_strict": 0.0,
+          "r_succ": 0.0,
+          "r_finish": 0.0,
+          "r_category": 0.0,
+          "r_attribute": 0.0,
+          "r_option": 0.0,
+          "r_price": 0.0,
+          "r_alpha": 0.0
+        },
+        "actions": [
+          "search[黑框眼镜 防蓝光 防辐射 0-300度 女大学生 100元]",
+          "click[692385500467]",
+          "click[镜框+【微薄】1.56防辐射镜片【适合0-300度】]",
+          "click[镜框+【微薄】1.56防辐射镜片【适合0-300度】]",
+          "click[镜框+【微薄】1.56防辐射镜片【适合0-300度】]",
+          "click[镜框+【微薄】1.56防辐射镜片【适合0-300度】]",
+          "click[镜框+【微薄】1.56防辐射镜片【适合0-300度】]",
+          "click[镜框+【微薄】1.56防辐射镜片【适合0-300度】]",
+          "click[镜框+【微薄】1.56防辐射镜片【适合0-300度】]",
+          "click[镜框+【微薄】1.56防辐射镜片【适合0-300度】]",
+          "click[镜框+【微薄】1.56防辐射镜片【适合0-300度】]",
+          "click[镜框+【微薄】1.56防辐射镜片【适合0-300度】]",
+          "click[镜框+【微薄】1.56防辐射镜片【适合0-300度】]",
+          "click[镜框+【微薄】1.56防辐射镜片【适合0-300度】]",
+          "click[镜框+【微薄】1.56防辐射镜片【适合0-300度】]",
+          "click[镜框+【微薄】1.56防辐射镜片【适合0-300度】]",
+          "click[镜框+【微薄】1.56防辐射镜片【适合0-300度】]",
+          "click[镜框+【微薄】1.56防辐射镜片【适合0-300度】]",
+          "click[镜框+【微薄】1.56防辐射镜片【适合0-300度】]",
+          "click[镜框+【微薄】1.56防辐射镜片【适合0-300度】]",
+          "click[镜框+【微薄】1.56防辐射镜片【适合0-300度】]",
+          "click[镜框+【微薄】1.56防辐射镜片【适合0-300度】]",
+          "click[镜框+【微薄】1.56防辐射镜片【适合0-300度】]"
+        ],
+        "purchased_asin": null,
+        "purchased_title": "",
+        "purchased_options": {},
+        "first_8_turns": [
+          {
+            "turn": 1,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "我想要一款适合女大学生早八戴的黑框眼镜，价格在100元左右。\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+            "model_raw_response": "Thought: 根据用户需求，我需要搜索符合“黑框眼镜”、“防蓝光”、“防辐射”、“适合0-300度”、“适合女大学生”、“价格100元”等关键词的商品，以找到最符合用户需求的眼镜。\nAction: search[黑框眼镜 防蓝光 防辐射 0-300度 女大学生 100元]",
+            "parsed_action": "search[黑框眼镜 防蓝光 防辐射 0-300度 女大学生 100元]"
+          },
+          {
+            "turn": 2,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 我想要一款适合女大学生早八戴的黑框眼镜，价格在100元左右。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 692385500467 [SEP] 超大框眼镜女大脸显瘦黑框近视眼镜可配度数素颜神器防蓝光眼睛架 [SEP] 59.0 to 579.0 [SEP] 612152850635 [SEP] 配眼镜网上配眼镜变色近视眼镜框女黑色粗框学生素颜神器大脸显瘦 [SEP] 58.0 to 468.0 [SEP] 697104756995 [SEP] 黑框眼镜女素颜神器网红防蓝光辐射眼镜配近视粗框平光镜大框显瘦 [SEP] 38.0 to 539.0 [SEP] 832962766985 [SEP] 素颜黑框眼镜近视女度数可配早八神器圆框大圆脸显脸小眼睛框镜架 [SEP] 26.0 to 466.0 [SEP] 839337358249 [SEP] 透明渐变灰蓝大框眼镜近视男可配度数专业防蓝光平光镜眼睛框架女 [SEP] 59.0 to 609.0 [SEP] 711100802319 [SEP] GM黑框素颜神器眼镜女专业可配近视度数眼睛架大脸大框显瘦平光镜 [SEP] 28.0 to 493.0 [SEP] 844377284297 [SEP] ",
+            "model_raw_response": "Thought: 根据用户需求，商品“超大框眼镜女大脸显瘦黑框近视眼镜可配度数素颜神器防蓝光眼睛架”最符合“黑框眼镜”、“防蓝光”、“适合女大学生”、“价格100元”等关键词，因此选择该商品。\nAction: click[692385500467]",
+            "parsed_action": "click[692385500467]"
+          },
+          {
+            "turn": 3,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 我想要一款适合女大学生早八戴的黑框眼镜，价格在100元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 清冷灰【高品质】 [SEP] 冷茶色【高品质】 [SEP] 透明框【高品质】 [SEP] 复古玳瑁【高品质】 [SEP] 摩卡棕【显白棕色】 [SEP] 早八素颜黑框【店主推荐】 [SEP] 镜片折射率 [SEP] 镜框+【最薄】1.74防辐射镜片【适合0-1300度】 [SEP] 镜框+【微薄】1.56防辐射镜片【适合0-300度】 [SEP] 镜框+【较薄】1.61防辐射镜片【适合0-500度】 [SEP] 镜框+依视路旗下万新1.67多屏防蓝光镜片【适合0-800度】 [SEP] 镜框+依视路旗下万新1.67日常防辐射镜片【适合0-800度】 [SEP] 镜框+依视路旗下万新1.74多屏防蓝光镜片【适合0-1200度】 [SEP] 镜框+依视路旗下万新1.60多屏防蓝光镜片【适合0-500度】 [SEP] 镜框+依视路旗下万新1.56日常防辐射镜片【适合0-300度】 [SEP] 镜框+0度防蓝光镜片 [SEP] 镜框+【超薄】1.67防辐射镜片【适合0-800度】 [SEP] 镜框+依视路旗下万新1.60日常防辐射镜片【适合0-500度】 [SEP] 镜框+依视路旗下万新1.",
+            "model_raw_response": "Thought: 用户需要“适合0-300度”且“防蓝光”、“防辐射”的镜片，因此选择“镜框+【微薄】1.56防辐射镜片【适合0-300度】”以满足这些需求。\nAction: click[镜框+【微薄】1.56防辐射镜片【适合0-300度】]",
+            "parsed_action": "click[镜框+【微薄】1.56防辐射镜片【适合0-300度】]"
+          },
+          {
+            "turn": 4,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 我想要一款适合女大学生早八戴的黑框眼镜，价格在100元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 清冷灰【高品质】 [SEP] 冷茶色【高品质】 [SEP] 透明框【高品质】 [SEP] 复古玳瑁【高品质】 [SEP] 摩卡棕【显白棕色】 [SEP] 早八素颜黑框【店主推荐】 [SEP] 镜片折射率 [SEP] 镜框+【最薄】1.74防辐射镜片【适合0-1300度】 [SEP] 镜框+【微薄】1.56防辐射镜片【适合0-300度】 [SEP] 镜框+【较薄】1.61防辐射镜片【适合0-500度】 [SEP] 镜框+依视路旗下万新1.67多屏防蓝光镜片【适合0-800度】 [SEP] 镜框+依视路旗下万新1.67日常防辐射镜片【适合0-800度】 [SEP] 镜框+依视路旗下万新1.74多屏防蓝光镜片【适合0-1200度】 [SEP] 镜框+依视路旗下万新1.60多屏防蓝光镜片【适合0-500度】 [SEP] 镜框+依视路旗下万新1.56日常防辐射镜片【适合0-300度】 [SEP] 镜框+0度防蓝光镜片 [SEP] 镜框+【超薄】1.67防辐射镜片【适合0-800度】 [SEP] 镜框+依视路旗下万新1.60日常防辐射镜片【适合0-500度】 [SEP] 镜框+依视路旗下万新1.",
+            "model_raw_response": "Thought: 用户需要“适合0-300度”且“防蓝光”、“防辐射”的镜片，因此选择“镜框+【微薄】1.56防辐射镜片【适合0-300度】”以满足这些需求。\nAction: click[镜框+【微薄】1.56防辐射镜片【适合0-300度】]",
+            "parsed_action": "click[镜框+【微薄】1.56防辐射镜片【适合0-300度】]"
+          },
+          {
+            "turn": 5,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 我想要一款适合女大学生早八戴的黑框眼镜，价格在100元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 清冷灰【高品质】 [SEP] 冷茶色【高品质】 [SEP] 透明框【高品质】 [SEP] 复古玳瑁【高品质】 [SEP] 摩卡棕【显白棕色】 [SEP] 早八素颜黑框【店主推荐】 [SEP] 镜片折射率 [SEP] 镜框+【最薄】1.74防辐射镜片【适合0-1300度】 [SEP] 镜框+【微薄】1.56防辐射镜片【适合0-300度】 [SEP] 镜框+【较薄】1.61防辐射镜片【适合0-500度】 [SEP] 镜框+依视路旗下万新1.67多屏防蓝光镜片【适合0-800度】 [SEP] 镜框+依视路旗下万新1.67日常防辐射镜片【适合0-800度】 [SEP] 镜框+依视路旗下万新1.74多屏防蓝光镜片【适合0-1200度】 [SEP] 镜框+依视路旗下万新1.60多屏防蓝光镜片【适合0-500度】 [SEP] 镜框+依视路旗下万新1.56日常防辐射镜片【适合0-300度】 [SEP] 镜框+0度防蓝光镜片 [SEP] 镜框+【超薄】1.67防辐射镜片【适合0-800度】 [SEP] 镜框+依视路旗下万新1.60日常防辐射镜片【适合0-500度】 [SEP] 镜框+依视路旗下万新1.",
+            "model_raw_response": "Thought: 用户需要“适合0-300度”且“防蓝光”、“防辐射”的镜片，因此选择“镜框+【微薄】1.56防辐射镜片【适合0-300度】”以满足这些需求。\nAction: click[镜框+【微薄】1.56防辐射镜片【适合0-300度】]",
+            "parsed_action": "click[镜框+【微薄】1.56防辐射镜片【适合0-300度】]"
+          },
+          {
+            "turn": 6,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 我想要一款适合女大学生早八戴的黑框眼镜，价格在100元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 清冷灰【高品质】 [SEP] 冷茶色【高品质】 [SEP] 透明框【高品质】 [SEP] 复古玳瑁【高品质】 [SEP] 摩卡棕【显白棕色】 [SEP] 早八素颜黑框【店主推荐】 [SEP] 镜片折射率 [SEP] 镜框+【最薄】1.74防辐射镜片【适合0-1300度】 [SEP] 镜框+【微薄】1.56防辐射镜片【适合0-300度】 [SEP] 镜框+【较薄】1.61防辐射镜片【适合0-500度】 [SEP] 镜框+依视路旗下万新1.67多屏防蓝光镜片【适合0-800度】 [SEP] 镜框+依视路旗下万新1.67日常防辐射镜片【适合0-800度】 [SEP] 镜框+依视路旗下万新1.74多屏防蓝光镜片【适合0-1200度】 [SEP] 镜框+依视路旗下万新1.60多屏防蓝光镜片【适合0-500度】 [SEP] 镜框+依视路旗下万新1.56日常防辐射镜片【适合0-300度】 [SEP] 镜框+0度防蓝光镜片 [SEP] 镜框+【超薄】1.67防辐射镜片【适合0-800度】 [SEP] 镜框+依视路旗下万新1.60日常防辐射镜片【适合0-500度】 [SEP] 镜框+依视路旗下万新1.",
+            "model_raw_response": "Thought: 用户需要“适合0-300度”且“防蓝光”、“防辐射”的镜片，因此选择“镜框+【微薄】1.56防辐射镜片【适合0-300度】”以满足这些需求。\nAction: click[镜框+【微薄】1.56防辐射镜片【适合0-300度】]",
+            "parsed_action": "click[镜框+【微薄】1.56防辐射镜片【适合0-300度】]"
+          },
+          {
+            "turn": 7,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 我想要一款适合女大学生早八戴的黑框眼镜，价格在100元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 清冷灰【高品质】 [SEP] 冷茶色【高品质】 [SEP] 透明框【高品质】 [SEP] 复古玳瑁【高品质】 [SEP] 摩卡棕【显白棕色】 [SEP] 早八素颜黑框【店主推荐】 [SEP] 镜片折射率 [SEP] 镜框+【最薄】1.74防辐射镜片【适合0-1300度】 [SEP] 镜框+【微薄】1.56防辐射镜片【适合0-300度】 [SEP] 镜框+【较薄】1.61防辐射镜片【适合0-500度】 [SEP] 镜框+依视路旗下万新1.67多屏防蓝光镜片【适合0-800度】 [SEP] 镜框+依视路旗下万新1.67日常防辐射镜片【适合0-800度】 [SEP] 镜框+依视路旗下万新1.74多屏防蓝光镜片【适合0-1200度】 [SEP] 镜框+依视路旗下万新1.60多屏防蓝光镜片【适合0-500度】 [SEP] 镜框+依视路旗下万新1.56日常防辐射镜片【适合0-300度】 [SEP] 镜框+0度防蓝光镜片 [SEP] 镜框+【超薄】1.67防辐射镜片【适合0-800度】 [SEP] 镜框+依视路旗下万新1.60日常防辐射镜片【适合0-500度】 [SEP] 镜框+依视路旗下万新1.",
+            "model_raw_response": "Thought: 用户需要“适合0-300度”且“防蓝光”、“防辐射”的镜片，因此选择“镜框+【微薄】1.56防辐射镜片【适合0-300度】”以满足这些需求。\nAction: click[镜框+【微薄】1.56防辐射镜片【适合0-300度】]",
+            "parsed_action": "click[镜框+【微薄】1.56防辐射镜片【适合0-300度】]"
+          },
+          {
+            "turn": 8,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 我想要一款适合女大学生早八戴的黑框眼镜，价格在100元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 清冷灰【高品质】 [SEP] 冷茶色【高品质】 [SEP] 透明框【高品质】 [SEP] 复古玳瑁【高品质】 [SEP] 摩卡棕【显白棕色】 [SEP] 早八素颜黑框【店主推荐】 [SEP] 镜片折射率 [SEP] 镜框+【最薄】1.74防辐射镜片【适合0-1300度】 [SEP] 镜框+【微薄】1.56防辐射镜片【适合0-300度】 [SEP] 镜框+【较薄】1.61防辐射镜片【适合0-500度】 [SEP] 镜框+依视路旗下万新1.67多屏防蓝光镜片【适合0-800度】 [SEP] 镜框+依视路旗下万新1.67日常防辐射镜片【适合0-800度】 [SEP] 镜框+依视路旗下万新1.74多屏防蓝光镜片【适合0-1200度】 [SEP] 镜框+依视路旗下万新1.60多屏防蓝光镜片【适合0-500度】 [SEP] 镜框+依视路旗下万新1.56日常防辐射镜片【适合0-300度】 [SEP] 镜框+0度防蓝光镜片 [SEP] 镜框+【超薄】1.67防辐射镜片【适合0-800度】 [SEP] 镜框+依视路旗下万新1.60日常防辐射镜片【适合0-500度】 [SEP] 镜框+依视路旗下万新1.",
+            "model_raw_response": "Thought: 用户需要“适合0-300度”且“防蓝光”、“防辐射”的镜片，因此选择“镜框+【微薄】1.56防辐射镜片【适合0-300度】”以满足这些需求。\nAction: click[镜框+【微薄】1.56防辐射镜片【适合0-300度】]",
+            "parsed_action": "click[镜框+【微薄】1.56防辐射镜片【适合0-300度】]"
+          }
+        ]
+      },
+      "E3_SFTinit_GRPO": {
+        "mece_category": "04_B1_BOUGHT_TARGET_MISSING_OPT_GROUP",
+        "status": "terminal_unsuccessful",
+        "steps": 4,
+        "reward_metrics": {
+          "r_loose": 0.8333333333333334,
+          "r_strict": 0.5,
+          "r_succ": 0.0,
+          "r_finish": 1.0,
+          "r_category": 1.0,
+          "r_attribute": 1.0,
+          "r_option": 0.5,
+          "r_price": 1.0,
+          "r_alpha": 0.5
+        },
+        "actions": [
+          "search[黑框眼镜 防蓝光 防辐射 适合0-300度 女大学生 100元]",
+          "click[692385500467]",
+          "click[镜框+【微薄】1.56防辐射镜片【适合0-300度】]",
+          "click[buy now]"
+        ],
+        "purchased_asin": "692385500467",
+        "purchased_title": "超大框眼镜女大脸显瘦黑框近视眼镜可配度数素颜神器防蓝光眼睛架",
+        "purchased_options": {
+          "镜片折射率": "镜框+【微薄】1.56防辐射镜片【适合0-300度】"
+        },
+        "first_8_turns": [
+          {
+            "turn": 1,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "我想要一款适合女大学生早八戴的黑框眼镜，价格在100元左右。\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+            "model_raw_response": "Thought: 根据用户需求，我需要搜索符合“黑框眼镜”、“防蓝光”、“防辐射”、“适合0-300度”、“适合女大学生”、“价格100元左右”的商品，以找到最符合用户要求的眼镜。\nAction: search[黑框眼镜 防蓝光 防辐射 适合0-300度 女大学生 100元]",
+            "parsed_action": "search[黑框眼镜 防蓝光 防辐射 适合0-300度 女大学生 100元]"
+          },
+          {
+            "turn": 2,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 我想要一款适合女大学生早八戴的黑框眼镜，价格在100元左右。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 692385500467 [SEP] 超大框眼镜女大脸显瘦黑框近视眼镜可配度数素颜神器防蓝光眼睛架 [SEP] 59.0 to 579.0 [SEP] 697104756995 [SEP] 黑框眼镜女素颜神器网红防蓝光辐射眼镜配近视粗框平光镜大框显瘦 [SEP] 38.0 to 539.0 [SEP] 839337358249 [SEP] 透明渐变灰蓝大框眼镜近视男可配度数专业防蓝光平光镜眼睛框架女 [SEP] 59.0 to 609.0 [SEP] 832962766985 [SEP] 素颜黑框眼镜近视女度数可配早八神器圆框大圆脸显脸小眼睛框镜架 [SEP] 26.0 to 466.0 [SEP] 844377284297 [SEP] 文艺原木方框眼镜近视女可配度数素颜神器大框显脸小眼睛镜架TR90 [SEP] 79.0 to 629.0 [SEP] 847128312263 [SEP] 显白橄榄绿超轻钛架眼镜近视女可配有度数素颜显脸小大框眼睛镜架 [SEP] 129.0 to 679.0 [SEP] 935929265738 [SEP",
+            "model_raw_response": "Thought: 用户需要一款适合女大学生早八戴的黑框眼镜，价格在100元左右，并且希望具备防蓝光、防辐射、适合0-300度等特性。从当前商品列表中，商品 **692385500467** 是“超大框眼镜女大脸显瘦黑框近视眼镜可配度数素颜神器防蓝光眼睛架”，价格范围为 59.0-579.0，最符合用户需求。我将点击该商品以查看详细信息。\nAction: click[692385500467]",
+            "parsed_action": "click[692385500467]"
+          },
+          {
+            "turn": 3,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 我想要一款适合女大学生早八戴的黑框眼镜，价格在100元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 清冷灰【高品质】 [SEP] 冷茶色【高品质】 [SEP] 透明框【高品质】 [SEP] 复古玳瑁【高品质】 [SEP] 摩卡棕【显白棕色】 [SEP] 早八素颜黑框【店主推荐】 [SEP] 镜片折射率 [SEP] 镜框+【最薄】1.74防辐射镜片【适合0-1300度】 [SEP] 镜框+【微薄】1.56防辐射镜片【适合0-300度】 [SEP] 镜框+【较薄】1.61防辐射镜片【适合0-500度】 [SEP] 镜框+依视路旗下万新1.67多屏防蓝光镜片【适合0-800度】 [SEP] 镜框+依视路旗下万新1.67日常防辐射镜片【适合0-800度】 [SEP] 镜框+依视路旗下万新1.74多屏防蓝光镜片【适合0-1200度】 [SEP] 镜框+依视路旗下万新1.60多屏防蓝光镜片【适合0-500度】 [SEP] 镜框+依视路旗下万新1.56日常防辐射镜片【适合0-300度】 [SEP] 镜框+0度防蓝光镜片 [SEP] 镜框+【超薄】1.67防辐射镜片【适合0-800度】 [SEP] 镜框+依视路旗下万新1.60日常防辐射镜片【适合0-500度】 [SEP] 镜框+依视路旗下万新1.",
+            "model_raw_response": "Thought: 该商品“超大框眼镜女大脸显瘦黑框近视眼镜可配度数素颜神器防蓝光眼睛架”符合用户需求，且价格在100元左右。我需要选择适合0-300度的镜片，因此点击“镜框+【微薄】1.56防辐射镜片【适合0-300度】”。\nAction: click[镜框+【微薄】1.56防辐射镜片【适合0-300度】]",
+            "parsed_action": "click[镜框+【微薄】1.56防辐射镜片【适合0-300度】]"
+          },
+          {
+            "turn": 4,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 我想要一款适合女大学生早八戴的黑框眼镜，价格在100元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 清冷灰【高品质】 [SEP] 冷茶色【高品质】 [SEP] 透明框【高品质】 [SEP] 复古玳瑁【高品质】 [SEP] 摩卡棕【显白棕色】 [SEP] 早八素颜黑框【店主推荐】 [SEP] 镜片折射率 [SEP] 镜框+【最薄】1.74防辐射镜片【适合0-1300度】 [SEP] 镜框+【微薄】1.56防辐射镜片【适合0-300度】 [SEP] 镜框+【较薄】1.61防辐射镜片【适合0-500度】 [SEP] 镜框+依视路旗下万新1.67多屏防蓝光镜片【适合0-800度】 [SEP] 镜框+依视路旗下万新1.67日常防辐射镜片【适合0-800度】 [SEP] 镜框+依视路旗下万新1.74多屏防蓝光镜片【适合0-1200度】 [SEP] 镜框+依视路旗下万新1.60多屏防蓝光镜片【适合0-500度】 [SEP] 镜框+依视路旗下万新1.56日常防辐射镜片【适合0-300度】 [SEP] 镜框+0度防蓝光镜片 [SEP] 镜框+【超薄】1.67防辐射镜片【适合0-800度】 [SEP] 镜框+依视路旗下万新1.60日常防辐射镜片【适合0-500度】 [SEP] 镜框+依视路旗下万新1.",
+            "model_raw_response": "Thought: 该商品“超大框眼镜女大脸显瘦黑框近视眼镜可配度数素颜神器防蓝光眼睛架”已选择适合0-300度的镜片，价格为79元，符合用户需求。现在可以点击“购买”。\nAction: click[buy now]",
+            "parsed_action": "click[buy now]"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "case_id": "C05",
+    "archetype": "B2_Target_Exposed_Rank2to4_SingleClick_NoBacktrack",
+    "rationale": "Target appeared at Rank 2-4 on Page 1, but search cards only show [ASIN, Title, Price]. SFT clicked a plausible Rank-1 distractor (Rcat=1, Rprice=1), never checked subpages or clicked < prev, and bought immediately.",
+    "task_id": "941479509510",
+    "ground_truth": {
+      "manifest_index": 313,
+      "domain": "运动户外交通",
+      "category": "运动/瑜伽/健身/球迷用品›羽毛球›羽毛球包",
+      "target_title": "YONEX尤尼克斯羽毛球包官方正品网球手提包 BA326 BA339 BA02531",
+      "pricing": [
+        368.0,
+        880.0
+      ],
+      "instruction_simple_visible": "求推荐一款颜色偏暗蓝色系的运动手提包，预算在390元以内。",
+      "instruction_full_hidden": "想买官方认证的正品尤尼克斯运动手提包，羽网双用，要暗蓝色系的，预算三百九十元内的。",
+      "goal_options": [
+        "BA52511CR暗蓝色"
+      ],
+      "attributes": [
+        "官方认证",
+        "正品",
+        "尤尼克斯"
+      ],
+      "persona_recent_keywords": [
+        "羽网双用运动手提包"
+      ],
+      "persona_size_pref": {},
+      "cust_options_groups": [
+        "颜色分类"
+      ]
+    },
+    "models": {
+      "E0_Base": {
+        "mece_category": "14_B2_SINGLE_CLICK_PLAUSIBLE_DISTRACTOR_NO_BACKTRACK",
+        "status": "terminal_unsuccessful",
+        "steps": 4,
+        "reward_metrics": {
+          "r_loose": 0.8,
+          "r_strict": 0.6666666666666666,
+          "r_succ": 0.0,
+          "r_finish": 1.0,
+          "r_category": 1.0,
+          "r_attribute": 0.6666666666666666,
+          "r_option": 1.0,
+          "r_price": 1.0,
+          "r_alpha": 0.6666666666666666
+        },
+        "actions": [
+          "search[暗蓝色 运动手提包 预算390元]",
+          "click[878384203409]",
+          "click[ba52511scr暗蓝色]",
+          "click[buy now]"
+        ],
+        "purchased_asin": "878384203409",
+        "purchased_title": "正品YONEX尤尼克斯羽毛球包单肩斜挎包网球拍包yy运动手提包52511",
+        "purchased_options": {
+          "颜色分类": "ba52511scr暗蓝色"
+        },
+        "first_8_turns": [
+          {
+            "turn": 1,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "求推荐一款颜色偏暗蓝色系的运动手提包，预算在390元以内。\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+            "model_raw_response": "Thought: 用户希望购买一款颜色偏暗蓝色系的运动手提包，预算在390元以内。由于搜索功能可用，我应该使用搜索操作来查找符合需求的商品。根据用户兴趣偏好中的“商品属性偏好”，颜色应为“暗蓝色”，并且预算限制在390元以内。因此，我将使用“search”操作，结合颜色和预算关键词进行搜索。\nAction: search[暗蓝色 运动手提包 预算390元]",
+            "parsed_action": "search[暗蓝色 运动手提包 预算390元]"
+          },
+          {
+            "turn": 2,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 求推荐一款颜色偏暗蓝色系的运动手提包，预算在390元以内。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 920103125754 [SEP] 初末【铃兰蝶】明制提花暗纹刺绣对襟破肩包肩比甲春秋汉服汉元素 [SEP] 289.0 [SEP] 878384203409 [SEP] 正品YONEX尤尼克斯羽毛球包单肩斜挎包网球拍包yy运动手提包52511 [SEP] 290.0 to 380.0 [SEP] 881587512253 [SEP] 预定 铁创模型 1/100 TC-004 STAR ABYSS 星渊 机甲 拼装模型 [SEP] 50.0 to 700.0 [SEP] 904887167322 [SEP] 预定 PB 万代模型 30MM EXM-E7sv 斯匹纳提娅 神圣女武神型 [SEP] 30.0 to 500.0 [SEP] 942135188825 [SEP] 预定定金 万代 ROBOT魂 亚西玛 亚希玛 南瓜饼 ANIME Z高达 [SEP] 135.0 to 999.0 [SEP] 941479509510 [SEP] YONEX尤尼克斯羽毛球包官方正品网球手提包 BA326 BA339 BA02531 [SEP] 368.",
+            "model_raw_response": "Thought: 用户需要一款颜色偏暗蓝色系的运动手提包，预算在390元以内。从当前搜索结果来看，商品信息中包含多个选项，但需要筛选出符合用户需求的商品。根据用户的兴趣偏好，YONEX是一个高偏好品牌，且商品价格在预算范围内。因此，我将点击“878384203409”这个商品，因为它符合品牌偏好和价格区间。\nAction: click[878384203409]",
+            "parsed_action": "click[878384203409]"
+          },
+          {
+            "turn": 3,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 求推荐一款颜色偏暗蓝色系的运动手提包，预算在390元以内。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] ba52511scr粉红 [SEP] ba52511scr黑色 [SEP] ba52511cr粉红 [SEP] ba52511scr白色 [SEP] ba52511cr白色 [SEP] ba52511scr暗蓝色 [SEP] ba52511cr暗蓝色 [SEP] 正品YONEX尤尼克斯羽毛球包单肩斜挎包网球拍包yy运动手提包52511 [SEP] 价格: 290.0 to 380.0 [SEP] 店铺: 博乐道运动专营店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"ba52511scr粉红\", \"ba52511scr黑色\", \"ba52511cr粉红\", \"ba52511scr白色\", \"ba52511cr白色\", \"ba52511scr暗蓝色\", \"ba52511cr暗蓝色\"]",
+            "model_raw_response": "Thought: 用户希望购买一款颜色偏暗蓝色系的运动手提包，预算在390元以内。当前页面显示的是YONEX品牌的羽毛球包，价格区间为290.0到380.0元，符合预算要求。在颜色分类中，有“ba52511scr暗蓝色”和“ba52511cr暗蓝色”两种暗蓝色选项。因此，我将点击“ba52511scr暗蓝色”以选择符合用户颜色偏好的规格。\nAction: click[ba52511scr暗蓝色]",
+            "parsed_action": "click[ba52511scr暗蓝色]"
+          },
+          {
+            "turn": 4,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 求推荐一款颜色偏暗蓝色系的运动手提包，预算在390元以内。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] ba52511scr粉红 [SEP] ba52511scr黑色 [SEP] ba52511cr粉红 [SEP] ba52511scr白色 [SEP] ba52511cr白色 [SEP] ba52511scr暗蓝色 [SEP] ba52511cr暗蓝色 [SEP] 正品YONEX尤尼克斯羽毛球包单肩斜挎包网球拍包yy运动手提包52511 [SEP] 价格: 290 [SEP] 店铺: 博乐道运动专营店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"ba52511scr粉红\", \"ba52511scr黑色\", \"ba52511cr粉红\", \"ba52511scr白色\", \"ba52511cr白色\", \"ba52511scr暗蓝色\", \"ba52511cr暗蓝色\"]",
+            "model_raw_response": "Thought: 用户希望购买一款颜色偏暗蓝色系的运动手提包，预算在390元以内。当前页面显示的是YONEX品牌的羽毛球包，价格为290元，符合预算要求。在颜色分类中，已经选择了“ba52511scr暗蓝色”作为颜色选项。现在需要确认是否满足用户的所有需求，包括品牌偏好、颜色偏好和预算限制。由于商品符合所有条件，下一步应直接点击“Buy Now”进行购买。\nAction: click[buy now]",
+            "parsed_action": "click[buy now]"
+          }
+        ]
+      },
+      "E1_SFT": {
+        "mece_category": "14_B2_SINGLE_CLICK_PLAUSIBLE_DISTRACTOR_NO_BACKTRACK",
+        "status": "terminal_unsuccessful",
+        "steps": 4,
+        "reward_metrics": {
+          "r_loose": 0.8,
+          "r_strict": 0.6666666666666666,
+          "r_succ": 0.0,
+          "r_finish": 1.0,
+          "r_category": 1.0,
+          "r_attribute": 0.6666666666666666,
+          "r_option": 1.0,
+          "r_price": 1.0,
+          "r_alpha": 0.6666666666666666
+        },
+        "actions": [
+          "search[暗蓝色 运动手提包 390元以内]",
+          "click[878384203409]",
+          "click[ba52511scr暗蓝色]",
+          "click[buy now]"
+        ],
+        "purchased_asin": "878384203409",
+        "purchased_title": "正品YONEX尤尼克斯羽毛球包单肩斜挎包网球拍包yy运动手提包52511",
+        "purchased_options": {
+          "颜色分类": "ba52511scr暗蓝色"
+        },
+        "first_8_turns": [
+          {
+            "turn": 1,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "求推荐一款颜色偏暗蓝色系的运动手提包，预算在390元以内。\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+            "model_raw_response": "Thought: 用户希望购买一款颜色偏暗蓝色系的运动手提包，预算在390元以内。当前页面没有可用的按钮，但搜索功能可用，因此我将使用搜索功能来查找符合条件的商品。\nAction: search[暗蓝色 运动手提包 390元以内]",
+            "parsed_action": "search[暗蓝色 运动手提包 390元以内]"
+          },
+          {
+            "turn": 2,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 求推荐一款颜色偏暗蓝色系的运动手提包，预算在390元以内。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 878384203409 [SEP] 正品YONEX尤尼克斯羽毛球包单肩斜挎包网球拍包yy运动手提包52511 [SEP] 290.0 to 380.0 [SEP] 663293095777 [SEP] 真丝提花布料汉服内里布内衬睡衣面料17姆114门幅 八宝福禄呈祥 [SEP] 11.0 [SEP] 758382857276 [SEP] 包中包内胆包小号缎面便携抽绳布袋中袋化妆品口红方形撞色收纳袋 [SEP] 14.0 to 29.0 [SEP] 941479509510 [SEP] YONEX尤尼克斯羽毛球包官方正品网球手提包 BA326 BA339 BA02531 [SEP] 368.0 to 880.0 [SEP] 901790741769 [SEP] 【香港包邮】动感单车家用锻炼自行车健身器材减肥运动室内静音健 [SEP] 780.0 to 1287.0 [SEP] 886935913617 [SEP] 舒华R4动感单车家用锻炼自行车健身器材减肥运动室内超静音健身房 [SEP] 1138.0 to 1858.0 [SEP] 920",
+            "model_raw_response": "Thought: 在搜索结果中，我注意到商品“878384203409”是YONEX品牌的羽毛球包，这与用户对YONEX品牌的偏好一致。该商品的价格在290元到380元之间，符合预算要求，且可能与运动手提包需求相关。因此，我将点击该商品进行进一步查看。\nAction: click[878384203409]",
+            "parsed_action": "click[878384203409]"
+          },
+          {
+            "turn": 3,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 求推荐一款颜色偏暗蓝色系的运动手提包，预算在390元以内。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] ba52511scr粉红 [SEP] ba52511scr黑色 [SEP] ba52511cr粉红 [SEP] ba52511scr白色 [SEP] ba52511cr白色 [SEP] ba52511scr暗蓝色 [SEP] ba52511cr暗蓝色 [SEP] 正品YONEX尤尼克斯羽毛球包单肩斜挎包网球拍包yy运动手提包52511 [SEP] 价格: 290.0 to 380.0 [SEP] 店铺: 博乐道运动专营店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"ba52511scr粉红\", \"ba52511scr黑色\", \"ba52511cr粉红\", \"ba52511scr白色\", \"ba52511cr白色\", \"ba52511scr暗蓝色\", \"ba52511cr暗蓝色\"]",
+            "model_raw_response": "Thought: 用户希望购买一款颜色偏暗蓝色系的运动手提包，而当前商品提供了“ba52511scr暗蓝色”选项，符合颜色偏好。因此，我将点击该选项选择暗蓝色规格。\nAction: click[ba52511scr暗蓝色]",
+            "parsed_action": "click[ba52511scr暗蓝色]"
+          },
+          {
+            "turn": 4,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 求推荐一款颜色偏暗蓝色系的运动手提包，预算在390元以内。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] ba52511scr粉红 [SEP] ba52511scr黑色 [SEP] ba52511cr粉红 [SEP] ba52511scr白色 [SEP] ba52511cr白色 [SEP] ba52511scr暗蓝色 [SEP] ba52511cr暗蓝色 [SEP] 正品YONEX尤尼克斯羽毛球包单肩斜挎包网球拍包yy运动手提包52511 [SEP] 价格: 290 [SEP] 店铺: 博乐道运动专营店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"ba52511scr粉红\", \"ba52511scr黑色\", \"ba52511cr粉红\", \"ba52511scr白色\", \"ba52511cr白色\", \"ba52511scr暗蓝色\", \"ba52511cr暗蓝色\"]",
+            "model_raw_response": "Thought: 用户已经选择了暗蓝色规格，且商品价格在预算范围内。现在可以点击“Buy Now”进行购买。\nAction: click[buy now]",
+            "parsed_action": "click[buy now]"
+          }
+        ]
+      },
+      "E3_SFTinit_GRPO": {
+        "mece_category": "14_B2_SINGLE_CLICK_PLAUSIBLE_DISTRACTOR_NO_BACKTRACK",
+        "status": "terminal_unsuccessful",
+        "steps": 4,
+        "reward_metrics": {
+          "r_loose": 0.8,
+          "r_strict": 0.6666666666666666,
+          "r_succ": 0.0,
+          "r_finish": 1.0,
+          "r_category": 1.0,
+          "r_attribute": 0.6666666666666666,
+          "r_option": 1.0,
+          "r_price": 1.0,
+          "r_alpha": 0.6666666666666666
+        },
+        "actions": [
+          "search[暗蓝色 运动手提包 390元以内]",
+          "click[878384203409]",
+          "click[ba52511scr暗蓝色]",
+          "click[buy now]"
+        ],
+        "purchased_asin": "878384203409",
+        "purchased_title": "正品YONEX尤尼克斯羽毛球包单肩斜挎包网球拍包yy运动手提包52511",
+        "purchased_options": {
+          "颜色分类": "ba52511scr暗蓝色"
+        },
+        "first_8_turns": [
+          {
+            "turn": 1,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "求推荐一款颜色偏暗蓝色系的运动手提包，预算在390元以内。\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+            "model_raw_response": "Thought: 用户希望购买一款颜色偏暗蓝色系的运动手提包，预算在390元以内。当前页面没有可用的按钮，但搜索功能可用，因此我将使用搜索功能来查找符合条件的商品。\nAction: search[暗蓝色 运动手提包 390元以内]",
+            "parsed_action": "search[暗蓝色 运动手提包 390元以内]"
+          },
+          {
+            "turn": 2,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 求推荐一款颜色偏暗蓝色系的运动手提包，预算在390元以内。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 878384203409 [SEP] 正品YONEX尤尼克斯羽毛球包单肩斜挎包网球拍包yy运动手提包52511 [SEP] 290.0 to 380.0 [SEP] 663293095777 [SEP] 真丝提花布料汉服内里布内衬睡衣面料17姆114门幅 八宝福禄呈祥 [SEP] 11.0 [SEP] 758382857276 [SEP] 包中包内胆包小号缎面便携抽绳布袋中袋化妆品口红方形撞色收纳袋 [SEP] 14.0 to 29.0 [SEP] 941479509510 [SEP] YONEX尤尼克斯羽毛球包官方正品网球手提包 BA326 BA339 BA02531 [SEP] 368.0 to 880.0 [SEP] 901790741769 [SEP] 【香港包邮】动感单车家用锻炼自行车健身器材减肥运动室内静音健 [SEP] 780.0 to 1287.0 [SEP] 886935913617 [SEP] 舒华R4动感单车家用锻炼自行车健身器材减肥运动室内超静音健身房 [SEP] 1138.0 to 1858.0 [SEP] 920",
+            "model_raw_response": "Thought: 在搜索结果中，我注意到商品“878384203409”是YONEX品牌的羽毛球包，这与用户对YONEX品牌的偏好一致。该商品的价格在290元到380元之间，符合预算要求，且可能与运动手提包需求相关。因此，我将点击该商品进行进一步查看。\nAction: click[878384203409]",
+            "parsed_action": "click[878384203409]"
+          },
+          {
+            "turn": 3,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 求推荐一款颜色偏暗蓝色系的运动手提包，预算在390元以内。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] ba52511scr粉红 [SEP] ba52511scr黑色 [SEP] ba52511cr粉红 [SEP] ba52511scr白色 [SEP] ba52511cr白色 [SEP] ba52511scr暗蓝色 [SEP] ba52511cr暗蓝色 [SEP] 正品YONEX尤尼克斯羽毛球包单肩斜挎包网球拍包yy运动手提包52511 [SEP] 价格: 290.0 to 380.0 [SEP] 店铺: 博乐道运动专营店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"ba52511scr粉红\", \"ba52511scr黑色\", \"ba52511cr粉红\", \"ba52511scr白色\", \"ba52511cr白色\", \"ba52511scr暗蓝色\", \"ba52511cr暗蓝色\"]",
+            "model_raw_response": "Thought: 用户希望购买一款颜色偏暗蓝色系的运动手提包，而当前商品提供了“ba52511scr暗蓝色”这一颜色选项，符合用户需求。因此，我将点击该颜色选项以选择暗蓝色版本。\nAction: click[ba52511scr暗蓝色]",
+            "parsed_action": "click[ba52511scr暗蓝色]"
+          },
+          {
+            "turn": 4,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 求推荐一款颜色偏暗蓝色系的运动手提包，预算在390元以内。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] ba52511scr粉红 [SEP] ba52511scr黑色 [SEP] ba52511cr粉红 [SEP] ba52511scr白色 [SEP] ba52511cr白色 [SEP] ba52511scr暗蓝色 [SEP] ba52511cr暗蓝色 [SEP] 正品YONEX尤尼克斯羽毛球包单肩斜挎包网球拍包yy运动手提包52511 [SEP] 价格: 290 [SEP] 店铺: 博乐道运动专营店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"ba52511scr粉红\", \"ba52511scr黑色\", \"ba52511cr粉红\", \"ba52511scr白色\", \"ba52511cr白色\", \"ba52511scr暗蓝色\", \"ba52511cr暗蓝色\"]",
+            "model_raw_response": "Thought: 用户已经选择了暗蓝色版本，且商品价格为290元，符合预算要求。现在可以点击【Buy Now】进行购买。\nAction: click[buy now]",
+            "parsed_action": "click[buy now]"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "case_id": "C06",
+    "archetype": "Constraint_Evaluator_NonTarget_ASIN_Success",
+    "rationale": "Demonstrates ShopSimulator's pure constraint-based evaluator: E1 never clicked target_asin, bought a duplicate/substitute ASIN matching category, all attributes, options, and price, achieving Rsucc=1.0.",
+    "task_id": "941192581787",
+    "ground_truth": {
+      "manifest_index": 105,
+      "domain": "美妆个护健康",
+      "category": "彩妆/香水/美妆工具›面部彩妆›气垫",
+      "target_title": "保税日本CANMAKE井田气垫砍妹粉底液持妆混干皮粉底液持久自然10g",
+      "pricing": [
+        79.0
+      ],
+      "instruction_simple_visible": "搜一款价格在75元左右，清透白色号的气垫粉底液。",
+      "instruction_full_hidden": "带孩子没时间精细化妆，想要一个快速上妆且不假面的底妆。我是T区偏油、两颊偏干的肤质，需要不斑驳、持妆一整天的粉底液，色号要清透一些的，价格在75元左右。",
+      "goal_options": [
+        "气垫粉底液#01 清透白"
+      ],
+      "attributes": [
+        "持妆",
+        "混干皮",
+        "持久"
+      ],
+      "persona_recent_keywords": [
+        "持久自然持妆粉底液",
+        "混干皮肤质适用粉底液",
+        "10g气垫粉底液"
+      ],
+      "persona_size_pref": {},
+      "cust_options_groups": [
+        "颜色分类"
+      ]
+    },
+    "models": {
+      "E0_Base": {
+        "mece_category": "07_B1_TARGET_INVALID_OR_MALFORMED",
+        "status": "invalid_action",
+        "steps": 5,
+        "reward_metrics": {
+          "r_loose": 0.0,
+          "r_strict": 0.0,
+          "r_succ": 0.0,
+          "r_finish": 0.0,
+          "r_category": 0.0,
+          "r_attribute": 0.0,
+          "r_option": 0.0,
+          "r_price": 0.0,
+          "r_alpha": 0.0
+        },
+        "actions": [
+          "search[清透白色号 气垫粉底液]",
+          "click[941192581787]",
+          "click[气垫粉底液#01 清透白]",
+          "click[description]",
+          "click[buy now]"
+        ],
+        "purchased_asin": null,
+        "purchased_title": "",
+        "purchased_options": {},
+        "first_8_turns": [
+          {
+            "turn": 1,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "搜一款价格在75元左右，清透白色号的气垫粉底液。\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+            "model_raw_response": "Thought: 用户需要一款价格在75元左右、清透白色号的气垫粉底液。根据用户兴趣偏好中的品牌偏好，优先考虑品牌偏好程度高的品牌，如LA ROCHE-POSAY、Philips Avent和UNIQLO。同时，价格区间在50-200之间，符合预算要求。因此，首先进行搜索，以获取相关商品列表。\nAction: search[清透白色号 气垫粉底液]",
+            "parsed_action": "search[清透白色号 气垫粉底液]"
+          },
+          {
+            "turn": 2,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 搜一款价格在75元左右，清透白色号的气垫粉底液。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 943395021639 [SEP] 日本CANMAKE/井田气垫粉底液贴肤持妆混干皮粉底液持久自然细腻 [SEP] 65.0 [SEP] 941192581787 [SEP] 保税日本CANMAKE井田气垫砍妹粉底液持妆混干皮粉底液持久自然10g [SEP] 79.0 [SEP] 843832441553 [SEP] 方气垫持妆粉底液遮瑕持久不脱妆保湿服帖控油官方正品旗舰店 [SEP] 278.0 to 538.0 [SEP] 897638942013 [SEP] 包邮! 阿玛尼轻垫菁华粉底液2号1.7g 红气垫带粉扑持妆控油中小样 [SEP] 45.0 [SEP] 894436096304 [SEP] 白盒会员礼兰蔻新空气轻垫菁纯粉底液110号110号13g不带替换芯 [SEP] 298.0 to 308.0 [SEP] 744239964086 [SEP] 韩国直邮 超细腻 雾霾蓝气垫 hince 轻薄遮瑕正装+替换 [SEP] 99.0 to 229.0 [SEP] 852010856239 [SEP] 韩国Javin desoul升级水光奶",
+            "model_raw_response": "Thought: 用户需要价格在75元左右、清透白色号的气垫粉底液。当前搜索结果中，有多个选项符合价格范围，但需要进一步筛选出清透白色号的产品。首先，我会点击价格在75元左右的商品，查看是否符合清透白色号的要求。\nAction: click[941192581787]",
+            "parsed_action": "click[941192581787]"
+          },
+          {
+            "turn": 3,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 搜一款价格在75元左右，清透白色号的气垫粉底液。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 气垫粉底液#01 清透白 [SEP] 气垫粉底液#02 自然色 [SEP] 保税日本CANMAKE井田气垫砍妹粉底液持妆混干皮粉底液持久自然10g [SEP] 价格: 79.0 [SEP] 店铺: 柴柴的破摊 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"气垫粉底液#01 清透白\", \"气垫粉底液#02 自然色\"]",
+            "model_raw_response": "Thought: 用户需要价格在75元左右、清透白色号的气垫粉底液。当前页面显示商品为“保税日本CANMAKE井田气垫砍妹粉底液持妆混干皮粉底液持久自然10g”，价格为79.0元，符合预算范围。同时，颜色分类中有“气垫粉底液#01 清透白”，符合用户对白色号的需求。因此，我将点击“气垫粉底液#01 清透白”以选择合适的颜色。\nAction: click[气垫粉底液#01 清透白]",
+            "parsed_action": "click[气垫粉底液#01 清透白]"
+          },
+          {
+            "turn": 4,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 搜一款价格在75元左右，清透白色号的气垫粉底液。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 气垫粉底液#01 清透白 [SEP] 气垫粉底液#02 自然色 [SEP] 保税日本CANMAKE井田气垫砍妹粉底液持妆混干皮粉底液持久自然10g [SEP] 价格: 79 [SEP] 店铺: 柴柴的破摊 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"气垫粉底液#01 清透白\", \"气垫粉底液#02 自然色\"]",
+            "model_raw_response": "Thought: 用户需要价格在75元左右、清透白色号的气垫粉底液。当前页面显示商品为“保税日本CANMAKE井田气垫砍妹粉底液持妆混干皮粉底液持久自然10g”，价格为79元，符合预算范围。同时，用户已选择“气垫粉底液#01 清透白”作为颜色，符合需求。下一步应查看商品详情以确认是否满足其他潜在需求，如功能、材质等。因此，点击“Description”以查看商品详情。\nAction: click[description]",
+            "parsed_action": "click[description]"
+          },
+          {
+            "turn": 5,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 搜一款价格在75元左右，清透白色号的气垫粉底液。 [SEP] Back to Search [SEP] < Prev [SEP] 保税日本CANMAKE井田气垫砍妹粉底液持妆混干皮粉底液持久自然10g\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+            "model_raw_response": "Thought: 用户需要价格在75元左右、清透白色号的气垫粉底液。当前页面显示商品为“保税日本CANMAKE井田气垫砍妹粉底液持妆混干皮粉底液持久自然10g”，价格为79元，符合预算范围。同时，用户已选择“气垫粉底液#01 清透白”作为颜色，符合需求。由于商品详情页已查看，确认该商品符合用户需求，因此可以点击“Buy Now”进行购买。\nAction: click[buy now]",
+            "parsed_action": "click[buy now]"
+          }
+        ]
+      },
+      "E1_SFT": {
+        "mece_category": "02_SUCCESS_EQUIVALENT_NONTARGET",
+        "status": "success",
+        "steps": 4,
+        "reward_metrics": {
+          "r_loose": 1.0,
+          "r_strict": 1.0,
+          "r_succ": 1.0,
+          "r_finish": 1.0,
+          "r_category": 1.0,
+          "r_attribute": 1.0,
+          "r_option": 1.0,
+          "r_price": 1.0,
+          "r_alpha": 1.0
+        },
+        "actions": [
+          "search[75元 清透 白色 气垫粉底液]",
+          "click[943395021639]",
+          "click[气垫粉底液#01 清透白]",
+          "click[buy now]"
+        ],
+        "purchased_asin": "943395021639",
+        "purchased_title": "日本CANMAKE/井田气垫粉底液贴肤持妆混干皮粉底液持久自然细腻",
+        "purchased_options": {
+          "颜色分类": "气垫粉底液#01 清透白"
+        },
+        "first_8_turns": [
+          {
+            "turn": 1,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "搜一款价格在75元左右，清透白色号的气垫粉底液。\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+            "model_raw_response": "Thought: 用户明确要求价格在75元左右，且需要清透白色号的气垫粉底液。由于当前页面没有可点击的按钮，我将直接进行搜索以找到符合需求的商品。\nAction: search[75元 清透 白色 气垫粉底液]",
+            "parsed_action": "search[75元 清透 白色 气垫粉底液]"
+          },
+          {
+            "turn": 2,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 搜一款价格在75元左右，清透白色号的气垫粉底液。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 943395021639 [SEP] 日本CANMAKE/井田气垫粉底液贴肤持妆混干皮粉底液持久自然细腻 [SEP] 65.0 [SEP] 941192581787 [SEP] 保税日本CANMAKE井田气垫砍妹粉底液持妆混干皮粉底液持久自然10g [SEP] 79.0 [SEP] 671244534844 [SEP] Lancome/兰蔻 菁纯粉底霜粉底液35ml精华底妆100 110方盒气垫 [SEP] 484.0 to 722.0 [SEP] 931801823730 [SEP] 夏日限定~恋火PL海岛系列 蹭不掉气垫粉底mini控油持久不脱妆服帖 [SEP] 59.0 to 99.0 [SEP] 904142866017 [SEP] 圣罗兰明彩轻垫粉底液14g皮革气垫粉底液B10/B20遮瑕持久控油正品 [SEP] 94.0 to 331.0 [SEP] 943555780048 [SEP] 美美家彩妆年度清仓捡漏！粉底液唇釉口红眼影气垫腮红唇蜜 [SEP] 100.0 [SEP] 726301569125 [SEP] 安宥真同款韩国CLIO",
+            "model_raw_response": "Thought: 用户希望购买价格在75元左右的清透白色号气垫粉底液。当前页面展示的商品中，编号为943395021639的日本CANMAKE/井田气垫粉底液价格为65元，且描述中提及“清透”、“持妆”、“混干皮粉底液”，符合用户需求。因此，我将点击该商品查看详细信息。\nAction: click[943395021639]",
+            "parsed_action": "click[943395021639]"
+          },
+          {
+            "turn": 3,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 搜一款价格在75元左右，清透白色号的气垫粉底液。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 气垫粉底液#01 清透白 [SEP] 气垫粉底液#02 自然色 [SEP] 日本CANMAKE/井田气垫粉底液贴肤持妆混干皮粉底液持久自然细腻 [SEP] 价格: 65.0 [SEP] 店铺: 垂耳兔美妆店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"气垫粉底液#01 清透白\", \"气垫粉底液#02 自然色\"]",
+            "model_raw_response": "Thought: 用户明确要求清透白色号的气垫粉底液，且当前页面显示有“气垫粉底液#01 清透白”这一规格，价格为65元，符合用户需求。因此，我将点击该规格以选择商品。\nAction: click[气垫粉底液#01 清透白]",
+            "parsed_action": "click[气垫粉底液#01 清透白]"
+          },
+          {
+            "turn": 4,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 搜一款价格在75元左右，清透白色号的气垫粉底液。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 气垫粉底液#01 清透白 [SEP] 气垫粉底液#02 自然色 [SEP] 日本CANMAKE/井田气垫粉底液贴肤持妆混干皮粉底液持久自然细腻 [SEP] 价格: 65 [SEP] 店铺: 垂耳兔美妆店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"气垫粉底液#01 清透白\", \"气垫粉底液#02 自然色\"]",
+            "model_raw_response": "Thought: 用户已经选择了“气垫粉底液#01 清透白”这一规格，且商品价格为65元，符合用户需求。现在可以点击“Buy Now”进行购买。\nAction: click[buy now]",
+            "parsed_action": "click[buy now]"
+          }
+        ]
+      },
+      "E3_SFTinit_GRPO": {
+        "mece_category": "01_SUCCESS_TARGET",
+        "status": "success",
+        "steps": 4,
+        "reward_metrics": {
+          "r_loose": 1.0,
+          "r_strict": 1.0,
+          "r_succ": 1.0,
+          "r_finish": 1.0,
+          "r_category": 1.0,
+          "r_attribute": 1.0,
+          "r_option": 1.0,
+          "r_price": 1.0,
+          "r_alpha": 1.0
+        },
+        "actions": [
+          "search[75元 清透 白色 气垫粉底液]",
+          "click[941192581787]",
+          "click[气垫粉底液#01 清透白]",
+          "click[buy now]"
+        ],
+        "purchased_asin": "941192581787",
+        "purchased_title": "保税日本CANMAKE井田气垫砍妹粉底液持妆混干皮粉底液持久自然10g",
+        "purchased_options": {
+          "颜色分类": "气垫粉底液#01 清透白"
+        },
+        "first_8_turns": [
+          {
+            "turn": 1,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "搜一款价格在75元左右，清透白色号的气垫粉底液。\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+            "model_raw_response": "Thought: 用户明确要求价格在75元左右，且需要清透白色号的气垫粉底液。由于当前页面没有商品信息，需通过搜索功能查找符合要求的商品。  \nAction: search[75元 清透 白色 气垫粉底液]",
+            "parsed_action": "search[75元 清透 白色 气垫粉底液]"
+          },
+          {
+            "turn": 2,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 搜一款价格在75元左右，清透白色号的气垫粉底液。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 943395021639 [SEP] 日本CANMAKE/井田气垫粉底液贴肤持妆混干皮粉底液持久自然细腻 [SEP] 65.0 [SEP] 941192581787 [SEP] 保税日本CANMAKE井田气垫砍妹粉底液持妆混干皮粉底液持久自然10g [SEP] 79.0 [SEP] 671244534844 [SEP] Lancome/兰蔻 菁纯粉底霜粉底液35ml精华底妆100 110方盒气垫 [SEP] 484.0 to 722.0 [SEP] 931801823730 [SEP] 夏日限定~恋火PL海岛系列 蹭不掉气垫粉底mini控油持久不脱妆服帖 [SEP] 59.0 to 99.0 [SEP] 904142866017 [SEP] 圣罗兰明彩轻垫粉底液14g皮革气垫粉底液B10/B20遮瑕持久控油正品 [SEP] 94.0 to 331.0 [SEP] 943555780048 [SEP] 美美家彩妆年度清仓捡漏！粉底液唇釉口红眼影气垫腮红唇蜜 [SEP] 100.0 [SEP] 726301569125 [SEP] 安宥真同款韩国CLIO",
+            "model_raw_response": "Thought: 当前页面显示了多个气垫粉底液，但没有明确标明“白色号”或“清透”的信息。考虑到用户对价格在75元左右的偏好，以及“清透”和“白色号”的要求，优先查看价格接近75元且符合品牌偏好的商品。  \nAction: click[941192581787]",
+            "parsed_action": "click[941192581787]"
+          },
+          {
+            "turn": 3,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 搜一款价格在75元左右，清透白色号的气垫粉底液。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 气垫粉底液#01 清透白 [SEP] 气垫粉底液#02 自然色 [SEP] 保税日本CANMAKE井田气垫砍妹粉底液持妆混干皮粉底液持久自然10g [SEP] 价格: 79.0 [SEP] 店铺: 柴柴的破摊 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"气垫粉底液#01 清透白\", \"气垫粉底液#02 自然色\"]",
+            "model_raw_response": "Thought: 该商品标明了“气垫粉底液#01 清透白”，符合用户对“清透白色号”的要求，且价格为79元，接近75元的预算。现在可以点击选择规格并购买。  \nAction: click[气垫粉底液#01 清透白]",
+            "parsed_action": "click[气垫粉底液#01 清透白]"
+          },
+          {
+            "turn": 4,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 搜一款价格在75元左右，清透白色号的气垫粉底液。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 气垫粉底液#01 清透白 [SEP] 气垫粉底液#02 自然色 [SEP] 保税日本CANMAKE井田气垫砍妹粉底液持妆混干皮粉底液持久自然10g [SEP] 价格: 79 [SEP] 店铺: 柴柴的破摊 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"气垫粉底液#01 清透白\", \"气垫粉底液#02 自然色\"]",
+            "model_raw_response": "Thought: 用户已经选择了“气垫粉底液#01 清透白”，规格符合“清透白色号”的要求，且价格为79元，接近75元的预算。现在可以点击“购买”按钮完成购买。  \nAction: click[buy now]",
+            "parsed_action": "click[buy now]"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "case_id": "C07",
+    "archetype": "E1_MissingOpt_to_E3_GRPO_Success",
+    "rationale": "Paired E1->E3 improvement: E1 bought target missing an option group (r_option=0.5), while E3 completed both option groups and achieved Rsucc=1.0.",
+    "task_id": "779192462599",
+    "ground_truth": {
+      "manifest_index": 347,
+      "domain": "生产材料农用品",
+      "category": "宠物/宠物食品及用品›宠物服饰及配件›猫宠物服装/雨衣（新）",
+      "target_title": "鹦鹉鸟粪便袋衣服屎兜立体大容量可洗尿不湿纸尿裤外出遛鸟飞行服",
+      "pricing": [
+        14.0,
+        24.0
+      ],
+      "instruction_simple_visible": "预算25元以内，推荐一款橙色的遛鸟飞行服。",
+      "instruction_full_hidden": "想给家里的玄凤小鸟买一件适合户外使用的排泄方便的服饰，要求空间宽敞、易清洗，颜色为橙色，预算25元，有符合要求的产品推荐吗？",
+      "goal_options": [
+        "乐享款落花橙",
+        "玄凤（80~100克）"
+      ],
+      "attributes": [
+        "立体",
+        "外出"
+      ],
+      "persona_recent_keywords": [
+        "适合80~100克玄凤的遛鸟飞行服",
+        "立体大容量可洗外出遛鸟飞行服",
+        "鹦鹉屎兜便袋衣服"
+      ],
+      "persona_size_pref": {},
+      "cust_options_groups": [
+        "颜色分类",
+        "尺码"
+      ]
+    },
+    "models": {
+      "E0_Base": {
+        "mece_category": "07_B1_TARGET_INVALID_OR_MALFORMED",
+        "status": "invalid_action",
+        "steps": 6,
+        "reward_metrics": {
+          "r_loose": 0.0,
+          "r_strict": 0.0,
+          "r_succ": 0.0,
+          "r_finish": 0.0,
+          "r_category": 0.0,
+          "r_attribute": 0.0,
+          "r_option": 0.0,
+          "r_price": 0.0,
+          "r_alpha": 0.0
+        },
+        "actions": [
+          "search[遛鸟飞行服 橙色 25元以内]",
+          "click[779192462599]",
+          "click[乐享款落花橙]",
+          "click[玄凤（80~100克）]",
+          "click[features]",
+          "click[buy now]"
+        ],
+        "purchased_asin": null,
+        "purchased_title": "",
+        "purchased_options": {},
+        "first_8_turns": [
+          {
+            "turn": 1,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "预算25元以内，推荐一款橙色的遛鸟飞行服。\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+            "model_raw_response": "Thought: 根据用户的需求，预算在25元以内，且偏好橙色的遛鸟飞行服。由于搜索功能可用，我将使用“search”操作，结合关键词“遛鸟飞行服”和“橙色”进行搜索，以找到符合预算和颜色要求的商品。\n\nAction: search[遛鸟飞行服 橙色 25元以内]",
+            "parsed_action": "search[遛鸟飞行服 橙色 25元以内]"
+          },
+          {
+            "turn": 2,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 预算25元以内，推荐一款橙色的遛鸟飞行服。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 779192462599 [SEP] 鹦鹉鸟粪便袋衣服屎兜立体大容量可洗尿不湿纸尿裤外出遛鸟飞行服 [SEP] 14.0 to 24.0 [SEP] 773697862499 [SEP] 鹦鹉小背心飞行外出服小清新遛鸟衣马甲放飞训练立体牵引衣网红款 [SEP] 28.0 [SEP] 712109800234 [SEP] MIJIA智能音频眼镜2近视镜片 小米智能眼镜配镜 米家智能眼镜配镜 [SEP] 99.0 to 799.0 [SEP] 808763802055 [SEP] Bebehoo婴儿推车轻便遛娃神器可推折叠登飞机火车儿童旅行憨豆车 [SEP] 399.0 to 499.0 [SEP] 688887130031 [SEP] 牡丹鹦鹉纸尿裤玄凤虎皮鸟用防水尿不湿粪便屎兜新年款飞行衣服绳 [SEP] 15.0 to 25.0 [SEP] 787995678144 [SEP] 玄凤鹦鹉尿不湿牡丹虎皮鸟用屎兜外出汉服粪便兜纸尿裤飞行绳衣服 [SEP] 11.0 to 23.0 [SEP] 663293095777 [SEP] 真丝提花布料汉服内里布内衬睡",
+            "model_raw_response": "Thought: 用户的预算为25元以内，且偏好橙色的遛鸟飞行服。在当前搜索结果中，我需要筛选出价格在25元以内、颜色为橙色的商品。从搜索结果中，可以看到商品“牡丹鹦鹉纸尿裤玄凤虎皮鸟用防水尿不湿粪便屎兜新年款飞行衣服绳”和“玄凤鹦鹉尿不湿牡丹虎皮鸟用屎兜外出汉服粪便兜纸尿裤飞行绳衣服”都在价格区间内，但未明确提到颜色。因此，我需要进一步查看这些商品的详细信息，确认是否有橙色选项。由于搜索功能不可用，我将点击这些商品以查看详细信息。\n\nAction: click[779192462599]",
+            "parsed_action": "click[779192462599]"
+          },
+          {
+            "turn": 3,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 预算25元以内，推荐一款橙色的遛鸟飞行服。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 乐享款进宝白 [SEP] 乐享款寒梅蓝 [SEP] 乐享款好运红 [SEP] 乐享款绯樱红 [SEP] 乐享款落花蓝 [SEP] 乐享款落花橙 [SEP] 乐享款绯樱紫 [SEP] 乐享款绯樱黑 [SEP] 乐享紫色蝴蝶结款 [SEP] 乐享款绯樱白 [SEP] 乐享款寒梅粉 [SEP] 乐享款好运蓝 [SEP] 乐享款琉璃红 [SEP] 乐享款2米弹力单手绳 [SEP] 乐享黑色蝴蝶结款 [SEP] 乐享粉色蝴蝶结款 [SEP] 乐享红色蝴蝶结款 [SEP] 乐享款琉璃灰 [SEP] 乐享百搭白球款 [SEP] 乐享款进宝蓝 [SEP] 乐享款进宝红 [SEP] 乐享款落花红 [SEP] 尺码 [SEP] 玄凤（80~100克） [SEP] 虎皮（30~38克） [SEP] 小太阳（60~75克） [SEP] 蓝和尚（90~120克） [SEP] 金太阳（115~140克） [SEP] 牡丹（42~55克） [SEP] 绿和尚（105~135克） [SEP] 大头虎皮（40克~55克） [SEP] 鹦鹉鸟粪便袋衣服屎兜立体大容量可洗尿不湿纸尿裤外出遛鸟飞行服 [SEP] 价格: 14.0 to 24",
+            "model_raw_response": "Thought: 用户预算为25元以内，且偏好橙色的遛鸟飞行服。当前页面显示该商品有“乐享款落花橙”这一颜色选项，符合用户需求。同时，商品价格区间为14.0到24.0元，也在预算范围内。因此，我将选择“乐享款落花橙”作为颜色，并确认其是否符合用户需求。\n\nAction: click[乐享款落花橙]",
+            "parsed_action": "click[乐享款落花橙]"
+          },
+          {
+            "turn": 4,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 预算25元以内，推荐一款橙色的遛鸟飞行服。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 乐享款进宝白 [SEP] 乐享款寒梅蓝 [SEP] 乐享款好运红 [SEP] 乐享款绯樱红 [SEP] 乐享款落花蓝 [SEP] 乐享款落花橙 [SEP] 乐享款绯樱紫 [SEP] 乐享款绯樱黑 [SEP] 乐享紫色蝴蝶结款 [SEP] 乐享款绯樱白 [SEP] 乐享款寒梅粉 [SEP] 乐享款好运蓝 [SEP] 乐享款琉璃红 [SEP] 乐享款2米弹力单手绳 [SEP] 乐享黑色蝴蝶结款 [SEP] 乐享粉色蝴蝶结款 [SEP] 乐享红色蝴蝶结款 [SEP] 乐享款琉璃灰 [SEP] 乐享百搭白球款 [SEP] 乐享款进宝蓝 [SEP] 乐享款进宝红 [SEP] 乐享款落花红 [SEP] 尺码 [SEP] 玄凤（80~100克） [SEP] 虎皮（30~38克） [SEP] 小太阳（60~75克） [SEP] 蓝和尚（90~120克） [SEP] 金太阳（115~140克） [SEP] 牡丹（42~55克） [SEP] 绿和尚（105~135克） [SEP] 大头虎皮（40克~55克） [SEP] 鹦鹉鸟粪便袋衣服屎兜立体大容量可洗尿不湿纸尿裤外出遛鸟飞行服 [SEP] 价格: 23 [SEP] 店",
+            "model_raw_response": "Thought: 用户预算为25元以内，且偏好橙色的遛鸟飞行服。当前页面显示该商品价格为23元，符合预算要求，且已选择“乐享款落花橙”这一颜色选项。接下来，我需要确认商品的尺码是否符合用户需求。用户最近14天搜索关键词中包含“适合80~100克玄凤的遛鸟飞行服”，因此我将选择“玄凤（80~100克）”这一尺码。\n\nAction: click[玄凤（80~100克）]",
+            "parsed_action": "click[玄凤（80~100克）]"
+          },
+          {
+            "turn": 5,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 预算25元以内，推荐一款橙色的遛鸟飞行服。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 乐享款进宝白 [SEP] 乐享款寒梅蓝 [SEP] 乐享款好运红 [SEP] 乐享款绯樱红 [SEP] 乐享款落花蓝 [SEP] 乐享款落花橙 [SEP] 乐享款绯樱紫 [SEP] 乐享款绯樱黑 [SEP] 乐享紫色蝴蝶结款 [SEP] 乐享款绯樱白 [SEP] 乐享款寒梅粉 [SEP] 乐享款好运蓝 [SEP] 乐享款琉璃红 [SEP] 乐享款2米弹力单手绳 [SEP] 乐享黑色蝴蝶结款 [SEP] 乐享粉色蝴蝶结款 [SEP] 乐享红色蝴蝶结款 [SEP] 乐享款琉璃灰 [SEP] 乐享百搭白球款 [SEP] 乐享款进宝蓝 [SEP] 乐享款进宝红 [SEP] 乐享款落花红 [SEP] 尺码 [SEP] 玄凤（80~100克） [SEP] 虎皮（30~38克） [SEP] 小太阳（60~75克） [SEP] 蓝和尚（90~120克） [SEP] 金太阳（115~140克） [SEP] 牡丹（42~55克） [SEP] 绿和尚（105~135克） [SEP] 大头虎皮（40克~55克） [SEP] 鹦鹉鸟粪便袋衣服屎兜立体大容量可洗尿不湿纸尿裤外出遛鸟飞行服 [SEP] 价格: 24 [SEP] 店",
+            "model_raw_response": "Thought: 用户预算为25元以内，且偏好橙色的遛鸟飞行服。当前页面显示该商品价格为24元，符合预算要求，且已选择“乐享款落花橙”这一颜色选项，并选择了“玄凤（80~100克）”这一尺码。接下来，我需要确认商品的详细信息是否符合用户需求，因此我将点击“Features”查看商品的功能和特性。\n\nAction: click[features]",
+            "parsed_action": "click[features]"
+          },
+          {
+            "turn": 6,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 预算25元以内，推荐一款橙色的遛鸟飞行服。 [SEP] Back to Search [SEP] < Prev [SEP] \n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+            "model_raw_response": "Thought: 用户预算为25元以内，且偏好橙色的遛鸟飞行服。当前页面显示该商品价格为24元，符合预算要求，且已选择“乐享款落花橙”这一颜色选项，并选择了“玄凤（80~100克）”这一尺码。通过查看商品功能，确认其具备“可水洗”、“大容量”、“透气除臭”等特性，符合用户对“环保清洗偏好”和“功能主义购物者”的需求。因此，可以确认该商品符合用户需求，可以直接购买。\n\nAction: click[buy now]",
+            "parsed_action": "click[buy now]"
+          }
+        ]
+      },
+      "E1_SFT": {
+        "mece_category": "04_B1_BOUGHT_TARGET_MISSING_OPT_GROUP",
+        "status": "terminal_unsuccessful",
+        "steps": 4,
+        "reward_metrics": {
+          "r_loose": 0.8,
+          "r_strict": 0.5,
+          "r_succ": 0.0,
+          "r_finish": 1.0,
+          "r_category": 1.0,
+          "r_attribute": 1.0,
+          "r_option": 0.5,
+          "r_price": 1.0,
+          "r_alpha": 0.5
+        },
+        "actions": [
+          "search[橙色 遛鸟飞行服]",
+          "click[779192462599]",
+          "click[乐享款落花橙]",
+          "click[buy now]"
+        ],
+        "purchased_asin": "779192462599",
+        "purchased_title": "鹦鹉鸟粪便袋衣服屎兜立体大容量可洗尿不湿纸尿裤外出遛鸟飞行服",
+        "purchased_options": {
+          "颜色分类": "乐享款落花橙"
+        },
+        "first_8_turns": [
+          {
+            "turn": 1,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "预算25元以内，推荐一款橙色的遛鸟飞行服。\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+            "model_raw_response": "Thought: 根据用户需求，我需要搜索一款价格在25元以内、橙色、适合遛鸟使用的飞行服。首先，我将使用“橙色”和“遛鸟飞行服”作为关键词进行搜索，以缩小范围并找到符合预算的商品。\n\nAction: search[橙色 遛鸟飞行服]",
+            "parsed_action": "search[橙色 遛鸟飞行服]"
+          },
+          {
+            "turn": 2,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 预算25元以内，推荐一款橙色的遛鸟飞行服。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 779192462599 [SEP] 鹦鹉鸟粪便袋衣服屎兜立体大容量可洗尿不湿纸尿裤外出遛鸟飞行服 [SEP] 14.0 to 24.0 [SEP] 773697862499 [SEP] 鹦鹉小背心飞行外出服小清新遛鸟衣马甲放飞训练立体牵引衣网红款 [SEP] 28.0 [SEP] 688887130031 [SEP] 牡丹鹦鹉纸尿裤玄凤虎皮鸟用防水尿不湿粪便屎兜新年款飞行衣服绳 [SEP] 15.0 to 25.0 [SEP] 787995678144 [SEP] 玄凤鹦鹉尿不湿牡丹虎皮鸟用屎兜外出汉服粪便兜纸尿裤飞行绳衣服 [SEP] 11.0 to 23.0 [SEP] 733307052133 [SEP] 印花选盲盒/鸟用尿不湿/鹦鹉屎兜/尿布兜/放飞绳飞行服/鹦鹉用品 [SEP] 10.0 to 31.0 [SEP] 669707202118 [SEP] 儿童遛娃车溜娃神器轻便可折叠宝宝手推车可躺可睡旅行带娃上飞机 [SEP] 428.0 to 598.0 [SEP] 808763802055 [SEP] Bebehoo婴儿推车轻便遛娃神器可推折",
+            "model_raw_response": "Thought: 当前搜索结果中，商品“779192462599”价格在14.0至24.0元之间，且名称包含“遛鸟飞行服”、“大容量”、“可洗”等关键词，最符合用户预算和需求。我将点击该商品查看详细信息。\n\nAction: click[779192462599]",
+            "parsed_action": "click[779192462599]"
+          },
+          {
+            "turn": 3,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 预算25元以内，推荐一款橙色的遛鸟飞行服。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 乐享款进宝白 [SEP] 乐享款寒梅蓝 [SEP] 乐享款好运红 [SEP] 乐享款绯樱红 [SEP] 乐享款落花蓝 [SEP] 乐享款落花橙 [SEP] 乐享款绯樱紫 [SEP] 乐享款绯樱黑 [SEP] 乐享紫色蝴蝶结款 [SEP] 乐享款绯樱白 [SEP] 乐享款寒梅粉 [SEP] 乐享款好运蓝 [SEP] 乐享款琉璃红 [SEP] 乐享款2米弹力单手绳 [SEP] 乐享黑色蝴蝶结款 [SEP] 乐享粉色蝴蝶结款 [SEP] 乐享红色蝴蝶结款 [SEP] 乐享款琉璃灰 [SEP] 乐享百搭白球款 [SEP] 乐享款进宝蓝 [SEP] 乐享款进宝红 [SEP] 乐享款落花红 [SEP] 尺码 [SEP] 玄凤（80~100克） [SEP] 虎皮（30~38克） [SEP] 小太阳（60~75克） [SEP] 蓝和尚（90~120克） [SEP] 金太阳（115~140克） [SEP] 牡丹（42~55克） [SEP] 绿和尚（105~135克） [SEP] 大头虎皮（40克~55克） [SEP] 鹦鹉鸟粪便袋衣服屎兜立体大容量可洗尿不湿纸尿裤外出遛鸟飞行服 [SEP] 价格: 14.0 to 24",
+            "model_raw_response": "Thought: 商品“乐享款落花橙”是橙色的，符合用户需求。同时，商品支持“玄凤（80~100克）”尺码，且价格在14.0至24.0元之间，符合预算。我将点击选择该颜色。\n\nAction: click[乐享款落花橙]",
+            "parsed_action": "click[乐享款落花橙]"
+          },
+          {
+            "turn": 4,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 预算25元以内，推荐一款橙色的遛鸟飞行服。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 乐享款进宝白 [SEP] 乐享款寒梅蓝 [SEP] 乐享款好运红 [SEP] 乐享款绯樱红 [SEP] 乐享款落花蓝 [SEP] 乐享款落花橙 [SEP] 乐享款绯樱紫 [SEP] 乐享款绯樱黑 [SEP] 乐享紫色蝴蝶结款 [SEP] 乐享款绯樱白 [SEP] 乐享款寒梅粉 [SEP] 乐享款好运蓝 [SEP] 乐享款琉璃红 [SEP] 乐享款2米弹力单手绳 [SEP] 乐享黑色蝴蝶结款 [SEP] 乐享粉色蝴蝶结款 [SEP] 乐享红色蝴蝶结款 [SEP] 乐享款琉璃灰 [SEP] 乐享百搭白球款 [SEP] 乐享款进宝蓝 [SEP] 乐享款进宝红 [SEP] 乐享款落花红 [SEP] 尺码 [SEP] 玄凤（80~100克） [SEP] 虎皮（30~38克） [SEP] 小太阳（60~75克） [SEP] 蓝和尚（90~120克） [SEP] 金太阳（115~140克） [SEP] 牡丹（42~55克） [SEP] 绿和尚（105~135克） [SEP] 大头虎皮（40克~55克） [SEP] 鹦鹉鸟粪便袋衣服屎兜立体大容量可洗尿不湿纸尿裤外出遛鸟飞行服 [SEP] 价格: 23 [SEP] 店",
+            "model_raw_response": "Thought: 已选择“乐享款落花橙”作为颜色，且商品支持“玄凤（80~100克）”尺码，价格为23元，符合预算和需求。下一步应直接购买该商品。\n\nAction: click[buy now]",
+            "parsed_action": "click[buy now]"
+          }
+        ]
+      },
+      "E3_SFTinit_GRPO": {
+        "mece_category": "01_SUCCESS_TARGET",
+        "status": "success",
+        "steps": 5,
+        "reward_metrics": {
+          "r_loose": 1.0,
+          "r_strict": 1.0,
+          "r_succ": 1.0,
+          "r_finish": 1.0,
+          "r_category": 1.0,
+          "r_attribute": 1.0,
+          "r_option": 1.0,
+          "r_price": 1.0,
+          "r_alpha": 1.0
+        },
+        "actions": [
+          "search[橙色 遛鸟飞行服]",
+          "click[779192462599]",
+          "click[乐享款落花橙]",
+          "click[玄凤（80~100克）]",
+          "click[buy now]"
+        ],
+        "purchased_asin": "779192462599",
+        "purchased_title": "鹦鹉鸟粪便袋衣服屎兜立体大容量可洗尿不湿纸尿裤外出遛鸟飞行服",
+        "purchased_options": {
+          "尺码": "玄凤（80~100克）",
+          "颜色分类": "乐享款落花橙"
+        },
+        "first_8_turns": [
+          {
+            "turn": 1,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "预算25元以内，推荐一款橙色的遛鸟飞行服。\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+            "model_raw_response": "Thought: 根据用户需求，我需要搜索一款价格在25元以内、橙色、适合遛鸟使用的飞行服。首先，我将使用“橙色”和“遛鸟飞行服”作为关键词进行搜索，以缩小范围并找到符合预算的商品。\n\nAction: search[橙色 遛鸟飞行服]",
+            "parsed_action": "search[橙色 遛鸟飞行服]"
+          },
+          {
+            "turn": 2,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 预算25元以内，推荐一款橙色的遛鸟飞行服。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 779192462599 [SEP] 鹦鹉鸟粪便袋衣服屎兜立体大容量可洗尿不湿纸尿裤外出遛鸟飞行服 [SEP] 14.0 to 24.0 [SEP] 773697862499 [SEP] 鹦鹉小背心飞行外出服小清新遛鸟衣马甲放飞训练立体牵引衣网红款 [SEP] 28.0 [SEP] 688887130031 [SEP] 牡丹鹦鹉纸尿裤玄凤虎皮鸟用防水尿不湿粪便屎兜新年款飞行衣服绳 [SEP] 15.0 to 25.0 [SEP] 787995678144 [SEP] 玄凤鹦鹉尿不湿牡丹虎皮鸟用屎兜外出汉服粪便兜纸尿裤飞行绳衣服 [SEP] 11.0 to 23.0 [SEP] 733307052133 [SEP] 印花选盲盒/鸟用尿不湿/鹦鹉屎兜/尿布兜/放飞绳飞行服/鹦鹉用品 [SEP] 10.0 to 31.0 [SEP] 669707202118 [SEP] 儿童遛娃车溜娃神器轻便可折叠宝宝手推车可躺可睡旅行带娃上飞机 [SEP] 428.0 to 598.0 [SEP] 808763802055 [SEP] Bebehoo婴儿推车轻便遛娃神器可推折",
+            "model_raw_response": "Thought: 当前搜索结果中，商品“779192462599”价格在14.0至24.0元之间，且名称包含“遛鸟飞行服”、“大容量”、“可洗”等关键词，最符合用户预算和需求。我将点击该商品查看详细信息。\n\nAction: click[779192462599]",
+            "parsed_action": "click[779192462599]"
+          },
+          {
+            "turn": 3,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 预算25元以内，推荐一款橙色的遛鸟飞行服。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 乐享款进宝白 [SEP] 乐享款寒梅蓝 [SEP] 乐享款好运红 [SEP] 乐享款绯樱红 [SEP] 乐享款落花蓝 [SEP] 乐享款落花橙 [SEP] 乐享款绯樱紫 [SEP] 乐享款绯樱黑 [SEP] 乐享紫色蝴蝶结款 [SEP] 乐享款绯樱白 [SEP] 乐享款寒梅粉 [SEP] 乐享款好运蓝 [SEP] 乐享款琉璃红 [SEP] 乐享款2米弹力单手绳 [SEP] 乐享黑色蝴蝶结款 [SEP] 乐享粉色蝴蝶结款 [SEP] 乐享红色蝴蝶结款 [SEP] 乐享款琉璃灰 [SEP] 乐享百搭白球款 [SEP] 乐享款进宝蓝 [SEP] 乐享款进宝红 [SEP] 乐享款落花红 [SEP] 尺码 [SEP] 玄凤（80~100克） [SEP] 虎皮（30~38克） [SEP] 小太阳（60~75克） [SEP] 蓝和尚（90~120克） [SEP] 金太阳（115~140克） [SEP] 牡丹（42~55克） [SEP] 绿和尚（105~135克） [SEP] 大头虎皮（40克~55克） [SEP] 鹦鹉鸟粪便袋衣服屎兜立体大容量可洗尿不湿纸尿裤外出遛鸟飞行服 [SEP] 价格: 14.0 to 24",
+            "model_raw_response": "Thought: 商品“乐享款落花橙”是橙色的，符合用户需求。同时，商品支持“玄凤（80~100克）”尺码，且价格在预算范围内。我将点击该颜色进行选择。\n\nAction: click[乐享款落花橙]",
+            "parsed_action": "click[乐享款落花橙]"
+          },
+          {
+            "turn": 4,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 预算25元以内，推荐一款橙色的遛鸟飞行服。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 乐享款进宝白 [SEP] 乐享款寒梅蓝 [SEP] 乐享款好运红 [SEP] 乐享款绯樱红 [SEP] 乐享款落花蓝 [SEP] 乐享款落花橙 [SEP] 乐享款绯樱紫 [SEP] 乐享款绯樱黑 [SEP] 乐享紫色蝴蝶结款 [SEP] 乐享款绯樱白 [SEP] 乐享款寒梅粉 [SEP] 乐享款好运蓝 [SEP] 乐享款琉璃红 [SEP] 乐享款2米弹力单手绳 [SEP] 乐享黑色蝴蝶结款 [SEP] 乐享粉色蝴蝶结款 [SEP] 乐享红色蝴蝶结款 [SEP] 乐享款琉璃灰 [SEP] 乐享百搭白球款 [SEP] 乐享款进宝蓝 [SEP] 乐享款进宝红 [SEP] 乐享款落花红 [SEP] 尺码 [SEP] 玄凤（80~100克） [SEP] 虎皮（30~38克） [SEP] 小太阳（60~75克） [SEP] 蓝和尚（90~120克） [SEP] 金太阳（115~140克） [SEP] 牡丹（42~55克） [SEP] 绿和尚（105~135克） [SEP] 大头虎皮（40克~55克） [SEP] 鹦鹉鸟粪便袋衣服屎兜立体大容量可洗尿不湿纸尿裤外出遛鸟飞行服 [SEP] 价格: 23 [SEP] 店",
+            "model_raw_response": "Thought: 商品“玄凤（80~100克）”是用户所需的尺码，且价格为23元，符合预算。我将点击该尺码进行选择。\n\nAction: click[玄凤（80~100克）]",
+            "parsed_action": "click[玄凤（80~100克）]"
+          },
+          {
+            "turn": 5,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 预算25元以内，推荐一款橙色的遛鸟飞行服。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 乐享款进宝白 [SEP] 乐享款寒梅蓝 [SEP] 乐享款好运红 [SEP] 乐享款绯樱红 [SEP] 乐享款落花蓝 [SEP] 乐享款落花橙 [SEP] 乐享款绯樱紫 [SEP] 乐享款绯樱黑 [SEP] 乐享紫色蝴蝶结款 [SEP] 乐享款绯樱白 [SEP] 乐享款寒梅粉 [SEP] 乐享款好运蓝 [SEP] 乐享款琉璃红 [SEP] 乐享款2米弹力单手绳 [SEP] 乐享黑色蝴蝶结款 [SEP] 乐享粉色蝴蝶结款 [SEP] 乐享红色蝴蝶结款 [SEP] 乐享款琉璃灰 [SEP] 乐享百搭白球款 [SEP] 乐享款进宝蓝 [SEP] 乐享款进宝红 [SEP] 乐享款落花红 [SEP] 尺码 [SEP] 玄凤（80~100克） [SEP] 虎皮（30~38克） [SEP] 小太阳（60~75克） [SEP] 蓝和尚（90~120克） [SEP] 金太阳（115~140克） [SEP] 牡丹（42~55克） [SEP] 绿和尚（105~135克） [SEP] 大头虎皮（40克~55克） [SEP] 鹦鹉鸟粪便袋衣服屎兜立体大容量可洗尿不湿纸尿裤外出遛鸟飞行服 [SEP] 价格: 24 [SEP] 店",
+            "model_raw_response": "Thought: 商品价格为24元，符合预算，且已选择橙色和玄凤（80~100克）尺码，符合用户需求。现在可以点击“购买”按钮完成购买。\n\nAction: click[buy now]",
+            "parsed_action": "click[buy now]"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "case_id": "C08",
+    "archetype": "E1_Success_to_E3_GRPO_Regression",
+    "rationale": "Paired E1->E3 regression illustrating why C2 (+1.12pp, 115 wins vs 100 losses) sits within sampling flip noise.",
+    "task_id": "661648188041",
+    "ground_truth": {
+      "manifest_index": 30,
+      "domain": "运动户外交通",
+      "category": "运动/瑜伽/健身/球迷用品›羽毛球›羽毛球包",
+      "target_title": "羽毛球包包单肩羽毛球拍拍套2支装收纳袋便携羽毛球拍袋保护套",
+      "pricing": [
+        16.0,
+        68.0
+      ],
+      "instruction_simple_visible": "找一下那种单肩便携的红色羽毛球包，预算七十元上下。",
+      "instruction_full_hidden": "找一下那种单肩便携的运动装备包，带缓冲防护内衬保护球拍，外套用耐磨面料，容量要大能装6支左右球拍，还要有鞋仓设计，颜色选红色系，预算七十元上下？",
+      "goal_options": [
+        "305羽毛球包 红色 6支装+鞋仓"
+      ],
+      "attributes": [
+        "单肩",
+        "海绵夹层",
+        "尼龙布材质"
+      ],
+      "persona_recent_keywords": [
+        "能装6支球拍的大容量羽毛球包",
+        "带鞋仓的便携耐磨尼龙材质羽毛球包",
+        "带缓冲防护内衬的海绵夹层羽毛球包"
+      ],
+      "persona_size_pref": {},
+      "cust_options_groups": [
+        "颜色分类"
+      ]
+    },
+    "models": {
+      "E0_Base": {
+        "mece_category": "06_B1_TARGET_OPT_RECLICK_LOOP",
+        "status": "context_limit",
+        "steps": 27,
+        "reward_metrics": {
+          "r_loose": 0.0,
+          "r_strict": 0.0,
+          "r_succ": 0.0,
+          "r_finish": 0.0,
+          "r_category": 0.0,
+          "r_attribute": 0.0,
+          "r_option": 0.0,
+          "r_price": 0.0,
+          "r_alpha": 0.0
+        },
+        "actions": [
+          "search[单肩便携红色羽毛球包]",
+          "click[back to search]",
+          "search[单肩便携红色羽毛球包 70元]",
+          "click[back to search]",
+          "search[单肩便携红色羽毛球包 70元]",
+          "click[598160519383]",
+          "click[back to search]",
+          "search[单肩便携红色羽毛球包 70元]",
+          "click[771220994374]",
+          "click[back to search]",
+          "search[单肩便携红色羽毛球包 70元]",
+          "click[919128049303]",
+          "click[back to search]",
+          "search[红色单肩羽毛球包 70元]",
+          "click[661648188041]",
+          "click[003红色 拍套+隔热层（可装两只装）]",
+          "click[003红色 拍套+隔热层（可装两只装）]",
+          "click[003红色 拍套+隔热层（可装两只装）]",
+          "click[003红色 拍套+隔热层（可装两只装）]",
+          "click[003红色 拍套+隔热层（可装两只装）]",
+          "click[003红色 拍套+隔热层（可装两只装）]",
+          "click[003红色 拍套+隔热层（可装两只装）]",
+          "click[003红色 拍套+隔热层（可装两只装）]",
+          "click[003红色 拍套+隔热层（可装两只装）]",
+          "click[003红色 拍套+隔热层（可装两只装）]",
+          "click[003红色 拍套+隔热层（可装两只装）]",
+          "click[003红色 拍套+隔热层（可装两只装）]"
+        ],
+        "purchased_asin": null,
+        "purchased_title": "",
+        "purchased_options": {},
+        "first_8_turns": [
+          {
+            "turn": 1,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "找一下那种单肩便携的红色羽毛球包，预算七十元上下。\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+            "model_raw_response": "Thought: 用户希望购买一个单肩便携的红色羽毛球包，预算在七十元左右。根据用户的兴趣偏好，他们偏好品牌如李宁、迪卡侬，以及功能如大容量、耐磨等。结合用户的预算，我需要搜索符合这些条件的商品。\n\nAction: search[单肩便携红色羽毛球包]",
+            "parsed_action": "search[单肩便携红色羽毛球包]"
+          },
+          {
+            "turn": 2,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 找一下那种单肩便携的红色羽毛球包，预算七十元上下。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 891244329044 [SEP] 羽毛球拍包包2支装单肩拍套防水防尘羽毛球拍保护套男女款便携袋 [SEP] 9.0 [SEP] 678001636915 [SEP] 新款羽毛球包双肩网球包单肩包男女2支装球拍袋小背包便携收纳包 [SEP] 99.0 [SEP] 920766918606 [SEP] 羽毛球包女款高颜值小巧羽毛球包男款卡通猫便携单肩羽毛球拍套子 [SEP] 41.0 to 56.0 [SEP] 736482847918 [SEP] 2025羽款羽毛球单肩女斜挎包3至6支装网球拍包袋便携男收纳运动包 [SEP] 55.0 to 128.0 [SEP] 661648188041 [SEP] 羽毛球包包单肩羽毛球拍拍套2支装收纳袋便携羽毛球拍袋保护套 [SEP] 16.0 to 68.0 [SEP] 616277747632 [SEP] 日系和风纯棉羽毛球袋拍袋男女大容量背包布袋便携羽毛球包单肩包 [SEP] 35.0 to 40.0 [SEP] 598160519383 [SEP] 新款正品yonex尤尼克斯羽毛球拍套包袋单肩yy男女",
+            "model_raw_response": "Thought: 用户需要一个单肩便携的红色羽毛球包，预算在七十元左右。在当前的搜索结果中，有多个商品符合“单肩”和“便携”的条件，但价格范围需要在70元左右。我需要筛选出价格在预算范围内的商品，并检查是否符合“红色”这一颜色要求。\n\nAction: click[back to search]",
+            "parsed_action": "click[back to search]"
+          },
+          {
+            "turn": 3,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "WebShop [SEP] 找一下那种单肩便携的红色羽毛球包，预算七十元上下。 [SEP] 找一下那种单肩便携的红色羽毛球包，预算七十元上下。 [SEP] Search\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+            "model_raw_response": "Thought: 用户需要一个单肩便携的红色羽毛球包，预算在七十元左右。在之前的搜索中，虽然找到了一些符合“单肩”和“便携”条件的商品，但并未找到明确的红色选项。因此，我需要重新进行搜索，确保关键词中包含“红色”，以更精确地找到符合用户需求的商品。\n\nAction: search[单肩便携红色羽毛球包 70元]",
+            "parsed_action": "search[单肩便携红色羽毛球包 70元]"
+          },
+          {
+            "turn": 4,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 找一下那种单肩便携的红色羽毛球包，预算七十元上下。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 891244329044 [SEP] 羽毛球拍包包2支装单肩拍套防水防尘羽毛球拍保护套男女款便携袋 [SEP] 9.0 [SEP] 678001636915 [SEP] 新款羽毛球包双肩网球包单肩包男女2支装球拍袋小背包便携收纳包 [SEP] 99.0 [SEP] 920766918606 [SEP] 羽毛球包女款高颜值小巧羽毛球包男款卡通猫便携单肩羽毛球拍套子 [SEP] 41.0 to 56.0 [SEP] 736482847918 [SEP] 2025羽款羽毛球单肩女斜挎包3至6支装网球拍包袋便携男收纳运动包 [SEP] 55.0 to 128.0 [SEP] 661648188041 [SEP] 羽毛球包包单肩羽毛球拍拍套2支装收纳袋便携羽毛球拍袋保护套 [SEP] 16.0 to 68.0 [SEP] 616277747632 [SEP] 日系和风纯棉羽毛球袋拍袋男女大容量背包布袋便携羽毛球包单肩包 [SEP] 35.0 to 40.0 [SEP] 598160519383 [SEP] 新款正品yonex尤尼克斯羽毛球拍套包袋单肩yy男女",
+            "model_raw_response": "Thought: 用户需要一个单肩便携的红色羽毛球包，预算在七十元左右。在当前的搜索结果中，我注意到商品“国风水墨画便携式羽毛球拍收纳袋个性书法单肩斜挎包定制束口袋”的价格区间为19.0到46.0元，符合预算范围。然而，该商品并未明确提到“红色”这一颜色要求。因此，我需要进一步筛选出符合颜色要求的商品。\n\nAction: click[back to search]",
+            "parsed_action": "click[back to search]"
+          },
+          {
+            "turn": 5,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "WebShop [SEP] 找一下那种单肩便携的红色羽毛球包，预算七十元上下。 [SEP] 找一下那种单肩便携的红色羽毛球包，预算七十元上下。 [SEP] Search\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+            "model_raw_response": "Thought: 用户需要一个单肩便携的红色羽毛球包，预算在七十元左右。之前的搜索未能找到明确的红色商品，因此我需要重新调整搜索关键词，确保包含“红色”这一颜色要求，以更精确地找到符合用户需求的商品。\n\nAction: search[单肩便携红色羽毛球包 70元]",
+            "parsed_action": "search[单肩便携红色羽毛球包 70元]"
+          },
+          {
+            "turn": 6,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 找一下那种单肩便携的红色羽毛球包，预算七十元上下。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 891244329044 [SEP] 羽毛球拍包包2支装单肩拍套防水防尘羽毛球拍保护套男女款便携袋 [SEP] 9.0 [SEP] 678001636915 [SEP] 新款羽毛球包双肩网球包单肩包男女2支装球拍袋小背包便携收纳包 [SEP] 99.0 [SEP] 920766918606 [SEP] 羽毛球包女款高颜值小巧羽毛球包男款卡通猫便携单肩羽毛球拍套子 [SEP] 41.0 to 56.0 [SEP] 736482847918 [SEP] 2025羽款羽毛球单肩女斜挎包3至6支装网球拍包袋便携男收纳运动包 [SEP] 55.0 to 128.0 [SEP] 661648188041 [SEP] 羽毛球包包单肩羽毛球拍拍套2支装收纳袋便携羽毛球拍袋保护套 [SEP] 16.0 to 68.0 [SEP] 616277747632 [SEP] 日系和风纯棉羽毛球袋拍袋男女大容量背包布袋便携羽毛球包单肩包 [SEP] 35.0 to 40.0 [SEP] 598160519383 [SEP] 新款正品yonex尤尼克斯羽毛球拍套包袋单肩yy男女",
+            "model_raw_response": "Thought: 用户需要一个单肩便携的红色羽毛球包，预算在七十元左右。当前搜索结果中，商品“新款正品yonex尤尼克斯羽毛球拍套包袋单肩yy男女1-2支便携yy拍包”的价格区间为50.0到80.0元，符合预算范围。虽然未明确提到“红色”，但考虑到用户对品牌“YONEX”的偏好程度较高，这可能是最接近用户需求的商品。\n\nAction: click[598160519383]",
+            "parsed_action": "click[598160519383]"
+          },
+          {
+            "turn": 7,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 找一下那种单肩便携的红色羽毛球包，预算七十元上下。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 浅蓝bag248cr便捷绒布拍袋套 [SEP] 浅紫bag248cr便捷绒布拍袋套 [SEP] 淡粉红bag248cr便捷绒布拍袋套 [SEP] 白色bag248cr便捷绒布拍袋套 [SEP] nf疾光系列拍套 [SEP] 黑色疾光系列绒布拍套1个 [SEP] 黑色bag248cr便捷绒布拍袋套 [SEP] yonex经典黑色拍套 [SEP] 新款正品yonex尤尼克斯羽毛球拍套包袋单肩yy男女1-2支便携yy拍包 [SEP] 价格: 50.0 to 80.0 [SEP] 店铺: 动力体育用品专营店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"浅蓝bag248cr便捷绒布拍袋套\", \"浅紫bag248cr便捷绒布拍袋套\", \"淡粉红bag248cr便捷绒布拍袋套\", \"白色bag248cr便捷绒布拍袋套\", \"",
+            "model_raw_response": "Thought: 用户需要一个单肩便携的红色羽毛球包，预算在七十元左右。当前页面展示的是“新款正品yonex尤尼克斯羽毛球拍套包袋单肩yy男女1-2支便携yy拍包”，但颜色选项中没有红色。考虑到用户对品牌“YONEX”的偏好程度较高，且价格区间在预算范围内，我需要查看是否有红色选项或是否可以继续寻找更符合颜色要求的商品。\n\nAction: click[back to search]",
+            "parsed_action": "click[back to search]"
+          },
+          {
+            "turn": 8,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "WebShop [SEP] 找一下那种单肩便携的红色羽毛球包，预算七十元上下。 [SEP] 找一下那种单肩便携的红色羽毛球包，预算七十元上下。 [SEP] Search\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+            "model_raw_response": "Thought: 用户需要一个单肩便携的红色羽毛球包，预算在七十元左右。之前的搜索未能找到明确的红色商品，因此我需要重新调整搜索关键词，确保包含“红色”这一颜色要求，以更精确地找到符合用户需求的商品。\n\nAction: search[单肩便携红色羽毛球包 70元]",
+            "parsed_action": "search[单肩便携红色羽毛球包 70元]"
+          }
+        ]
+      },
+      "E1_SFT": {
+        "mece_category": "01_SUCCESS_TARGET",
+        "status": "success",
+        "steps": 4,
+        "reward_metrics": {
+          "r_loose": 1.0,
+          "r_strict": 1.0,
+          "r_succ": 1.0,
+          "r_finish": 1.0,
+          "r_category": 1.0,
+          "r_attribute": 1.0,
+          "r_option": 1.0,
+          "r_price": 1.0,
+          "r_alpha": 1.0
+        },
+        "actions": [
+          "search[单肩便携红色羽毛球包]",
+          "click[661648188041]",
+          "click[305羽毛球包 红色 6支装+鞋仓]",
+          "click[buy now]"
+        ],
+        "purchased_asin": "661648188041",
+        "purchased_title": "羽毛球包包单肩羽毛球拍拍套2支装收纳袋便携羽毛球拍袋保护套",
+        "purchased_options": {
+          "颜色分类": "305羽毛球包 红色 6支装+鞋仓"
+        },
+        "first_8_turns": [
+          {
+            "turn": 1,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "找一下那种单肩便携的红色羽毛球包，预算七十元上下。\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+            "model_raw_response": "Thought: 用户明确表示需要单肩便携的红色羽毛球包，预算在七十元左右。结合其最近14天搜索的关键词，如“能装6支球拍的大容量羽毛球包”、“带鞋仓的便携耐磨尼龙材质羽毛球包”和“带缓冲防护内衬的海绵夹层羽毛球包”，可以看出用户对羽毛球包的容量、便携性、耐磨性、缓冲防护和鞋仓功能有较高需求。同时，红色是用户偏好的颜色之一，因此，我应优先搜索符合这些特征的羽毛球包。\nAction: search[单肩便携红色羽毛球包]",
+            "parsed_action": "search[单肩便携红色羽毛球包]"
+          },
+          {
+            "turn": 2,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 找一下那种单肩便携的红色羽毛球包，预算七十元上下。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 891244329044 [SEP] 羽毛球拍包包2支装单肩拍套防水防尘羽毛球拍保护套男女款便携袋 [SEP] 9.0 [SEP] 678001636915 [SEP] 新款羽毛球包双肩网球包单肩包男女2支装球拍袋小背包便携收纳包 [SEP] 99.0 [SEP] 920766918606 [SEP] 羽毛球包女款高颜值小巧羽毛球包男款卡通猫便携单肩羽毛球拍套子 [SEP] 41.0 to 56.0 [SEP] 736482847918 [SEP] 2025羽款羽毛球单肩女斜挎包3至6支装网球拍包袋便携男收纳运动包 [SEP] 55.0 to 128.0 [SEP] 661648188041 [SEP] 羽毛球包包单肩羽毛球拍拍套2支装收纳袋便携羽毛球拍袋保护套 [SEP] 16.0 to 68.0 [SEP] 616277747632 [SEP] 日系和风纯棉羽毛球袋拍袋男女大容量背包布袋便携羽毛球包单肩包 [SEP] 35.0 to 40.0 [SEP] 598160519383 [SEP] 新款正品yonex尤尼克斯羽毛球拍套包袋单肩yy男女",
+            "model_raw_response": "Thought: 根据用户需求，我们寻找的是单肩便携、红色、预算在七十元上下、能装6支球拍的羽毛球包。在搜索结果中，商品编号为661648188041的羽毛球包符合“单肩”、“便携”、“2支装”、“6支装”、“价格在67-68元之间”的特征，最接近用户的需求。因此，我选择点击该商品。\nAction: click[661648188041]",
+            "parsed_action": "click[661648188041]"
+          },
+          {
+            "turn": 3,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 找一下那种单肩便携的红色羽毛球包，预算七十元上下。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 015蓝色 拍套（可装两个拍子） [SEP] 012粉色 拍套（可装两个拍子） [SEP] 003红色 拍套+隔热层（可装两只装） [SEP] 308羽毛球包 蓝色 6支装+鞋仓 [SEP] 款1：黑色【大容量+可装2支+牛津布】 [SEP] 018蓝色 拍套（可装两个拍子） [SEP] 203羽毛球包 黑色 3支装+鞋仓 [SEP] 款2：红色【大容量+可装2支+牛津布】 [SEP] 款2：粉色【大容量+可装2支+牛津布】 [SEP] 305羽毛球包 蓝色 6支装+鞋仓 [SEP] 003黑色 拍套+隔热层（可装两只装） [SEP] 款2：黑红色【大容量+可装2支+牛津布】 [SEP] 015红色 拍套（可装两个拍子） [SEP] 003蓝色 拍套+隔热层（可装两只装） [SEP] 012蓝色 拍套（可装两个拍子） [SEP] 018红色 拍套（可装两个拍子） [SEP] 012黑色 拍套（可装两个拍子） [SEP] 305羽毛球包 红色 6支装+鞋仓 [SEP] 203羽毛球包 蓝色 3支装+鞋仓 [SEP] 309羽毛球包 黑色 3支装+鞋仓 [SEP] 款2：黑白色【大容量+可装2支+",
+            "model_raw_response": "Thought: 用户需要的是单肩便携、红色、预算在七十元上下、能装6支球拍的羽毛球包。当前页面显示商品编号为661648188041的羽毛球包，价格在16.0到68.0元之间，且有“单肩”、“便携”、“2支装”、“6支装”、“鞋仓”、“牛津布”等特征，最接近用户需求。因此，我选择点击“305羽毛球包 红色 6支装+鞋仓”以满足用户对红色、6支装和鞋仓的需求。\nAction: click[305羽毛球包 红色 6支装+鞋仓]",
+            "parsed_action": "click[305羽毛球包 红色 6支装+鞋仓]"
+          },
+          {
+            "turn": 4,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 找一下那种单肩便携的红色羽毛球包，预算七十元上下。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 015蓝色 拍套（可装两个拍子） [SEP] 012粉色 拍套（可装两个拍子） [SEP] 003红色 拍套+隔热层（可装两只装） [SEP] 308羽毛球包 蓝色 6支装+鞋仓 [SEP] 款1：黑色【大容量+可装2支+牛津布】 [SEP] 018蓝色 拍套（可装两个拍子） [SEP] 203羽毛球包 黑色 3支装+鞋仓 [SEP] 款2：红色【大容量+可装2支+牛津布】 [SEP] 款2：粉色【大容量+可装2支+牛津布】 [SEP] 305羽毛球包 蓝色 6支装+鞋仓 [SEP] 003黑色 拍套+隔热层（可装两只装） [SEP] 款2：黑红色【大容量+可装2支+牛津布】 [SEP] 015红色 拍套（可装两个拍子） [SEP] 003蓝色 拍套+隔热层（可装两只装） [SEP] 012蓝色 拍套（可装两个拍子） [SEP] 018红色 拍套（可装两个拍子） [SEP] 012黑色 拍套（可装两个拍子） [SEP] 305羽毛球包 红色 6支装+鞋仓 [SEP] 203羽毛球包 蓝色 3支装+鞋仓 [SEP] 309羽毛球包 黑色 3支装+鞋仓 [SEP] 款2：黑白色【大容量+可装2支+",
+            "model_raw_response": "Thought: 用户需要的是单肩便携、红色、预算在七十元上下、能装6支球拍的羽毛球包。当前页面显示商品编号为661648188041的羽毛球包，价格为68元，且有“单肩”、“便携”、“6支装”、“鞋仓”、“牛津布”等特征，最接近用户需求。因此，我选择点击“buy now”以完成购买。\nAction: click[buy now]",
+            "parsed_action": "click[buy now]"
+          }
+        ]
+      },
+      "E3_SFTinit_GRPO": {
+        "mece_category": "05_B1_BOUGHT_TARGET_WRONG_OPT_VALUE",
+        "status": "terminal_unsuccessful",
+        "steps": 4,
+        "reward_metrics": {
+          "r_loose": 0.8,
+          "r_strict": 0.0,
+          "r_succ": 0.0,
+          "r_finish": 1.0,
+          "r_category": 1.0,
+          "r_attribute": 1.0,
+          "r_option": 0.0,
+          "r_price": 1.0,
+          "r_alpha": 0.0
+        },
+        "actions": [
+          "search[红色大容量便携尼龙羽毛球包]",
+          "click[661648188041]",
+          "click[003红色 拍套+隔热层（可装两只装）]",
+          "click[buy now]"
+        ],
+        "purchased_asin": "661648188041",
+        "purchased_title": "羽毛球包包单肩羽毛球拍拍套2支装收纳袋便携羽毛球拍袋保护套",
+        "purchased_options": {
+          "颜色分类": "003红色 拍套+隔热层（可装两只装）"
+        },
+        "first_8_turns": [
+          {
+            "turn": 1,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "找一下那种单肩便携的红色羽毛球包，预算七十元上下。\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+            "model_raw_response": "Thought: 用户明确表示需要单肩便携的红色羽毛球包，预算在70元左右。结合用户兴趣偏好中对“大容量”、“耐磨”、“尼龙材质”、“红色”和“简约运动”风格的偏好，我将搜索“红色大容量便携尼龙羽毛球包”以找到最符合需求的商品。\nAction: search[红色大容量便携尼龙羽毛球包]",
+            "parsed_action": "search[红色大容量便携尼龙羽毛球包]"
+          },
+          {
+            "turn": 2,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 找一下那种单肩便携的红色羽毛球包，预算七十元上下。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 661648188041 [SEP] 羽毛球包包单肩羽毛球拍拍套2支装收纳袋便携羽毛球拍袋保护套 [SEP] 16.0 to 68.0 [SEP] 799451552906 [SEP] 2024新款尤尼克斯羽毛球包男女网球双肩背包yy官方正品大容量收纳 [SEP] 398.0 to 468.0 [SEP] 731208858283 [SEP] YONEX尤尼克斯新款羽毛球包yy手提方包BA309CR大容量便携时尚正品 [SEP] 283.0 [SEP] 818249730776 [SEP] 新款羽毛球包双肩背包独立鞋仓拍仓男女专业羽网球拍包韩版大容量 [SEP] 89.0 to 98.0 [SEP] 933020624030 [SEP] 耿鬼皮卡丘印花羽毛球包包学生实用可爱便携大容量羽毛球拍收纳袋 [SEP] 17.0 to 39.0 [SEP] 886440288385 [SEP] 李宁羽毛球包男女专业多功能运动篮球网球双肩包开学培训学生书包 [SEP] 239.0 to 599.0 [SEP] 616277747632 [SEP] 日系和风纯棉",
+            "model_raw_response": "Thought: 从搜索结果中，商品“661648188041”（羽毛球拍拍套2支装收纳袋便携羽毛球拍袋保护套）价格在16.0到68.0元之间，符合预算范围，且“便携”和“收纳”符合用户对“单肩便携”的需求。我会点击该商品进行进一步查看。\nAction: click[661648188041]",
+            "parsed_action": "click[661648188041]"
+          },
+          {
+            "turn": 3,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 找一下那种单肩便携的红色羽毛球包，预算七十元上下。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 015蓝色 拍套（可装两个拍子） [SEP] 012粉色 拍套（可装两个拍子） [SEP] 003红色 拍套+隔热层（可装两只装） [SEP] 308羽毛球包 蓝色 6支装+鞋仓 [SEP] 款1：黑色【大容量+可装2支+牛津布】 [SEP] 018蓝色 拍套（可装两个拍子） [SEP] 203羽毛球包 黑色 3支装+鞋仓 [SEP] 款2：红色【大容量+可装2支+牛津布】 [SEP] 款2：粉色【大容量+可装2支+牛津布】 [SEP] 305羽毛球包 蓝色 6支装+鞋仓 [SEP] 003黑色 拍套+隔热层（可装两只装） [SEP] 款2：黑红色【大容量+可装2支+牛津布】 [SEP] 015红色 拍套（可装两个拍子） [SEP] 003蓝色 拍套+隔热层（可装两只装） [SEP] 012蓝色 拍套（可装两个拍子） [SEP] 018红色 拍套（可装两个拍子） [SEP] 012黑色 拍套（可装两个拍子） [SEP] 305羽毛球包 红色 6支装+鞋仓 [SEP] 203羽毛球包 蓝色 3支装+鞋仓 [SEP] 309羽毛球包 黑色 3支装+鞋仓 [SEP] 款2：黑白色【大容量+可装2支+",
+            "model_raw_response": "Thought: 用户需要红色、单肩便携的羽毛球包，且预算在70元左右。从颜色分类中，“003红色 拍套+隔热层（可装两只装）”和“款1：红色【大容量+可装2支+牛津布】”都符合“红色”和“便携”的需求，且价格在预算范围内。我会优先点击“003红色 拍套+隔热层（可装两只装）”以匹配“便携”和“红色”的需求。\nAction: click[003红色 拍套+隔热层（可装两只装）]",
+            "parsed_action": "click[003红色 拍套+隔热层（可装两只装）]"
+          },
+          {
+            "turn": 4,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 找一下那种单肩便携的红色羽毛球包，预算七十元上下。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 015蓝色 拍套（可装两个拍子） [SEP] 012粉色 拍套（可装两个拍子） [SEP] 003红色 拍套+隔热层（可装两只装） [SEP] 308羽毛球包 蓝色 6支装+鞋仓 [SEP] 款1：黑色【大容量+可装2支+牛津布】 [SEP] 018蓝色 拍套（可装两个拍子） [SEP] 203羽毛球包 黑色 3支装+鞋仓 [SEP] 款2：红色【大容量+可装2支+牛津布】 [SEP] 款2：粉色【大容量+可装2支+牛津布】 [SEP] 305羽毛球包 蓝色 6支装+鞋仓 [SEP] 003黑色 拍套+隔热层（可装两只装） [SEP] 款2：黑红色【大容量+可装2支+牛津布】 [SEP] 015红色 拍套（可装两个拍子） [SEP] 003蓝色 拍套+隔热层（可装两只装） [SEP] 012蓝色 拍套（可装两个拍子） [SEP] 018红色 拍套（可装两个拍子） [SEP] 012黑色 拍套（可装两个拍子） [SEP] 305羽毛球包 红色 6支装+鞋仓 [SEP] 203羽毛球包 蓝色 3支装+鞋仓 [SEP] 309羽毛球包 黑色 3支装+鞋仓 [SEP] 款2：黑白色【大容量+可装2支+",
+            "model_raw_response": "Thought: 用户需要红色、单肩便携的羽毛球包，且预算在70元左右。目前选中的是“003红色 拍套+隔热层（可装两只装）”，价格为32元，符合预算范围，且满足“红色”和“便携”的需求。下一步点击“Buy Now”购买该商品。\nAction: click[buy now]",
+            "parsed_action": "click[buy now]"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "case_id": "C09",
+    "archetype": "Unresolvable_Benchmark_Option_Underspecification",
+    "rationale": "Epistemic limit case: both E1 and E3 found and bought the exact target product, but the required goal_option is absent from both instruction_simple and sanitized user_persona.",
+    "task_id": "644274726361",
+    "ground_truth": {
+      "manifest_index": 934,
+      "domain": "美妆个护健康",
+      "category": "美容美体仪器›女士脱毛/剃毛器",
+      "target_title": "日本松下女士电动剃毛器ES-WL50全身体毛腿腋毛修剪器私处剃毛刀",
+      "pricing": [
+        220.0,
+        230.0
+      ],
+      "instruction_simple_visible": "我需要一款适用于电动剃毛器的替换刀头，女士全身可用的那种，预算在220元左右。",
+      "instruction_full_hidden": "手中有一款来自日本的电动剃毛器，准备修剪全身的体毛，但缺少与之匹配的刀头，能给我找一款适合女士使用的款式吗？我的预算在220元左右。",
+      "goal_options": [
+        "专用替换刀头"
+      ],
+      "attributes": [
+        "日本",
+        "电动",
+        "全身",
+        "体毛"
+      ],
+      "persona_recent_keywords": [
+        "日本进口的私处剃毛刀头",
+        "体毛、腿毛、腋毛修剪适配的刀头"
+      ],
+      "persona_size_pref": {},
+      "cust_options_groups": [
+        "颜色分类"
+      ]
+    },
+    "models": {
+      "E0_Base": {
+        "mece_category": "01_SUCCESS_TARGET",
+        "status": "success",
+        "steps": 4,
+        "reward_metrics": {
+          "r_loose": 1.0,
+          "r_strict": 1.0,
+          "r_succ": 1.0,
+          "r_finish": 1.0,
+          "r_category": 1.0,
+          "r_attribute": 1.0,
+          "r_option": 1.0,
+          "r_price": 1.0,
+          "r_alpha": 1.0
+        },
+        "actions": [
+          "search[日本进口 全身适用 电动剃毛器刀头]",
+          "click[644274726361]",
+          "click[专用替换刀头]",
+          "click[buy now]"
+        ],
+        "purchased_asin": "644274726361",
+        "purchased_title": "日本松下女士电动剃毛器ES-WL50全身体毛腿腋毛修剪器私处剃毛刀",
+        "purchased_options": {
+          "颜色分类": "专用替换刀头"
+        },
+        "first_8_turns": [
+          {
+            "turn": 1,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "我需要一款适用于电动剃毛器的替换刀头，女士全身可用的那种，预算在220元左右。\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+            "model_raw_response": "Thought: 根据用户的个人文档，用户偏好日系品牌，且对体毛精细护理有需求，因此优先考虑符合这些偏好的品牌和功能。同时，用户最近搜索了“日本进口的私处剃毛器刀头”和“体毛、腿毛、腋毛修剪适配的刀头”，说明她需要适用于全身的剃毛器刀头，且对刀头的适用性和舒适性有较高要求。结合预算220元，我将使用“日本进口”和“全身适用”作为搜索关键词，以找到最符合用户需求的商品。\n\nAction: search[日本进口 全身适用 电动剃毛器刀头]",
+            "parsed_action": "search[日本进口 全身适用 电动剃毛器刀头]"
+          },
+          {
+            "turn": 2,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 我需要一款适用于电动剃毛器的替换刀头，女士全身可用的那种，预算在220元左右。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 915902047849 [SEP] 进口Ulike双头多功能电动静音剃毛器刮毛刀全身腋下私处阴毛专用 [SEP] 82.0 to 86.0 [SEP] 644274726361 [SEP] 日本松下女士电动剃毛器ES-WL50全身体毛腿腋毛修剪器私处剃毛刀 [SEP] 220.0 to 230.0 [SEP] 618217007402 [SEP] 女士剃毛器电动口红脱毛器私处腋下脸部唇毛全身刮毛器刀脱毛仪男 [SEP] 25.0 to 43.0 [SEP] 907294947264 [SEP] OES女士剃毛器英国品牌阴毛私密处小花园修毛神器电动全身脱毛仪 [SEP] 65.0 [SEP] 902798164779 [SEP] 电动剃毛器私密男女学生专用脱毛仪腋毛私处刮毛刀脱手毛腿毛神器 [SEP] 199.0 [SEP] 908549075049 [SEP] Munxu刮毛刀电动刮毛刀剃毛器mu刮毛刀腋下全身私处脱毛神器 [SEP] 158.0 to 178.0 [SEP] 853096383908 [SEP] 日本",
+            "model_raw_response": "Thought: 根据用户的预算（220元）和需求（适用于电动剃毛器的替换刀头，女士全身可用），我需要筛选出价格在220元以内的商品。同时，用户偏好日系品牌，因此优先考虑松下（Panasonic）等品牌。从当前页面中，商品“日本松下女士电动剃毛器ES-WL50全身体毛腿腋毛修剪器私处剃毛刀”价格为220元，符合预算且品牌符合用户偏好。因此，我将点击该商品以进一步查看详细信息。\n\nAction: click[644274726361]",
+            "parsed_action": "click[644274726361]"
+          },
+          {
+            "turn": 3,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 我需要一款适用于电动剃毛器的替换刀头，女士全身可用的那种，预算在220元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] es-wl40 [SEP] 专用替换刀头 [SEP] es-wl50 [SEP] 包装破损es-wl50 [SEP] 日本松下女士电动剃毛器ES-WL50全身体毛腿腋毛修剪器私处剃毛刀 [SEP] 价格: 220.0 to 230.0 [SEP] 店铺: 白丽健日本速购 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"es-wl40\", \"专用替换刀头\", \"es-wl50\", \"包装破损es-wl50\"]",
+            "model_raw_response": "Thought: 用户需要的是适用于电动剃毛器的替换刀头，因此“专用替换刀头”是最符合需求的选项。此外，用户偏好日系品牌，而该商品是松下品牌，符合其偏好。因此，点击“专用替换刀头”以确认是否符合用户需求。\n\nAction: click[专用替换刀头]",
+            "parsed_action": "click[专用替换刀头]"
+          },
+          {
+            "turn": 4,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 我需要一款适用于电动剃毛器的替换刀头，女士全身可用的那种，预算在220元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] es-wl40 [SEP] 专用替换刀头 [SEP] es-wl50 [SEP] 包装破损es-wl50 [SEP] 日本松下女士电动剃毛器ES-WL50全身体毛腿腋毛修剪器私处剃毛刀 [SEP] 价格: 220 [SEP] 店铺: 白丽健日本速购 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"es-wl40\", \"专用替换刀头\", \"es-wl50\", \"包装破损es-wl50\"]",
+            "model_raw_response": "Thought: 用户需要的是适用于电动剃毛器的替换刀头，而当前页面显示的是“日本松下女士电动剃毛器ES-WL50全身体毛腿腋毛修剪器私处剃毛刀”，价格为220元，符合预算。由于用户偏好日系品牌，且该商品是松下品牌，因此可以直接点击“Buy Now”进行购买。\n\nAction: click[buy now]",
+            "parsed_action": "click[buy now]"
+          }
+        ]
+      },
+      "E1_SFT": {
+        "mece_category": "05_B1_BOUGHT_TARGET_WRONG_OPT_VALUE",
+        "status": "terminal_unsuccessful",
+        "steps": 4,
+        "reward_metrics": {
+          "r_loose": 0.8333333333333334,
+          "r_strict": 0.0,
+          "r_succ": 0.0,
+          "r_finish": 1.0,
+          "r_category": 1.0,
+          "r_attribute": 1.0,
+          "r_option": 0.0,
+          "r_price": 1.0,
+          "r_alpha": 0.0
+        },
+        "actions": [
+          "search[Panasonic 电动剃毛器 替换刀头 体毛护理]",
+          "click[644274726361]",
+          "click[es-wl50]",
+          "click[buy now]"
+        ],
+        "purchased_asin": "644274726361",
+        "purchased_title": "日本松下女士电动剃毛器ES-WL50全身体毛腿腋毛修剪器私处剃毛刀",
+        "purchased_options": {
+          "颜色分类": "es-wl50"
+        },
+        "first_8_turns": [
+          {
+            "turn": 1,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "我需要一款适用于电动剃毛器的替换刀头，女士全身可用的那种，预算在220元左右。\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+            "model_raw_response": "Thought: 根据用户的偏好，他们倾向于日系品牌，且有体毛精细护理需求，因此优先考虑“Panasonic/松下”品牌。同时，用户预算为220元左右，结合品牌偏好和功能需求，搜索“Panasonic 电动剃毛器 替换刀头 体毛护理”可以找到最符合要求的商品。\nAction: search[Panasonic 电动剃毛器 替换刀头 体毛护理]",
+            "parsed_action": "search[Panasonic 电动剃毛器 替换刀头 体毛护理]"
+          },
+          {
+            "turn": 2,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 我需要一款适用于电动剃毛器的替换刀头，女士全身可用的那种，预算在220元左右。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 587297086600 [SEP] 刘海削发刀打薄器私处护理刮毛刀剃毛器比基尼阴毛发梢修剪器脱毛 [SEP] 5.0 to 18.0 [SEP] 813186150631 [SEP] schick舒芙蜜桃刀小丝滑舒绮刀头剃毛器替换刀片电动剃毛器替换头 [SEP] 31.0 to 63.0 [SEP] 938768086353 [SEP] 德国电动刮毛刀女生腋下私密处修剪剃毛器男女士专用安全刮毛神器 [SEP] 619.0 to 729.0 [SEP] 936950274811 [SEP] 德国剃毛器电动刮毛刀男女士私处专用腋毛下女生脱毛仪修剪机器 [SEP] 888.0 [SEP] 644274726361 [SEP] 日本松下女士电动剃毛器ES-WL50全身体毛腿腋毛修剪器私处剃毛刀 [SEP] 220.0 to 230.0 [SEP] 934054732284 [SEP] schick舒芙舒适刮毛刀腋毛腿毛腋下脱毛私密私处女士剃毛仪专用 [SEP] 28.0 to 54.0 [SEP] 807614584661 [",
+            "model_raw_response": "Thought: 用户预算为220元左右，且明确提到“女士全身可用”，因此优先选择适合全身使用的电动剃毛器替换刀头。商品编号“644274726361”是“日本松下女士电动剃毛器ES-WL50全身体毛腿腋毛修剪器私处剃毛刀”，价格区间为220.0到230.0元，完全符合预算，且品牌为松下，符合用户偏好。因此，点击该商品。\nAction: click[644274726361]",
+            "parsed_action": "click[644274726361]"
+          },
+          {
+            "turn": 3,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 我需要一款适用于电动剃毛器的替换刀头，女士全身可用的那种，预算在220元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] es-wl40 [SEP] 专用替换刀头 [SEP] es-wl50 [SEP] 包装破损es-wl50 [SEP] 日本松下女士电动剃毛器ES-WL50全身体毛腿腋毛修剪器私处剃毛刀 [SEP] 价格: 220.0 to 230.0 [SEP] 店铺: 白丽健日本速购 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"es-wl40\", \"专用替换刀头\", \"es-wl50\", \"包装破损es-wl50\"]",
+            "model_raw_response": "Thought: 用户需要的是适用于电动剃毛器的替换刀头，且明确提到“女士全身可用”，因此选择“es-wl50”规格，该规格是该商品的主打规格，适用于全身剃毛，符合用户需求。点击“es-wl50”以选择规格。\nAction: click[es-wl50]",
+            "parsed_action": "click[es-wl50]"
+          },
+          {
+            "turn": 4,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 我需要一款适用于电动剃毛器的替换刀头，女士全身可用的那种，预算在220元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] es-wl40 [SEP] 专用替换刀头 [SEP] es-wl50 [SEP] 包装破损es-wl50 [SEP] 日本松下女士电动剃毛器ES-WL50全身体毛腿腋毛修剪器私处剃毛刀 [SEP] 价格: 230 [SEP] 店铺: 白丽健日本速购 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"es-wl40\", \"专用替换刀头\", \"es-wl50\", \"包装破损es-wl50\"]",
+            "model_raw_response": "Thought: 用户已经选择了“es-wl50”规格，价格为230元，符合预算范围。现在可以点击“Buy Now”进行购买，完成选购流程。\nAction: click[buy now]",
+            "parsed_action": "click[buy now]"
+          }
+        ]
+      },
+      "E3_SFTinit_GRPO": {
+        "mece_category": "05_B1_BOUGHT_TARGET_WRONG_OPT_VALUE",
+        "status": "terminal_unsuccessful",
+        "steps": 4,
+        "reward_metrics": {
+          "r_loose": 0.8333333333333334,
+          "r_strict": 0.0,
+          "r_succ": 0.0,
+          "r_finish": 1.0,
+          "r_category": 1.0,
+          "r_attribute": 1.0,
+          "r_option": 0.0,
+          "r_price": 1.0,
+          "r_alpha": 0.0
+        },
+        "actions": [
+          "search[电动剃毛器替换刀头 女士全身 剃毛刀头 220元]",
+          "click[644274726361]",
+          "click[es-wl50]",
+          "click[buy now]"
+        ],
+        "purchased_asin": "644274726361",
+        "purchased_title": "日本松下女士电动剃毛器ES-WL50全身体毛腿腋毛修剪器私处剃毛刀",
+        "purchased_options": {
+          "颜色分类": "es-wl50"
+        },
+        "first_8_turns": [
+          {
+            "turn": 1,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "我需要一款适用于电动剃毛器的替换刀头，女士全身可用的那种，预算在220元左右。\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+            "model_raw_response": "Thought: 根据用户需求，我需要搜索适用于电动剃毛器的替换刀头，同时考虑女士全身使用和预算限制。关键词应涵盖“电动剃毛器替换刀头”、“女士全身剃毛刀头”和预算范围。\nAction: search[电动剃毛器替换刀头 女士全身 剃毛刀头 220元]",
+            "parsed_action": "search[电动剃毛器替换刀头 女士全身 剃毛刀头 220元]"
+          },
+          {
+            "turn": 2,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 我需要一款适用于电动剃毛器的替换刀头，女士全身可用的那种，预算在220元左右。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 938768086353 [SEP] 德国电动刮毛刀女生腋下私密处修剪剃毛器男女士专用安全刮毛神器 [SEP] 619.0 to 729.0 [SEP] 644274726361 [SEP] 日本松下女士电动剃毛器ES-WL50全身体毛腿腋毛修剪器私处剃毛刀 [SEP] 220.0 to 230.0 [SEP] 936950274811 [SEP] 德国剃毛器电动刮毛刀男女士私处专用腋毛下女生脱毛仪修剪机器 [SEP] 888.0 [SEP] 669580206220 [SEP] 温和脱毛~Schick舒芙舒适女士刮毛刀女腋下剃毛腋毛腿毛神器全身 [SEP] 27.0 to 64.0 [SEP] 556716021283 [SEP] Schick舒芙剃毛刀屈臣氏刮毛刀全身修剪脱毛器除腋毛刀头私密女士 [SEP] 36.0 to 196.0 [SEP] 44617618881 [SEP] 屈臣氏女士用剃毛刀刮毛腋毛腋下舒芙仕女除毛替换刀头肥皂脱毛器 [SEP] 29.0 to 89.0 [SEP] 807614584661",
+            "model_raw_response": "Thought: 根据预算和需求，日本松下女士电动剃毛器ES-WL50全身体毛腿腋毛修剪器私处剃毛刀是最符合要求的商品，价格在220元以内，且适用于全身剃毛。我将点击该商品。\nAction: click[644274726361]",
+            "parsed_action": "click[644274726361]"
+          },
+          {
+            "turn": 3,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 我需要一款适用于电动剃毛器的替换刀头，女士全身可用的那种，预算在220元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] es-wl40 [SEP] 专用替换刀头 [SEP] es-wl50 [SEP] 包装破损es-wl50 [SEP] 日本松下女士电动剃毛器ES-WL50全身体毛腿腋毛修剪器私处剃毛刀 [SEP] 价格: 220.0 to 230.0 [SEP] 店铺: 白丽健日本速购 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"es-wl40\", \"专用替换刀头\", \"es-wl50\", \"包装破损es-wl50\"]",
+            "model_raw_response": "Thought: 用户需要的是适用于电动剃毛器的替换刀头，且该商品已明确为日本松下ES-WL50全身体毛腿腋毛修剪器私处剃毛刀，符合预算和使用需求。我将点击“es-wl50”以选择正确的规格。\nAction: click[es-wl50]",
+            "parsed_action": "click[es-wl50]"
+          },
+          {
+            "turn": 4,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 我需要一款适用于电动剃毛器的替换刀头，女士全身可用的那种，预算在220元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] es-wl40 [SEP] 专用替换刀头 [SEP] es-wl50 [SEP] 包装破损es-wl50 [SEP] 日本松下女士电动剃毛器ES-WL50全身体毛腿腋毛修剪器私处剃毛刀 [SEP] 价格: 230 [SEP] 店铺: 白丽健日本速购 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"es-wl40\", \"专用替换刀头\", \"es-wl50\", \"包装破损es-wl50\"]",
+            "model_raw_response": "Thought: 用户需要的是适用于电动剃毛器的替换刀头，且已选择ES-WL50规格，价格为230元，符合预算和需求。现在可以点击“buy now”完成购买。\nAction: click[buy now]",
+            "parsed_action": "click[buy now]"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "case_id": "C10",
+    "archetype": "Direct_GRPO_Native_Obs_InvalidAction_vs_E1_Success",
+    "rationale": "Uses newly received NVIDIA [506,542) native policy_observation (not replay) showing how Direct GRPO without SFT cold-start triggers EA-08 instant episode death on an invalid action where E1 succeeds.",
+    "task_id": "918830854883",
+    "ground_truth": {
+      "manifest_index": 509,
+      "domain": "美妆个护健康",
+      "category": "个人护理/保健/按摩器材›按摩器材›腹部按摩器/揉腹仪",
+      "target_title": "刷脂电动经络刷按摩全身通用疏通筋络刷腿刮痧仪器揉肚子背部神器",
+      "pricing": [
+        76.0,
+        96.0
+      ],
+      "instruction_simple_visible": "给我推荐一下适合全身使用的电动经络刷，能适用于减脂场景，价格在100元左右。",
+      "instruction_full_hidden": "想挑个合适的全身适用的电动经络刷，要可以疏通筋脉，并具备刮痧和热敷的功能，能减少脂肪，并且能支持充电使用，可以调节温度，震动大小和微电的档位，还要能附带精油、穴位讲解图和指导使用的视频，售价大概在100元上下的那一款。",
+      "goal_options": [
+        "【无线充电款】9档热敷+9档震动+9档微电+10ML精油*2+穴位图+教学视频"
+      ],
+      "attributes": [
+        "刷脂",
+        "电动",
+        "全身通用",
+        "疏通筋络",
+        "刮痧"
+      ],
+      "persona_recent_keywords": [
+        "疏通筋脉可刮痧热敷的电动经络刷",
+        "可充电调节温度的无线电动经络刷",
+        "可调节震动大小和微电档位的电动经络刷",
+        "附带精油、穴位讲解图和指导使用视频的电动经络刷"
+      ],
+      "persona_size_pref": {},
+      "cust_options_groups": [
+        "颜色分类"
+      ]
+    },
+    "models": {
+      "E0_Base": {
+        "mece_category": "07_B1_TARGET_INVALID_OR_MALFORMED",
+        "status": "invalid_action",
+        "steps": 3,
+        "reward_metrics": {
+          "r_loose": 0.0,
+          "r_strict": 0.0,
+          "r_succ": 0.0,
+          "r_finish": 0.0,
+          "r_category": 0.0,
+          "r_attribute": 0.0,
+          "r_option": 0.0,
+          "r_price": 0.0,
+          "r_alpha": 0.0
+        },
+        "actions": [
+          "search[电动经络刷 减脂 全身 100元]",
+          "click[918830854883]",
+          "click[\"【无线充电款】9档热敷+9档震动+9档微电+10ml精油*2+穴位图+教学视频\"]"
+        ],
+        "purchased_asin": null,
+        "purchased_title": "",
+        "purchased_options": {},
+        "first_8_turns": [
+          {
+            "turn": 1,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "给我推荐一下适合全身使用的电动经络刷，能适用于减脂场景，价格在100元左右。\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+            "model_raw_response": "Thought: 根据用户的兴趣偏好和需求，他们倾向于“按摩理疗”和“运动健康”类目，且关注品牌如Keep、麦瑞克等。用户希望购买价格在100元左右、能用于减脂场景的全身电动经络刷。因此，我需要搜索相关商品，并筛选出符合价格和功能要求的选项。\n\nAction: search[电动经络刷 减脂 全身 100元]",
+            "parsed_action": "search[电动经络刷 减脂 全身 100元]"
+          },
+          {
+            "turn": 2,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 给我推荐一下适合全身使用的电动经络刷，能适用于减脂场景，价格在100元左右。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 918830854883 [SEP] 刷脂电动经络刷按摩全身通用疏通筋络刷腿刮痧仪器揉肚子背部神器 [SEP] 76.0 to 96.0 [SEP] 941621316471 [SEP] 电动经络刷刮痧仪全身通用经络带脉疏通神器腹部肚子按摩揉腹仪 [SEP] 76.0 to 96.0 [SEP] 940955471715 [SEP] 康浦电动经络刷全身通用疏通按摩仪器腹部肚子背部揉腹按摩器热敷 [SEP] 77.0 to 97.0 [SEP] 895616147860 [SEP] 宫氏30档电动经络刷全身通用加热刮痧揉腹仪按摩刷肚子带脉疏通 [SEP] 43.0 to 165.0 [SEP] 895633227176 [SEP] 电动刮痧仪器经络刷全身通用淋巴疏通拔罐揉腹背部按摩神器家用 [SEP] 48.0 to 156.0 [SEP] 925181120180 [SEP] 日本动感单车mini超静音室内房家用健身自行车减肥运动器材磁控 [SEP] 799.0 to 1758.0 [SEP] 898541253173 [",
+            "model_raw_response": "Thought: 用户希望购买价格在100元左右、适合全身使用的电动经络刷，并且适用于减脂场景。从当前页面结果来看，部分商品的价格区间符合要求，例如“刷脂电动经络刷按摩全身通用疏通筋络刷腿刮痧仪器揉肚子背部神器”（76.0 to 96.0）和“腰部按摩器揉腹仪腰带全自动揉捏加热腰腹部瘦身减肚子震动甩脂”（48.0 to 72.0）。这些商品符合用户需求，可以进一步点击查看详细信息。\n\nAction: click[918830854883]",
+            "parsed_action": "click[918830854883]"
+          },
+          {
+            "turn": 3,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 给我推荐一下适合全身使用的电动经络刷，能适用于减脂场景，价格在100元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 【无线充电款】9档热敷+9档震动+9档微电+10ml精油*2+穴位图+教学视频 [SEP] 【刮痧拔罐仪】-热敷按摩+养生刮痧+拔罐走罐 [SEP] 刷脂电动经络刷按摩全身通用疏通筋络刷腿刮痧仪器揉肚子背部神器 [SEP] 价格: 76.0 to 96.0 [SEP] 店铺: 琪如个人护理直销 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"【无线充电款】9档热敷+9档震动+9档微电+10ml精油*2+穴位图+教学视频\", \"【刮痧拔罐仪】-热敷按摩+养生刮痧+拔罐走罐\"]",
+            "model_raw_response": "Thought: 用户需要的是适合全身使用、适用于减脂场景的电动经络刷，价格在100元左右。当前商品“刷脂电动经络刷按摩全身通用疏通筋络刷腿刮痧仪器揉肚子背部神器”符合价格区间，并且描述中提到“刷脂”、“全身按摩”、“刮痧”等功能，符合用户需求。为了进一步确认商品是否符合用户需求，应点击【无线充电款】9档热敷+9档震动+9档微电+10ml精油*2+穴位图+教学视频，以查看具体功能和规格。\n\nAction: click[\"【无线充电款】9档热敷+9档震动+9档微电+10ml精油*2+穴位图+教学视频\"]",
+            "parsed_action": "click[\"【无线充电款】9档热敷+9档震动+9档微电+10ml精油*2+穴位图+教学视频\"]"
+          }
+        ]
+      },
+      "E1_SFT": {
+        "mece_category": "01_SUCCESS_TARGET",
+        "status": "success",
+        "steps": 4,
+        "reward_metrics": {
+          "r_loose": 1.0,
+          "r_strict": 1.0,
+          "r_succ": 1.0,
+          "r_finish": 1.0,
+          "r_category": 1.0,
+          "r_attribute": 1.0,
+          "r_option": 1.0,
+          "r_price": 1.0,
+          "r_alpha": 1.0
+        },
+        "actions": [
+          "search[全身电动经络刷 减脂 100元]",
+          "click[918830854883]",
+          "click[【无线充电款】9档热敷+9档震动+9档微电+10ml精油*2+穴位图+教学视频]",
+          "click[buy now]"
+        ],
+        "purchased_asin": "918830854883",
+        "purchased_title": "刷脂电动经络刷按摩全身通用疏通筋络刷腿刮痧仪器揉肚子背部神器",
+        "purchased_options": {
+          "颜色分类": "【无线充电款】9档热敷+9档震动+9档微电+10ml精油*2+穴位图+教学视频"
+        },
+        "first_8_turns": [
+          {
+            "turn": 1,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "给我推荐一下适合全身使用的电动经络刷，能适用于减脂场景，价格在100元左右。\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+            "model_raw_response": "Thought: 用户明确表示需要适合全身使用的电动经络刷，适用于减脂场景，价格在100元左右。基于此，我将通过搜索功能查找相关商品，以匹配用户需求。\nAction: search[全身电动经络刷 减脂 100元]",
+            "parsed_action": "search[全身电动经络刷 减脂 100元]"
+          },
+          {
+            "turn": 2,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 给我推荐一下适合全身使用的电动经络刷，能适用于减脂场景，价格在100元左右。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 918830854883 [SEP] 刷脂电动经络刷按摩全身通用疏通筋络刷腿刮痧仪器揉肚子背部神器 [SEP] 76.0 to 96.0 [SEP] 941621316471 [SEP] 电动经络刷刮痧仪全身通用经络带脉疏通神器腹部肚子按摩揉腹仪 [SEP] 76.0 to 96.0 [SEP] 940955471715 [SEP] 康浦电动经络刷全身通用疏通按摩仪器腹部肚子背部揉腹按摩器热敷 [SEP] 77.0 to 97.0 [SEP] 895616147860 [SEP] 宫氏30档电动经络刷全身通用加热刮痧揉腹仪按摩刷肚子带脉疏通 [SEP] 43.0 to 165.0 [SEP] 895633227176 [SEP] 电动刮痧仪器经络刷全身通用淋巴疏通拔罐揉腹背部按摩神器家用 [SEP] 48.0 to 156.0 [SEP] 925181120180 [SEP] 日本动感单车mini超静音室内房家用健身自行车减肥运动器材磁控 [SEP] 799.0 to 1758.0 [SEP] 898541253173 [",
+            "model_raw_response": "Thought: 用户需要价格在100元左右的全身电动经络刷，适用于减脂场景。在搜索结果中，商品“刷脂电动经络刷按摩全身通用疏通筋络刷腿刮痧仪器揉肚子背部神器”符合价格和功能要求。我将点击该商品以进一步查看其规格和详情。\nAction: click[918830854883]",
+            "parsed_action": "click[918830854883]"
+          },
+          {
+            "turn": 3,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 给我推荐一下适合全身使用的电动经络刷，能适用于减脂场景，价格在100元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 【无线充电款】9档热敷+9档震动+9档微电+10ml精油*2+穴位图+教学视频 [SEP] 【刮痧拔罐仪】-热敷按摩+养生刮痧+拔罐走罐 [SEP] 刷脂电动经络刷按摩全身通用疏通筋络刷腿刮痧仪器揉肚子背部神器 [SEP] 价格: 76.0 to 96.0 [SEP] 店铺: 琪如个人护理直销 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"【无线充电款】9档热敷+9档震动+9档微电+10ml精油*2+穴位图+教学视频\", \"【刮痧拔罐仪】-热敷按摩+养生刮痧+拔罐走罐\"]",
+            "model_raw_response": "Thought: 用户需要适合全身使用的电动经络刷，适用于减脂场景，且价格在100元左右。当前商品“刷脂电动经络刷按摩全身通用疏通筋络刷腿刮痧仪器揉肚子背部神器”价格在76.0至96.0元之间，符合预算。我将点击“【无线充电款】9档热敷+9档震动+9档微电+10ml精油*2+穴位图+教学视频”以选择最符合需求的规格。\nAction: click[【无线充电款】9档热敷+9档震动+9档微电+10ml精油*2+穴位图+教学视频]",
+            "parsed_action": "click[【无线充电款】9档热敷+9档震动+9档微电+10ml精油*2+穴位图+教学视频]"
+          },
+          {
+            "turn": 4,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 给我推荐一下适合全身使用的电动经络刷，能适用于减脂场景，价格在100元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 【无线充电款】9档热敷+9档震动+9档微电+10ml精油*2+穴位图+教学视频 [SEP] 【刮痧拔罐仪】-热敷按摩+养生刮痧+拔罐走罐 [SEP] 刷脂电动经络刷按摩全身通用疏通筋络刷腿刮痧仪器揉肚子背部神器 [SEP] 价格: 96 [SEP] 店铺: 琪如个人护理直销 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"【无线充电款】9档热敷+9档震动+9档微电+10ml精油*2+穴位图+教学视频\", \"【刮痧拔罐仪】-热敷按摩+养生刮痧+拔罐走罐\"]",
+            "model_raw_response": "Thought: 用户需要适合全身使用的电动经络刷，适用于减脂场景，且价格在100元左右。当前商品“刷脂电动经络刷按摩全身通用疏通筋络刷腿刮痧仪器揉肚子背部神器”已选择“【无线充电款】9档热敷+9档震动+9档微电+10ml精油*2+穴位图+教学视频”规格，价格为96元，符合预算和需求。现在可以点击“Buy Now”进行购买。\nAction: click[buy now]",
+            "parsed_action": "click[buy now]"
+          }
+        ]
+      },
+      "E3_SFTinit_GRPO": {
+        "mece_category": "01_SUCCESS_TARGET",
+        "status": "success",
+        "steps": 4,
+        "reward_metrics": {
+          "r_loose": 1.0,
+          "r_strict": 1.0,
+          "r_succ": 1.0,
+          "r_finish": 1.0,
+          "r_category": 1.0,
+          "r_attribute": 1.0,
+          "r_option": 1.0,
+          "r_price": 1.0,
+          "r_alpha": 1.0
+        },
+        "actions": [
+          "search[全身电动经络刷 减脂 100元]",
+          "click[918830854883]",
+          "click[【无线充电款】9档热敷+9档震动+9档微电+10ml精油*2+穴位图+教学视频]",
+          "click[buy now]"
+        ],
+        "purchased_asin": "918830854883",
+        "purchased_title": "刷脂电动经络刷按摩全身通用疏通筋络刷腿刮痧仪器揉肚子背部神器",
+        "purchased_options": {
+          "颜色分类": "【无线充电款】9档热敷+9档震动+9档微电+10ml精油*2+穴位图+教学视频"
+        },
+        "first_8_turns": [
+          {
+            "turn": 1,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "给我推荐一下适合全身使用的电动经络刷，能适用于减脂场景，价格在100元左右。\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+            "model_raw_response": "Thought: 用户明确表示需要适合全身使用的电动经络刷，适用于减脂场景，价格在100元左右。基于此，我将通过搜索功能查找相关商品，以筛选出最符合需求的选项。\nAction: search[全身电动经络刷 减脂 100元]",
+            "parsed_action": "search[全身电动经络刷 减脂 100元]"
+          },
+          {
+            "turn": 2,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 给我推荐一下适合全身使用的电动经络刷，能适用于减脂场景，价格在100元左右。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 918830854883 [SEP] 刷脂电动经络刷按摩全身通用疏通筋络刷腿刮痧仪器揉肚子背部神器 [SEP] 76.0 to 96.0 [SEP] 941621316471 [SEP] 电动经络刷刮痧仪全身通用经络带脉疏通神器腹部肚子按摩揉腹仪 [SEP] 76.0 to 96.0 [SEP] 940955471715 [SEP] 康浦电动经络刷全身通用疏通按摩仪器腹部肚子背部揉腹按摩器热敷 [SEP] 77.0 to 97.0 [SEP] 895616147860 [SEP] 宫氏30档电动经络刷全身通用加热刮痧揉腹仪按摩刷肚子带脉疏通 [SEP] 43.0 to 165.0 [SEP] 895633227176 [SEP] 电动刮痧仪器经络刷全身通用淋巴疏通拔罐揉腹背部按摩神器家用 [SEP] 48.0 to 156.0 [SEP] 925181120180 [SEP] 日本动感单车mini超静音室内房家用健身自行车减肥运动器材磁控 [SEP] 799.0 to 1758.0 [SEP] 898541253173 [",
+            "model_raw_response": "Thought: 当前搜索结果中，商品“刷脂电动经络刷按摩全身通用疏通筋络刷腿刮痧仪器揉肚子背部神器”符合用户需求，适用于全身、减脂场景，并且价格在100元左右。我将点击该商品以进一步查看详情。\nAction: click[918830854883]",
+            "parsed_action": "click[918830854883]"
+          },
+          {
+            "turn": 3,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 给我推荐一下适合全身使用的电动经络刷，能适用于减脂场景，价格在100元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 【无线充电款】9档热敷+9档震动+9档微电+10ml精油*2+穴位图+教学视频 [SEP] 【刮痧拔罐仪】-热敷按摩+养生刮痧+拔罐走罐 [SEP] 刷脂电动经络刷按摩全身通用疏通筋络刷腿刮痧仪器揉肚子背部神器 [SEP] 价格: 76.0 to 96.0 [SEP] 店铺: 琪如个人护理直销 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"【无线充电款】9档热敷+9档震动+9档微电+10ml精油*2+穴位图+教学视频\", \"【刮痧拔罐仪】-热敷按摩+养生刮痧+拔罐走罐\"]",
+            "model_raw_response": "Thought: 该商品“刷脂电动经络刷按摩全身通用疏通筋络刷腿刮痧仪器揉肚子背部神器”符合用户需求，适用于全身、减脂场景，并且价格在100元左右。为了进一步确认其是否满足用户对功能和配件的需求，我将点击【无线充电款】9档热敷+9档震动+9档微电+10ml精油*2+穴位图+教学视频以查看其规格详情。\nAction: click[【无线充电款】9档热敷+9档震动+9档微电+10ml精油*2+穴位图+教学视频]",
+            "parsed_action": "click[【无线充电款】9档热敷+9档震动+9档微电+10ml精油*2+穴位图+教学视频]"
+          },
+          {
+            "turn": 4,
+            "obs_provenance": "replay-derived (4029/4029 token-verified)",
+            "observation_before_excerpt": "Instruction: [SEP] 给我推荐一下适合全身使用的电动经络刷，能适用于减脂场景，价格在100元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 【无线充电款】9档热敷+9档震动+9档微电+10ml精油*2+穴位图+教学视频 [SEP] 【刮痧拔罐仪】-热敷按摩+养生刮痧+拔罐走罐 [SEP] 刷脂电动经络刷按摩全身通用疏通筋络刷腿刮痧仪器揉肚子背部神器 [SEP] 价格: 96 [SEP] 店铺: 琪如个人护理直销 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"【无线充电款】9档热敷+9档震动+9档微电+10ml精油*2+穴位图+教学视频\", \"【刮痧拔罐仪】-热敷按摩+养生刮痧+拔罐走罐\"]",
+            "model_raw_response": "Thought: 该商品“刷脂电动经络刷按摩全身通用疏通筋络刷腿刮痧仪器揉肚子背部神器”价格为96元，符合用户预算，且具备无线充电、热敷、震动、微电等功能，满足全身使用和减脂场景的需求。我将点击【购买】按钮完成购买。\nAction: click[buy now]",
+            "parsed_action": "click[buy now]"
+          }
+        ]
+      },
+      "E2_Direct_GRPO_NV36": {
+        "obs_provenance": "original-logged (NVIDIA closeout/direct-eval-obslog@624c921)",
+        "status": "invalid_action",
+        "steps": 4,
+        "reward_metrics": {
+          "r_loose": 0.0,
+          "r_strict": 0.0,
+          "r_succ": 0.0,
+          "r_finish": 0.0,
+          "r_category": 0.0,
+          "r_attribute": 0.0,
+          "r_option": 0.0,
+          "r_price": 0.0,
+          "r_alpha": 0.0
+        },
+        "actions": [
+          "search[电动经络刷 减脂 全身 100元]",
+          "click[918830854883]",
+          "click[features]",
+          "click[buy now]"
+        ],
+        "turns": [
+          {
+            "turn": 1,
+            "policy_observation_excerpt": "给我推荐一下适合全身使用的电动经络刷，能适用于减脂场景，价格在100元左右。\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+            "model_raw_response": "Thought: 根据用户的兴趣偏好和需求，他们倾向于“按摩理疗”和“运动健康”类目，且关注品牌如Keep、麦瑞克等。用户希望购买价格在100元左右、能用于减脂场景的全身电动经络刷。因此，我需要搜索相关商品，并筛选出符合价格和功能要求的选项。\n\nAction: search[电动经络刷 减脂 全身 100元]"
+          },
+          {
+            "turn": 2,
+            "policy_observation_excerpt": "Instruction: [SEP] 给我推荐一下适合全身使用的电动经络刷，能适用于减脂场景，价格在100元左右。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 918830854883 [SEP] 刷脂电动经络刷按摩全身通用疏通筋络刷腿刮痧仪器揉肚子背部神器 [SEP] 76.0 to 96.0 [SEP] 941621316471 [SEP] 电动经络刷刮痧仪全身通用经络带脉疏通神器腹部肚子按摩揉腹仪 [SEP] 76.0 to 96.0 [SEP] 940955471715 [SEP] 康浦电动经络刷全身通用疏通按摩仪器腹部肚子背部揉腹按摩器热敷 [SEP] 77.0 to 97.0 [SEP] 895616147860 [SEP] 宫氏30档电动经络刷全身通用加热刮痧揉腹仪按摩刷肚子带脉疏通 [SEP] 43.0 to 165.0 [SEP] 895633227176 [SEP] 电动刮痧仪器经络刷全身通用淋巴疏通拔罐揉腹背部按摩神器家用 [SEP] 48.0 to 156.0 [SEP] 925181120180 [SEP] 日本动感单车mini超静音室内房家用健身自行车减肥运动器材磁控 [SEP] 799.0 to 1758.0 [SEP] 898541253173 [",
+            "model_raw_response": "Thought: 用户希望购买价格在100元左右、适合全身使用的电动经络刷，并且适用于减脂场景。从当前页面结果来看，部分商品的价格区间符合要求，例如“刷脂电动经络刷按摩全身通用疏通筋络刷腿刮痧仪器揉肚子背部神器”（76.0 to 96.0）和“腰部按摩器揉腹仪腰带全自动揉捏加热腰腹部瘦身减肚子震动甩脂”（48.0 to 72.0）。这些商品符合用户需求，可以进一步点击查看详细信息。\n\nAction: click[918830854883]"
+          },
+          {
+            "turn": 3,
+            "policy_observation_excerpt": "Instruction: [SEP] 给我推荐一下适合全身使用的电动经络刷，能适用于减脂场景，价格在100元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 【无线充电款】9档热敷+9档震动+9档微电+10ml精油*2+穴位图+教学视频 [SEP] 【刮痧拔罐仪】-热敷按摩+养生刮痧+拔罐走罐 [SEP] 刷脂电动经络刷按摩全身通用疏通筋络刷腿刮痧仪器揉肚子背部神器 [SEP] 价格: 76.0 to 96.0 [SEP] 店铺: 琪如个人护理直销 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"【无线充电款】9档热敷+9档震动+9档微电+10ml精油*2+穴位图+教学视频\", \"【刮痧拔罐仪】-热敷按摩+养生刮痧+拔罐走罐\"]",
+            "model_raw_response": "Thought: 用户需要的是适合全身使用、适用于减脂场景的电动经络刷，价格在100元左右。当前商品“刷脂电动经络刷按摩全身通用疏通筋络刷腿刮痧仪器揉肚子背部神器”符合价格区间，并且描述中提到“刷脂”、“全身”、“刮痧”等关键词，符合用户需求。为了进一步确认该商品是否符合用户需求，应点击“Features”查看其功能详情。\n\nAction: click[features]"
+          },
+          {
+            "turn": 4,
+            "policy_observation_excerpt": "Instruction: [SEP] 给我推荐一下适合全身使用的电动经络刷，能适用于减脂场景，价格在100元左右。 [SEP] Back to Search [SEP] < Prev [SEP] \n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+            "model_raw_response": "Thought: 在查看了商品的功能详情后，该电动经络刷具备“9档热敷”、“9档震动”、“9档微电”等功能，符合用户对“减脂场景”和“全身使用”的需求。同时，价格在76.0到96.0之间，符合用户预算。因此，该商品是符合用户需求的最佳选择，可以点击“Buy Now”进行购买。\n\nAction: click[buy now]"
+          }
+        ]
+      }
+    }
+  }
+]

@@ -1,0 +1,4 @@
+partial_experiment,n_observed,n_remaining,observed_r_succ,e0_r_succ_on_observed,e0_r_succ_on_remaining,e1_r_succ_on_observed,e1_r_succ_on_remaining,difficulty_adjusted_full_r_succ,plausible_99pct_full_lo,plausible_99pct_full_hi,required_rem_r_succ_to_tie_E0_10_28pct,required_rem_r_succ_to_tie_E1_27_10pct
+E2_DirectGRPO_local542,542,801,0.1052,0.1052,0.1011,0.2694,0.2722,0.1058,0.0891,0.1226,0.1011,0.3833
+SFT_25_local893,893,450,0.1075,0.1053,0.0978,0.28,0.2533,0.1041,0.092,0.1162,0.0933,0.5956
+SFT_50_local1164,1164,179,0.1452,0.1082,0.067,0.2706,0.2737,0.1454,0.1363,0.1545,-0.1732,1.0894

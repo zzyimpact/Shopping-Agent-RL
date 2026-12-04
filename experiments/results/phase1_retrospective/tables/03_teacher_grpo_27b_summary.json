@@ -1,0 +1,103 @@
+{
+  "teacher_exploratory_and_preference_assets": {
+    "total_frozen": 2659,
+    "exact_4_steps": 1883,
+    "multi_product_inspected_ge2": 70,
+    "used_back_or_rewrite_search_ge2": 140,
+    "inspected_detail_subpage_ge1": 151,
+    "multi_goal_options_ge2": 504,
+    "same_task_fail_to_succ_preference_pairs_on_disk": 178,
+    "same_task_fail_modes": {
+      "terminal_unsuccessful": 164,
+      "invalid_action": 10,
+      "max_steps": 1,
+      "malformed_action": 3
+    }
+  },
+  "ea03_train_unseeded_price_noise": {
+    "train_total_tasks": 3323,
+    "range_priced_tasks_subject_to_restart_drift": 2224,
+    "range_priced_share": 0.6693,
+    "prob_G8_group_has_divergent_price_upper": 0.9819,
+    "mean_distinct_price_upper_values_per_G8_group": 4.1,
+    "mean_within_group_price_upper_cv": 0.0648
+  },
+  "grpo_step_metrics_summary": {
+    "direct": {
+      "n_steps": 50,
+      "mean_reward_strict": 0.2326,
+      "mean_r_succ": 0.2109,
+      "mean_zero_std_frac": 0.2675,
+      "all_fail_groups_total": 27,
+      "all_succ_groups_total": 0,
+      "mixed_informative_groups_total": 37,
+      "mean_grad_norm": 0.0268,
+      "mean_completion_length": 688.6,
+      "mean_invalid_rate": 0.4012
+    },
+    "sft_init": {
+      "n_steps": 50,
+      "mean_reward_strict": 0.4547,
+      "mean_r_succ": 0.4103,
+      "mean_zero_std_frac": 0.1925,
+      "all_fail_groups_total": 4,
+      "all_succ_groups_total": 2,
+      "mixed_informative_groups_total": 10,
+      "mean_grad_norm": 0.0759,
+      "mean_completion_length": 364.8,
+      "mean_invalid_rate": 0.1388
+    }
+  },
+  "fixed128_e1_vs_27b1024_head_to_head": {
+    "n_paired": 128,
+    "E1_8B_SFT": {
+      "r_succ": 0.2812,
+      "r_finish": 0.7891,
+      "clicked_target_rate": 0.5156,
+      "succ_given_clicked_target": 0.5303,
+      "multi_product_ge2_rate": 0.0625,
+      "backtrack_rate": 0.1094,
+      "detail_subpage_rate": 0.0625,
+      "malformed_rate": 0.0234,
+      "invalid_rate": 0.0547,
+      "max_steps_rate": 0.1094
+    },
+    "Qwen3_8_27B_512tok": {
+      "r_succ": 0.2812,
+      "r_finish": 0.6562,
+      "clicked_target_rate": 0.3828,
+      "succ_given_clicked_target": 0.7143,
+      "multi_product_ge2_rate": 0.0938,
+      "backtrack_rate": 0.125,
+      "detail_subpage_rate": 0.0234,
+      "malformed_rate": 0.3359,
+      "invalid_rate": 0.0,
+      "max_steps_rate": 0.0078
+    },
+    "Qwen3_8_27B_1024tok_diag": {
+      "r_succ": 0.3906,
+      "r_finish": 0.8672,
+      "clicked_target_rate": 0.5,
+      "succ_given_clicked_target": 0.7656,
+      "multi_product_ge2_rate": 0.1328,
+      "backtrack_rate": 0.1719,
+      "detail_subpage_rate": 0.0469,
+      "malformed_rate": 0.0781,
+      "invalid_rate": 0.0234,
+      "max_steps_rate": 0.0312
+    },
+    "only_27B_1024_wins_n": 30,
+    "only_E1_wins_n": 16,
+    "on_30_tasks_where_27B1024_beats_E1": {
+      "e1_had_clicked_target_but_failed_B1": 16,
+      "e1_never_clicked_target_B2_or_trap": 14,
+      "m27b_inspected_multiple_products_to_win": 2,
+      "m27b_inspected_detail_subpage_to_win": 2
+    },
+    "on_16_tasks_where_E1_beats_27B1024": {
+      "m27b_clicked_target_but_failed": 4,
+      "m27b_never_clicked_target": 12,
+      "m27b_hit_1024_token_cap_malformed": 1
+    }
+  }
+}

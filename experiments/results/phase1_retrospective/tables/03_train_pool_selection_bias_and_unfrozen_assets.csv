@@ -1,0 +1,4 @@
+train_pool_segment,n_tasks,share_of_3323_train,rate_2plus_goal_options,rate_2plus_cust_groups
+Frozen_SFT_Train_2659,2659,0.8002,0.1895,0.1895
+Teacher_Attempted_All_Failed,598,0.18,0.3729,0.3729
+Reserve_Never_Attempted,52,0.0156,0.0962,0.0962

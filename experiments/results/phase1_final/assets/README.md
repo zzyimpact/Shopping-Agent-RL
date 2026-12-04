@@ -22,7 +22,7 @@
 | `direct-grpo-from506-partial36.tar.gz` | P1 的阶段快照：N002、N003 的 12-01 停机版本 | 1,869,817 → 162,566 B |
 | `SHA256SUMS`、`files.tsv.gz` | 包级哈希与 206 行逐文件索引 | — |
 
-在 sulab 只读打包（暂存 `~/yanhongfei/shop-rl/handoff-interim-20261204/`），经 jensen（`~/handoff-interim-20261204/`）上传；打包前密钥扫描无命中；上传后从远端重新下载，`sha256sum -c` 4/4 OK。两处暂存副本保留到学生回执后再删。Liger A 摘录已在 Git（`liger_a_probe_excerpt.md`），未重复打包。第 6 节的 P1、P2 与 P4 最终版仍待补评完成后发布；届时 tag 可另起，本 Release 中的 Direct 36 题快照与诊断大表视为被取代。
+在 sulab 只读打包（暂存 `~/yanhongfei/shop-rl/handoff-interim-20261204/`），经 jensen（`~/handoff-interim-20261204/`）上传；打包前密钥扫描无命中；上传后从远端重新下载，`sha256sum -c` 4/4 OK。**学生回执（2026-12-04）**：本 Release 包级 4/4、逐文件 206/206 OK，并确认此前 73 个附件均已本地校验，79/79 记为 `RECEIVED_VERIFIED`；两处暂存副本与 sulab 根目录的临时打包脚本已于 11:05 前后删除（源目录未动）。Liger A 摘录已在 Git（`liger_a_probe_excerpt.md`），未重复打包。第 6 节的 P1、P2 与 P4 最终版仍待补评完成后发布；届时 tag 可另起，本 Release 中的 Direct 36 题快照与诊断大表视为被取代。
 
 ## 1. 盘点方法
 

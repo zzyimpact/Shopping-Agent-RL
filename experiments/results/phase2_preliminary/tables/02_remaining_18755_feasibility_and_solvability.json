@@ -1,0 +1,685 @@
+{
+  "teacher_failed_598_anatomy": {
+    "n_tasks": 598,
+    "parsed_last_attempt_artifacts": 598,
+    "genuine_attempt_count_dist": {
+      "5": 9,
+      "2": 476,
+      "3": 46,
+      "23": 2,
+      "4": 18,
+      "7": 11,
+      "6": 7,
+      "11": 4,
+      "22": 2,
+      "8": 8,
+      "21": 2,
+      "10": 2,
+      "13": 2,
+      "9": 4,
+      "26": 1,
+      "30": 1,
+      "37": 1,
+      "12": 1,
+      "15": 1
+    },
+    "all_genuine_status_counts": {
+      "infrastructure_interrupted": 572,
+      "terminal_unsuccessful": 1097,
+      "malformed_action": 40,
+      "invalid_action": 33,
+      "max_steps": 23,
+      "hygiene_reject": 3
+    },
+    "last_genuine_status_counts": {
+      "terminal_unsuccessful": 548,
+      "malformed_action": 20,
+      "invalid_action": 15,
+      "max_steps": 13,
+      "hygiene_reject": 2
+    },
+    "last_attempt_models": {
+      "unknown": 598
+    },
+    "last_attempt_mean_metrics": {
+      "r_loose": 0.5355,
+      "r_strict": 0.1148,
+      "r_succ": 0.0,
+      "r_finish": 1.0,
+      "r_category": 0.9827,
+      "r_attribute": 0.5835,
+      "r_option": 0.1585,
+      "r_price": 0.8741
+    },
+    "terminal_breakdown_last_attempt": {
+      "finished_clicked_target_but_failed": 227,
+      "finished_never_clicked_target": 321,
+      "not_finished": 50,
+      "among_finished_r_opt_lt1": 527,
+      "among_finished_r_attr_lt1": 329,
+      "among_finished_r_price_0": 69,
+      "among_finished_r_cat_lt1": 19
+    }
+  },
+  "canonical_eval_timings": {
+    "27B-1024diag__fixed128": {
+      "n": 128,
+      "r_succ_pct": 39.06,
+      "mean_steps": 6.02,
+      "mean_wall_s": 43.46,
+      "device": "sulab RTX 4090 D（vLLM docker 服务，FP8 权重）"
+    },
+    "27B-ref__fixed128": {
+      "n": 128,
+      "r_succ_pct": 28.12,
+      "mean_steps": 4.24,
+      "mean_wall_s": 30.04,
+      "device": "sulab RTX 4090 D（vLLM docker 服务，FP8 权重）"
+    },
+    "E0__fixed128": {
+      "n": 128,
+      "r_succ_pct": 7.03,
+      "mean_steps": 11.73,
+      "mean_wall_s": 30.28,
+      "device": "AutoDL RTX PRO 6000 96GB"
+    },
+    "E0__full1343": {
+      "n": 1343,
+      "r_succ_pct": 10.28,
+      "mean_steps": 12.42,
+      "mean_wall_s": 107.69,
+      "device": "sulab RTX 4090 D 48GB（单卡）"
+    },
+    "E1__fixed128": {
+      "n": 128,
+      "r_succ_pct": 28.12,
+      "mean_steps": 7.61,
+      "mean_wall_s": 24.0,
+      "device": "AutoDL RTX PRO 6000 96GB"
+    },
+    "E1__full1343": {
+      "n": 1343,
+      "r_succ_pct": 27.1,
+      "mean_steps": 8.36,
+      "mean_wall_s": 93.5,
+      "device": "sulab RTX 4090 D 48GB（单卡）"
+    },
+    "E2__full1343": {
+      "n": 506,
+      "r_succ_pct": 11.07,
+      "mean_steps": 11.93,
+      "mean_wall_s": 195.96,
+      "device": "Ascend 910B4（NPU）"
+    },
+    "E2@ckpt14__fixed128": {
+      "n": 128,
+      "r_succ_pct": 6.25,
+      "mean_steps": 11.92,
+      "mean_wall_s": 166.71,
+      "device": "sulab RTX 4090 D 48GB（单卡）"
+    },
+    "E3__full1343": {
+      "n": 1343,
+      "r_succ_pct": 28.22,
+      "mean_steps": 8.48,
+      "mean_wall_s": 93.27,
+      "device": "sulab RTX 4090 D 48GB（单卡）"
+    },
+    "E3@ckpt26__fixed128": {
+      "n": 128,
+      "r_succ_pct": 23.44,
+      "mean_steps": 7.64,
+      "mean_wall_s": 82.66,
+      "device": "sulab RTX 4090 D 48GB（单卡）"
+    },
+    "SFT-25__fixed128": {
+      "n": 128,
+      "r_succ_pct": 11.72,
+      "mean_steps": 10.64,
+      "mean_wall_s": 153.25,
+      "device": "sulab RTX 4090 D 48GB（单卡）"
+    },
+    "SFT-25__full1343": {
+      "n": 893,
+      "r_succ_pct": 10.75,
+      "mean_steps": 12.32,
+      "mean_wall_s": 172.48,
+      "device": "sulab RTX 4090 D 48GB（单卡）"
+    },
+    "SFT-50__fixed128": {
+      "n": 128,
+      "r_succ_pct": 14.06,
+      "mean_steps": 9.28,
+      "mean_wall_s": 111.98,
+      "device": "sulab RTX 4090 D 48GB（单卡）"
+    },
+    "SFT-50__full1343": {
+      "n": 1164,
+      "r_succ_pct": 14.52,
+      "mean_steps": 10.16,
+      "mean_wall_s": 127.92,
+      "device": "sulab RTX 4090 D 48GB（单卡）"
+    },
+    "few-shot-2__fixed128": {
+      "n": 128,
+      "r_succ_pct": 9.38,
+      "mean_steps": 10.75,
+      "mean_wall_s": 121.52,
+      "device": "sulab RTX 4090 D 48GB（单卡）"
+    }
+  },
+  "index_ranges_in_catalog": {
+    "eval_with_persona": [
+      0,
+      1342,
+      1343
+    ],
+    "eval_no_persona": [
+      1343,
+      1458,
+      116
+    ],
+    "train_with_persona": [
+      1459,
+      4781,
+      3323
+    ],
+    "train_no_persona": [
+      4782,
+      23420,
+      18639
+    ]
+  },
+  "domain_distribution": {
+    "train_sp_3323": {
+      "家居家装": 509,
+      "家用电器数码": 384,
+      "生产材料农用品": 482,
+      "母婴儿童": 129,
+      "服饰鞋包饰品": 478,
+      "美妆个护健康": 512,
+      "休闲娱乐文教": 414,
+      "食品饮品": 203,
+      "运动户外交通": 212
+    },
+    "test_sp_1343": {
+      "家居家装": 247,
+      "生产材料农用品": 189,
+      "美妆个护健康": 183,
+      "运动户外交通": 81,
+      "家用电器数码": 150,
+      "母婴儿童": 67,
+      "休闲娱乐文教": 179,
+      "食品饮品": 86,
+      "服饰鞋包饰品": 161
+    },
+    "rem_train_18639": {
+      "休闲娱乐文教": 2609,
+      "美妆个护健康": 2395,
+      "家居家装": 3357,
+      "母婴儿童": 884,
+      "服饰鞋包饰品": 2837,
+      "生产材料农用品": 2227,
+      "食品饮品": 976,
+      "运动户外交通": 1338,
+      "家用电器数码": 2016
+    },
+    "rem_test_116": {
+      "家居家装": 20,
+      "家用电器数码": 19,
+      "美妆个护健康": 8,
+      "服饰鞋包饰品": 24,
+      "生产材料农用品": 13,
+      "休闲娱乐文教": 21,
+      "母婴儿童": 7,
+      "运动户外交通": 3,
+      "食品饮品": 1
+    }
+  },
+  "category_coverage": {
+    "n_cat_train_sp": 197,
+    "n_cat_test_sp": 223,
+    "n_cat_rem_train": 234,
+    "n_cat_rem_test": 62,
+    "rem_train_covers_pct_of_test_sp_cats": 100.0,
+    "rem_train_new_cats_not_in_sp": 3
+  },
+  "near_duplicates_rem18755_vs_sp4666": {
+    "exact_title_dup": 109,
+    "exact_instruction_dup": 5,
+    "same_shop_cat_title_jacc_ge_08": 22,
+    "pct_clean_non_dup": 99.42
+  },
+  "persona_schema_and_lengths_sp4666": {
+    "top_keys": {
+      "注册时间": 4666,
+      "注册渠道": 4666,
+      "地区信息": 4666,
+      "人口属性": 4666,
+      "行为特征": 4666,
+      "交易特征": 4418,
+      "兴趣偏好": 4666,
+      "用户标签": 4665,
+      "最后更新时间": 4666,
+      "$schema": 5,
+      "title": 2,
+      "亿力": 1,
+      "description": 1
+    },
+    "sub_keys": {
+      "地区信息.省份": 4666,
+      "地区信息.城市": 4666,
+      "地区信息.区县": 4666,
+      "地区信息.时区": 4666,
+      "人口属性.性别": 4666,
+      "人口属性.年龄段": 4666,
+      "人口属性.消费等级": 4666,
+      "人口属性.会员等级": 4666,
+      "行为特征.日均浏览时长": 4666,
+      "行为特征.近7天访问次数": 4666,
+      "行为特征.活跃时间段": 4666,
+      "行为特征.常用设备": 4666,
+      "行为特征.最近14天搜索关键词": 4666,
+      "行为特征.最近14天收藏商品": 4666,
+      "行为特征.最近14天加购商品": 4666,
+      "行为特征.最近14天关注店铺": 4666,
+      "兴趣偏好.类目偏好": 4666,
+      "兴趣偏好.品牌偏好": 4666,
+      "兴趣偏好.商品属性偏好": 4666,
+      "交易特征.近30天消费金额": 4418,
+      "交易特征.近90天订单数": 4418,
+      "交易特征.平均客单价": 4418,
+      "交易特征.复购率": 4418,
+      "交易特征.支付方式偏好": 4418,
+      "交易特征.优惠券使用率": 4418,
+      "交易特征.是否促销敏感": 4418,
+      "行为特征.交易特征": 248
+    },
+    "persona_json_chars_mean": 979.5,
+    "persona_json_chars_median": 956.0,
+    "inst_full_chars_mean": 70.2,
+    "inst_simple_chars_mean": 26.9,
+    "simple_to_full_ratio_mean": 0.418
+  },
+  "rem_18755_text_lengths": {
+    "inst_full_chars_mean": 69.3,
+    "title_chars_mean": 32.4,
+    "desc_chars_mean": 32.4,
+    "rem_opt_literal_in_full_inst": {
+      "no_opt_exact_substring": 14933,
+      "all_opts_exact_substring": 1742,
+      "some_opts_exact_substring": 1962,
+      "0_opts": 2
+    }
+  },
+  "sample_single_persona_items": [
+    {
+      "asin": "747848614498",
+      "domain": "家居家装",
+      "category": "床上用品›枕头›乳胶枕",
+      "title": "梦洁宝贝泰国乳胶枕头进口天然乳胶枕护颈椎特拉雷儿童枕芯",
+      "pricing": [
+        999.0
+      ],
+      "instruction": "帮我推荐一款适合5岁左右小孩的乳胶枕头，要泰国生产的进口款，天然乳胶材质，摸起来更软、弹性更好，能保护颈部脊柱，带有满天星图案设计，预算在1000元以下。",
+      "instruction_simple": "给我推荐一款用天然乳胶做的乳胶枕，价格在1000元以内的。",
+      "goal_options": [
+        "【推荐4-6岁】塔拉蕾乳胶二阶枕：满天星"
+      ],
+      "goal_attributes": [
+        "泰国",
+        "进口",
+        "天然",
+        "护颈椎",
+        "枕芯"
+      ],
+      "persona_keys": [
+        "注册时间",
+        "注册渠道",
+        "地区信息",
+        "人口属性",
+        "行为特征",
+        "交易特征",
+        "兴趣偏好",
+        "用户标签",
+        "最后更新时间"
+      ],
+      "persona_recent_kw": [
+        "带满天星图案适合5岁小孩的泰国进口乳胶枕",
+        "柔软弹性好保护颈部脊椎的乳胶枕"
+      ],
+      "persona_size_pref": null
+    },
+    {
+      "asin": "609833730204",
+      "domain": "家居家装",
+      "category": "家装灯饰光源›其它灯具灯饰",
+      "title": "led投光灯户外防水工业工程工厂房工地室外照明探照射灯庭院路灯",
+      "pricing": [
+        42.0,
+        388.0
+      ],
+      "instruction": "我想要一款功率为50瓦的led投光灯，两天才用一度电省钱的，防雨抗造，适合工厂或工地照明使用，价格在40元左右。求推荐！",
+      "instruction_simple": "想要一款省电的led投光灯，价格在40元左右。",
+      "goal_options": [
+        "【48小时一度电】高亮款50W"
+      ],
+      "goal_attributes": [
+        "led投光灯",
+        "防水",
+        "工厂",
+        "工地",
+        "照明"
+      ],
+      "persona_keys": [
+        "注册时间",
+        "注册渠道",
+        "地区信息",
+        "人口属性",
+        "行为特征",
+        "交易特征",
+        "兴趣偏好",
+        "用户标签",
+        "最后更新时间"
+      ],
+      "persona_recent_kw": [
+        "两天一度电50瓦防水的led投光灯",
+        "适合工厂工地照明的led投光灯"
+      ],
+      "persona_size_pref": null
+    },
+    {
+      "asin": "650019148657",
+      "domain": "生产材料农用品",
+      "category": "清洗/食品/商业设备›食品加工设备›豆制品加工设备›磨浆机",
+      "title": "河北珺狮商用豆浆机配件滤网磨浆机滤网豆浆机渣浆分离机内置纱网",
+      "pricing": [
+        13.0,
+        31.0
+      ],
+      "instruction": "求购豆浆机专用的过滤网，是沧州200型号的，我要很细很密的那种，能够浆渣分离很顺畅的。之前用的都是涤纶材质120目的那款，差不多30元左右。",
+      "instruction_simple": "给我推荐一下涤纶制的豆浆机专用过滤网，价格在30元左右。",
+      "goal_options": [
+        "沧州200型涤纶120目10个"
+      ],
+      "goal_attributes": [
+        "浆渣分离功能"
+      ],
+      "persona_keys": [
+        "注册时间",
+        "注册渠道",
+        "地区信息",
+        "人口属性",
+        "行为特征",
+        "交易特征",
+        "兴趣偏好",
+        "用户标签",
+        "最后更新时间"
+      ],
+      "persona_recent_kw": [
+        "沧州200型号的豆浆机专用过滤网",
+        "丝滑浆渣分离120目的豆浆机专用过滤网"
+      ],
+      "persona_size_pref": null
+    },
+    {
+      "asin": "834368861472",
+      "domain": "家居家装",
+      "category": "住宅家具›屏风/花窗›挂屏",
+      "title": "设计师新款藤编屏风客厅入户对门玄关遮挡木格栅隔断日式实木简约",
+      "pricing": [
+        300.0,
+        950.0
+      ],
+      "instruction": "帮我看看有没有金丝胡桃木材质的日式简约屏风，用在门口做个缓冲区，带点藤条编织的元素，大概950一平米左右的那种。",
+      "instruction_simple": "帮我找一款用于客厅、入户玄关的屏风，大概950元左右一平米。",
+      "goal_options": [
+        "金丝胡桃木（元/平）"
+      ],
+      "goal_attributes": [
+        "藤编",
+        "玄关",
+        "遮挡",
+        "日式",
+        "简约"
+      ],
+      "persona_keys": [
+        "注册时间",
+        "注册渠道",
+        "地区信息",
+        "人口属性",
+        "行为特征",
+        "交易特征",
+        "兴趣偏好",
+        "用户标签",
+        "最后更新时间"
+      ],
+      "persona_recent_kw": [
+        "金丝胡桃木遮挡屏风",
+        "设计师新款藤编屏风",
+        "日式简约实木格栅屏风"
+      ],
+      "persona_size_pref": null
+    },
+    {
+      "asin": "920921857638",
+      "domain": "家用电器数码",
+      "category": "大家电›商用冷链›商用冷柜",
+      "title": "美的冰柜商用大容量519升-40度超低温双门冷柜冷冻柜速冻一级能效",
+      "pricing": [
+        3699.0,
+        5100.0
+      ],
+      "instruction": "求推荐一款商用大容量冷冻设备，具备快速冷冻功能，支持长时间储存肉类食材，适合用于肉铺场景，能耗表现优秀，价格在5000元左右。",
+      "instruction_simple": "求推荐一款快速冷冻柜，价格在5000元左右。",
+      "goal_options": [
+        "BD/BC-719DKEM"
+      ],
+      "goal_attributes": [
+        "大容量",
+        "速冻",
+        "一级能效"
+      ],
+      "persona_keys": [
+        "注册时间",
+        "注册渠道",
+        "地区信息",
+        "人口属性",
+        "行为特征",
+        "交易特征",
+        "兴趣偏好",
+        "用户标签",
+        "最后更新时间"
+      ],
+      "persona_recent_kw": [
+        "商用大容量一级能效冷冻柜",
+        "-40度超低温双门冷冻柜"
+      ],
+      "persona_size_pref": null
+    }
+  ],
+  "sample_remaining_single_items": [
+    {
+      "asin": "10073598075",
+      "domain": "休闲娱乐文教",
+      "category": "特色手工艺›地区民间特色手工艺›内画鼻烟壶",
+      "title": "德国伯纳德鼻烟松烟鼻烟粉薄荷珠穆朗玛帆船修道士285",
+      "pricing": [
+        40.0
+      ],
+      "instruction": "你知道哪有德国人手工做的鼻烟粉卖吗？我想找那种一闻就特别凉爽、仿佛在雪山巅感受清风那种，价格四十元左右。",
+      "goal_options": [
+        "珠穆朗玛"
+      ],
+      "goal_attributes": [
+        "鼻烟粉"
+      ],
+      "solvability": {
+        "n_goal_opts": 1,
+        "is_multi_opt": false,
+        "n_goal_attrs": 1,
+        "has_unmatched_goal_opt": false,
+        "has_bracket_blocked_goal_opt": false,
+        "has_unmatched_attr": false,
+        "verbal_budget": null,
+        "opt_exceeds_budget": false,
+        "opt_price_divergent": false,
+        "has_single_val_group": false,
+        "cue_classes": [
+          "not_literal_in_full_instruction"
+        ],
+        "any_underspecified": false,
+        "any_persona_implicit": false,
+        "self_solvable_strict": true
+      }
+    },
+    {
+      "asin": "10282562320",
+      "domain": "休闲娱乐文教",
+      "category": "节庆用品/礼品›婚庆用品›新娘配件",
+      "title": "结婚礼纪新娘红盖头蒙头红头巾中式秀禾服喜帕盖头半透明纱巾称杆",
+      "pricing": [
+        13.0,
+        90.0
+      ],
+      "instruction": "我需要一个带喜帕的中式唐风红盖头，半透明纱巾材质，烫金工艺，带流苏装饰，结婚时可以搭配秀禾服，价格在30元内。",
+      "goal_options": [
+        "烫金唐装流苏款盖头（半透）"
+      ],
+      "goal_attributes": [
+        "带喜帕",
+        "纱巾材质"
+      ],
+      "solvability": {
+        "n_goal_opts": 1,
+        "is_multi_opt": false,
+        "n_goal_attrs": 2,
+        "has_unmatched_goal_opt": false,
+        "has_bracket_blocked_goal_opt": false,
+        "has_unmatched_attr": false,
+        "verbal_budget": 30.0,
+        "opt_exceeds_budget": false,
+        "opt_price_divergent": false,
+        "has_single_val_group": false,
+        "cue_classes": [
+          "explicit_in_full_instruction"
+        ],
+        "any_underspecified": false,
+        "any_persona_implicit": false,
+        "self_solvable_strict": true
+      }
+    },
+    {
+      "asin": "10592214987",
+      "domain": "美妆个护健康",
+      "category": "美容美体仪器›女士脱毛/剃毛器",
+      "title": "MAIKEMEI三座式多功能脱毛蜜蜡机加热器脱毛机热蜡机蜡疗机脱毛仪",
+      "pricing": [
+        188.0
+      ],
+      "instruction": "请帮我找一款白色的三座式脱毛仪，多功能设计，还可以加热蜜蜡，只能给到中等预算，不能超过190元。",
+      "goal_options": [
+        "白色"
+      ],
+      "goal_attributes": [
+        "三座式",
+        "多功能",
+        "加热蜜蜡"
+      ],
+      "solvability": {
+        "n_goal_opts": 1,
+        "is_multi_opt": false,
+        "n_goal_attrs": 3,
+        "has_unmatched_goal_opt": false,
+        "has_bracket_blocked_goal_opt": false,
+        "has_unmatched_attr": false,
+        "verbal_budget": 190.0,
+        "opt_exceeds_budget": false,
+        "opt_price_divergent": false,
+        "has_single_val_group": true,
+        "cue_classes": [
+          "explicit_in_full_instruction"
+        ],
+        "any_underspecified": false,
+        "any_persona_implicit": false,
+        "self_solvable_strict": true
+      }
+    },
+    {
+      "asin": "10618016505",
+      "domain": "家居家装",
+      "category": "基础建材›家用五金›门用配件›闭门器",
+      "title": "闭门器隐藏式缓冲液压闭门器酒店宾馆专用暗装暗藏式闭门器关门器",
+      "pricing": [
+        63.0,
+        88.0
+      ],
+      "instruction": "正在找合适的适用于酒店的暗藏版闭门器，带液压缓冲功能，圆形设计，需要承重可达80千克的超薄款，价格在90块以内吧，可接受小幅浮动。",
+      "goal_options": [
+        "暗装圆机超薄款（80KG）"
+      ],
+      "goal_attributes": [
+        "缓冲",
+        "液压",
+        "酒店"
+      ],
+      "solvability": {
+        "n_goal_opts": 1,
+        "is_multi_opt": false,
+        "n_goal_attrs": 3,
+        "has_unmatched_goal_opt": false,
+        "has_bracket_blocked_goal_opt": false,
+        "has_unmatched_attr": false,
+        "verbal_budget": 90.0,
+        "opt_exceeds_budget": false,
+        "opt_price_divergent": false,
+        "has_single_val_group": false,
+        "cue_classes": [
+          "explicit_in_full_instruction"
+        ],
+        "any_underspecified": false,
+        "any_persona_implicit": false,
+        "self_solvable_strict": true
+      }
+    },
+    {
+      "asin": "10711287875",
+      "domain": "母婴儿童",
+      "category": "婴童用品›婴儿手推车/学步车›三轮推车",
+      "title": "荷兰Quinny Zapp Flex便携旅行伞车三轮双向可躺可坐新生婴儿推车",
+      "pricing": [
+        1990.0,
+        2990.0
+      ],
+      "instruction": "急需一款适合新生儿的旅行推车，带有遮阳伞，轻便易携带，可双向乘坐，面向家长或前方，孩子可以完全平躺或半坐，颜色要蓝色的，预算约2600元。",
+      "goal_options": [
+        "Flex 天空蓝"
+      ],
+      "goal_attributes": [
+        "便携",
+        "旅行",
+        "伞车",
+        "双向",
+        "可躺可坐"
+      ],
+      "solvability": {
+        "n_goal_opts": 1,
+        "is_multi_opt": false,
+        "n_goal_attrs": 5,
+        "has_unmatched_goal_opt": false,
+        "has_bracket_blocked_goal_opt": false,
+        "has_unmatched_attr": false,
+        "verbal_budget": 2600.0,
+        "opt_exceeds_budget": false,
+        "opt_price_divergent": false,
+        "has_single_val_group": false,
+        "cue_classes": [
+          "not_literal_in_full_instruction"
+        ],
+        "any_underspecified": false,
+        "any_persona_implicit": false,
+        "self_solvable_strict": true
+      }
+    }
+  ]
+}

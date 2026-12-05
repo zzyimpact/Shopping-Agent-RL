@@ -1,0 +1,109 @@
+{
+  "E0": {
+    "episodes": 1343,
+    "item_turns": 8153,
+    "item_page_parse_ok": 8153,
+    "item_page_parse_ok_pct": 100.0,
+    "parse_fail_reasons": {},
+    "turns_with_missing_clickables": 0,
+    "turns_with_unassigned_opts": 0,
+    "turns_with_dup_opt_across_groups": 0,
+    "turns_with_single_val_group": 1299,
+    "total_opt_clicks": 3449,
+    "redundant_reclicks": 1961,
+    "episodes_with_redundant_reclick": 113,
+    "legit_revisions": 376,
+    "episodes_with_legit_revision": 70,
+    "episodes_legit_revision_succeeded": 5,
+    "price_jump_up_events": 2523,
+    "episodes_with_price_jump_up": 463,
+    "subpage_preserved_opts_returns": 909,
+    "invalid_subpage_buy_now": 184,
+    "invalid_by_page_and_norm": {
+      "('item_sub', 'unmatched_click')": 259,
+      "('item', 'unmatched_click')": 65,
+      "('results', 'unmatched_click')": 23,
+      "('item', 'fixed_quotes_or_whitespace')": 23,
+      "('results', 'fixed_quotes_or_whitespace')": 19,
+      "('item', 'fixed_whitespace_unique')": 4,
+      "('search', 'unmatched_click')": 2
+    },
+    "malformed_by_page_and_norm": {
+      "('item', 'unparseable_malformed')": 16,
+      "('results', 'unparseable_malformed')": 6
+    },
+    "echo_chars_mean_per_item_turn": 64.8,
+    "echo_chars_p95_per_item_turn": 113
+  },
+  "E1": {
+    "episodes": 1343,
+    "item_turns": 6689,
+    "item_page_parse_ok": 6689,
+    "item_page_parse_ok_pct": 100.0,
+    "parse_fail_reasons": {},
+    "turns_with_missing_clickables": 0,
+    "turns_with_unassigned_opts": 0,
+    "turns_with_dup_opt_across_groups": 0,
+    "turns_with_single_val_group": 698,
+    "total_opt_clicks": 4946,
+    "redundant_reclicks": 3029,
+    "episodes_with_redundant_reclick": 142,
+    "legit_revisions": 488,
+    "episodes_with_legit_revision": 67,
+    "episodes_legit_revision_succeeded": 6,
+    "price_jump_up_events": 3051,
+    "episodes_with_price_jump_up": 695,
+    "subpage_preserved_opts_returns": 15,
+    "invalid_subpage_buy_now": 8,
+    "invalid_by_page_and_norm": {
+      "('item', 'unmatched_click')": 19,
+      "('item_sub', 'unmatched_click')": 16,
+      "('results', 'unmatched_click')": 12,
+      "('item', 'fixed_quotes_or_whitespace')": 11,
+      "('item', 'fixed_whitespace_unique')": 3,
+      "('results', 'fixed_quotes_or_whitespace')": 1,
+      "('item', 'fixed_trailing_text')": 1
+    },
+    "malformed_by_page_and_norm": {
+      "('item', 'unparseable_malformed')": 15,
+      "('results', 'unparseable_malformed')": 1
+    },
+    "echo_chars_mean_per_item_turn": 78.5,
+    "echo_chars_p95_per_item_turn": 121
+  },
+  "E3": {
+    "episodes": 1343,
+    "item_turns": 6770,
+    "item_page_parse_ok": 6770,
+    "item_page_parse_ok_pct": 100.0,
+    "parse_fail_reasons": {},
+    "turns_with_missing_clickables": 0,
+    "turns_with_unassigned_opts": 0,
+    "turns_with_dup_opt_across_groups": 0,
+    "turns_with_single_val_group": 888,
+    "total_opt_clicks": 5040,
+    "redundant_reclicks": 3183,
+    "episodes_with_redundant_reclick": 148,
+    "legit_revisions": 364,
+    "episodes_with_legit_revision": 66,
+    "episodes_legit_revision_succeeded": 9,
+    "price_jump_up_events": 3032,
+    "episodes_with_price_jump_up": 686,
+    "subpage_preserved_opts_returns": 62,
+    "invalid_subpage_buy_now": 14,
+    "invalid_by_page_and_norm": {
+      "('item_sub', 'unmatched_click')": 22,
+      "('item', 'unmatched_click')": 21,
+      "('results', 'unmatched_click')": 12,
+      "('item', 'fixed_quotes_or_whitespace')": 5,
+      "('item', 'fixed_whitespace_unique')": 2,
+      "('item', 'fixed_trailing_text')": 1
+    },
+    "malformed_by_page_and_norm": {
+      "('item', 'unparseable_malformed')": 20,
+      "('results', 'unparseable_malformed')": 3
+    },
+    "echo_chars_mean_per_item_turn": 78.6,
+    "echo_chars_p95_per_item_turn": 119
+  }
+}

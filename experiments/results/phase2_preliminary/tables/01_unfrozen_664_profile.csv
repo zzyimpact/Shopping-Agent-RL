@@ -1,0 +1,17 @@
+sub_pool,opt_bucket,count,in_direct_or_sftinit_grpo,in_liger_adm,never_trained_any_model,in_teacher_single_raw
+teacher_failed_598,all,598,65,0,533,100
+teacher_failed_598,0_opt,0,0,0,0,0
+teacher_failed_598,1_opt,375,40,0,335,53
+teacher_failed_598,2+_opt,223,25,0,198,47
+reserve_52,all,52,9,0,43,9
+reserve_52,0_opt,0,0,0,0,0
+reserve_52,1_opt,47,9,0,38,9
+reserve_52,2+_opt,5,0,0,5,0
+gate_rejected_14,all,14,4,0,10,2
+gate_rejected_14,0_opt,0,0,0,0,0
+gate_rejected_14,1_opt,12,4,0,8,2
+gate_rejected_14,2+_opt,2,0,0,2,0
+ALL_unfrozen_664,all,664,78,0,586,111
+ALL_unfrozen_664,0_opt,0,0,0,0,0
+ALL_unfrozen_664,1_opt,434,53,0,381,64
+ALL_unfrozen_664,2+_opt,230,25,0,205,47

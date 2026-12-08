@@ -647,7 +647,7 @@ def profile_task_collection(
             r_text = "\n".join(m["content"] for m in msgs)
             policy_chars.append(len(r_text))
             render_ok_cnt += 1
-        except Exception:
+        except (ValueError, KeyError, TypeError):
             pass
 
         # Relevance vs background density in persona

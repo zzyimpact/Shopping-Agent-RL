@@ -11,6 +11,8 @@
 | 独立 Worktree | `/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL-phase2-stage0b-agy` |
 | 分支名称 | `phase2/stage0b-eval-dataset-production-agy` |
 | Base Commit（Stage 0A 基线） | `fbbdfbaf2348e35d48032f4482c303557b50f336` (`fbbdfba`) |
+| 关键提交索引 | `dd6b701` (WP1 画像与 Spec V2) → `920d0f1` (WP2 Dev-SP-256 v1 与 Smoke-32 v1) → `e5f7da5` (WP3 23,421 治理同步与接管单) → 本收尾验证提交 |
+| 测试与门禁结果 | ① 定向 CPU + 上游 ShopSimulator Pytest：**191 passed, 0 failed, 4 skipped** (`5.83s`)；② 官方 `tools/handoff.py --verify --base origin/phase2/stage0a-pilot-and-eval-foundation`：**351 passed, 0 regression, 冻结合同未改动, 密钥未发现, 验证：通过** |
 | CPU ShopSim + Lucene 环境 | `/Users/zzy/Desktop/Coding/shop-rl/.venv-shopsim-cpu/bin/python`（OpenJDK 17 + Pyserini 0.17.1 + 上游 ShopSimulator，纯 CPU） |
 | 资源与边界合规 | 0 GPU/NPU/Apple GPU、0 远程服务器、0 付费 LLM API、0 真实模型推理/训练、0 修改 Phase I 冻结合同、0 生成 Fresh Holdout |
 

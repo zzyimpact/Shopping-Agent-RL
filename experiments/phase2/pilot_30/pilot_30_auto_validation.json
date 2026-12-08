@@ -1,0 +1,1572 @@
+{
+  "schema_version": "phase2-sp-synthesis-v1",
+  "round": "round2_final",
+  "total_candidates": 30,
+  "auto_passed_count": 30,
+  "auto_failed_count": 0,
+  "auto_warned_count": 1,
+  "mean_compression_ratio": 0.386,
+  "mean_policy_input_chars": 1588.1,
+  "governance_isolation_ok": true,
+  "governance_isolation_violations": [],
+  "failed_items": [],
+  "warned_items": [
+    {
+      "pilot_seq": "P03",
+      "task_id": "768350724978",
+      "warnings": [
+        "attributes_paraphrased_check_semantically:['2-3-4岁']"
+      ]
+    }
+  ],
+  "per_item": [
+    {
+      "pilot_seq": "P01",
+      "task_id": "692805869908",
+      "schema_version": "phase2-sp-synthesis-v1",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "ground_truth_sha256": "d18bda3b744b7773733156b9440765abad856bdf509accdf56662114be9d0f5e",
+      "policy_render_ok": true,
+      "policy_input_chars": 1593,
+      "instruction_len": 121,
+      "instruction_simple_len": 31,
+      "compression_ratio": 0.256,
+      "n_goal_opts": 1,
+      "n_opts_implicit_in_persona": 1,
+      "n_attrs_in_persona_only": 8,
+      "option_cues": [
+        {
+          "option": "01炫酷黑",
+          "cue": "implicit_in_persona_other_fields"
+        }
+      ],
+      "attribute_cues": [
+        {
+          "attribute": "李佳琦推荐",
+          "cue": "in_persona_token"
+        },
+        {
+          "attribute": "防水",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "自然",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "纤长",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "卷翘",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "持久",
+          "cue": "in_instruction_simple"
+        },
+        {
+          "attribute": "不晕染",
+          "cue": "in_instruction_simple"
+        },
+        {
+          "attribute": "不脱妆",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "加长",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "加密",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "正品",
+          "cue": "in_instruction_simple"
+        }
+      ],
+      "orig_budget": 270.0,
+      "simple_budget": 270.0
+    },
+    {
+      "pilot_seq": "P02",
+      "task_id": "735846288599",
+      "schema_version": "phase2-sp-synthesis-v1",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "ground_truth_sha256": "bc28cce81e9de4fc4aa01f31121e0926227685bcd849cb6dcccfa7c06a6588e9",
+      "policy_render_ok": true,
+      "policy_input_chars": 1576,
+      "instruction_len": 78,
+      "instruction_simple_len": 30,
+      "compression_ratio": 0.385,
+      "n_goal_opts": 1,
+      "n_opts_implicit_in_persona": 0,
+      "n_attrs_in_persona_only": 3,
+      "option_cues": [
+        {
+          "option": "尊享版升级版凝胶2支（添加防酸剂 99% 牙齿不酸）",
+          "cue": "explicit_in_instruction_simple"
+        }
+      ],
+      "attribute_cues": [
+        {
+          "attribute": "新日期",
+          "cue": "in_persona_token"
+        },
+        {
+          "attribute": "美牙仪",
+          "cue": "in_instruction_simple"
+        },
+        {
+          "attribute": "官方正品",
+          "cue": "in_instruction_simple"
+        },
+        {
+          "attribute": "去黄",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "去黑",
+          "cue": "in_persona_literal"
+        }
+      ],
+      "orig_budget": 70.0,
+      "simple_budget": 70.0
+    },
+    {
+      "pilot_seq": "P03",
+      "task_id": "768350724978",
+      "schema_version": "phase2-sp-synthesis-v1",
+      "passed": true,
+      "errors": [],
+      "warnings": [
+        "attributes_paraphrased_check_semantically:['2-3-4岁']"
+      ],
+      "ground_truth_sha256": "78798f4719bb9fa39d35d93d092fd1e7e7ccaabddf5ad715c2e7a58c79a80e1a",
+      "policy_render_ok": true,
+      "policy_input_chars": 1600,
+      "instruction_len": 78,
+      "instruction_simple_len": 27,
+      "compression_ratio": 0.346,
+      "n_goal_opts": 1,
+      "n_opts_implicit_in_persona": 1,
+      "n_attrs_in_persona_only": 4,
+      "option_cues": [
+        {
+          "option": "三合一-奶咖色",
+          "cue": "implicit_in_persona_other_fields"
+        }
+      ],
+      "attribute_cues": [
+        {
+          "attribute": "自行车",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "脚踏车",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "遛娃",
+          "cue": "in_instruction_simple"
+        },
+        {
+          "attribute": "可推可骑",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "2-3-4岁",
+          "cue": "paraphrased_or_missing"
+        },
+        {
+          "attribute": "平衡车",
+          "cue": "in_persona_literal"
+        }
+      ],
+      "orig_budget": 300.0,
+      "simple_budget": 300.0
+    },
+    {
+      "pilot_seq": "P04",
+      "task_id": "909429948991",
+      "schema_version": "phase2-sp-synthesis-v1",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "ground_truth_sha256": "1e2dc65378999056986308ab66a3f97e981babc46bf5bb64ffa830b46c1d7c22",
+      "policy_render_ok": true,
+      "policy_input_chars": 1580,
+      "instruction_len": 78,
+      "instruction_simple_len": 32,
+      "compression_ratio": 0.41,
+      "n_goal_opts": 1,
+      "n_opts_implicit_in_persona": 0,
+      "n_attrs_in_persona_only": 1,
+      "option_cues": [
+        {
+          "option": "*混装面膜20片",
+          "cue": "explicit_in_instruction_simple"
+        }
+      ],
+      "attribute_cues": [
+        {
+          "attribute": "大米",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "肚子",
+          "cue": "in_instruction_simple"
+        },
+        {
+          "attribute": "补水",
+          "cue": "in_instruction_simple"
+        }
+      ],
+      "orig_budget": 65.0,
+      "simple_budget": 65.0
+    },
+    {
+      "pilot_seq": "P05",
+      "task_id": "740543021565",
+      "schema_version": "phase2-sp-synthesis-v1",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "ground_truth_sha256": "026271ad8fc615e9875331ee82ebbd9033a31412e35579e53abcd8c45980c801",
+      "policy_render_ok": true,
+      "policy_input_chars": 1577,
+      "instruction_len": 75,
+      "instruction_simple_len": 34,
+      "compression_ratio": 0.453,
+      "n_goal_opts": 2,
+      "n_opts_implicit_in_persona": 1,
+      "n_attrs_in_persona_only": 3,
+      "option_cues": [
+        {
+          "option": "官方正品",
+          "cue": "implicit_in_persona_other_fields"
+        },
+        {
+          "option": "蓝魄700ml伏特加礼盒",
+          "cue": "explicit_in_instruction_simple"
+        }
+      ],
+      "attribute_cues": [
+        {
+          "attribute": "56度",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "俄罗斯原装进口",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "高度烈酒",
+          "cue": "in_persona_literal"
+        }
+      ],
+      "orig_budget": 150.0,
+      "simple_budget": 150.0
+    },
+    {
+      "pilot_seq": "P06",
+      "task_id": "610560214030",
+      "schema_version": "phase2-sp-synthesis-v1",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "ground_truth_sha256": "4ec84b50d940c5d1f9fd38b5e9313b157842a0641da997548fbce961ba7cf252",
+      "policy_render_ok": true,
+      "policy_input_chars": 1581,
+      "instruction_len": 79,
+      "instruction_simple_len": 27,
+      "compression_ratio": 0.342,
+      "n_goal_opts": 1,
+      "n_opts_implicit_in_persona": 0,
+      "n_attrs_in_persona_only": 2,
+      "option_cues": [
+        {
+          "option": "折叠脚踏一对",
+          "cue": "explicit_in_instruction_simple"
+        }
+      ],
+      "attribute_cues": [
+        {
+          "attribute": "后座",
+          "cue": "in_instruction_simple"
+        },
+        {
+          "attribute": "电动通用",
+          "cue": "in_persona_token"
+        },
+        {
+          "attribute": "儿童",
+          "cue": "in_persona_literal"
+        }
+      ],
+      "orig_budget": 80.0,
+      "simple_budget": 80.0
+    },
+    {
+      "pilot_seq": "P07",
+      "task_id": "917722906610",
+      "schema_version": "phase2-sp-synthesis-v1",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "ground_truth_sha256": "196e136e5f50ffc91e194c1f399a8fcbf12f7a969d05341d0d899c0cc7537e54",
+      "policy_render_ok": true,
+      "policy_input_chars": 1607,
+      "instruction_len": 93,
+      "instruction_simple_len": 27,
+      "compression_ratio": 0.29,
+      "n_goal_opts": 1,
+      "n_opts_implicit_in_persona": 1,
+      "n_attrs_in_persona_only": 3,
+      "option_cues": [
+        {
+          "option": "【5寸圆形】48v60v72v支持220v",
+          "cue": "implicit_in_persona_recent_keywords"
+        }
+      ],
+      "attribute_cues": [
+        {
+          "attribute": "家用",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "手机",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "蓝牙",
+          "cue": "in_instruction_simple"
+        },
+        {
+          "attribute": "车载",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "低音炮",
+          "cue": "in_instruction_simple"
+        },
+        {
+          "attribute": "摩托车",
+          "cue": "in_instruction_simple"
+        }
+      ],
+      "orig_budget": 100.0,
+      "simple_budget": 100.0
+    },
+    {
+      "pilot_seq": "P08",
+      "task_id": "604061209409",
+      "schema_version": "phase2-sp-synthesis-v1",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "ground_truth_sha256": "9c8bba6c982ddb8f75b65365ee962b698ce8e20bdf1a14111b3c4855bc5f59a3",
+      "policy_render_ok": true,
+      "policy_input_chars": 1616,
+      "instruction_len": 80,
+      "instruction_simple_len": 42,
+      "compression_ratio": 0.525,
+      "n_goal_opts": 2,
+      "n_opts_implicit_in_persona": 1,
+      "n_attrs_in_persona_only": 5,
+      "option_cues": [
+        {
+          "option": "按图片定制",
+          "cue": "implicit_in_persona_recent_keywords"
+        },
+        {
+          "option": "一米纱（买宽）",
+          "cue": "explicit_in_instruction_simple"
+        }
+      ],
+      "attribute_cues": [
+        {
+          "attribute": "欧式",
+          "cue": "in_instruction_simple"
+        },
+        {
+          "attribute": "别墅",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "大气",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "奢华",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "客厅",
+          "cue": "in_instruction_simple"
+        },
+        {
+          "attribute": "卧室",
+          "cue": "in_instruction_simple"
+        },
+        {
+          "attribute": "成品",
+          "cue": "in_instruction_simple"
+        },
+        {
+          "attribute": "高级",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "复古",
+          "cue": "in_instruction_simple"
+        },
+        {
+          "attribute": "法式",
+          "cue": "in_persona_literal"
+        }
+      ],
+      "orig_budget": 210.0,
+      "simple_budget": 210.0
+    },
+    {
+      "pilot_seq": "P09",
+      "task_id": "918635596951",
+      "schema_version": "phase2-sp-synthesis-v1",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "ground_truth_sha256": "82ffead973908e70b82023b112a96e501cf05d6e614aec0e92670e678218282b",
+      "policy_render_ok": true,
+      "policy_input_chars": 1603,
+      "instruction_len": 124,
+      "instruction_simple_len": 27,
+      "compression_ratio": 0.218,
+      "n_goal_opts": 2,
+      "n_opts_implicit_in_persona": 2,
+      "n_attrs_in_persona_only": 6,
+      "option_cues": [
+        {
+          "option": "S【建议70AB】",
+          "cue": "implicit_in_persona_other_fields"
+        },
+        {
+          "option": "米白色【100%桑蚕丝】",
+          "cue": "implicit_in_persona_recent_keywords"
+        }
+      ],
+      "attribute_cues": [
+        {
+          "attribute": "无痕",
+          "cue": "in_instruction_simple"
+        },
+        {
+          "attribute": "女士",
+          "cue": "in_instruction_simple"
+        },
+        {
+          "attribute": "聚拢",
+          "cue": "in_instruction_simple"
+        },
+        {
+          "attribute": "小胸",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "显大",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "上托",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "收副乳",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "防下垂",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "调整型",
+          "cue": "in_persona_token"
+        },
+        {
+          "attribute": "2025",
+          "cue": "in_instruction_simple"
+        },
+        {
+          "attribute": "新款",
+          "cue": "in_instruction_simple"
+        }
+      ],
+      "orig_budget": 30.0,
+      "simple_budget": 30.0
+    },
+    {
+      "pilot_seq": "P10",
+      "task_id": "602173700434",
+      "schema_version": "phase2-sp-synthesis-v1",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "ground_truth_sha256": "f3eb784d9eaeeb2b6fc69244622211a227bfa3be34111fdf90b98dcdb7dbb61c",
+      "policy_render_ok": true,
+      "policy_input_chars": 1602,
+      "instruction_len": 85,
+      "instruction_simple_len": 28,
+      "compression_ratio": 0.329,
+      "n_goal_opts": 1,
+      "n_opts_implicit_in_persona": 1,
+      "n_attrs_in_persona_only": 6,
+      "option_cues": [
+        {
+          "option": "白色",
+          "cue": "implicit_in_persona_other_fields"
+        }
+      ],
+      "attribute_cues": [
+        {
+          "attribute": "卧室",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "客厅",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "仿古",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "中式",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "移动",
+          "cue": "in_instruction_simple"
+        },
+        {
+          "attribute": "推拉",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "折叠",
+          "cue": "in_instruction_simple"
+        },
+        {
+          "attribute": "古典",
+          "cue": "in_persona_literal"
+        }
+      ],
+      "orig_budget": null,
+      "simple_budget": 480.0
+    },
+    {
+      "pilot_seq": "P11",
+      "task_id": "853031487871",
+      "schema_version": "phase2-sp-synthesis-v1",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "ground_truth_sha256": "081b14a60cb4b5206eca57619d28819363ed9124e0e260ad451e2b8d3552b1b2",
+      "policy_render_ok": true,
+      "policy_input_chars": 1608,
+      "instruction_len": 105,
+      "instruction_simple_len": 38,
+      "compression_ratio": 0.362,
+      "n_goal_opts": 3,
+      "n_opts_implicit_in_persona": 2,
+      "n_attrs_in_persona_only": 8,
+      "option_cues": [
+        {
+          "option": "米白色 波浪凹枕",
+          "cue": "implicit_in_persona_other_fields"
+        },
+        {
+          "option": "57x35x6cm",
+          "cue": "explicit_in_instruction_simple"
+        },
+        {
+          "option": "3-5cm",
+          "cue": "implicit_in_persona_other_fields"
+        }
+      ],
+      "attribute_cues": [
+        {
+          "attribute": "泰国",
+          "cue": "in_instruction_simple"
+        },
+        {
+          "attribute": "护颈椎",
+          "cue": "in_instruction_simple"
+        },
+        {
+          "attribute": "单人",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "超薄",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "矮枕芯",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "记忆",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "硅胶",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "助男女睡眠",
+          "cue": "in_persona_token"
+        },
+        {
+          "attribute": "品质保证",
+          "cue": "in_persona_token"
+        },
+        {
+          "attribute": "精品",
+          "cue": "in_persona_literal"
+        }
+      ],
+      "orig_budget": 440.0,
+      "simple_budget": 440.0
+    },
+    {
+      "pilot_seq": "P12",
+      "task_id": "892865991393",
+      "schema_version": "phase2-sp-synthesis-v1",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "ground_truth_sha256": "2d8463c8e82c741a6b88a7d6b33b9faabc66f7e7a0c918781824b4cf04fdeb11",
+      "policy_render_ok": true,
+      "policy_input_chars": 1624,
+      "instruction_len": 52,
+      "instruction_simple_len": 25,
+      "compression_ratio": 0.481,
+      "n_goal_opts": 1,
+      "n_opts_implicit_in_persona": 1,
+      "n_attrs_in_persona_only": 1,
+      "option_cues": [
+        {
+          "option": "白色",
+          "cue": "implicit_in_persona_recent_keywords"
+        }
+      ],
+      "attribute_cues": [
+        {
+          "attribute": "德普",
+          "cue": "in_instruction_simple"
+        },
+        {
+          "attribute": "可蒸烤炸炖",
+          "cue": "in_instruction_simple_token"
+        },
+        {
+          "attribute": "家用",
+          "cue": "in_instruction_simple"
+        },
+        {
+          "attribute": "无缝内胆",
+          "cue": "in_persona_literal"
+        }
+      ],
+      "orig_budget": null,
+      "simple_budget": null
+    },
+    {
+      "pilot_seq": "P13",
+      "task_id": "628085238462",
+      "schema_version": "phase2-sp-synthesis-v1",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "ground_truth_sha256": "883c39b4a6abfb5033a5c4837c8bcf1a7b8dc25d36e3cd7e578509ba3a1fdc3b",
+      "policy_render_ok": true,
+      "policy_input_chars": 1577,
+      "instruction_len": 60,
+      "instruction_simple_len": 24,
+      "compression_ratio": 0.4,
+      "n_goal_opts": 2,
+      "n_opts_implicit_in_persona": 2,
+      "n_attrs_in_persona_only": 5,
+      "option_cues": [
+        {
+          "option": "罗威纳专用犬粮",
+          "cue": "implicit_in_persona_recent_keywords"
+        },
+        {
+          "option": "2500g",
+          "cue": "implicit_in_persona_other_fields"
+        }
+      ],
+      "attribute_cues": [
+        {
+          "attribute": "营养",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "成长",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "幼犬",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "成犬",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "中型犬",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "大型犬",
+          "cue": "in_instruction_simple"
+        }
+      ],
+      "orig_budget": 70.0,
+      "simple_budget": 70.0
+    },
+    {
+      "pilot_seq": "P14",
+      "task_id": "839333325694",
+      "schema_version": "phase2-sp-synthesis-v1",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "ground_truth_sha256": "b4e8d5b7b47e2aac7d1eaab6008826e61ea1d29c1d5618506e48e7b58127b061",
+      "policy_render_ok": true,
+      "policy_input_chars": 1580,
+      "instruction_len": 77,
+      "instruction_simple_len": 29,
+      "compression_ratio": 0.377,
+      "n_goal_opts": 1,
+      "n_opts_implicit_in_persona": 1,
+      "n_attrs_in_persona_only": 5,
+      "option_cues": [
+        {
+          "option": "单瓶装（建议搭配整箱购买更划算）",
+          "cue": "implicit_in_persona_other_fields"
+        }
+      ],
+      "attribute_cues": [
+        {
+          "attribute": "丁酸梭菌",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "大蒜多糖",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "保护肠道",
+          "cue": "in_instruction_simple"
+        },
+        {
+          "attribute": "促消化",
+          "cue": "in_instruction_simple"
+        },
+        {
+          "attribute": "含孢率高",
+          "cue": "in_persona_token"
+        },
+        {
+          "attribute": "抗逆强",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "源头厂家",
+          "cue": "in_persona_literal"
+        }
+      ],
+      "orig_budget": null,
+      "simple_budget": 20.0
+    },
+    {
+      "pilot_seq": "P15",
+      "task_id": "937524898069",
+      "schema_version": "phase2-sp-synthesis-v1",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "ground_truth_sha256": "9dced274e929953acb28d8767774476d3a78d28c32d3fac2075874584b9552aa",
+      "policy_render_ok": true,
+      "policy_input_chars": 1571,
+      "instruction_len": 85,
+      "instruction_simple_len": 26,
+      "compression_ratio": 0.306,
+      "n_goal_opts": 1,
+      "n_opts_implicit_in_persona": 0,
+      "n_attrs_in_persona_only": 8,
+      "option_cues": [
+        {
+          "option": "【鲜烤速发】50g*4罐",
+          "cue": "explicit_in_instruction_simple"
+        }
+      ],
+      "attribute_cues": [
+        {
+          "attribute": "青岛特产",
+          "cue": "in_persona_token"
+        },
+        {
+          "attribute": "明太鱼丝",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "开袋即食",
+          "cue": "in_instruction_simple"
+        },
+        {
+          "attribute": "海鲜零食",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "香辣",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "鳕鱼条",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "健康",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "解馋",
+          "cue": "in_instruction_simple"
+        },
+        {
+          "attribute": "儿童",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "孕妇",
+          "cue": "in_persona_literal"
+        }
+      ],
+      "orig_budget": 40.0,
+      "simple_budget": 40.0
+    },
+    {
+      "pilot_seq": "P16",
+      "task_id": "944134974575",
+      "schema_version": "phase2-sp-synthesis-v1",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "ground_truth_sha256": "b24438859dabef4795eaabbd4f3bbc030707f6d547469081c73e7ccb887d9748",
+      "policy_render_ok": true,
+      "policy_input_chars": 1579,
+      "instruction_len": 86,
+      "instruction_simple_len": 31,
+      "compression_ratio": 0.36,
+      "n_goal_opts": 1,
+      "n_opts_implicit_in_persona": 0,
+      "n_attrs_in_persona_only": 5,
+      "option_cues": [
+        {
+          "option": "茉莉味生茶膏",
+          "cue": "explicit_in_instruction_simple"
+        }
+      ],
+      "attribute_cues": [
+        {
+          "attribute": "特级",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "浓缩",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "普洱",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "即溶",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "冷萃",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "冲饮",
+          "cue": "in_instruction_simple"
+        }
+      ],
+      "orig_budget": 105.0,
+      "simple_budget": 105.0
+    },
+    {
+      "pilot_seq": "P17",
+      "task_id": "786813931442",
+      "schema_version": "phase2-sp-synthesis-v1",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "ground_truth_sha256": "8a8492b8cdea171cb602f89b6cefe98ef0137382d2427373b1637cd9e0d1a46d",
+      "policy_render_ok": true,
+      "policy_input_chars": 1584,
+      "instruction_len": 57,
+      "instruction_simple_len": 32,
+      "compression_ratio": 0.561,
+      "n_goal_opts": 1,
+      "n_opts_implicit_in_persona": 0,
+      "n_attrs_in_persona_only": 1,
+      "option_cues": [
+        {
+          "option": "彩虹云朵座椅",
+          "cue": "explicit_in_instruction_simple"
+        }
+      ],
+      "attribute_cues": [
+        {
+          "attribute": "玻璃钢",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "商场场景",
+          "cue": "in_instruction_simple_token"
+        },
+        {
+          "attribute": "户外场景",
+          "cue": "in_instruction_simple_token"
+        },
+        {
+          "attribute": "创意",
+          "cue": "in_instruction_simple"
+        }
+      ],
+      "orig_budget": 1800.0,
+      "simple_budget": 1800.0
+    },
+    {
+      "pilot_seq": "P18",
+      "task_id": "754337522194",
+      "schema_version": "phase2-sp-synthesis-v1",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "ground_truth_sha256": "87af71a48d5bef00162527c9b76d6a2742b30187d28ba11614abdedbd7cf9160",
+      "policy_render_ok": true,
+      "policy_input_chars": 1610,
+      "instruction_len": 88,
+      "instruction_simple_len": 27,
+      "compression_ratio": 0.307,
+      "n_goal_opts": 2,
+      "n_opts_implicit_in_persona": 2,
+      "n_attrs_in_persona_only": 4,
+      "option_cues": [
+        {
+          "option": "Power 1000【送露营车】",
+          "cue": "implicit_in_persona_other_fields"
+        },
+        {
+          "option": "1.02kWh",
+          "cue": "implicit_in_persona_other_fields"
+        }
+      ],
+      "attribute_cues": [
+        {
+          "attribute": "大疆",
+          "cue": "in_instruction_simple"
+        },
+        {
+          "attribute": "大容量",
+          "cue": "in_instruction_simple"
+        },
+        {
+          "attribute": "露营",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "车载",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "户外",
+          "cue": "in_instruction_simple"
+        },
+        {
+          "attribute": "磷酸铁锂",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "移动电源",
+          "cue": "in_instruction_simple"
+        },
+        {
+          "attribute": "大功率",
+          "cue": "in_persona_literal"
+        }
+      ],
+      "orig_budget": 3500.0,
+      "simple_budget": 3500.0
+    },
+    {
+      "pilot_seq": "P19",
+      "task_id": "909535475820",
+      "schema_version": "phase2-sp-synthesis-v1",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "ground_truth_sha256": "dfd5ca96b0fc97b8888b0fea2b292a8d03174c8eaf355feb44763f3f9ea544c9",
+      "policy_render_ok": true,
+      "policy_input_chars": 1581,
+      "instruction_len": 36,
+      "instruction_simple_len": 18,
+      "compression_ratio": 0.5,
+      "n_goal_opts": 2,
+      "n_opts_implicit_in_persona": 2,
+      "n_attrs_in_persona_only": 4,
+      "option_cues": [
+        {
+          "option": "浅米色",
+          "cue": "implicit_in_persona_recent_keywords"
+        },
+        {
+          "option": "均码",
+          "cue": "implicit_in_persona_other_fields"
+        }
+      ],
+      "attribute_cues": [
+        {
+          "attribute": "中国风",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "盘扣",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "斜襟",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "高级感",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "外套",
+          "cue": "in_instruction_simple"
+        }
+      ],
+      "orig_budget": 120.0,
+      "simple_budget": 120.0
+    },
+    {
+      "pilot_seq": "P20",
+      "task_id": "658271808719",
+      "schema_version": "phase2-sp-synthesis-v1",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "ground_truth_sha256": "9e37caf3b0ff78dab0d286d0b193aeebc319037a6b8ed5413903c4f2c17695da",
+      "policy_render_ok": true,
+      "policy_input_chars": 1552,
+      "instruction_len": 39,
+      "instruction_simple_len": 22,
+      "compression_ratio": 0.564,
+      "n_goal_opts": 3,
+      "n_opts_implicit_in_persona": 3,
+      "n_attrs_in_persona_only": 1,
+      "option_cues": [
+        {
+          "option": "其他长方形尺寸",
+          "cue": "implicit_in_persona_other_fields"
+        },
+        {
+          "option": "独立",
+          "cue": "implicit_in_persona_other_fields"
+        },
+        {
+          "option": "牡丹新款卷轴装裱可直接挂",
+          "cue": "implicit_in_persona_recent_keywords"
+        }
+      ],
+      "attribute_cues": [
+        {
+          "attribute": "真丝材质",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "刺绣",
+          "cue": "in_instruction_simple"
+        }
+      ],
+      "orig_budget": 110.0,
+      "simple_budget": 110.0
+    },
+    {
+      "pilot_seq": "P21",
+      "task_id": "636477899180",
+      "schema_version": "phase2-sp-synthesis-v1",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "ground_truth_sha256": "a28b13ab1cc1055d9cf41c2177d0e02310aae40f58332e7f4949b2c8192d917b",
+      "policy_render_ok": true,
+      "policy_input_chars": 1578,
+      "instruction_len": 42,
+      "instruction_simple_len": 25,
+      "compression_ratio": 0.595,
+      "n_goal_opts": 1,
+      "n_opts_implicit_in_persona": 1,
+      "n_attrs_in_persona_only": 1,
+      "option_cues": [
+        {
+          "option": "皮带轮（带轴承）",
+          "cue": "implicit_in_persona_recent_keywords"
+        }
+      ],
+      "attribute_cues": [
+        {
+          "attribute": "日产天籁2.5L",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "空调压缩机",
+          "cue": "in_instruction_simple"
+        }
+      ],
+      "orig_budget": 100.0,
+      "simple_budget": 100.0
+    },
+    {
+      "pilot_seq": "P22",
+      "task_id": "904429077206",
+      "schema_version": "phase2-sp-synthesis-v1",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "ground_truth_sha256": "c6d5b7939a24db8089c1c0b75256229131788654f8e015c6c95b45af3bc88439",
+      "policy_render_ok": true,
+      "policy_input_chars": 1575,
+      "instruction_len": 61,
+      "instruction_simple_len": 25,
+      "compression_ratio": 0.41,
+      "n_goal_opts": 2,
+      "n_opts_implicit_in_persona": 2,
+      "n_attrs_in_persona_only": 3,
+      "option_cues": [
+        {
+          "option": "白色",
+          "cue": "implicit_in_persona_recent_keywords"
+        },
+        {
+          "option": "XL建议150-170斤",
+          "cue": "implicit_in_persona_other_fields"
+        }
+      ],
+      "attribute_cues": [
+        {
+          "attribute": "高端礼袋装",
+          "cue": "in_persona_token"
+        },
+        {
+          "attribute": "经典奢华风格",
+          "cue": "in_persona_token"
+        },
+        {
+          "attribute": "进口亚麻材质",
+          "cue": "in_persona_token"
+        },
+        {
+          "attribute": "连帽防晒功能",
+          "cue": "in_instruction_simple_token"
+        }
+      ],
+      "orig_budget": null,
+      "simple_budget": 300.0
+    },
+    {
+      "pilot_seq": "P23",
+      "task_id": "531757251097",
+      "schema_version": "phase2-sp-synthesis-v1",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "ground_truth_sha256": "32337790eb4dd150b577660c2dc567d3f450f743f01eaf56f8403f6b8dbfb5ff",
+      "policy_render_ok": true,
+      "policy_input_chars": 1567,
+      "instruction_len": 66,
+      "instruction_simple_len": 25,
+      "compression_ratio": 0.379,
+      "n_goal_opts": 1,
+      "n_opts_implicit_in_persona": 1,
+      "n_attrs_in_persona_only": 2,
+      "option_cues": [
+        {
+          "option": "亮肤色",
+          "cue": "implicit_in_persona_other_fields"
+        }
+      ],
+      "attribute_cues": [
+        {
+          "attribute": "韩菲诗",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "保湿",
+          "cue": "in_instruction_simple"
+        },
+        {
+          "attribute": "遮瑕",
+          "cue": "in_instruction_simple"
+        },
+        {
+          "attribute": "隐形毛孔",
+          "cue": "in_persona_literal"
+        }
+      ],
+      "orig_budget": 120.0,
+      "simple_budget": 120.0
+    },
+    {
+      "pilot_seq": "P24",
+      "task_id": "925734360421",
+      "schema_version": "phase2-sp-synthesis-v1",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "ground_truth_sha256": "aabb6526cb1374b4cfba706eb293d792b09361aa2153d9027ccd882babbaca5d",
+      "policy_render_ok": true,
+      "policy_input_chars": 1550,
+      "instruction_len": 60,
+      "instruction_simple_len": 25,
+      "compression_ratio": 0.417,
+      "n_goal_opts": 1,
+      "n_opts_implicit_in_persona": 1,
+      "n_attrs_in_persona_only": 0,
+      "option_cues": [
+        {
+          "option": "（5个装）凌海130型120目【不可穿钢丝】",
+          "cue": "implicit_in_persona_recent_keywords"
+        }
+      ],
+      "attribute_cues": [
+        {
+          "attribute": "分离过滤网",
+          "cue": "in_instruction_simple"
+        },
+        {
+          "attribute": "配件",
+          "cue": "in_instruction_simple"
+        }
+      ],
+      "orig_budget": null,
+      "simple_budget": null
+    },
+    {
+      "pilot_seq": "P25",
+      "task_id": "905205657558",
+      "schema_version": "phase2-sp-synthesis-v1",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "ground_truth_sha256": "b726b956965c828a95576e7d2b6469be19a72239f1171fb7bf1dee8b7ebbfdc1",
+      "policy_render_ok": true,
+      "policy_input_chars": 1612,
+      "instruction_len": 96,
+      "instruction_simple_len": 29,
+      "compression_ratio": 0.302,
+      "n_goal_opts": 1,
+      "n_opts_implicit_in_persona": 1,
+      "n_attrs_in_persona_only": 6,
+      "option_cues": [
+        {
+          "option": "机电实务【应试教材】",
+          "cue": "implicit_in_persona_recent_keywords"
+        }
+      ],
+      "attribute_cues": [
+        {
+          "attribute": "2025年新版",
+          "cue": "in_instruction_simple"
+        },
+        {
+          "attribute": "环球网校出品",
+          "cue": "in_persona_token"
+        },
+        {
+          "attribute": "含历年真题",
+          "cue": "in_persona_token"
+        },
+        {
+          "attribute": "含必刷题",
+          "cue": "in_persona_token"
+        },
+        {
+          "attribute": "含案例一本通",
+          "cue": "in_persona_token"
+        },
+        {
+          "attribute": "含学霸笔记",
+          "cue": "in_persona_token"
+        },
+        {
+          "attribute": "含思维导图",
+          "cue": "in_persona_token"
+        },
+        {
+          "attribute": "适用于一级建造师考试",
+          "cue": "in_instruction_simple_token"
+        }
+      ],
+      "orig_budget": null,
+      "simple_budget": 30.0
+    },
+    {
+      "pilot_seq": "P26",
+      "task_id": "659532768778",
+      "schema_version": "phase2-sp-synthesis-v1",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "ground_truth_sha256": "cc42d6bf7caa8542704d68b7002013a5092e2025ea32072ab62f2be8bc492f11",
+      "policy_render_ok": true,
+      "policy_input_chars": 1583,
+      "instruction_len": 81,
+      "instruction_simple_len": 26,
+      "compression_ratio": 0.321,
+      "n_goal_opts": 1,
+      "n_opts_implicit_in_persona": 0,
+      "n_attrs_in_persona_only": 3,
+      "option_cues": [
+        {
+          "option": "十二星座-灵盾双子",
+          "cue": "explicit_in_instruction_simple"
+        }
+      ],
+      "attribute_cues": [
+        {
+          "attribute": "限量版",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "黄金版",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "彩贝镶嵌工艺",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "送礼场景",
+          "cue": "in_instruction_simple_token"
+        }
+      ],
+      "orig_budget": null,
+      "simple_budget": 650.0
+    },
+    {
+      "pilot_seq": "P27",
+      "task_id": "945432612954",
+      "schema_version": "phase2-sp-synthesis-v1",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "ground_truth_sha256": "2e5493264af209fefb8aee693759986c765c7e9e5b21678c13f01154bdb4ad07",
+      "policy_render_ok": true,
+      "policy_input_chars": 1616,
+      "instruction_len": 96,
+      "instruction_simple_len": 30,
+      "compression_ratio": 0.312,
+      "n_goal_opts": 2,
+      "n_opts_implicit_in_persona": 2,
+      "n_attrs_in_persona_only": 0,
+      "option_cues": [
+        {
+          "option": "白色4K+前后双摄+WiFi+美颜+广角镜",
+          "cue": "implicit_in_persona_recent_keywords"
+        },
+        {
+          "option": "配128G内存卡",
+          "cue": "implicit_in_persona_other_fields"
+        }
+      ],
+      "attribute_cues": [
+        {
+          "attribute": "学生",
+          "cue": "in_instruction_simple"
+        },
+        {
+          "attribute": "富士",
+          "cue": "in_instruction_simple"
+        }
+      ],
+      "orig_budget": null,
+      "simple_budget": 900.0
+    },
+    {
+      "pilot_seq": "P28",
+      "task_id": "858668446734",
+      "schema_version": "phase2-sp-synthesis-v1",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "ground_truth_sha256": "de09647490c33ddc7f12fee047f7063bb985cdc8d779ac481de7bf3f81fdef2e",
+      "policy_render_ok": true,
+      "policy_input_chars": 1575,
+      "instruction_len": 86,
+      "instruction_simple_len": 23,
+      "compression_ratio": 0.267,
+      "n_goal_opts": 1,
+      "n_opts_implicit_in_persona": 1,
+      "n_attrs_in_persona_only": 4,
+      "option_cues": [
+        {
+          "option": "正灰*10袋",
+          "cue": "implicit_in_persona_other_fields"
+        }
+      ],
+      "attribute_cues": [
+        {
+          "attribute": "免煮型",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "放羊牌",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "包邮",
+          "cue": "in_instruction_simple"
+        },
+        {
+          "attribute": "美术",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "学校手工",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "棉布扎染",
+          "cue": "in_instruction_simple"
+        }
+      ],
+      "orig_budget": 15.0,
+      "simple_budget": 15.0
+    },
+    {
+      "pilot_seq": "P29",
+      "task_id": "928503113414",
+      "schema_version": "phase2-sp-synthesis-v1",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "ground_truth_sha256": "51751ab718206f5a4a5005fde08e552b77867d9353574a84bf99f604bfbff466",
+      "policy_render_ok": true,
+      "policy_input_chars": 1592,
+      "instruction_len": 43,
+      "instruction_simple_len": 22,
+      "compression_ratio": 0.512,
+      "n_goal_opts": 2,
+      "n_opts_implicit_in_persona": 2,
+      "n_attrs_in_persona_only": 3,
+      "option_cues": [
+        {
+          "option": "粉红色",
+          "cue": "implicit_in_persona_recent_keywords"
+        },
+        {
+          "option": "S",
+          "cue": "implicit_in_persona_other_fields"
+        }
+      ],
+      "attribute_cues": [
+        {
+          "attribute": "双层",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "花边",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "拼接工艺",
+          "cue": "in_persona_token"
+        },
+        {
+          "attribute": "连衣裙",
+          "cue": "in_instruction_simple"
+        },
+        {
+          "attribute": "纯欲风",
+          "cue": "in_instruction_simple"
+        }
+      ],
+      "orig_budget": 100.0,
+      "simple_budget": 100.0
+    },
+    {
+      "pilot_seq": "P30",
+      "task_id": "892718596800",
+      "schema_version": "phase2-sp-synthesis-v1",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "ground_truth_sha256": "9d252ce99a5479f136d9ce16249273d085b6e16d90c7679629b16c6418aa3ecb",
+      "policy_render_ok": true,
+      "policy_input_chars": 1594,
+      "instruction_len": 89,
+      "instruction_simple_len": 25,
+      "compression_ratio": 0.281,
+      "n_goal_opts": 1,
+      "n_opts_implicit_in_persona": 1,
+      "n_attrs_in_persona_only": 4,
+      "option_cues": [
+        {
+          "option": "乳白色",
+          "cue": "implicit_in_persona_other_fields"
+        }
+      ],
+      "attribute_cues": [
+        {
+          "attribute": "25g",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "日本",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "专柜",
+          "cue": "in_persona_literal"
+        },
+        {
+          "attribute": "持久",
+          "cue": "in_instruction_simple"
+        },
+        {
+          "attribute": "遮瑕",
+          "cue": "in_instruction_simple"
+        },
+        {
+          "attribute": "提亮",
+          "cue": "in_persona_literal"
+        }
+      ],
+      "orig_budget": 900.0,
+      "simple_budget": 900.0
+    }
+  ]
+}

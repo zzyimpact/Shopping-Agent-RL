@@ -129,7 +129,8 @@ def evaluation_summary(rows, *, scenario, reward_alpha, expected, invocation_s, 
                        if len(generated) == count and generation_s else None}
     for key in ("steps", "wall_time_s", "generation_count", "generation_time_s", "environment_wait_s",
                 "response_characters", "input_tokens", "generated_tokens", "full_trajectory_tokens",
-                "observation_header_tokens", "generation_cap_count", "context_window_cap_count"):
+                "observation_header_tokens", "generation_cap_count", "context_window_cap_count",
+                "local_intervention_count", "normalized_action_count"):
         values = [row[key] for row in rows if row.get(key) is not None]
         diagnostics[f"mean_{key}"] = sum(values) / len(values) if values else None
         diagnostics[f"total_{key}"] = sum(values) if len(values) == count and count else None
@@ -221,6 +222,7 @@ def evaluate_policy(*, policy: Any, scenario: str, task_ids: Iterable[str], env_
     if path:
         from rollout.harness_interface import NoOpV1Harness
         probe_harness = harness_factory() if harness_factory else NoOpV1Harness()
+        harness_cfg = getattr(probe_harness, "config", None)
         identity_doc = {
             "trace_provenance": "native",
             "scenario": scenario,
@@ -230,6 +232,11 @@ def evaluate_policy(*, policy: Any, scenario: str, task_ids: Iterable[str], env_
             "start_index": start_index,
             "task_count": len(tasks),
             "harness": probe_harness.identity().to_dict(),
+            **(
+                {"harness_config": harness_cfg.to_dict()}
+                if hasattr(harness_cfg, "to_dict")
+                else {}
+            ),
             **(dict(run_identity) if isinstance(run_identity, Mapping) else {}),
         }
         (path / "eval_identity.json").write_text(

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import inspect
 import time
 from typing import Any, Callable, Mapping
 import warnings
@@ -79,6 +80,8 @@ class RolloutResult:
     harness_version: str = "v1-noop"
     harness_config_sha256: str = ""
     intervention_counts: dict[str, int] = field(default_factory=dict)
+    local_intervention_count: int = 0
+    normalized_action_count: int = 0
     terminal_purchase: dict[str, Any] | None = None
     reward_detail: dict[str, Any] | None = None
     reset_observation_raw: str | None = None
@@ -145,6 +148,26 @@ class AgentRollout:
             finally:
                 episode.environment_wait_s += time.monotonic() - tick
 
+        def _call_before_step(
+            raw_response: str,
+            raw_extracted_action: str | None,
+            canonical: bool,
+            available_actions: Mapping[str, Any] | None,
+            turn_index: int,
+        ):
+            params = inspect.signature(harness.before_step).parameters
+            kwargs: dict[str, Any] = {
+                "raw_response": raw_response,
+                "raw_extracted_action": raw_extracted_action,
+                "canonical": canonical,
+                "available_actions": available_actions,
+            }
+            if "turn_index" in params:
+                kwargs["turn_index"] = turn_index
+            if "max_turns" in params:
+                kwargs["max_turns"] = self.max_action_steps
+            return harness.before_step(**kwargs)
+
         try:
             reset = _payload(env_call("reset", self.scenario, str(task_id)))
             session_id = reset.get("session_id")
@@ -210,6 +233,8 @@ class AgentRollout:
                         episode.messages.append({"role": "assistant", "content": response})
                     episode.turn_traces.append({
                         "turn": turn_index,
+                        "env_step": None,
+                        "sent_to_env": False,
                         "policy_observation_raw": current_obs_raw,
                         "policy_observation_sent": current_obs_sent,
                         "available_actions": current_avail,
@@ -228,11 +253,12 @@ class AgentRollout:
                     break  # Never parse or send a context-truncated action to ShopEnv.
                 episode.visible_responses.append(response)
                 trace = trace_visible_action(response)
-                decision = harness.before_step(
+                decision = _call_before_step(
                     raw_response=response,
                     raw_extracted_action=trace["extracted_action"] or None,
                     canonical=bool(trace["canonical"]),
                     available_actions=current_avail,
+                    turn_index=turn_index,
                 )
                 if decision.harness_intervention != "none":
                     episode.intervention_counts[decision.harness_intervention] = (
@@ -240,10 +266,13 @@ class AgentRollout:
                     )
                 if not decision.send_to_env:
                     if decision.local_feedback_observation is not None and not decision.terminate_status:
+                        episode.local_intervention_count += 1
                         episode.messages = append_turn(episode.messages, response, decision.local_feedback_observation)
                         assert_no_evaluator_leakage(episode.messages)
                         episode.turn_traces.append({
                             "turn": turn_index,
+                            "env_step": None,
+                            "sent_to_env": False,
                             "policy_observation_raw": current_obs_raw,
                             "policy_observation_sent": current_obs_sent,
                             "available_actions": current_avail,
@@ -267,10 +296,12 @@ class AgentRollout:
                     episode.status = term_status
                     if term_status == "malformed_action":
                         episode.malformed_action_count += 1
-                    elif term_status == "invalid_action":
+                    elif term_status in {"invalid_action", "invalid_action_exhausted"}:
                         episode.invalid_action_count += 1
                     episode.turn_traces.append({
                         "turn": turn_index,
+                        "env_step": None,
+                        "sent_to_env": False,
                         "policy_observation_raw": current_obs_raw,
                         "policy_observation_sent": current_obs_sent,
                         "available_actions": current_avail,
@@ -288,6 +319,8 @@ class AgentRollout:
                         "tracker_state_snapshot": decision.tracker_state_snapshot or harness.state_snapshot(),
                     })
                     break
+                if decision.harness_intervention != "none":
+                    episode.normalized_action_count += 1
                 env_payload_text = decision.env_response_payload if decision.env_response_payload is not None else response
                 try:
                     payload = _payload(env_call("step",
@@ -297,11 +330,50 @@ class AgentRollout:
                 except TeacherEnvError as exc:
                     if exc.kind != "invalid_action":
                         raise  # Infrastructure failures are not scored as policy failures.
+                    env_invalid_handler = getattr(harness, "on_env_invalid_step", None)
+                    if callable(env_invalid_handler):
+                        should_continue, fb_obs, fb_tag = env_invalid_handler(
+                            executed_action=str(decision.executed_action or trace["extracted_action"]),
+                            raw_observation=current_obs_raw,
+                            available_actions=current_avail,
+                        )
+                        if should_continue and fb_obs is not None:
+                            episode.local_intervention_count += 1
+                            episode.intervention_counts[fb_tag] = episode.intervention_counts.get(fb_tag, 0) + 1
+                            episode.messages = append_turn(episode.messages, response, fb_obs)
+                            assert_no_evaluator_leakage(episode.messages)
+                            episode.turn_traces.append({
+                                "turn": turn_index,
+                                "env_step": None,
+                                "sent_to_env": True,
+                                "policy_observation_raw": current_obs_raw,
+                                "policy_observation_sent": current_obs_sent,
+                                "available_actions": current_avail,
+                                "raw_model_response": response,
+                                "raw_extracted_action": decision.raw_extracted_action,
+                                "harness_intervention": fb_tag,
+                                "intervention_reason": str(exc),
+                                "executed_action": decision.executed_action,
+                                "action_valid": False,
+                                "post_step_observation_raw": current_obs_raw,
+                                "post_step_observation_sent": fb_obs,
+                                "post_step_available_actions": current_avail,
+                                "step_done": False,
+                                "terminated_by": None,
+                                "tracker_state_snapshot": harness.state_snapshot(),
+                            })
+                            current_obs_sent = fb_obs
+                            continue
+                        term_status = fb_tag
+                    else:
+                        term_status = "invalid_action"
                     episode.messages.append({"role": "assistant", "content": response})
-                    episode.status = "invalid_action"
+                    episode.status = term_status
                     episode.invalid_action_count += 1
                     episode.turn_traces.append({
                         "turn": turn_index,
+                        "env_step": None,
+                        "sent_to_env": True,
                         "policy_observation_raw": current_obs_raw,
                         "policy_observation_sent": current_obs_sent,
                         "available_actions": current_avail,
@@ -314,7 +386,7 @@ class AgentRollout:
                         "post_step_observation_sent": None,
                         "post_step_available_actions": None,
                         "step_done": False,
-                        "terminated_by": "invalid_action",
+                        "terminated_by": term_status,
                         "tracker_state_snapshot": harness.state_snapshot(),
                     })
                     break
@@ -332,13 +404,31 @@ class AgentRollout:
                 step_done = bool(payload.get("done") or payload.get("over"))
                 episode.actions.append(executed_action)
                 episode.steps += 1
-                episode.messages = append_turn(episode.messages, response, post_obs_sent)
-                assert_no_evaluator_leakage(episode.messages)
                 terminated_by = None
+                turn_intervention = decision.harness_intervention
+                turn_reason = decision.intervention_reason
                 if action_valid is False:
-                    episode.status = "invalid_action"
-                    episode.invalid_action_count += 1
-                    terminated_by = "invalid_action"
+                    env_invalid_handler = getattr(harness, "on_env_invalid_step", None)
+                    if callable(env_invalid_handler):
+                        should_continue, fb_obs, fb_tag = env_invalid_handler(
+                            executed_action=executed_action,
+                            raw_observation=post_obs_raw,
+                            available_actions=post_avail,
+                        )
+                        if should_continue and fb_obs is not None:
+                            episode.local_intervention_count += 1
+                            episode.intervention_counts[fb_tag] = episode.intervention_counts.get(fb_tag, 0) + 1
+                            post_obs_sent = fb_obs
+                            turn_intervention = fb_tag
+                            turn_reason = "env_action_valid_false"
+                        else:
+                            episode.status = fb_tag
+                            episode.invalid_action_count += 1
+                            terminated_by = fb_tag
+                    else:
+                        episode.status = "invalid_action"
+                        episode.invalid_action_count += 1
+                        terminated_by = "invalid_action"
                 elif step_done:
                     episode.reward_metrics = metrics_from_environment(payload, alpha=self.reward_alpha)
                     episode.terminal_purchase = _sanitize_terminal_purchase(payload)
@@ -346,15 +436,19 @@ class AgentRollout:
                     episode.status = ("success" if episode.reward_metrics["r_succ"] == 1.0
                                       else "terminal_unsuccessful")
                     terminated_by = episode.status
+                episode.messages = append_turn(episode.messages, response, post_obs_sent)
+                assert_no_evaluator_leakage(episode.messages)
                 episode.turn_traces.append({
                     "turn": turn_index,
+                    "env_step": episode.steps,
+                    "sent_to_env": True,
                     "policy_observation_raw": current_obs_raw,
                     "policy_observation_sent": current_obs_sent,
                     "available_actions": current_avail,
                     "raw_model_response": response,
                     "raw_extracted_action": decision.raw_extracted_action,
-                    "harness_intervention": decision.harness_intervention,
-                    "intervention_reason": decision.intervention_reason,
+                    "harness_intervention": turn_intervention,
+                    "intervention_reason": turn_reason,
                     "executed_action": executed_action,
                     "action_valid": action_valid,
                     "post_step_observation_raw": post_obs_raw,

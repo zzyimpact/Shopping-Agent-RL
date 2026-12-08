@@ -26,11 +26,13 @@ class TeacherEnvClient:
     def __init__(self, base_url: str = "http://127.0.0.1:5500", *, timeout: float = 60.0,
                  client: httpx.Client | None = None,
                  expected_environment_version: str | None = "task-scoped-v3-multisession",
-                 expected_evaluation_rng: Mapping[str, Any] | None = None):
+                 expected_evaluation_rng: Mapping[str, Any] | None = None,
+                 expected_protocol_version: str | None = None):
         self.base_url = base_url.rstrip("/")
         self.client = client or httpx.Client(timeout=timeout)
         self.expected_environment_version = expected_environment_version
         self.expected_evaluation_rng = expected_evaluation_rng
+        self.expected_protocol_version = expected_protocol_version
 
     def close(self) -> None:
         self.client.close()
@@ -78,6 +80,11 @@ class TeacherEnvClient:
         if (self.expected_environment_version is not None and
                 result.payload.get("environment_version") != self.expected_environment_version):
             raise TeacherEnvError("ShopSimulator environment version mismatch after reset", kind="infrastructure")
+        if (self.expected_protocol_version is not None and
+                result.payload.get("protocol_version", "v1") != self.expected_protocol_version):
+            if result.payload.get("session_id"):
+                self.release(result.payload["session_id"])
+            raise TeacherEnvError("ShopSimulator protocol version mismatch after reset", kind="infrastructure")
         return result
 
     def step(self, session_id: str, response: str, *, expected_task_id: str | None = None,
@@ -92,6 +99,9 @@ class TeacherEnvClient:
         if (self.expected_environment_version is not None and
                 result.payload.get("environment_version") != self.expected_environment_version):
             raise TeacherEnvError("ShopSimulator environment version mismatch after step", kind="infrastructure")
+        if (self.expected_protocol_version is not None and
+                result.payload.get("protocol_version", "v1") != self.expected_protocol_version):
+            raise TeacherEnvError("ShopSimulator protocol version mismatch after step", kind="infrastructure")
         return result
 
     def release(self, session_id: str) -> EnvResult:

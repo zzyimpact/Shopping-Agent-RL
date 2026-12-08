@@ -1,0 +1,2598 @@
+{
+  "schema_version": "phase2-train-sp-profile-v1",
+  "seed": 20261208,
+  "scope_note": "Aggregate statistics cover official TRAIN-SP (3,323) and Pilot-30 (30). Item-level case exports strictly exclude Hard-Slice-100, TEST-1343, Fixed-128, and Fresh Holdout.",
+  "cohorts": {
+    "official_TRAIN_SP_3323": {
+      "name": "official_TRAIN_SP_3323",
+      "count": 3323,
+      "A_task_structure": {
+        "domain_dist": {
+          "休闲娱乐文教": 414,
+          "家居家装": 509,
+          "家用电器数码": 384,
+          "服饰鞋包饰品": 478,
+          "母婴儿童": 129,
+          "生产材料农用品": 482,
+          "美妆个护健康": 512,
+          "运动户外交通": 212,
+          "食品饮品": 203
+        },
+        "domain_pct": {
+          "休闲娱乐文教": 12.46,
+          "家居家装": 15.32,
+          "家用电器数码": 11.56,
+          "服饰鞋包饰品": 14.38,
+          "母婴儿童": 3.88,
+          "生产材料农用品": 14.5,
+          "美妆个护健康": 15.41,
+          "运动户外交通": 6.38,
+          "食品饮品": 6.11
+        },
+        "unique_categories": 197,
+        "top_10_categories": [
+          [
+            "书籍/杂志/报纸›进口原版书(含港台)›原版其它",
+            25
+          ],
+          [
+            "箱包皮具/热销女包/男包›女士包袋新›手拿包",
+            25
+          ],
+          [
+            "居家布艺›窗帘门帘及配件›定制窗帘",
+            25
+          ],
+          [
+            "电玩/配件/游戏/攻略›游戏手柄",
+            25
+          ],
+          [
+            "服饰配件/皮带/帽子/围巾›制衣面料›毛线",
+            25
+          ],
+          [
+            "饰品/流行首饰/时尚饰品新›木作制品›崖柏",
+            24
+          ],
+          [
+            "彩妆/香水/美妆工具›面部彩妆›隔离/妆前/素颜霜",
+            24
+          ],
+          [
+            "农用物资›农用/环境用卫生农药",
+            24
+          ],
+          [
+            "酒类›其他酒类",
+            24
+          ],
+          [
+            "运动服/休闲服装›运动内衣›运动内衣套装",
+            24
+          ]
+        ],
+        "n_goal_opts_dist": {
+          "0": 1,
+          "1": 2588,
+          "2": 697,
+          "3": 34,
+          "4": 3
+        },
+        "multi_opt_count": 734,
+        "multi_opt_pct": 22.09,
+        "n_opt_groups_dist": {
+          "1": 2589,
+          "2": 697,
+          "3": 34,
+          "4": 3
+        },
+        "n_goal_attrs_dist": {
+          "1": 211,
+          "2": 350,
+          "3": 523,
+          "4": 620,
+          "5": 575,
+          "6": 406,
+          "7": 267,
+          "8": 165,
+          "9": 105,
+          "10": 53,
+          "11": 28,
+          "12": 14,
+          "13": 2,
+          "14": 1,
+          "15": 1,
+          "16": 1,
+          "18": 1
+        },
+        "single_val_group_count": 749,
+        "single_val_group_pct": 22.54,
+        "opt_exceeds_budget_count": 672,
+        "opt_exceeds_budget_pct": 20.22,
+        "price_mid_quantiles": {
+          "n": 3316,
+          "mean": 2330.244,
+          "p10": 20.5,
+          "p25": 52.5,
+          "median": 164.5,
+          "p75": 624.0,
+          "p90": 2626.0,
+          "min": 1.0,
+          "max": 2240000.0
+        },
+        "v1_structurally_clean_count": 3159,
+        "v1_structurally_clean_pct": 95.06,
+        "quality_flags": {
+          "bracket_blocked_goal_option": 13,
+          "empty_attribute_entry": 47,
+          "empty_goal_options": 1,
+          "instruction_attribute_swap": 34,
+          "truly_underspecified_official_persona": 140,
+          "unmatched_goal_option": 72
+        },
+        "budget_orig_status": {
+          "no_budget_mentioned": 197,
+          "parsed_extended_only": 301,
+          "parsed_v1": 2626,
+          "qualitative_or_unparsed_budget_phrase": 199
+        },
+        "budget_simple_status": {
+          "no_budget_mentioned": 135,
+          "parsed_extended_only": 153,
+          "parsed_v1": 2861,
+          "qualitative_or_unparsed_budget_phrase": 174
+        },
+        "budget_preserved_rate_when_orig_present_pct": 99.21
+      },
+      "B_information_allocation_unified": {
+        "total_goal_options": 4096,
+        "option_primary_cue_counts": {
+          "explicit_in_instruction_simple": 2219,
+          "implicit_in_persona_attr_pref": 23,
+          "implicit_in_persona_brand_pref": 10,
+          "implicit_in_persona_other_fields": 13,
+          "implicit_in_persona_recent_keywords": 1346,
+          "implicit_in_persona_size_pref": 182,
+          "implicit_in_persona_tags_or_demo": 12,
+          "single_valid_option_in_group": 150,
+          "truly_underspecified": 141
+        },
+        "option_primary_cue_pct": {
+          "explicit_in_instruction_simple": 54.17,
+          "implicit_in_persona_attr_pref": 0.56,
+          "implicit_in_persona_brand_pref": 0.24,
+          "implicit_in_persona_other_fields": 0.32,
+          "implicit_in_persona_recent_keywords": 32.86,
+          "implicit_in_persona_size_pref": 4.44,
+          "implicit_in_persona_tags_or_demo": 0.29,
+          "single_valid_option_in_group": 3.66,
+          "truly_underspecified": 3.44
+        },
+        "option_primary_implicit_persona_total_pct": 38.72,
+        "option_allocation_role_counts": {
+          "exclusive_in_instruction_simple": 200,
+          "exclusive_in_persona": 1586,
+          "redundant_in_both_simple_and_persona": 2019,
+          "single_valid_option_unmentioned": 150,
+          "underspecified_missing": 141
+        },
+        "option_allocation_role_pct": {
+          "exclusive_in_instruction_simple": 4.88,
+          "exclusive_in_persona": 38.72,
+          "redundant_in_both_simple_and_persona": 49.29,
+          "single_valid_option_unmentioned": 3.66,
+          "underspecified_missing": 3.44
+        },
+        "option_exclusive_persona_pct": 38.72,
+        "option_exclusive_simple_pct": 4.88,
+        "option_redundant_both_pct": 49.29,
+        "option_slot_hit_pct": {
+          "in_any_persona": 88.01,
+          "in_attr": 36.6,
+          "in_brand": 5.88,
+          "in_demo": 0.88,
+          "in_kw": 70.41,
+          "in_simple": 54.17,
+          "in_size": 4.76,
+          "in_tags": 8.62
+        },
+        "option_in_orig_pct": 75.9,
+        "option_added_beyond_orig_count": 714,
+        "option_added_beyond_orig_pct": 17.43,
+        "option_added_beyond_orig_in_simple_count": 217,
+        "option_added_beyond_orig_in_persona_only_count": 497,
+        "single_valid_option_handling": {
+          "total": 863,
+          "in_simple_pct": 40.21,
+          "in_persona_only_pct": 42.41,
+          "unmentioned_pct": 17.38
+        },
+        "option_by_semantic_type_alloc_pct": {
+          "color_or_style": {
+            "count": 2025,
+            "exclusive_in_instruction_simple": 4.59,
+            "exclusive_in_persona": 25.04,
+            "redundant_in_both_simple_and_persona": 64.54,
+            "single_valid_option_unmentioned": 1.93,
+            "underspecified_missing": 3.9
+          },
+          "dimension_model_techspec": {
+            "count": 440,
+            "exclusive_in_instruction_simple": 1.14,
+            "exclusive_in_persona": 48.41,
+            "redundant_in_both_simple_and_persona": 42.95,
+            "single_valid_option_unmentioned": 4.77,
+            "underspecified_missing": 2.73
+          },
+          "flavor_scent": {
+            "count": 34,
+            "exclusive_in_instruction_simple": 11.76,
+            "exclusive_in_persona": 44.12,
+            "redundant_in_both_simple_and_persona": 38.24,
+            "single_valid_option_unmentioned": 2.94,
+            "underspecified_missing": 2.94
+          },
+          "material": {
+            "count": 1,
+            "redundant_in_both_simple_and_persona": 100.0
+          },
+          "other_variant_or_combo": {
+            "count": 279,
+            "exclusive_in_instruction_simple": 3.23,
+            "exclusive_in_persona": 49.82,
+            "redundant_in_both_simple_and_persona": 25.81,
+            "single_valid_option_unmentioned": 18.64,
+            "underspecified_missing": 2.51
+          },
+          "quantity_weight_volume_pack": {
+            "count": 960,
+            "exclusive_in_instruction_simple": 4.06,
+            "exclusive_in_persona": 45.62,
+            "redundant_in_both_simple_and_persona": 43.33,
+            "single_valid_option_unmentioned": 3.75,
+            "underspecified_missing": 3.23
+          },
+          "size_apparel_shoe": {
+            "count": 357,
+            "exclusive_in_instruction_simple": 14.01,
+            "exclusive_in_persona": 76.75,
+            "redundant_in_both_simple_and_persona": 5.88,
+            "single_valid_option_unmentioned": 0.28,
+            "underspecified_missing": 3.08
+          }
+        },
+        "total_goal_attributes": 15453,
+        "attr_in_orig_pct": 65.42,
+        "attr_allocation_role_counts": {
+          "exclusive_in_persona": 10734,
+          "exclusive_in_simple": 1410,
+          "paraphrased_or_missing": 1419,
+          "redundant_in_both": 1890
+        },
+        "attr_allocation_role_pct": {
+          "exclusive_in_persona": 69.46,
+          "exclusive_in_simple": 9.12,
+          "paraphrased_or_missing": 9.18,
+          "redundant_in_both": 12.23
+        },
+        "attr_slot_hit_pct": {
+          "in_attr": 24.22,
+          "in_brand": 2.29,
+          "in_kw": 70.4,
+          "in_persona": 81.69,
+          "in_simple": 21.36,
+          "in_tags": 13.63
+        },
+        "task_level_necessity": {
+          "persona_carries_exclusive_opt_pct": 42.82,
+          "persona_carries_exclusive_attr_pct": 93.95,
+          "persona_carries_either_pct": 96.18,
+          "all_opts_already_in_simple_pct": 51.52,
+          "any_opt_underspecified_pct": 4.24
+        }
+      },
+      "C_style_and_density": {
+        "orig_instruction_len": {
+          "n": 3323,
+          "mean": 69.899,
+          "p10": 45.0,
+          "p25": 56.0,
+          "median": 68.0,
+          "p75": 82.0,
+          "p90": 97.0,
+          "min": 5.0,
+          "max": 165.0
+        },
+        "simple_instruction_len": {
+          "n": 3323,
+          "mean": 26.336,
+          "p10": 19.0,
+          "p25": 22.0,
+          "median": 26.0,
+          "p75": 30.0,
+          "p90": 34.0,
+          "min": 9.0,
+          "max": 59.0
+        },
+        "compression_ratio": {
+          "n": 3323,
+          "mean": 0.415,
+          "p10": 0.248,
+          "p25": 0.302,
+          "median": 0.383,
+          "p75": 0.481,
+          "p90": 0.587,
+          "min": 0.109,
+          "max": 4.8
+        },
+        "compression_gt_072_pct": 2.8,
+        "compression_gt_085_pct": 1.29,
+        "compression_ge_100_pct": 0.96,
+        "identical_inst_count": 0,
+        "rendered_policy_input_chars": {
+          "n": 3323,
+          "mean": 1626.296,
+          "p10": 1586.0,
+          "p25": 1607.0,
+          "median": 1627.0,
+          "p75": 1646.0,
+          "p90": 1666.0,
+          "min": 1505.0,
+          "max": 1747.0
+        },
+        "policy_render_ok_pct": 100.0,
+        "search_keywords": {
+          "count_per_task": {
+            "n": 3323,
+            "mean": 2.265,
+            "p10": 1.0,
+            "p25": 2.0,
+            "median": 2.0,
+            "p75": 3.0,
+            "p90": 3.0,
+            "min": 0.0,
+            "max": 6.0
+          },
+          "char_len_per_kw": {
+            "n": 7528,
+            "mean": 12.218,
+            "p10": 8.0,
+            "p25": 10.0,
+            "median": 12.0,
+            "p75": 14.0,
+            "p90": 17.0,
+            "min": 4.0,
+            "max": 40.0
+          },
+          "kw_gt14_of_all_kws_pct": 21.53,
+          "tasks_with_any_kw_gt14_pct": 37.74,
+          "tasks_with_sku_verbatim_9plus_in_kw_pct": 1.35,
+          "kw_lexically_relevant_to_target_pct": 99.99
+        },
+        "user_tags": {
+          "count_per_task": {
+            "n": 3323,
+            "mean": 4.107,
+            "p10": 4.0,
+            "p25": 4.0,
+            "median": 4.0,
+            "p75": 4.0,
+            "p90": 5.0,
+            "min": 0.0,
+            "max": 7.0
+          },
+          "tag_lexically_relevant_to_target_pct": 36.76
+        },
+        "brand_pref": {
+          "count_per_task": {
+            "n": 3323,
+            "mean": 2.824,
+            "p10": 2.0,
+            "p25": 3.0,
+            "median": 3.0,
+            "p75": 3.0,
+            "p90": 3.0,
+            "min": 0.0,
+            "max": 4.0
+          },
+          "preference_level_dist": {
+            "中": 4714,
+            "低": 501,
+            "高": 4169
+          }
+        },
+        "cat_pref_count_per_task": {
+          "n": 3323,
+          "mean": 3.717,
+          "p10": 3.0,
+          "p25": 3.0,
+          "median": 4.0,
+          "p75": 4.0,
+          "p90": 4.0,
+          "min": 3.0,
+          "max": 5.0
+        },
+        "attr_pref_counts": {
+          "style": {
+            "n": 3323,
+            "mean": 2.047,
+            "p10": 1.0,
+            "p25": 2.0,
+            "median": 2.0,
+            "p75": 3.0,
+            "p90": 3.0,
+            "min": 0.0,
+            "max": 4.0
+          },
+          "color": {
+            "n": 3323,
+            "mean": 2.417,
+            "p10": 2.0,
+            "p25": 2.0,
+            "median": 2.0,
+            "p75": 3.0,
+            "p90": 3.0,
+            "min": 0.0,
+            "max": 4.0
+          },
+          "material": {
+            "n": 3323,
+            "mean": 1.699,
+            "p10": 0.0,
+            "p25": 1.0,
+            "median": 2.0,
+            "p75": 2.0,
+            "p90": 3.0,
+            "min": 0.0,
+            "max": 4.0
+          },
+          "function": {
+            "n": 3323,
+            "mean": 2.539,
+            "p10": 2.0,
+            "p25": 2.0,
+            "median": 3.0,
+            "p75": 3.0,
+            "p90": 3.0,
+            "min": 0.0,
+            "max": 9.0
+          },
+          "color_empty_tasks_pct": 1.14,
+          "size_pref_nonempty_tasks_pct": 5.87,
+          "attr_pref_values_relevant_to_target_pct": 26.05
+        },
+        "schema_defects": {
+          "has_user_id_field_pct": 100.0,
+          "tx_misnested_in_behavior_count": 248,
+          "trailing_comma_artifact_tasks_count": 3323,
+          "extra_nonstandard_top_keys": {
+            "亿力": 1,
+            "$schema": 5,
+            "title": 2,
+            "description": 1
+          }
+        }
+      }
+    },
+    "official_Frozen_SFT_2659": {
+      "name": "official_Frozen_SFT_2659",
+      "count": 2659,
+      "A_task_structure": {
+        "domain_dist": {
+          "休闲娱乐文教": 324,
+          "家居家装": 393,
+          "家用电器数码": 301,
+          "服饰鞋包饰品": 383,
+          "母婴儿童": 103,
+          "生产材料农用品": 394,
+          "美妆个护健康": 418,
+          "运动户外交通": 177,
+          "食品饮品": 166
+        },
+        "domain_pct": {
+          "休闲娱乐文教": 12.19,
+          "家居家装": 14.78,
+          "家用电器数码": 11.32,
+          "服饰鞋包饰品": 14.4,
+          "母婴儿童": 3.87,
+          "生产材料农用品": 14.82,
+          "美妆个护健康": 15.72,
+          "运动户外交通": 6.66,
+          "食品饮品": 6.24
+        },
+        "unique_categories": 196,
+        "top_10_categories": [
+          [
+            "电玩/配件/游戏/攻略›游戏手柄",
+            23
+          ],
+          [
+            "书籍/杂志/报纸›进口原版书(含港台)›原版其它",
+            23
+          ],
+          [
+            "服饰配件/皮带/帽子/围巾›制衣面料›毛线",
+            23
+          ],
+          [
+            "彩妆/香水/美妆工具›面部彩妆›隔离/妆前/素颜霜",
+            22
+          ],
+          [
+            "居家布艺›窗帘门帘及配件›定制窗帘",
+            22
+          ],
+          [
+            "珠宝/钻石/翡翠›小众天然玉石›珊瑚",
+            22
+          ],
+          [
+            "箱包皮具/热销女包/男包›女士包袋新›手拿包",
+            21
+          ],
+          [
+            "农用物资›农用/环境用卫生农药",
+            21
+          ],
+          [
+            "女鞋›汉服鞋/绣花鞋/传统布鞋›绣花鞋",
+            20
+          ],
+          [
+            "影音电器›家庭影院配件",
+            20
+          ]
+        ],
+        "n_goal_opts_dist": {
+          "0": 1,
+          "1": 2154,
+          "2": 486,
+          "3": 17,
+          "4": 1
+        },
+        "multi_opt_count": 504,
+        "multi_opt_pct": 18.95,
+        "n_opt_groups_dist": {
+          "1": 2155,
+          "2": 486,
+          "3": 17,
+          "4": 1
+        },
+        "n_goal_attrs_dist": {
+          "1": 162,
+          "2": 299,
+          "3": 424,
+          "4": 487,
+          "5": 451,
+          "6": 324,
+          "7": 222,
+          "8": 130,
+          "9": 81,
+          "10": 43,
+          "11": 22,
+          "12": 11,
+          "14": 1,
+          "15": 1,
+          "18": 1
+        },
+        "single_val_group_count": 559,
+        "single_val_group_pct": 21.02,
+        "opt_exceeds_budget_count": 497,
+        "opt_exceeds_budget_pct": 18.69,
+        "price_mid_quantiles": {
+          "n": 2654,
+          "mean": 2596.461,
+          "p10": 20.0,
+          "p25": 51.5,
+          "median": 156.0,
+          "p75": 599.0,
+          "p90": 2513.3,
+          "min": 1.0,
+          "max": 2240000.0
+        },
+        "v1_structurally_clean_count": 2552,
+        "v1_structurally_clean_pct": 95.98,
+        "quality_flags": {
+          "empty_attribute_entry": 35,
+          "empty_goal_options": 1,
+          "instruction_attribute_swap": 28,
+          "truly_underspecified_official_persona": 101,
+          "unmatched_goal_option": 46
+        },
+        "budget_orig_status": {
+          "no_budget_mentioned": 155,
+          "parsed_extended_only": 245,
+          "parsed_v1": 2103,
+          "qualitative_or_unparsed_budget_phrase": 156
+        },
+        "budget_simple_status": {
+          "no_budget_mentioned": 102,
+          "parsed_extended_only": 118,
+          "parsed_v1": 2295,
+          "qualitative_or_unparsed_budget_phrase": 144
+        },
+        "budget_preserved_rate_when_orig_present_pct": 99.23
+      },
+      "B_information_allocation_unified": {
+        "total_goal_options": 3181,
+        "option_primary_cue_counts": {
+          "explicit_in_instruction_simple": 1796,
+          "implicit_in_persona_attr_pref": 20,
+          "implicit_in_persona_brand_pref": 7,
+          "implicit_in_persona_other_fields": 8,
+          "implicit_in_persona_recent_keywords": 1008,
+          "implicit_in_persona_size_pref": 143,
+          "implicit_in_persona_tags_or_demo": 11,
+          "single_valid_option_in_group": 86,
+          "truly_underspecified": 102
+        },
+        "option_primary_cue_pct": {
+          "explicit_in_instruction_simple": 56.46,
+          "implicit_in_persona_attr_pref": 0.63,
+          "implicit_in_persona_brand_pref": 0.22,
+          "implicit_in_persona_other_fields": 0.25,
+          "implicit_in_persona_recent_keywords": 31.69,
+          "implicit_in_persona_size_pref": 4.5,
+          "implicit_in_persona_tags_or_demo": 0.35,
+          "single_valid_option_in_group": 2.7,
+          "truly_underspecified": 3.21
+        },
+        "option_primary_implicit_persona_total_pct": 37.63,
+        "option_allocation_role_counts": {
+          "exclusive_in_instruction_simple": 161,
+          "exclusive_in_persona": 1197,
+          "redundant_in_both_simple_and_persona": 1635,
+          "single_valid_option_unmentioned": 86,
+          "underspecified_missing": 102
+        },
+        "option_allocation_role_pct": {
+          "exclusive_in_instruction_simple": 5.06,
+          "exclusive_in_persona": 37.63,
+          "redundant_in_both_simple_and_persona": 51.4,
+          "single_valid_option_unmentioned": 2.7,
+          "underspecified_missing": 3.21
+        },
+        "option_exclusive_persona_pct": 37.63,
+        "option_exclusive_simple_pct": 5.06,
+        "option_redundant_both_pct": 51.4,
+        "option_slot_hit_pct": {
+          "in_any_persona": 89.03,
+          "in_attr": 37.03,
+          "in_brand": 6.32,
+          "in_demo": 0.97,
+          "in_kw": 70.67,
+          "in_simple": 56.46,
+          "in_size": 4.87,
+          "in_tags": 8.93
+        },
+        "option_in_orig_pct": 77.71,
+        "option_added_beyond_orig_count": 532,
+        "option_added_beyond_orig_pct": 16.72,
+        "option_added_beyond_orig_in_simple_count": 180,
+        "option_added_beyond_orig_in_persona_only_count": 352,
+        "single_valid_option_handling": {
+          "total": 627,
+          "in_simple_pct": 44.34,
+          "in_persona_only_pct": 41.95,
+          "unmentioned_pct": 13.72
+        },
+        "option_by_semantic_type_alloc_pct": {
+          "color_or_style": {
+            "count": 1623,
+            "exclusive_in_instruction_simple": 4.56,
+            "exclusive_in_persona": 23.6,
+            "redundant_in_both_simple_and_persona": 66.42,
+            "single_valid_option_unmentioned": 1.91,
+            "underspecified_missing": 3.51
+          },
+          "dimension_model_techspec": {
+            "count": 335,
+            "exclusive_in_instruction_simple": 0.9,
+            "exclusive_in_persona": 47.76,
+            "redundant_in_both_simple_and_persona": 45.97,
+            "single_valid_option_unmentioned": 2.99,
+            "underspecified_missing": 2.39
+          },
+          "flavor_scent": {
+            "count": 24,
+            "exclusive_in_instruction_simple": 16.67,
+            "exclusive_in_persona": 41.67,
+            "redundant_in_both_simple_and_persona": 33.33,
+            "single_valid_option_unmentioned": 4.17,
+            "underspecified_missing": 4.17
+          },
+          "material": {
+            "count": 1,
+            "redundant_in_both_simple_and_persona": 100.0
+          },
+          "other_variant_or_combo": {
+            "count": 181,
+            "exclusive_in_instruction_simple": 2.76,
+            "exclusive_in_persona": 54.7,
+            "redundant_in_both_simple_and_persona": 26.52,
+            "single_valid_option_unmentioned": 14.36,
+            "underspecified_missing": 1.66
+          },
+          "quantity_weight_volume_pack": {
+            "count": 732,
+            "exclusive_in_instruction_simple": 4.51,
+            "exclusive_in_persona": 44.67,
+            "redundant_in_both_simple_and_persona": 45.08,
+            "single_valid_option_unmentioned": 2.46,
+            "underspecified_missing": 3.28
+          },
+          "size_apparel_shoe": {
+            "count": 285,
+            "exclusive_in_instruction_simple": 14.74,
+            "exclusive_in_persona": 76.49,
+            "redundant_in_both_simple_and_persona": 5.61,
+            "underspecified_missing": 3.16
+          }
+        },
+        "total_goal_attributes": 12318,
+        "attr_in_orig_pct": 65.65,
+        "attr_allocation_role_counts": {
+          "exclusive_in_persona": 8539,
+          "exclusive_in_simple": 1126,
+          "paraphrased_or_missing": 1122,
+          "redundant_in_both": 1531
+        },
+        "attr_allocation_role_pct": {
+          "exclusive_in_persona": 69.32,
+          "exclusive_in_simple": 9.14,
+          "paraphrased_or_missing": 9.11,
+          "redundant_in_both": 12.43
+        },
+        "attr_slot_hit_pct": {
+          "in_attr": 24.2,
+          "in_brand": 2.44,
+          "in_kw": 70.38,
+          "in_persona": 81.75,
+          "in_simple": 21.57,
+          "in_tags": 13.77
+        },
+        "task_level_necessity": {
+          "persona_carries_exclusive_opt_pct": 41.33,
+          "persona_carries_exclusive_attr_pct": 94.1,
+          "persona_carries_either_pct": 96.16,
+          "all_opts_already_in_simple_pct": 53.85,
+          "any_opt_underspecified_pct": 3.84
+        }
+      },
+      "C_style_and_density": {
+        "orig_instruction_len": {
+          "n": 2659,
+          "mean": 69.286,
+          "p10": 45.0,
+          "p25": 56.0,
+          "median": 67.0,
+          "p75": 81.0,
+          "p90": 96.0,
+          "min": 5.0,
+          "max": 165.0
+        },
+        "simple_instruction_len": {
+          "n": 2659,
+          "mean": 26.36,
+          "p10": 19.0,
+          "p25": 22.0,
+          "median": 26.0,
+          "p75": 30.0,
+          "p90": 34.0,
+          "min": 9.0,
+          "max": 56.0
+        },
+        "compression_ratio": {
+          "n": 2659,
+          "mean": 0.419,
+          "p10": 0.25,
+          "p25": 0.305,
+          "median": 0.386,
+          "p75": 0.483,
+          "p90": 0.59,
+          "min": 0.109,
+          "max": 4.8
+        },
+        "compression_gt_072_pct": 2.82,
+        "compression_gt_085_pct": 1.32,
+        "compression_ge_100_pct": 0.98,
+        "identical_inst_count": 0,
+        "rendered_policy_input_chars": {
+          "n": 2659,
+          "mean": 1625.968,
+          "p10": 1586.0,
+          "p25": 1607.0,
+          "median": 1627.0,
+          "p75": 1646.0,
+          "p90": 1665.0,
+          "min": 1505.0,
+          "max": 1744.0
+        },
+        "policy_render_ok_pct": 100.0,
+        "search_keywords": {
+          "count_per_task": {
+            "n": 2659,
+            "mean": 2.233,
+            "p10": 1.0,
+            "p25": 2.0,
+            "median": 2.0,
+            "p75": 3.0,
+            "p90": 3.0,
+            "min": 0.0,
+            "max": 6.0
+          },
+          "char_len_per_kw": {
+            "n": 5937,
+            "mean": 12.205,
+            "p10": 8.0,
+            "p25": 10.0,
+            "median": 12.0,
+            "p75": 14.0,
+            "p90": 17.0,
+            "min": 4.0,
+            "max": 40.0
+          },
+          "kw_gt14_of_all_kws_pct": 21.29,
+          "tasks_with_any_kw_gt14_pct": 37.57,
+          "tasks_with_sku_verbatim_9plus_in_kw_pct": 1.54,
+          "kw_lexically_relevant_to_target_pct": 100.0
+        },
+        "user_tags": {
+          "count_per_task": {
+            "n": 2659,
+            "mean": 4.118,
+            "p10": 4.0,
+            "p25": 4.0,
+            "median": 4.0,
+            "p75": 4.0,
+            "p90": 5.0,
+            "min": 2.0,
+            "max": 7.0
+          },
+          "tag_lexically_relevant_to_target_pct": 36.54
+        },
+        "brand_pref": {
+          "count_per_task": {
+            "n": 2659,
+            "mean": 2.822,
+            "p10": 2.0,
+            "p25": 3.0,
+            "median": 3.0,
+            "p75": 3.0,
+            "p90": 3.0,
+            "min": 0.0,
+            "max": 4.0
+          },
+          "preference_level_dist": {
+            "中": 3764,
+            "低": 390,
+            "高": 3349
+          }
+        },
+        "cat_pref_count_per_task": {
+          "n": 2659,
+          "mean": 3.718,
+          "p10": 3.0,
+          "p25": 3.0,
+          "median": 4.0,
+          "p75": 4.0,
+          "p90": 4.0,
+          "min": 3.0,
+          "max": 5.0
+        },
+        "attr_pref_counts": {
+          "style": {
+            "n": 2659,
+            "mean": 2.052,
+            "p10": 1.0,
+            "p25": 2.0,
+            "median": 2.0,
+            "p75": 3.0,
+            "p90": 3.0,
+            "min": 0.0,
+            "max": 4.0
+          },
+          "color": {
+            "n": 2659,
+            "mean": 2.42,
+            "p10": 2.0,
+            "p25": 2.0,
+            "median": 2.0,
+            "p75": 3.0,
+            "p90": 3.0,
+            "min": 0.0,
+            "max": 4.0
+          },
+          "material": {
+            "n": 2659,
+            "mean": 1.692,
+            "p10": 0.0,
+            "p25": 1.0,
+            "median": 2.0,
+            "p75": 2.0,
+            "p90": 3.0,
+            "min": 0.0,
+            "max": 4.0
+          },
+          "function": {
+            "n": 2659,
+            "mean": 2.531,
+            "p10": 2.0,
+            "p25": 2.0,
+            "median": 3.0,
+            "p75": 3.0,
+            "p90": 3.0,
+            "min": 0.0,
+            "max": 9.0
+          },
+          "color_empty_tasks_pct": 1.17,
+          "size_pref_nonempty_tasks_pct": 5.79,
+          "attr_pref_values_relevant_to_target_pct": 25.93
+        },
+        "schema_defects": {
+          "has_user_id_field_pct": 100.0,
+          "tx_misnested_in_behavior_count": 200,
+          "trailing_comma_artifact_tasks_count": 2659,
+          "extra_nonstandard_top_keys": {
+            "$schema": 5,
+            "title": 2,
+            "description": 1
+          }
+        }
+      }
+    },
+    "official_Unfrozen_664": {
+      "name": "official_Unfrozen_664",
+      "count": 664,
+      "A_task_structure": {
+        "domain_dist": {
+          "休闲娱乐文教": 90,
+          "家居家装": 116,
+          "家用电器数码": 83,
+          "服饰鞋包饰品": 95,
+          "母婴儿童": 26,
+          "生产材料农用品": 88,
+          "美妆个护健康": 94,
+          "运动户外交通": 35,
+          "食品饮品": 37
+        },
+        "domain_pct": {
+          "休闲娱乐文教": 13.55,
+          "家居家装": 17.47,
+          "家用电器数码": 12.5,
+          "服饰鞋包饰品": 14.31,
+          "母婴儿童": 3.92,
+          "生产材料农用品": 13.25,
+          "美妆个护健康": 14.16,
+          "运动户外交通": 5.27,
+          "食品饮品": 5.57
+        },
+        "unique_categories": 194,
+        "top_10_categories": [
+          [
+            "特色手工艺›地区民间特色手工艺›刀剑相关›刀剑",
+            12
+          ],
+          [
+            "宠物/宠物食品及用品›全价狗主粮›狗全价膨化粮",
+            10
+          ],
+          [
+            "彩妆/香水/美妆工具›面部彩妆›粉霜",
+            9
+          ],
+          [
+            "彩妆/香水/美妆工具›面部彩妆›粉底液/膏",
+            9
+          ],
+          [
+            "大家电›移动空调",
+            9
+          ],
+          [
+            "办公设备/耗材/相关服务›其他打印设备›针式票据打印机",
+            8
+          ],
+          [
+            "饰品/流行首饰/时尚饰品新›木作制品›崖柏",
+            8
+          ],
+          [
+            "床上用品›床品定制/定做(新)›床垫定制定做",
+            8
+          ],
+          [
+            "床上用品›枕头›乳胶枕",
+            8
+          ],
+          [
+            "3C数码配件›便携电源›户外电源/移动电站",
+            8
+          ]
+        ],
+        "n_goal_opts_dist": {
+          "1": 434,
+          "2": 211,
+          "3": 17,
+          "4": 2
+        },
+        "multi_opt_count": 230,
+        "multi_opt_pct": 34.64,
+        "n_opt_groups_dist": {
+          "1": 434,
+          "2": 211,
+          "3": 17,
+          "4": 2
+        },
+        "n_goal_attrs_dist": {
+          "1": 49,
+          "2": 51,
+          "3": 99,
+          "4": 133,
+          "5": 124,
+          "6": 82,
+          "7": 45,
+          "8": 35,
+          "9": 24,
+          "10": 10,
+          "11": 6,
+          "12": 3,
+          "13": 2,
+          "16": 1
+        },
+        "single_val_group_count": 190,
+        "single_val_group_pct": 28.61,
+        "opt_exceeds_budget_count": 175,
+        "opt_exceeds_budget_pct": 26.36,
+        "price_mid_quantiles": {
+          "n": 662,
+          "mean": 1262.963,
+          "p10": 22.0,
+          "p25": 59.625,
+          "median": 207.5,
+          "p75": 862.0,
+          "p90": 2999.0,
+          "min": 1.0,
+          "max": 50133.0
+        },
+        "v1_structurally_clean_count": 607,
+        "v1_structurally_clean_pct": 91.42,
+        "quality_flags": {
+          "bracket_blocked_goal_option": 13,
+          "empty_attribute_entry": 12,
+          "instruction_attribute_swap": 6,
+          "truly_underspecified_official_persona": 39,
+          "unmatched_goal_option": 26
+        },
+        "budget_orig_status": {
+          "no_budget_mentioned": 42,
+          "parsed_extended_only": 56,
+          "parsed_v1": 523,
+          "qualitative_or_unparsed_budget_phrase": 43
+        },
+        "budget_simple_status": {
+          "no_budget_mentioned": 33,
+          "parsed_extended_only": 35,
+          "parsed_v1": 566,
+          "qualitative_or_unparsed_budget_phrase": 30
+        },
+        "budget_preserved_rate_when_orig_present_pct": 99.14
+      },
+      "B_information_allocation_unified": {
+        "total_goal_options": 915,
+        "option_primary_cue_counts": {
+          "explicit_in_instruction_simple": 423,
+          "implicit_in_persona_attr_pref": 3,
+          "implicit_in_persona_brand_pref": 3,
+          "implicit_in_persona_other_fields": 5,
+          "implicit_in_persona_recent_keywords": 338,
+          "implicit_in_persona_size_pref": 39,
+          "implicit_in_persona_tags_or_demo": 1,
+          "single_valid_option_in_group": 64,
+          "truly_underspecified": 39
+        },
+        "option_primary_cue_pct": {
+          "explicit_in_instruction_simple": 46.23,
+          "implicit_in_persona_attr_pref": 0.33,
+          "implicit_in_persona_brand_pref": 0.33,
+          "implicit_in_persona_other_fields": 0.55,
+          "implicit_in_persona_recent_keywords": 36.94,
+          "implicit_in_persona_size_pref": 4.26,
+          "implicit_in_persona_tags_or_demo": 0.11,
+          "single_valid_option_in_group": 6.99,
+          "truly_underspecified": 4.26
+        },
+        "option_primary_implicit_persona_total_pct": 42.51,
+        "option_allocation_role_counts": {
+          "exclusive_in_instruction_simple": 39,
+          "exclusive_in_persona": 389,
+          "redundant_in_both_simple_and_persona": 384,
+          "single_valid_option_unmentioned": 64,
+          "underspecified_missing": 39
+        },
+        "option_allocation_role_pct": {
+          "exclusive_in_instruction_simple": 4.26,
+          "exclusive_in_persona": 42.51,
+          "redundant_in_both_simple_and_persona": 41.97,
+          "single_valid_option_unmentioned": 6.99,
+          "underspecified_missing": 4.26
+        },
+        "option_exclusive_persona_pct": 42.51,
+        "option_exclusive_simple_pct": 4.26,
+        "option_redundant_both_pct": 41.97,
+        "option_slot_hit_pct": {
+          "in_any_persona": 84.48,
+          "in_attr": 35.08,
+          "in_brand": 4.37,
+          "in_demo": 0.55,
+          "in_kw": 69.51,
+          "in_simple": 46.23,
+          "in_size": 4.37,
+          "in_tags": 7.54
+        },
+        "option_in_orig_pct": 69.62,
+        "option_added_beyond_orig_count": 182,
+        "option_added_beyond_orig_pct": 19.89,
+        "option_added_beyond_orig_in_simple_count": 37,
+        "option_added_beyond_orig_in_persona_only_count": 145,
+        "single_valid_option_handling": {
+          "total": 236,
+          "in_simple_pct": 29.24,
+          "in_persona_only_pct": 43.64,
+          "unmentioned_pct": 27.12
+        },
+        "option_by_semantic_type_alloc_pct": {
+          "color_or_style": {
+            "count": 402,
+            "exclusive_in_instruction_simple": 4.73,
+            "exclusive_in_persona": 30.85,
+            "redundant_in_both_simple_and_persona": 56.97,
+            "single_valid_option_unmentioned": 1.99,
+            "underspecified_missing": 5.47
+          },
+          "dimension_model_techspec": {
+            "count": 105,
+            "exclusive_in_instruction_simple": 1.9,
+            "exclusive_in_persona": 50.48,
+            "redundant_in_both_simple_and_persona": 33.33,
+            "single_valid_option_unmentioned": 10.48,
+            "underspecified_missing": 3.81
+          },
+          "flavor_scent": {
+            "count": 10,
+            "exclusive_in_persona": 50.0,
+            "redundant_in_both_simple_and_persona": 50.0
+          },
+          "other_variant_or_combo": {
+            "count": 98,
+            "exclusive_in_instruction_simple": 4.08,
+            "exclusive_in_persona": 40.82,
+            "redundant_in_both_simple_and_persona": 24.49,
+            "single_valid_option_unmentioned": 26.53,
+            "underspecified_missing": 4.08
+          },
+          "quantity_weight_volume_pack": {
+            "count": 228,
+            "exclusive_in_instruction_simple": 2.63,
+            "exclusive_in_persona": 48.68,
+            "redundant_in_both_simple_and_persona": 37.72,
+            "single_valid_option_unmentioned": 7.89,
+            "underspecified_missing": 3.07
+          },
+          "size_apparel_shoe": {
+            "count": 72,
+            "exclusive_in_instruction_simple": 11.11,
+            "exclusive_in_persona": 77.78,
+            "redundant_in_both_simple_and_persona": 6.94,
+            "single_valid_option_unmentioned": 1.39,
+            "underspecified_missing": 2.78
+          }
+        },
+        "total_goal_attributes": 3135,
+        "attr_in_orig_pct": 64.53,
+        "attr_allocation_role_counts": {
+          "exclusive_in_persona": 2195,
+          "exclusive_in_simple": 284,
+          "paraphrased_or_missing": 297,
+          "redundant_in_both": 359
+        },
+        "attr_allocation_role_pct": {
+          "exclusive_in_persona": 70.02,
+          "exclusive_in_simple": 9.06,
+          "paraphrased_or_missing": 9.47,
+          "redundant_in_both": 11.45
+        },
+        "attr_slot_hit_pct": {
+          "in_attr": 24.31,
+          "in_brand": 1.69,
+          "in_kw": 70.46,
+          "in_persona": 81.47,
+          "in_simple": 20.51,
+          "in_tags": 13.08
+        },
+        "task_level_necessity": {
+          "persona_carries_exclusive_opt_pct": 48.8,
+          "persona_carries_exclusive_attr_pct": 93.37,
+          "persona_carries_either_pct": 96.23,
+          "all_opts_already_in_simple_pct": 42.17,
+          "any_opt_underspecified_pct": 5.87
+        }
+      },
+      "C_style_and_density": {
+        "orig_instruction_len": {
+          "n": 664,
+          "mean": 72.352,
+          "p10": 45.0,
+          "p25": 57.0,
+          "median": 70.0,
+          "p75": 85.0,
+          "p90": 100.7,
+          "min": 15.0,
+          "max": 163.0
+        },
+        "simple_instruction_len": {
+          "n": 664,
+          "mean": 26.239,
+          "p10": 19.0,
+          "p25": 22.0,
+          "median": 26.0,
+          "p75": 30.0,
+          "p90": 34.0,
+          "min": 11.0,
+          "max": 59.0
+        },
+        "compression_ratio": {
+          "n": 664,
+          "mean": 0.396,
+          "p10": 0.242,
+          "p25": 0.29,
+          "median": 0.37,
+          "p75": 0.469,
+          "p90": 0.575,
+          "min": 0.133,
+          "max": 1.533
+        },
+        "compression_gt_072_pct": 2.71,
+        "compression_gt_085_pct": 1.2,
+        "compression_ge_100_pct": 0.9,
+        "identical_inst_count": 0,
+        "rendered_policy_input_chars": {
+          "n": 664,
+          "mean": 1627.61,
+          "p10": 1586.0,
+          "p25": 1606.0,
+          "median": 1628.5,
+          "p75": 1647.0,
+          "p90": 1668.0,
+          "min": 1515.0,
+          "max": 1747.0
+        },
+        "policy_render_ok_pct": 100.0,
+        "search_keywords": {
+          "count_per_task": {
+            "n": 664,
+            "mean": 2.396,
+            "p10": 1.0,
+            "p25": 2.0,
+            "median": 2.0,
+            "p75": 3.0,
+            "p90": 4.0,
+            "min": 1.0,
+            "max": 6.0
+          },
+          "char_len_per_kw": {
+            "n": 1591,
+            "mean": 12.265,
+            "p10": 8.0,
+            "p25": 10.0,
+            "median": 12.0,
+            "p75": 14.0,
+            "p90": 17.0,
+            "min": 5.0,
+            "max": 31.0
+          },
+          "kw_gt14_of_all_kws_pct": 22.44,
+          "tasks_with_any_kw_gt14_pct": 38.4,
+          "tasks_with_sku_verbatim_9plus_in_kw_pct": 0.6,
+          "kw_lexically_relevant_to_target_pct": 99.94
+        },
+        "user_tags": {
+          "count_per_task": {
+            "n": 664,
+            "mean": 4.063,
+            "p10": 4.0,
+            "p25": 4.0,
+            "median": 4.0,
+            "p75": 4.0,
+            "p90": 5.0,
+            "min": 0.0,
+            "max": 7.0
+          },
+          "tag_lexically_relevant_to_target_pct": 37.66
+        },
+        "brand_pref": {
+          "count_per_task": {
+            "n": 664,
+            "mean": 2.833,
+            "p10": 2.0,
+            "p25": 3.0,
+            "median": 3.0,
+            "p75": 3.0,
+            "p90": 3.0,
+            "min": 1.0,
+            "max": 4.0
+          },
+          "preference_level_dist": {
+            "中": 950,
+            "低": 111,
+            "高": 820
+          }
+        },
+        "cat_pref_count_per_task": {
+          "n": 664,
+          "mean": 3.714,
+          "p10": 3.0,
+          "p25": 3.0,
+          "median": 4.0,
+          "p75": 4.0,
+          "p90": 4.0,
+          "min": 3.0,
+          "max": 5.0
+        },
+        "attr_pref_counts": {
+          "style": {
+            "n": 664,
+            "mean": 2.027,
+            "p10": 1.0,
+            "p25": 2.0,
+            "median": 2.0,
+            "p75": 2.0,
+            "p90": 3.0,
+            "min": 0.0,
+            "max": 4.0
+          },
+          "color": {
+            "n": 664,
+            "mean": 2.405,
+            "p10": 2.0,
+            "p25": 2.0,
+            "median": 2.0,
+            "p75": 3.0,
+            "p90": 3.0,
+            "min": 0.0,
+            "max": 4.0
+          },
+          "material": {
+            "n": 664,
+            "mean": 1.726,
+            "p10": 0.0,
+            "p25": 1.0,
+            "median": 2.0,
+            "p75": 2.0,
+            "p90": 3.0,
+            "min": 0.0,
+            "max": 4.0
+          },
+          "function": {
+            "n": 664,
+            "mean": 2.571,
+            "p10": 2.0,
+            "p25": 2.0,
+            "median": 3.0,
+            "p75": 3.0,
+            "p90": 3.0,
+            "min": 0.0,
+            "max": 8.0
+          },
+          "color_empty_tasks_pct": 1.05,
+          "size_pref_nonempty_tasks_pct": 6.17,
+          "attr_pref_values_relevant_to_target_pct": 26.5
+        },
+        "schema_defects": {
+          "has_user_id_field_pct": 100.0,
+          "tx_misnested_in_behavior_count": 48,
+          "trailing_comma_artifact_tasks_count": 664,
+          "extra_nonstandard_top_keys": {
+            "亿力": 1
+          }
+        }
+      }
+    },
+    "official_Teacher_Failed_598": {
+      "name": "official_Teacher_Failed_598",
+      "count": 598,
+      "A_task_structure": {
+        "domain_dist": {
+          "休闲娱乐文教": 87,
+          "家居家装": 101,
+          "家用电器数码": 78,
+          "服饰鞋包饰品": 91,
+          "母婴儿童": 23,
+          "生产材料农用品": 75,
+          "美妆个护健康": 79,
+          "运动户外交通": 32,
+          "食品饮品": 32
+        },
+        "domain_pct": {
+          "休闲娱乐文教": 14.55,
+          "家居家装": 16.89,
+          "家用电器数码": 13.04,
+          "服饰鞋包饰品": 15.22,
+          "母婴儿童": 3.85,
+          "生产材料农用品": 12.54,
+          "美妆个护健康": 13.21,
+          "运动户外交通": 5.35,
+          "食品饮品": 5.35
+        },
+        "unique_categories": 172,
+        "top_10_categories": [
+          [
+            "特色手工艺›地区民间特色手工艺›刀剑相关›刀剑",
+            12
+          ],
+          [
+            "宠物/宠物食品及用品›全价狗主粮›狗全价膨化粮",
+            10
+          ],
+          [
+            "彩妆/香水/美妆工具›面部彩妆›粉霜",
+            9
+          ],
+          [
+            "彩妆/香水/美妆工具›面部彩妆›粉底液/膏",
+            9
+          ],
+          [
+            "大家电›移动空调",
+            9
+          ],
+          [
+            "办公设备/耗材/相关服务›其他打印设备›针式票据打印机",
+            8
+          ],
+          [
+            "饰品/流行首饰/时尚饰品新›木作制品›崖柏",
+            8
+          ],
+          [
+            "床上用品›床品定制/定做(新)›床垫定制定做",
+            8
+          ],
+          [
+            "床上用品›枕头›乳胶枕",
+            8
+          ],
+          [
+            "3C数码配件›便携电源›户外电源/移动电站",
+            8
+          ]
+        ],
+        "n_goal_opts_dist": {
+          "1": 375,
+          "2": 204,
+          "3": 17,
+          "4": 2
+        },
+        "multi_opt_count": 223,
+        "multi_opt_pct": 37.29,
+        "n_opt_groups_dist": {
+          "1": 375,
+          "2": 204,
+          "3": 17,
+          "4": 2
+        },
+        "n_goal_attrs_dist": {
+          "1": 47,
+          "2": 45,
+          "3": 85,
+          "4": 119,
+          "5": 111,
+          "6": 75,
+          "7": 41,
+          "8": 31,
+          "9": 22,
+          "10": 10,
+          "11": 6,
+          "12": 3,
+          "13": 2,
+          "16": 1
+        },
+        "single_val_group_count": 181,
+        "single_val_group_pct": 30.27,
+        "opt_exceeds_budget_count": 167,
+        "opt_exceeds_budget_pct": 27.93,
+        "price_mid_quantiles": {
+          "n": 596,
+          "mean": 1288.231,
+          "p10": 22.5,
+          "p25": 64.5,
+          "median": 229.25,
+          "p75": 948.375,
+          "p90": 3283.0,
+          "min": 1.0,
+          "max": 50133.0
+        },
+        "v1_structurally_clean_count": 546,
+        "v1_structurally_clean_pct": 91.3,
+        "quality_flags": {
+          "bracket_blocked_goal_option": 12,
+          "empty_attribute_entry": 10,
+          "instruction_attribute_swap": 6,
+          "truly_underspecified_official_persona": 37,
+          "unmatched_goal_option": 24
+        },
+        "budget_orig_status": {
+          "no_budget_mentioned": 42,
+          "parsed_extended_only": 51,
+          "parsed_v1": 467,
+          "qualitative_or_unparsed_budget_phrase": 38
+        },
+        "budget_simple_status": {
+          "no_budget_mentioned": 33,
+          "parsed_extended_only": 32,
+          "parsed_v1": 505,
+          "qualitative_or_unparsed_budget_phrase": 28
+        },
+        "budget_preserved_rate_when_orig_present_pct": 99.03
+      },
+      "B_information_allocation_unified": {
+        "total_goal_options": 842,
+        "option_primary_cue_counts": {
+          "explicit_in_instruction_simple": 373,
+          "implicit_in_persona_attr_pref": 3,
+          "implicit_in_persona_brand_pref": 3,
+          "implicit_in_persona_other_fields": 5,
+          "implicit_in_persona_recent_keywords": 320,
+          "implicit_in_persona_size_pref": 37,
+          "implicit_in_persona_tags_or_demo": 1,
+          "single_valid_option_in_group": 63,
+          "truly_underspecified": 37
+        },
+        "option_primary_cue_pct": {
+          "explicit_in_instruction_simple": 44.3,
+          "implicit_in_persona_attr_pref": 0.36,
+          "implicit_in_persona_brand_pref": 0.36,
+          "implicit_in_persona_other_fields": 0.59,
+          "implicit_in_persona_recent_keywords": 38.0,
+          "implicit_in_persona_size_pref": 4.39,
+          "implicit_in_persona_tags_or_demo": 0.12,
+          "single_valid_option_in_group": 7.48,
+          "truly_underspecified": 4.39
+        },
+        "option_primary_implicit_persona_total_pct": 43.82,
+        "option_allocation_role_counts": {
+          "exclusive_in_instruction_simple": 36,
+          "exclusive_in_persona": 369,
+          "redundant_in_both_simple_and_persona": 337,
+          "single_valid_option_unmentioned": 63,
+          "underspecified_missing": 37
+        },
+        "option_allocation_role_pct": {
+          "exclusive_in_instruction_simple": 4.28,
+          "exclusive_in_persona": 43.82,
+          "redundant_in_both_simple_and_persona": 40.02,
+          "single_valid_option_unmentioned": 7.48,
+          "underspecified_missing": 4.39
+        },
+        "option_exclusive_persona_pct": 43.82,
+        "option_exclusive_simple_pct": 4.28,
+        "option_redundant_both_pct": 40.02,
+        "option_slot_hit_pct": {
+          "in_any_persona": 83.85,
+          "in_attr": 33.73,
+          "in_brand": 4.51,
+          "in_demo": 0.48,
+          "in_kw": 69.12,
+          "in_simple": 44.3,
+          "in_size": 4.51,
+          "in_tags": 7.48
+        },
+        "option_in_orig_pct": 68.41,
+        "option_added_beyond_orig_count": 173,
+        "option_added_beyond_orig_pct": 20.55,
+        "option_added_beyond_orig_in_simple_count": 33,
+        "option_added_beyond_orig_in_persona_only_count": 140,
+        "single_valid_option_handling": {
+          "total": 225,
+          "in_simple_pct": 28.0,
+          "in_persona_only_pct": 44.0,
+          "unmentioned_pct": 28.0
+        },
+        "option_by_semantic_type_alloc_pct": {
+          "color_or_style": {
+            "count": 371,
+            "exclusive_in_instruction_simple": 5.12,
+            "exclusive_in_persona": 32.61,
+            "redundant_in_both_simple_and_persona": 54.45,
+            "single_valid_option_unmentioned": 2.16,
+            "underspecified_missing": 5.66
+          },
+          "dimension_model_techspec": {
+            "count": 99,
+            "exclusive_in_instruction_simple": 2.02,
+            "exclusive_in_persona": 53.54,
+            "redundant_in_both_simple_and_persona": 29.29,
+            "single_valid_option_unmentioned": 11.11,
+            "underspecified_missing": 4.04
+          },
+          "flavor_scent": {
+            "count": 7,
+            "exclusive_in_persona": 57.14,
+            "redundant_in_both_simple_and_persona": 42.86
+          },
+          "other_variant_or_combo": {
+            "count": 95,
+            "exclusive_in_instruction_simple": 4.21,
+            "exclusive_in_persona": 40.0,
+            "redundant_in_both_simple_and_persona": 25.26,
+            "single_valid_option_unmentioned": 26.32,
+            "underspecified_missing": 4.21
+          },
+          "quantity_weight_volume_pack": {
+            "count": 202,
+            "exclusive_in_instruction_simple": 1.98,
+            "exclusive_in_persona": 49.5,
+            "redundant_in_both_simple_and_persona": 36.63,
+            "single_valid_option_unmentioned": 8.91,
+            "underspecified_missing": 2.97
+          },
+          "size_apparel_shoe": {
+            "count": 68,
+            "exclusive_in_instruction_simple": 10.29,
+            "exclusive_in_persona": 77.94,
+            "redundant_in_both_simple_and_persona": 7.35,
+            "single_valid_option_unmentioned": 1.47,
+            "underspecified_missing": 2.94
+          }
+        },
+        "total_goal_attributes": 2840,
+        "attr_in_orig_pct": 64.26,
+        "attr_allocation_role_counts": {
+          "exclusive_in_persona": 2000,
+          "exclusive_in_simple": 258,
+          "paraphrased_or_missing": 270,
+          "redundant_in_both": 312
+        },
+        "attr_allocation_role_pct": {
+          "exclusive_in_persona": 70.42,
+          "exclusive_in_simple": 9.08,
+          "paraphrased_or_missing": 9.51,
+          "redundant_in_both": 10.99
+        },
+        "attr_slot_hit_pct": {
+          "in_attr": 24.47,
+          "in_brand": 1.65,
+          "in_kw": 70.46,
+          "in_persona": 81.41,
+          "in_simple": 20.07,
+          "in_tags": 13.1
+        },
+        "task_level_necessity": {
+          "persona_carries_exclusive_opt_pct": 51.0,
+          "persona_carries_exclusive_attr_pct": 93.31,
+          "persona_carries_either_pct": 96.32,
+          "all_opts_already_in_simple_pct": 39.3,
+          "any_opt_underspecified_pct": 6.19
+        }
+      },
+      "C_style_and_density": {
+        "orig_instruction_len": {
+          "n": 598,
+          "mean": 72.784,
+          "p10": 45.0,
+          "p25": 58.0,
+          "median": 70.5,
+          "p75": 86.0,
+          "p90": 102.0,
+          "min": 15.0,
+          "max": 163.0
+        },
+        "simple_instruction_len": {
+          "n": 598,
+          "mean": 26.166,
+          "p10": 19.0,
+          "p25": 22.0,
+          "median": 25.0,
+          "p75": 30.0,
+          "p90": 34.0,
+          "min": 11.0,
+          "max": 59.0
+        },
+        "compression_ratio": {
+          "n": 598,
+          "mean": 0.393,
+          "p10": 0.24,
+          "p25": 0.287,
+          "median": 0.368,
+          "p75": 0.467,
+          "p90": 0.57,
+          "min": 0.133,
+          "max": 1.533
+        },
+        "compression_gt_072_pct": 2.68,
+        "compression_gt_085_pct": 1.17,
+        "compression_ge_100_pct": 1.0,
+        "identical_inst_count": 0,
+        "rendered_policy_input_chars": {
+          "n": 598,
+          "mean": 1627.721,
+          "p10": 1586.0,
+          "p25": 1606.0,
+          "median": 1628.5,
+          "p75": 1647.0,
+          "p90": 1668.0,
+          "min": 1515.0,
+          "max": 1747.0
+        },
+        "policy_render_ok_pct": 100.0,
+        "search_keywords": {
+          "count_per_task": {
+            "n": 598,
+            "mean": 2.411,
+            "p10": 1.0,
+            "p25": 2.0,
+            "median": 2.0,
+            "p75": 3.0,
+            "p90": 4.0,
+            "min": 1.0,
+            "max": 6.0
+          },
+          "char_len_per_kw": {
+            "n": 1442,
+            "mean": 12.232,
+            "p10": 8.0,
+            "p25": 10.0,
+            "median": 12.0,
+            "p75": 14.0,
+            "p90": 17.0,
+            "min": 5.0,
+            "max": 31.0
+          },
+          "kw_gt14_of_all_kws_pct": 22.47,
+          "tasks_with_any_kw_gt14_pct": 38.13,
+          "tasks_with_sku_verbatim_9plus_in_kw_pct": 0.67,
+          "kw_lexically_relevant_to_target_pct": 99.93
+        },
+        "user_tags": {
+          "count_per_task": {
+            "n": 598,
+            "mean": 4.06,
+            "p10": 4.0,
+            "p25": 4.0,
+            "median": 4.0,
+            "p75": 4.0,
+            "p90": 5.0,
+            "min": 0.0,
+            "max": 6.0
+          },
+          "tag_lexically_relevant_to_target_pct": 38.06
+        },
+        "brand_pref": {
+          "count_per_task": {
+            "n": 598,
+            "mean": 2.833,
+            "p10": 2.0,
+            "p25": 3.0,
+            "median": 3.0,
+            "p75": 3.0,
+            "p90": 3.0,
+            "min": 1.0,
+            "max": 4.0
+          },
+          "preference_level_dist": {
+            "中": 857,
+            "低": 97,
+            "高": 740
+          }
+        },
+        "cat_pref_count_per_task": {
+          "n": 598,
+          "mean": 3.706,
+          "p10": 3.0,
+          "p25": 3.0,
+          "median": 4.0,
+          "p75": 4.0,
+          "p90": 4.0,
+          "min": 3.0,
+          "max": 5.0
+        },
+        "attr_pref_counts": {
+          "style": {
+            "n": 598,
+            "mean": 2.032,
+            "p10": 1.0,
+            "p25": 2.0,
+            "median": 2.0,
+            "p75": 2.0,
+            "p90": 3.0,
+            "min": 0.0,
+            "max": 4.0
+          },
+          "color": {
+            "n": 598,
+            "mean": 2.406,
+            "p10": 2.0,
+            "p25": 2.0,
+            "median": 2.0,
+            "p75": 3.0,
+            "p90": 3.0,
+            "min": 0.0,
+            "max": 4.0
+          },
+          "material": {
+            "n": 598,
+            "mean": 1.744,
+            "p10": 0.0,
+            "p25": 1.0,
+            "median": 2.0,
+            "p75": 2.0,
+            "p90": 3.0,
+            "min": 0.0,
+            "max": 4.0
+          },
+          "function": {
+            "n": 598,
+            "mean": 2.572,
+            "p10": 2.0,
+            "p25": 2.0,
+            "median": 3.0,
+            "p75": 3.0,
+            "p90": 3.0,
+            "min": 0.0,
+            "max": 8.0
+          },
+          "color_empty_tasks_pct": 1.17,
+          "size_pref_nonempty_tasks_pct": 6.52,
+          "attr_pref_values_relevant_to_target_pct": 26.61
+        },
+        "schema_defects": {
+          "has_user_id_field_pct": 100.0,
+          "tx_misnested_in_behavior_count": 43,
+          "trailing_comma_artifact_tasks_count": 598,
+          "extra_nonstandard_top_keys": {
+            "亿力": 1
+          }
+        }
+      }
+    },
+    "stage0a_Pilot_30": {
+      "name": "stage0a_Pilot_30",
+      "count": 30,
+      "A_task_structure": {
+        "domain_dist": {
+          "休闲娱乐文教": 4,
+          "家居家装": 4,
+          "家用电器数码": 3,
+          "服饰鞋包饰品": 3,
+          "母婴儿童": 2,
+          "生产材料农用品": 4,
+          "美妆个护健康": 4,
+          "运动户外交通": 3,
+          "食品饮品": 3
+        },
+        "domain_pct": {
+          "休闲娱乐文教": 13.33,
+          "家居家装": 13.33,
+          "家用电器数码": 10.0,
+          "服饰鞋包饰品": 10.0,
+          "母婴儿童": 6.67,
+          "生产材料农用品": 13.33,
+          "美妆个护健康": 13.33,
+          "运动户外交通": 10.0,
+          "食品饮品": 10.0
+        },
+        "unique_categories": 30,
+        "top_10_categories": [
+          [
+            "彩妆/香水/美妆工具›眼部彩妆›睫毛膏",
+            1
+          ],
+          [
+            "美容美体仪器›口腔电子/智能产品›电子美牙产品",
+            1
+          ],
+          [
+            "婴童用品›婴儿手推车/学步车›三轮推车",
+            1
+          ],
+          [
+            "孕妇装/孕产妇用品/营养›孕产妇护肤/洗护/祛纹›面部护理用品",
+            1
+          ],
+          [
+            "酒类›洋酒›伏特加/Vodka",
+            1
+          ],
+          [
+            "自行车/骑行装备/零配件›自行车整车›BMX小轮车",
+            1
+          ],
+          [
+            "电动车/配件/交通工具›电动车装备区›电动车音响/音箱",
+            1
+          ],
+          [
+            "居家布艺›窗帘门帘及配件›定制窗帘",
+            1
+          ],
+          [
+            "运动服/休闲服装›运动内衣›运动内衣套装",
+            1
+          ],
+          [
+            "住宅家具›屏风/花窗›折屏",
+            1
+          ]
+        ],
+        "n_goal_opts_dist": {
+          "1": 19,
+          "2": 9,
+          "3": 2
+        },
+        "multi_opt_count": 11,
+        "multi_opt_pct": 36.67,
+        "n_opt_groups_dist": {
+          "1": 19,
+          "2": 9,
+          "3": 2
+        },
+        "n_goal_attrs_dist": {
+          "2": 4,
+          "3": 3,
+          "4": 5,
+          "5": 3,
+          "6": 6,
+          "7": 1,
+          "8": 3,
+          "10": 3,
+          "11": 2
+        },
+        "single_val_group_count": 11,
+        "single_val_group_pct": 36.67,
+        "opt_exceeds_budget_count": 9,
+        "opt_exceeds_budget_pct": 30.0,
+        "price_mid_quantiles": {
+          "n": 30,
+          "mean": 939.467,
+          "p10": 38.7,
+          "p25": 86.0,
+          "median": 154.25,
+          "p75": 428.625,
+          "p90": 3621.6,
+          "min": 11.5,
+          "max": 9999.0
+        },
+        "v1_structurally_clean_count": 30,
+        "v1_structurally_clean_pct": 100.0,
+        "quality_flags": {},
+        "budget_orig_status": {
+          "parsed_extended_only": 3,
+          "parsed_v1": 22,
+          "qualitative_or_unparsed_budget_phrase": 5
+        },
+        "budget_simple_status": {
+          "parsed_v1": 28,
+          "qualitative_or_unparsed_budget_phrase": 2
+        },
+        "budget_preserved_rate_when_orig_present_pct": 100.0
+      },
+      "B_information_allocation_unified": {
+        "total_goal_options": 43,
+        "option_primary_cue_counts": {
+          "explicit_in_instruction_simple": 10,
+          "implicit_in_persona_attr_pref": 9,
+          "implicit_in_persona_recent_keywords": 13,
+          "implicit_in_persona_size_pref": 4,
+          "implicit_in_persona_tags_or_demo": 7
+        },
+        "option_primary_cue_pct": {
+          "explicit_in_instruction_simple": 23.26,
+          "implicit_in_persona_attr_pref": 20.93,
+          "implicit_in_persona_recent_keywords": 30.23,
+          "implicit_in_persona_size_pref": 9.3,
+          "implicit_in_persona_tags_or_demo": 16.28
+        },
+        "option_primary_implicit_persona_total_pct": 76.74,
+        "option_allocation_role_counts": {
+          "exclusive_in_instruction_simple": 3,
+          "exclusive_in_persona": 33,
+          "redundant_in_both_simple_and_persona": 7
+        },
+        "option_allocation_role_pct": {
+          "exclusive_in_instruction_simple": 6.98,
+          "exclusive_in_persona": 76.74,
+          "redundant_in_both_simple_and_persona": 16.28
+        },
+        "option_exclusive_persona_pct": 76.74,
+        "option_exclusive_simple_pct": 6.98,
+        "option_redundant_both_pct": 16.28,
+        "option_slot_hit_pct": {
+          "in_any_persona": 93.02,
+          "in_attr": 62.79,
+          "in_brand": 4.65,
+          "in_kw": 46.51,
+          "in_simple": 23.26,
+          "in_size": 9.3,
+          "in_tags": 62.79
+        },
+        "option_in_orig_pct": 76.74,
+        "option_added_beyond_orig_count": 10,
+        "option_added_beyond_orig_pct": 23.26,
+        "option_added_beyond_orig_in_simple_count": 0,
+        "option_added_beyond_orig_in_persona_only_count": 10,
+        "single_valid_option_handling": {
+          "total": 15,
+          "in_simple_pct": 20.0,
+          "in_persona_only_pct": 80.0,
+          "unmentioned_pct": 0.0
+        },
+        "option_by_semantic_type_alloc_pct": {
+          "color_or_style": {
+            "count": 21,
+            "exclusive_in_instruction_simple": 4.76,
+            "exclusive_in_persona": 80.95,
+            "redundant_in_both_simple_and_persona": 14.29
+          },
+          "dimension_model_techspec": {
+            "count": 4,
+            "exclusive_in_instruction_simple": 25.0,
+            "exclusive_in_persona": 75.0
+          },
+          "flavor_scent": {
+            "count": 2,
+            "exclusive_in_persona": 50.0,
+            "redundant_in_both_simple_and_persona": 50.0
+          },
+          "other_variant_or_combo": {
+            "count": 4,
+            "exclusive_in_persona": 100.0
+          },
+          "quantity_weight_volume_pack": {
+            "count": 8,
+            "exclusive_in_instruction_simple": 12.5,
+            "exclusive_in_persona": 50.0,
+            "redundant_in_both_simple_and_persona": 37.5
+          },
+          "size_apparel_shoe": {
+            "count": 4,
+            "exclusive_in_persona": 100.0
+          }
+        },
+        "total_goal_attributes": 171,
+        "attr_in_orig_pct": 65.5,
+        "attr_allocation_role_counts": {
+          "exclusive_in_persona": 104,
+          "exclusive_in_simple": 10,
+          "paraphrased_or_missing": 1,
+          "redundant_in_both": 56
+        },
+        "attr_allocation_role_pct": {
+          "exclusive_in_persona": 60.82,
+          "exclusive_in_simple": 5.85,
+          "paraphrased_or_missing": 0.58,
+          "redundant_in_both": 32.75
+        },
+        "attr_slot_hit_pct": {
+          "in_attr": 71.35,
+          "in_brand": 3.51,
+          "in_kw": 54.97,
+          "in_persona": 93.57,
+          "in_simple": 38.6,
+          "in_tags": 30.41
+        },
+        "task_level_necessity": {
+          "persona_carries_exclusive_opt_pct": 76.67,
+          "persona_carries_exclusive_attr_pct": 93.33,
+          "persona_carries_either_pct": 100.0,
+          "all_opts_already_in_simple_pct": 23.33,
+          "any_opt_underspecified_pct": 0.0
+        }
+      },
+      "C_style_and_density": {
+        "orig_instruction_len": {
+          "n": 30,
+          "mean": 76.533,
+          "p10": 42.9,
+          "p25": 60.25,
+          "median": 78.5,
+          "p75": 87.5,
+          "p90": 96.9,
+          "min": 36.0,
+          "max": 124.0
+        },
+        "simple_instruction_len": {
+          "n": 30,
+          "mean": 27.733,
+          "p10": 22.9,
+          "p25": 25.0,
+          "median": 27.0,
+          "p75": 30.0,
+          "p90": 32.2,
+          "min": 18.0,
+          "max": 42.0
+        },
+        "compression_ratio": {
+          "n": 30,
+          "mean": 0.386,
+          "p10": 0.28,
+          "p25": 0.308,
+          "median": 0.369,
+          "p75": 0.444,
+          "p90": 0.529,
+          "min": 0.218,
+          "max": 0.595
+        },
+        "compression_gt_072_pct": 0.0,
+        "compression_gt_085_pct": 0.0,
+        "compression_ge_100_pct": 0.0,
+        "identical_inst_count": 0,
+        "rendered_policy_input_chars": {
+          "n": 30,
+          "mean": 1588.1,
+          "p10": 1570.6,
+          "p25": 1577.0,
+          "median": 1582.0,
+          "p75": 1602.75,
+          "p90": 1612.4,
+          "min": 1550.0,
+          "max": 1624.0
+        },
+        "policy_render_ok_pct": 100.0,
+        "search_keywords": {
+          "count_per_task": {
+            "n": 30,
+            "mean": 2.067,
+            "p10": 2.0,
+            "p25": 2.0,
+            "median": 2.0,
+            "p75": 2.0,
+            "p90": 2.0,
+            "min": 2.0,
+            "max": 3.0
+          },
+          "char_len_per_kw": {
+            "n": 62,
+            "mean": 8.371,
+            "p10": 7.0,
+            "p25": 7.0,
+            "median": 8.0,
+            "p75": 9.0,
+            "p90": 10.0,
+            "min": 5.0,
+            "max": 12.0
+          },
+          "kw_gt14_of_all_kws_pct": 0.0,
+          "tasks_with_any_kw_gt14_pct": 0.0,
+          "tasks_with_sku_verbatim_9plus_in_kw_pct": 0.0,
+          "kw_lexically_relevant_to_target_pct": 100.0
+        },
+        "user_tags": {
+          "count_per_task": {
+            "n": 30,
+            "mean": 3.067,
+            "p10": 3.0,
+            "p25": 3.0,
+            "median": 3.0,
+            "p75": 3.0,
+            "p90": 3.0,
+            "min": 3.0,
+            "max": 4.0
+          },
+          "tag_lexically_relevant_to_target_pct": 85.87
+        },
+        "brand_pref": {
+          "count_per_task": {
+            "n": 30,
+            "mean": 1.967,
+            "p10": 2.0,
+            "p25": 2.0,
+            "median": 2.0,
+            "p75": 2.0,
+            "p90": 2.0,
+            "min": 1.0,
+            "max": 3.0
+          },
+          "preference_level_dist": {
+            "中": 49,
+            "低": 1,
+            "高": 9
+          }
+        },
+        "cat_pref_count_per_task": {
+          "n": 30,
+          "mean": 3.0,
+          "p10": 3.0,
+          "p25": 3.0,
+          "median": 3.0,
+          "p75": 3.0,
+          "p90": 3.0,
+          "min": 3.0,
+          "max": 3.0
+        },
+        "attr_pref_counts": {
+          "style": {
+            "n": 30,
+            "mean": 2.133,
+            "p10": 2.0,
+            "p25": 2.0,
+            "median": 2.0,
+            "p75": 2.0,
+            "p90": 2.1,
+            "min": 2.0,
+            "max": 4.0
+          },
+          "color": {
+            "n": 30,
+            "mean": 1.3,
+            "p10": 0.0,
+            "p25": 0.0,
+            "median": 2.0,
+            "p75": 2.0,
+            "p90": 2.0,
+            "min": 0.0,
+            "max": 3.0
+          },
+          "material": {
+            "n": 30,
+            "mean": 1.467,
+            "p10": 1.0,
+            "p25": 1.0,
+            "median": 1.0,
+            "p75": 2.0,
+            "p90": 2.0,
+            "min": 0.0,
+            "max": 3.0
+          },
+          "function": {
+            "n": 30,
+            "mean": 3.3,
+            "p10": 2.0,
+            "p25": 3.0,
+            "median": 3.0,
+            "p75": 4.0,
+            "p90": 5.0,
+            "min": 2.0,
+            "max": 5.0
+          },
+          "color_empty_tasks_pct": 30.0,
+          "size_pref_nonempty_tasks_pct": 13.33,
+          "attr_pref_values_relevant_to_target_pct": 72.36
+        },
+        "schema_defects": {
+          "has_user_id_field_pct": 0.0,
+          "tx_misnested_in_behavior_count": 0,
+          "trailing_comma_artifact_tasks_count": 0,
+          "extra_nonstandard_top_keys": {}
+        }
+      }
+    }
+  },
+  "retrieval_study_summary": {
+    "protocol": "Real CPU ShopSimulator Lucene BM25 (Top-150 index lookup, identical engine & query cleaner)",
+    "boot_time_s": 0.82,
+    "total_time_s": 148.05,
+    "groups": {
+      "official_TRAIN_SP_3323": {
+        "count": 3323,
+        "avg_visible_queries_tested": 3.16,
+        "S1_blind_inst_simple_only": {
+          "n": 3323,
+          "hit_at_1_pct": 28.5,
+          "hit_at_3_pct": 42.82,
+          "hit_at_5_pct": 49.68,
+          "hit_at_10_pct": 60.04,
+          "hit_at_20_pct": 68.19,
+          "hit_at_50_pct": 78.6,
+          "recalled_top150_pct": 85.86,
+          "mrr": 0.3871,
+          "median_rank_when_found": 4
+        },
+        "S2_blind_first_persona_kw_only": {
+          "n": 3323,
+          "hit_at_1_pct": 61.39,
+          "hit_at_3_pct": 76.8,
+          "hit_at_5_pct": 82.12,
+          "hit_at_10_pct": 87.99,
+          "hit_at_20_pct": 91.97,
+          "hit_at_50_pct": 96.36,
+          "recalled_top150_pct": 98.56,
+          "mrr": 0.7082,
+          "median_rank_when_found": 1
+        },
+        "S3_blind_inst_plus_kw0_merged": {
+          "n": 3323,
+          "hit_at_1_pct": 71.38,
+          "hit_at_3_pct": 85.16,
+          "hit_at_5_pct": 89.8,
+          "hit_at_10_pct": 93.71,
+          "hit_at_20_pct": 96.27,
+          "hit_at_50_pct": 98.44,
+          "recalled_top150_pct": 99.46,
+          "mrr": 0.7939,
+          "median_rank_when_found": 1
+        },
+        "S4_blind_fixed_3query_cumulative": {
+          "n": 3323,
+          "hit_at_1_pct": 81.1,
+          "hit_at_3_pct": 92.51,
+          "hit_at_5_pct": 95.34,
+          "hit_at_10_pct": 97.77,
+          "hit_at_20_pct": 99.04,
+          "hit_at_50_pct": 99.7,
+          "recalled_top150_pct": 99.91,
+          "mrr": 0.8738,
+          "median_rank_when_found": 1.0
+        },
+        "S5_hindsight_best_visible_query": {
+          "n": 3323,
+          "hit_at_1_pct": 84.2,
+          "hit_at_3_pct": 94.04,
+          "hit_at_5_pct": 96.33,
+          "hit_at_10_pct": 98.19,
+          "hit_at_20_pct": 99.25,
+          "hit_at_50_pct": 99.73,
+          "recalled_top150_pct": 99.91,
+          "mrr": 0.8955,
+          "median_rank_when_found": 1.0
+        }
+      },
+      "official_Frozen_SFT_2659": {
+        "count": 2659,
+        "avg_visible_queries_tested": 3.14,
+        "S1_blind_inst_simple_only": {
+          "n": 2659,
+          "hit_at_1_pct": 30.35,
+          "hit_at_3_pct": 45.24,
+          "hit_at_5_pct": 52.12,
+          "hit_at_10_pct": 62.39,
+          "hit_at_20_pct": 70.03,
+          "hit_at_50_pct": 79.62,
+          "recalled_top150_pct": 86.2,
+          "mrr": 0.4076,
+          "median_rank_when_found": 3.0
+        },
+        "S2_blind_first_persona_kw_only": {
+          "n": 2659,
+          "hit_at_1_pct": 63.67,
+          "hit_at_3_pct": 78.53,
+          "hit_at_5_pct": 83.79,
+          "hit_at_10_pct": 89.13,
+          "hit_at_20_pct": 92.7,
+          "hit_at_50_pct": 96.65,
+          "recalled_top150_pct": 98.42,
+          "mrr": 0.727,
+          "median_rank_when_found": 1
+        },
+        "S3_blind_inst_plus_kw0_merged": {
+          "n": 2659,
+          "hit_at_1_pct": 73.71,
+          "hit_at_3_pct": 87.1,
+          "hit_at_5_pct": 91.2,
+          "hit_at_10_pct": 94.62,
+          "hit_at_20_pct": 96.69,
+          "hit_at_50_pct": 98.61,
+          "recalled_top150_pct": 99.55,
+          "mrr": 0.8131,
+          "median_rank_when_found": 1
+        },
+        "S4_blind_fixed_3query_cumulative": {
+          "n": 2659,
+          "hit_at_1_pct": 82.66,
+          "hit_at_3_pct": 93.49,
+          "hit_at_5_pct": 95.86,
+          "hit_at_10_pct": 97.97,
+          "hit_at_20_pct": 99.14,
+          "hit_at_50_pct": 99.77,
+          "recalled_top150_pct": 99.89,
+          "mrr": 0.8853,
+          "median_rank_when_found": 1.0
+        },
+        "S5_hindsight_best_visible_query": {
+          "n": 2659,
+          "hit_at_1_pct": 85.56,
+          "hit_at_3_pct": 94.96,
+          "hit_at_5_pct": 96.77,
+          "hit_at_10_pct": 98.42,
+          "hit_at_20_pct": 99.32,
+          "hit_at_50_pct": 99.77,
+          "recalled_top150_pct": 99.89,
+          "mrr": 0.9054,
+          "median_rank_when_found": 1.0
+        }
+      },
+      "official_Unfrozen_664": {
+        "count": 664,
+        "avg_visible_queries_tested": 3.24,
+        "S1_blind_inst_simple_only": {
+          "n": 664,
+          "hit_at_1_pct": 21.08,
+          "hit_at_3_pct": 33.13,
+          "hit_at_5_pct": 39.91,
+          "hit_at_10_pct": 50.6,
+          "hit_at_20_pct": 60.84,
+          "hit_at_50_pct": 74.55,
+          "recalled_top150_pct": 84.49,
+          "mrr": 0.3051,
+          "median_rank_when_found": 6
+        },
+        "S2_blind_first_persona_kw_only": {
+          "n": 664,
+          "hit_at_1_pct": 52.26,
+          "hit_at_3_pct": 69.88,
+          "hit_at_5_pct": 75.45,
+          "hit_at_10_pct": 83.43,
+          "hit_at_20_pct": 89.01,
+          "hit_at_50_pct": 95.18,
+          "recalled_top150_pct": 99.1,
+          "mrr": 0.6329,
+          "median_rank_when_found": 1.0
+        },
+        "S3_blind_inst_plus_kw0_merged": {
+          "n": 664,
+          "hit_at_1_pct": 62.05,
+          "hit_at_3_pct": 77.41,
+          "hit_at_5_pct": 84.19,
+          "hit_at_10_pct": 90.06,
+          "hit_at_20_pct": 94.58,
+          "hit_at_50_pct": 97.74,
+          "recalled_top150_pct": 99.1,
+          "mrr": 0.7173,
+          "median_rank_when_found": 1.0
+        },
+        "S4_blind_fixed_3query_cumulative": {
+          "n": 664,
+          "hit_at_1_pct": 74.85,
+          "hit_at_3_pct": 88.55,
+          "hit_at_5_pct": 93.22,
+          "hit_at_10_pct": 96.99,
+          "hit_at_20_pct": 98.64,
+          "hit_at_50_pct": 99.4,
+          "recalled_top150_pct": 100.0,
+          "mrr": 0.828,
+          "median_rank_when_found": 1.0
+        },
+        "S5_hindsight_best_visible_query": {
+          "n": 664,
+          "hit_at_1_pct": 78.77,
+          "hit_at_3_pct": 90.36,
+          "hit_at_5_pct": 94.58,
+          "hit_at_10_pct": 97.29,
+          "hit_at_20_pct": 98.95,
+          "hit_at_50_pct": 99.55,
+          "recalled_top150_pct": 100.0,
+          "mrr": 0.8555,
+          "median_rank_when_found": 1.0
+        }
+      },
+      "official_Teacher_Failed_598": {
+        "count": 598,
+        "avg_visible_queries_tested": 3.25,
+        "S1_blind_inst_simple_only": {
+          "n": 598,
+          "hit_at_1_pct": 19.9,
+          "hit_at_3_pct": 32.78,
+          "hit_at_5_pct": 39.63,
+          "hit_at_10_pct": 50.0,
+          "hit_at_20_pct": 59.7,
+          "hit_at_50_pct": 73.91,
+          "recalled_top150_pct": 84.28,
+          "mrr": 0.2963,
+          "median_rank_when_found": 7.0
+        },
+        "S2_blind_first_persona_kw_only": {
+          "n": 598,
+          "hit_at_1_pct": 49.83,
+          "hit_at_3_pct": 67.89,
+          "hit_at_5_pct": 73.75,
+          "hit_at_10_pct": 82.44,
+          "hit_at_20_pct": 88.13,
+          "hit_at_50_pct": 94.65,
+          "recalled_top150_pct": 99.0,
+          "mrr": 0.6131,
+          "median_rank_when_found": 1.0
+        },
+        "S3_blind_inst_plus_kw0_merged": {
+          "n": 598,
+          "hit_at_1_pct": 60.54,
+          "hit_at_3_pct": 76.09,
+          "hit_at_5_pct": 83.11,
+          "hit_at_10_pct": 89.3,
+          "hit_at_20_pct": 93.98,
+          "hit_at_50_pct": 97.49,
+          "recalled_top150_pct": 99.0,
+          "mrr": 0.7042,
+          "median_rank_when_found": 1.0
+        },
+        "S4_blind_fixed_3query_cumulative": {
+          "n": 598,
+          "hit_at_1_pct": 73.41,
+          "hit_at_3_pct": 87.46,
+          "hit_at_5_pct": 92.64,
+          "hit_at_10_pct": 96.66,
+          "hit_at_20_pct": 98.49,
+          "hit_at_50_pct": 99.33,
+          "recalled_top150_pct": 100.0,
+          "mrr": 0.817,
+          "median_rank_when_found": 1.0
+        },
+        "S5_hindsight_best_visible_query": {
+          "n": 598,
+          "hit_at_1_pct": 77.09,
+          "hit_at_3_pct": 89.46,
+          "hit_at_5_pct": 94.15,
+          "hit_at_10_pct": 96.99,
+          "hit_at_20_pct": 98.83,
+          "hit_at_50_pct": 99.5,
+          "recalled_top150_pct": 100.0,
+          "mrr": 0.8436,
+          "median_rank_when_found": 1.0
+        }
+      },
+      "stage0a_Pilot_30": {
+        "count": 30,
+        "avg_visible_queries_tested": 3.07,
+        "S1_blind_inst_simple_only": {
+          "n": 30,
+          "hit_at_1_pct": 36.67,
+          "hit_at_3_pct": 50.0,
+          "hit_at_5_pct": 50.0,
+          "hit_at_10_pct": 56.67,
+          "hit_at_20_pct": 70.0,
+          "hit_at_50_pct": 86.67,
+          "recalled_top150_pct": 96.67,
+          "mrr": 0.4518,
+          "median_rank_when_found": 3
+        },
+        "S2_blind_first_persona_kw_only": {
+          "n": 30,
+          "hit_at_1_pct": 56.67,
+          "hit_at_3_pct": 76.67,
+          "hit_at_5_pct": 86.67,
+          "hit_at_10_pct": 96.67,
+          "hit_at_20_pct": 96.67,
+          "hit_at_50_pct": 100.0,
+          "recalled_top150_pct": 100.0,
+          "mrr": 0.697,
+          "median_rank_when_found": 1.0
+        },
+        "S3_blind_inst_plus_kw0_merged": {
+          "n": 30,
+          "hit_at_1_pct": 76.67,
+          "hit_at_3_pct": 83.33,
+          "hit_at_5_pct": 86.67,
+          "hit_at_10_pct": 93.33,
+          "hit_at_20_pct": 96.67,
+          "hit_at_50_pct": 100.0,
+          "recalled_top150_pct": 100.0,
+          "mrr": 0.8129,
+          "median_rank_when_found": 1.0
+        },
+        "S4_blind_fixed_3query_cumulative": {
+          "n": 30,
+          "hit_at_1_pct": 83.33,
+          "hit_at_3_pct": 96.67,
+          "hit_at_5_pct": 100.0,
+          "hit_at_10_pct": 100.0,
+          "hit_at_20_pct": 100.0,
+          "hit_at_50_pct": 100.0,
+          "recalled_top150_pct": 100.0,
+          "mrr": 0.9083,
+          "median_rank_when_found": 1.0
+        },
+        "S5_hindsight_best_visible_query": {
+          "n": 30,
+          "hit_at_1_pct": 83.33,
+          "hit_at_3_pct": 96.67,
+          "hit_at_5_pct": 100.0,
+          "hit_at_10_pct": 100.0,
+          "hit_at_20_pct": 100.0,
+          "hit_at_50_pct": 100.0,
+          "recalled_top150_pct": 100.0,
+          "mrr": 0.9083,
+          "median_rank_when_found": 1.0
+        }
+      }
+    }
+  }
+}

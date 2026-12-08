@@ -9,12 +9,47 @@ import warnings
 
 from env.teacher_env_client import TeacherEnvError
 from rewards.shopsim_reward import METRIC_KEYS, metrics_from_environment
+from rollout.harness_interface import HarnessHook, NoOpV1Harness
 from rollout.prompt import (
     append_turn, assert_no_evaluator_leakage, build_initial_messages, policy_context_from_reset,
 )
 from rollout.protocol import trace_visible_action
 from training.policy import GenerationConfig
 from training.token_trace import TokenTrace
+
+
+_SAFE_REWARD_DETAIL_KEYS = (
+    "query_match", "category_match", "title_score",
+    "num_attr_matches", "num_option_matches",
+    "r_type", "r_att", "r_option", "r_price",
+)
+
+
+def _sanitize_terminal_purchase(payload: Mapping[str, Any]) -> dict[str, Any] | None:
+    """Extract only safe terminal purchase facts (never evaluator-only goal fields)."""
+    purchase = payload.get("purchase")
+    if not isinstance(purchase, Mapping):
+        return None
+    options = purchase.get("options")
+    safe_options = (
+        {str(k): str(v) for k, v in options.items()}
+        if isinstance(options, Mapping)
+        else {}
+    )
+    return {
+        "purchased_asin": str(purchase.get("asin") or "") or None,
+        "purchased_category": str(purchase.get("category") or "") or None,
+        "purchased_name": str(purchase.get("name") or "") or None,
+        "purchased_price": purchase.get("price"),
+        "purchased_options": safe_options,
+    }
+
+
+def _sanitize_reward_detail(payload: Mapping[str, Any]) -> dict[str, Any] | None:
+    detail = payload.get("reward_detail")
+    if not isinstance(detail, Mapping):
+        return None
+    return {k: detail[k] for k in _SAFE_REWARD_DETAIL_KEYS if k in detail}
 
 
 @dataclass
@@ -39,6 +74,17 @@ class RolloutResult:
     context_limit_at_step: int | None = None
     final_input_tokens: int | None = None
     remaining_context_tokens: int | None = None
+    # Phase II Evaluation V2 native provenance, terminal purchase, and dual-channel trace fields.
+    trace_provenance: str = "native"
+    harness_version: str = "v1-noop"
+    harness_config_sha256: str = ""
+    intervention_counts: dict[str, int] = field(default_factory=dict)
+    terminal_purchase: dict[str, Any] | None = None
+    reward_detail: dict[str, Any] | None = None
+    reset_observation_raw: str | None = None
+    reset_observation_sent: str | None = None
+    reset_available_actions: dict[str, Any] | None = None
+    turn_traces: list[dict[str, Any]] = field(default_factory=list)
 
     @property
     def reward(self) -> float:
@@ -62,7 +108,8 @@ class AgentRollout:
     """Fresh environment session per trajectory, with no teacher storage/runtime."""
 
     def __init__(self, *, policy: Any, env_factory: Callable[[], Any], scenario: str,
-                 reward_alpha: float = 1.0, max_action_steps: int = 30) -> None:
+                 reward_alpha: float = 1.0, max_action_steps: int = 30,
+                 harness_factory: Callable[[], HarnessHook] | None = None) -> None:
         if scenario not in {"single", "single_persona"}:
             raise ValueError("unsupported scenario")
         if not 0.0 <= reward_alpha <= 1.0:
@@ -71,10 +118,18 @@ class AgentRollout:
             raise ValueError("max_action_steps must be positive")
         self.policy, self.env_factory, self.scenario = policy, env_factory, scenario
         self.reward_alpha, self.max_action_steps = reward_alpha, max_action_steps
+        self.harness_factory = harness_factory
 
     def run(self, task_id: str, *, sampling: GenerationConfig | None = None) -> RolloutResult:
         started = time.monotonic()
-        episode = RolloutResult(str(task_id), self.scenario)
+        harness: HarnessHook = self.harness_factory() if self.harness_factory else NoOpV1Harness()
+        h_id = harness.identity()
+        episode = RolloutResult(
+            str(task_id),
+            self.scenario,
+            harness_version=h_id.harness_version,
+            harness_config_sha256=h_id.harness_config_sha256,
+        )
         if sampling is not None:
             if not sampling.do_sample:
                 raise ValueError("GRPO sampling must be stochastic")
@@ -96,9 +151,25 @@ class AgentRollout:
             if not isinstance(session_id, str) or not session_id:
                 raise ValueError("environment reset missing session_id")
             context = policy_context_from_reset(reset, self.scenario)
-            episode.messages = build_initial_messages(context, _observation(reset))
+            reset_obs_raw = _observation(reset)
+            reset_avail = reset.get("available_actions")
+            current_avail = dict(reset_avail) if isinstance(reset_avail, Mapping) else None
+            reset_obs_sent = harness.on_reset(
+                task_id=str(task_id),
+                scenario=self.scenario,
+                raw_observation=reset_obs_raw,
+                available_actions=current_avail,
+            )
+            episode.reset_observation_raw = reset_obs_raw
+            episode.reset_observation_sent = reset_obs_sent
+            episode.reset_available_actions = current_avail
+            episode.messages = build_initial_messages(context, reset_obs_sent)
             assert_no_evaluator_leakage(episode.messages)
+            current_obs_raw = reset_obs_raw
+            current_obs_sent = reset_obs_sent
+            turn_index = 0
             for _ in range(self.max_action_steps):
+                turn_index += 1
                 tick = time.monotonic()
                 if episode.token_trace is None:
                     response = self.policy.generate(episode.messages)
@@ -137,17 +208,90 @@ class AgentRollout:
                     if response:
                         episode.visible_responses.append(response)
                         episode.messages.append({"role": "assistant", "content": response})
+                    episode.turn_traces.append({
+                        "turn": turn_index,
+                        "policy_observation_raw": current_obs_raw,
+                        "policy_observation_sent": current_obs_sent,
+                        "available_actions": current_avail,
+                        "raw_model_response": response,
+                        "raw_extracted_action": None,
+                        "harness_intervention": "none",
+                        "executed_action": None,
+                        "action_valid": None,
+                        "post_step_observation_raw": None,
+                        "post_step_observation_sent": None,
+                        "post_step_available_actions": None,
+                        "step_done": False,
+                        "terminated_by": "context_limit",
+                        "tracker_state_snapshot": harness.state_snapshot(),
+                    })
                     break  # Never parse or send a context-truncated action to ShopEnv.
                 episode.visible_responses.append(response)
                 trace = trace_visible_action(response)
-                if not trace["canonical"]:
+                decision = harness.before_step(
+                    raw_response=response,
+                    raw_extracted_action=trace["extracted_action"] or None,
+                    canonical=bool(trace["canonical"]),
+                    available_actions=current_avail,
+                )
+                if decision.harness_intervention != "none":
+                    episode.intervention_counts[decision.harness_intervention] = (
+                        episode.intervention_counts.get(decision.harness_intervention, 0) + 1
+                    )
+                if not decision.send_to_env:
+                    if decision.local_feedback_observation is not None and not decision.terminate_status:
+                        episode.messages = append_turn(episode.messages, response, decision.local_feedback_observation)
+                        assert_no_evaluator_leakage(episode.messages)
+                        episode.turn_traces.append({
+                            "turn": turn_index,
+                            "policy_observation_raw": current_obs_raw,
+                            "policy_observation_sent": current_obs_sent,
+                            "available_actions": current_avail,
+                            "raw_model_response": response,
+                            "raw_extracted_action": decision.raw_extracted_action,
+                            "harness_intervention": decision.harness_intervention,
+                            "intervention_reason": decision.intervention_reason,
+                            "executed_action": None,
+                            "action_valid": False,
+                            "post_step_observation_raw": current_obs_raw,
+                            "post_step_observation_sent": decision.local_feedback_observation,
+                            "post_step_available_actions": current_avail,
+                            "step_done": False,
+                            "terminated_by": None,
+                            "tracker_state_snapshot": decision.tracker_state_snapshot or harness.state_snapshot(),
+                        })
+                        current_obs_sent = decision.local_feedback_observation
+                        continue
                     episode.messages.append({"role": "assistant", "content": response})
-                    episode.status = "malformed_action"
-                    episode.malformed_action_count += 1
+                    term_status = decision.terminate_status or "malformed_action"
+                    episode.status = term_status
+                    if term_status == "malformed_action":
+                        episode.malformed_action_count += 1
+                    elif term_status == "invalid_action":
+                        episode.invalid_action_count += 1
+                    episode.turn_traces.append({
+                        "turn": turn_index,
+                        "policy_observation_raw": current_obs_raw,
+                        "policy_observation_sent": current_obs_sent,
+                        "available_actions": current_avail,
+                        "raw_model_response": response,
+                        "raw_extracted_action": decision.raw_extracted_action,
+                        "harness_intervention": decision.harness_intervention,
+                        "intervention_reason": decision.intervention_reason,
+                        "executed_action": None,
+                        "action_valid": False,
+                        "post_step_observation_raw": None,
+                        "post_step_observation_sent": None,
+                        "post_step_available_actions": None,
+                        "step_done": False,
+                        "terminated_by": term_status,
+                        "tracker_state_snapshot": decision.tracker_state_snapshot or harness.state_snapshot(),
+                    })
                     break
+                env_payload_text = decision.env_response_payload if decision.env_response_payload is not None else response
                 try:
                     payload = _payload(env_call("step",
-                        session_id, response, expected_task_id=str(task_id),
+                        session_id, env_payload_text, expected_task_id=str(task_id),
                         expected_scenario=self.scenario,
                     ))
                 except TeacherEnvError as exc:
@@ -156,19 +300,74 @@ class AgentRollout:
                     episode.messages.append({"role": "assistant", "content": response})
                     episode.status = "invalid_action"
                     episode.invalid_action_count += 1
+                    episode.turn_traces.append({
+                        "turn": turn_index,
+                        "policy_observation_raw": current_obs_raw,
+                        "policy_observation_sent": current_obs_sent,
+                        "available_actions": current_avail,
+                        "raw_model_response": response,
+                        "raw_extracted_action": decision.raw_extracted_action,
+                        "harness_intervention": decision.harness_intervention,
+                        "executed_action": decision.executed_action,
+                        "action_valid": False,
+                        "post_step_observation_raw": None,
+                        "post_step_observation_sent": None,
+                        "post_step_available_actions": None,
+                        "step_done": False,
+                        "terminated_by": "invalid_action",
+                        "tracker_state_snapshot": harness.state_snapshot(),
+                    })
                     break
-                episode.actions.append(str(payload.get("action", trace["extracted_action"])))
+                executed_action = str(payload.get("action", decision.executed_action or trace["extracted_action"]))
+                post_obs_raw = _observation(payload)
+                post_avail_raw = payload.get("available_actions")
+                post_avail = dict(post_avail_raw) if isinstance(post_avail_raw, Mapping) else None
+                action_valid = payload.get("action_valid")
+                post_obs_sent = harness.after_step(
+                    executed_action=executed_action,
+                    raw_observation=post_obs_raw,
+                    available_actions=post_avail,
+                    action_valid=action_valid if isinstance(action_valid, bool) else None,
+                )
+                step_done = bool(payload.get("done") or payload.get("over"))
+                episode.actions.append(executed_action)
                 episode.steps += 1
-                episode.messages = append_turn(episode.messages, response, _observation(payload))
+                episode.messages = append_turn(episode.messages, response, post_obs_sent)
                 assert_no_evaluator_leakage(episode.messages)
-                if payload.get("action_valid") is False:
+                terminated_by = None
+                if action_valid is False:
                     episode.status = "invalid_action"
                     episode.invalid_action_count += 1
-                    break
-                if payload.get("done") or payload.get("over"):
+                    terminated_by = "invalid_action"
+                elif step_done:
                     episode.reward_metrics = metrics_from_environment(payload, alpha=self.reward_alpha)
+                    episode.terminal_purchase = _sanitize_terminal_purchase(payload)
+                    episode.reward_detail = _sanitize_reward_detail(payload)
                     episode.status = ("success" if episode.reward_metrics["r_succ"] == 1.0
                                       else "terminal_unsuccessful")
+                    terminated_by = episode.status
+                episode.turn_traces.append({
+                    "turn": turn_index,
+                    "policy_observation_raw": current_obs_raw,
+                    "policy_observation_sent": current_obs_sent,
+                    "available_actions": current_avail,
+                    "raw_model_response": response,
+                    "raw_extracted_action": decision.raw_extracted_action,
+                    "harness_intervention": decision.harness_intervention,
+                    "intervention_reason": decision.intervention_reason,
+                    "executed_action": executed_action,
+                    "action_valid": action_valid,
+                    "post_step_observation_raw": post_obs_raw,
+                    "post_step_observation_sent": post_obs_sent,
+                    "post_step_available_actions": post_avail,
+                    "step_done": step_done,
+                    "terminated_by": terminated_by,
+                    "tracker_state_snapshot": harness.state_snapshot(),
+                })
+                current_obs_raw = post_obs_raw
+                current_obs_sent = post_obs_sent
+                current_avail = post_avail
+                if terminated_by is not None:
                     break
             return episode
         finally:

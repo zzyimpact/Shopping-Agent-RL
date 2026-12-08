@@ -57,6 +57,10 @@ def episode_summary(result: RolloutResult) -> dict[str, Any]:
     row["response_characters"] = sum(map(len, row.pop("visible_responses")))
     row.pop("messages")
     row.pop("token_trace")  # Training-only capture does not change evaluation output.
+    row.pop("turn_traces", None)
+    row.pop("reset_observation_raw", None)
+    row.pop("reset_observation_sent", None)
+    row.pop("reset_available_actions", None)
     return row
 
 
@@ -138,6 +142,8 @@ def evaluate_policy(*, policy: Any, scenario: str, task_ids: Iterable[str], env_
                     reward_alpha: float = 1.0, max_action_steps: int = 30,
                     output_dir: str | Path | None = None, resume: bool = False,
                     base_seed: int = 1, start_index: int = 0,
+                    harness_factory: Any = None,
+                    run_identity: Mapping[str, Any] | None = None,
                     sampling_seed_strategy: str = SAMPLING_SEED_STRATEGY) -> dict[str, Any]:
     """start_index>0 只跑 tasks[start_index:]（分片），题号与种子仍按完整清单计。"""
     from env.teacher_env_client import TeacherEnvError
@@ -207,9 +213,29 @@ def evaluate_policy(*, policy: Any, scenario: str, task_ids: Iterable[str], env_
 
     observed = ObservedPolicy()
     runner = AgentRollout(policy=observed, env_factory=env_factory, scenario=scenario,
-                          reward_alpha=reward_alpha, max_action_steps=max_action_steps)
+                          reward_alpha=reward_alpha, max_action_steps=max_action_steps,
+                          harness_factory=harness_factory)
     started = time.monotonic()
     current_task = None
+
+    if path:
+        from rollout.harness_interface import NoOpV1Harness
+        probe_harness = harness_factory() if harness_factory else NoOpV1Harness()
+        identity_doc = {
+            "trace_provenance": "native",
+            "scenario": scenario,
+            "reward_alpha": reward_alpha,
+            "max_action_steps": max_action_steps,
+            "base_seed": base_seed,
+            "start_index": start_index,
+            "task_count": len(tasks),
+            "harness": probe_harness.identity().to_dict(),
+            **(dict(run_identity) if isinstance(run_identity, Mapping) else {}),
+        }
+        (path / "eval_identity.json").write_text(
+            json.dumps(identity_doc, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
 
     def save_summary():
         result = evaluation_summary(rows, scenario=scenario, reward_alpha=reward_alpha,
@@ -246,6 +272,15 @@ def evaluate_policy(*, policy: Any, scenario: str, task_ids: Iterable[str], env_
             row["observation_header_tokens"] = profile["observation_header_tokens"] if profile else None
             # Completed rows survive Ctrl+C; incomplete current task gets a fresh reset on resume.
             if path:
+                for turn_rec in result.turn_traces:
+                    append_metrics(path / "turns.jsonl", {
+                        "task_id": current_task,
+                        "manifest_index": manifest_index,
+                        "episode_seed": current_seed,
+                        "trace_provenance": result.trace_provenance,
+                        "harness_version": result.harness_version,
+                        **turn_rec,
+                    })
                 append_metrics(path / "episodes.jsonl", row)
             rows.append(row)
             save_summary()

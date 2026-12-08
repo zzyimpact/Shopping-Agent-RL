@@ -1,0 +1,805 @@
+{
+  "schema_version": "phase2-eval-v2-report-v1",
+  "baseline": {
+    "label": "Phase1-E1-SFT (replay)",
+    "source_path": "/Users/zzy/Desktop/Coding/shop-rl/phase1-assets-intake/phase1-closeout-interim-v1/x/replay-full-and-pilot/replay-pilot-20261201/full/replay_E1.jsonl",
+    "trace_provenance": "replay_reconstructed",
+    "identity": {
+      "run_id": "E1",
+      "scenario": "single_persona",
+      "harness_version": "v1-replay",
+      "source_type": "phase1_verified_replay"
+    },
+    "episodes": 1343,
+    "has_turn_observations": true,
+    "terminal_metrics": {
+      "r_loose": 0.5371,
+      "r_strict": 0.3152,
+      "r_succ": 0.271,
+      "r_finish": 0.7744,
+      "r_category": 0.7643,
+      "r_attribute": 0.5644,
+      "r_option": 0.3387,
+      "r_price": 0.7111
+    },
+    "status_counts": {
+      "context_limit": 42,
+      "invalid_action": 63,
+      "malformed_action": 16,
+      "max_steps": 182,
+      "success": 364,
+      "terminal_unsuccessful": 676
+    },
+    "taxonomy_primary_counts": {
+      "success": 364,
+      "wrong_category": 27,
+      "attribute_mismatch": 417,
+      "option_mismatch": 232,
+      "over_budget": 0,
+      "other_unsuccessful": 0,
+      "format_error": 16,
+      "invalid_action": 63,
+      "context_limit": 42,
+      "step_limit_loop": 180,
+      "step_limit_wander": 2
+    },
+    "taxonomy_primary_rates": {
+      "success": 0.271,
+      "wrong_category": 0.0201,
+      "attribute_mismatch": 0.3105,
+      "option_mismatch": 0.1727,
+      "over_budget": 0.0,
+      "other_unsuccessful": 0.0,
+      "format_error": 0.0119,
+      "invalid_action": 0.0469,
+      "context_limit": 0.0313,
+      "step_limit_loop": 0.134,
+      "step_limit_wander": 0.0015
+    },
+    "process_metrics": {
+      "search_attempted_rate": {
+        "numerator": 1343,
+        "denominator": 1343,
+        "rate": 1.0
+      },
+      "nominal_target_click_rate": {
+        "numerator": 626,
+        "denominator": 1343,
+        "rate": 0.4661
+      },
+      "target_reach_rate": {
+        "numerator": 637,
+        "denominator": 1343,
+        "rate": 0.4743
+      },
+      "p_succ_given_reached_target": {
+        "numerator": 364,
+        "denominator": 637,
+        "rate": 0.5714
+      },
+      "backtrack_rate_given_wrong_first_click": {
+        "numerator": 80,
+        "denominator": 692,
+        "rate": 0.1156
+      },
+      "recovery_rate_given_wrong_first_click": {
+        "numerator": 11,
+        "denominator": 692,
+        "rate": 0.0159
+      },
+      "subpage_visit_rate": {
+        "numerator": 47,
+        "denominator": 1343,
+        "rate": 0.035
+      },
+      "subpage_death_rate": {
+        "numerator": 16,
+        "denominator": 47,
+        "rate": 0.3404
+      },
+      "multi_group_completion_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null
+      },
+      "looping_rate": {
+        "numerator": 237,
+        "denominator": 1343,
+        "rate": 0.1765
+      },
+      "invalid_action_rate": {
+        "numerator": 63,
+        "denominator": 1343,
+        "rate": 0.0469
+      },
+      "malformed_action_rate": {
+        "numerator": 16,
+        "denominator": 1343,
+        "rate": 0.0119
+      },
+      "context_limit_rate": {
+        "numerator": 42,
+        "denominator": 1343,
+        "rate": 0.0313
+      },
+      "mean_steps": 8.363
+    },
+    "harness_audit": {
+      "harness_versions_seen": [
+        "v1-replay"
+      ],
+      "total_interventions": 0,
+      "by_intervention_type": {},
+      "episodes_with_intervention": 0,
+      "raw_vs_executed_diff_turns": 0,
+      "recovered_after_intervention_episodes": 0,
+      "causality_note": "Post-intervention success is descriptive only; causal attribution requires same-task controlled A/B comparison."
+    },
+    "capability_slices": {
+      "option_complexity": {
+        "single_opt": {
+          "n": 1005,
+          "r_succ": 0.3363,
+          "r_finish": 0.8,
+          "r_option": 0.3711,
+          "r_attribute": 0.5858
+        },
+        "multi_opt": {
+          "n": 338,
+          "r_succ": 0.0769,
+          "r_finish": 0.6982,
+          "r_option": 0.2421,
+          "r_attribute": 0.5008
+        }
+      },
+      "price_jump_risk": {
+        "opt_exceeds_budget": {
+          "n": 396,
+          "r_succ": 0.1995,
+          "r_finish": 0.7172,
+          "r_option": 0.2967,
+          "r_attribute": 0.5208
+        },
+        "within_budget": {
+          "n": 947,
+          "r_succ": 0.301,
+          "r_finish": 0.7983,
+          "r_option": 0.3562,
+          "r_attribute": 0.5826
+        }
+      },
+      "domain_zh": {
+        "休闲娱乐文教": {
+          "n": 179,
+          "r_succ": 0.1676,
+          "r_finish": 0.7374,
+          "r_option": 0.2216,
+          "r_attribute": 0.4943
+        },
+        "家居家装": {
+          "n": 247,
+          "r_succ": 0.2753,
+          "r_finish": 0.7692,
+          "r_option": 0.309,
+          "r_attribute": 0.5679
+        },
+        "家用电器数码": {
+          "n": 150,
+          "r_succ": 0.3267,
+          "r_finish": 0.7533,
+          "r_option": 0.37,
+          "r_attribute": 0.5912
+        },
+        "服饰鞋包饰品": {
+          "n": 161,
+          "r_succ": 0.2112,
+          "r_finish": 0.7081,
+          "r_option": 0.3219,
+          "r_attribute": 0.523
+        },
+        "母婴儿童": {
+          "n": 67,
+          "r_succ": 0.2388,
+          "r_finish": 0.8507,
+          "r_option": 0.3433,
+          "r_attribute": 0.6159
+        },
+        "生产材料农用品": {
+          "n": 189,
+          "r_succ": 0.2698,
+          "r_finish": 0.746,
+          "r_option": 0.3466,
+          "r_attribute": 0.5583
+        },
+        "美妆个护健康": {
+          "n": 183,
+          "r_succ": 0.377,
+          "r_finish": 0.8361,
+          "r_option": 0.4645,
+          "r_attribute": 0.6296
+        },
+        "运动户外交通": {
+          "n": 81,
+          "r_succ": 0.284,
+          "r_finish": 0.8148,
+          "r_option": 0.3333,
+          "r_attribute": 0.5552
+        },
+        "食品饮品": {
+          "n": 86,
+          "r_succ": 0.2791,
+          "r_finish": 0.8605,
+          "r_option": 0.3605,
+          "r_attribute": 0.574
+        }
+      }
+    }
+  },
+  "candidate": {
+    "label": "Phase1-E3-SFT-GRPO (replay)",
+    "source_path": "/Users/zzy/Desktop/Coding/shop-rl/phase1-assets-intake/phase1-closeout-interim-v1/x/replay-full-and-pilot/replay-pilot-20261201/full/replay_E3.jsonl",
+    "trace_provenance": "replay_reconstructed",
+    "identity": {
+      "run_id": "E3",
+      "scenario": "single_persona",
+      "harness_version": "v1-replay",
+      "source_type": "phase1_verified_replay"
+    },
+    "episodes": 1343,
+    "has_turn_observations": true,
+    "terminal_metrics": {
+      "r_loose": 0.545,
+      "r_strict": 0.3308,
+      "r_succ": 0.2822,
+      "r_finish": 0.7662,
+      "r_category": 0.7599,
+      "r_attribute": 0.5716,
+      "r_option": 0.3501,
+      "r_price": 0.7126
+    },
+    "status_counts": {
+      "context_limit": 37,
+      "invalid_action": 63,
+      "malformed_action": 23,
+      "max_steps": 191,
+      "success": 379,
+      "terminal_unsuccessful": 650
+    },
+    "taxonomy_primary_counts": {
+      "success": 379,
+      "wrong_category": 17,
+      "attribute_mismatch": 403,
+      "option_mismatch": 230,
+      "over_budget": 0,
+      "other_unsuccessful": 0,
+      "format_error": 23,
+      "invalid_action": 63,
+      "context_limit": 37,
+      "step_limit_loop": 190,
+      "step_limit_wander": 1
+    },
+    "taxonomy_primary_rates": {
+      "success": 0.2822,
+      "wrong_category": 0.0127,
+      "attribute_mismatch": 0.3001,
+      "option_mismatch": 0.1713,
+      "over_budget": 0.0,
+      "other_unsuccessful": 0.0,
+      "format_error": 0.0171,
+      "invalid_action": 0.0469,
+      "context_limit": 0.0276,
+      "step_limit_loop": 0.1415,
+      "step_limit_wander": 0.0007
+    },
+    "process_metrics": {
+      "search_attempted_rate": {
+        "numerator": 1343,
+        "denominator": 1343,
+        "rate": 1.0
+      },
+      "nominal_target_click_rate": {
+        "numerator": 643,
+        "denominator": 1343,
+        "rate": 0.4788
+      },
+      "target_reach_rate": {
+        "numerator": 653,
+        "denominator": 1343,
+        "rate": 0.4862
+      },
+      "p_succ_given_reached_target": {
+        "numerator": 379,
+        "denominator": 653,
+        "rate": 0.5804
+      },
+      "backtrack_rate_given_wrong_first_click": {
+        "numerator": 77,
+        "denominator": 675,
+        "rate": 0.1141
+      },
+      "recovery_rate_given_wrong_first_click": {
+        "numerator": 10,
+        "denominator": 675,
+        "rate": 0.0148
+      },
+      "subpage_visit_rate": {
+        "numerator": 65,
+        "denominator": 1343,
+        "rate": 0.0484
+      },
+      "subpage_death_rate": {
+        "numerator": 22,
+        "denominator": 65,
+        "rate": 0.3385
+      },
+      "multi_group_completion_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null
+      },
+      "looping_rate": {
+        "numerator": 248,
+        "denominator": 1343,
+        "rate": 0.1847
+      },
+      "invalid_action_rate": {
+        "numerator": 63,
+        "denominator": 1343,
+        "rate": 0.0469
+      },
+      "malformed_action_rate": {
+        "numerator": 23,
+        "denominator": 1343,
+        "rate": 0.0171
+      },
+      "context_limit_rate": {
+        "numerator": 37,
+        "denominator": 1343,
+        "rate": 0.0276
+      },
+      "mean_steps": 8.482
+    },
+    "harness_audit": {
+      "harness_versions_seen": [
+        "v1-replay"
+      ],
+      "total_interventions": 0,
+      "by_intervention_type": {},
+      "episodes_with_intervention": 0,
+      "raw_vs_executed_diff_turns": 0,
+      "recovered_after_intervention_episodes": 0,
+      "causality_note": "Post-intervention success is descriptive only; causal attribution requires same-task controlled A/B comparison."
+    },
+    "capability_slices": {
+      "option_complexity": {
+        "single_opt": {
+          "n": 1005,
+          "r_succ": 0.3463,
+          "r_finish": 0.79,
+          "r_option": 0.3791,
+          "r_attribute": 0.583
+        },
+        "multi_opt": {
+          "n": 338,
+          "r_succ": 0.0917,
+          "r_finish": 0.6953,
+          "r_option": 0.2638,
+          "r_attribute": 0.5379
+        }
+      },
+      "price_jump_risk": {
+        "opt_exceeds_budget": {
+          "n": 396,
+          "r_succ": 0.197,
+          "r_finish": 0.697,
+          "r_option": 0.311,
+          "r_attribute": 0.5257
+        },
+        "within_budget": {
+          "n": 947,
+          "r_succ": 0.3178,
+          "r_finish": 0.7951,
+          "r_option": 0.3664,
+          "r_attribute": 0.5908
+        }
+      },
+      "domain_zh": {
+        "休闲娱乐文教": {
+          "n": 179,
+          "r_succ": 0.1955,
+          "r_finish": 0.7374,
+          "r_option": 0.2626,
+          "r_attribute": 0.5068
+        },
+        "家居家装": {
+          "n": 247,
+          "r_succ": 0.2632,
+          "r_finish": 0.7126,
+          "r_option": 0.3003,
+          "r_attribute": 0.5245
+        },
+        "家用电器数码": {
+          "n": 150,
+          "r_succ": 0.2867,
+          "r_finish": 0.7467,
+          "r_option": 0.3267,
+          "r_attribute": 0.5472
+        },
+        "服饰鞋包饰品": {
+          "n": 161,
+          "r_succ": 0.2547,
+          "r_finish": 0.7391,
+          "r_option": 0.3685,
+          "r_attribute": 0.5837
+        },
+        "母婴儿童": {
+          "n": 67,
+          "r_succ": 0.194,
+          "r_finish": 0.806,
+          "r_option": 0.3284,
+          "r_attribute": 0.6008
+        },
+        "生产材料农用品": {
+          "n": 189,
+          "r_succ": 0.2963,
+          "r_finish": 0.7937,
+          "r_option": 0.3765,
+          "r_attribute": 0.5677
+        },
+        "美妆个护健康": {
+          "n": 183,
+          "r_succ": 0.3934,
+          "r_finish": 0.8251,
+          "r_option": 0.459,
+          "r_attribute": 0.6546
+        },
+        "运动户外交通": {
+          "n": 81,
+          "r_succ": 0.3086,
+          "r_finish": 0.8148,
+          "r_option": 0.3519,
+          "r_attribute": 0.6324
+        },
+        "食品饮品": {
+          "n": 86,
+          "r_succ": 0.3372,
+          "r_finish": 0.8023,
+          "r_option": 0.407,
+          "r_attribute": 0.6138
+        }
+      }
+    }
+  },
+  "paired_comparison": {
+    "common_tasks": 1343,
+    "baseline_only_tasks": 0,
+    "candidate_only_tasks": 0,
+    "terminal_metric_deltas": {
+      "r_loose": 0.0078,
+      "r_strict": 0.0156,
+      "r_succ": 0.0112,
+      "r_finish": -0.0082,
+      "r_category": -0.0045,
+      "r_attribute": 0.0072,
+      "r_option": 0.0114,
+      "r_price": 0.0015
+    },
+    "r_succ_fixed_count": 115,
+    "r_succ_broken_count": 100,
+    "r_succ_mcnemar_p": 0.339701,
+    "r_succ_bootstrap_95ci": [
+      -0.0104,
+      0.0335
+    ],
+    "shared_finished_conditional": {
+      "common_finished_count": 878,
+      "metrics": {
+        "r_succ": {
+          "baseline": 0.3667,
+          "candidate": 0.3907,
+          "delta": 0.0239
+        },
+        "r_category": {
+          "baseline": 0.9892,
+          "candidate": 0.9926,
+          "delta": 0.0034
+        },
+        "r_attribute": {
+          "baseline": 0.7429,
+          "candidate": 0.7648,
+          "delta": 0.0218
+        },
+        "r_option": {
+          "baseline": 0.4552,
+          "candidate": 0.4751,
+          "delta": 0.0199
+        },
+        "r_price": {
+          "baseline": 0.9271,
+          "candidate": 0.9339,
+          "delta": 0.0068
+        }
+      }
+    },
+    "taxonomy_transition": {
+      "common_tasks": 1343,
+      "fixed": 115,
+      "broken": 100,
+      "matrix": {
+        "attribute_mismatch->attribute_mismatch": 269,
+        "attribute_mismatch->context_limit": 4,
+        "attribute_mismatch->format_error": 3,
+        "attribute_mismatch->invalid_action": 20,
+        "attribute_mismatch->option_mismatch": 27,
+        "attribute_mismatch->step_limit_loop": 50,
+        "attribute_mismatch->success": 43,
+        "attribute_mismatch->wrong_category": 1,
+        "context_limit->attribute_mismatch": 7,
+        "context_limit->context_limit": 18,
+        "context_limit->invalid_action": 2,
+        "context_limit->option_mismatch": 4,
+        "context_limit->step_limit_loop": 6,
+        "context_limit->success": 5,
+        "format_error->format_error": 12,
+        "format_error->step_limit_loop": 3,
+        "format_error->success": 1,
+        "invalid_action->attribute_mismatch": 19,
+        "invalid_action->context_limit": 1,
+        "invalid_action->invalid_action": 16,
+        "invalid_action->option_mismatch": 4,
+        "invalid_action->step_limit_loop": 15,
+        "invalid_action->success": 8,
+        "option_mismatch->attribute_mismatch": 19,
+        "option_mismatch->context_limit": 6,
+        "option_mismatch->format_error": 2,
+        "option_mismatch->invalid_action": 7,
+        "option_mismatch->option_mismatch": 145,
+        "option_mismatch->step_limit_loop": 20,
+        "option_mismatch->success": 33,
+        "step_limit_loop->attribute_mismatch": 52,
+        "step_limit_loop->context_limit": 5,
+        "step_limit_loop->format_error": 3,
+        "step_limit_loop->invalid_action": 5,
+        "step_limit_loop->option_mismatch": 24,
+        "step_limit_loop->step_limit_loop": 65,
+        "step_limit_loop->success": 22,
+        "step_limit_loop->wrong_category": 4,
+        "step_limit_wander->attribute_mismatch": 1,
+        "step_limit_wander->step_limit_wander": 1,
+        "success->attribute_mismatch": 34,
+        "success->context_limit": 3,
+        "success->format_error": 2,
+        "success->invalid_action": 9,
+        "success->option_mismatch": 24,
+        "success->step_limit_loop": 28,
+        "success->success": 264,
+        "wrong_category->attribute_mismatch": 2,
+        "wrong_category->format_error": 1,
+        "wrong_category->invalid_action": 4,
+        "wrong_category->option_mismatch": 2,
+        "wrong_category->step_limit_loop": 3,
+        "wrong_category->success": 3,
+        "wrong_category->wrong_category": 12
+      }
+    },
+    "regressed_task_ids": [
+      "17240559785",
+      "535823820181",
+      "554445201673",
+      "563815399328",
+      "610034724584",
+      "628598789641",
+      "637636596736",
+      "642376149688",
+      "659407523829",
+      "661648188041",
+      "666034448469",
+      "667721828887",
+      "672313913968",
+      "677116099388",
+      "677675193789",
+      "679095357712",
+      "679965717313",
+      "703927902089",
+      "704100882209",
+      "712695405559",
+      "712921242373",
+      "714322501868",
+      "720075684866",
+      "724988974873",
+      "727482397611",
+      "734463735855",
+      "737410144147",
+      "742524231193",
+      "744030995165",
+      "746219577837",
+      "752505612306",
+      "760292441000",
+      "761302498524",
+      "762878854059",
+      "766004405772",
+      "774177878417",
+      "776841268691",
+      "779551047659",
+      "782499149781",
+      "799582822273",
+      "800908562220",
+      "803790296535",
+      "812944683596",
+      "821215967560",
+      "826019543617",
+      "828471379887",
+      "828788761376",
+      "828972086522",
+      "837483815141",
+      "841526224701",
+      "844222595431",
+      "844485070370",
+      "853691551657",
+      "856765938183",
+      "857959239526",
+      "867326980553",
+      "868462157244",
+      "868862705328",
+      "872296108973",
+      "877667718870",
+      "878116964592",
+      "878493004791",
+      "890015474890",
+      "893753369885",
+      "895140231065",
+      "899641299221",
+      "900404316147",
+      "900536986023",
+      "901992937429",
+      "902962092149",
+      "903155850813",
+      "905374790576",
+      "905978879813",
+      "906658546471",
+      "908904530653",
+      "911276382870",
+      "914103544504",
+      "918973901684",
+      "919618283925",
+      "919804245371",
+      "921472400939",
+      "922503883824",
+      "924700981193",
+      "925906871865",
+      "926946854058",
+      "927584490129",
+      "927975354850",
+      "930815768094",
+      "931688497016",
+      "932170612140",
+      "933539665427",
+      "934999127131",
+      "936636777562",
+      "939105565819",
+      "940122712975",
+      "940201841596",
+      "940261652787",
+      "943189818317",
+      "943291078571",
+      "945488124431"
+    ],
+    "recovered_task_ids": [
+      "22535408545",
+      "538717397117",
+      "544136950483",
+      "550967169739",
+      "557850544588",
+      "579394093766",
+      "588448862562",
+      "597396565270",
+      "600489570822",
+      "607378775416",
+      "612738208430",
+      "616870421359",
+      "623001212207",
+      "635830958583",
+      "639654729946",
+      "644159746800",
+      "652352371969",
+      "653748528921",
+      "656477264290",
+      "656723885528",
+      "668124218866",
+      "671383326399",
+      "671923139033",
+      "676392600009",
+      "677740100483",
+      "680299477843",
+      "687385539609",
+      "693423339586",
+      "694594927930",
+      "698441525898",
+      "709041622013",
+      "711089715992",
+      "725949409881",
+      "733031727768",
+      "740281072232",
+      "750875621964",
+      "753894199212",
+      "756926881879",
+      "765287590115",
+      "777826030447",
+      "779192462599",
+      "783494737074",
+      "784565738837",
+      "785127609595",
+      "791895984252",
+      "793327883176",
+      "795394299075",
+      "797887131694",
+      "798437408539",
+      "799826744775",
+      "807403650060",
+      "814188666895",
+      "814484070465",
+      "815828173732",
+      "816189993086",
+      "816694663456",
+      "825195228188",
+      "831961994740",
+      "842960564275",
+      "847032450814",
+      "850156683267",
+      "850388843866",
+      "854248270861",
+      "857653439059",
+      "863439984652",
+      "864652687308",
+      "871492151922",
+      "873109398787",
+      "874852867068",
+      "885665029588",
+      "886881268533",
+      "888181049998",
+      "888298926969",
+      "888708772437",
+      "891844725215",
+      "895418002776",
+      "896911782126",
+      "897408499886",
+      "899185327566",
+      "900245719570",
+      "900817865827",
+      "901065352516",
+      "901913053449",
+      "902878539171",
+      "903409744038",
+      "906368790236",
+      "907599059917",
+      "907898358843",
+      "909387729093",
+      "910396160016",
+      "915196212756",
+      "917516729272",
+      "917647288235",
+      "919586764854",
+      "920306322033",
+      "920719164404",
+      "921309756284",
+      "921373729193",
+      "921377999172",
+      "921841148249",
+      "922535320371",
+      "924675536721",
+      "926532106285",
+      "930129483943",
+      "930932136287",
+      "932130325401",
+      "935551409128",
+      "938578023566",
+      "939216711302",
+      "940182708875",
+      "941861388347",
+      "942123729779",
+      "943673063610",
+      "944823172672",
+      "944896556569"
+    ]
+  }
+}

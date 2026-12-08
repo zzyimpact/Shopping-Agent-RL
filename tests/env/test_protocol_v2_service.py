@@ -86,10 +86,16 @@ def test_service_v1_preserves_greedy_malformed_and_v2_accepts_embedded_brackets(
 
     # V2 protocol: outer-boundary parser succeeds AND scopes upstream parse_action inside env.step
     service_module.settings["protocol_version"] = "v2"
+    service_module.settings["train_seed"] = 1
+    service_module.settings["single_threaded"] = True
     with service_module.app.test_client() as client:
         h2 = client.get("/health").get_json()
         assert h2["protocol_version"] == "v2"
         assert h2["action_parser_version"] == ACTION_PARSER_V2_VERSION
+        assert h2["rng_mode"] == "train_seed_rng"
+        assert h2["single_threaded"] is True
+        from env.evaluation_rng import rng_contract
+        assert h2["train_rng"] == rng_contract(1)
         r2 = client.post("/step", json={
             "session_id": "s1",
             "response": f"Thought: pick\nAction: click[{opt}]",

@@ -118,20 +118,36 @@ def test_m1_trailing_text_repair_vs_multiple_actions_refusal():
     assert res_trail.normalized_action == "click[buy now]"
     assert res_trail.harness_intervention == "normalized_trailing_text"
 
-    # Multiple actions in one output MUST be refused as ambiguous
+    # Multiple actions in one output MUST be refused as ambiguous (both spaced AND directly adjacent!)
     for multi in (
         "click[红色] click[大号]",
         "click[红色]\nclick[大号]",
         "click[buy now] click[红色]",
+        "click[红色]click[大号]",
+        "click[buy now]click[红色]",
+        "click[红色]click[大号]（确认）",
+        "search[灰色]click[buy now]",
+        "search[灰色] click[buy now]",
+        "search[灰色]search[黑色]",
+        "search[灰色]click【buy now】",
     ):
         res_multi = normalize_action(
             raw_response=f"Thought: two actions\nAction: {multi}",
             raw_extracted_action=multi,
-            available_actions=avail,
+            available_actions={"has_search_bar": True, "clickables": ["buy now", "红色", "大号"]},
         )
-        assert res_multi.valid_against_page is False
-        assert res_multi.ambiguous is True
+        assert res_multi.valid_against_page is False, f"should reject multi-action: {multi}"
+        assert res_multi.ambiguous is True, f"should flag ambiguous: {multi}"
         assert res_multi.reason == "ambiguous_multiple_actions"
+
+    # Legal search query containing embedded brackets MUST still pass!
+    res_legal_search = normalize_action(
+        raw_response="Thought: search\nAction: search[儿童 [加厚] 羽绒服]",
+        raw_extracted_action="search[儿童 [加厚] 羽绒服]",
+        available_actions={"has_search_bar": True, "clickables": []},
+    )
+    assert res_legal_search.valid_against_page is True
+    assert res_legal_search.normalized_action == "search[儿童 [加厚] 羽绒服]"
 
 
 def test_m1_empty_args_missing_action_and_search_availability():

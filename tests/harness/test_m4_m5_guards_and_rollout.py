@@ -282,15 +282,51 @@ def test_m4_total_intervention_budget_oscillation_repeat_search_and_m1_budget_is
     assert res_m1.steps == 4
     assert res_m1.generation_count == 4
 
-    # 3. Same-group oscillation guard triggers only after oscillation_limit revisions (default 4)
+    # 3. Legitimate new-option exploration A->B->C->D->E->F is NEVER blocked (even when revisit_guard is ON!)
+    six_colors = {"颜色分类": ["红", "橙", "黄", "绿", "青", "蓝"], "尺码": ["s", "m"]}
+    env_explore = _CustomFakeEnv([
+        _item_step_payload(price="100.0 to 600.0", groups=six_colors),
+        _item_step_payload(price="100.0", groups=six_colors),
+        _item_step_payload(price="200.0", groups=six_colors),
+        _item_step_payload(price="300.0", groups=six_colors),
+        _item_step_payload(price="400.0", groups=six_colors),
+        _item_step_payload(price="500.0", groups=six_colors),
+        _item_step_payload(price="600.0", groups=six_colors),
+        _item_step_payload(price="600.0", groups=six_colors, done=True, success=True),
+    ])
+    policy_explore = FakePolicy([
+        "Thought: s\nAction: search[外套]",
+        "Thought: try 1\nAction: click[红]",
+        "Thought: try 2\nAction: click[橙]",
+        "Thought: try 3\nAction: click[黄]",
+        "Thought: try 4\nAction: click[绿]",
+        "Thought: try 5\nAction: click[青]",
+        "Thought: try 6\nAction: click[蓝]",
+        "Thought: buy\nAction: click[buy now]",
+    ])
+    res_explore = AgentRollout(
+        policy=policy_explore,
+        env_factory=lambda: env_explore,
+        scenario="single",
+        max_action_steps=15,
+        harness_factory=make_harness_factory("v2_default", overrides={"option_oscillation_mode": "revisit_guard"}),
+    ).run("1000000001")
+    assert res_explore.status == "success"
+    assert res_explore.intervention_counts == {}
+    assert res_explore.steps == 8
+
+    # 4. Optional `revisit_guard` intercepts repeated cyclic revisits A->B->A->B->A,
+    #    while STILL allowing a brand-new value C right after the guard fires!
+    three_colors = {"颜色分类": ["灰色", "黑色", "藏青"], "尺码": ["s", "m"]}
     env_osc = _CustomFakeEnv([
-        _item_step_payload(price="200.0 to 1086.0"),
-        _item_step_payload(price="452.0"),  # 灰色 (select 1)
-        _item_step_payload(price="480.0"),  # 黑色 (rev 1)
-        _item_step_payload(price="452.0"),  # 灰色 (rev 2)
-        _item_step_payload(price="480.0"),  # 黑色 (rev 3)
-        _item_step_payload(price="452.0"),  # 灰色 (rev 4)
-        _item_step_payload(price="452.0", done=True, success=True),
+        _item_step_payload(price="200.0 to 1086.0", groups=three_colors),
+        _item_step_payload(price="452.0", groups=three_colors),  # 灰色 (first visit)
+        _item_step_payload(price="480.0", groups=three_colors),  # 黑色 (first visit)
+        _item_step_payload(price="452.0", groups=three_colors),  # 灰色 (revisit 1 - allowed)
+        _item_step_payload(price="480.0", groups=three_colors),  # 黑色 (revisit 2 - allowed)
+        # next 灰色 is revisit 3 -> intercepted! Then 藏青 (brand-new value) -> allowed!
+        _item_step_payload(price="490.0", groups=three_colors),  # 藏青 (new value!)
+        _item_step_payload(price="490.0", groups=three_colors, done=True, success=True),
     ])
     policy_osc = FakePolicy([
         "Thought: s\nAction: search[外套]",
@@ -298,8 +334,8 @@ def test_m4_total_intervention_budget_oscillation_repeat_search_and_m1_budget_is
         "Thought: 2\nAction: click[黑色]",
         "Thought: 3\nAction: click[灰色]",
         "Thought: 4\nAction: click[黑色]",
-        "Thought: 5\nAction: click[灰色]",
-        "Thought: 6\nAction: click[黑色]",  # 5th revision -> oscillation guard!
+        "Thought: 5\nAction: click[灰色]",  # revisit 3 -> blocked_option_oscillation!
+        "Thought: 6\nAction: click[藏青]",  # brand-new value -> allowed & resets consecutive counter!
         "Thought: buy\nAction: click[buy now]",
     ])
     res_osc = AgentRollout(
@@ -307,7 +343,7 @@ def test_m4_total_intervention_budget_oscillation_repeat_search_and_m1_budget_is
         env_factory=lambda: env_osc,
         scenario="single",
         max_action_steps=15,
-        harness_factory=make_harness_factory("v2_default"),
+        harness_factory=make_harness_factory("v2_default", overrides={"option_oscillation_mode": "revisit_guard"}),
     ).run("1000000001")
     assert res_osc.status == "success"
     assert res_osc.intervention_counts == {"blocked_option_oscillation": 1}

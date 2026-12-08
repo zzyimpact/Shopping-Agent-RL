@@ -1,0 +1,39 @@
+{
+  "trace_provenance": "synthetic_fixture",
+  "scenario": "single_persona",
+  "reward_alpha": 1.0,
+  "max_action_steps": 30,
+  "effective_max_generation_turns": 30,
+  "base_seed": 1,
+  "start_index": 0,
+  "task_count": 4,
+  "harness": {
+    "harness_version": "v2.1-v2_with_buy_remind",
+    "harness_config_sha256": "4d763c4d4abce3b7dda350264fddbd50056337bf421d3961c16acd9c0e46c96f",
+    "interface_version": "harness-interface-v1",
+    "protocol_mode": "v2"
+  },
+  "harness_config": {
+    "preset_name": "v2_with_buy_remind",
+    "harness_version": "v2.1",
+    "protocol_mode": "v2",
+    "enable_m1_normalizer": true,
+    "enable_m2_state_tracker": true,
+    "enable_m3_state_echo": true,
+    "enable_m3_price_anchor": true,
+    "enable_m4_loop_guard": true,
+    "enable_m4_redundant_reclick_guard": true,
+    "redundant_reclick_mode": "block_all_redundant",
+    "option_oscillation_mode": "off",
+    "oscillation_revisit_limit": 3,
+    "repeat_search_limit": 2,
+    "enable_m4_soft_invalid_recovery": true,
+    "max_total_turns": 30,
+    "max_consecutive_interventions": 3,
+    "max_total_interventions": 6,
+    "buy_guard_mode": "soft_remind_once",
+    "min_remaining_turns_for_buy_remind": 2
+  },
+  "run_id": "stage1a-closeout-four-scenario-showcase",
+  "note": "Scripted 4-scenario showcase on real CPU ShopSimulator + Lucene; NOT real LLM inference."
+}

@@ -157,6 +157,49 @@ def test_m2_degrades_safely_on_cross_group_duplicate_or_unparseable_page():
     assert parsed.groups["颜色分类"] == ["#05 粉白色 | 青 | ", "#06 自然色"]
 
 
+def test_m2_sticky_degradation_does_not_auto_recover_on_same_item_until_state_reset():
+    """Once tracking degrades on an item (e.g. unparseable turn or ambiguous/unmapped valid click),
+    subsequent clean item pages on the SAME product MUST remain degraded until leaving to results/search.
+    """
+    tracker = SessionStateTracker()
+    res_obs, res_avail = _make_results_obs()
+    tracker.observe_page(res_obs, available_actions=res_avail)
+
+    clean_obs, clean_avail = _make_item_obs(
+        "春季外套",
+        "200.0 to 500.0",
+        {"颜色分类": ["灰色", "黑色"], "尺码": ["s", "m"]},
+    )
+    tracker.observe_page(clean_obs, available_actions=clean_avail, executed_action="click[1000000001]", action_valid=True)
+    assert tracker.tracking_degraded is False
+
+    # Turn triggers an executed valid non-nav click that cannot be mapped to any known group
+    tracker.observe_page(clean_obs, available_actions=clean_avail, executed_action="click[神秘隐藏规格]", action_valid=True)
+    assert tracker.tracking_degraded is True
+    assert tracker.degraded_reason == "unmapped_valid_option_click"
+    assert format_state_echo(tracker, HarnessV2Config()) is None
+
+    # Next turn renders a clean item page -> MUST STAY DEGRADED (sticky!)
+    tracker.observe_page(clean_obs, available_actions=clean_avail, executed_action="click[灰色]", action_valid=True)
+    assert tracker.tracking_degraded is True
+    assert format_state_echo(tracker, HarnessV2Config()) is None
+
+    # Visiting subpage and returning -> STILL degraded!
+    sub_obs, sub_avail = _make_subpage_obs()
+    tracker.observe_page(sub_obs, available_actions=sub_avail, executed_action="click[description]", action_valid=True)
+    tracker.observe_page(clean_obs, available_actions=clean_avail, executed_action="click[< prev]", action_valid=True)
+    assert tracker.tracking_degraded is True
+    assert format_state_echo(tracker, HarnessV2Config()) is None
+
+    # Returning to search results clears server options -> safe to recover trusted tracking!
+    tracker.observe_page(res_obs, available_actions=res_avail, executed_action="click[< prev]", action_valid=True)
+    assert tracker.tracking_degraded is False
+    assert tracker.degraded_reason is None
+    tracker.observe_page(clean_obs, available_actions=clean_avail, executed_action="click[1000000002]", action_valid=True)
+    assert tracker.tracking_degraded is False
+    assert format_state_echo(tracker, HarnessV2Config()) is not None
+
+
 def test_m3_price_safe_echo_includes_range_anchor_and_transparent_single_valid_group():
     obs_init, avail = _make_item_obs(
         "冬季棉服",

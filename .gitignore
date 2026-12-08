@@ -37,6 +37,8 @@ experiments/*/
 # T-013 交接：归档小文件与结果报告进 Git（原始数据在 Release）
 !experiments/archive/
 !experiments/results/
+# Phase II Stage 0A+ 治理清单、试点审阅材料与评测示例（小型文本/压缩表进 Git）
+!experiments/phase2/
 *.log
 *.sqlite
 *.sqlite-*

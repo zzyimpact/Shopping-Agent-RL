@@ -180,25 +180,27 @@ def test_server_http200_invalid_step_verifies_state_invariance_and_never_retries
 
 
 def test_strict_v1_v2_protocol_rng_and_budget_conflict_checks(tmp_path):
+    from env.teacher_env_client import TeacherEnvClient
     eval_cli = importlib.import_module("scripts.eval_policy")
+    env_ver = TeacherEnvClient().expected_environment_version
 
     # 1. V1 evaluator MUST reject a V2 server (prevents silent protocol contamination!)
     with pytest.raises(ValueError, match="protocol_version mismatch"):
         eval_cli.validate_eval_health(
-            {"environment_version": "task-scoped-v3-multisession", "status": "ok", "task_split": "test", "protocol_version": "v2"},
+            {"environment_version": env_ver, "status": "ok", "task_split": "test", "protocol_version": "v2"},
             expected_protocol_version="v1",
         )
 
     # 2. V1 evaluator MUST accept legacy V1 server that omits `protocol_version`
     eval_cli.validate_eval_health(
-        {"environment_version": "task-scoped-v3-multisession", "status": "ok", "task_split": "test"},
+        {"environment_version": env_ver, "status": "ok", "task_split": "test"},
         expected_protocol_version="v1",
     )
 
     # 3. V2 evaluator MUST reject legacy/V1 server
     with pytest.raises(ValueError, match="protocol_version mismatch"):
         eval_cli.validate_eval_health(
-            {"environment_version": "task-scoped-v3-multisession", "status": "ok", "task_split": "train"},
+            {"environment_version": env_ver, "status": "ok", "task_split": "train"},
             allow_dev_manifest=True,
             expected_protocol_version="v2",
         )
@@ -206,14 +208,14 @@ def test_strict_v1_v2_protocol_rng_and_budget_conflict_checks(tmp_path):
     # 4. Dev manifest health check enforces matching train_rng unless opted out
     with pytest.raises(ValueError, match="train_rng mismatch"):
         eval_cli.validate_eval_health(
-            {"environment_version": "task-scoped-v3-multisession", "status": "ok", "task_split": "train", "protocol_version": "v2"},
+            {"environment_version": env_ver, "status": "ok", "task_split": "train", "protocol_version": "v2"},
             allow_dev_manifest=True,
             expected_protocol_version="v2",
             expected_train_rng=rng_contract(1),
         )
     eval_cli.validate_eval_health(
         {
-            "environment_version": "task-scoped-v3-multisession",
+            "environment_version": env_ver,
             "status": "ok",
             "task_split": "train",
             "protocol_version": "v2",

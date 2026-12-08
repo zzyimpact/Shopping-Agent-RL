@@ -1,0 +1,3776 @@
+{
+  "mode": "official",
+  "protocol": "WebAgentTextEnv(observation_mode='text', if_persona=True) + V1 upstream parse_action",
+  "catalog_path": "/Users/zzy/Desktop/Coding/shop-rl/mac-mps-direct-grpo-1000-1343/environment/environment-data/catalog-fine-runtime.json",
+  "seed": 1,
+  "boot_time_s": 1.05,
+  "total_time_s": 150.99,
+  "total_tasks": 100,
+  "loaded_count": 100,
+  "env_solvable_count": 100,
+  "visible_bm25_top20_count": 99,
+  "visible_bm25_recalled_count": 100,
+  "used_fallback_query_count": 1,
+  "failed_task_ids": [],
+  "results": [
+    {
+      "task_id": "909206300867",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "帮我找一款象牙白颜色的持妆粉底膏，就70块搞定吧。",
+      "visible_queries_tried": [
+        "含有鱼子酱精华的防水粉底膏",
+        "带粉扑的11.5g水润粉底膏",
+        "象牙白颜色的持妆粉底膏 就70块搞定"
+      ],
+      "best_visible_bm25_query": "含有鱼子酱精华的防水粉底膏",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "含有鱼子酱精华的防水粉底膏",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[含有鱼子酱精华的防水粉底膏]",
+        "click[909206300867]",
+        "click[象牙白*1（送粉扑*1)]",
+        "click[11.5g]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "720734258812",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "想要一些带天然翅膀的蝴蝶标本，价格是130元左右。",
+      "visible_queries_tried": [
+        "白斑迷蛱蝶布纯粉蝶蝴蝶标本",
+        "三天内发货独立装真蝴蝶标本",
+        "想要一些带天然翅膀的蝴蝶标本"
+      ],
+      "best_visible_bm25_query": "白斑迷蛱蝶布纯粉蝶蝴蝶标本",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "白斑迷蛱蝶布纯粉蝶蝴蝶标本",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[白斑迷蛱蝶布纯粉蝶蝴蝶标本]",
+        "click[720734258812]",
+        "click[独立]",
+        "click[三天内发货]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "913102088593",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "给我安利一款暴走萝莉金克丝主题的情侣款打火机，预算在300元左右。",
+      "visible_queries_tried": [
+        "防风煤油款打火机",
+        "情人节送礼单机无油打火机",
+        "给我安利一款暴走萝莉金克丝主题的情侣款打火机"
+      ],
+      "best_visible_bm25_query": "给我安利一款暴走萝莉金克丝主题的情侣款打火机",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "给我安利一款暴走萝莉金克丝主题的情侣款打火机",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[给我安利一款暴走萝莉金克丝主题的情侣款打火机]",
+        "click[913102088593]",
+        "click[暴走萝莉金克斯【单机无油】]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "773587623148",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "有没有长期乳房疼适合使用的乳头保护罩？并且售价是在115-120元之间的。",
+      "visible_queries_tried": [
+        "孕妇和少女都能用的乳头保护罩",
+        "长期乳房疼适合使用的乳头保护罩 并且售价是在115-120元之间的"
+      ],
+      "best_visible_bm25_query": "孕妇和少女都能用的乳头保护罩",
+      "best_visible_bm25_rank": 2,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "孕妇和少女都能用的乳头保护罩",
+      "exec_bm25_rank": 2,
+      "oracle_actions": [
+        "search[孕妇和少女都能用的乳头保护罩]",
+        "click[773587623148]",
+        "click[长期乳房疼专用]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "576896596337",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "想挑一款原厂直售、正品保证、保价全年的古筝，预算在6700元-6900元之间。",
+      "visible_queries_tried": [
+        "桐木带全套配件古筝",
+        "专业级考级演奏实木古筝",
+        "想挑一款原厂直售 正品保证 保价全年的古筝"
+      ],
+      "best_visible_bm25_query": "桐木带全套配件古筝",
+      "best_visible_bm25_rank": 2,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "桐木带全套配件古筝",
+      "exec_bm25_rank": 2,
+      "oracle_actions": [
+        "search[桐木带全套配件古筝]",
+        "click[576896596337]",
+        "click[全套配件]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "864917568216",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "求推一款拔键器，价格在10元以内。",
+      "visible_queries_tried": [
+        "专业二合一拔键器",
+        "机械键帽清洁拆卸拔键器",
+        "两件套拔键器",
+        "求推一款拔键器"
+      ],
+      "best_visible_bm25_query": "专业二合一拔键器",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "专业二合一拔键器",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[专业二合一拔键器]",
+        "click[864917568216]",
+        "click[无]",
+        "click[键盘清洁两件套]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "41404067330",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "有没有资生堂品牌的现货高光，不用带刷子，价格在350元左右的就行。",
+      "visible_queries_tried": [
+        "遮泪沟和打造苹果肌的热门高光",
+        "资生堂品牌的现货高光 不用带刷子"
+      ],
+      "best_visible_bm25_query": "遮泪沟和打造苹果肌的热门高光",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "遮泪沟和打造苹果肌的热门高光",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[遮泪沟和打造苹果肌的热门高光]",
+        "click[41404067330]",
+        "click[04号不带刷 热门现货]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "929462976494",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "要一把用于室外武功表演的浅灰色长枪，价格在120元左右。",
+      "visible_queries_tried": [
+        "40cm全钢赵云长枪",
+        "60°以上红缨未开刃霸王枪",
+        "要一把用于室外武功表演的浅灰色长枪"
+      ],
+      "best_visible_bm25_query": "40cm全钢赵云长枪",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "40cm全钢赵云长枪",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[40cm全钢赵云长枪]",
+        "click[929462976494]",
+        "click[60°以上]",
+        "click[浅灰色]",
+        "click[40cm]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "696718455188",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "想入手一款适合油皮的粉底液，色号必须是自然色，价格100以内就行。",
+      "visible_queries_tried": [
+        "持久不脱妆的单支粉底液",
+        "附带赠品的官方正品粉底液",
+        "想入手一款适合油皮的粉底液 色号必须是自然色"
+      ],
+      "best_visible_bm25_query": "附带赠品的官方正品粉底液",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "附带赠品的官方正品粉底液",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[附带赠品的官方正品粉底液]",
+        "click[696718455188]",
+        "click[【油皮持妆版】自然色1支+赠品]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "754367903383",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "预算4300元左右，推荐一台适合卫生间吊顶安装的暖风机。",
+      "visible_queries_tried": [
+        "遥控款暖风浴霸",
+        "嵌入式一体机浴霸",
+        "推荐一台适合卫生间吊顶安装的暖风机"
+      ],
+      "best_visible_bm25_query": "嵌入式一体机浴霸",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "嵌入式一体机浴霸",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[嵌入式一体机浴霸]",
+        "click[754367903383]",
+        "click[tyb3161adr遥控款]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "669913450654",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "想买10瓶有效期到2026年2月的猪用疫苗，价格控制在1200元左右。",
+      "visible_queries_tried": [
+        "预防猪伪狂圆环蓝耳病的疫苗",
+        "预防猪肠炎传胸鼻炎的疫苗",
+        "预防猪乙脑链球菌细小病的疫苗",
+        "每瓶可打10头猪的防猪瘟副猪疫苗"
+      ],
+      "best_visible_bm25_query": "预防猪肠炎传胸鼻炎的疫苗",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "预防猪肠炎传胸鼻炎的疫苗",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[预防猪肠炎传胸鼻炎的疫苗]",
+        "click[669913450654]",
+        "click[科*腹净10头份 | 10瓶26年2月11到期]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "901285130233",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "推荐一个适合室内使用的黑色动感单车，价格不超过3500元。",
+      "visible_queries_tried": [
+        "家用小型动感单车",
+        "推荐一个适合室内使用的黑色动感单车"
+      ],
+      "best_visible_bm25_query": "家用小型动感单车",
+      "best_visible_bm25_rank": 7,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "家用小型动感单车",
+      "exec_bm25_rank": 7,
+      "oracle_actions": [
+        "search[家用小型动感单车]",
+        "click[901285130233]",
+        "click[s10玄武黑|精准调阻|自发电|静音设计]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "708623980912",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "推荐一款高端的可移动空调，价格在2900元左右。",
+      "visible_queries_tried": [
+        "移动式UV紫外线消毒杀菌空调",
+        "家里客厅适用的立式空调",
+        "大1.5匹单冷免排水空调",
+        "高端的可移动空调"
+      ],
+      "best_visible_bm25_query": "家里客厅适用的立式空调",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "家里客厅适用的立式空调",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[家里客厅适用的立式空调]",
+        "click[708623980912]",
+        "click[大1.5匹单冷 【 uv紫外线消毒杀菌】高端新款]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "744730914175",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "给我推荐一箱12瓶装的白酒，但价格要在150-200元之间。",
+      "visible_queries_tried": [
+        "江西饶州产的纯粮酿造浓香型白酒",
+        "2006年产的52度单瓶500ml装白酒",
+        "给我推荐一箱12瓶装的白酒 但"
+      ],
+      "best_visible_bm25_query": "江西饶州产的纯粮酿造浓香型白酒",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "江西饶州产的纯粮酿造浓香型白酒",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[江西饶州产的纯粮酿造浓香型白酒]",
+        "click[744730914175]",
+        "click[整箱500*12瓶]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "719836054370",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "找下可当伴手礼送人的伏特加，价格在二十元左右。",
+      "visible_queries_tried": [
+        "迷你50ml基酒伏特加",
+        "40度便利店调酒伏特加",
+        "找下可当伴手礼送人的伏特加"
+      ],
+      "best_visible_bm25_query": "迷你50ml基酒伏特加",
+      "best_visible_bm25_rank": 2,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "迷你50ml基酒伏特加",
+      "exec_bm25_rank": 2,
+      "oracle_actions": [
+        "search[迷你50ml基酒伏特加]",
+        "click[719836054370]",
+        "click[牛引伏特加50ml]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "894436096304",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "我需要一瓶白盒包装不带替换装的粉底液，价格在300元左右。",
+      "visible_queries_tried": [
+        "13g的兰蔻100号粉底液",
+        "我需要一瓶白盒包装不带替换装的粉底液"
+      ],
+      "best_visible_bm25_query": "13g的兰蔻100号粉底液",
+      "best_visible_bm25_rank": 4,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "13g的兰蔻100号粉底液",
+      "exec_bm25_rank": 4,
+      "oracle_actions": [
+        "search[13g的兰蔻100号粉底液]",
+        "click[894436096304]",
+        "click[100号白盒13g]",
+        "click[13g]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "741201181766",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "我需要两个透明的乳盾，有没有200元左右就能买到的？",
+      "visible_queries_tried": [
+        "德国进口的双层设计超软硅胶乳盾",
+        "我需要两个透明的乳盾 200元 就能买到的"
+      ],
+      "best_visible_bm25_query": "德国进口的双层设计超软硅胶乳盾",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "德国进口的双层设计超软硅胶乳盾",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[德国进口的双层设计超软硅胶乳盾]",
+        "click[741201181766]",
+        "click[双层超软防咬痛透明乳盾*2]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "616735947914",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "请筛选一款带有国产芯片的场效应管，价格不超过5元。",
+      "visible_queries_tried": [
+        "金封TO-3大功率逆变专用管",
+        "请筛选一款带有国产芯片的场效应管"
+      ],
+      "best_visible_bm25_query": "金封TO-3大功率逆变专用管",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "金封TO-3大功率逆变专用管",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[金封TO-3大功率逆变专用管]",
+        "click[616735947914]",
+        "click[3dd207（国产芯片）]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "933500722656",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "急需一款外壳为铝合金材质的硬盘盒，价格在45元左右。",
+      "visible_queries_tried": [
+        "NVME协议外接type-c硬盘盒子",
+        "10Gbps M.2固态移动硬盘盒子",
+        "配USB和Type-c双线硬盘盒",
+        "急需一款外壳为铝合金材质的硬盘盒"
+      ],
+      "best_visible_bm25_query": "NVME协议外接type-c硬盘盒子",
+      "best_visible_bm25_rank": 2,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "NVME协议外接type-c硬盘盒子",
+      "exec_bm25_rank": 2,
+      "oracle_actions": [
+        "search[NVME协议外接type-c硬盘盒子]",
+        "click[933500722656]",
+        "click[【单nvme】配usb+type-c双线]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "805406077945",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "找一款卡其色的女士腋下包，预算在1100元左右。",
+      "visible_queries_tried": [
+        "复古绒面腋下包",
+        "女士通勤小包",
+        "找一款卡其色的女士腋下包"
+      ],
+      "best_visible_bm25_query": "女士通勤小包",
+      "best_visible_bm25_rank": 11,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "女士通勤小包",
+      "exec_bm25_rank": 11,
+      "oracle_actions": [
+        "search[女士通勤小包]",
+        "click[805406077945]",
+        "click[卡其色]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "933047766034",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "急需一款官方正品的阻断片，价格在20元以内。",
+      "visible_queries_tried": [
+        "一盒装餐前控卡专用阻断片",
+        "抖音同款的大餐伴侣阻断片",
+        "急需一款官方正品的阻断片"
+      ],
+      "best_visible_bm25_query": "一盒装餐前控卡专用阻断片",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "一盒装餐前控卡专用阻断片",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[一盒装餐前控卡专用阻断片]",
+        "click[933047766034]",
+        "click[见详情]",
+        "click[一盒装]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "749242326446",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "想要能用于沙发、窗帘、床垫和地毯的清洗机，预算在7500元左右。",
+      "visible_queries_tried": [
+        "28000PA大吸力酒店用电动清洗机",
+        "无制泡磨刷一体化蒸汽喷抽清洗机",
+        "11升软装除螨大面积清洗机",
+        "想要能用于沙发 窗帘 床垫和地毯的清洗机"
+      ],
+      "best_visible_bm25_query": "无制泡磨刷一体化蒸汽喷抽清洗机",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "无制泡磨刷一体化蒸汽喷抽清洗机",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[无制泡磨刷一体化蒸汽喷抽清洗机]",
+        "click[749242326446]",
+        "click[11升软装除螨清洗版 | 无制泡磨刷功能]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "844136686893",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "麻烦找一套适合汽车使用的软膜，预算80多块。",
+      "visible_queries_tried": [
+        "带导航仪表屏超清蓝光钢化膜的套装",
+        "汽车内饰中控屏幕保护膜",
+        "麻烦找一套适合汽车使用的软膜"
+      ],
+      "best_visible_bm25_query": "带导航仪表屏超清蓝光钢化膜的套装",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "带导航仪表屏超清蓝光钢化膜的套装",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[带导航仪表屏超清蓝光钢化膜的套装]",
+        "click[844136686893]",
+        "click[24-25款比亚迪唐dmi | ev-全套软膜+导航仪表屏超清蓝光钢化膜]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "940416112295",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "帮我找一款一对装的家用乳胶枕，价格在50元左右。",
+      "visible_queries_tried": [
+        "泰国天然橡胶制成的带记忆功能的乳胶枕",
+        "能够支撑颈椎、助眠的乳胶枕",
+        "长度50cm、宽度30cm且两个礼盒包装的乳胶枕",
+        "一对装的家用乳胶枕"
+      ],
+      "best_visible_bm25_query": "泰国天然橡胶制成的带记忆功能的乳胶枕",
+      "best_visible_bm25_rank": 2,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "泰国天然橡胶制成的带记忆功能的乳胶枕",
+      "exec_bm25_rank": 2,
+      "oracle_actions": [
+        "search[泰国天然橡胶制成的带记忆功能的乳胶枕]",
+        "click[940416112295]",
+        "click[太空记忆枕（30cmx50cm）一对装（2个）-送2个礼盒]",
+        "click[1x1x1寸]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "535016521457",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "选购带一个黑色与一个白色刷头的睫毛底膏，价格在110元以内。",
+      "visible_queries_tried": [
+        "2023年泰国生产的5.5g睫毛底膏",
+        "贴假睫毛前使用的睫毛底膏",
+        "刷完更浓密立体但造型不夸张的睫毛底膏",
+        "不容易熊猫眼的睫毛底膏"
+      ],
+      "best_visible_bm25_query": "贴假睫毛前使用的睫毛底膏",
+      "best_visible_bm25_rank": 4,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "贴假睫毛前使用的睫毛底膏",
+      "exec_bm25_rank": 4,
+      "oracle_actions": [
+        "search[贴假睫毛前使用的睫毛底膏]",
+        "click[535016521457]",
+        "click[【23版】4d纤长 黑白双头]",
+        "click[5.5g]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "612441287399",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "我想买一款金色外观的展示架，是5件组合套装的，预算在210元左右。",
+      "visible_queries_tried": [
+        "欧式壁挂置物架",
+        "化妆品甲油胶展示架",
+        "包含2个正羽球和3个55横条的展示架",
+        "我 金色外观的展示架 是5件组合套装的"
+      ],
+      "best_visible_bm25_query": "包含2个正羽球和3个55横条的展示架",
+      "best_visible_bm25_rank": 3,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "包含2个正羽球和3个55横条的展示架",
+      "exec_bm25_rank": 3,
+      "oracle_actions": [
+        "search[包含2个正羽球和3个55横条的展示架]",
+        "click[612441287399]",
+        "click[金色五件套(2正羽球+3横条55)]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "793883406996",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "有味道香甜一点的即饮黑咖啡饮料推荐吗？价格在50元左右。",
+      "visible_queries_tried": [
+        "韩国进口的即饮款黑咖啡饮料",
+        "10袋装单只容量230ml的黑咖啡饮料",
+        "有味道香甜一点的即饮黑咖啡饮料推荐"
+      ],
+      "best_visible_bm25_query": "韩国进口的即饮款黑咖啡饮料",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "韩国进口的即饮款黑咖啡饮料",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[韩国进口的即饮款黑咖啡饮料]",
+        "click[793883406996]",
+        "click[10袋]",
+        "click[黑咖啡味咖啡230ml]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "932661495529",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "想买一款能百搭的白色双肩背包，预算不超过150元。",
+      "visible_queries_tried": [
+        "2025新款迷你小背包",
+        "洋气菱格五角星双肩包",
+        "能百搭的白色双肩背包"
+      ],
+      "best_visible_bm25_query": "洋气菱格五角星双肩包",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "洋气菱格五角星双肩包",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[洋气菱格五角星双肩包]",
+        "click[932661495529]",
+        "click[黄色]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "672966354703",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "帮找一双100元以内的浅绿色绣花鞋。",
+      "visible_queries_tried": [
+        "民族古风渔夫鞋",
+        "老北京平底软底棉麻布鞋",
+        "春夏新款汉服鞋",
+        "帮找一双100元 的浅绿色绣花鞋"
+      ],
+      "best_visible_bm25_query": "民族古风渔夫鞋",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "民族古风渔夫鞋",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[民族古风渔夫鞋]",
+        "click[672966354703]",
+        "click[浅绿]",
+        "click[35]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "846848553000",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "想给弟弟买一套适合夏天穿着的cos服，要求总价三百四十元以下。",
+      "visible_queries_tried": [
+        "崩坏星穹铁道中少年波提欧的cos服",
+        "XS码的一整套cos服",
+        "裤子为短款的游戏cos服",
+        "想给弟弟买一套适合夏天穿着的cos服 要求总价三百四十元"
+      ],
+      "best_visible_bm25_query": "崩坏星穹铁道中少年波提欧的cos服",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "崩坏星穹铁道中少年波提欧的cos服",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[崩坏星穹铁道中少年波提欧的cos服]",
+        "click[846848553000]",
+        "click[xs]",
+        "click[男码短裤款少年波提欧全套]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "21647463196",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "有没有牛津大学出版社出的中国相关英语读本？价格在370元上下。",
+      "visible_queries_tried": [
+        "牛津英语话中国系列读本",
+        "初级1-3册配阅读树读本",
+        "分级阅读跨学科读本",
+        "9-15岁益读文化沟通读本"
+      ],
+      "best_visible_bm25_query": "牛津英语话中国系列读本",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "牛津英语话中国系列读本",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[牛津英语话中国系列读本]",
+        "click[21647463196]",
+        "click[牛津英语话中国 1 - 3（初级）]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "648622795009",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "查一款黑色的回音壁音响，适合家庭影院使用，价格在900元左右。",
+      "visible_queries_tried": [
+        "B7型号的回音壁音响",
+        "可以通过蓝牙连接电视和电脑的回音壁音响",
+        "查一款黑色的回音壁音响 适合家庭影院使用"
+      ],
+      "best_visible_bm25_query": "可以通过蓝牙连接电视和电脑的回音壁音响",
+      "best_visible_bm25_rank": 8,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "可以通过蓝牙连接电视和电脑的回音壁音响",
+      "exec_bm25_rank": 8,
+      "oracle_actions": [
+        "search[可以通过蓝牙连接电视和电脑的回音壁音响]",
+        "click[648622795009]",
+        "click[黑色]",
+        "click[官方标配]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "576946806871",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "挑选一款适合装在过道楼梯的小夜灯，价格在15元左右。",
+      "visible_queries_tried": [
+        "需另接开关的LED嵌入式小夜灯",
+        "金色自然光感应小夜灯",
+        "挑选一款适合装在过道楼梯的小夜灯"
+      ],
+      "best_visible_bm25_query": "需另接开关的LED嵌入式小夜灯",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "需另接开关的LED嵌入式小夜灯",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[需另接开关的LED嵌入式小夜灯]",
+        "click[576946806871]",
+        "click[m70（需另接开关）金色自然光]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "730040739537",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "有没有价格在三千元左右的55英寸智能电视？",
+      "visible_queries_tried": [
+        "4K全面屏高清智能电视"
+      ],
+      "best_visible_bm25_query": "4K全面屏高清智能电视",
+      "best_visible_bm25_rank": 2,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "4K全面屏高清智能电视",
+      "exec_bm25_rank": 2,
+      "oracle_actions": [
+        "search[4K全面屏高清智能电视]",
+        "click[730040739537]",
+        "click[55s11h-jn【价格欢迎咨询】]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "684222209846",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "帮我筛选一条黑色网球短裤，预算在450元左右。",
+      "visible_queries_tried": [
+        "国内现货顺丰秒发网球短裤",
+        "帮我筛选一条黑色网球短裤"
+      ],
+      "best_visible_bm25_query": "国内现货顺丰秒发网球短裤",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "国内现货顺丰秒发网球短裤",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[国内现货顺丰秒发网球短裤]",
+        "click[684222209846]",
+        "click[冷酷黑国内现货-顺丰秒发]",
+        "click[m]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "633128595757",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "选一款音响套装，适合家庭影院使用，预算控制在1400元左右。",
+      "visible_queries_tried": [
+        "TV Speaker型号全新盒装未拆封的音响套装",
+        "可以通过蓝牙连接电视机的音响套装",
+        "选一款音响套装 适合家庭影院使用"
+      ],
+      "best_visible_bm25_query": "TV Speaker型号全新盒装未拆封的音响套装",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "TV Speaker型号全新盒装未拆封的音响套装",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[TV Speaker型号全新盒装未拆封的音响套装]",
+        "click[633128595757]",
+        "click[tv speaker全新盒装未拆封]",
+        "click[套餐一]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "877544775887",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "我要买一颗蓝绿色琉璃珠，价格在30块以内的。",
+      "visible_queries_tried": [
+        "11*10mm高瓷老型桶珠",
+        "猴头手串顶珠适用配珠",
+        "我要买一颗蓝绿色琉璃珠"
+      ],
+      "best_visible_bm25_query": "11*10mm高瓷老型桶珠",
+      "best_visible_bm25_rank": 2,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "11*10mm高瓷老型桶珠",
+      "exec_bm25_rank": 2,
+      "oracle_actions": [
+        "search[11*10mm高瓷老型桶珠]",
+        "click[877544775887]",
+        "click[高瓷蓝绿色老型11*10mm | 一颗]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "913548332129",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "帮我找一款投影仪，价格在280元以下。",
+      "visible_queries_tried": [
+        "2025年新款卧式投影仪",
+        "家用超高清顺丰包邮投影仪",
+        "巨幕投影一键自动对焦投影仪",
+        "可手机投屏附带礼包投影仪"
+      ],
+      "best_visible_bm25_query": "2025年新款卧式投影仪",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "2025年新款卧式投影仪",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[2025年新款卧式投影仪]",
+        "click[913548332129]",
+        "click[扬子+超高清+巨幕投影+顺丰包邮旗舰超清版【一键自动对焦+扬子大礼包】]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "942123105009",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "预定一款先行定金10元的机神科拉达模型。",
+      "visible_queries_tried": [
+        "2026年发售的拼装可动模型",
+        "预定一款先行定金10元的机神科拉达模型"
+      ],
+      "best_visible_bm25_query": "2026年发售的拼装可动模型",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "2026年发售的拼装可动模型",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[2026年发售的拼装可动模型]",
+        "click[942123105009]",
+        "click[预定商品下单请勿勾选号码保护]",
+        "click[（先行定金10元）总价不满意可退]",
+        "click[预计2026年]",
+        "click[同意定金虚拟发货]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "771643599615",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "请帮我找一款容量在12L左右的摆摊商用饮料机，价格控制在1300元以内。",
+      "visible_queries_tried": [
+        "可出果粒款冷热双温果汁机",
+        "可搅拌可做酸梅汤冷饮机",
+        "一款容量在12L 的摆摊商用饮料机"
+      ],
+      "best_visible_bm25_query": "可出果粒款冷热双温果汁机",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "可出果粒款冷热双温果汁机",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[可出果粒款冷热双温果汁机]",
+        "click[771643599615]",
+        "click[12l双温搅拌【可出果粒款】]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "802682490926",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "请推荐一支天然鹿角，有30元出头的预算。",
+      "visible_queries_tried": [
+        "适合3KG左右小型宠物狗当零食吃的天然鹿角",
+        "有洁齿磨牙作用的耐咬天然鹿角",
+        "剖面过的单支30~40/克重原味天然鹿角",
+        "请推荐一支天然鹿角 有30元出头的预算"
+      ],
+      "best_visible_bm25_query": "适合3KG左右小型宠物狗当零食吃的天然鹿角",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "适合3KG左右小型宠物狗当零食吃的天然鹿角",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[适合3KG左右小型宠物狗当零食吃的天然鹿角]",
+        "click[802682490926]",
+        "click[原味30~40 | 克（剖面）适合3kg左右狗狗]",
+        "click[1支]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "914478192902",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "我要买一款10本装的PH试纸，预算在20块出头。",
+      "visible_queries_tried": [
+        "鱼缸水质酸碱度测试纸",
+        "土壤标准检测纸",
+        "我要买一款10本装的PH试纸"
+      ],
+      "best_visible_bm25_query": "土壤标准检测纸",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "土壤标准检测纸",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[土壤标准检测纸]",
+        "click[914478192902]",
+        "click[ph试纸]",
+        "click[ph试纸10本装]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "814103261187",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "求推荐一款金色的全身脱毛仪，售价不能超过1600块。",
+      "visible_queries_tried": [
+        "蓝宝石大冰盘脱毛仪",
+        "无痛激光脱毛仪",
+        "附带3盒面膜和3瓶舒缓凝胶的脱毛仪",
+        "求 金色的全身脱毛仪 售价不能超过1600块"
+      ],
+      "best_visible_bm25_query": "蓝宝石大冰盘脱毛仪",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "蓝宝石大冰盘脱毛仪",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[蓝宝石大冰盘脱毛仪]",
+        "click[814103261187]",
+        "click[jovs三代大冰盘—浮光金-官方标配+御龄面膜3盒+舒缓凝胶3瓶]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "673921330185",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "推荐一款价位在80元左右的全景相机收纳包。",
+      "visible_queries_tried": [
+        "原厂配件定制收纳包",
+        "价位在80元 的全景相机收纳包"
+      ],
+      "best_visible_bm25_query": "原厂配件定制收纳包",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "原厂配件定制收纳包",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[原厂配件定制收纳包]",
+        "click[673921330185]",
+        "click[收纳包（定制）]",
+        "click[官方标配]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "721454056039",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "新开张酒吧需要一台饮料柜，价格区间在7500-8000元之间。",
+      "visible_queries_tried": [
+        "三门设计1195升容量饮料柜",
+        "风冷无霜啤酒展示饮料柜",
+        "新开张酒 需要一台饮料柜"
+      ],
+      "best_visible_bm25_query": "风冷无霜啤酒展示饮料柜",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "风冷无霜啤酒展示饮料柜",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[风冷无霜啤酒展示饮料柜]",
+        "click[721454056039]",
+        "click[三门1195升风冷无霜]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "870096891359",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "找一款支持按克计价的女生黄金戒指，价格在22000元左右。",
+      "visible_queries_tried": [
+        "送礼物足金999太阳元素戒指",
+        "手工花丝古法技艺闪耀戒指",
+        "找一款支持按克计价的女生黄金戒指"
+      ],
+      "best_visible_bm25_query": "手工花丝古法技艺闪耀戒指",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "手工花丝古法技艺闪耀戒指",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[手工花丝古法技艺闪耀戒指]",
+        "click[870096891359]",
+        "click[【按克计算】请先咨询再下单]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "662999191038",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "找一款底座支架，可以接受有点瑕疵，预算在20元以内。",
+      "visible_queries_tried": [
+        "原装全新底座支架后盖",
+        "找一款底座支架 可以接受有点瑕疵"
+      ],
+      "best_visible_bm25_query": "原装全新底座支架后盖",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "原装全新底座支架后盖",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[原装全新底座支架后盖]",
+        "click[662999191038]",
+        "click[原装全新底座没用过的  有的稍有瑕疵]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "757486256700",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "推荐一款四季都能睡的绿色枕头，预算在50元以内。",
+      "visible_queries_tried": [
+        "艾草加热七节护颈颈椎枕",
+        "热敷助睡眠颈椎枕",
+        "四季都能睡的绿色枕头"
+      ],
+      "best_visible_bm25_query": "艾草加热七节护颈颈椎枕",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "艾草加热七节护颈颈椎枕",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[艾草加热七节护颈颈椎枕]",
+        "click[757486256700]",
+        "click[四季款【七节护颈】浅绿色]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "684273115747",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "我需要购置一款练功时适合穿的灰蓝色芭蕾舞连体服，售价要低于1000元的。",
+      "visible_queries_tried": [
+        "半衬高叉设计绝版芭蕾舞连体服",
+        "有现货还能定制的芭蕾舞连体服",
+        "我需要购置一款练功时适合穿的灰蓝色芭蕾舞连体服 售价要低于1000元的"
+      ],
+      "best_visible_bm25_query": "半衬高叉设计绝版芭蕾舞连体服",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "半衬高叉设计绝版芭蕾舞连体服",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[半衬高叉设计绝版芭蕾舞连体服]",
+        "click[684273115747]",
+        "click[m]",
+        "click[【绝版色】t-blue grey 半衬高叉]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "42919247782",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "想入手一款适用于浴室和卫生间集成吊顶的浴霸，有1年只换不修和5年保修服务，价格控制在3000元左右。",
+      "visible_queries_tried": [
+        "多吊顶3-6㎡空间适用浴霸",
+        "2100W无线遥控多功能浴霸",
+        "排气暖风干燥一体式浴霸",
+        "想入手一款适用于浴室和卫生间集成吊顶的浴霸 有1年只换不修和5年保修服务"
+      ],
+      "best_visible_bm25_query": "多吊顶3-6㎡空间适用浴霸",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "多吊顶3-6㎡空间适用浴霸",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[多吊顶3-6㎡空间适用浴霸]",
+        "click[42919247782]",
+        "click[fv-rb20y1【2100w 适用多种吊顶 | 无线遥控】建议3-6㎡]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "564478232234",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "急需2只乳头保护罩，喜欢蓝色的，请帮找价格在200元左右的。",
+      "visible_queries_tried": [
+        "双层设计超薄乳头保护罩",
+        "新款优化过的三孔设计L号乳头保护罩",
+        "急需2只乳头保护罩 喜欢蓝色的 请帮找"
+      ],
+      "best_visible_bm25_query": "双层设计超薄乳头保护罩",
+      "best_visible_bm25_rank": 2,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "双层设计超薄乳头保护罩",
+      "exec_bm25_rank": 2,
+      "oracle_actions": [
+        "search[双层设计超薄乳头保护罩]",
+        "click[564478232234]",
+        "click[升级新款蓝色l号（2只装）]",
+        "click[l]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "830770135152",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "预算在5900元左右，需要购买一款全景相机。",
+      "visible_queries_tried": [
+        "360度8K全景相机",
+        "防水防抖全景相机",
+        "摩托骑行Vlog摄像机",
+        "带512g存储卡的全景相机"
+      ],
+      "best_visible_bm25_query": "防水防抖全景相机",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "防水防抖全景相机",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[防水防抖全景相机]",
+        "click[830770135152]",
+        "click[骑行旅拍基础套餐]",
+        "click[升级512g卡]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "861957865344",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "想淘一款粉色包包，价格控制在一百五左右。",
+      "visible_queries_tried": [
+        "女学生卡通印花可爱包包",
+        "小众设计大容量通勤无挂饰包包",
+        "想淘一款粉色包包"
+      ],
+      "best_visible_bm25_query": "女学生卡通印花可爱包包",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "女学生卡通印花可爱包包",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[女学生卡通印花可爱包包]",
+        "click[861957865344]",
+        "click[粉色 无挂饰]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "722981209050",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "请帮我找一款光泽偏暗的唇釉，价格在110元以内。",
+      "visible_queries_tried": [
+        "不沾杯哑光唇釉",
+        "柔雾锁色显白唇釉",
+        "一款光泽偏暗的唇釉"
+      ],
+      "best_visible_bm25_query": "不沾杯哑光唇釉",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "不沾杯哑光唇釉",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[不沾杯哑光唇釉]",
+        "click[722981209050]",
+        "click[哑光唇釉991# devoted to chili]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "731188206446",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "求一款节日送礼的黄金戒指，价格在4200元左右。",
+      "visible_queries_tried": [
+        "亚特兰蒂斯海洋复古黄金戒指",
+        "10号圈口爱心元素黄金戒指",
+        "求一款节日送礼的黄金戒指"
+      ],
+      "best_visible_bm25_query": "亚特兰蒂斯海洋复古黄金戒指",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "亚特兰蒂斯海洋复古黄金戒指",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[亚特兰蒂斯海洋复古黄金戒指]",
+        "click[731188206446]",
+        "click[mr1235 海洋之心戒指]",
+        "click[10号]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "800820106249",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "求一件适合身高90的儿童穿的服装套装，要求T恤的颜色是绿色，裤子上面带有小黄鸭图案，售价不要超过40元。",
+      "visible_queries_tried": [
+        "夏季新款防蚊纯棉套装",
+        "求一件适合身高90的儿童穿的服装套装 要求T恤的颜色是绿色 裤子上面带有小黄鸭图案 售价不要超过40元"
+      ],
+      "best_visible_bm25_query": "夏季新款防蚊纯棉套装",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "夏季新款防蚊纯棉套装",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[夏季新款防蚊纯棉套装]",
+        "click[800820106249]",
+        "click[90 （建议身高75-85cm)]",
+        "click[绿色t恤h2+鸭子花花裤]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "944393588388",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "帮我看看适合玩大逃杀类游戏的按键，预算20元左右。",
+      "visible_queries_tried": [
+        "全透明吃鸡神器的X8甲按键",
+        "可自动控枪和连续射击的机械式按键",
+        "帮我看看适合玩大逃杀类游戏的按键"
+      ],
+      "best_visible_bm25_query": "全透明吃鸡神器的X8甲按键",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "全透明吃鸡神器的X8甲按键",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[全透明吃鸡神器的X8甲按键]",
+        "click[944393588388]",
+        "click[透明x8甲按键【1个】]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "936110429749",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "求购一款男女同款的夏季坎肩，价格大约三十五块钱。",
+      "visible_queries_tried": [
+        "薄款长袖纯棉坎肩",
+        "浅驼色护肩膀颈椎坎肩",
+        "保暖睡觉防寒坎肩",
+        "求购一款男女同款的夏季坎肩"
+      ],
+      "best_visible_bm25_query": "薄款长袖纯棉坎肩",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "薄款长袖纯棉坎肩",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[薄款长袖纯棉坎肩]",
+        "click[936110429749]",
+        "click[l]",
+        "click[【薄款长袖】浅驼]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "552483798976",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "查找一下8000元出头能买到的鱼塘用的投料机。",
+      "visible_queries_tried": [
+        "负压风送式大型投料机",
+        "管道输送式360度投料机",
+        "380V电压4kw功率投料机",
+        "带50米双管双头和500kg料箱设计的投料机"
+      ],
+      "best_visible_bm25_query": "负压风送式大型投料机",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "负压风送式大型投料机",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[负压风送式大型投料机]",
+        "click[552483798976]",
+        "click[4kw380v双管双头500kg料箱双50米管]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "927977976858",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "在线找一款西汉风格的下裙，要是第一批预售的，价格在一万元左右。",
+      "visible_queries_tried": [
+        "外纱鱼尾下裙",
+        "日常入字底下裙",
+        "改良短款下裙",
+        "在线找一款西汉风格的下裙 要是第一批预售的"
+      ],
+      "best_visible_bm25_query": "外纱鱼尾下裙",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "外纱鱼尾下裙",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[外纱鱼尾下裙]",
+        "click[927977976858]",
+        "click[黄松紧鱼尾下裙【一批预售】]",
+        "click[s]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "717171384996",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "有50元左右价格就能买到2片包装的乳头保护罩吗？",
+      "visible_queries_tried": [
+        "送辅助贴的半圆型均码乳头保护罩",
+        "喂奶仿真乳头保护罩",
+        "有50元"
+      ],
+      "best_visible_bm25_query": "送辅助贴的半圆型均码乳头保护罩",
+      "best_visible_bm25_rank": 2,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "送辅助贴的半圆型均码乳头保护罩",
+      "exec_bm25_rank": 2,
+      "oracle_actions": [
+        "search[送辅助贴的半圆型均码乳头保护罩]",
+        "click[717171384996]",
+        "click[(保密发货）半圆型保护罩2片装送辅助贴]",
+        "click[均码]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "604702052399",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "有没有一款带轨道的闭门器，但是价格不要超过100元。",
+      "visible_queries_tried": [
+        "液压缓冲90度定位闭门器",
+        "承重120kg特大号防火门闭门器",
+        "一款带轨道的闭门器 但是"
+      ],
+      "best_visible_bm25_query": "一款带轨道的闭门器 但是",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "一款带轨道的闭门器 但是",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[一款带轨道的闭门器 但是]",
+        "click[604702052399]",
+        "click[门用轨道式（120kg ）特大号]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "597231598762",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "想要一种蓝色塑粉，预算大约十元。",
+      "visible_queries_tried": [
+        "户内外防火喷塑粉",
+        "工厂直销专业定制的1升塑粉",
+        "静电喷涂用塑粉",
+        "现货热固性塑粉"
+      ],
+      "best_visible_bm25_query": "户内外防火喷塑粉",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "户内外防火喷塑粉",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[户内外防火喷塑粉]",
+        "click[597231598762]",
+        "click[1l]",
+        "click[蓝色系列]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "737807337089",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "能不能找一款特别轻便的婴儿推车，颜色要灰色系的。",
+      "visible_queries_tried": [
+        "可折叠款婴儿推车",
+        "带尾椎板和储物篮的婴儿推车",
+        "带遮阳棚、硬靠背和双侧兜的婴儿推车",
+        "能不能找一款特别轻便的婴儿推车 颜色要灰色系的"
+      ],
+      "best_visible_bm25_query": "带尾椎板和储物篮的婴儿推车",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "带尾椎板和储物篮的婴儿推车",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[带尾椎板和储物篮的婴儿推车]",
+        "click[737807337089]",
+        "click[布鲁灰max（遮阳棚+硬靠背+双侧兜+尾椎板+储物篮）]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "854694131971",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "我需要一条适合当礼物的女士黄金手绳，价格2570元左右。",
+      "visible_queries_tried": [
+        "1.6g葫芦兄弟黄金手绳",
+        "5D硬金童趣手绳",
+        "我需要一条适合当礼物的女士黄金手绳"
+      ],
+      "best_visible_bm25_query": "5D硬金童趣手绳",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "5D硬金童趣手绳",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[5D硬金童趣手绳]",
+        "click[854694131971]",
+        "click[童趣手绳]",
+        "click[1.6g]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "753334941900",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "求推荐一款成年犬和幼犬都能吃的狗粮，预算900元左右。",
+      "visible_queries_tried": [
+        "经典鸭肉甜薯狗粮",
+        "5.4kg达人推荐的狗粮",
+        "健康营养可抑制泪痕、清热降火的狗粮",
+        "求 成年犬和幼犬都能吃的狗粮"
+      ],
+      "best_visible_bm25_query": "经典鸭肉甜薯狗粮",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "经典鸭肉甜薯狗粮",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[经典鸭肉甜薯狗粮]",
+        "click[753334941900]",
+        "click[经典鸭肉甜薯狗粮（达人推荐）]",
+        "click[5.4kg]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "936868826719",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "推荐一款适合作为下午茶的意式黑咖，价格不超过10元。",
+      "visible_queries_tried": [
+        "单只15ml三条装的意式黑咖",
+        "0糖0脂便携款意式黑咖",
+        "即冲即饮的意式黑咖",
+        "适合作为下午茶的意式黑咖"
+      ],
+      "best_visible_bm25_query": "0糖0脂便携款意式黑咖",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "0糖0脂便携款意式黑咖",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[0糖0脂便携款意式黑咖]",
+        "click[936868826719]",
+        "click[15ml]",
+        "click[三条（意式黑咖）]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "876140167232",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "正在看靠谱的出租屋使用的床垫，售价在50元左右。",
+      "visible_queries_tried": [
+        "4cm偏硬椰棕填充床垫",
+        "可折叠收纳定制床垫",
+        "正在看靠谱的出租屋使用的床垫 售价在50元"
+      ],
+      "best_visible_bm25_query": "4cm偏硬椰棕填充床垫",
+      "best_visible_bm25_rank": 2,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "4cm偏硬椰棕填充床垫",
+      "exec_bm25_rank": 2,
+      "oracle_actions": [
+        "search[4cm偏硬椰棕填充床垫]",
+        "click[876140167232]",
+        "click[【定制尺寸】拍下前请联系客服]",
+        "click[【偏硬款-4cm】椰果果mini 【可折叠】]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "743658720986",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "想入手一辆限量版黑色婴儿推车，价钱3100元左右。",
+      "visible_queries_tried": [
+        "轻便便携遛娃三轮推车",
+        "想入手一辆限量版黑色婴儿推车 价钱3100元"
+      ],
+      "best_visible_bm25_query": "轻便便携遛娃三轮推车",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "轻便便携遛娃三轮推车",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[轻便便携遛娃三轮推车]",
+        "click[743658720986]",
+        "click[限量版午夜黑]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "902098901328",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "求推荐一款10支装的护发精华液，预算在400元左右。",
+      "visible_queries_tried": [
+        "容量约10毫升的强韧活力精华液",
+        "可以丰盈受损发质的正品精华液",
+        "求 10支装的护发精华液"
+      ],
+      "best_visible_bm25_query": "容量约10毫升的强韧活力精华液",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "容量约10毫升的强韧活力精华液",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[容量约10毫升的强韧活力精华液]",
+        "click[902098901328]",
+        "click[12ml]",
+        "click[强韧活力胶精华液12ml   10支装]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "901792970859",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "给我挑选一款新西兰生产的复配乳化剂，售价大约是120元。",
+      "visible_queries_tried": [
+        "15毫升装含乳糖酶的乳化剂",
+        "24000ALU乳糖酶活力的复配乳化剂",
+        "给我挑选一款新西兰生产的复配乳化剂 售价大约是120元"
+      ],
+      "best_visible_bm25_query": "15毫升装含乳糖酶的乳化剂",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "15毫升装含乳糖酶的乳化剂",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[15毫升装含乳糖酶的乳化剂]",
+        "click[901792970859]",
+        "click[乳糖酶(乳化剂）]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "802514720348",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "我需要定制一款用于参加社团活动的特油胶带，价格在10元左右。",
+      "visible_queries_tried": [
+        "明星周边和纸胶带",
+        "定制和纸手帐胶带",
+        "PET透明特油胶带",
+        "我需要定制一款用于参加社团活动的特油胶带"
+      ],
+      "best_visible_bm25_query": "明星周边和纸胶带",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "明星周边和纸胶带",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[明星周边和纸胶带]",
+        "click[802514720348]",
+        "click[和纸手帐胶带定制请联系客服]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "658160253775",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "帮我看一款电视机的主板。",
+      "visible_queries_tried": [
+        "单排线屏的原装主板",
+        "帮我看一款电视机的主板"
+      ],
+      "best_visible_bm25_query": "单排线屏的原装主板",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "单排线屏的原装主板",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[单排线屏的原装主板]",
+        "click[658160253775]",
+        "click[单排线屏72003402yt]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "852073760094",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "想入手一款价格在70元以内的收藏级手串。",
+      "visible_queries_tried": [
+        "6mm和田白玉手串",
+        "天然高油崖柏手串",
+        "陈化玉化的高端老料手串",
+        "想入手一款"
+      ],
+      "best_visible_bm25_query": "陈化玉化的高端老料手串",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "陈化玉化的高端老料手串",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[陈化玉化的高端老料手串]",
+        "click[852073760094]",
+        "click[【收藏级】高油崖柏-和田白玉6mm]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "630267015983",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "预算大概在30元左右，求推荐一款蓝色飞叠杯，要附带教程。",
+      "visible_queries_tried": [
+        "比赛专用标准竞速飞叠杯",
+        "儿童益智飞叠杯",
+        "求 蓝色飞叠杯 要附带教程"
+      ],
+      "best_visible_bm25_query": "比赛专用标准竞速飞叠杯",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "比赛专用标准竞速飞叠杯",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[比赛专用标准竞速飞叠杯]",
+        "click[630267015983]",
+        "click[标准版蓝色+教程]",
+        "click[其他]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "906996393934",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "帮忙安利一款适合各种年龄段狗狗吃的狗粮，价格在10元左右。",
+      "visible_queries_tried": [
+        "大包装优质牛肉味便宜狗粮",
+        "5斤装土狗流浪狗通用型狗粮",
+        "帮忙安利一款适合各种年龄段狗狗吃的狗粮"
+      ],
+      "best_visible_bm25_query": "大包装优质牛肉味便宜狗粮",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "大包装优质牛肉味便宜狗粮",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[大包装优质牛肉味便宜狗粮]",
+        "click[906996393934]",
+        "click[优质牛肉味5斤]",
+        "click[0lb]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "854532886644",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "我需要一款适用于自家种植水果和蔬菜的肥料，要附赠肥料勺的，价格在10元左右。",
+      "visible_queries_tried": [
+        "正品小包装速溶磷酸二铵肥料",
+        "3包1.5kg农用通用型肥料",
+        "我需要一款适用于自家种植水果和蔬菜的肥料 要附赠肥料勺的"
+      ],
+      "best_visible_bm25_query": "正品小包装速溶磷酸二铵肥料",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "正品小包装速溶磷酸二铵肥料",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[正品小包装速溶磷酸二铵肥料]",
+        "click[854532886644]",
+        "click[磷酸二铵1500g（3包）优惠装]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "690910217490",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "帮我搜索一款高定系列的口红小样，预算在50元左右。",
+      "visible_queries_tried": [
+        "0.2g丝绒哑光口红",
+        "帮我搜索一款高定系列的口红小样"
+      ],
+      "best_visible_bm25_query": "帮我搜索一款高定系列的口红小样",
+      "best_visible_bm25_rank": 20,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "帮我搜索一款高定系列的口红小样",
+      "exec_bm25_rank": 20,
+      "oracle_actions": [
+        "search[帮我搜索一款高定系列的口红小样]",
+        "click[690910217490]",
+        "click[n330口红试色卡 0.2g]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "734652869095",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "打算入手一款方瓶NARS粉底液，我的预算在260块左右，有推荐吗？",
+      "visible_queries_tried": [
+        "色号为MONT BLANC的30ml持妆粉底液",
+        "打算入手一款方瓶NARS粉底液 我的 有推荐"
+      ],
+      "best_visible_bm25_query": "打算入手一款方瓶NARS粉底液 我的 有推荐",
+      "best_visible_bm25_rank": 130,
+      "visible_bm25_in_top20": false,
+      "used_fallback_query": true,
+      "exec_bm25_query": "NARS纳斯流光超方瓶持妆粉底液L0.5 L1.5 L0 L1 L2 L3",
+      "exec_bm25_rank": 4,
+      "oracle_actions": [
+        "search[NARS纳斯流光超方瓶持妆粉底液L0.5 L1.5 L0 L1 L2 L3]",
+        "click[734652869095]",
+        "click[l2 mont blanc]",
+        "click[30ml]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "758055076439",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "麻烦查一款0.5ml装的小样遮瑕液，价格在12元上下就行。",
+      "visible_queries_tried": [
+        "防水防蹭持久不脱妆遮瑕液",
+        "遮泪沟斑点的轻薄遮瑕液",
+        "麻烦查一款0 5ml装的小样遮瑕液"
+      ],
+      "best_visible_bm25_query": "防水防蹭持久不脱妆遮瑕液",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "防水防蹭持久不脱妆遮瑕液",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[防水防蹭持久不脱妆遮瑕液]",
+        "click[758055076439]",
+        "click[107 custard【0.5ml】]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "906194657500",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "想被种草一款胜利牌龙牙之刃系列的羽毛球拍套，价格在100元左右。",
+      "visible_queries_tried": [
+        "龙牙天命正品羽毛球拍套",
+        "炫酷霸气龙纹图腾羽毛球拍套",
+        "想被种草一款胜利牌龙牙之刃系列的羽毛球拍套"
+      ],
+      "best_visible_bm25_query": "龙牙天命正品羽毛球拍套",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "龙牙天命正品羽毛球拍套",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[龙牙天命正品羽毛球拍套]",
+        "click[906194657500]",
+        "click[龙牙天命]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "863304332403",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "请给我推荐一款白酒，想买6瓶，预算大概在1000元左右。",
+      "visible_queries_tried": [
+        "泸州出产的52度浓香型白酒",
+        "双瓶送礼品袋的白酒",
+        "单瓶500ml的礼盒装白酒",
+        "请给我 白酒 6瓶"
+      ],
+      "best_visible_bm25_query": "泸州出产的52度浓香型白酒",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "泸州出产的52度浓香型白酒",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[泸州出产的52度浓香型白酒]",
+        "click[863304332403]",
+        "click[双瓶送礼品袋]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "624887274294",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "是否存在养生会所的美容师穿的工作服套装？要黑色款的，价格控制在100元左右。",
+      "visible_queries_tried": [
+        "S码显瘦工作服套装",
+        "春夏透气工作服套装",
+        "是否存在养生会所的美容师穿的工作服套装 要黑色款的"
+      ],
+      "best_visible_bm25_query": "是否存在养生会所的美容师穿的工作服套装 要黑色款的",
+      "best_visible_bm25_rank": 2,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "是否存在养生会所的美容师穿的工作服套装 要黑色款的",
+      "exec_bm25_rank": 2,
+      "oracle_actions": [
+        "search[是否存在养生会所的美容师穿的工作服套装 要黑色款的]",
+        "click[624887274294]",
+        "click[黑色]",
+        "click[s]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "922042702786",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "最近想入手一柄刀，刀身为乳白色，价格在3700元以上。",
+      "visible_queries_tried": [
+        "龙泉市仪仗升旗同款训练防身指挥刀",
+        "60°以上80cm长荣誉收藏未开刃刀",
+        "最近想入手一柄刀 刀身为乳白色"
+      ],
+      "best_visible_bm25_query": "龙泉市仪仗升旗同款训练防身指挥刀",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "龙泉市仪仗升旗同款训练防身指挥刀",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[龙泉市仪仗升旗同款训练防身指挥刀]",
+        "click[922042702786]",
+        "click[60°以上]",
+        "click[乳白色]",
+        "click[80cm]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "709546020638",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "新装修的茶室需要配几个坐垫，总价在120元左右就行。",
+      "visible_queries_tried": [
+        "2cm厚椰棕芯坐垫",
+        "手工藤编日式坐垫",
+        "新装修的茶室需要配几个坐垫 总价在120元 就行"
+      ],
+      "best_visible_bm25_query": "2cm厚椰棕芯坐垫",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "2cm厚椰棕芯坐垫",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[2cm厚椰棕芯坐垫]",
+        "click[709546020638]",
+        "click[2cm厚椰棕芯]",
+        "click[提供尺寸联系客服报价]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "860005766876",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "麻烦帮我找一下平安扣黄金手绳，价格在1500元多点。",
+      "visible_queries_tried": [
+        "0.97g女款足金手绳",
+        "5D硬金经典吉顺福手绳",
+        "麻烦 平安扣黄金手绳"
+      ],
+      "best_visible_bm25_query": "5D硬金经典吉顺福手绳",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "5D硬金经典吉顺福手绳",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[5D硬金经典吉顺福手绳]",
+        "click[860005766876]",
+        "click[手绳]",
+        "click[0.97g]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "912846715617",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "冲一款紫色手提包，预算在十五块左右。",
+      "visible_queries_tried": [
+        "尺寸20CM*35CM的正品带标手提包",
+        "日系简约大容量手提包",
+        "可收纳配饰的挂手腕针织手提包",
+        "高级感伴手礼手提包"
+      ],
+      "best_visible_bm25_query": "日系简约大容量手提包",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "日系简约大容量手提包",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[日系简约大容量手提包]",
+        "click[912846715617]",
+        "click[紫色【带标】现货现发20cm*35cm]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "848586920651",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "想入手一款适合摆摊使用的户外电源，我的预算在12000元左右，能推荐一款吗？",
+      "visible_queries_tried": [
+        "容量为3度电的户外电源",
+        "支持1.5小时快充且具备5年质保的户外电源",
+        "输出电压为220V的大容量户外电源",
+        "适合停电应急的便携式户外电源"
+      ],
+      "best_visible_bm25_query": "支持1.5小时快充且具备5年质保的户外电源",
+      "best_visible_bm25_rank": 2,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "支持1.5小时快充且具备5年质保的户外电源",
+      "exec_bm25_rank": 2,
+      "oracle_actions": [
+        "search[支持1.5小时快充且具备5年质保的户外电源]",
+        "click[848586920651]",
+        "click[e3600lfp【强劲3度电 | 1.5小时快充】+5年质保]",
+        "click[960000mah]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "851017298628",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "乳白色毛线求推荐，价格不要超过60元。",
+      "visible_queries_tried": [
+        "用于编织毛衣外套、围巾和围脖的毛线",
+        "2斤送织毛衣针的粗羊驼绒毛线",
+        "乳白色毛线求推荐"
+      ],
+      "best_visible_bm25_query": "2斤送织毛衣针的粗羊驼绒毛线",
+      "best_visible_bm25_rank": 2,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "2斤送织毛衣针的粗羊驼绒毛线",
+      "exec_bm25_rank": 2,
+      "oracle_actions": [
+        "search[2斤送织毛衣针的粗羊驼绒毛线]",
+        "click[851017298628]",
+        "click[200乳白【满一斤送一斤共发2斤送针】]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "732746080504",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "想要一款适用于工地或厂房的投光灯，预算400元以内。",
+      "visible_queries_tried": [
+        "6000W户外防水投光灯",
+        "220V爆亮工业照明灯",
+        "想要一款适用于工地或厂房的投光灯"
+      ],
+      "best_visible_bm25_query": "220V爆亮工业照明灯",
+      "best_visible_bm25_rank": 6,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "220V爆亮工业照明灯",
+      "exec_bm25_rank": 6,
+      "oracle_actions": [
+        "search[220V爆亮工业照明灯]",
+        "click[732746080504]",
+        "click[工程版 | 亮如白昼 6000w 爆亮防水]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "611490014060",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "搜一款由顺丰配送且商家承担运费的吉他综合效果器，接受价格在1800元出头。",
+      "visible_queries_tried": [
+        "萨克斯小提琴口琴通用的综合效果器",
+        "带话筒和话筒支架的木吉他综合效果器",
+        "搜一款由顺丰配送且商家承担运费的吉他综合效果器 接受"
+      ],
+      "best_visible_bm25_query": "萨克斯小提琴口琴通用的综合效果器",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "萨克斯小提琴口琴通用的综合效果器",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[萨克斯小提琴口琴通用的综合效果器]",
+        "click[611490014060]",
+        "click[a1x four+sm58s话筒（送话筒支架）]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "724529596814",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "想要买法国进口的涂抹式面膜，价格在1100元左右。",
+      "visible_queries_tried": [
+        "芋泥抗糖面膜套装",
+        "14片可以拆卖的面膜",
+        "想要买法国进口的涂抹式面膜"
+      ],
+      "best_visible_bm25_query": "芋泥抗糖面膜套装",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "芋泥抗糖面膜套装",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[芋泥抗糖面膜套装]",
+        "click[724529596814]",
+        "click[14片]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "710123990517",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "有没有适合打游戏的亮机显卡？要求价格在120以内。",
+      "visible_queries_tried": [
+        "有HDMI接口的独立显卡",
+        "不分容量的亮机显卡",
+        "适合打游戏的亮机显卡 要求"
+      ],
+      "best_visible_bm25_query": "适合打游戏的亮机显卡 要求",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "适合打游戏的亮机显卡 要求",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[适合打游戏的亮机显卡 要求]",
+        "click[710123990517]",
+        "click[亮机显卡带hdmi接口 不分容量]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "897475345235",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "我想买一件适合21斤狗狗穿的防脏裤，3XL码，预算40元左右。",
+      "visible_queries_tried": [
+        "户外防尘防脏裤",
+        "边牧或萨摩耶适用防脏裤",
+        "适合胸60背48的长毛大型犬宠物衣服",
+        "我 一件适合21斤狗狗穿的防脏裤 3XL码"
+      ],
+      "best_visible_bm25_query": "户外防尘防脏裤",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "户外防尘防脏裤",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[户外防尘防脏裤]",
+        "click[897475345235]",
+        "click[防脏裤]",
+        "click[3xl胸60背48约12-21斤]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "726988007174",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "想买一个泰国进口的乳胶枕头，价格在160元上下。",
+      "visible_queries_tried": [
+        "男女通用3cm低薄枕",
+        "适合学生使用的天然乳胶枕头",
+        "护颈助眠的枕头",
+        "附赠针织亲肤枕套的枕头"
+      ],
+      "best_visible_bm25_query": "附赠针织亲肤枕套的枕头",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "附赠针织亲肤枕套的枕头",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[附赠针织亲肤枕套的枕头]",
+        "click[726988007174]",
+        "click[3cm低薄枕-送亲肤针织枕套]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "38393296641",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "搜索一款空调压缩机，600元上下的。",
+      "visible_queries_tried": [
+        "可包邮空调压缩机",
+        "搜索一款空调压缩机 600元上下的"
+      ],
+      "best_visible_bm25_query": "可包邮空调压缩机",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "可包邮空调压缩机",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[可包邮空调压缩机]",
+        "click[38393296641]",
+        "click[马六国产品牌]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "680915554537",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "想要一款价格在400元以内的伏特加。",
+      "visible_queries_tried": [
+        "N/A欧洲直邮1L伏特加",
+        "波兰38％香气馥郁伏特加",
+        "口感浓烈的醇香激烈伏特加",
+        "想要一款"
+      ],
+      "best_visible_bm25_query": "波兰38％香气馥郁伏特加",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "波兰38％香气馥郁伏特加",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[波兰38％香气馥郁伏特加]",
+        "click[680915554537]",
+        "click[n | a]",
+        "click[1 liter]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "885994025449",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "帮我选一款多功能的电饭煲，价格在220元左右。",
+      "visible_queries_tried": [
+        "家用智能款电饭煲",
+        "球形釜不粘内胆5L电饭煲",
+        "三年质保4-8人使用电饭煲",
+        "可预约迷你蒸煮电饭煲"
+      ],
+      "best_visible_bm25_query": "家用智能款电饭煲",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "家用智能款电饭煲",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[家用智能款电饭煲]",
+        "click[885994025449]",
+        "click[智能款【球型釜不粘胆】三年质保5.0l大容量【4-8人适用】]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "633183600347",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "搜一款钢材质的豆浆机磨片配件，价格在20元左右。",
+      "visible_queries_tried": [
+        "适配170型磨浆机的单片磨片",
+        "搜一款钢材质的豆浆机磨片配件"
+      ],
+      "best_visible_bm25_query": "适配170型磨浆机的单片磨片",
+      "best_visible_bm25_rank": 3,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "适配170型磨浆机的单片磨片",
+      "exec_bm25_rank": 3,
+      "oracle_actions": [
+        "search[适配170型磨浆机的单片磨片]",
+        "click[633183600347]",
+        "click[（生达牌）170型磨片单片]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    },
+    {
+      "task_id": "933020624030",
+      "loaded": true,
+      "policy_leakage_free": true,
+      "instruction_simple_loaded": "我想整一款适合学生使用的羽毛球包，预算在40元左右。",
+      "visible_queries_tried": [
+        "可定制印花羽毛球包",
+        "大容量便携实用羽毛球包",
+        "我想整一款适合学生使用的羽毛球包"
+      ],
+      "best_visible_bm25_query": "可定制印花羽毛球包",
+      "best_visible_bm25_rank": 1,
+      "visible_bm25_in_top20": true,
+      "used_fallback_query": false,
+      "exec_bm25_query": "可定制印花羽毛球包",
+      "exec_bm25_rank": 1,
+      "oracle_actions": [
+        "search[可定制印花羽毛球包]",
+        "click[933020624030]",
+        "click[定制不退换]",
+        "click[buy now]"
+      ],
+      "option_step_errors": [],
+      "oracle_done": true,
+      "oracle_reward_metrics": {
+        "r_loose": 1.0,
+        "r_strict": 1.0,
+        "r_succ": 1.0,
+        "r_finish": 1.0,
+        "r_category": 1.0,
+        "r_attribute": 1.0,
+        "r_option": 1.0,
+        "r_price": 1.0,
+        "r_alpha": 1.0
+      },
+      "env_solvable": true
+    }
+  ]
+}

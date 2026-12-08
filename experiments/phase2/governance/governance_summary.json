@@ -1,0 +1,181 @@
+{
+  "schema_version": "phase2-task-governance-v1",
+  "seed": 20261208,
+  "catalog_total": 23421,
+  "test_sp_reference_multi_opt_rate": 0.2517,
+  "clean_untouched_rem_train_pool_size": 14932,
+  "never_trained_teacher_failed_pool_size": 533,
+  "role_counts": {
+    "dev_sp_256_candidate_source": 320,
+    "hard_slice_candidate": 100,
+    "milestone_test_1343": 1343,
+    "pilot_30_source": 30,
+    "rem_test_single_116": 116,
+    "reserved_fresh_holdout_source": 411,
+    "train_pool_v2_official_sp": 3223,
+    "train_pool_v2_single_unallocated": 17878
+  },
+  "role_status_counts": {
+    "dev_sp_256_candidate_source:candidate_backup_not_generated": 64,
+    "dev_sp_256_candidate_source:candidate_primary_not_generated": 256,
+    "hard_slice_candidate:candidate_pending_cpu_env_verification": 100,
+    "milestone_test_1343:protected_historical_anchor": 128,
+    "milestone_test_1343:protected_milestone_readonly": 1215,
+    "pilot_30_source:stage0a_pilot_selected": 30,
+    "rem_test_single_116:protected_test_side_readonly": 116,
+    "reserved_fresh_holdout_source:reserved_cluster_sibling_quarantine": 11,
+    "reserved_fresh_holdout_source:reserved_source_not_generated": 400,
+    "train_pool_v2_official_sp:available_train_pool": 3223,
+    "train_pool_v2_single_unallocated:available_unallocated_single": 17878
+  },
+  "pools": {
+    "fresh_holdout_primary": {
+      "count": 400,
+      "multi_opt_count": 101,
+      "multi_opt_rate": 0.2525,
+      "n_goal_opts_dist": {
+        "1": 299,
+        "2": 99,
+        "3": 2
+      },
+      "domain_dist": {
+        "休闲娱乐文教": 50,
+        "家居家装": 64,
+        "家用电器数码": 45,
+        "服饰鞋包饰品": 47,
+        "母婴儿童": 28,
+        "生产材料农用品": 52,
+        "美妆个护健康": 51,
+        "运动户外交通": 31,
+        "食品饮品": 32
+      },
+      "opt_exceeds_budget_count": 77,
+      "single_val_group_count": 98
+    },
+    "fresh_holdout_quarantine_siblings": 11,
+    "pilot_30_source": {
+      "count": 30,
+      "multi_opt_count": 11,
+      "multi_opt_rate": 0.3667,
+      "n_goal_opts_dist": {
+        "1": 19,
+        "2": 9,
+        "3": 2
+      },
+      "domain_dist": {
+        "休闲娱乐文教": 4,
+        "家居家装": 4,
+        "家用电器数码": 3,
+        "服饰鞋包饰品": 3,
+        "母婴儿童": 2,
+        "生产材料农用品": 4,
+        "美妆个护健康": 4,
+        "运动户外交通": 3,
+        "食品饮品": 3
+      },
+      "opt_exceeds_budget_count": 6,
+      "single_val_group_count": 11
+    },
+    "dev_sp_256_primary": {
+      "count": 256,
+      "multi_opt_count": 64,
+      "multi_opt_rate": 0.25,
+      "n_goal_opts_dist": {
+        "1": 192,
+        "2": 61,
+        "3": 3
+      },
+      "domain_dist": {
+        "休闲娱乐文教": 32,
+        "家居家装": 40,
+        "家用电器数码": 29,
+        "服饰鞋包饰品": 30,
+        "母婴儿童": 18,
+        "生产材料农用品": 33,
+        "美妆个护健康": 33,
+        "运动户外交通": 20,
+        "食品饮品": 21
+      },
+      "opt_exceeds_budget_count": 66,
+      "single_val_group_count": 63
+    },
+    "dev_sp_256_backup": {
+      "count": 64,
+      "multi_opt_count": 16,
+      "multi_opt_rate": 0.25,
+      "n_goal_opts_dist": {
+        "1": 48,
+        "2": 15,
+        "3": 1
+      },
+      "domain_dist": {
+        "休闲娱乐文教": 8,
+        "家居家装": 10,
+        "家用电器数码": 7,
+        "服饰鞋包饰品": 8,
+        "母婴儿童": 5,
+        "生产材料农用品": 8,
+        "美妆个护健康": 8,
+        "运动户外交通": 5,
+        "食品饮品": 5
+      },
+      "opt_exceeds_budget_count": 12,
+      "single_val_group_count": 17
+    },
+    "hard_slice_candidate": {
+      "count": 100,
+      "multi_opt_count": 42,
+      "multi_opt_rate": 0.42,
+      "n_goal_opts_dist": {
+        "1": 58,
+        "2": 39,
+        "3": 2,
+        "4": 1
+      },
+      "domain_dist": {
+        "休闲娱乐文教": 13,
+        "家居家装": 16,
+        "家用电器数码": 13,
+        "服饰鞋包饰品": 14,
+        "母婴儿童": 7,
+        "生产材料农用品": 12,
+        "美妆个护健康": 12,
+        "运动户外交通": 6,
+        "食品饮品": 7
+      },
+      "opt_exceeds_budget_count": 32,
+      "single_val_group_count": 32,
+      "excluded_from_533_count": 77,
+      "failure_bucket_dist": {
+        "target_purchased_spec_or_price_fail": 60,
+        "wrong_item_purchased": 40
+      }
+    }
+  },
+  "isolation_report": {
+    "ok": true,
+    "violation_count": 0,
+    "violations": [],
+    "checks": {
+      "unique_task_ids": {
+        "passed": true,
+        "total_records": 23421,
+        "duplicate_count": 0
+      },
+      "pairwise_task_id_disjoint": {
+        "passed": true,
+        "overlaps": {}
+      },
+      "title_cluster_isolation": {
+        "passed": true,
+        "checked_pairs": 16,
+        "overlaps": {}
+      },
+      "exposure_hygiene": {
+        "passed": true,
+        "error_count": 0,
+        "sample_errors": []
+      }
+    }
+  }
+}

@@ -25,7 +25,7 @@ import sqlite3
 from typing import Any, Mapping, Sequence
 
 
-GOVERNANCE_SCHEMA_VERSION = "phase2-task-governance-v1"
+GOVERNANCE_SCHEMA_VERSION = "phase2-task-governance-v2"
 
 # Disjoint evaluation/holdout/pilot roles that must never overlap with each other or training.
 EVAL_PROTECTED_ROLES = (
@@ -33,6 +33,7 @@ EVAL_PROTECTED_ROLES = (
     "rem_test_single_116",
     "reserved_fresh_holdout_source",
     "pilot_30_source",
+    "dev_sp_256_v1",
     "dev_sp_256_candidate_source",
     "hard_slice_candidate",
 )
@@ -48,6 +49,7 @@ ALL_GOVERNANCE_ROLES = (*EVAL_PROTECTED_ROLES, *TRAIN_ROLES)
 STRICT_UNTOUCHED_ROLES = (
     "reserved_fresh_holdout_source",
     "pilot_30_source",
+    "dev_sp_256_v1",
     "dev_sp_256_candidate_source",
 )
 
@@ -87,21 +89,117 @@ def parse_action_upstream(action: str) -> tuple[str, str | None]:
     return match.group(1), match.group(2)
 
 
-def parse_budget_from_instruction(text: str) -> float | None:
-    patterns = (
-        r"(?:不超过|以内|以下|最多|预算[^\d]{0,4}|大概|约)?\s*([0-9]+(?:\.[0-9]+)?)\s*(?:元|块钱|块)",
-        r"预算\s*([0-9]+(?:\.[0-9]+)?)",
-    )
+_CN_DIGIT = {"零": 0, "〇": 0, "一": 1, "二": 2, "两": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9}
+_CN_UNIT = {"十": 10, "百": 100, "千": 1000, "万": 10000}
+
+
+def parse_chinese_number(text: str) -> float | None:
+    """Parse simple Chinese numerals (e.g. 二十, 三百, 一万, 两千五百, 三百五十) into float."""
+    s = str(text or "").strip()
+    if not s:
+        return None
+    if re.fullmatch(r"[0-9]+(?:\.[0-9]+)?", s):
+        return float(s)
+    total = 0
+    section = 0
+    num = 0
+    has_any = False
+    for ch in s:
+        if ch in _CN_DIGIT:
+            num = _CN_DIGIT[ch]
+            has_any = True
+        elif ch in _CN_UNIT:
+            unit = _CN_UNIT[ch]
+            has_any = True
+            if unit == 10000:
+                section = (section + (num if num else (1 if section == 0 else 0))) * unit
+                total += section
+                section = 0
+                num = 0
+            else:
+                if num == 0 and unit == 10 and section == 0 and total == 0:
+                    num = 1
+                section += num * unit
+                num = 0
+        else:
+            return None
+    if not has_any:
+        return None
+    if num > 0 and section == 0 and total >= 10000:
+        total += num * 1000
+    elif num > 0 and section >= 100 and section % 100 == 0 and len(s) >= 2 and s[-2] in ("百", "千"):
+        mul = 10 if s[-2] == "百" else 100
+        total += section + num * mul
+    else:
+        total += section + num
+    return float(total) if total > 0 else None
+
+
+def parse_budget_detailed(text: str) -> dict[str, Any]:
+    """V2 budget parser returning parsed value AND explicit status (never silently conflating null with pass)."""
+    s = str(text or "")
     values: list[float] = []
-    for pat in patterns:
-        for match in re.finditer(pat, text or ""):
+
+    arabic_pats = (
+        r"(?:不超过|以内|以下|最多|预算[^\d]{0,5}|价格[^\d]{0,5}|价位[^\d]{0,5}|大概|大约|约|控制在|接受在|在)?\s*([0-9]+(?:\.[0-9]+)?)\s*(?:多|几|余|来)?\s*(?:元|块钱|块|rmb|RMB)",
+        r"(?:预算|价格|价位|预估价格|价格接受在|价格控制在|价格在|大概|大约)\s*(?:在|为|不超过|控制在|大概|大约|约|只有|也就)?\s*([0-9]+(?:\.[0-9]+)?)\s*(?:多|几|余|来)?(?:\s*(?:左右|以内|以下|元|块|的预算|出头|上下|之内|内))?",
+        r"([0-9]+(?:\.[0-9]+)?)\s*(?:多|几|余)?\s*(?:的预算|预算内|预算左右)",
+    )
+    for pat in arabic_pats:
+        for match in re.finditer(pat, s):
             try:
                 val = float(match.group(1))
             except ValueError:
                 continue
+            span = match.group(0)
+            if 1990 <= val <= 2035 and not any(u in span for u in ("元", "块", "预算", "价格", "价位")):
+                continue
             if val > 1.0:
                 values.append(val)
-    return max(values) if values else None
+
+    cn_num_re = r"[一二两三四五六七八九十百千万零〇]+"
+    cn_pats = (
+        rf"({cn_num_re})\s*(?:多|几|余|来)?\s*(?:元|块钱|块)",
+        rf"(?:预算|价格|价位|不超过|控制在|大概|大约)\s*(?:在|为|不超过)?\s*({cn_num_re})\s*(?:多|几|余|来)?(?:\s*(?:左右|以内|以下|之内|内|出头|预算))?",
+        rf"({cn_num_re})\s*(?:预算内|的预算|块预算|块钱出头)",
+        rf"({cn_num_re})\s*(?:多|几|余|来)?\s*(?:左右|上下|以内|以下|之内|出头)",
+    )
+    for pat in cn_pats:
+        for match in re.finditer(pat, s):
+            val = parse_chinese_number(match.group(1))
+            if val is not None and val > 1.0:
+                values.append(val)
+
+    has_price_cue = bool(re.search(r"(预算|价格|价位|元|块钱|块|左右|以内|以下|不超过|百|千|万|出头|花销|花费|价钱)", s))
+    if values:
+        return {"value": max(values), "status": "parsed", "has_price_cue": has_price_cue}
+    return {
+        "value": None,
+        "status": "unparsed_with_price_cue" if has_price_cue else "no_budget_mentioned",
+        "has_price_cue": has_price_cue,
+    }
+
+
+def parse_budget_from_instruction(text: str) -> float | None:
+    return parse_budget_detailed(text)["value"]
+
+
+def is_single_valid_option(opt: str, cust_options: Mapping[str, Any] | None) -> bool:
+    """Return True if `opt` belongs to a customization option group with only 1 valid clickable value."""
+    opt_norm = str(opt).strip().lower()
+    for vals in (cust_options or {}).values():
+        if not isinstance(vals, list):
+            continue
+        real_vals = [
+            str(v.get("value", "")).strip().lower()
+            for v in vals
+            if isinstance(v, Mapping)
+            and "勿拍" not in str(v.get("value", ""))
+            and "测试" not in str(v.get("value", ""))
+        ]
+        if len(real_vals) == 1 and (opt_norm in real_vals[0] or real_vals[0] in opt_norm):
+            return True
+    return False
 
 
 def extract_core_tokens(opt_str: str) -> list[str]:
@@ -157,7 +255,12 @@ def classify_goal_option_cue(
     behavior = persona_clean.get("行为特征")
     kw_list = behavior.get("最近14天搜索关键词", []) if isinstance(behavior, Mapping) else []
     kw_text = json.dumps(kw_list, ensure_ascii=False).lower()
-    attr_pref = persona_clean.get("商品属性偏好")
+    interest = persona_clean.get("兴趣偏好")
+    attr_pref = (
+        interest.get("商品属性偏好")
+        if isinstance(interest, Mapping) and isinstance(interest.get("商品属性偏好"), Mapping)
+        else persona_clean.get("商品属性偏好")
+    )
     size_pref_val = attr_pref.get("尺码偏好", {}) if isinstance(attr_pref, Mapping) else {}
     size_pref = json.dumps(size_pref_val, ensure_ascii=False).lower()
     rest_persona = json.dumps(persona_clean, ensure_ascii=False).lower()
@@ -914,24 +1017,34 @@ def verify_governance_isolation(
                 violations.append(f"task_id overlap between {r1} and {r2}: {ov}")
     checks["pairwise_task_id_disjoint"] = {"passed": not id_overlaps, "overlaps": id_overlaps}
 
-    # 3. Title-cluster isolation for all newly reserved Rem-TRAIN-single evaluation/holdout roles.
+    # 3. Title-cluster isolation for all newly reserved/frozen Rem-TRAIN-single evaluation/holdout roles.
     cluster_pairs_to_enforce = [
         ("reserved_fresh_holdout_source", "milestone_test_1343"),
         ("reserved_fresh_holdout_source", "rem_test_single_116"),
         ("reserved_fresh_holdout_source", "pilot_30_source"),
+        ("reserved_fresh_holdout_source", "dev_sp_256_v1"),
         ("reserved_fresh_holdout_source", "dev_sp_256_candidate_source"),
         ("reserved_fresh_holdout_source", "hard_slice_candidate"),
         ("reserved_fresh_holdout_source", "train_pool_v2_official_sp"),
         ("reserved_fresh_holdout_source", "train_pool_v2_single_unallocated"),
         ("pilot_30_source", "milestone_test_1343"),
         ("pilot_30_source", "rem_test_single_116"),
+        ("pilot_30_source", "dev_sp_256_v1"),
         ("pilot_30_source", "dev_sp_256_candidate_source"),
         ("pilot_30_source", "hard_slice_candidate"),
         ("pilot_30_source", "train_pool_v2_official_sp"),
+        ("pilot_30_source", "train_pool_v2_single_unallocated"),
+        ("dev_sp_256_v1", "milestone_test_1343"),
+        ("dev_sp_256_v1", "rem_test_single_116"),
+        ("dev_sp_256_v1", "dev_sp_256_candidate_source"),
+        ("dev_sp_256_v1", "hard_slice_candidate"),
+        ("dev_sp_256_v1", "train_pool_v2_official_sp"),
+        ("dev_sp_256_v1", "train_pool_v2_single_unallocated"),
         ("dev_sp_256_candidate_source", "milestone_test_1343"),
         ("dev_sp_256_candidate_source", "rem_test_single_116"),
         ("dev_sp_256_candidate_source", "hard_slice_candidate"),
         ("dev_sp_256_candidate_source", "train_pool_v2_official_sp"),
+        ("dev_sp_256_candidate_source", "train_pool_v2_single_unallocated"),
     ]
     cluster_overlaps: dict[str, int] = {}
     for r1, r2 in cluster_pairs_to_enforce:
@@ -985,7 +1098,7 @@ def verify_governance_isolation(
                     derived_errors.append(f"protected_source_consumed:{src_id}:reg={reg_role}:derived={d_role}")
             if d_role == "pilot_30" and reg_role != "pilot_30_source":
                 derived_errors.append(f"pilot_role_mismatch:{src_id}:reg={reg_role}")
-            if d_role == "dev_sp_256" and reg_role not in ("dev_sp_256_candidate_source", "pilot_30_source"):
+            if d_role == "dev_sp_256" and reg_role not in ("dev_sp_256_v1", "dev_sp_256_candidate_source", "pilot_30_source"):
                 derived_errors.append(f"dev_role_mismatch:{src_id}:reg={reg_role}")
         for src_id, droles in source_roles_seen.items():
             if len(droles) > 1:

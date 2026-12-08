@@ -1,0 +1,79 @@
+{
+  "dataset_version": "dev_sp_256_v1",
+  "schema_version": "phase2-sp-synthesis-v2",
+  "total_final_tasks": 256,
+  "auto_gate_passed": 256,
+  "source_funnel": {
+    "initial_primary_pool": 256,
+    "initial_backup_pool": 64,
+    "prescreen_source_rejections": 11,
+    "generation_stage_source_rejections": 13,
+    "r1_review_source_rejections": 12,
+    "r2_review_source_rejections": 2,
+    "total_source_replacements_used": 38,
+    "unused_backup_reserve_remaining": 26,
+    "r2_targeted_generation_reworks": 22
+  },
+  "round1_dual_review": {
+    "fidelity_verdict_dist": {
+      "pass": 231,
+      "fail": 14,
+      "minor_issue": 11
+    },
+    "blind_status_dist": {
+      "pass": 240,
+      "missed_option": 10,
+      "flagged_ambiguous": 6
+    },
+    "dual_approved_count": 226,
+    "needs_action_count": 30
+  },
+  "final_dual_review": {
+    "fidelity_verdict_dist": {
+      "pass": 253,
+      "minor_issue": 3
+    },
+    "blind_passed_count": 256,
+    "dual_approved_count": 256
+  },
+  "all_rejected_source_task_ids": [
+    "596746924329",
+    "684945030281",
+    "790703519610",
+    "811877731806",
+    "754064090751",
+    "860676935163",
+    "544536518628",
+    "939874434883",
+    "806671360225",
+    "731944404277",
+    "761058577236",
+    "528921025704",
+    "779884137025",
+    "838952029753",
+    "904142866017",
+    "916495456138",
+    "847153832267",
+    "894054508244",
+    "665324527417",
+    "832083834182",
+    "795543551922",
+    "842946954345",
+    "921057127324",
+    "794032737805",
+    "756118397216",
+    "920559091783",
+    "631891476129",
+    "875749751072",
+    "943147282268",
+    "905404028375",
+    "937985534420",
+    "734053293005",
+    "912638558669",
+    "937096464165",
+    "939045806017",
+    "610672660166",
+    "679271988563",
+    "737387087754"
+  ]
+}

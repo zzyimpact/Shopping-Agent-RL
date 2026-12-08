@@ -146,24 +146,45 @@ def verify_single_task(
         messages = build_initial_messages(ctx, reset_obs)
         assert_no_evaluator_leakage(messages)
 
-        # 1. Measure realistic BM25 recall using ONLY policy-visible queries.
-        visible_queries = _extract_user_visible_queries(inst_simple, clean_persona)
-        best_visible_query = None
-        best_visible_rank = None
-        for q in visible_queries:
+        # 1. Measure realistic BM25 recall using ONLY policy-visible queries (exact SimServer list-tokenization).
+        # Explicitly separate blind fixed-query strategies from oracle best-of-visible-queries upper bound.
+        def _rank_for_query(q_str: str) -> int | None:
+            q_tokens = q_str.strip().split()
+            if not q_tokens:
+                return None
             top_products = engine_module.get_top_n_product_from_keywords(
-                q,
+                q_tokens,
                 server.search_engine,
                 server.all_products,
                 server.product_item_dict,
                 server.product_prices,
             )
             ranks = [i + 1 for i, p in enumerate(top_products) if str(p.get("asin")) == task_id]
-            if ranks:
-                r = ranks[0]
-                if best_visible_rank is None or r < best_visible_rank:
-                    best_visible_rank = r
-                    best_visible_query = q
+            return ranks[0] if ranks else None
+
+        visible_queries = _extract_user_visible_queries(inst_simple, clean_persona)
+        beh = clean_persona.get("行为特征") if isinstance(clean_persona, Mapping) else {}
+        kws = [str(k).strip() for k in (beh.get("最近14天搜索关键词") or []) if str(k).strip()] if isinstance(beh, Mapping) else []
+        s_inst_q = re.sub(
+            r"(帮我找一下|帮我找一款|帮我找|想买一款|想买个|想买|请帮我找|麻烦帮我推荐|推荐一款|求安利一款|求一款|有没有|预算[^\s，。！？,]+|价格[^\s，。！？,]+|左右|以内|以下|以上|吗|呢|吧)",
+            " ",
+            str(inst_simple or ""),
+        )
+        s_inst_q = " ".join(re.sub(r"[，。！？、,.!?；;：:（）()【】\[\]\"'“”]", " ", s_inst_q).split())
+        kw0_q = kws[0] if kws else ""
+        comb_q = f"{s_inst_q} {kw0_q}".strip()
+
+        blind_inst_rank = _rank_for_query(s_inst_q) if s_inst_q else None
+        blind_kw0_rank = _rank_for_query(kw0_q) if kw0_q else None
+        blind_comb_rank = _rank_for_query(comb_q) if comb_q else None
+
+        best_visible_query = None
+        best_visible_rank = None
+        for q in visible_queries:
+            r = blind_kw0_rank if q == kw0_q else (blind_inst_rank if q == s_inst_q else _rank_for_query(q))
+            if r is not None and (best_visible_rank is None or r < best_visible_rank):
+                best_visible_rank = r
+                best_visible_query = q
 
         # 2. Choose execution search query (visible query if in Top-150; else title fallback for oracle path).
         used_fallback_query = False
@@ -171,17 +192,10 @@ def verify_single_task(
         exec_rank = best_visible_rank
         if exec_query is None or (exec_rank is not None and exec_rank > 100):
             fb_q = _extract_title_fallback_query(str(product.get("Title") or product.get("title") or ""))
-            top_fb = engine_module.get_top_n_product_from_keywords(
-                fb_q,
-                server.search_engine,
-                server.all_products,
-                server.product_item_dict,
-                server.product_prices,
-            )
-            fb_ranks = [i + 1 for i, p in enumerate(top_fb) if str(p.get("asin")) == task_id]
-            if fb_ranks and (exec_rank is None or fb_ranks[0] < exec_rank):
+            fb_rank = _rank_for_query(fb_q)
+            if fb_rank is not None and (exec_rank is None or fb_rank < exec_rank):
                 exec_query = fb_q
-                exec_rank = fb_ranks[0]
+                exec_rank = fb_rank
                 used_fallback_query = True
 
         if exec_query is None:
@@ -269,6 +283,9 @@ def verify_single_task(
             "policy_leakage_free": True,
             "instruction_simple_loaded": inst_simple,
             "visible_queries_tried": visible_queries,
+            "blind_inst_simple_bm25_rank": blind_inst_rank,
+            "blind_kw0_bm25_rank": blind_kw0_rank,
+            "blind_inst_plus_kw0_bm25_rank": blind_comb_rank,
             "best_visible_bm25_query": best_visible_query,
             "best_visible_bm25_rank": best_visible_rank,
             "visible_bm25_in_top20": best_visible_rank is not None and best_visible_rank <= 20,
@@ -390,6 +407,13 @@ def main(argv: list[str] | None = None) -> int:
         "loaded_count": sum(1 for r in results if r.get("loaded")),
         "env_solvable_count": sum(1 for r in results if r.get("env_solvable")),
         "visible_bm25_top20_count": sum(1 for r in results if r.get("visible_bm25_in_top20")),
+        "visible_bm25_top1_count": sum(1 for r in results if r.get("best_visible_bm25_rank") == 1),
+        "blind_inst_simple_top1_count": sum(1 for r in results if r.get("blind_inst_simple_bm25_rank") == 1),
+        "blind_inst_simple_top20_count": sum(1 for r in results if r.get("blind_inst_simple_bm25_rank") is not None and r["blind_inst_simple_bm25_rank"] <= 20),
+        "blind_kw0_top1_count": sum(1 for r in results if r.get("blind_kw0_bm25_rank") == 1),
+        "blind_kw0_top20_count": sum(1 for r in results if r.get("blind_kw0_bm25_rank") is not None and r["blind_kw0_bm25_rank"] <= 20),
+        "blind_comb_top1_count": sum(1 for r in results if r.get("blind_inst_plus_kw0_bm25_rank") == 1),
+        "blind_comb_top20_count": sum(1 for r in results if r.get("blind_inst_plus_kw0_bm25_rank") is not None and r["blind_inst_plus_kw0_bm25_rank"] <= 20),
         "visible_bm25_recalled_count": sum(1 for r in results if r.get("best_visible_bm25_rank") is not None),
         "used_fallback_query_count": sum(1 for r in results if r.get("used_fallback_query")),
         "failed_task_ids": [r["task_id"] for r in results if not r.get("env_solvable")],

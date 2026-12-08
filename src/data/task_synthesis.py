@@ -25,6 +25,8 @@ from data.task_governance import (
     classify_goal_option_cue,
     extract_core_tokens,
     extract_goal_options,
+    is_single_valid_option,
+    parse_budget_detailed,
     parse_budget_from_instruction,
 )
 from rollout.prompt import (
@@ -39,6 +41,7 @@ from rollout.protocol import build_reset_policy_observation
 
 
 SYNTHESIS_SCHEMA_VERSION = "phase2-sp-synthesis-v1"
+SYNTHESIS_SCHEMA_VERSION_V2 = "phase2-sp-synthesis-v2"
 
 REQUIRED_PERSONA_TOP_KEYS = (
     "注册时间",
@@ -334,6 +337,105 @@ def _check_attribute_cue(attr: str, inst_simple: str, persona_text: str) -> str:
     return "paraphrased_or_missing"
 
 
+def build_generation_input(source_item: Mapping[str, Any], *, seq_id: str = "") -> dict[str, Any]:
+    """Build Spec V2 generator input strictly excluding `asin`, `title`, and `shop_name`."""
+    ins = (source_item.get("instructions") or [{}])[0]
+    goal_opts = extract_goal_options(ins)
+    cust = source_item.get("customization_options") or {}
+    single_valid_opts = [opt for opt in goal_opts if is_single_valid_option(opt, cust)]
+    group_overview: dict[str, dict[str, Any]] = {}
+    for gname, vals in cust.items():
+        if not isinstance(vals, list):
+            continue
+        real_vals = [
+            str(v.get("value", "")).strip()
+            for v in vals
+            if isinstance(v, Mapping)
+            and "勿拍" not in str(v.get("value", ""))
+            and "测试" not in str(v.get("value", ""))
+        ]
+        group_overview[str(gname)] = {
+            "n_valid_options": len(real_vals),
+            "is_single_valid_group": len(real_vals) == 1,
+            "sample_options": real_vals[:8],
+        }
+    return {
+        "seq_id": seq_id,
+        "domain_zh": str(source_item.get("domain_zh") or ""),
+        "category": str(source_item.get("category") or ""),
+        "pricing": source_item.get("pricing") or [],
+        "original_instruction": str(ins.get("instruction") or ""),
+        "goal_attributes": [str(a).strip() for a in (ins.get("attributes") or []) if str(a).strip()],
+        "goal_options": goal_opts,
+        "single_valid_options": single_valid_opts,
+        "option_groups_overview": group_overview,
+    }
+
+
+def build_blind_review_input(
+    source_item: Mapping[str, Any],
+    *,
+    instruction_simple: str,
+    persona: Mapping[str, Any],
+    seq_id: str = "",
+) -> dict[str, Any]:
+    """Build genuinely blind solvability review input (NO original_instruction, NO goal_options, NO title/asin)."""
+    task_id = str(source_item["asin"])
+    rng = random.Random(int(hashlib.sha256(f"blind-review:{task_id}".encode("utf-8")).hexdigest()[:12], 16))
+    cust = source_item.get("customization_options") or {}
+    unlabeled_groups: dict[str, list[str]] = {}
+    ins = (source_item.get("instructions") or [{}])[0]
+    gt_opts_norm = {str(o).strip().lower() for o in extract_goal_options(ins)}
+    for gname, vals in cust.items():
+        if not isinstance(vals, list):
+            continue
+        opts = [
+            str(v.get("value", "")).strip()
+            for v in vals
+            if isinstance(v, Mapping) and v.get("value") is not None
+        ]
+        if len(opts) > 30:
+            must_keep = [o for o in opts if o.lower() in gt_opts_norm]
+            others = [o for o in opts if o.lower() not in gt_opts_norm]
+            rng.shuffle(others)
+            opts = must_keep + others[: max(0, 30 - len(must_keep))]
+        rng.shuffle(opts)
+        unlabeled_groups[str(gname)] = opts
+    return {
+        "seq_id": seq_id,
+        "domain_zh": str(source_item.get("domain_zh") or ""),
+        "category": str(source_item.get("category") or ""),
+        "instruction_simple": str(instruction_simple).strip(),
+        "user_persona": sanitize_persona(persona),
+        "unlabeled_option_groups": unlabeled_groups,
+    }
+
+
+def _check_budget_consistency(full_inst: str, simple_inst: str) -> dict[str, Any]:
+    b_orig = parse_budget_detailed(full_inst)
+    b_simp = parse_budget_detailed(simple_inst)
+    vo, vs = b_orig["value"], b_simp["value"]
+    if vo is None and b_orig["status"] == "no_budget_mentioned":
+        status = "no_budget_in_orig"
+    elif vo is None and vs is None:
+        status = "unparsed_both"
+    elif vo is None:
+        status = "unparsed_orig"
+    elif vs is None:
+        status = "unparsed_simple"
+    elif abs(vo - vs) / max(1.0, vo) > 0.25:
+        status = "mismatch"
+    else:
+        status = "verified_consistent"
+    return {
+        "status": status,
+        "orig_budget": vo,
+        "simple_budget": vs,
+        "orig_parse_status": b_orig["status"],
+        "simple_parse_status": b_simp["status"],
+    }
+
+
 def validate_synthesized_task(
     source_item: Mapping[str, Any],
     *,
@@ -341,8 +443,11 @@ def validate_synthesized_task(
     persona: Mapping[str, Any],
     allowed_source_ids: set[str] | None = None,
     forbidden_source_ids: set[str] | None = None,
+    spec_version: str = "v1",
 ) -> dict[str, Any]:
     """Run automated multi-gate validation on a converted `single -> single_persona` task."""
+    is_v2 = spec_version == "v2"
+    schema_ver = SYNTHESIS_SCHEMA_VERSION_V2 if is_v2 else SYNTHESIS_SCHEMA_VERSION
     errors: list[str] = []
     warnings: list[str] = []
 
@@ -353,6 +458,7 @@ def validate_synthesized_task(
     goal_opts = extract_goal_options(ins)
     goal_attrs = [str(a).strip() for a in (ins.get("attributes") or []) if str(a).strip()]
     cust = source_item.get("customization_options") or {}
+    title = str(source_item.get("title") or "")
 
     # Gate 1: Ground-truth preservation & 9-block persona schema
     assembled = build_synthesized_catalog_item(
@@ -398,7 +504,7 @@ def validate_synthesized_task(
         warnings.append(f"shop_brand_stem_appeared_in_policy:{shop_core}")
 
     verbatim_copy = _longest_unjustified_title_copy(
-        str(source_item.get("title") or ""),
+        title,
         combined_visible,
         full_inst,
         goal_opts,
@@ -407,22 +513,53 @@ def validate_synthesized_task(
     if verbatim_copy:
         errors.append(f"verbatim_title_copy:{verbatim_copy}")
 
-    # Gate 2b: Search-keyword naturalness & anti-overhinting (added after Pilot Round-1 semantic review)
+    # Gate 2b: Search-keyword naturalness & anti-overhinting + V2 anti-injection checks
     recent_kws = []
     if isinstance(persona.get("行为特征"), Mapping):
         recent_kws = [str(k).strip() for k in (persona["行为特征"].get("最近14天搜索关键词") or []) if str(k).strip()]
-    long_kws = [kw for kw in recent_kws if len(kw) > 14]
+    kw_hard_cap = 20 if is_v2 else 14
+    long_kws = [kw for kw in recent_kws if len(kw) > kw_hard_cap]
     if long_kws:
         errors.append(f"search_keyword_too_long_overhint:{long_kws}")
+    elif is_v2:
+        soft_long_kws = [kw for kw in recent_kws if len(kw) > 16]
+        if soft_long_kws:
+            warnings.append(f"search_keyword_gt16_soft_check:{soft_long_kws}")
+
     sku_copied_kws = []
+    full_inst_compact = re.sub(r"[\s【】\[\]()（）]", "", full_inst).lower()
     for kw in recent_kws:
         kw_compact = re.sub(r"\s+", "", kw).lower()
         for opt in goal_opts:
             opt_compact = re.sub(r"[\s【】\[\]()（）]", "", str(opt)).lower()
             if len(opt_compact) >= 9 and opt_compact in kw_compact:
-                sku_copied_kws.append(f"{kw}<-{opt}")
+                if not is_v2 or opt_compact not in full_inst_compact:
+                    sku_copied_kws.append(f"{kw}<-{opt}")
     if sku_copied_kws:
         errors.append(f"search_keyword_copies_sku_verbatim:{sku_copied_kws}")
+
+    if is_v2:
+        # Warn if a high-preference brand appears in title/shop but was NOT mentioned in original_instruction
+        interest = persona.get("兴趣偏好") if isinstance(persona.get("兴趣偏好"), Mapping) else {}
+        brands = interest.get("品牌偏好") if isinstance(interest.get("品牌偏好"), list) else []
+        injected_brands = []
+        for b in brands:
+            if isinstance(b, Mapping) and str(b.get("偏好程度") or "").strip() == "高":
+                bname = str(b.get("品牌名称") or "").strip()
+                if bname and bname.lower() not in full_inst.lower() and (bname.lower() in title.lower() or bname.lower() in shop_name.lower()):
+                    injected_brands.append(bname)
+        if injected_brands:
+            errors.append(f"unmentioned_target_brand_injected_as_high_pref:{injected_brands}")
+
+        # Warn if one-off purchase quantity/count tokens are stuffed into long-term 用户标签
+        tags = persona.get("用户标签") if isinstance(persona.get("用户标签"), list) else []
+        qty_tag_pat = re.compile(r"(?:[0-9]+(?:\.[0-9]+)?\s*(?:片|袋|瓶|罐|盒|包|支|颗|个|条|件|双|套|g|kg|ml|l|斤|公斤)|本次|这次|先买一|单瓶试用)")
+        qty_in_tags = [str(t) for t in tags if qty_tag_pat.search(str(t))]
+        if qty_in_tags:
+            warnings.append(f"oneoff_quantity_in_user_tags:{qty_in_tags}")
+        long_tags = [str(t) for t in tags if len(str(t).strip()) > 12]
+        if long_tags:
+            warnings.append(f"verbose_user_tags_gt12:{long_tags}")
 
     # Gate 3: Non-degenerate split check
     if len(simple_inst) < 8:
@@ -432,17 +569,26 @@ def validate_synthesized_task(
     ratio = len(simple_inst) / max(1, len(full_inst))
     if ratio > 0.85:
         errors.append(f"compression_ratio_too_high:{ratio:.3f}")
-    elif ratio > 0.72 or ratio < 0.18:
+    elif ratio > 0.75 or ratio < 0.18:
         warnings.append(f"compression_ratio_outside_typical:{ratio:.3f}")
 
     # Gate 4: Cue recoverability for options & attributes + Persona necessity
     option_cues = [
-        {"option": opt, "cue": classify_goal_option_cue(opt, simple_inst, persona, cust)}
+        {
+            "option": opt,
+            "cue": classify_goal_option_cue(opt, simple_inst, persona, cust),
+            "is_single_valid_group": is_single_valid_option(opt, cust),
+        }
         for opt in goal_opts
     ]
     underspecified_opts = [c["option"] for c in option_cues if c["cue"] == "truly_underspecified"]
     if underspecified_opts:
-        errors.append(f"underspecified_goal_options:{underspecified_opts}")
+        if is_v2:
+            # In V2, lexical mismatch on paraphrased Chinese options is flagged as a high-priority warning
+            # for Fidelity + Blind Solvability Review, rather than forcing literal SKU copy!
+            warnings.append(f"lexical_cue_unmatched_check_blind_review:{underspecified_opts}")
+        else:
+            errors.append(f"underspecified_goal_options:{underspecified_opts}")
 
     attr_cues = [
         {"attribute": attr, "cue": _check_attribute_cue(attr, simple_inst, persona_json_text)}
@@ -457,11 +603,17 @@ def validate_synthesized_task(
     if paraphrased_attrs:
         warnings.append(f"attributes_paraphrased_check_semantically:{paraphrased_attrs}")
 
-    # Budget consistency check
-    orig_budget = parse_budget_from_instruction(full_inst)
-    simple_budget = parse_budget_from_instruction(simple_inst)
-    if orig_budget is not None and simple_budget is not None and abs(orig_budget - simple_budget) / max(1.0, orig_budget) > 0.25:
+    # Budget consistency check (V2 explicit status enum — never silently pass unparsed!)
+    budget_check = _check_budget_consistency(full_inst, simple_inst)
+    orig_budget = budget_check["orig_budget"]
+    simple_budget = budget_check["simple_budget"]
+    if budget_check["status"] == "mismatch":
         errors.append(f"budget_mismatch:orig={orig_budget}:simple={simple_budget}")
+    elif is_v2 and budget_check["status"] in ("unparsed_simple", "unparsed_orig", "unparsed_both"):
+        if budget_check["status"] == "unparsed_simple":
+            errors.append(f"budget_dropped_in_simple:orig={orig_budget}")
+        else:
+            warnings.append(f"budget_check_{budget_check['status']}")
 
     # Gate 5: Governance isolation check
     if allowed_source_ids is not None and task_id not in allowed_source_ids:
@@ -471,7 +623,7 @@ def validate_synthesized_task(
 
     return {
         "task_id": task_id,
-        "schema_version": SYNTHESIS_SCHEMA_VERSION,
+        "schema_version": schema_ver,
         "passed": len(errors) == 0,
         "errors": errors,
         "warnings": warnings,
@@ -488,4 +640,5 @@ def validate_synthesized_task(
         "attribute_cues": attr_cues,
         "orig_budget": orig_budget,
         "simple_budget": simple_budget,
+        "budget_check_status": budget_check["status"],
     }

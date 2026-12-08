@@ -1,0 +1,120 @@
+{
+  "total_primary": 256,
+  "total_backup": 64,
+  "prescreen_rejected_count": 11,
+  "standby_backups_remaining": 53,
+  "selected_count": 256,
+  "selected_domain_dist": {
+    "休闲娱乐文教": 32,
+    "家居家装": 40,
+    "家用电器数码": 29,
+    "服饰鞋包饰品": 30,
+    "母婴儿童": 18,
+    "生产材料农用品": 33,
+    "美妆个护健康": 33,
+    "运动户外交通": 20,
+    "食品饮品": 21
+  },
+  "selected_multi_opt_count": 64,
+  "replacements": [
+    {
+      "rejected_task_id": "596746924329",
+      "rejected_domain_zh": "家用电器数码",
+      "rejected_n_goal_opts": 2,
+      "reason": "upstream_underspecified_option:goal='套餐二' unmentioned among ['套餐一','套餐二','套餐三']",
+      "replacement_task_id": "694534577521",
+      "replacement_domain_zh": "家用电器数码",
+      "replacement_n_goal_opts": 2
+    },
+    {
+      "rejected_task_id": "684945030281",
+      "rejected_domain_zh": "运动户外交通",
+      "rejected_n_goal_opts": 1,
+      "reason": "upstream_mojibake_and_underspecified:contains '??' and unmentioned model 'QXA600'",
+      "replacement_task_id": "579165017066",
+      "replacement_domain_zh": "运动户外交通",
+      "replacement_n_goal_opts": 1
+    },
+    {
+      "rejected_task_id": "790703519610",
+      "rejected_domain_zh": "家用电器数码",
+      "rejected_n_goal_opts": 2,
+      "reason": "upstream_ambiguous_option:orig='要A款' ambiguous between 'A款短脚' and 'A款长脚'",
+      "replacement_task_id": "818693165879",
+      "replacement_domain_zh": "家用电器数码",
+      "replacement_n_goal_opts": 2
+    },
+    {
+      "rejected_task_id": "811877731806",
+      "rejected_domain_zh": "家居家装",
+      "rejected_n_goal_opts": 2,
+      "reason": "upstream_underspecified_option:goal='1（74016）' unmentioned among 20+ numeric image codes",
+      "replacement_task_id": "708400191997",
+      "replacement_domain_zh": "家居家装",
+      "replacement_n_goal_opts": 3
+    },
+    {
+      "rejected_task_id": "754064090751",
+      "rejected_domain_zh": "美妆个护健康",
+      "rejected_n_goal_opts": 2,
+      "reason": "upstream_ambiguous_option:orig='不超过50g' cannot disambiguate '49.9g' vs '50g'",
+      "replacement_task_id": "876279802924",
+      "replacement_domain_zh": "美妆个护健康",
+      "replacement_n_goal_opts": 2
+    },
+    {
+      "rejected_task_id": "860676935163",
+      "rejected_domain_zh": "休闲娱乐文教",
+      "rejected_n_goal_opts": 2,
+      "reason": "upstream_ambiguous_option:orig='尺码要小号的' ambiguous between 'S' and 'XS'",
+      "replacement_task_id": "858011933724",
+      "replacement_domain_zh": "休闲娱乐文教",
+      "replacement_n_goal_opts": 2
+    },
+    {
+      "rejected_task_id": "544536518628",
+      "rejected_domain_zh": "生产材料农用品",
+      "rejected_n_goal_opts": 1,
+      "reason": "upstream_underspecified_option:goal='50R380P（拍下5个）' unmentioned among distinct MOSFET models",
+      "replacement_task_id": "560870851766",
+      "replacement_domain_zh": "生产材料农用品",
+      "replacement_n_goal_opts": 1
+    },
+    {
+      "rejected_task_id": "939874434883",
+      "rejected_domain_zh": "运动户外交通",
+      "rejected_n_goal_opts": 2,
+      "reason": "upstream_corrupted_option_value:goal='海淘不取消不退换' is a policy-notice string, not a product variant",
+      "replacement_task_id": "905477635468",
+      "replacement_domain_zh": "运动户外交通",
+      "replacement_n_goal_opts": 2
+    },
+    {
+      "rejected_task_id": "806671360225",
+      "rejected_domain_zh": "生产材料农用品",
+      "rejected_n_goal_opts": 2,
+      "reason": "upstream_underspecified_option:goal='紫色大花葱1球装' color unmentioned among 蓝铜/紫色/白色/红巨星",
+      "replacement_task_id": "862204127062",
+      "replacement_domain_zh": "生产材料农用品",
+      "replacement_n_goal_opts": 2
+    },
+    {
+      "rejected_task_id": "731944404277",
+      "rejected_domain_zh": "家居家装",
+      "rejected_n_goal_opts": 1,
+      "reason": "upstream_mojibake_instruction:contains corrupted '??' markers in original instruction",
+      "replacement_task_id": "663466370511",
+      "replacement_domain_zh": "家居家装",
+      "replacement_n_goal_opts": 1
+    },
+    {
+      "rejected_task_id": "761058577236",
+      "rejected_domain_zh": "母婴儿童",
+      "rejected_n_goal_opts": 1,
+      "reason": "upstream_gt_contradiction:orig asks for '烟卡其色' while GT is 'T28黑色' despite 'T28烟卡其' sibling existing",
+      "replacement_task_id": "17134221244",
+      "replacement_domain_zh": "母婴儿童",
+      "replacement_n_goal_opts": 1
+    }
+  ]
+}

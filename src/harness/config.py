@@ -15,9 +15,10 @@ from rollout.harness_interface import (
     canonical_config_sha256,
 )
 
-HARNESS_V2_VERSION = "v2.0"
+HARNESS_V2_VERSION = "v2.1"
 
 RedundantReclickMode = Literal["block_all_redundant", "block_consecutive_only"]
+OptionOscillationMode = Literal["off", "revisit_guard"]
 BuyGuardMode = Literal["off", "soft_remind_once"]
 
 
@@ -44,16 +45,28 @@ class HarnessV2Config:
     enable_m3_price_anchor: bool = True
 
     # M4: Loop guard & soft invalid-action recovery
+    # Blocking budget semantics (strictly consistent across code, tests, and docs):
+    # - `max_total_turns`: hard cap on total model generations (local interceptions also count).
+    # - `max_consecutive_interventions` (default 3): up to 3 consecutive local/safe-server
+    #   recovery feedbacks are allowed; the 4th consecutive blocking intervention aborts.
+    # - `max_total_interventions` (default 6): up to 6 total blocking recovery feedbacks per
+    #   episode are allowed; the 7th blocking intervention aborts.
     enable_m4_loop_guard: bool = True
+    enable_m4_redundant_reclick_guard: bool = True
     redundant_reclick_mode: RedundantReclickMode = "block_all_redundant"
-    oscillation_limit: int = 4
+    # Different-value option oscillation guard is separated from same-value redundant reclick
+    # protection and defaults to "off" so legitimate multi-option exploration is never blocked.
+    # When set to "revisit_guard", blocks ONLY repeated revisits to previously selected values
+    # (e.g. A->B->A->B->A), never first-time exploration of new values (A->B->C->D->E).
+    option_oscillation_mode: OptionOscillationMode = "off"
+    oscillation_revisit_limit: int = 3
     repeat_search_limit: int = 2
     enable_m4_soft_invalid_recovery: bool = True
     max_total_turns: int = 30
     max_consecutive_interventions: int = 3
     max_total_interventions: int = 6
 
-    # M5: Configurable non-blocking pre-purchase reminder (requires M2)
+    # M5: Configurable non-blocking pre-purchase reminder (requires M2; OFF by default)
     buy_guard_mode: BuyGuardMode = "off"
     min_remaining_turns_for_buy_remind: int = 2
 
@@ -62,6 +75,8 @@ class HarnessV2Config:
             raise ValueError(f"unsupported protocol_mode: {self.protocol_mode!r}")
         if self.redundant_reclick_mode not in {"block_all_redundant", "block_consecutive_only"}:
             raise ValueError(f"unsupported redundant_reclick_mode: {self.redundant_reclick_mode!r}")
+        if self.option_oscillation_mode not in {"off", "revisit_guard"}:
+            raise ValueError(f"unsupported option_oscillation_mode: {self.option_oscillation_mode!r}")
         if self.buy_guard_mode not in {"off", "soft_remind_once"}:
             raise ValueError(f"unsupported buy_guard_mode: {self.buy_guard_mode!r}")
         if self.max_total_turns < 1:
@@ -70,8 +85,8 @@ class HarnessV2Config:
             raise ValueError("max_consecutive_interventions must be >= 1")
         if self.max_total_interventions < 1:
             raise ValueError("max_total_interventions must be >= 1")
-        if self.oscillation_limit < 2:
-            raise ValueError("oscillation_limit must be >= 2")
+        if self.oscillation_revisit_limit < 2:
+            raise ValueError("oscillation_revisit_limit must be >= 2")
         if self.repeat_search_limit < 1:
             raise ValueError("repeat_search_limit must be >= 1")
         if self.min_remaining_turns_for_buy_remind < 1:

@@ -55,6 +55,8 @@ def parse_config(argv=None):
                         help="optional JSON file overriding Harness V2 config fields")
     parser.add_argument("--allow-dev-manifest", action="store_true", default=None,
                         help="allow non-TEST Dev/Smoke manifests (forbidden with --formal-evaluation/--fixed-128)")
+    parser.add_argument("--allow-unseeded-dev-env", action="store_true", default=None,
+                        help="opt-out of strict --train-seed RNG matching on Dev endpoints (debug only)")
     reward = parser.add_mutually_exclusive_group()
     reward.add_argument("--reward", choices=("strict", "loose"))
     reward.add_argument("--alpha", type=float)
@@ -122,12 +124,22 @@ def validate_seed_contract(config):
 
 def _load_harness_overrides(config):
     cfg_path = config.get("harness_config")
-    if not cfg_path:
-        return None
-    raw = json.loads(Path(cfg_path).read_text(encoding="utf-8"))
-    if not isinstance(raw, dict):
-        raise ValueError("harness_config must be a JSON object")
-    return raw
+    raw: dict = {}
+    if cfg_path:
+        loaded = json.loads(Path(cfg_path).read_text(encoding="utf-8"))
+        if not isinstance(loaded, dict):
+            raise ValueError("harness_config must be a JSON object")
+        raw = dict(loaded)
+    max_steps = int(config.get("max_action_steps", 30))
+    if "max_total_turns" in raw and int(raw["max_total_turns"]) != max_steps:
+        raise ValueError(
+            f"conflicting generation budget: harness_config.max_total_turns={raw['max_total_turns']} "
+            f"!= eval max_action_steps={max_steps}"
+        )
+    # Keep HarnessV2Config.max_total_turns aligned with the single authoritative eval budget.
+    if config.get("harness") and config["harness"] != "v1":
+        raw.setdefault("max_total_turns", max_steps)
+    return raw or None
 
 
 def _resolve_harness_factory(config):
@@ -136,6 +148,11 @@ def _resolve_harness_factory(config):
         return None
     overrides = _load_harness_overrides(config)
     return make_harness_factory(preset, overrides=overrides)
+
+
+def _expected_protocol_version(config) -> str:
+    harness_factory = _resolve_harness_factory(config)
+    return harness_factory().identity().protocol_mode if harness_factory is not None else "v1"
 
 
 def validate_inputs(config):
@@ -217,7 +234,8 @@ def reject_invalidated_run(root):
         raise ValueError("PAUSED_FOR_BASELINE_SEMANTICS_AUDIT: DO NOT RESUME or reuse this output directory")
 
 
-def validate_eval_health(health, *, base_seed=None, allow_dev_manifest=False, expected_protocol_version=None):
+def validate_eval_health(health, *, base_seed=None, allow_dev_manifest=False,
+                         expected_protocol_version="v1", expected_train_rng=None):
     if health.get("environment_version") != "task-scoped-v3-multisession":
         raise ValueError("incompatible environment protocol")
     if health.get("status") != "ok":
@@ -226,13 +244,21 @@ def validate_eval_health(health, *, base_seed=None, allow_dev_manifest=False, ex
         raise ValueError("evaluation requires a healthy explicit TEST-only endpoint; use port 5200")
     if allow_dev_manifest and health.get("task_split") == "test":
         raise ValueError("--allow-dev-manifest must not run against a TEST-only endpoint")
-    if expected_protocol_version is not None and health.get("protocol_version", "v1") != expected_protocol_version:
+    # Legacy V1 endpoints may omit `protocol_version`; treat missing as "v1" so Phase I
+    # compatibility is preserved while explicitly rejecting V1 evaluator -> V2 server mismatches!
+    observed_proto = health.get("protocol_version", "v1")
+    if expected_protocol_version is not None and observed_proto != expected_protocol_version:
         raise ValueError(
             f"environment protocol_version mismatch: expected {expected_protocol_version!r}, "
-            f"got {health.get('protocol_version', 'v1')!r}"
+            f"got {observed_proto!r}"
         )
     if base_seed is not None and health.get("evaluation_rng") != rng_contract(base_seed):
         raise ValueError("evaluation endpoint RNG strategy/base seed mismatch")
+    if expected_train_rng is not None and health.get("train_rng") != expected_train_rng:
+        raise ValueError(
+            "Dev evaluation endpoint train_rng mismatch: start the service with matching "
+            "--train-seed <seed> (or pass --allow-unseeded-dev-env for debug-only runs)"
+        )
 
 
 def restore_sigint():
@@ -257,14 +283,19 @@ def main(argv=None) -> int:
     with TeacherEnvClient(config["endpoint"]) as env:
         health = env.health().payload
     harness_factory = _resolve_harness_factory(config)
-    expected_proto = (
-        harness_factory().identity().protocol_mode if harness_factory is not None else None
+    expected_proto = _expected_protocol_version(config)
+    allow_dev = bool(config.get("allow_dev_manifest"))
+    expected_train_rng = (
+        rng_contract(config["base_seed"])
+        if allow_dev and not config.get("allow_unseeded_dev_env")
+        else None
     )
     validate_eval_health(
         health,
         base_seed=config["base_seed"] if config.get("formal_evaluation") else None,
-        allow_dev_manifest=bool(config.get("allow_dev_manifest")),
+        allow_dev_manifest=allow_dev,
         expected_protocol_version=expected_proto,
+        expected_train_rng=expected_train_rng,
     )
     print(json.dumps({"event": "environment_health", "health": health}), flush=True)
     import torch
@@ -289,6 +320,12 @@ def main(argv=None) -> int:
         "adapter_path": str(config["adapter_path"]) if config.get("adapter_path") else None,
         "env_protocol_version": health.get("protocol_version", "v1"),
         "env_action_parser_version": health.get("action_parser_version", "upstream-greedy-v1"),
+        "env_rng_mode": health.get("rng_mode", "unknown"),
+        "env_train_rng": health.get("train_rng"),
+        "env_evaluation_rng": health.get("evaluation_rng"),
+        "env_single_threaded": health.get("single_threaded"),
+        "env_catalog_sha256": health.get("catalog_sha256"),
+        "env_custom_manifest_sha256": health.get("custom_manifest_sha256"),
         "env_source_fingerprint": health.get("source_fingerprint"),
     }
     summary = evaluate_policy(policy=policy, scenario=config["scenario"], task_ids=task_ids,
@@ -298,6 +335,7 @@ def main(argv=None) -> int:
                                       rng_contract(config["base_seed"]) if config.get("formal_evaluation") else None
                                   ),
                                   expected_protocol_version=expected_proto,
+                                  expected_train_rng=expected_train_rng,
                               ),
                               reward_alpha=config["reward_alpha"],
                               max_action_steps=config["max_action_steps"], output_dir=root / "eval", resume=resume,

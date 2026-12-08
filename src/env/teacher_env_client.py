@@ -10,10 +10,12 @@ import httpx
 
 
 class TeacherEnvError(RuntimeError):
-    def __init__(self, message: str, *, kind: str = "environment", status_code: int | None = None):
+    def __init__(self, message: str, *, kind: str = "environment", status_code: int | None = None,
+                 error_code: str | None = None):
         super().__init__(message)
         self.kind = kind
         self.status_code = status_code
+        self.error_code = error_code
 
 
 @dataclass(frozen=True)
@@ -27,12 +29,14 @@ class TeacherEnvClient:
                  client: httpx.Client | None = None,
                  expected_environment_version: str | None = "task-scoped-v3-multisession",
                  expected_evaluation_rng: Mapping[str, Any] | None = None,
-                 expected_protocol_version: str | None = None):
+                 expected_protocol_version: str | None = None,
+                 expected_train_rng: Mapping[str, Any] | None = None):
         self.base_url = base_url.rstrip("/")
         self.client = client or httpx.Client(timeout=timeout)
         self.expected_environment_version = expected_environment_version
         self.expected_evaluation_rng = expected_evaluation_rng
         self.expected_protocol_version = expected_protocol_version
+        self.expected_train_rng = expected_train_rng
 
     def close(self) -> None:
         self.client.close()
@@ -56,7 +60,7 @@ class TeacherEnvClient:
                 detail = "remote error"
             kind = "invalid_action" if str(detail) in {"invalid_action", "malformed_action"} else "environment"
             raise TeacherEnvError(f"ShopSimulator HTTP {response.status_code}: {detail}", kind=kind,
-                                  status_code=response.status_code)
+                                  status_code=response.status_code, error_code=str(detail))
         try:
             body = response.json()
         except ValueError as exc:
@@ -85,6 +89,11 @@ class TeacherEnvClient:
             if result.payload.get("session_id"):
                 self.release(result.payload["session_id"])
             raise TeacherEnvError("ShopSimulator protocol version mismatch after reset", kind="infrastructure")
+        if (self.expected_train_rng is not None
+                and result.payload.get("train_rng") != self.expected_train_rng):
+            if result.payload.get("session_id"):
+                self.release(result.payload["session_id"])
+            raise TeacherEnvError("ShopSimulator train RNG contract mismatch after reset", kind="infrastructure")
         return result
 
     def step(self, session_id: str, response: str, *, expected_task_id: str | None = None,

@@ -51,6 +51,9 @@ class TurnDecision:
     terminate_status: str | None = None
     intervention_reason: str | None = None
     tracker_state_snapshot: dict[str, Any] | None = None
+    # Evaluation V2 decoupling fields separating raw model behavior from Harness intervention.
+    raw_action_class: str = "unknown"
+    intervention_category: str = "none"
 
 
 class HarnessHook(Protocol):
@@ -138,6 +141,8 @@ class NoOpV1Harness:
                 env_response_payload=None,
                 send_to_env=False,
                 terminate_status="malformed_action",
+                raw_action_class="model_format_unparseable",
+                intervention_category="none",
             )
         return TurnDecision(
             raw_model_response=raw_response,
@@ -146,6 +151,8 @@ class NoOpV1Harness:
             executed_action=raw_extracted_action,
             env_response_payload=raw_response,
             send_to_env=True,
+            raw_action_class="valid_exact",
+            intervention_category="none",
         )
 
     def after_step(

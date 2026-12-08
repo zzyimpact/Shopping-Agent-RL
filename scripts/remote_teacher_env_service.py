@@ -254,20 +254,44 @@ def close_active() -> None:
         active.update({"env": None, "session_id": None, "task_id": None, "scenario": None})
 
 
+def _rng_mode() -> str:
+    if settings.get("task_split", "train") == "test":
+        return "test_eval_rng"
+    if settings.get("train_seed") is not None:
+        return "train_seed_rng"
+    return "unseeded_train"
+
+
+def _file_sha256_or_none(path: Path | None) -> str | None:
+    if path is None or not Path(path).is_file():
+        return None
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
 @app.get("/health")
 def health():
     with environment_lock:
         metrics = _memory_metrics()
+        custom_ids = settings.get("custom_ids")
         return jsonify({
         "status": "ok", "mode": "task_scoped_multisession",
         "shared_runtime": True,
         "task_split": settings.get("task_split", "train"),
         "catalog": str(settings["catalog"]), "search_root": str(settings["search_root"]),
+        "catalog_sha256": settings.get("catalog_sha256"),
+        "custom_manifest_sha256": settings.get("custom_manifest_sha256"),
+        "custom_manifest_task_count": len(custom_ids.get("single_persona", ())) if isinstance(custom_ids, dict) else None,
         "source_fingerprint": settings["source_fingerprint"],
         "runtime_loaded": settings.get("server") is not None,
         "environment_version": ENVIRONMENT_VERSION,
         "protocol_version": _protocol_version(),
         "action_parser_version": _action_parser_version(),
+        "rng_mode": _rng_mode(),
+        "single_threaded": bool(settings.get("single_threaded", False)),
         "policy_observation_version": POLICY_OBSERVATION_VERSION,
         "profiler_protocol_version": PROFILER_PROTOCOL_VERSION,
         "active_sessions": len(sessions), "max_sessions": int(settings.get("max_sessions", MAX_SESSIONS)),
@@ -532,8 +556,16 @@ def main() -> None:
     os.environ["SHOPSIM_SEARCH_ROOT"] = str(args.search_root)
     default_jvm_opts = "-Xmx512m -XX:MaxDirectMemorySize=128m" if args.protocol_version == "v2" else "-Xmx96m -XX:MaxDirectMemorySize=96m"
     os.environ.setdefault("JAVA_TOOL_OPTIONS", default_jvm_opts)
+    use_single_threaded = (
+        args.single_threaded
+        if args.single_threaded is not None
+        else (args.protocol_version == "v2")
+    )
     settings.update({
         "catalog": args.catalog, "search_root": args.search_root,
+        "catalog_sha256": _file_sha256_or_none(args.catalog),
+        "custom_manifest_sha256": _file_sha256_or_none(args.custom_manifest),
+        "single_threaded": bool(use_single_threaded),
         "source_fingerprint": args.source_fingerprint,
         "max_sessions": max(1, min(int(args.max_sessions), MAX_SESSIONS)),
         "task_split": args.task_split,
@@ -543,11 +575,6 @@ def main() -> None:
         "custom_ids": custom_ids,
         "train_ids": pools["train"], "test_ids": pools["test"],
     })
-    use_single_threaded = (
-        args.single_threaded
-        if args.single_threaded is not None
-        else (args.protocol_version == "v2")
-    )
     app.run(host=args.host, port=args.port, threaded=not use_single_threaded, use_reloader=False)
 
 

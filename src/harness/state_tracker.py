@@ -257,9 +257,13 @@ class SessionStateTracker:
         self.selected_by_group: OrderedDict[str, str] = OrderedDict()
         self.uncertain_groups: set[str] = set()
         self.tracking_degraded: bool = False
+        self.degraded_reason: str | None = None
         self.last_clicked_option: str | None = None
         self.last_clicked_group: str | None = None
         self.group_revision_counts: dict[str, int] = defaultdict(int)
+        # Per-group history of distinct/revisited selected values on the current item.
+        self.group_selection_history: dict[str, list[str]] = defaultdict(list)
+        self.group_revisit_counts: dict[str, int] = defaultdict(int)
         self.buy_warned_for_current_item: bool = False
         self.last_search_query: str | None = None
         self.consecutive_same_search: int = 0
@@ -276,11 +280,20 @@ class SessionStateTracker:
         self.selected_by_group = OrderedDict()
         self.uncertain_groups = set()
         self.tracking_degraded = False
+        self.degraded_reason = None
         self.last_clicked_option = None
         self.last_clicked_group = None
         self.group_revision_counts = defaultdict(int)
+        self.group_selection_history = defaultdict(list)
+        self.group_revisit_counts = defaultdict(int)
         self.buy_warned_for_current_item = False
         self.price_jump_detected = False
+
+    def mark_degraded(self, reason: str) -> None:
+        """Mark current-item state tracking as untrusted (sticky until item state clears)."""
+        self.tracking_degraded = True
+        if self.degraded_reason is None:
+            self.degraded_reason = reason
 
     def _item_signature(self, parsed: ParsedItemPage, asin_hint: str | None) -> str:
         group_sig = "|".join(f"{g}:{len(vals)}" for g, vals in parsed.groups.items())
@@ -375,7 +388,18 @@ class SessionStateTracker:
                 self.subpage_return_count += 1
 
             self.current_item_page = parsed
-            self.tracking_degraded = parsed.degraded
+            # Sticky item-scoped degradation: once tracking becomes untrusted on the
+            # current product (e.g. failed parse, cross-group ambiguity, or unmapped
+            # executed option click), never auto-recover until server state is cleanly
+            # reset by entering search/results or switching to a new product.
+            if parsed.degraded:
+                reason = (
+                    parsed.reason if not parsed.ok else
+                    "duplicate_opt_across_groups" if parsed.duplicate_opt_across_groups else
+                    "missing_clickables" if parsed.missing_clickables else
+                    "unassigned_opts"
+                )
+                self.mark_degraded(reason)
             self.page_type = "item"
 
             if not parsed.ok:
@@ -408,8 +432,13 @@ class SessionStateTracker:
                             act_arg,
                         )
                         prev_val = self.selected_by_group.get(grp)
+                        history = self.group_selection_history[grp]
                         if prev_val is not None and prev_val.lower() != canonical_val.lower():
                             self.group_revision_counts[grp] += 1
+                            if canonical_val.lower() in history:
+                                self.group_revisit_counts[grp] += 1
+                        if not history or history[-1] != canonical_val.lower():
+                            history.append(canonical_val.lower())
                         # OrderedDict update of existing key preserves original insertion order,
                         # exactly matching Python dict behavior in `web_agent_text_env.py:510`!
                         self.selected_by_group[grp] = canonical_val
@@ -419,8 +448,12 @@ class SessionStateTracker:
                             self.price_history_by_option[canonical_val.lower()] = parsed.price
                     elif len(matched_groups) > 1:
                         # Ambiguous cross-group duplicate option: do not guess group assignment.
-                        self.tracking_degraded = True
+                        self.mark_degraded("ambiguous_cross_group_option_click")
                         self.uncertain_groups.update(matched_groups)
+                    else:
+                        # Executed valid non-nav click on item page could not be mapped to any group:
+                        # server state may have changed in a way tracker cannot verify -> sticky degrade.
+                        self.mark_degraded("unmapped_valid_option_click")
 
             # Detect upward displayed price jump vs initial range low or previous displayed price.
             if parsed.price.low is not None:
@@ -458,14 +491,20 @@ class SessionStateTracker:
             return None
         return next(reversed(self.selected_by_group))
 
+    def has_visited_option_in_group(self, group: str, option_value: str) -> bool:
+        """Return True if `option_value` was previously selected in `group` on the current item."""
+        return option_value.lower() in self.group_selection_history.get(group, ())
+
     def snapshot(self) -> dict[str, Any]:
         """Return compact policy-visible state snapshot for Evaluation V2 trace logging."""
         return {
             "page_type": self.page_type,
             "current_item_asin": self.current_item_asin,
             "tracking_degraded": self.tracking_degraded,
+            "degraded_reason": self.degraded_reason,
             "selected_by_group": dict(self.selected_by_group),
             "option_insertion_order": list(self.selected_by_group.keys()),
+            "group_revisit_counts": dict(self.group_revisit_counts),
             "unselected_groups": self.unselected_groups(),
             "single_valid_groups": (
                 dict(self.current_item_page.single_valid_groups)

@@ -223,11 +223,18 @@ def evaluate_policy(*, policy: Any, scenario: str, task_ids: Iterable[str], env_
         from rollout.harness_interface import NoOpV1Harness
         probe_harness = harness_factory() if harness_factory else NoOpV1Harness()
         harness_cfg = getattr(probe_harness, "config", None)
+        harness_max = getattr(harness_cfg, "max_total_turns", None)
+        effective_max_turns = (
+            min(max_action_steps, int(harness_max))
+            if isinstance(harness_max, int) and harness_max >= 1
+            else max_action_steps
+        )
         identity_doc = {
             "trace_provenance": "native",
             "scenario": scenario,
             "reward_alpha": reward_alpha,
             "max_action_steps": max_action_steps,
+            "effective_max_generation_turns": effective_max_turns,
             "base_seed": base_seed,
             "start_index": start_index,
             "task_count": len(tasks),

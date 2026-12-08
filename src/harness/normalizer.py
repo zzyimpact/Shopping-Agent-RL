@@ -23,7 +23,11 @@ ACTION_PARSER_V2_VERSION = "outer-boundary-v2"
 # Note: matching is anchored at start and end so nested `[...]` inside the argument stay intact.
 _V2_ACTION_PATTERN = re.compile(r"^(search|click)\[(.*)\]$", re.DOTALL | re.IGNORECASE)
 _UPSTREAM_V1_PATTERN = re.compile(r"(.+)\[(.+)\]")
-_MULTI_ACTION_TOKEN_RE = re.compile(r"(?:^|[\s\n;,，；。])(search|click)\[", re.IGNORECASE)
+# Detect multiple action commands whether separated by whitespace/punctuation OR
+# directly adjacent after a closing bracket (e.g. `search[灰色]click[buy now]`,
+# `click[a]click[b]`, `search[a]click【buy now】`).
+_MULTI_ACTION_TOKEN_RE = re.compile(r"(?:^|[\s\n;,，；。\]】])(search|click)[\[\【]", re.IGNORECASE)
+_ADJACENT_ACTION_RE = re.compile(r"[\]】]\s*(search|click)[\[\【]", re.IGNORECASE)
 _OUTER_QUOTE_PAIRS: tuple[tuple[str, str], ...] = (
     ('"', '"'),
     ("'", "'"),
@@ -73,7 +77,9 @@ def _strip_outer_quotes_and_ws(text: str) -> str:
 
 
 def _has_multiple_action_commands(text: str) -> bool:
-    """Detect ambiguous multi-action outputs like `click[a] click[b]` or two lines."""
+    """Detect ambiguous multi-action outputs like `click[a] click[b]` or `search[a]click[b]`."""
+    if _ADJACENT_ACTION_RE.search(text):
+        return True
     hits = list(_MULTI_ACTION_TOKEN_RE.finditer(text))
     return len(hits) >= 2
 
@@ -435,7 +441,7 @@ def normalize_action(
             if not trailing:
                 continue
             # Never strip if trailing looks like another action or malformed bracket continuation
-            if _MULTI_ACTION_TOKEN_RE.search(" " + trailing):
+            if _MULTI_ACTION_TOKEN_RE.search(" " + trailing) or re.match(r"^(search|click)[\[\【]", trailing, re.IGNORECASE):
                 continue
             matched_val, match_kind = _match_clickable_exact_or_ws(inner, clickables, clickable_by_lower)
             if matched_val is not None:
@@ -479,7 +485,7 @@ def normalize_action(
         trailing = m_prefix_search.group(2).strip()
         # Only strip trailing commentary when clearly separated by newline or punctuation (not mid-query bracket).
         if query_inner and trailing and (m_prefix_search.group(2).startswith(("\n", " ", "（", "(", "。", "，"))):
-            if not _MULTI_ACTION_TOKEN_RE.search(" " + trailing):
+            if not _MULTI_ACTION_TOKEN_RE.search(" " + trailing) and not re.match(r"^(search|click)[\[\【]", trailing, re.IGNORECASE):
                 if not has_search:
                     return NormalizationResult(
                         raw_extracted_action=raw_extracted_action,

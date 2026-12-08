@@ -14,11 +14,23 @@ from typing import Any, Mapping
 
 from harness.config import HarnessV2Config
 from harness.guards import BudgetState, evaluate_guards
-from harness.normalizer import normalize_action
+from harness.normalizer import normalize_action, parse_action_v2
 from harness.state_echo import format_state_echo, inject_state_echo
 from harness.state_tracker import SessionStateTracker
 from rollout.harness_interface import HarnessIdentity, TurnDecision
 from rollout.protocol import format_available_actions
+
+
+@dataclass(frozen=True)
+class ServerRejectionDecision:
+    """Explicit safety decision after a server-side action rejection or 4xx error."""
+
+    should_continue: bool
+    feedback_observation: str | None
+    intervention_tag: str
+    intervention_category: str
+    terminate_status: str | None = None
+    reason: str | None = None
 
 
 @dataclass
@@ -99,6 +111,8 @@ class ShopHarnessV2:
                 terminate_status=guard.terminate_status,
                 intervention_reason=guard.intervention_reason,
                 tracker_state_snapshot=snap,
+                raw_action_class=guard.raw_action_class,
+                intervention_category=guard.intervention_category,
             )
 
         executed = norm.normalized_action or raw_extracted_action
@@ -114,6 +128,8 @@ class ShopHarnessV2:
             send_to_env=True,
             intervention_reason=guard.intervention_reason,
             tracker_state_snapshot=snap,
+            raw_action_class=guard.raw_action_class,
+            intervention_category=guard.intervention_category,
         )
 
     def after_step(
@@ -141,40 +157,179 @@ class ShopHarnessV2:
             return inject_state_echo(raw_observation, echo)
         return raw_observation
 
+    @staticmethod
+    def _is_purchase_action(action: str) -> bool:
+        name, arg = parse_action_v2(str(action).strip())
+        return name == "click" and isinstance(arg, str) and arg.strip().lower() == "buy now"
+
+    def _consume_server_recovery_budget(self) -> bool:
+        """Consume blocking budget for a verified-safe server rejection; return True if still within budget."""
+        self.budget.consecutive_blocking_interventions += 1
+        self.budget.total_blocking_interventions += 1
+        return not (
+            self.budget.consecutive_blocking_interventions > self.config.max_consecutive_interventions
+            or self.budget.total_blocking_interventions > self.config.max_total_interventions
+        )
+
+    def on_env_malformed_error(
+        self,
+        *,
+        executed_action: str,
+        status_code: int | None,
+        error_code: str | None,
+        raw_observation: str,
+        available_actions: Mapping[str, Any] | None = None,
+    ) -> ServerRejectionDecision:
+        """Handle HTTP 4xx `TeacherEnvError(kind='invalid_action')` safely.
+
+        ONLY HTTP 422 with explicit `error_code == 'malformed_action'` is provably rejected
+        BEFORE `env.step()` executes on `remote_teacher_env_service.py` (zero side effects).
+        Any other 4xx/unknown rejection cannot prove state invariance and MUST abort safely
+        as `server_state_uncertain`.
+        """
+        if not self.config.enable_m4_soft_invalid_recovery:
+            return ServerRejectionDecision(
+                should_continue=False,
+                feedback_observation=None,
+                intervention_tag="none",
+                intervention_category="none",
+                terminate_status="malformed_action" if error_code == "malformed_action" else "invalid_action",
+                reason="soft_recovery_disabled",
+            )
+
+        if status_code != 422 or error_code != "malformed_action" or not isinstance(available_actions, Mapping):
+            self.tracker.mark_degraded("server_error_state_uncertain")
+            return ServerRejectionDecision(
+                should_continue=False,
+                feedback_observation=None,
+                intervention_tag="server_unsafe_rejection_abort",
+                intervention_category="m4_server_unsafe_abort",
+                terminate_status="server_state_uncertain",
+                reason=f"unverified_server_error:status={status_code},code={error_code}",
+            )
+
+        if not self._consume_server_recovery_budget():
+            return ServerRejectionDecision(
+                should_continue=False,
+                feedback_observation=None,
+                intervention_tag="server_malformed_recovery_exhausted",
+                intervention_category="m4_budget_exhausted",
+                terminate_status="invalid_action_exhausted",
+                reason="server_422_malformed_budget_exhausted",
+            )
+
+        msg = (
+            f'[服务端格式拒绝] 服务端在执行前拒绝了格式不合法的动作 "{executed_action}"（HTTP 422 malformed_action），'
+            "未改变当前页面状态。请按合法格式重新输出动作。"
+        )
+        echo = format_state_echo(self.tracker, self.config) if self.config.enable_m2_state_tracker else None
+        body = f"{msg}\n{echo}" if echo else msg
+        return ServerRejectionDecision(
+            should_continue=True,
+            feedback_observation=body + format_available_actions(available_actions),
+            intervention_tag="server_malformed_recovery",
+            intervention_category="m4_server_recovery",
+            reason="verified_pre_step_422_malformed",
+        )
+
     def on_env_invalid_step(
         self,
         *,
         executed_action: str,
-        raw_observation: str,
-        available_actions: Mapping[str, Any] | None = None,
-    ) -> tuple[bool, str | None, str]:
-        """Fallback handler if server rejects an action with `action_valid=False` after passing before_step.
+        pre_observation: str,
+        pre_available_actions: Mapping[str, Any] | None,
+        post_observation: str,
+        post_available_actions: Mapping[str, Any] | None,
+        step_done: bool,
+    ) -> ServerRejectionDecision:
+        """Handle HTTP 200 `action_valid=False` ONLY when state invariance is strictly verified.
 
-        Returns ``(should_continue, feedback_observation_or_None, status_or_intervention)``.
+        Never claims 'page unchanged' without proof, never retries a potentially executed
+        `buy now`, and aborts safely (`server_state_uncertain`) if `step_done` is True,
+        observation/clickables are missing, or post-step observation/clickables diverged
+        from pre-step state.
         """
         if not self.config.enable_m4_soft_invalid_recovery:
-            return False, None, "invalid_action"
+            return ServerRejectionDecision(
+                should_continue=False,
+                feedback_observation=None,
+                intervention_tag="none",
+                intervention_category="none",
+                terminate_status="invalid_action",
+                reason="soft_recovery_disabled",
+            )
 
-        self.budget.consecutive_blocking_interventions += 1
-        self.budget.total_blocking_interventions += 1
-        if (
-            self.budget.consecutive_blocking_interventions > self.config.max_consecutive_interventions
-            or self.budget.total_blocking_interventions > self.config.max_total_interventions
-        ):
-            return False, None, "invalid_action_exhausted"
+        # Safety gate 1: never continue if environment reported terminal done/over
+        if step_done:
+            self.tracker.mark_degraded("server_invalid_step_done")
+            return ServerRejectionDecision(
+                should_continue=False,
+                feedback_observation=None,
+                intervention_tag="server_unsafe_rejection_abort",
+                intervention_category="m4_server_unsafe_abort",
+                terminate_status="server_state_uncertain",
+                reason="server_reported_done_on_invalid_action",
+            )
+
+        # Safety gate 2: never auto-recover a rejected purchase action (`buy now`)
+        if self._is_purchase_action(executed_action):
+            self.tracker.mark_degraded("server_rejected_buy_now_uncertain")
+            return ServerRejectionDecision(
+                should_continue=False,
+                feedback_observation=None,
+                intervention_tag="server_unsafe_rejection_abort",
+                intervention_category="m4_server_unsafe_abort",
+                terminate_status="server_state_uncertain",
+                reason="refuse_auto_recover_after_server_buy_now_rejection",
+            )
+
+        # Safety gate 3: require complete post-step observation & available_actions
+        if not post_observation or not isinstance(post_available_actions, Mapping) or not isinstance(pre_available_actions, Mapping):
+            self.tracker.mark_degraded("server_missing_post_state")
+            return ServerRejectionDecision(
+                should_continue=False,
+                feedback_observation=None,
+                intervention_tag="server_unsafe_rejection_abort",
+                intervention_category="m4_server_unsafe_abort",
+                terminate_status="server_state_uncertain",
+                reason="missing_post_step_observation_or_available_actions",
+            )
+
+        # Safety gate 4: verify observed page & available actions are byte-for-byte unchanged
+        if post_observation != pre_observation or dict(post_available_actions) != dict(pre_available_actions):
+            self.tracker.mark_degraded("server_side_effect_on_invalid_action")
+            return ServerRejectionDecision(
+                should_continue=False,
+                feedback_observation=None,
+                intervention_tag="server_unsafe_rejection_abort",
+                intervention_category="m4_server_unsafe_abort",
+                terminate_status="server_state_uncertain",
+                reason="post_step_state_diverged_despite_action_valid_false",
+            )
+
+        if not self._consume_server_recovery_budget():
+            return ServerRejectionDecision(
+                should_continue=False,
+                feedback_observation=None,
+                intervention_tag="server_invalid_recovery_exhausted",
+                intervention_category="m4_budget_exhausted",
+                terminate_status="invalid_action_exhausted",
+                reason="server_invalid_budget_exhausted",
+            )
 
         msg = (
-            f'[操作不可执行] 环境拒绝了动作 "{executed_action}"，页面状态未变化。'
-            "请从下方可点击按钮中选择一个合法操作。"
+            f'[服务端拒绝提示] 服务端返回动作 "{executed_action}" 不可执行（action_valid=False），'
+            "已核对最新观测与可用按钮与执行前一致。请从下方可点击按钮中选择一个合法操作。"
         )
         echo = format_state_echo(self.tracker, self.config) if self.config.enable_m2_state_tracker else None
         body = f"{msg}\n{echo}" if echo else msg
-        avail = available_actions if isinstance(available_actions, Mapping) else self._last_available_actions
-        if isinstance(avail, Mapping):
-            feedback = body + format_available_actions(avail)
-        else:
-            feedback = raw_observation
-        return True, feedback, "soft_invalid_recovery_env_fallback"
+        return ServerRejectionDecision(
+            should_continue=True,
+            feedback_observation=body + format_available_actions(post_available_actions),
+            intervention_tag="server_invalid_recovery",
+            intervention_category="m4_server_recovery",
+            reason="verified_unchanged_post_step_invalid",
+        )
 
     def state_snapshot(self) -> dict[str, Any] | None:
         if not self.config.enable_m2_state_tracker:

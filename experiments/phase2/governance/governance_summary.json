@@ -1,25 +1,30 @@
 {
-  "schema_version": "phase2-task-governance-v2",
+  "schema_version": "phase2-task-governance-v2.1",
   "seed": 20261208,
+  "active_dev_dataset_version": "dev_sp_256_v1.1",
+  "archived_dev_dataset_versions": [
+    "dev_sp_256_v1"
+  ],
   "catalog_total": 23421,
   "clean_untouched_rem_train_pool_size": 14932,
   "never_trained_teacher_failed_pool_size": 533,
   "role_counts": {
-    "dev_sp_256_candidate_source": 26,
-    "dev_sp_256_v1": 260,
-    "hard_slice_candidate": 100,
+    "dev_sp_256_candidate_source": 20,
+    "dev_sp_256_v1_1": 260,
+    "hard_slice_candidate": 101,
     "milestone_test_1343": 1343,
     "pilot_30_source": 30,
     "rem_test_single_116": 116,
     "reserved_fresh_holdout_source": 411,
-    "train_pool_v2_official_sp": 3223,
-    "train_pool_v2_single_unallocated": 17912
+    "train_pool_v2_official_sp": 3222,
+    "train_pool_v2_single_unallocated": 17918
   },
   "role_status_counts": {
-    "dev_sp_256_candidate_source:backup_reserve_unused": 26,
-    "dev_sp_256_v1:dev_cluster_sibling_quarantine": 4,
-    "dev_sp_256_v1:frozen_dev_sp_256_v1": 224,
-    "dev_sp_256_v1:frozen_dev_sp_256_v1_and_smoke32": 32,
+    "dev_sp_256_candidate_source:backup_reserve_unused": 20,
+    "dev_sp_256_v1_1:dev_cluster_sibling_quarantine": 4,
+    "dev_sp_256_v1_1:frozen_dev_sp_256_v1_1": 224,
+    "dev_sp_256_v1_1:frozen_dev_sp_256_v1_1_and_smoke32": 32,
+    "hard_slice_candidate:hard_slice_cluster_sibling_quarantine": 1,
     "hard_slice_candidate:verified_cpu_env_100_of_100": 100,
     "milestone_test_1343:protected_historical_anchor": 128,
     "milestone_test_1343:protected_milestone_readonly": 1215,
@@ -27,9 +32,9 @@
     "rem_test_single_116:protected_test_side_readonly": 116,
     "reserved_fresh_holdout_source:reserved_cluster_sibling_quarantine": 11,
     "reserved_fresh_holdout_source:reserved_source_not_generated": 400,
-    "train_pool_v2_official_sp:available_train_pool": 3223,
-    "train_pool_v2_single_unallocated:available_unallocated_single": 17874,
-    "train_pool_v2_single_unallocated:available_unallocated_single_dev_rejected": 38
+    "train_pool_v2_official_sp:available_train_pool": 3222,
+    "train_pool_v2_single_unallocated:available_unallocated_single": 17873,
+    "train_pool_v2_single_unallocated:available_unallocated_single_dev_rejected": 45
   },
   "pools": {
     "fresh_holdout_primary": {
@@ -80,13 +85,13 @@
       "single_val_group_count": 11
     },
     "pilot_quarantine_siblings": [],
-    "dev_sp_256_v1": {
+    "dev_sp_256_v1_1": {
       "count": 256,
-      "multi_opt_count": 64,
-      "multi_opt_rate": 0.25,
+      "multi_opt_count": 62,
+      "multi_opt_rate": 0.2422,
       "n_goal_opts_dist": {
-        "1": 192,
-        "2": 60,
+        "1": 194,
+        "2": 58,
         "3": 4
       },
       "domain_dist": {
@@ -100,16 +105,16 @@
         "运动户外交通": 20,
         "食品饮品": 21
       },
-      "opt_exceeds_budget_count": 84,
-      "single_val_group_count": 68
+      "opt_exceeds_budget_count": 79,
+      "single_val_group_count": 64
     },
-    "dev_smoke_32_v1": {
+    "dev_smoke_32_v1_1": {
       "count": 32,
-      "multi_opt_count": 21,
-      "multi_opt_rate": 0.6562,
+      "multi_opt_count": 20,
+      "multi_opt_rate": 0.625,
       "n_goal_opts_dist": {
-        "1": 11,
-        "2": 17,
+        "1": 12,
+        "2": 16,
         "3": 4
       },
       "domain_dist": {
@@ -123,8 +128,8 @@
         "运动户外交通": 3,
         "食品饮品": 3
       },
-      "opt_exceeds_budget_count": 13,
-      "single_val_group_count": 21
+      "opt_exceeds_budget_count": 12,
+      "single_val_group_count": 20
     },
     "dev_quarantine_siblings": [
       {
@@ -148,30 +153,34 @@
         "domain_zh": "家居家装"
       }
     ],
+    "dev_extra_clean_sources_outside_320": [
+      "910449819807"
+    ],
     "dev_backup_reserve_unused": {
-      "count": 26,
-      "multi_opt_count": 6,
-      "multi_opt_rate": 0.2308,
+      "count": 20,
+      "multi_opt_count": 4,
+      "multi_opt_rate": 0.2,
       "n_goal_opts_dist": {
-        "1": 20,
-        "2": 6
+        "1": 16,
+        "2": 4
       },
       "domain_dist": {
         "休闲娱乐文教": 4,
-        "家居家装": 1,
-        "家用电器数码": 3,
-        "服饰鞋包饰品": 3,
+        "家用电器数码": 2,
+        "服饰鞋包饰品": 1,
         "母婴儿童": 2,
-        "生产材料农用品": 4,
+        "生产材料农用品": 2,
         "美妆个护健康": 3,
         "运动户外交通": 1,
         "食品饮品": 5
       },
-      "opt_exceeds_budget_count": 4,
-      "single_val_group_count": 7
+      "opt_exceeds_budget_count": 3,
+      "single_val_group_count": 6
     },
     "dev_backup_quarantine_siblings": [],
-    "dev_rejected_returned_flagged": 38,
+    "dev_rejected_v1_count": 38,
+    "dev_rejected_v1_1_count": 7,
+    "dev_rejected_total_returned_flagged": 45,
     "hard_slice_100_v1": {
       "count": 100,
       "multi_opt_count": 42,
@@ -196,11 +205,36 @@
       "opt_exceeds_budget_count": 36,
       "single_val_group_count": 32,
       "cpu_env_verified_count": 100,
+      "quarantined_siblings": [
+        {
+          "task_id": "717784191483",
+          "title_cluster_id": "tc_f2d3cb8cc7",
+          "domain_zh": "家用电器数码",
+          "previous_role": "train_pool_v2_official_sp",
+          "sft_pool": "teacher_failed_598",
+          "in_frozen_sft": false,
+          "in_grpo_u50": false
+        }
+      ],
       "excluded_from_533_count": 77,
       "failure_bucket_dist": {
         "target_purchased_spec_or_price_fail": 60,
         "wrong_item_purchased": 40
       }
+    },
+    "stage0b_version_a_historical_exposure": {
+      "version_a_formal_count": 256,
+      "version_a_semantic_touched_count": 267,
+      "version_a_rejected_count": 25,
+      "version_a_union_exposed_count": 281,
+      "overlap_with_version_b_v1_formal": 230,
+      "unique_to_version_a_vs_b_v1_formal": 26,
+      "overlap_with_version_b_v1_1_formal": 227,
+      "unique_to_version_a_vs_b_v1_1_formal": 29,
+      "overlap_with_fresh_holdout_411": 0,
+      "overlap_with_hard_slice_100": 0,
+      "overlap_with_test_1459": 0,
+      "exposed_currently_in_unallocated_or_backup": 50
     }
   },
   "isolation_report": {
@@ -219,7 +253,7 @@
       },
       "title_cluster_isolation": {
         "passed": true,
-        "checked_pairs": 26,
+        "checked_pairs": 36,
         "overlaps": {}
       },
       "exposure_hygiene": {

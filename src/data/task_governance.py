@@ -25,7 +25,7 @@ import sqlite3
 from typing import Any, Mapping, Sequence
 
 
-GOVERNANCE_SCHEMA_VERSION = "phase2-task-governance-v2"
+GOVERNANCE_SCHEMA_VERSION = "phase2-task-governance-v2.1"
 
 # Disjoint evaluation/holdout/pilot roles that must never overlap with each other or training.
 EVAL_PROTECTED_ROLES = (
@@ -34,6 +34,7 @@ EVAL_PROTECTED_ROLES = (
     "reserved_fresh_holdout_source",
     "pilot_30_source",
     "dev_sp_256_v1",
+    "dev_sp_256_v1_1",
     "dev_sp_256_candidate_source",
     "hard_slice_candidate",
 )
@@ -50,6 +51,7 @@ STRICT_UNTOUCHED_ROLES = (
     "reserved_fresh_holdout_source",
     "pilot_30_source",
     "dev_sp_256_v1",
+    "dev_sp_256_v1_1",
     "dev_sp_256_candidate_source",
 )
 
@@ -239,13 +241,45 @@ def extract_core_tokens(opt_str: str) -> list[str]:
     return list(dict.fromkeys(tokens))
 
 
+def _token_matches_text(tok: str, haystack: str) -> bool:
+    """Match a cue token against text using ASCII alphanumeric boundaries to avoid false substrings.
+
+    Prevents e.g. size 's' matching 'cos服', 'l' matching '30ml'/'xl', 'm' matching '10cm',
+    or '1' matching '10'. Multi-character CJK tokens still match as substrings.
+    """
+    t = tok.strip().lower()
+    if not t or not haystack:
+        return False
+    # Pure numeric token (e.g. '110', '46', '2.5'): anchor against adjacent digits so
+    # '110' matches '110cm'/'110码', while '25' does NOT match '2025' and '100' does NOT match '1000'.
+    if re.fullmatch(r"[0-9]+(?:\.[0-9]+)?", t):
+        pattern = rf"(?<![0-9]){re.escape(t)}(?![0-9])"
+        return bool(re.search(pattern, haystack))
+    # Pure ASCII alphanumeric token containing letters (e.g. 's', 'm', 'l', 'xl', '2xl', '30ml', 'v30')
+    if re.fullmatch(r"[a-z0-9]+(?:\.[a-z0-9]+)?", t):
+        pattern = rf"(?<![a-z0-9]){re.escape(t)}(?![a-z0-9])"
+        return bool(re.search(pattern, haystack))
+    # Mixed or CJK token: if starts/ends with ASCII alnum, anchor those ends
+    pat = re.escape(t)
+    if re.match(r"[a-z0-9]", t):
+        pat = rf"(?<![a-z0-9]){pat}"
+    if re.search(r"[a-z0-9]$", t):
+        pat = rf"{pat}(?![a-z0-9])"
+    return bool(re.search(pat, haystack))
+
+
 def classify_goal_option_cue(
     opt: str,
     inst_simple: str,
     persona: Mapping[str, Any] | None,
     cust_options: Mapping[str, Any] | None,
 ) -> str:
-    """Classify where a goal option's cue appears in policy-visible single_persona inputs."""
+    """Classify where a goal option's cue appears in policy-visible single_persona inputs.
+
+    Note: Lexical token matching is inherently heuristic for paraphrased Chinese options;
+    uses ASCII alphanumeric boundary matching to eliminate short-token substring false positives
+    (e.g. 'S' inside 'COS服', 'L' inside 'ml'/'XL').
+    """
     opt_norm = str(opt).lower().strip()
     inst_low = (inst_simple or "").lower()
     persona_clean = {
@@ -268,10 +302,10 @@ def classify_goal_option_cue(
     tokens = extract_core_tokens(opt_norm) or [opt_norm]
 
     def matches_any(haystack: str) -> bool:
-        if opt_norm and opt_norm in haystack:
+        if opt_norm and _token_matches_text(opt_norm, haystack):
             return True
         return any(
-            tok in haystack for tok in tokens
+            _token_matches_text(tok, haystack) for tok in tokens
             if len(tok) >= 2 or any(ch.isdigit() for ch in tok)
         )
 
@@ -1023,6 +1057,7 @@ def verify_governance_isolation(
         ("reserved_fresh_holdout_source", "rem_test_single_116"),
         ("reserved_fresh_holdout_source", "pilot_30_source"),
         ("reserved_fresh_holdout_source", "dev_sp_256_v1"),
+        ("reserved_fresh_holdout_source", "dev_sp_256_v1_1"),
         ("reserved_fresh_holdout_source", "dev_sp_256_candidate_source"),
         ("reserved_fresh_holdout_source", "hard_slice_candidate"),
         ("reserved_fresh_holdout_source", "train_pool_v2_official_sp"),
@@ -1030,6 +1065,7 @@ def verify_governance_isolation(
         ("pilot_30_source", "milestone_test_1343"),
         ("pilot_30_source", "rem_test_single_116"),
         ("pilot_30_source", "dev_sp_256_v1"),
+        ("pilot_30_source", "dev_sp_256_v1_1"),
         ("pilot_30_source", "dev_sp_256_candidate_source"),
         ("pilot_30_source", "hard_slice_candidate"),
         ("pilot_30_source", "train_pool_v2_official_sp"),
@@ -1040,11 +1076,19 @@ def verify_governance_isolation(
         ("dev_sp_256_v1", "hard_slice_candidate"),
         ("dev_sp_256_v1", "train_pool_v2_official_sp"),
         ("dev_sp_256_v1", "train_pool_v2_single_unallocated"),
+        ("dev_sp_256_v1_1", "milestone_test_1343"),
+        ("dev_sp_256_v1_1", "rem_test_single_116"),
+        ("dev_sp_256_v1_1", "dev_sp_256_candidate_source"),
+        ("dev_sp_256_v1_1", "hard_slice_candidate"),
+        ("dev_sp_256_v1_1", "train_pool_v2_official_sp"),
+        ("dev_sp_256_v1_1", "train_pool_v2_single_unallocated"),
         ("dev_sp_256_candidate_source", "milestone_test_1343"),
         ("dev_sp_256_candidate_source", "rem_test_single_116"),
         ("dev_sp_256_candidate_source", "hard_slice_candidate"),
         ("dev_sp_256_candidate_source", "train_pool_v2_official_sp"),
         ("dev_sp_256_candidate_source", "train_pool_v2_single_unallocated"),
+        ("hard_slice_candidate", "train_pool_v2_official_sp"),
+        ("hard_slice_candidate", "train_pool_v2_single_unallocated"),
     ]
     cluster_overlaps: dict[str, int] = {}
     for r1, r2 in cluster_pairs_to_enforce:
@@ -1071,7 +1115,10 @@ def verify_governance_isolation(
         rec = by_id[tid]
         if rec.get("in_frozen_sft") or rec.get("in_grpo_u50"):
             exposure_errors.append(f"hard_slice_candidate:{tid}:student_trained")
-        if rec.get("sft_pool") != "teacher_failed_598":
+        if (
+            rec.get("role_status") != "hard_slice_cluster_sibling_quarantine"
+            and rec.get("sft_pool") != "teacher_failed_598"
+        ):
             exposure_errors.append(f"hard_slice_candidate:{tid}:not_teacher_failed_598")
     if exposure_errors:
         violations.extend(exposure_errors[:10])
@@ -1098,7 +1145,12 @@ def verify_governance_isolation(
                     derived_errors.append(f"protected_source_consumed:{src_id}:reg={reg_role}:derived={d_role}")
             if d_role == "pilot_30" and reg_role != "pilot_30_source":
                 derived_errors.append(f"pilot_role_mismatch:{src_id}:reg={reg_role}")
-            if d_role == "dev_sp_256" and reg_role not in ("dev_sp_256_v1", "dev_sp_256_candidate_source", "pilot_30_source"):
+            if d_role == "dev_sp_256" and reg_role not in (
+                "dev_sp_256_v1",
+                "dev_sp_256_v1_1",
+                "dev_sp_256_candidate_source",
+                "pilot_30_source",
+            ):
                 derived_errors.append(f"dev_role_mismatch:{src_id}:reg={reg_role}")
         for src_id, droles in source_roles_seen.items():
             if len(droles) > 1:

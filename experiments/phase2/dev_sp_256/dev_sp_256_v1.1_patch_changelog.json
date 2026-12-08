@@ -1,0 +1,297 @@
+{
+  "patch_version": "dev_sp_256_v1.1",
+  "parent_version": "dev_sp_256_v1",
+  "parent_commit": "d618b51",
+  "v1_task_ids_sha256": "13c7939c0f15e4dfba383e6851cc48092a43f85cae3215db41191e0c9a75d575",
+  "v1_1_task_ids_sha256": "73265b788293f3b8c1d7d7e57f7601b2e90236d73e158ba61348222aad497fa7",
+  "total_tasks": 256,
+  "unchanged_tasks": 250,
+  "replaced_tasks": 6,
+  "smoke_32_replaced_tasks": 1,
+  "boundary_aware_cue_class_changes_on_250_kept": [
+    {
+      "dev_seq": "D001",
+      "task_id": "841425582369",
+      "goal_options": [
+        "S",
+        "全套",
+        "全款"
+      ],
+      "old_option_cues": [
+        {
+          "option": "S",
+          "cue": "explicit_in_instruction_simple",
+          "is_single_valid_group": false
+        },
+        {
+          "option": "全套",
+          "cue": "single_valid_option_in_group",
+          "is_single_valid_group": true
+        },
+        {
+          "option": "全款",
+          "cue": "single_valid_option_in_group",
+          "is_single_valid_group": true
+        }
+      ],
+      "new_option_cues": [
+        {
+          "option": "S",
+          "cue": "implicit_in_persona_size_pref",
+          "is_single_valid_group": false
+        },
+        {
+          "option": "全套",
+          "cue": "single_valid_option_in_group",
+          "is_single_valid_group": true
+        },
+        {
+          "option": "全款",
+          "cue": "single_valid_option_in_group",
+          "is_single_valid_group": true
+        }
+      ]
+    },
+    {
+      "dev_seq": "D125",
+      "task_id": "925240432289",
+      "goal_options": [
+        "BR5647SC25【花岗岩绿】"
+      ],
+      "old_option_cues": [
+        {
+          "option": "BR5647SC25【花岗岩绿】",
+          "cue": "explicit_in_instruction_simple",
+          "is_single_valid_group": false
+        }
+      ],
+      "new_option_cues": [
+        {
+          "option": "BR5647SC25【花岗岩绿】",
+          "cue": "implicit_in_persona_recent_keywords",
+          "is_single_valid_group": false
+        }
+      ]
+    },
+    {
+      "dev_seq": "D194",
+      "task_id": "644109457635",
+      "goal_options": [
+        "凸面120*100*45CM"
+      ],
+      "old_option_cues": [
+        {
+          "option": "凸面120*100*45CM",
+          "cue": "implicit_in_persona_other_fields",
+          "is_single_valid_group": false
+        }
+      ],
+      "new_option_cues": [
+        {
+          "option": "凸面120*100*45CM",
+          "cue": "truly_underspecified",
+          "is_single_valid_group": false
+        }
+      ]
+    }
+  ],
+  "flagged_7_dispositions": [
+    {
+      "dev_seq": "D084",
+      "old_task_id": "879095264842",
+      "action": "replaced",
+      "new_task_id": "937422170813",
+      "reason": "单值组 16-17CM (¥30) 矛盾于用户 12-14cm (¥20)"
+    },
+    {
+      "dev_seq": "D148",
+      "old_task_id": "926079803338",
+      "action": "replaced",
+      "new_task_id": "875195500331",
+      "reason": "单值组 5-6cm (¥37) 矛盾于用户 8-10cm (¥20)"
+    },
+    {
+      "dev_seq": "D165",
+      "old_task_id": "804897122304",
+      "action": "replaced",
+      "new_task_id": "943592102498",
+      "reason": "单值组 60x40x10cm (¥328) 矛盾于用户 60×40×6/8cm (≤¥300)"
+    },
+    {
+      "dev_seq": "D042",
+      "old_task_id": "785813889797",
+      "action": "replaced",
+      "new_task_id": "929528243295",
+      "reason": "单值组 0mAh (¥19800) 损坏占位矛盾于用户 2.0度电 (¥2700)，同步替换 Smoke-32 S12"
+    },
+    {
+      "dev_seq": "D207",
+      "old_task_id": "898568160993",
+      "action": "replaced",
+      "new_task_id": "907535852053",
+      "reason": "源指令误写“直径9mm孔径12mm”（物理不可能，误读9*12mm算盘珠）"
+    },
+    {
+      "dev_seq": "D239",
+      "old_task_id": "852152025109",
+      "action": "replaced",
+      "new_task_id": "910449819807",
+      "reason": "两款蓝色加厚护膝（¥46 vs ¥49）存在真实歧义"
+    },
+    {
+      "dev_seq": "D178",
+      "old_task_id": "819786919116",
+      "action": "kept",
+      "new_task_id": "819786919116",
+      "reason": "页面仅2项（水15ml+乳15g vs 水+乳+洁颜蜜），用户要求“只要水和乳液各10ml左右”与15ml旅行装无歧义，已通过严格GT-Free盲审"
+    }
+  ],
+  "single_val_68_audit_summary": {
+    "total_v1_tasks_with_single_val_group": 68,
+    "confirmed_conflict_replaced": 4,
+    "confirmed_conflict_seqs": [
+      "D042",
+      "D084",
+      "D148",
+      "D165"
+    ],
+    "benign_or_explicit_match_kept": 64,
+    "v1_1_tasks_with_single_val_group": 64,
+    "v1_1_confirmed_single_val_conflicts": 0
+  },
+  "rejected_backup_candidates_in_v1_1": [
+    {
+      "task_id": "936546841203",
+      "intended_dev_seq": "D239",
+      "reason": "源指令“3元能买到”与商品定价区间 [24.0, 44.0] 元严重笔误矛盾（疑似30元少写0），生成阶段主动标记 source_issue_flag 拦截，零删除留存并标 dev_stage0b_v1_1_rejected_source。"
+    }
+  ],
+  "replacements": [
+    {
+      "dev_seq": "D042",
+      "in_smoke_32": true,
+      "old_task_id": "785813889797",
+      "old_domain_zh": "家用电器数码",
+      "old_goal_options": [
+        "磷酸铁锂1500W【2.0度电】+纯正弦波",
+        "0mAh"
+      ],
+      "new_task_id": "929528243295",
+      "new_domain_zh": "家用电器数码",
+      "new_goal_options": [
+        "SC-100/日产冰50KG/储冰15KG/方冰"
+      ],
+      "issue_type": "single_val_broken_placeholder_conflict",
+      "source_origin": "backup_candidate_v1_1",
+      "rationale": "原题电池容量单值组为损坏占位值 '0mAh'（SKU标价19800元），与用户明确需求“2.0度电/约2700元”严重矛盾，属源任务缺陷，替换为干净同领域高价商用制冰机任务（929528243295，无单值冲突、无版本A接触）。",
+      "fidelity_verdict": "pass",
+      "gt_free_blind_verdict": "unique_match",
+      "gt_free_blind_passed": true
+    },
+    {
+      "dev_seq": "D084",
+      "in_smoke_32": false,
+      "old_task_id": "879095264842",
+      "old_domain_zh": "生产材料农用品",
+      "old_goal_options": [
+        "16-17CM",
+        "柠檬百合 5球12-14cm"
+      ],
+      "new_task_id": "937422170813",
+      "new_domain_zh": "生产材料农用品",
+      "new_goal_options": [
+        "6.0酷灰十字+15cm横头杆"
+      ],
+      "issue_type": "single_val_dimension_conflict",
+      "source_origin": "backup_candidate_v1_1",
+      "rationale": "原题种球周长单值组为 '16-17CM'（SKU标价30元），直接矛盾于用户需求“周长12-14cm/预算20元”，属源任务缺陷，替换为同领域干净园艺滴灌喷头任务（937422170813，18项无单值冲突、无版本A接触）。",
+      "fidelity_verdict": "pass",
+      "gt_free_blind_verdict": "unique_match",
+      "gt_free_blind_passed": true
+    },
+    {
+      "dev_seq": "D148",
+      "in_smoke_32": false,
+      "old_task_id": "926079803338",
+      "old_domain_zh": "生产材料农用品",
+      "old_goal_options": [
+        "5-6cm",
+        "卡瑞玛 5球装（种球周长8-10cm）"
+      ],
+      "new_task_id": "875195500331",
+      "new_domain_zh": "生产材料农用品",
+      "new_goal_options": [
+        "温控软丝2.0mmx1米"
+      ],
+      "issue_type": "single_val_dimension_conflict",
+      "source_origin": "backup_candidate_v1_1",
+      "rationale": "原题种球周长单值组为 '5-6cm'（SKU标价37元），直接矛盾于用户需求“周长8-10cm/预算20元”，属源任务缺陷，替换为同领域干净温控记忆丝任务（875195500331，24项无单值冲突、无版本A接触）。",
+      "fidelity_verdict": "pass",
+      "gt_free_blind_verdict": "unique_match",
+      "gt_free_blind_passed": true
+    },
+    {
+      "dev_seq": "D165",
+      "in_smoke_32": false,
+      "old_task_id": "804897122304",
+      "old_domain_zh": "家居家装",
+      "old_goal_options": [
+        "【低薄款】泰国原产60*40*6/8CM",
+        "60x40x10cm"
+      ],
+      "new_task_id": "943592102498",
+      "new_domain_zh": "家居家装",
+      "new_goal_options": [
+        "10L",
+        "白色"
+      ],
+      "issue_type": "single_val_dimension_conflict",
+      "source_origin": "backup_candidate_v1_1",
+      "rationale": "原题尺寸单值组为 '60x40x10cm'（SKU标价328元），直接矛盾于用户需求“60×40cm、6/8cm高低枕、≤300元”，属源任务缺陷，替换为同领域干净2规格组找平腻子膏任务（943592102498，单值白色与原指令一致、无版本A接触）。",
+      "fidelity_verdict": "pass",
+      "gt_free_blind_verdict": "unique_match",
+      "gt_free_blind_passed": true
+    },
+    {
+      "dev_seq": "D207",
+      "in_smoke_32": false,
+      "old_task_id": "898568160993",
+      "old_domain_zh": "服饰鞋包饰品",
+      "old_goal_options": [
+        "崖柏9*12mm算盘珠单圈"
+      ],
+      "new_task_id": "907535852053",
+      "new_domain_zh": "服饰鞋包饰品",
+      "new_goal_options": [
+        "棕色",
+        "L"
+      ],
+      "issue_type": "source_instruction_factual_error",
+      "source_origin": "backup_candidate_v1_1",
+      "rationale": "原指令误将商品规格“9*12mm算盘珠（长×宽）”写成物理上不可能的“直径9mm、孔径12mm”，属源指令本身错误，替换为同领域干净2规格组男裤任务（907535852053，无单值冲突、无版本A接触）。",
+      "fidelity_verdict": "pass",
+      "gt_free_blind_verdict": "unique_match",
+      "gt_free_blind_passed": true
+    },
+    {
+      "dev_seq": "D239",
+      "in_smoke_32": false,
+      "old_task_id": "852152025109",
+      "old_domain_zh": "服饰鞋包饰品",
+      "old_goal_options": [
+        "加厚星星蓝色款材料包工具教程"
+      ],
+      "new_task_id": "910449819807",
+      "new_domain_zh": "服饰鞋包饰品",
+      "new_goal_options": [
+        "深蓝色"
+      ],
+      "issue_type": "genuine_option_ambiguity",
+      "source_origin": "clean_unallocated_single_v1_1",
+      "rationale": "原题“加厚星星蓝色款(¥46)”与“一体式加大加厚蓝色(¥49)”在用户“防风防寒/蓝色/45元左右”需求下存在真实二选一歧义；首发替补936546841203因源指令“3元”与定价24-44元笔误被生成端主动拦截后，改用干净未接触单例簇源任务910449819807（深蓝色vs蓝色清晰可分，¥58 vs 预算60元）。",
+      "fidelity_verdict": "pass",
+      "gt_free_blind_verdict": "unique_match",
+      "gt_free_blind_passed": true
+    }
+  ]
+}

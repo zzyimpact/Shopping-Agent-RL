@@ -89,3 +89,22 @@
   1. 加载通过与渲染零泄漏；
   2. **双口径检索记录**：并列记录 3 种无目标先验盲搜策略（`blind_inst_simple`、`blind_kw0`、`blind_inst_plus_kw0`）与 Oracle 多可见词最优召回排名；若需兜底查询，据实记录 `used_fallback_query=True`，绝不伪装；
   3. 真实 `click[asin] → click[options] → click[buy now]` + `get_reward` 8 项指标 `r_succ == 1.0`（环境可解性，与语义可解性分栏汇报）。
+
+---
+
+## 4. Spec V2.1 Closeout 修订补遗（Stage 0B 收口生效）
+
+基于 Stage 0B 正式审阅与全量单值规格组复核，在保持 Spec V2 总体框架不变的前提下，新增以下三条强制工程与审核准则：
+
+1. **页面唯一规格（`single_valid_option`）≠ 语义正确**：
+   - 页面唯一性仅能解决动作选择问题，**不能**自动证明商品满足用户需求。
+   - 用户未提及某规格且页面仅有 1 个合理默认/常规占位值（如 `官方标配`、`均码`、`其他`、`默认`）时，允许免编造直接接受。
+   - 一旦页面唯一规格与用户明确约束发生数值、尺寸、容量或功能冲突（典型如 `16-17CM vs 12-14cm`、`5-6cm vs 8-10cm`、`60x40x10cm vs 6/8cm` 或损坏占位符 `0mAh vs 2.0度电`），**严禁**仅凭 `page_unique`、Oracle 满分或评分真值放行，一律标记为源任务缺陷并从干净替补池更换来源，绝不修改用户需求迁就真值。若主张某单值项属合理占位语义，必须有可见商品信息支撑，禁止根据已知真值反向解释。
+2. **严格无真值（GT-Free）独立盲解审核协议与作用域边界**：
+   - `build_blind_review_input()` 在实现上**永久隔离真值**：绝不读取 `goal_options`、`goal_attributes`、`original_instruction`、`title` 或 `shop_name`；所有规格组完整保留 **100% 可选项**（仅以 `task_id` 哈希确定性打乱；超过单页上限时通过 `option_groups_paged` 完整分页呈现），彻底废除长列表 GT-aware 保留采样。
+   - 盲审输出强制支持五类显式裁定：`unique_match`、`multiple_plausible_options`、`insufficient_info`、`spec_conflict`、`underspecified`，并显式输出 `single_val_conflict_detected` 布尔标志。
+   - 真实答案比对必须通过独立后置程序 `compare_blind_judgment_to_gt()` 在盲审输出冻结之后执行。
+   - **作用域声明**：单商品页盲审只证明“可见指令与 Persona 在该目标商品的规格结构上支持合理、无冲突、无明显歧义的规格选择”，**不等价于**全商品库（23,421 件商品）范围内的全局唯一商品证明。
+3. **短 Token 边界感知线索统计（`_token_matches_text`）**：
+   - `classify_goal_option_cue()` 与画像统计统一采用边界感知匹配：纯数字 token 使用数字边界 `(?<![0-9])...(?![0-9])`（允许 `110` 匹配 `110cm`/`110码`，禁止 `25` 误命中 `2025`、`100` 误命中 `1000`）；含 ASCII 字母的短 token 使用字母数字边界 `(?<![a-z0-9])...(?![a-z0-9])`（消除 `'S'` 误命中 `'COS服'`、`'L'` 误命中 `'30ml'/'XL'`、`'M'` 误命中 `'10cm'`）。
+   - 同时显式声明：基于词面规则的线索分类仍为启发式统计指标（例如 `1.2米` vs `120CM` 单位换算不会被字面命中），任务可解性的最终裁定始终以严格 GT-Free 语义盲审与真实 CPU 环境验证为准。

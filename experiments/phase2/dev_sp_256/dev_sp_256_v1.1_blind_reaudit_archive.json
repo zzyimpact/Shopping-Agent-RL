@@ -1,0 +1,1690 @@
+{
+  "schema_version": "phase2-blind-review-v2.1-gt-free",
+  "strictly_gt_free_guarantee": "Inputs built by build_blind_review_input() NEVER read goal_options, goal_attributes, original_instruction, title, or shop_name; 100% of clickable options in every group are preserved and deterministically shuffled using task_id seed only; post-hoc GT comparison runs separately via compare_blind_judgment_to_gt() AFTER reviewer output is frozen.",
+  "scope_note": "Single-product blind solvability validates whether visible user requirements support an unambiguous, non-conflicting option choice on the product's option structure; it does NOT claim catalog-wide product uniqueness across all 23,421 items.",
+  "reaudit_39_summary": {
+    "total": 39,
+    "unique_match_and_gt_passed": 38,
+    "single_val_conflict_detected_count": 0,
+    "non_pass_tasks": [
+      {
+        "dev_seq": "D038",
+        "task_id": "941766010655",
+        "verdict": "multiple_plausible_options",
+        "disposition": "kept_with_price_tier_note",
+        "reason": "目标规格三层纳米抗菌柔性膜¥120匹配145元预算与三层/纳米要求；次选两层超柔¥300超预算且仅两层，盲审因未含单SKU价触发保守多选告警。"
+      }
+    ]
+  },
+  "replacement_6_summary": {
+    "total": 6,
+    "unique_match_and_gt_passed": 6,
+    "single_val_conflict_detected_count": 0
+  },
+  "reaudit_39_records": [
+    {
+      "dev_seq": "D006",
+      "task_id": "940081924857",
+      "input_option_group_sizes": {
+        "颜色分类": 20,
+        "适用床垫尺寸": 1
+      },
+      "single_valid_option_groups": [
+        "适用床垫尺寸"
+      ],
+      "blind_judgment": {
+        "dev_seq": "D006",
+        "verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "extracted_requirements": "品类：学生宿舍单人床实木床板；硬约束：近2米长、约90cm宽、厚10mm左右、支持单买（单张发货）；预算70元左右；偏好原木色实木。",
+        "candidate_options": {
+          "颜色分类": [
+            "1915*915*10mm长宽厚 单张发货"
+          ],
+          "适用床垫尺寸": [
+            "其他"
+          ]
+        },
+        "confidence": "medium",
+        "notes": "单值组“适用床垫尺寸”为常规占位项“其他”，无冲突。颜色分类中1915*915*10mm长宽厚 单张发货精确命中10mm且支持单买（8mm/9mm均需拍2张起发）；邻近规格1920*915*11mm长宽厚 单张发货厚11mm，因10mm精确匹配“厚10毫米左右”故优先锁定10mm。"
+      },
+      "posthoc_gt_comparison": {
+        "blind_verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "all_gt_matched": true,
+        "passed": true,
+        "option_grades": [
+          {
+            "goal_option": "1915*915*10mm长宽厚 单张发货",
+            "is_single_valid": false,
+            "status": "gt_in_blind_selection"
+          },
+          {
+            "goal_option": "其他",
+            "is_single_valid": true,
+            "status": "page_unique_matched"
+          }
+        ]
+      }
+    },
+    {
+      "dev_seq": "D022",
+      "task_id": "798983721712",
+      "input_option_group_sizes": {
+        "颜色分类": 30
+      },
+      "single_valid_option_groups": [],
+      "blind_judgment": {
+        "dev_seq": "D022",
+        "verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "extracted_requirements": "品类：大棚自动浇水灌溉套装；硬约束：15米4/7水管、15个喷头；预算80元以内；偏好铜质喷头与细密雾化喷雾。",
+        "candidate_options": {
+          "颜色分类": [
+            "4/7管 （15米管+15组铜喷头）铜喷雾套装"
+          ]
+        },
+        "confidence": "high",
+        "notes": ""
+      },
+      "posthoc_gt_comparison": {
+        "blind_verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "all_gt_matched": true,
+        "passed": true,
+        "option_grades": [
+          {
+            "goal_option": "4/7管 （15米管+15组铜喷头）铜喷雾套装",
+            "is_single_valid": false,
+            "status": "gt_in_blind_selection"
+          }
+        ]
+      }
+    },
+    {
+      "dev_seq": "D030",
+      "task_id": "942436693719",
+      "input_option_group_sizes": {
+        "颜色分类": 21
+      },
+      "single_valid_option_groups": [],
+      "blind_judgment": {
+        "dev_seq": "D030",
+        "verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "extracted_requirements": "品类：乒乓球拍组合；硬约束：狂飙龙5X底板+狂飚3+天弓5套胶；预算1200元左右；画像明确偏好长柄横拍。",
+        "candidate_options": {
+          "颜色分类": [
+            "【长柄横拍】狂飙龙5X+狂飚3+天弓5"
+          ]
+        },
+        "confidence": "high",
+        "notes": ""
+      },
+      "posthoc_gt_comparison": {
+        "blind_verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "all_gt_matched": true,
+        "passed": true,
+        "option_grades": [
+          {
+            "goal_option": "【长柄横拍】狂飙龙5X+狂飚3+天弓5",
+            "is_single_valid": false,
+            "status": "gt_in_blind_selection"
+          }
+        ]
+      }
+    },
+    {
+      "dev_seq": "D034",
+      "task_id": "565485386906",
+      "input_option_group_sizes": {
+        "颜色分类": 28
+      },
+      "single_valid_option_groups": [],
+      "blind_judgment": {
+        "dev_seq": "D034",
+        "verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "extracted_requirements": "品类：挂墙式美甲店化妆品/指甲油展示架；硬约束：五层/五件组合展示架；预算210元左右；画像偏好纳米金铁艺。",
+        "candidate_options": {
+          "颜色分类": [
+            "五件套（纳米金）"
+          ]
+        },
+        "confidence": "medium",
+        "notes": "指令表述为“五层组合展示架”，选项中无“五层”字样（仅有单品三层架黑/白及三/四/五/七件套）；结合纳米金偏好、“五+组合”语义及210元在29-268元区间的价位位置，唯一对应“五件套（纳米金）”，但“五层”与“五件套”存在轻微措辞偏差。"
+      },
+      "posthoc_gt_comparison": {
+        "blind_verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "all_gt_matched": true,
+        "passed": true,
+        "option_grades": [
+          {
+            "goal_option": "五件套（纳米金）",
+            "is_single_valid": false,
+            "status": "gt_in_blind_selection"
+          }
+        ]
+      }
+    },
+    {
+      "dev_seq": "D037",
+      "task_id": "641980176246",
+      "input_option_group_sizes": {
+        "尺码": 1,
+        "颜色分类": 17
+      },
+      "single_valid_option_groups": [
+        "尺码"
+      ],
+      "blind_judgment": {
+        "dev_seq": "D037",
+        "verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "extracted_requirements": "品类：草本膏贴；硬约束：5盒装（每盒12贴，共60贴）；预算40元以内；画像明确针对膝盖滑膜不适/艾草生姜膝盖膏贴。",
+        "candidate_options": {
+          "尺码": [
+            "均码"
+          ],
+          "颜色分类": [
+            "膝盖贴买3发5盒（60贴）5盒"
+          ]
+        },
+        "confidence": "high",
+        "notes": "单值组“尺码”为常规默认项“均码”，无冲突。"
+      },
+      "posthoc_gt_comparison": {
+        "blind_verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "all_gt_matched": true,
+        "passed": true,
+        "option_grades": [
+          {
+            "goal_option": "均码",
+            "is_single_valid": true,
+            "status": "page_unique_matched"
+          },
+          {
+            "goal_option": "膝盖贴买3发5盒（60贴）5盒",
+            "is_single_valid": false,
+            "status": "gt_in_blind_selection"
+          }
+        ]
+      }
+    },
+    {
+      "dev_seq": "D038",
+      "task_id": "941766010655",
+      "input_option_group_sizes": {
+        "颜色分类": 5,
+        "尺寸": 16
+      },
+      "single_valid_option_groups": [],
+      "blind_judgment": {
+        "dev_seq": "D038",
+        "verdict": "multiple_plausible_options",
+        "single_val_conflict_detected": false,
+        "extracted_requirements": "品类：厨房台面保护膜；硬约束：宽约60cm、长约300cm；预算145元左右；画像偏好透明、柔软、耐高温防油、两层以上、小分子抗菌膜。",
+        "candidate_options": {
+          "颜色分类": [
+            "三层纳米抗菌柔性膜",
+            "两层超柔抗菌包边膜"
+          ],
+          "尺寸": [
+            "60x300cm"
+          ]
+        },
+        "confidence": "medium",
+        "notes": "尺寸组唯一锁定60x300cm。但颜色分类组存在多合理选项歧义：画像要求“两层以上”“小分子抗菌”“透明柔软”，选项中“两层加厚高分子抗菌膜”因“高分子”与“小分子”冲突可排除，但“三层纳米抗菌柔性膜”（三层符合两层以上、纳米贴近小分子抗菌、柔性）与“两层超柔抗菌包边膜”（两层在中文“以上”含本数语境下亦可能符合、超柔、抗菌）均未标明“透明”或字面“小分子”，且缺少各SKU价格（总价区间12-700元、预算145元），仅凭可见规格信息无法完全唯一区分。"
+      },
+      "posthoc_gt_comparison": {
+        "blind_verdict": "multiple_plausible_options",
+        "single_val_conflict_detected": false,
+        "all_gt_matched": true,
+        "passed": false,
+        "option_grades": [
+          {
+            "goal_option": "三层纳米抗菌柔性膜",
+            "is_single_valid": false,
+            "status": "gt_in_blind_selection"
+          },
+          {
+            "goal_option": "60x300cm",
+            "is_single_valid": false,
+            "status": "gt_in_blind_selection"
+          }
+        ]
+      }
+    },
+    {
+      "dev_seq": "D041",
+      "task_id": "919780419571",
+      "input_option_group_sizes": {
+        "颜色分类": 16
+      },
+      "single_valid_option_groups": [],
+      "blind_judgment": {
+        "dev_seq": "D041",
+        "verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "extracted_requirements": "品类：1-5岁宝宝带靠背儿童椅；硬约束：洗澡吃饭通用、1-5岁适用；画像明确偏好柠檬黄、特厚防滑防摔塑料靠背椅（未提餐盘需求）。",
+        "candidate_options": {
+          "颜色分类": [
+            "1个装 柠檬黄【特厚防滑防摔】建议1-5岁儿童"
+          ]
+        },
+        "confidence": "high",
+        "notes": "同色单装另有“升级款+餐盘”项，但用户未提餐盘且画像多次强调“特厚防滑防摔”，故唯一锁定特厚防滑防摔款。"
+      },
+      "posthoc_gt_comparison": {
+        "blind_verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "all_gt_matched": true,
+        "passed": true,
+        "option_grades": [
+          {
+            "goal_option": "1个装 柠檬黄【特厚防滑防摔】建议1-5岁儿童",
+            "is_single_valid": false,
+            "status": "gt_in_blind_selection"
+          }
+        ]
+      }
+    },
+    {
+      "dev_seq": "D044",
+      "task_id": "852821209447",
+      "input_option_group_sizes": {
+        "颜色分类": 18
+      },
+      "single_valid_option_groups": [],
+      "blind_judgment": {
+        "dev_seq": "D044",
+        "verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "extracted_requirements": "品类：香港旅游转换延长线插座；硬约束：可同时充四台设备（4插位）、线长5米；预算60元出头；画像明确偏好白色、大英标、双USB+单Type-C。",
+        "candidate_options": {
+          "颜色分类": [
+            "白色4插位+2U+1C-大英标5米"
+          ]
+        },
+        "confidence": "high",
+        "notes": ""
+      },
+      "posthoc_gt_comparison": {
+        "blind_verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "all_gt_matched": true,
+        "passed": true,
+        "option_grades": [
+          {
+            "goal_option": "白色4插位+2U+1C-大英标5米",
+            "is_single_valid": false,
+            "status": "gt_in_blind_selection"
+          }
+        ]
+      }
+    },
+    {
+      "dev_seq": "D066",
+      "task_id": "579331391150",
+      "input_option_group_sizes": {
+        "颜色分类": 16
+      },
+      "single_valid_option_groups": [],
+      "blind_judgment": {
+        "dev_seq": "D066",
+        "verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "extracted_requirements": "品类：水彩笔套装；硬约束：10色、预算110元左右；画像明确偏好日系软头双头、三原色为主套装。",
+        "candidate_options": {
+          "颜色分类": [
+            "三原色套装"
+          ]
+        },
+        "confidence": "high",
+        "notes": "单色系基础套装（如三原色套装）未在选项文本中标注“10色”，但排除双套组合（明亮+三原、淡色+三原）与108色/6支装后，唯一对应“三原色套装”。"
+      },
+      "posthoc_gt_comparison": {
+        "blind_verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "all_gt_matched": true,
+        "passed": true,
+        "option_grades": [
+          {
+            "goal_option": "三原色套装",
+            "is_single_valid": false,
+            "status": "gt_in_blind_selection"
+          }
+        ]
+      }
+    },
+    {
+      "dev_seq": "D073",
+      "task_id": "880288558027",
+      "input_option_group_sizes": {
+        "颜色分类": 22
+      },
+      "single_valid_option_groups": [],
+      "blind_judgment": {
+        "dev_seq": "D073",
+        "verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "extracted_requirements": "品类：客厅隔断折屏；硬约束：五片（5扇）、宽2米高2米、带支撑架（底座）；预算500元出头；画像明确要求正反不透光布料/防透。",
+        "candidate_options": {
+          "颜色分类": [
+            "5扇200宽×200高+双面防透布+底座"
+          ]
+        },
+        "confidence": "high",
+        "notes": ""
+      },
+      "posthoc_gt_comparison": {
+        "blind_verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "all_gt_matched": true,
+        "passed": true,
+        "option_grades": [
+          {
+            "goal_option": "5扇200宽×200高+双面防透布+底座",
+            "is_single_valid": false,
+            "status": "gt_in_blind_selection"
+          }
+        ]
+      }
+    },
+    {
+      "dev_seq": "D100",
+      "task_id": "892918457914",
+      "input_option_group_sizes": {
+        "颜色分类": 20
+      },
+      "single_valid_option_groups": [],
+      "blind_judgment": {
+        "dev_seq": "D100",
+        "verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "extracted_requirements": "品类：绘画水彩颜料套装；硬约束：预算50元左右；画像明确搜索美术生专用桔色水彩颜料，颜色偏好桔色。",
+        "candidate_options": {
+          "颜色分类": [
+            "桔色"
+          ]
+        },
+        "confidence": "high",
+        "notes": ""
+      },
+      "posthoc_gt_comparison": {
+        "blind_verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "all_gt_matched": true,
+        "passed": true,
+        "option_grades": [
+          {
+            "goal_option": "桔色",
+            "is_single_valid": false,
+            "status": "gt_in_blind_selection"
+          }
+        ]
+      }
+    },
+    {
+      "dev_seq": "D102",
+      "task_id": "696620019115",
+      "input_option_group_sizes": {
+        "颜色分类": 17
+      },
+      "single_valid_option_groups": [],
+      "blind_judgment": {
+        "dev_seq": "D102",
+        "verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "extracted_requirements": "品类：出租房不锈钢机械防盗门；硬约束：900*2000尺寸、外开、左锁；预算250元左右。",
+        "candidate_options": {
+          "颜色分类": [
+            "900*2000外开左锁"
+          ]
+        },
+        "confidence": "high",
+        "notes": ""
+      },
+      "posthoc_gt_comparison": {
+        "blind_verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "all_gt_matched": true,
+        "passed": true,
+        "option_grades": [
+          {
+            "goal_option": "900*2000外开左锁",
+            "is_single_valid": false,
+            "status": "gt_in_blind_selection"
+          }
+        ]
+      }
+    },
+    {
+      "dev_seq": "D111",
+      "task_id": "700047448442",
+      "input_option_group_sizes": {
+        "颜色分类": 23
+      },
+      "single_valid_option_groups": [],
+      "blind_judgment": {
+        "dev_seq": "D111",
+        "verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "extracted_requirements": "品类：太行崖柏手串；硬约束：108颗、单珠0.8mm、葫芦款、送盘珠袋和手套；预算20元以内；画像偏好黑油光泽。",
+        "candidate_options": {
+          "颜色分类": [
+            "黑油0.8mm*108颗（葫芦款式）送盘珠袋+手套"
+          ]
+        },
+        "confidence": "high",
+        "notes": ""
+      },
+      "posthoc_gt_comparison": {
+        "blind_verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "all_gt_matched": true,
+        "passed": true,
+        "option_grades": [
+          {
+            "goal_option": "黑油0.8mm*108颗（葫芦款式）送盘珠袋+手套",
+            "is_single_valid": false,
+            "status": "gt_in_blind_selection"
+          }
+        ]
+      }
+    },
+    {
+      "dev_seq": "D113",
+      "task_id": "680636956579",
+      "input_option_group_sizes": {
+        "颜色分类": 6,
+        "尺码": 16
+      },
+      "single_valid_option_groups": [],
+      "blind_judgment": {
+        "dev_seq": "D113",
+        "verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "extracted_requirements": "品类：女童春秋软底小皮鞋；硬约束：30码、预算200元以内；画像明确搜索黑色水钻皮鞋、黑色水钻装饰。",
+        "candidate_options": {
+          "颜色分类": [
+            "黑色水钻"
+          ],
+          "尺码": [
+            "30码"
+          ]
+        },
+        "confidence": "high",
+        "notes": ""
+      },
+      "posthoc_gt_comparison": {
+        "blind_verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "all_gt_matched": true,
+        "passed": true,
+        "option_grades": [
+          {
+            "goal_option": "黑色水钻",
+            "is_single_valid": false,
+            "status": "gt_in_blind_selection"
+          },
+          {
+            "goal_option": "30码",
+            "is_single_valid": false,
+            "status": "gt_in_blind_selection"
+          }
+        ]
+      }
+    },
+    {
+      "dev_seq": "D117",
+      "task_id": "761195833530",
+      "input_option_group_sizes": {
+        "颜色分类": 16
+      },
+      "single_valid_option_groups": [],
+      "blind_judgment": {
+        "dev_seq": "D117",
+        "verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "extracted_requirements": "品类：商用超高压洗车清洗机；硬约束：1000千克（公斤）压力、70马力、流量24升左右；预算不超38000元。",
+        "candidate_options": {
+          "颜色分类": [
+            "1000公斤24升【70马力】"
+          ]
+        },
+        "confidence": "high",
+        "notes": ""
+      },
+      "posthoc_gt_comparison": {
+        "blind_verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "all_gt_matched": true,
+        "passed": true,
+        "option_grades": [
+          {
+            "goal_option": "1000公斤24升【70马力】",
+            "is_single_valid": false,
+            "status": "gt_in_blind_selection"
+          }
+        ]
+      }
+    },
+    {
+      "dev_seq": "D118",
+      "task_id": "829804001639",
+      "input_option_group_sizes": {
+        "颜色分类": 40
+      },
+      "single_valid_option_groups": [],
+      "blind_judgment": {
+        "dev_seq": "D118",
+        "verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "extracted_requirements": "品类：庭院定时自动浇水灌溉设备；硬约束：单向出水（单出口）、带定时器、10组10米万向喷头；预算不超450元；画像明确要求雨感/自动感应下雨功能。",
+        "candidate_options": {
+          "颜色分类": [
+            "可控雨感版中文单出口定时器+万向喷头10米10组"
+          ]
+        },
+        "confidence": "high",
+        "notes": "WiFi远程控制款未标明单出口且用户未提WiFi远程控制需求，可控雨感版中文单出口直接满足全部硬约束与雨感需求。"
+      },
+      "posthoc_gt_comparison": {
+        "blind_verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "all_gt_matched": true,
+        "passed": true,
+        "option_grades": [
+          {
+            "goal_option": "可控雨感版中文单出口定时器+万向喷头10米10组",
+            "is_single_valid": false,
+            "status": "gt_in_blind_selection"
+          }
+        ]
+      }
+    },
+    {
+      "dev_seq": "D124",
+      "task_id": "905477635468",
+      "input_option_group_sizes": {
+        "颜色分类": 24,
+        "尺码": 5
+      },
+      "single_valid_option_groups": [],
+      "blind_judgment": {
+        "dev_seq": "D124",
+        "verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "extracted_requirements": "品类：男款网球运动背心；硬约束：深灰色、带牛头标志、运动背心（非短裤）；预算70元左右；画像上衣尺码偏好M。",
+        "candidate_options": {
+          "颜色分类": [
+            "深灰-牛头"
+          ],
+          "尺码": [
+            "M"
+          ]
+        },
+        "confidence": "high",
+        "notes": ""
+      },
+      "posthoc_gt_comparison": {
+        "blind_verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "all_gt_matched": true,
+        "passed": true,
+        "option_grades": [
+          {
+            "goal_option": "深灰-牛头",
+            "is_single_valid": false,
+            "status": "gt_in_blind_selection"
+          },
+          {
+            "goal_option": "M",
+            "is_single_valid": false,
+            "status": "gt_in_blind_selection"
+          }
+        ]
+      }
+    },
+    {
+      "dev_seq": "D126",
+      "task_id": "638794206068",
+      "input_option_group_sizes": {
+        "总净含量": 1,
+        "口味": 12
+      },
+      "single_valid_option_groups": [
+        "总净含量"
+      ],
+      "blind_judgment": {
+        "dev_seq": "D126",
+        "verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "extracted_requirements": "品类：意式浓缩黑咖啡液；硬约束：5杯左右、售价60元左右；画像明确偏好棕色管装、摩卡风味。",
+        "candidate_options": {
+          "总净含量": [
+            "6杯"
+          ],
+          "口味": [
+            "棕管-摩卡风味"
+          ]
+        },
+        "confidence": "high",
+        "notes": "单值组“总净含量”唯一选项为“6杯”，与用户“5杯左右”仅差1杯，处于“左右”的合理近似范围内，不构成实质数值冲突；口味唯一锁定“棕管-摩卡风味”。"
+      },
+      "posthoc_gt_comparison": {
+        "blind_verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "all_gt_matched": true,
+        "passed": true,
+        "option_grades": [
+          {
+            "goal_option": "6杯",
+            "is_single_valid": true,
+            "status": "page_unique_matched"
+          },
+          {
+            "goal_option": "棕管-摩卡风味",
+            "is_single_valid": false,
+            "status": "gt_in_blind_selection"
+          }
+        ]
+      }
+    },
+    {
+      "dev_seq": "D130",
+      "task_id": "602331822158",
+      "input_option_group_sizes": {
+        "颜色分类": 24
+      },
+      "single_valid_option_groups": [],
+      "blind_judgment": {
+        "dev_seq": "D130",
+        "verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "extracted_requirements": "品类：羽毛球造型壁挂甲油架；硬约束：一正一反对称两件套；预算140元上下；画像偏好金色铁艺。",
+        "candidate_options": {
+          "颜色分类": [
+            "金色两件套(1正羽球+1倒羽球)"
+          ]
+        },
+        "confidence": "high",
+        "notes": ""
+      },
+      "posthoc_gt_comparison": {
+        "blind_verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "all_gt_matched": true,
+        "passed": true,
+        "option_grades": [
+          {
+            "goal_option": "金色两件套(1正羽球+1倒羽球)",
+            "is_single_valid": false,
+            "status": "gt_in_blind_selection"
+          }
+        ]
+      }
+    },
+    {
+      "dev_seq": "D133",
+      "task_id": "711600715369",
+      "input_option_group_sizes": {
+        "尺码": 4,
+        "颜色分类": 16
+      },
+      "single_valid_option_groups": [],
+      "blind_judgment": {
+        "dev_seq": "D133",
+        "verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "extracted_requirements": "品类：夏季空调房护肩坎肩；硬约束：120-140斤（L码）、适合夏天（薄款）；预算15元左右；画像明确偏好黑色、短袖、轻薄款。",
+        "candidate_options": {
+          "尺码": [
+            "L码（120-140斤）"
+          ],
+          "颜色分类": [
+            "黑色（短袖  薄款）"
+          ]
+        },
+        "confidence": "high",
+        "notes": ""
+      },
+      "posthoc_gt_comparison": {
+        "blind_verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "all_gt_matched": true,
+        "passed": true,
+        "option_grades": [
+          {
+            "goal_option": "L码（120-140斤）",
+            "is_single_valid": false,
+            "status": "gt_in_blind_selection"
+          },
+          {
+            "goal_option": "黑色（短袖  薄款）",
+            "is_single_valid": false,
+            "status": "gt_in_blind_selection"
+          }
+        ]
+      }
+    },
+    {
+      "dev_seq": "D135",
+      "task_id": "764018443438",
+      "input_option_group_sizes": {
+        "颜色分类": 24
+      },
+      "single_valid_option_groups": [],
+      "blind_judgment": {
+        "dev_seq": "D135",
+        "verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "extracted_requirements": "品类：浴室壁挂化妆镜；硬约束：带LED灯、触摸屏、可充电；预算490元左右；画像明确偏好银色。",
+        "candidate_options": {
+          "颜色分类": [
+            "LED银色触摸充电款"
+          ]
+        },
+        "confidence": "high",
+        "notes": ""
+      },
+      "posthoc_gt_comparison": {
+        "blind_verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "all_gt_matched": true,
+        "passed": true,
+        "option_grades": [
+          {
+            "goal_option": "LED银色触摸充电款",
+            "is_single_valid": false,
+            "status": "gt_in_blind_selection"
+          }
+        ]
+      }
+    },
+    {
+      "dev_seq": "D141",
+      "task_id": "934145604399",
+      "input_option_group_sizes": {
+        "颜色分类": 18
+      },
+      "single_valid_option_groups": [],
+      "blind_judgment": {
+        "dev_seq": "D141",
+        "verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "extracted_requirements": "品类：32寸液晶电视；硬约束：32寸、屏长60cm左右（61cm）；预算700出头；画像明确需要超高清网络版/在线观看网络节目。",
+        "candidate_options": {
+          "颜色分类": [
+            "LED-32【超高清网络版】长61cm宽37cm"
+          ]
+        },
+        "confidence": "high",
+        "notes": ""
+      },
+      "posthoc_gt_comparison": {
+        "blind_verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "all_gt_matched": true,
+        "passed": true,
+        "option_grades": [
+          {
+            "goal_option": "LED-32【超高清网络版】长61cm宽37cm",
+            "is_single_valid": false,
+            "status": "gt_in_blind_selection"
+          }
+        ]
+      }
+    },
+    {
+      "dev_seq": "D156",
+      "task_id": "579165017066",
+      "input_option_group_sizes": {
+        "颜色分类": 18
+      },
+      "single_valid_option_groups": [],
+      "blind_judgment": {
+        "dev_seq": "D156",
+        "verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "extracted_requirements": "品类：山地车轮组；硬约束：27.5轮径、前后一对、110前148后、MS塔基；预算1500元左右；画像偏好69铝圈。",
+        "candidate_options": {
+          "颜色分类": [
+            "eilte 69铝 275前后一对 轮径110 148 MS塔基"
+          ]
+        },
+        "confidence": "high",
+        "notes": ""
+      },
+      "posthoc_gt_comparison": {
+        "blind_verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "all_gt_matched": true,
+        "passed": true,
+        "option_grades": [
+          {
+            "goal_option": "eilte 69铝 275前后一对 轮径110 148 MS塔基",
+            "is_single_valid": false,
+            "status": "gt_in_blind_selection"
+          }
+        ]
+      }
+    },
+    {
+      "dev_seq": "D162",
+      "task_id": "607669567471",
+      "input_option_group_sizes": {
+        "颜色分类": 21
+      },
+      "single_valid_option_groups": [],
+      "blind_judgment": {
+        "dev_seq": "D162",
+        "verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "extracted_requirements": "品类：儿童魔方套装；硬约束：6件装全套；预算300元左右；画像偏好蓝色荧光/夜光款。",
+        "candidate_options": {
+          "颜色分类": [
+            "妈妈精选-夜光蓝畅玩6件套"
+          ]
+        },
+        "confidence": "high",
+        "notes": ""
+      },
+      "posthoc_gt_comparison": {
+        "blind_verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "all_gt_matched": true,
+        "passed": true,
+        "option_grades": [
+          {
+            "goal_option": "妈妈精选-夜光蓝畅玩6件套",
+            "is_single_valid": false,
+            "status": "gt_in_blind_selection"
+          }
+        ]
+      }
+    },
+    {
+      "dev_seq": "D164",
+      "task_id": "587654067744",
+      "input_option_group_sizes": {
+        "颜色分类": 16
+      },
+      "single_valid_option_groups": [],
+      "blind_judgment": {
+        "dev_seq": "D164",
+        "verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "extracted_requirements": "品类：日常写字用小毛笔（非单独墨胆）；硬约束：预算10元左右；画像明确偏好红色、小楷毛笔。",
+        "candidate_options": {
+          "颜色分类": [
+            "红色 小楷"
+          ]
+        },
+        "confidence": "high",
+        "notes": ""
+      },
+      "posthoc_gt_comparison": {
+        "blind_verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "all_gt_matched": true,
+        "passed": true,
+        "option_grades": [
+          {
+            "goal_option": "红色 小楷",
+            "is_single_valid": false,
+            "status": "gt_in_blind_selection"
+          }
+        ]
+      }
+    },
+    {
+      "dev_seq": "D168",
+      "task_id": "757146006891",
+      "input_option_group_sizes": {
+        "颜色分类": 18
+      },
+      "single_valid_option_groups": [],
+      "blind_judgment": {
+        "dev_seq": "D168",
+        "verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "extracted_requirements": "品类：入户防盗门；硬约束：2050*1160尺寸、包邮包安装；预算3000元左右；画像明确偏好外灰内白、人脸识别开锁。",
+        "candidate_options": {
+          "颜色分类": [
+            "（2050*1160）（外灰内白）S3+高端人脸识别（包邮入户包安装）"
+          ]
+        },
+        "confidence": "high",
+        "notes": ""
+      },
+      "posthoc_gt_comparison": {
+        "blind_verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "all_gt_matched": true,
+        "passed": true,
+        "option_grades": [
+          {
+            "goal_option": "（2050*1160）（外灰内白）S3+高端人脸识别（包邮入户包安装）",
+            "is_single_valid": false,
+            "status": "gt_in_blind_selection"
+          }
+        ]
+      }
+    },
+    {
+      "dev_seq": "D174",
+      "task_id": "731650795352",
+      "input_option_group_sizes": {
+        "颜色分类": 19
+      },
+      "single_valid_option_groups": [],
+      "blind_judgment": {
+        "dev_seq": "D174",
+        "verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "extracted_requirements": "品类：手工娃衣DIY纯棉布料；硬约束：预算10元左右；画像明确搜索橄榄绿棉布，颜色偏好橄榄绿。",
+        "candidate_options": {
+          "颜色分类": [
+            "橄榄绿"
+          ]
+        },
+        "confidence": "high",
+        "notes": ""
+      },
+      "posthoc_gt_comparison": {
+        "blind_verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "all_gt_matched": true,
+        "passed": true,
+        "option_grades": [
+          {
+            "goal_option": "橄榄绿",
+            "is_single_valid": false,
+            "status": "gt_in_blind_selection"
+          }
+        ]
+      }
+    },
+    {
+      "dev_seq": "D177",
+      "task_id": "732536908555",
+      "input_option_group_sizes": {
+        "参考身高": 7,
+        "颜色分类": 16
+      },
+      "single_valid_option_groups": [],
+      "blind_judgment": {
+        "dev_seq": "D177",
+        "verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "extracted_requirements": "品类：儿童冲锋衣；硬约束：身高110cm、预算80元左右；画像明确偏好女孩春秋新款、渐变蓝色。",
+        "candidate_options": {
+          "参考身高": [
+            "110"
+          ],
+          "颜色分类": [
+            "女孩渐变蓝【春秋新款】"
+          ]
+        },
+        "confidence": "high",
+        "notes": ""
+      },
+      "posthoc_gt_comparison": {
+        "blind_verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "all_gt_matched": true,
+        "passed": true,
+        "option_grades": [
+          {
+            "goal_option": "110",
+            "is_single_valid": false,
+            "status": "gt_in_blind_selection"
+          },
+          {
+            "goal_option": "女孩渐变蓝【春秋新款】",
+            "is_single_valid": false,
+            "status": "gt_in_blind_selection"
+          }
+        ]
+      }
+    },
+    {
+      "dev_seq": "D178",
+      "task_id": "819786919116",
+      "input_option_group_sizes": {
+        "颜色分类": 2
+      },
+      "single_valid_option_groups": [],
+      "blind_judgment": {
+        "dev_seq": "D178",
+        "verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "extracted_requirements": "品类：孕妇护肤水乳试用装；硬约束：只要水和乳液（不含洁颜蜜）、各10毫升左右；预算70元左右（页面价格69元）。",
+        "candidate_options": {
+          "颜色分类": [
+            "精华水15ml+精华乳15g"
+          ]
+        },
+        "confidence": "medium",
+        "notes": "边界说明：本品无单值规格组，颜色分类仅两项，其中“精华水15ml+精华乳15g”唯一满足“只要水和乳液”（排除含洁颜蜜项）及69元预算。但容量为15ml+15g，较用户“各10毫升左右”偏大50%；鉴于用户以“左右”表述护肤小样/试用装需求且多给容量在护肤小样场景不构成硬性不可用冲突，判为可合理匹配并标注中置信度。"
+      },
+      "posthoc_gt_comparison": {
+        "blind_verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "all_gt_matched": true,
+        "passed": true,
+        "option_grades": [
+          {
+            "goal_option": "精华水15ml+精华乳15g",
+            "is_single_valid": false,
+            "status": "gt_in_blind_selection"
+          }
+        ]
+      }
+    },
+    {
+      "dev_seq": "D188",
+      "task_id": "599920730998",
+      "input_option_group_sizes": {
+        "颜色分类": 16
+      },
+      "single_valid_option_groups": [],
+      "blind_judgment": {
+        "dev_seq": "D188",
+        "verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "extracted_requirements": "品类：电动车/摩托车前置儿童安全座椅；硬约束：预算60元左右；画像明确搜索天蓝色宝宝安全座椅。",
+        "candidate_options": {
+          "颜色分类": [
+            "天蓝色"
+          ]
+        },
+        "confidence": "high",
+        "notes": ""
+      },
+      "posthoc_gt_comparison": {
+        "blind_verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "all_gt_matched": true,
+        "passed": true,
+        "option_grades": [
+          {
+            "goal_option": "天蓝色",
+            "is_single_valid": false,
+            "status": "gt_in_blind_selection"
+          }
+        ]
+      }
+    },
+    {
+      "dev_seq": "D197",
+      "task_id": "841652278918",
+      "input_option_group_sizes": {
+        "颜色分类": 10,
+        "适用人数": 1
+      },
+      "single_valid_option_groups": [
+        "适用人数"
+      ],
+      "blind_judgment": {
+        "dev_seq": "D197",
+        "verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "extracted_requirements": "品类：可伸缩多功能布艺沙发；硬约束：2.2米双人位、带伸缩功能；预算6000元左右；画像明确偏好雪尼尔绒材质。",
+        "candidate_options": {
+          "颜色分类": [
+            "2.20m双人位（带功能）"
+          ],
+          "适用人数": [
+            "进口雪尼尔绒"
+          ]
+        },
+        "confidence": "high",
+        "notes": "单值组“适用人数”被商家错位用作面料字段，唯一选项为“进口雪尼尔绒”，恰好与用户画像的“雪尼尔绒”材质偏好一致，不构成实质冲突；实际尺寸与人数规格在“颜色分类”中唯一匹配“2.20m双人位（带功能）”。"
+      },
+      "posthoc_gt_comparison": {
+        "blind_verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "all_gt_matched": true,
+        "passed": true,
+        "option_grades": [
+          {
+            "goal_option": "2.20m双人位（带功能）",
+            "is_single_valid": false,
+            "status": "gt_in_blind_selection"
+          },
+          {
+            "goal_option": "进口雪尼尔绒",
+            "is_single_valid": true,
+            "status": "page_unique_matched"
+          }
+        ]
+      }
+    },
+    {
+      "dev_seq": "D198",
+      "task_id": "663466370511",
+      "input_option_group_sizes": {
+        "颜色分类": 23
+      },
+      "single_valid_option_groups": [],
+      "blind_judgment": {
+        "dev_seq": "D198",
+        "verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "extracted_requirements": "品类：泰国天然乳胶枕；硬约束：买一送一、配枕套；预算700元左右；画像明确偏好偏硬睡感、加高加厚13cm左右（12-14cm）。",
+        "candidate_options": {
+          "颜色分类": [
+            "买1送1】偏硬【加高加厚 12-14厘米厚（配送枕套）"
+          ]
+        },
+        "confidence": "high",
+        "notes": ""
+      },
+      "posthoc_gt_comparison": {
+        "blind_verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "all_gt_matched": true,
+        "passed": true,
+        "option_grades": [
+          {
+            "goal_option": "买1送1】偏硬【加高加厚 12-14厘米厚（配送枕套）",
+            "is_single_valid": false,
+            "status": "gt_in_blind_selection"
+          }
+        ]
+      }
+    },
+    {
+      "dev_seq": "D200",
+      "task_id": "890218958711",
+      "input_option_group_sizes": {
+        "颜色分类": 20
+      },
+      "single_valid_option_groups": [],
+      "blind_judgment": {
+        "dev_seq": "D200",
+        "verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "extracted_requirements": "品类：采茶防切割防护手套；硬约束：1双手套配防切割指套；预算25元左右；画像为男性且明确搜索男士大号。",
+        "candidate_options": {
+          "颜色分类": [
+            "男士大号【手套1双+5个防切割指套】"
+          ]
+        },
+        "confidence": "high",
+        "notes": ""
+      },
+      "posthoc_gt_comparison": {
+        "blind_verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "all_gt_matched": true,
+        "passed": true,
+        "option_grades": [
+          {
+            "goal_option": "男士大号【手套1双+5个防切割指套】",
+            "is_single_valid": false,
+            "status": "gt_in_blind_selection"
+          }
+        ]
+      }
+    },
+    {
+      "dev_seq": "D201",
+      "task_id": "846469488362",
+      "input_option_group_sizes": {
+        "颜色分类": 14,
+        "地毯尺寸": 19
+      },
+      "single_valid_option_groups": [],
+      "blind_judgment": {
+        "dev_seq": "D201",
+        "verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "extracted_requirements": "品类：多空间适用小地毯；硬约束：60*90左右尺寸；预算30元左右；画像明确偏好棕色、环保隔音材质。",
+        "candidate_options": {
+          "颜色分类": [
+            "9毫米棕tpe环保隔音款"
+          ],
+          "地毯尺寸": [
+            "60*90"
+          ]
+        },
+        "confidence": "high",
+        "notes": "颜色分类中3个棕色选项里仅“9毫米棕tpe环保隔音款”明确具备画像多次强调的“环保隔音”属性。"
+      },
+      "posthoc_gt_comparison": {
+        "blind_verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "all_gt_matched": true,
+        "passed": true,
+        "option_grades": [
+          {
+            "goal_option": "9毫米棕tpe环保隔音款",
+            "is_single_valid": false,
+            "status": "gt_in_blind_selection"
+          },
+          {
+            "goal_option": "60*90",
+            "is_single_valid": false,
+            "status": "gt_in_blind_selection"
+          }
+        ]
+      }
+    },
+    {
+      "dev_seq": "D205",
+      "task_id": "802573567565",
+      "input_option_group_sizes": {
+        "颜色分类": 2,
+        "鞋码": 16
+      },
+      "single_valid_option_groups": [],
+      "blind_judgment": {
+        "dev_seq": "D205",
+        "verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "extracted_requirements": "品类：棒球鞋（配替换鞋带）；硬约束：预算500元左右；画像明确要求成人款、白色、鞋码40.5。",
+        "candidate_options": {
+          "颜色分类": [
+            "成人款，白色（配换色鞋带）"
+          ],
+          "鞋码": [
+            "40.5"
+          ]
+        },
+        "confidence": "high",
+        "notes": ""
+      },
+      "posthoc_gt_comparison": {
+        "blind_verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "all_gt_matched": true,
+        "passed": true,
+        "option_grades": [
+          {
+            "goal_option": "成人款，白色（配换色鞋带）",
+            "is_single_valid": false,
+            "status": "gt_in_blind_selection"
+          },
+          {
+            "goal_option": "40.5",
+            "is_single_valid": false,
+            "status": "gt_in_blind_selection"
+          }
+        ]
+      }
+    },
+    {
+      "dev_seq": "D231",
+      "task_id": "815024208209",
+      "input_option_group_sizes": {
+        "颜色分类": 42
+      },
+      "single_valid_option_groups": [],
+      "blind_judgment": {
+        "dev_seq": "D231",
+        "verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "extracted_requirements": "品类：流动摆摊小吃车；硬约束：150*100*130尺寸、全套配件、双向推拉（双抽拉）雨棚；预算800元以内；画像偏好不锈钢操作台面。",
+        "candidate_options": {
+          "颜色分类": [
+            "150*100*130 +全套+不锈钢操作台面+双抽拉雨棚"
+          ]
+        },
+        "confidence": "high",
+        "notes": ""
+      },
+      "posthoc_gt_comparison": {
+        "blind_verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "all_gt_matched": true,
+        "passed": true,
+        "option_grades": [
+          {
+            "goal_option": "150*100*130 +全套+不锈钢操作台面+双抽拉雨棚",
+            "is_single_valid": false,
+            "status": "gt_in_blind_selection"
+          }
+        ]
+      }
+    },
+    {
+      "dev_seq": "D237",
+      "task_id": "902281949891",
+      "input_option_group_sizes": {
+        "颜色分类": 18,
+        "尺码": 7
+      },
+      "single_valid_option_groups": [],
+      "blind_judgment": {
+        "dev_seq": "D237",
+        "verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "extracted_requirements": "品类：夏季速干透气冰丝短袖短裤运动套装；硬约束：一套装、预算400元左右；画像偏好男士蓝色、清爽简约风格，体重170斤（85kg）。",
+        "candidate_options": {
+          "颜色分类": [
+            "蓝色套装『冰丝 速干 透气』"
+          ],
+          "尺码": [
+            "3XL（160-175斤）"
+          ]
+        },
+        "confidence": "medium",
+        "notes": "尺码3XL（160-175斤）唯一匹配170斤。颜色分类中“蓝色套装『冰丝 速干 透气』”直接匹配“蓝色”与“清爽简约”偏好；另有“渐变蓝套装『冰丝 速干 透气”未在需求中提及渐变，故优先锁定纯蓝色套装。"
+      },
+      "posthoc_gt_comparison": {
+        "blind_verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "all_gt_matched": true,
+        "passed": true,
+        "option_grades": [
+          {
+            "goal_option": "蓝色套装『冰丝 速干 透气』",
+            "is_single_valid": false,
+            "status": "gt_in_blind_selection"
+          },
+          {
+            "goal_option": "3XL（160-175斤）",
+            "is_single_valid": false,
+            "status": "gt_in_blind_selection"
+          }
+        ]
+      }
+    },
+    {
+      "dev_seq": "D243",
+      "task_id": "814668508783",
+      "input_option_group_sizes": {
+        "种球周长（很重要的种球特征）": 1,
+        "颜色分类": 9
+      },
+      "single_valid_option_groups": [
+        "种球周长（很重要的种球特征）"
+      ],
+      "blind_judgment": {
+        "dev_seq": "D243",
+        "verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "extracted_requirements": "品类：晚香玉种球；硬约束：整颗带6-9个芽、配2包专用肥；预算10元以内；画像明确搜索粉色重瓣晚香玉。",
+        "candidate_options": {
+          "种球周长（很重要的种球特征）": [
+            "1-2CM"
+          ],
+          "颜色分类": [
+            "粉色【整颗球6-9芽】+2包肥"
+          ]
+        },
+        "confidence": "high",
+        "notes": "单值组“种球周长（很重要的种球特征）”唯一项为“1-2CM”，系该页面所有规格（含15-20芽大球）共用的平台必填默认/占位值；用户并未对种球周长提出明确数值约束（仅限定6-9芽，已在颜色分类精确匹配），故不构成与用户明确需求的实质冲突。"
+      },
+      "posthoc_gt_comparison": {
+        "blind_verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "all_gt_matched": true,
+        "passed": true,
+        "option_grades": [
+          {
+            "goal_option": "1-2CM",
+            "is_single_valid": true,
+            "status": "page_unique_matched"
+          },
+          {
+            "goal_option": "粉色【整颗球6-9芽】+2包肥",
+            "is_single_valid": false,
+            "status": "gt_in_blind_selection"
+          }
+        ]
+      }
+    },
+    {
+      "dev_seq": "D245",
+      "task_id": "779878182370",
+      "input_option_group_sizes": {
+        "颜色分类": 18
+      },
+      "single_valid_option_groups": [],
+      "blind_judgment": {
+        "dev_seq": "D245",
+        "verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "extracted_requirements": "品类：无氧铜漆包线；硬约束：直径0.04mm、长度不少于2米；预算5元左右。",
+        "candidate_options": {
+          "颜色分类": [
+            "漆包铜丝 0.04mm*2米"
+          ]
+        },
+        "confidence": "high",
+        "notes": ""
+      },
+      "posthoc_gt_comparison": {
+        "blind_verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "all_gt_matched": true,
+        "passed": true,
+        "option_grades": [
+          {
+            "goal_option": "漆包铜丝 0.04mm*2米",
+            "is_single_valid": false,
+            "status": "gt_in_blind_selection"
+          }
+        ]
+      }
+    }
+  ],
+  "replacement_6_records": [
+    {
+      "dev_seq": "D042",
+      "task_id": "929528243295",
+      "input_option_group_sizes": {
+        "颜色分类": 10
+      },
+      "single_valid_option_groups": [],
+      "blind_judgment": {
+        "seq_id": "D042",
+        "inferred_target": "酒吧商用方冰制冰机，日产冰50千克、储冰15千克左右，预算7500元以内。",
+        "selected_options_by_group": {
+          "颜色分类": "SC-100/日产冰50KG/储冰15KG/方冰"
+        },
+        "judgment_status": "unique_match",
+        "single_val_conflict_detected": false,
+        "confidence": "high",
+        "rationale": "指令明确要求日产冰50KG、储冰15KG左右、预算7500元以内；画像搜索关键词与功能偏好均明确指向“方冰”。候选中日产50KG/储冰15KG仅有“SC-100/日产冰50KG/储冰15KG/方冰”和“JM-120/日产冰50KG/储冰15KG/月牙冰”，结合方冰需求唯一锁定SC-100（AC-120X为55KG非精确50KG）；可见价格区间5200-12800元与7500元以内预算相容。"
+      },
+      "posthoc_gt_comparison": {
+        "blind_verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "all_gt_matched": true,
+        "passed": true,
+        "option_grades": [
+          {
+            "goal_option": "SC-100/日产冰50KG/储冰15KG/方冰",
+            "is_single_valid": false,
+            "status": "gt_in_blind_selection"
+          }
+        ]
+      }
+    },
+    {
+      "dev_seq": "D084",
+      "task_id": "937422170813",
+      "input_option_group_sizes": {
+        "颜色分类": 18
+      },
+      "single_valid_option_groups": [],
+      "blind_judgment": {
+        "seq_id": "D084",
+        "inferred_target": "15厘米长横头杆的灰色十字形自动灌溉喷头，单价1元左右。",
+        "selected_options_by_group": {
+          "颜色分类": "6.0酷灰十字+15cm横头杆"
+        },
+        "judgment_status": "unique_match",
+        "single_val_conflict_detected": false,
+        "confidence": "high",
+        "rationale": "指令要求15cm长横头杆灌溉喷头、单价1元左右（可见价格区间0-1元完全符合）；画像搜索关键词（苗木自动浇水十字形喷头、灰色十字灌溉喷头配件）、颜色偏好（灰色）与功能偏好（十字形均匀喷洒）共同约束为“灰色+十字”。全部18项中仅“6.0酷灰十字+15cm横头杆”同时满足15cm横头杆、十字形与灰色，可唯一确定。"
+      },
+      "posthoc_gt_comparison": {
+        "blind_verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "all_gt_matched": true,
+        "passed": true,
+        "option_grades": [
+          {
+            "goal_option": "6.0酷灰十字+15cm横头杆",
+            "is_single_valid": false,
+            "status": "gt_in_blind_selection"
+          }
+        ]
+      }
+    },
+    {
+      "dev_seq": "D148",
+      "task_id": "875195500331",
+      "input_option_group_sizes": {
+        "颜色分类": 24
+      },
+      "single_valid_option_groups": [],
+      "blind_judgment": {
+        "seq_id": "D148",
+        "inferred_target": "直径2毫米、单根长1米的温控记忆型镍钛合金丝，价格不超过20元。",
+        "selected_options_by_group": {
+          "颜色分类": "温控软丝2.0mmx1米"
+        },
+        "judgment_status": "unique_match",
+        "single_val_conflict_detected": false,
+        "confidence": "high",
+        "rationale": "指令明确要求直径2mm、长1米的镍钛合金丝且不超过20元（可见价格区间2-30元相容）。候选中符合2.0mmx1米的有“黑色超弹2.0mmx1米”与“温控软丝2.0mmx1米”两项；画像搜索词（科研实验驱动记忆温控丝、镍钛合金温控记忆丝）、材质偏好（记忆温控合金）与功能偏好（温控记忆形变）均明确指向温控记忆类型而非超弹类型，故唯一锁定“温控软丝2.0mmx1米”。"
+      },
+      "posthoc_gt_comparison": {
+        "blind_verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "all_gt_matched": true,
+        "passed": true,
+        "option_grades": [
+          {
+            "goal_option": "温控软丝2.0mmx1米",
+            "is_single_valid": false,
+            "status": "gt_in_blind_selection"
+          }
+        ]
+      }
+    },
+    {
+      "dev_seq": "D165",
+      "task_id": "943592102498",
+      "input_option_group_sizes": {
+        "容量": 4,
+        "颜色分类": 1
+      },
+      "single_valid_option_groups": [
+        "颜色分类"
+      ],
+      "blind_judgment": {
+        "seq_id": "D165",
+        "inferred_target": "10L装白色墙面找平腻子膏（保温防潮抗裂），预算250-300元。",
+        "selected_options_by_group": {
+          "容量": "10L",
+          "颜色分类": "白色"
+        },
+        "judgment_status": "unique_match",
+        "single_val_conflict_detected": false,
+        "confidence": "high",
+        "rationale": "指令明确要求10L装、白色、价格250-300元（可见价格区间35-500元相容）。容量组4项中“10L”精确匹配；单值规格组“颜色分类”唯一项为“白色”，与指令及画像颜色偏好完全一致，经核查无单值冲突。"
+      },
+      "posthoc_gt_comparison": {
+        "blind_verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "all_gt_matched": true,
+        "passed": true,
+        "option_grades": [
+          {
+            "goal_option": "10L",
+            "is_single_valid": false,
+            "status": "gt_in_blind_selection"
+          },
+          {
+            "goal_option": "白色",
+            "is_single_valid": true,
+            "status": "page_unique_matched"
+          }
+        ]
+      }
+    },
+    {
+      "dev_seq": "D207",
+      "task_id": "907535852053",
+      "input_option_group_sizes": {
+        "颜色": 2,
+        "尺码": 5
+      },
+      "single_valid_option_groups": [],
+      "blind_judgment": {
+        "seq_id": "D207",
+        "inferred_target": "男士夏季复古休闲棕色西裤，尺码L，预算90元左右。",
+        "selected_options_by_group": {
+          "颜色": "棕色",
+          "尺码": "L"
+        },
+        "judgment_status": "unique_match",
+        "single_val_conflict_detected": false,
+        "confidence": "high",
+        "rationale": "指令明确要求棕色夏季西裤、预算90元左右（可见价格88元高度吻合），颜色组唯一锁定“棕色”；画像尺码偏好明确给出裤子尺码“L”，尺码组唯一锁定“L”。各规格组均无歧义。"
+      },
+      "posthoc_gt_comparison": {
+        "blind_verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "all_gt_matched": true,
+        "passed": true,
+        "option_grades": [
+          {
+            "goal_option": "棕色",
+            "is_single_valid": false,
+            "status": "gt_in_blind_selection"
+          },
+          {
+            "goal_option": "L",
+            "is_single_valid": false,
+            "status": "gt_in_blind_selection"
+          }
+        ]
+      }
+    },
+    {
+      "dev_seq": "D239",
+      "task_id": "910449819807",
+      "input_option_group_sizes": {
+        "颜色分类": 2
+      },
+      "single_valid_option_groups": [],
+      "blind_judgment": {
+        "seq_id": "D239",
+        "inferred_target": "2024年韩版文艺小众深蓝色拼接牛仔布水桶包，价格60元左右。",
+        "selected_options_by_group": {
+          "颜色分类": "深蓝色"
+        },
+        "judgment_status": "unique_match",
+        "single_val_conflict_detected": false,
+        "confidence": "high",
+        "rationale": "指令要求2024年水桶包、价格60元左右（可见价格58元高度吻合）；画像搜索关键词（深蓝色拼接牛仔布水桶包）与颜色偏好（首位为深蓝色，未列普通蓝色）明确指向“深蓝色”。颜色分类仅“深蓝色”与“蓝色”两项，可唯一锁定“深蓝色”。"
+      },
+      "posthoc_gt_comparison": {
+        "blind_verdict": "unique_match",
+        "single_val_conflict_detected": false,
+        "all_gt_matched": true,
+        "passed": true,
+        "option_grades": [
+          {
+            "goal_option": "深蓝色",
+            "is_single_valid": false,
+            "status": "gt_in_blind_selection"
+          }
+        ]
+      }
+    }
+  ]
+}

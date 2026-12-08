@@ -378,14 +378,25 @@ def build_blind_review_input(
     instruction_simple: str,
     persona: Mapping[str, Any],
     seq_id: str = "",
+    page_size: int = 50,
 ) -> dict[str, Any]:
-    """Build genuinely blind solvability review input (NO original_instruction, NO goal_options, NO title/asin)."""
+    """Build strictly GT-free blind solvability review input.
+
+    Guarantees:
+    - NEVER reads `instruction_options`, `goal_options`, `original_instruction`, `title`, or `shop_name`.
+    - Presents 100% of clickable options in every customization group (deterministically shuffled
+      using `task_id` seed only). If a group exceeds `page_size`, all options are preserved across
+      explicit pages (`option_groups_paged`) rather than truncated or GT-sampled.
+    - Scope note: validates whether visible user requirements support a coherent, unambiguous option
+      choice on this product's option structure; does NOT claim catalog-wide product uniqueness.
+    """
     task_id = str(source_item["asin"])
-    rng = random.Random(int(hashlib.sha256(f"blind-review:{task_id}".encode("utf-8")).hexdigest()[:12], 16))
+    rng = random.Random(int(hashlib.sha256(f"blind-review-v2.1:{task_id}".encode("utf-8")).hexdigest()[:12], 16))
     cust = source_item.get("customization_options") or {}
     unlabeled_groups: dict[str, list[str]] = {}
-    ins = (source_item.get("instructions") or [{}])[0]
-    gt_opts_norm = {str(o).strip().lower() for o in extract_goal_options(ins)}
+    paged_groups: dict[str, list[list[str]]] = {}
+    single_val_groups: list[str] = []
+
     for gname, vals in cust.items():
         if not isinstance(vals, list):
             continue
@@ -394,20 +405,82 @@ def build_blind_review_input(
             for v in vals
             if isinstance(v, Mapping) and v.get("value") is not None
         ]
-        if len(opts) > 30:
-            must_keep = [o for o in opts if o.lower() in gt_opts_norm]
-            others = [o for o in opts if o.lower() not in gt_opts_norm]
-            rng.shuffle(others)
-            opts = must_keep + others[: max(0, 30 - len(must_keep))]
+        real_opts = [o for o in opts if "勿拍" not in o and "测试" not in o]
+        if len(real_opts) == 1:
+            single_val_groups.append(str(gname))
         rng.shuffle(opts)
         unlabeled_groups[str(gname)] = opts
+        if len(opts) > page_size:
+            paged_groups[str(gname)] = [opts[i : i + page_size] for i in range(0, len(opts), page_size)]
+
     return {
         "seq_id": seq_id,
         "domain_zh": str(source_item.get("domain_zh") or ""),
         "category": str(source_item.get("category") or ""),
+        "pricing_range_visible": source_item.get("pricing") or [],
         "instruction_simple": str(instruction_simple).strip(),
         "user_persona": sanitize_persona(persona),
+        "single_valid_option_groups": single_val_groups,
         "unlabeled_option_groups": unlabeled_groups,
+        **({"option_groups_paged": paged_groups} if paged_groups else {}),
+    }
+
+
+def compare_blind_judgment_to_gt(
+    source_item: Mapping[str, Any],
+    blind_judgment: Mapping[str, Any],
+) -> dict[str, Any]:
+    """Independent post-hoc comparator: reads GT ONLY AFTER blind reviewer finishes."""
+    from data.task_governance import normalize_option_val
+
+    ins = (source_item.get("instructions") or [{}])[0]
+    goal_opts = extract_goal_options(ins)
+    cust = source_item.get("customization_options") or {}
+
+    def _opt_match(a: str, b: str) -> bool:
+        na, nb = normalize_option_val(a), normalize_option_val(b)
+        return bool(na and nb and (na == nb or na in nb or nb in na))
+
+    # Support both v2.1 `candidate_options` (group -> list[str]) and legacy `predicted_options` (group -> str)
+    cand_raw = blind_judgment.get("candidate_options")
+    pred_raw = blind_judgment.get("predicted_options")
+    all_selected: list[str] = []
+    if isinstance(cand_raw, Mapping):
+        for v in cand_raw.values():
+            if isinstance(v, list):
+                all_selected.extend(str(x) for x in v if x)
+            elif v:
+                all_selected.append(str(v))
+    elif isinstance(pred_raw, Mapping):
+        all_selected.extend(str(v) for v in pred_raw.values() if v)
+
+    verdict = str(blind_judgment.get("verdict") or ("unique_match" if blind_judgment.get("blind_solvable") else "insufficient_info"))
+    sv_conflict = bool(blind_judgment.get("single_val_conflict_detected", False))
+
+    grades = []
+    all_gt_matched = True
+    for g in goal_opts:
+        is_sv = is_single_valid_option(g, cust)
+        matched = any(_opt_match(s, g) for s in all_selected)
+        if is_sv and not sv_conflict:
+            st = "page_unique_matched" if matched else "page_unique_auto_resolved"
+        elif is_sv and sv_conflict:
+            st = "page_unique_conflict_flagged"
+            all_gt_matched = False
+        elif matched:
+            st = "gt_in_blind_selection"
+        else:
+            st = "gt_missed_by_blind"
+            all_gt_matched = False
+        grades.append({"goal_option": g, "is_single_valid": is_sv, "status": st})
+
+    passed = (verdict == "unique_match") and (not sv_conflict) and all_gt_matched
+    return {
+        "blind_verdict": verdict,
+        "single_val_conflict_detected": sv_conflict,
+        "all_gt_matched": all_gt_matched,
+        "passed": passed,
+        "option_grades": grades,
     }
 
 

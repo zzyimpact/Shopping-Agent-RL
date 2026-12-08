@@ -1,5 +1,5 @@
 {
-  "schema_version": "phase2-task-governance-v2",
+  "schema_version": "phase2-task-governance-v2.1",
   "pool_name": "fresh_holdout_reserved_sources",
   "status": "reserved_source_not_generated",
   "scenario_target": "single_persona",

@@ -39,6 +39,7 @@ WORKSPACE_ROOT = PROJECT_ROOT.parent
 sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
 from data.task_governance import (
+    _token_matches_text,
     classify_goal_option_cue,
     extract_core_tokens,
     extract_goal_options,
@@ -185,10 +186,10 @@ def _matches_option(opt: str, haystack: str) -> bool:
     h = (haystack or "").lower()
     if not opt_norm or not h:
         return False
-    if opt_norm in h:
+    if _token_matches_text(opt_norm, h):
         return True
     tokens = extract_core_tokens(opt_norm) or [opt_norm]
-    return any(tok in h for tok in tokens if len(tok) >= 2 or any(ch.isdigit() for ch in tok))
+    return any(_token_matches_text(tok, h) for tok in tokens if len(tok) >= 2 or any(ch.isdigit() for ch in tok))
 
 
 def analyze_option_allocation_unified(

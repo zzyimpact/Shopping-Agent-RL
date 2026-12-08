@@ -1,12 +1,23 @@
 {
-  "schema_version": "phase2-task-governance-v2",
+  "schema_version": "phase2-task-governance-v2.1",
   "pool_name": "hard_slice_100_v1",
   "status": "verified_cpu_env_100_of_100",
   "scenario_target": "single_persona",
   "source_split": "train_single_persona_teacher_failed_never_trained",
   "task_count": 100,
   "task_ids_sha256": "f1582d0b5e4742032b3194609fc0b51888e94c3b68c3a267b0465f6f3d1752fc",
-  "notes": "Maintained Hard-Slice-100 v1: 100 never-student-trained official TRAIN-SP Teacher-all-failed tasks, 100/100 verified in real CPU WebAgentTextEnv + Lucene (99/100 visible BM25 Top-20).",
+  "notes": "Maintained Hard-Slice-100 v1: 100 never-student-trained official TRAIN-SP Teacher-all-failed tasks, 100/100 verified in real CPU WebAgentTextEnv + Lucene (99/100 visible BM25 Top-20). Title-cluster sibling 717784191483 (tc_f2d3cb8cc7) quarantined in governance v2.1.",
+  "quarantined_cluster_siblings": [
+    {
+      "task_id": "717784191483",
+      "title_cluster_id": "tc_f2d3cb8cc7",
+      "domain_zh": "家用电器数码",
+      "previous_role": "train_pool_v2_official_sp",
+      "sft_pool": "teacher_failed_598",
+      "in_frozen_sft": false,
+      "in_grpo_u50": false
+    }
+  ],
   "tasks": [
     {
       "task_id": "909206300867",
@@ -563,7 +574,7 @@
       "n_teacher_sp_attempts": 2,
       "last_failure_bucket": "target_purchased_spec_or_price_fail",
       "official_option_cues": [
-        "implicit_in_persona_recent_keywords",
+        "single_valid_option_in_group",
         "implicit_in_persona_recent_keywords"
       ]
     },
@@ -1799,11 +1810,13 @@
       "has_single_val_group": false,
       "sft_pool": "teacher_failed_598",
       "role_status": "verified_cpu_env_100_of_100",
-      "quality_flags": [],
+      "quality_flags": [
+        "truly_underspecified_official_persona"
+      ],
       "n_teacher_sp_attempts": 2,
       "last_failure_bucket": "target_purchased_spec_or_price_fail",
       "official_option_cues": [
-        "explicit_in_instruction_simple"
+        "truly_underspecified"
       ]
     },
     {

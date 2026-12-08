@@ -105,8 +105,10 @@ def classify_episode(row: Mapping[str, Any]) -> dict[str, Any]:
         primary = "success"
     elif status == "malformed_action":
         primary = "format_error"
-    elif status == "invalid_action":
+    elif status in {"invalid_action", "invalid_action_exhausted"}:
         primary = "invalid_action"
+    elif status == "loop_aborted":
+        primary = "step_limit_loop"
     elif status == "context_limit":
         primary = "context_limit"
     elif not outcome["finished"]:

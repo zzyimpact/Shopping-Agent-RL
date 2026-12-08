@@ -1,0 +1,1044 @@
+{
+  "schema_version": "phase2-eval-v2-report-v1.1",
+  "baseline": {
+    "label": "Phase1-E0-Base (replay)",
+    "source_path": "/Users/zzy/Desktop/Coding/shop-rl/phase1-assets-intake/phase1-closeout-interim-v1/x/replay-full-and-pilot/replay-pilot-20261201/full/replay_E0.jsonl",
+    "trace_provenance": "replay_reconstructed",
+    "identity": {
+      "run_id": "E0",
+      "scenario": "single_persona",
+      "harness_version": "v1-replay",
+      "source_type": "phase1_verified_replay"
+    },
+    "episodes": 1343,
+    "has_turn_observations": true,
+    "terminal_metrics": {
+      "r_loose": 0.2523,
+      "r_strict": 0.117,
+      "r_succ": 0.1028,
+      "r_finish": 0.4028,
+      "r_category": 0.3991,
+      "r_attribute": 0.2627,
+      "r_option": 0.125,
+      "r_price": 0.3723
+    },
+    "status_counts": {
+      "context_limit": 57,
+      "invalid_action": 395,
+      "malformed_action": 22,
+      "max_steps": 328,
+      "success": 138,
+      "terminal_unsuccessful": 403
+    },
+    "taxonomy_schema": "coarse_11_public_fields",
+    "taxonomy_note": "Uses the 11-class public-field error_taxonomy (with V2 terminations mapped into invalid_action/step_limit_loop), distinct from the Phase I retrospective 18-class MECE tree.",
+    "taxonomy_primary_counts": {
+      "success": 138,
+      "wrong_category": 10,
+      "attribute_mismatch": 275,
+      "option_mismatch": 118,
+      "over_budget": 0,
+      "other_unsuccessful": 0,
+      "format_error": 22,
+      "invalid_action": 395,
+      "context_limit": 57,
+      "step_limit_loop": 328,
+      "step_limit_wander": 0
+    },
+    "taxonomy_primary_rates": {
+      "success": 0.1028,
+      "wrong_category": 0.0074,
+      "attribute_mismatch": 0.2048,
+      "option_mismatch": 0.0879,
+      "over_budget": 0.0,
+      "other_unsuccessful": 0.0,
+      "format_error": 0.0164,
+      "invalid_action": 0.2941,
+      "context_limit": 0.0424,
+      "step_limit_loop": 0.2442,
+      "step_limit_wander": 0.0
+    },
+    "process_metrics": {
+      "search_attempted_rate": {
+        "numerator": 1343,
+        "denominator": 1343,
+        "rate": 1.0,
+        "status": "ok"
+      },
+      "nominal_target_click_rate": {
+        "numerator": 504,
+        "denominator": 1343,
+        "rate": 0.3753,
+        "status": "ok"
+      },
+      "target_reach_rate": {
+        "numerator": 506,
+        "denominator": 1343,
+        "rate": 0.3768,
+        "status": "ok"
+      },
+      "p_succ_given_reached_target": {
+        "numerator": 138,
+        "denominator": 506,
+        "rate": 0.2727,
+        "status": "ok"
+      },
+      "backtrack_rate_given_wrong_first_click": {
+        "numerator": 165,
+        "denominator": 822,
+        "rate": 0.2007,
+        "status": "ok"
+      },
+      "recovery_rate_given_wrong_first_click": {
+        "numerator": 12,
+        "denominator": 822,
+        "rate": 0.0146,
+        "status": "ok"
+      },
+      "subpage_visit_rate": {
+        "numerator": 722,
+        "denominator": 1343,
+        "rate": 0.5376,
+        "status": "ok"
+      },
+      "subpage_death_rate": {
+        "numerator": 259,
+        "denominator": 722,
+        "rate": 0.3587,
+        "status": "ok"
+      },
+      "multi_group_completion_rate": {
+        "numerator": 31,
+        "denominator": 66,
+        "rate": 0.4697,
+        "status": "ok"
+      },
+      "multi_group_correct_rate": {
+        "numerator": 26,
+        "denominator": 66,
+        "rate": 0.3939,
+        "status": "ok"
+      },
+      "looping_rate": {
+        "numerator": 497,
+        "denominator": 1343,
+        "rate": 0.3701,
+        "status": "ok"
+      },
+      "invalid_action_rate": {
+        "numerator": 395,
+        "denominator": 1343,
+        "rate": 0.2941,
+        "status": "ok"
+      },
+      "malformed_action_rate": {
+        "numerator": 22,
+        "denominator": 1343,
+        "rate": 0.0164,
+        "status": "ok"
+      },
+      "loop_aborted_rate": {
+        "numerator": 0,
+        "denominator": 1343,
+        "rate": 0.0,
+        "status": "ok"
+      },
+      "context_limit_rate": {
+        "numerator": 57,
+        "denominator": 1343,
+        "rate": 0.0424,
+        "status": "ok"
+      },
+      "mean_steps": 12.424,
+      "mean_generation_turns": 12.483
+    },
+    "harness_audit": {
+      "harness_versions_seen": [
+        "v1-replay"
+      ],
+      "total_interventions": 0,
+      "total_local_interventions": 0,
+      "total_normalized_actions": 0,
+      "by_intervention_type": {},
+      "episodes_with_intervention": 0,
+      "raw_vs_executed_diff_turns": 0,
+      "turns_with_modified_observation": 0,
+      "recovered_after_intervention_episodes": 0,
+      "v2_termination_counts": {},
+      "causality_note": "Post-intervention success is descriptive only; causal attribution requires same-task controlled A/B comparison."
+    },
+    "capability_slices": {
+      "option_complexity": {
+        "single_opt": {
+          "n": 1005,
+          "r_succ": 0.1104,
+          "r_finish": 0.4119,
+          "r_option": 0.1204,
+          "r_attribute": 0.2636
+        },
+        "multi_opt": {
+          "n": 338,
+          "r_succ": 0.0799,
+          "r_finish": 0.3757,
+          "r_option": 0.1386,
+          "r_attribute": 0.2601
+        }
+      },
+      "price_jump_risk": {
+        "opt_exceeds_budget": {
+          "n": 396,
+          "r_succ": 0.0934,
+          "r_finish": 0.4141,
+          "r_option": 0.1385,
+          "r_attribute": 0.2556
+        },
+        "within_budget": {
+          "n": 947,
+          "r_succ": 0.1067,
+          "r_finish": 0.3981,
+          "r_option": 0.1193,
+          "r_attribute": 0.2657
+        }
+      },
+      "price_jump_risk_p1_aligned": {
+        "opt_exceeds_budget_102pct": {
+          "n": 343,
+          "r_succ": 0.0875,
+          "r_finish": 0.4052,
+          "r_option": 0.1365,
+          "r_attribute": 0.2432
+        },
+        "within_budget_102pct": {
+          "n": 1000,
+          "r_succ": 0.108,
+          "r_finish": 0.402,
+          "r_option": 0.121,
+          "r_attribute": 0.2694
+        }
+      },
+      "domain_zh": {
+        "休闲娱乐文教": {
+          "n": 179,
+          "r_succ": 0.0615,
+          "r_finish": 0.3408,
+          "r_option": 0.0829,
+          "r_attribute": 0.2047
+        },
+        "家居家装": {
+          "n": 247,
+          "r_succ": 0.0931,
+          "r_finish": 0.3563,
+          "r_option": 0.1032,
+          "r_attribute": 0.2363
+        },
+        "家用电器数码": {
+          "n": 150,
+          "r_succ": 0.0733,
+          "r_finish": 0.3333,
+          "r_option": 0.0833,
+          "r_attribute": 0.2116
+        },
+        "服饰鞋包饰品": {
+          "n": 161,
+          "r_succ": 0.1304,
+          "r_finish": 0.3851,
+          "r_option": 0.177,
+          "r_attribute": 0.2796
+        },
+        "母婴儿童": {
+          "n": 67,
+          "r_succ": 0.0597,
+          "r_finish": 0.3284,
+          "r_option": 0.0896,
+          "r_attribute": 0.1904
+        },
+        "生产材料农用品": {
+          "n": 189,
+          "r_succ": 0.1164,
+          "r_finish": 0.4709,
+          "r_option": 0.1323,
+          "r_attribute": 0.2808
+        },
+        "美妆个护健康": {
+          "n": 183,
+          "r_succ": 0.153,
+          "r_finish": 0.5027,
+          "r_option": 0.1776,
+          "r_attribute": 0.3704
+        },
+        "运动户外交通": {
+          "n": 81,
+          "r_succ": 0.0988,
+          "r_finish": 0.3827,
+          "r_option": 0.1173,
+          "r_attribute": 0.2353
+        },
+        "食品饮品": {
+          "n": 86,
+          "r_succ": 0.1163,
+          "r_finish": 0.5349,
+          "r_option": 0.157,
+          "r_attribute": 0.3297
+        }
+      }
+    },
+    "slice_definitions": {
+      "price_jump_risk": "task_governance definition: substring-fallback option-price match & any goal option price > verbal_budget (no tolerance)",
+      "price_jump_risk_p1_aligned": "Phase I retrospective definition: exact option-price match & max(goal_opt_prices) > stated_budget * 1.02"
+    }
+  },
+  "candidate": {
+    "label": "Phase1-E1-SFT (replay)",
+    "source_path": "/Users/zzy/Desktop/Coding/shop-rl/phase1-assets-intake/phase1-closeout-interim-v1/x/replay-full-and-pilot/replay-pilot-20261201/full/replay_E1.jsonl",
+    "trace_provenance": "replay_reconstructed",
+    "identity": {
+      "run_id": "E1",
+      "scenario": "single_persona",
+      "harness_version": "v1-replay",
+      "source_type": "phase1_verified_replay"
+    },
+    "episodes": 1343,
+    "has_turn_observations": true,
+    "terminal_metrics": {
+      "r_loose": 0.5371,
+      "r_strict": 0.3152,
+      "r_succ": 0.271,
+      "r_finish": 0.7744,
+      "r_category": 0.7643,
+      "r_attribute": 0.5644,
+      "r_option": 0.3387,
+      "r_price": 0.7111
+    },
+    "status_counts": {
+      "context_limit": 42,
+      "invalid_action": 63,
+      "malformed_action": 16,
+      "max_steps": 182,
+      "success": 364,
+      "terminal_unsuccessful": 676
+    },
+    "taxonomy_schema": "coarse_11_public_fields",
+    "taxonomy_note": "Uses the 11-class public-field error_taxonomy (with V2 terminations mapped into invalid_action/step_limit_loop), distinct from the Phase I retrospective 18-class MECE tree.",
+    "taxonomy_primary_counts": {
+      "success": 364,
+      "wrong_category": 27,
+      "attribute_mismatch": 417,
+      "option_mismatch": 232,
+      "over_budget": 0,
+      "other_unsuccessful": 0,
+      "format_error": 16,
+      "invalid_action": 63,
+      "context_limit": 42,
+      "step_limit_loop": 180,
+      "step_limit_wander": 2
+    },
+    "taxonomy_primary_rates": {
+      "success": 0.271,
+      "wrong_category": 0.0201,
+      "attribute_mismatch": 0.3105,
+      "option_mismatch": 0.1727,
+      "over_budget": 0.0,
+      "other_unsuccessful": 0.0,
+      "format_error": 0.0119,
+      "invalid_action": 0.0469,
+      "context_limit": 0.0313,
+      "step_limit_loop": 0.134,
+      "step_limit_wander": 0.0015
+    },
+    "process_metrics": {
+      "search_attempted_rate": {
+        "numerator": 1343,
+        "denominator": 1343,
+        "rate": 1.0,
+        "status": "ok"
+      },
+      "nominal_target_click_rate": {
+        "numerator": 626,
+        "denominator": 1343,
+        "rate": 0.4661,
+        "status": "ok"
+      },
+      "target_reach_rate": {
+        "numerator": 637,
+        "denominator": 1343,
+        "rate": 0.4743,
+        "status": "ok"
+      },
+      "p_succ_given_reached_target": {
+        "numerator": 364,
+        "denominator": 637,
+        "rate": 0.5714,
+        "status": "ok"
+      },
+      "backtrack_rate_given_wrong_first_click": {
+        "numerator": 80,
+        "denominator": 692,
+        "rate": 0.1156,
+        "status": "ok"
+      },
+      "recovery_rate_given_wrong_first_click": {
+        "numerator": 11,
+        "denominator": 692,
+        "rate": 0.0159,
+        "status": "ok"
+      },
+      "subpage_visit_rate": {
+        "numerator": 47,
+        "denominator": 1343,
+        "rate": 0.035,
+        "status": "ok"
+      },
+      "subpage_death_rate": {
+        "numerator": 16,
+        "denominator": 47,
+        "rate": 0.3404,
+        "status": "ok"
+      },
+      "multi_group_completion_rate": {
+        "numerator": 33,
+        "denominator": 127,
+        "rate": 0.2598,
+        "status": "ok"
+      },
+      "multi_group_correct_rate": {
+        "numerator": 24,
+        "denominator": 127,
+        "rate": 0.189,
+        "status": "ok"
+      },
+      "looping_rate": {
+        "numerator": 237,
+        "denominator": 1343,
+        "rate": 0.1765,
+        "status": "ok"
+      },
+      "invalid_action_rate": {
+        "numerator": 63,
+        "denominator": 1343,
+        "rate": 0.0469,
+        "status": "ok"
+      },
+      "malformed_action_rate": {
+        "numerator": 16,
+        "denominator": 1343,
+        "rate": 0.0119,
+        "status": "ok"
+      },
+      "loop_aborted_rate": {
+        "numerator": 0,
+        "denominator": 1343,
+        "rate": 0.0,
+        "status": "ok"
+      },
+      "context_limit_rate": {
+        "numerator": 42,
+        "denominator": 1343,
+        "rate": 0.0313,
+        "status": "ok"
+      },
+      "mean_steps": 8.363,
+      "mean_generation_turns": 8.407
+    },
+    "harness_audit": {
+      "harness_versions_seen": [
+        "v1-replay"
+      ],
+      "total_interventions": 0,
+      "total_local_interventions": 0,
+      "total_normalized_actions": 0,
+      "by_intervention_type": {},
+      "episodes_with_intervention": 0,
+      "raw_vs_executed_diff_turns": 0,
+      "turns_with_modified_observation": 0,
+      "recovered_after_intervention_episodes": 0,
+      "v2_termination_counts": {},
+      "causality_note": "Post-intervention success is descriptive only; causal attribution requires same-task controlled A/B comparison."
+    },
+    "capability_slices": {
+      "option_complexity": {
+        "single_opt": {
+          "n": 1005,
+          "r_succ": 0.3363,
+          "r_finish": 0.8,
+          "r_option": 0.3711,
+          "r_attribute": 0.5858
+        },
+        "multi_opt": {
+          "n": 338,
+          "r_succ": 0.0769,
+          "r_finish": 0.6982,
+          "r_option": 0.2421,
+          "r_attribute": 0.5008
+        }
+      },
+      "price_jump_risk": {
+        "opt_exceeds_budget": {
+          "n": 396,
+          "r_succ": 0.1995,
+          "r_finish": 0.7172,
+          "r_option": 0.2967,
+          "r_attribute": 0.5208
+        },
+        "within_budget": {
+          "n": 947,
+          "r_succ": 0.301,
+          "r_finish": 0.7983,
+          "r_option": 0.3562,
+          "r_attribute": 0.5826
+        }
+      },
+      "price_jump_risk_p1_aligned": {
+        "opt_exceeds_budget_102pct": {
+          "n": 343,
+          "r_succ": 0.1808,
+          "r_finish": 0.7114,
+          "r_option": 0.2857,
+          "r_attribute": 0.5148
+        },
+        "within_budget_102pct": {
+          "n": 1000,
+          "r_succ": 0.302,
+          "r_finish": 0.796,
+          "r_option": 0.3568,
+          "r_attribute": 0.5814
+        }
+      },
+      "domain_zh": {
+        "休闲娱乐文教": {
+          "n": 179,
+          "r_succ": 0.1676,
+          "r_finish": 0.7374,
+          "r_option": 0.2216,
+          "r_attribute": 0.4943
+        },
+        "家居家装": {
+          "n": 247,
+          "r_succ": 0.2753,
+          "r_finish": 0.7692,
+          "r_option": 0.309,
+          "r_attribute": 0.5679
+        },
+        "家用电器数码": {
+          "n": 150,
+          "r_succ": 0.3267,
+          "r_finish": 0.7533,
+          "r_option": 0.37,
+          "r_attribute": 0.5912
+        },
+        "服饰鞋包饰品": {
+          "n": 161,
+          "r_succ": 0.2112,
+          "r_finish": 0.7081,
+          "r_option": 0.3219,
+          "r_attribute": 0.523
+        },
+        "母婴儿童": {
+          "n": 67,
+          "r_succ": 0.2388,
+          "r_finish": 0.8507,
+          "r_option": 0.3433,
+          "r_attribute": 0.6159
+        },
+        "生产材料农用品": {
+          "n": 189,
+          "r_succ": 0.2698,
+          "r_finish": 0.746,
+          "r_option": 0.3466,
+          "r_attribute": 0.5583
+        },
+        "美妆个护健康": {
+          "n": 183,
+          "r_succ": 0.377,
+          "r_finish": 0.8361,
+          "r_option": 0.4645,
+          "r_attribute": 0.6296
+        },
+        "运动户外交通": {
+          "n": 81,
+          "r_succ": 0.284,
+          "r_finish": 0.8148,
+          "r_option": 0.3333,
+          "r_attribute": 0.5552
+        },
+        "食品饮品": {
+          "n": 86,
+          "r_succ": 0.2791,
+          "r_finish": 0.8605,
+          "r_option": 0.3605,
+          "r_attribute": 0.574
+        }
+      }
+    },
+    "slice_definitions": {
+      "price_jump_risk": "task_governance definition: substring-fallback option-price match & any goal option price > verbal_budget (no tolerance)",
+      "price_jump_risk_p1_aligned": "Phase I retrospective definition: exact option-price match & max(goal_opt_prices) > stated_budget * 1.02"
+    }
+  },
+  "paired_comparison": {
+    "common_tasks": 1343,
+    "baseline_only_tasks": 0,
+    "candidate_only_tasks": 0,
+    "terminal_metric_deltas": {
+      "r_loose": 0.2848,
+      "r_strict": 0.1982,
+      "r_succ": 0.1683,
+      "r_finish": 0.3716,
+      "r_category": 0.3652,
+      "r_attribute": 0.3017,
+      "r_option": 0.2137,
+      "r_price": 0.3388
+    },
+    "r_succ_fixed_count": 286,
+    "r_succ_broken_count": 60,
+    "r_succ_mcnemar_p": 0.0,
+    "r_succ_bootstrap_95ci": [
+      0.143,
+      0.1951
+    ],
+    "shared_finished_conditional": {
+      "common_finished_count": 442,
+      "methodological_note": "Conditioning on r_finish_A == 1 and r_finish_B == 1 mitigates survivorship shift from finish-rate changes, but does NOT eliminate all selection bias; interpret alongside full-set paired deltas.",
+      "metrics": {
+        "r_succ": {
+          "baseline": 0.2579,
+          "candidate": 0.3801,
+          "delta": 0.1222
+        },
+        "r_category": {
+          "baseline": 0.991,
+          "candidate": 0.9864,
+          "delta": -0.0045
+        },
+        "r_attribute": {
+          "baseline": 0.6686,
+          "candidate": 0.7457,
+          "delta": 0.0771
+        },
+        "r_option": {
+          "baseline": 0.3141,
+          "candidate": 0.4623,
+          "delta": 0.1482
+        },
+        "r_price": {
+          "baseline": 0.9276,
+          "candidate": 0.9299,
+          "delta": 0.0023
+        }
+      }
+    },
+    "taxonomy_transition": {
+      "common_tasks": 1343,
+      "fixed": 286,
+      "broken": 60,
+      "matrix": {
+        "attribute_mismatch->attribute_mismatch": 133,
+        "attribute_mismatch->context_limit": 5,
+        "attribute_mismatch->format_error": 4,
+        "attribute_mismatch->invalid_action": 14,
+        "attribute_mismatch->option_mismatch": 24,
+        "attribute_mismatch->step_limit_loop": 36,
+        "attribute_mismatch->step_limit_wander": 1,
+        "attribute_mismatch->success": 54,
+        "attribute_mismatch->wrong_category": 4,
+        "context_limit->attribute_mismatch": 13,
+        "context_limit->context_limit": 7,
+        "context_limit->invalid_action": 7,
+        "context_limit->option_mismatch": 11,
+        "context_limit->step_limit_loop": 6,
+        "context_limit->step_limit_wander": 1,
+        "context_limit->success": 11,
+        "context_limit->wrong_category": 1,
+        "format_error->attribute_mismatch": 8,
+        "format_error->context_limit": 1,
+        "format_error->format_error": 2,
+        "format_error->option_mismatch": 3,
+        "format_error->step_limit_loop": 1,
+        "format_error->success": 7,
+        "invalid_action->attribute_mismatch": 126,
+        "invalid_action->context_limit": 11,
+        "invalid_action->format_error": 3,
+        "invalid_action->invalid_action": 17,
+        "invalid_action->option_mismatch": 75,
+        "invalid_action->step_limit_loop": 46,
+        "invalid_action->success": 110,
+        "invalid_action->wrong_category": 7,
+        "option_mismatch->attribute_mismatch": 16,
+        "option_mismatch->invalid_action": 4,
+        "option_mismatch->option_mismatch": 53,
+        "option_mismatch->step_limit_loop": 9,
+        "option_mismatch->success": 36,
+        "step_limit_loop->attribute_mismatch": 106,
+        "step_limit_loop->context_limit": 13,
+        "step_limit_loop->format_error": 4,
+        "step_limit_loop->invalid_action": 20,
+        "step_limit_loop->option_mismatch": 45,
+        "step_limit_loop->step_limit_loop": 65,
+        "step_limit_loop->success": 68,
+        "step_limit_loop->wrong_category": 7,
+        "success->attribute_mismatch": 12,
+        "success->context_limit": 5,
+        "success->format_error": 2,
+        "success->invalid_action": 1,
+        "success->option_mismatch": 20,
+        "success->step_limit_loop": 16,
+        "success->success": 78,
+        "success->wrong_category": 4,
+        "wrong_category->attribute_mismatch": 3,
+        "wrong_category->format_error": 1,
+        "wrong_category->option_mismatch": 1,
+        "wrong_category->step_limit_loop": 1,
+        "wrong_category->wrong_category": 4
+      }
+    },
+    "regressed_task_ids": [
+      "527276602328",
+      "565319875858",
+      "623001212207",
+      "638318527552",
+      "644274726361",
+      "653748528921",
+      "656477264290",
+      "671383326399",
+      "675652412920",
+      "676915953875",
+      "679987333808",
+      "692385500467",
+      "692625458972",
+      "693423339586",
+      "726000379556",
+      "728941316683",
+      "730027278518",
+      "733307052133",
+      "756926881879",
+      "777150746736",
+      "777826030447",
+      "793327883176",
+      "800388526560",
+      "816189993086",
+      "816694663456",
+      "822673165590",
+      "831741952453",
+      "836701832356",
+      "841105728554",
+      "841925901847",
+      "846990365245",
+      "847032450814",
+      "870211117297",
+      "895418002776",
+      "896154843803",
+      "896497884133",
+      "897515523992",
+      "898783550283",
+      "899185327566",
+      "899260389861",
+      "900712067857",
+      "902878539171",
+      "903409744038",
+      "904868788877",
+      "906111580499",
+      "910287701357",
+      "912217060810",
+      "912550790468",
+      "921309756284",
+      "921377999172",
+      "924675536721",
+      "928444258388",
+      "932059068652",
+      "932648123150",
+      "934981949702",
+      "935551409128",
+      "937649303649",
+      "938094428049",
+      "943563172665",
+      "944462493405"
+    ],
+    "recovered_task_ids": [
+      "13581617255",
+      "17240559785",
+      "531077968840",
+      "535823820181",
+      "554445201673",
+      "563815399328",
+      "564506492110",
+      "593292327917",
+      "608546247624",
+      "608827752493",
+      "610034724584",
+      "610244266458",
+      "610804707557",
+      "611178336131",
+      "622643357822",
+      "624773066102",
+      "624816382002",
+      "624935366232",
+      "628598789641",
+      "637636596736",
+      "639625199663",
+      "640065522722",
+      "640869585510",
+      "642151595487",
+      "643399722955",
+      "645336941594",
+      "654238072382",
+      "655808127322",
+      "656151359788",
+      "656603510799",
+      "661648188041",
+      "666034448469",
+      "666246698158",
+      "667721828887",
+      "673905854573",
+      "676471569499",
+      "676496020355",
+      "676779743109",
+      "677116099388",
+      "677117769089",
+      "677675193789",
+      "678001636915",
+      "679095357712",
+      "679402579068",
+      "679482943335",
+      "679965717313",
+      "680329372294",
+      "682540502866",
+      "687218840319",
+      "692842118261",
+      "692952632425",
+      "701219610224",
+      "703927902089",
+      "704100882209",
+      "704884776790",
+      "708638661518",
+      "710284842955",
+      "710354021319",
+      "710395689978",
+      "711434184006",
+      "711445419534",
+      "712628140453",
+      "712695405559",
+      "712921242373",
+      "713324276879",
+      "714322501868",
+      "717980338959",
+      "720075684866",
+      "721386826385",
+      "724988974873",
+      "727130683779",
+      "727482397611",
+      "728216851143",
+      "732550274923",
+      "733400640214",
+      "734463735855",
+      "734951102081",
+      "737184751841",
+      "737264256140",
+      "737410144147",
+      "740271605775",
+      "740279105389",
+      "740904027546",
+      "742524231193",
+      "743374484983",
+      "743829583845",
+      "744030995165",
+      "745554183800",
+      "746219577837",
+      "747901644739",
+      "750509081383",
+      "750556455302",
+      "751750150671",
+      "752159285800",
+      "752505612306",
+      "753895730071",
+      "757665244519",
+      "758337024636",
+      "758504827813",
+      "760292441000",
+      "761045915889",
+      "761302498524",
+      "762878854059",
+      "763421987663",
+      "765254015378",
+      "766275601646",
+      "766446380687",
+      "769083343902",
+      "770066922733",
+      "774139660810",
+      "774177878417",
+      "776841268691",
+      "777279083614",
+      "779551047659",
+      "782499149781",
+      "784316110808",
+      "786838448116",
+      "788146516430",
+      "789356726926",
+      "789384916290",
+      "794564389024",
+      "794885940237",
+      "798258208001",
+      "799273675669",
+      "799582822273",
+      "800908562220",
+      "803790296535",
+      "804645886896",
+      "805804245195",
+      "806836281376",
+      "809342305082",
+      "812128267802",
+      "812944683596",
+      "820708617510",
+      "821215967560",
+      "826019543617",
+      "826721677499",
+      "828380828380",
+      "828471379887",
+      "828548397730",
+      "828788761376",
+      "828972086522",
+      "829282887103",
+      "831032347232",
+      "832579706653",
+      "833362194455",
+      "836585651802",
+      "837719859768",
+      "838907895994",
+      "839166304553",
+      "841423966843",
+      "841526224701",
+      "844222595431",
+      "844485070370",
+      "845886022792",
+      "848973533755",
+      "849755264128",
+      "851473171713",
+      "851801651514",
+      "852648946493",
+      "853242068063",
+      "853691551657",
+      "853752094439",
+      "854608690744",
+      "856191694484",
+      "856765938183",
+      "857401632661",
+      "857779137251",
+      "857959239526",
+      "860930560309",
+      "861322037530",
+      "862637892021",
+      "865953891742",
+      "866040111998",
+      "867172350798",
+      "867510242711",
+      "868028914240",
+      "868462157244",
+      "868862705328",
+      "874389513832",
+      "877667718870",
+      "878116964592",
+      "879885911726",
+      "881536943094",
+      "886220044511",
+      "886626166593",
+      "890015474890",
+      "891015710031",
+      "891800699123",
+      "892551614188",
+      "893260128842",
+      "893533730903",
+      "893753369885",
+      "894819884350",
+      "895140231065",
+      "895489292025",
+      "896789222301",
+      "897878956786",
+      "898253268977",
+      "898805292839",
+      "898811260969",
+      "899641299221",
+      "900404316147",
+      "901992937429",
+      "902135075217",
+      "902179972576",
+      "902781886236",
+      "902855958147",
+      "902943897277",
+      "902962092149",
+      "903155850813",
+      "905374790576",
+      "906658546471",
+      "911276382870",
+      "912065133845",
+      "913761142817",
+      "914103544504",
+      "914844415058",
+      "914851739444",
+      "914977406830",
+      "916565658602",
+      "916621822624",
+      "918087254574",
+      "918830854883",
+      "918973901684",
+      "919426631037",
+      "919618283925",
+      "919804245371",
+      "920027361578",
+      "920395902644",
+      "920525185490",
+      "920724577194",
+      "921472400939",
+      "922146990096",
+      "922191665364",
+      "922208869804",
+      "922503883824",
+      "923850859273",
+      "924700981193",
+      "925906871865",
+      "926946854058",
+      "927581317566",
+      "927584490129",
+      "927975354850",
+      "928002806741",
+      "929053064248",
+      "929132287738",
+      "929496070830",
+      "929540114617",
+      "929554939986",
+      "930070605716",
+      "930815768094",
+      "931650237693",
+      "932128954211",
+      "932170612140",
+      "932619121988",
+      "933539665427",
+      "934999127131",
+      "935200113091",
+      "936514029133",
+      "936534541987",
+      "936636777562",
+      "936958210582",
+      "937486386085",
+      "938007185666",
+      "938101898326",
+      "938250753905",
+      "939105565819",
+      "939168541629",
+      "939182569294",
+      "939579505394",
+      "940122712975",
+      "940170389666",
+      "940174283504",
+      "940211748689",
+      "940261652787",
+      "941192581787",
+      "941470454117",
+      "942025696989",
+      "943189818317",
+      "943291078571",
+      "943474849871",
+      "943488743343",
+      "943888153165",
+      "944009734996",
+      "944507305562"
+    ]
+  }
+}

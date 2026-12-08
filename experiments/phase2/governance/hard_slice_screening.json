@@ -2,7 +2,7 @@
   "schema_version": "phase2-task-governance-v1",
   "source_pool": "official TRAIN-SP teacher_failed_598 & never_trained_any_model (533 tasks)",
   "total_source_pool": 533,
-  "excluded_count": 77,
+  "excluded_count": 67,
   "selected_count": 100,
   "excluded_tasks": [
     {
@@ -83,15 +83,6 @@
       "n_goal_opts": 1,
       "exclusion_reasons": [
         "v1_bracket_blocked_goal_option"
-      ],
-      "disposition": "retained_in_train_pool_v2_with_quality_flags"
-    },
-    {
-      "task_id": "619453768488",
-      "domain_zh": "服饰鞋包饰品",
-      "n_goal_opts": 1,
-      "exclusion_reasons": [
-        "truly_underspecified_official_persona"
       ],
       "disposition": "retained_in_train_pool_v2_with_quality_flags"
     },
@@ -197,15 +188,6 @@
       "disposition": "retained_in_train_pool_v2_with_quality_flags"
     },
     {
-      "task_id": "919418067944",
-      "domain_zh": "生产材料农用品",
-      "n_goal_opts": 2,
-      "exclusion_reasons": [
-        "truly_underspecified_official_persona"
-      ],
-      "disposition": "retained_in_train_pool_v2_with_quality_flags"
-    },
-    {
       "task_id": "680799898745",
       "domain_zh": "美妆个护健康",
       "n_goal_opts": 2,
@@ -270,29 +252,11 @@
       "disposition": "retained_in_train_pool_v2_with_quality_flags"
     },
     {
-      "task_id": "746113215977",
-      "domain_zh": "休闲娱乐文教",
-      "n_goal_opts": 3,
-      "exclusion_reasons": [
-        "truly_underspecified_official_persona"
-      ],
-      "disposition": "retained_in_train_pool_v2_with_quality_flags"
-    },
-    {
       "task_id": "532953212211",
       "domain_zh": "运动户外交通",
       "n_goal_opts": 1,
       "exclusion_reasons": [
         "v1_bracket_blocked_goal_option"
-      ],
-      "disposition": "retained_in_train_pool_v2_with_quality_flags"
-    },
-    {
-      "task_id": "878189809252",
-      "domain_zh": "服饰鞋包饰品",
-      "n_goal_opts": 2,
-      "exclusion_reasons": [
-        "truly_underspecified_official_persona"
       ],
       "disposition": "retained_in_train_pool_v2_with_quality_flags"
     },
@@ -320,15 +284,6 @@
       "n_goal_opts": 1,
       "exclusion_reasons": [
         "unmatched_goal_option"
-      ],
-      "disposition": "retained_in_train_pool_v2_with_quality_flags"
-    },
-    {
-      "task_id": "612867257616",
-      "domain_zh": "美妆个护健康",
-      "n_goal_opts": 1,
-      "exclusion_reasons": [
-        "truly_underspecified_official_persona"
       ],
       "disposition": "retained_in_train_pool_v2_with_quality_flags"
     },
@@ -432,15 +387,6 @@
       "disposition": "retained_in_train_pool_v2_with_quality_flags"
     },
     {
-      "task_id": "773631496304",
-      "domain_zh": "母婴儿童",
-      "n_goal_opts": 2,
-      "exclusion_reasons": [
-        "truly_underspecified_official_persona"
-      ],
-      "disposition": "retained_in_train_pool_v2_with_quality_flags"
-    },
-    {
       "task_id": "716522236672",
       "domain_zh": "生产材料农用品",
       "n_goal_opts": 1,
@@ -473,15 +419,6 @@
       "n_goal_opts": 2,
       "exclusion_reasons": [
         "empty_attribute_entry"
-      ],
-      "disposition": "retained_in_train_pool_v2_with_quality_flags"
-    },
-    {
-      "task_id": "742821644806",
-      "domain_zh": "服饰鞋包饰品",
-      "n_goal_opts": 2,
-      "exclusion_reasons": [
-        "truly_underspecified_official_persona"
       ],
       "disposition": "retained_in_train_pool_v2_with_quality_flags"
     },
@@ -604,15 +541,6 @@
       "disposition": "retained_in_train_pool_v2_with_quality_flags"
     },
     {
-      "task_id": "684393452779",
-      "domain_zh": "生产材料农用品",
-      "n_goal_opts": 1,
-      "exclusion_reasons": [
-        "truly_underspecified_official_persona"
-      ],
-      "disposition": "retained_in_train_pool_v2_with_quality_flags"
-    },
-    {
       "task_id": "934465150374",
       "domain_zh": "服饰鞋包饰品",
       "n_goal_opts": 1,
@@ -649,15 +577,6 @@
       "disposition": "retained_in_train_pool_v2_with_quality_flags"
     },
     {
-      "task_id": "927264349280",
-      "domain_zh": "美妆个护健康",
-      "n_goal_opts": 1,
-      "exclusion_reasons": [
-        "truly_underspecified_official_persona"
-      ],
-      "disposition": "retained_in_train_pool_v2_with_quality_flags"
-    },
-    {
       "task_id": "782718217896",
       "domain_zh": "运动户外交通",
       "n_goal_opts": 2,
@@ -681,15 +600,6 @@
       "n_goal_opts": 1,
       "exclusion_reasons": [
         "v1_bracket_blocked_goal_option"
-      ],
-      "disposition": "retained_in_train_pool_v2_with_quality_flags"
-    },
-    {
-      "task_id": "795645232036",
-      "domain_zh": "美妆个护健康",
-      "n_goal_opts": 1,
-      "exclusion_reasons": [
-        "truly_underspecified_official_persona"
       ],
       "disposition": "retained_in_train_pool_v2_with_quality_flags"
     },

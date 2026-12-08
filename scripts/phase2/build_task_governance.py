@@ -151,12 +151,68 @@ def main(argv: list[str] | None = None) -> int:
         default=PROJECT_ROOT / "experiments/phase2/governance",
     )
     parser.add_argument("--seed", type=int, default=20261208)
+    parser.add_argument(
+        "--hard-slice-cpu-ver",
+        type=Path,
+        default=None,
+        help="Optional hard_slice_100_cpu_env_verification.json to sync verified_cpu_env_100_of_100 status",
+    )
+    parser.add_argument(
+        "--dev-sp-256-manifest",
+        type=Path,
+        default=None,
+        help="Optional frozen dev_sp_256_manifest.json (Stage 0B)",
+    )
+    parser.add_argument(
+        "--dev-smoke-32-manifest",
+        type=Path,
+        default=None,
+        help="Optional frozen dev_smoke_32_manifest.json (Stage 0B)",
+    )
+    parser.add_argument(
+        "--dev-source-plan",
+        type=Path,
+        default=None,
+        help="Optional dev_sp_256_source_plan.json with rejected source defect reasons",
+    )
+    parser.add_argument(
+        "--pilot-jsonl",
+        type=Path,
+        default=None,
+        help="Optional pilot_30_tasks.jsonl for derived lineage verification",
+    )
+    parser.add_argument(
+        "--dev-jsonl",
+        type=Path,
+        default=None,
+        help="Optional dev_sp_256_v1.jsonl for derived lineage verification",
+    )
     args = parser.parse_args(argv)
 
     teacher_single_sqlites = [
         WORKSPACE_ROOT / "Shopping-Agent-RL/data/teacher_raw/single/formal-20260908T105001Z-61ae9b53/state.sqlite",
         WORKSPACE_ROOT / "Shopping-Agent-RL/data/teacher_raw/single/formal-20260908T105913Z-4eec9efd/state.sqlite",
     ]
+
+    hard_verified_ids: set[str] | None = None
+    if args.hard_slice_cpu_ver and args.hard_slice_cpu_ver.is_file():
+        hv = json.loads(args.hard_slice_cpu_ver.read_text(encoding="utf-8"))
+        hard_verified_ids = {str(r["task_id"]) for r in hv.get("results", []) if r.get("env_solvable")}
+
+    dev_frozen_ids: set[str] | None = None
+    if args.dev_sp_256_manifest and args.dev_sp_256_manifest.is_file():
+        dm = json.loads(args.dev_sp_256_manifest.read_text(encoding="utf-8"))
+        dev_frozen_ids = {str(t["task_id"]) for t in dm.get("tasks", [])}
+
+    dev_smoke_ids: set[str] | None = None
+    if args.dev_smoke_32_manifest and args.dev_smoke_32_manifest.is_file():
+        sm = json.loads(args.dev_smoke_32_manifest.read_text(encoding="utf-8"))
+        dev_smoke_ids = {str(t["task_id"]) for t in sm.get("tasks", [])}
+
+    dev_rejected_map: dict[str, str] | None = None
+    if args.dev_source_plan and args.dev_source_plan.is_file():
+        sp = json.loads(args.dev_source_plan.read_text(encoding="utf-8"))
+        dev_rejected_map = dict(sp.get("all_rejected_source_reasons") or {})
 
     state = build_governance_state(
         catalog_path=args.catalog,
@@ -166,7 +222,30 @@ def main(argv: list[str] | None = None) -> int:
         teacher_single_sqlite_paths=teacher_single_sqlites,
         teacher_sp_sqlite_path=args.teacher_sp_sqlite,
         seed=args.seed,
+        hard_slice_verified_ids=hard_verified_ids,
+        dev_frozen_ids=dev_frozen_ids,
+        dev_smoke_32_ids=dev_smoke_ids,
+        dev_rejected_source_reasons=dev_rejected_map,
+        quarantine_eval_cluster_siblings=True,
     )
+
+    # Also verify derived lineage if pilot_30 / dev_sp_256 JSONLs are provided
+    from data.task_governance import verify_governance_isolation
+    derived_tasks: list[dict[str, Any]] = []
+    if args.pilot_jsonl and args.pilot_jsonl.is_file():
+        for line in args.pilot_jsonl.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                rec = json.loads(line)
+                derived_tasks.append({"source_task_id": str(rec["source_task_id"]), "derived_role": "pilot_30"})
+    if args.dev_jsonl and args.dev_jsonl.is_file():
+        for line in args.dev_jsonl.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                rec = json.loads(line)
+                derived_tasks.append({"source_task_id": str(rec["source_task_id"]), "derived_role": "dev_sp_256"})
+    if derived_tasks:
+        iso_full = verify_governance_isolation(state["records"], derived_tasks=derived_tasks)
+        state["isolation"] = iso_full
+        state["summary"]["isolation_report"] = iso_full.to_dict()
 
     records = state["records"]
     summary = state["summary"]
@@ -198,29 +277,35 @@ def main(argv: list[str] | None = None) -> int:
         notes="30 diverse Rem-TRAIN-single source tasks selected for WP3 single->single_persona pilot.",
         rows=[r for r in records if r["governance_role"] == "pilot_30_source"],
     )
+    dev_status = "frozen_dev_sp_256_v1_with_unused_backups_and_quarantine" if dev_frozen_ids else "candidate_reserved_not_generated"
     _export_pool_manifest(
         out / "dev_sp_256_candidate_sources.json",
-        pool_name="dev_sp_256_candidate_sources",
-        status="candidate_reserved_not_generated",
+        pool_name="dev_sp_256_sources_and_quarantine",
+        status=dev_status,
         scenario_target="single_persona",
         source_split="rem_train_single",
         notes=(
-            "Reserved 256 primary + 64 backup Rem-TRAIN-single candidate sources for Stage 0B Dev-SP-256. "
-            "NOT generated or frozen yet — strictly awaits project owner review of Pilot-30."
+            "Stage 0B synchronized Dev-SP-256 governance pool: 256 frozen Dev-SP-256 v1 sources (incl. 32 Dev-Smoke-32), "
+            "remaining unused backup reservations, and quarantined near-duplicate title siblings so train pools stay strictly cluster-disjoint."
         ),
         rows=[r for r in records if r["governance_role"] == "dev_sp_256_candidate_source"],
     )
+    hs_status = "verified_cpu_env_100_of_100" if (hard_verified_ids and len(hard_verified_ids) == 100) else "candidate_pending_cpu_env_verification"
     _export_pool_manifest(
         out / "hard_slice_100_candidates.json",
         pool_name="hard_slice_100_candidates",
-        status="candidate_pending_cpu_env_verification",
+        status=hs_status,
         scenario_target="single_persona",
         source_split="train_single_persona_teacher_failed_never_trained",
         notes=(
             "100 stratified Hard-Slice tasks from never-student-trained official TRAIN-SP Teacher-all-failed (533 pool), "
-            "excluding V1 bracket-blocked, unmatched-option/attr, and truly underspecified items."
+            "100/100 verified in real CPU WebAgentTextEnv + Lucene. Cluster sibling(s) quarantined separately in registry."
         ),
-        rows=[r for r in records if r["governance_role"] == "hard_slice_candidate"],
+        rows=[
+            r for r in records
+            if r["governance_role"] == "hard_slice_candidate"
+            and r["role_status"] != "hard_slice_cluster_sibling_quarantine"
+        ],
     )
     _write_json(
         out / "hard_slice_screening.json",

@@ -1,12 +1,12 @@
 {
   "schema_version": "phase2-task-governance-v1",
-  "pool_name": "dev_sp_256_candidate_sources",
-  "status": "candidate_reserved_not_generated",
+  "pool_name": "dev_sp_256_sources_and_quarantine",
+  "status": "frozen_dev_sp_256_v1_with_unused_backups_and_quarantine",
   "scenario_target": "single_persona",
   "source_split": "rem_train_single",
-  "task_count": 320,
-  "task_ids_sha256": "e7c646e3597f0af580649e5a9dca3550d72e1f053cc2d7edba654ab196dde1b1",
-  "notes": "Reserved 256 primary + 64 backup Rem-TRAIN-single candidate sources for Stage 0B Dev-SP-256. NOT generated or frozen yet — strictly awaits project owner review of Pilot-30.",
+  "task_count": 301,
+  "task_ids_sha256": "5de4d15027c8d8f309301bf1d052094d472ebc82631f5dc86a72240637f04af3",
+  "notes": "Stage 0B synchronized Dev-SP-256 governance pool: 256 frozen Dev-SP-256 v1 sources (incl. 32 Dev-Smoke-32), remaining unused backup reservations, and quarantined near-duplicate title siblings so train pools stay strictly cluster-disjoint.",
   "tasks": [
     {
       "task_id": "889386302538",
@@ -22,7 +22,41 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
+      "quality_flags": []
+    },
+    {
+      "task_id": "824772963051",
+      "source_index": 4886,
+      "official_split": "train",
+      "domain_zh": "生产材料农用品",
+      "category": "宠物/宠物食品及用品›狗零食›狗磨牙棒/洁齿骨/咬胶",
+      "title": "疯狂小狗磨牙棒宠物零食大中小型犬通用清新口气洁齿耐咬互动零食",
+      "title_cluster_id": "tc_e406c6836b",
+      "n_goal_opts": 2,
+      "n_opt_groups": 2,
+      "n_goal_attrs": 4,
+      "opt_exceeds_budget": false,
+      "has_single_val_group": false,
+      "sft_pool": "rem_train_single",
+      "role_status": "frozen_dev_sp_256_smoke32_v1",
+      "quality_flags": []
+    },
+    {
+      "task_id": "918975933564",
+      "source_index": 4893,
+      "official_split": "train",
+      "domain_zh": "家用电器数码",
+      "category": "大家电›厨房大电›嵌入式电蒸箱",
+      "title": "美的GD70嵌入式微蒸烤炸炖一体机大容量家用蒸烤箱智能78L大容量",
+      "title_cluster_id": "tc_6d254c6bf7",
+      "n_goal_opts": 2,
+      "n_opt_groups": 2,
+      "n_goal_attrs": 5,
+      "opt_exceeds_budget": false,
+      "has_single_val_group": true,
+      "sft_pool": "rem_train_single",
+      "role_status": "frozen_dev_sp_256_smoke32_v1",
       "quality_flags": []
     },
     {
@@ -39,7 +73,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -56,24 +90,24 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "candidate_backup_unused_reserved",
       "quality_flags": []
     },
     {
-      "task_id": "596746924329",
-      "source_index": 5248,
+      "task_id": "859910176350",
+      "source_index": 5297,
       "official_split": "train",
-      "domain_zh": "家用电器数码",
-      "category": "数码相机/单反相机/摄像机›全景相机",
-      "title": "Xphase S2 全景相机 720 一键拍摄自动拼接 2亿像素 360VR HDR",
-      "title_cluster_id": "tc_2af0a23bae",
-      "n_goal_opts": 2,
-      "n_opt_groups": 2,
-      "n_goal_attrs": 5,
-      "opt_exceeds_budget": true,
-      "has_single_val_group": true,
+      "domain_zh": "美妆个护健康",
+      "category": "个人护理/保健/按摩器材›按摩器材›颈椎按摩器/枕",
+      "title": "妙界M7豆豆枕颈椎按摩仪腰部按摩仪器背部枕脖子肩颈热敷舒缓靠枕",
+      "title_cluster_id": "tc_4540cd706e",
+      "n_goal_opts": 1,
+      "n_opt_groups": 1,
+      "n_goal_attrs": 4,
+      "opt_exceeds_budget": false,
+      "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "dev_cluster_sibling_quarantine",
       "quality_flags": []
     },
     {
@@ -90,7 +124,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -107,7 +141,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -124,7 +158,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -141,7 +175,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -158,7 +192,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -175,7 +209,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -192,7 +226,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -209,7 +243,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -226,7 +260,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -243,7 +277,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -260,24 +294,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
-      "quality_flags": []
-    },
-    {
-      "task_id": "684945030281",
-      "source_index": 5931,
-      "official_split": "train",
-      "domain_zh": "运动户外交通",
-      "category": "摩托车/装备/配件›船舶/装备/配件›船舶整船›游艇",
-      "title": "游艇船用锚机 电动起锚 绞盘 落锚 船舶配件快艇 钓鱼艇 铝合金艇",
-      "title_cluster_id": "tc_3dc659102d",
-      "n_goal_opts": 1,
-      "n_opt_groups": 1,
-      "n_goal_attrs": 6,
-      "opt_exceeds_budget": false,
-      "has_single_val_group": false,
-      "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -294,7 +311,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -311,7 +328,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -328,7 +345,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -345,24 +362,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
-      "quality_flags": []
-    },
-    {
-      "task_id": "847153832267",
-      "source_index": 6250,
-      "official_split": "train",
-      "domain_zh": "家居家装",
-      "category": "收纳整理›家庭收纳用具›收纳架›首饰架",
-      "title": "实木可拆胡桃色项链展示架吊坠玉佩手链直播挂架饰品珠宝陈列道具",
-      "title_cluster_id": "tc_c7803cd081",
-      "n_goal_opts": 1,
-      "n_opt_groups": 1,
-      "n_goal_attrs": 3,
-      "opt_exceeds_budget": false,
-      "has_single_val_group": false,
-      "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -379,7 +379,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -396,24 +396,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
-      "quality_flags": []
-    },
-    {
-      "task_id": "938194201395",
-      "source_index": 6439,
-      "official_split": "train",
-      "domain_zh": "服饰鞋包饰品",
-      "category": "运动服/休闲服装›运动内衣›运动内衣套装",
-      "title": "VERSO正品，字母印花T短袖T恤，薄利不退不换250604004#",
-      "title_cluster_id": "tc_4423dface3",
-      "n_goal_opts": 2,
-      "n_opt_groups": 2,
-      "n_goal_attrs": 5,
-      "opt_exceeds_budget": false,
-      "has_single_val_group": true,
-      "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -430,24 +413,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
-      "quality_flags": []
-    },
-    {
-      "task_id": "832083834182",
-      "source_index": 6624,
-      "official_split": "train",
-      "domain_zh": "休闲娱乐文教",
-      "category": "电玩/配件/游戏/攻略›游戏手柄",
-      "title": "墨将迅龙2TMR游戏手柄PC电脑Switch手柄xbox无线NS蓝牙黑神话悟空",
-      "title_cluster_id": "tc_23762c6002",
-      "n_goal_opts": 1,
-      "n_opt_groups": 1,
-      "n_goal_attrs": 6,
-      "opt_exceeds_budget": false,
-      "has_single_val_group": false,
-      "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -464,7 +430,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -481,7 +447,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -498,7 +464,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_smoke32_v1",
       "quality_flags": []
     },
     {
@@ -515,7 +481,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "candidate_backup_unused_reserved",
       "quality_flags": []
     },
     {
@@ -532,7 +498,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "candidate_backup_unused_reserved",
       "quality_flags": []
     },
     {
@@ -549,7 +515,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_smoke32_v1",
       "quality_flags": []
     },
     {
@@ -566,7 +532,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -583,24 +549,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
-      "quality_flags": []
-    },
-    {
-      "task_id": "790703519610",
-      "source_index": 6919,
-      "official_split": "train",
-      "domain_zh": "家用电器数码",
-      "category": "生活电器›生活家电配件›缝纫机配件",
-      "title": "8B高车10795K 10796K拉骨嵌线单边埋袋压脚341高头车箱包合包滚边",
-      "title_cluster_id": "tc_194dab33ac",
-      "n_goal_opts": 2,
-      "n_opt_groups": 2,
-      "n_goal_attrs": 4,
-      "opt_exceeds_budget": false,
-      "has_single_val_group": false,
-      "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -617,7 +566,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -634,7 +583,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -651,7 +600,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -668,7 +617,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "frozen_dev_sp_256_smoke32_v1",
       "quality_flags": []
     },
     {
@@ -685,7 +634,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -702,7 +651,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -719,7 +668,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -736,7 +685,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_smoke32_v1",
       "quality_flags": []
     },
     {
@@ -753,7 +702,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -770,7 +719,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -787,7 +736,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -804,7 +753,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -821,7 +770,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -838,7 +787,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -855,7 +804,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -872,7 +821,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "frozen_dev_sp_256_smoke32_v1",
       "quality_flags": []
     },
     {
@@ -889,7 +838,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_smoke32_v1",
       "quality_flags": []
     },
     {
@@ -906,7 +855,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_smoke32_v1",
       "quality_flags": []
     },
     {
@@ -923,7 +872,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_smoke32_v1",
       "quality_flags": []
     },
     {
@@ -940,7 +889,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -957,7 +906,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -974,7 +923,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -991,7 +940,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -1008,7 +957,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -1025,7 +974,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -1042,7 +991,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -1059,7 +1008,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -1076,7 +1025,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "candidate_backup_unused_reserved",
       "quality_flags": []
     },
     {
@@ -1093,7 +1042,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -1110,24 +1059,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
-      "quality_flags": []
-    },
-    {
-      "task_id": "909510491515",
-      "source_index": 8647,
-      "official_split": "train",
-      "domain_zh": "家用电器数码",
-      "category": "电脑硬件/显示器/电脑周边›电脑周边›硬盘盒",
-      "title": "CNC铝合金USB3.1转Nvme协议硬盘盒type-c转M.2固态硬盘SD2.0读卡",
-      "title_cluster_id": "tc_1680af2a6f",
-      "n_goal_opts": 1,
-      "n_opt_groups": 1,
-      "n_goal_attrs": 5,
-      "opt_exceeds_budget": false,
-      "has_single_val_group": false,
-      "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -1144,7 +1076,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -1161,7 +1093,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -1178,24 +1110,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
-      "quality_flags": []
-    },
-    {
-      "task_id": "811877731806",
-      "source_index": 8964,
-      "official_split": "train",
-      "domain_zh": "家居家装",
-      "category": "居家布艺›窗帘门帘及配件›定制窗帘",
-      "title": "二次元卡通动漫灵能百分百定制窗帘男孩卧室客厅宿舍免打孔背景布",
-      "title_cluster_id": "tc_38e5bd19fc",
-      "n_goal_opts": 2,
-      "n_opt_groups": 2,
-      "n_goal_attrs": 9,
-      "opt_exceeds_budget": false,
-      "has_single_val_group": false,
-      "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "candidate_backup_unused_reserved",
       "quality_flags": []
     },
     {
@@ -1212,7 +1127,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -1229,7 +1144,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -1246,7 +1161,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -1263,7 +1178,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -1280,7 +1195,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -1297,7 +1212,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -1314,7 +1229,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -1331,7 +1246,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -1348,7 +1263,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -1365,7 +1280,24 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "candidate_backup_unused_reserved",
+      "quality_flags": []
+    },
+    {
+      "task_id": "941918373328",
+      "source_index": 9289,
+      "official_split": "train",
+      "domain_zh": "运动户外交通",
+      "category": "摩托车/装备/配件›船舶/装备/配件›船舶整船›游艇",
+      "title": "网红水上运动电动卡丁船冲浪游艇成人户外摩托艇小型快艇迷你高速",
+      "title_cluster_id": "tc_5160400327",
+      "n_goal_opts": 1,
+      "n_opt_groups": 1,
+      "n_goal_attrs": 7,
+      "opt_exceeds_budget": false,
+      "has_single_val_group": false,
+      "sft_pool": "rem_train_single",
+      "role_status": "dev_cluster_sibling_quarantine",
       "quality_flags": []
     },
     {
@@ -1382,7 +1314,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -1399,7 +1331,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -1416,7 +1348,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_smoke32_v1",
       "quality_flags": []
     },
     {
@@ -1433,24 +1365,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
-      "quality_flags": []
-    },
-    {
-      "task_id": "754064090751",
-      "source_index": 9722,
-      "official_split": "train",
-      "domain_zh": "美妆个护健康",
-      "category": "美容护肤/美体/精油›男士面部护理›男士防晒乳霜",
-      "title": "曼秀雷敦活力水份润肤液男士专用防晒霜户外防紫外线隔离乳防晒黑",
-      "title_cluster_id": "tc_627069d884",
-      "n_goal_opts": 2,
-      "n_opt_groups": 2,
-      "n_goal_attrs": 5,
-      "opt_exceeds_budget": false,
-      "has_single_val_group": true,
-      "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -1467,7 +1382,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "candidate_backup_unused_reserved",
       "quality_flags": []
     },
     {
@@ -1484,7 +1399,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -1501,7 +1416,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_smoke32_v1",
       "quality_flags": []
     },
     {
@@ -1518,7 +1433,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -1535,7 +1450,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_smoke32_v1",
       "quality_flags": []
     },
     {
@@ -1552,7 +1467,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -1569,7 +1484,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -1586,7 +1501,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -1603,7 +1518,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -1620,7 +1535,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -1637,7 +1552,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -1654,7 +1569,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -1671,7 +1586,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "frozen_dev_sp_256_smoke32_v1",
       "quality_flags": []
     },
     {
@@ -1688,7 +1603,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -1705,7 +1620,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "candidate_backup_unused_reserved",
       "quality_flags": []
     },
     {
@@ -1722,7 +1637,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -1739,7 +1654,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -1756,7 +1671,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -1773,7 +1688,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -1790,7 +1705,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -1807,7 +1722,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_smoke32_v1",
       "quality_flags": []
     },
     {
@@ -1824,7 +1739,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -1841,7 +1756,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -1858,7 +1773,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -1875,7 +1790,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -1892,7 +1807,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -1909,7 +1824,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -1926,7 +1841,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -1943,7 +1858,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -1960,7 +1875,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -1977,7 +1892,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -1994,7 +1909,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "candidate_backup_unused_reserved",
       "quality_flags": []
     },
     {
@@ -2011,7 +1926,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "frozen_dev_sp_256_smoke32_v1",
       "quality_flags": []
     },
     {
@@ -2028,24 +1943,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
-      "quality_flags": []
-    },
-    {
-      "task_id": "795543551922",
-      "source_index": 11681,
-      "official_split": "train",
-      "domain_zh": "家用电器数码",
-      "category": "生活电器›沙发/布艺/地毯清洗机",
-      "title": "2024年新款纳米科技布布艺沙发大中小户型现代多功能客厅沙发家具",
-      "title_cluster_id": "tc_a1a9f7d897",
-      "n_goal_opts": 1,
-      "n_opt_groups": 1,
-      "n_goal_attrs": 8,
-      "opt_exceeds_budget": false,
-      "has_single_val_group": false,
-      "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -2062,7 +1960,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_smoke32_v1",
       "quality_flags": []
     },
     {
@@ -2079,7 +1977,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -2096,7 +1994,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -2113,7 +2011,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -2130,7 +2028,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "candidate_backup_unused_reserved",
       "quality_flags": []
     },
     {
@@ -2147,7 +2045,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -2164,7 +2062,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -2181,7 +2079,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -2198,7 +2096,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -2215,7 +2113,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -2232,7 +2130,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_smoke32_v1",
       "quality_flags": []
     },
     {
@@ -2249,7 +2147,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_smoke32_v1",
       "quality_flags": []
     },
     {
@@ -2266,7 +2164,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -2283,7 +2181,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -2300,7 +2198,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -2317,7 +2215,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -2334,24 +2232,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
-      "quality_flags": []
-    },
-    {
-      "task_id": "849109991288",
-      "source_index": 12585,
-      "official_split": "train",
-      "domain_zh": "家居家装",
-      "category": "居家日用›防护用品›护膝/护腰/护肩/护颈",
-      "title": "深裆无缝加厚男士丝袜连裤袜80D天鹅绒春秋保暖360无痕光腿神器男",
-      "title_cluster_id": "tc_eb3352bc1d",
-      "n_goal_opts": 2,
-      "n_opt_groups": 2,
-      "n_goal_attrs": 8,
-      "opt_exceeds_budget": false,
-      "has_single_val_group": false,
-      "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -2368,7 +2249,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -2385,7 +2266,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "candidate_backup_unused_reserved",
       "quality_flags": []
     },
     {
@@ -2402,7 +2283,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "candidate_backup_unused_reserved",
       "quality_flags": []
     },
     {
@@ -2419,7 +2300,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -2436,41 +2317,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
-      "quality_flags": []
-    },
-    {
-      "task_id": "921057127324",
-      "source_index": 12899,
-      "official_split": "train",
-      "domain_zh": "美妆个护健康",
-      "category": "彩妆/香水/美妆工具›面部彩妆›气垫",
-      "title": "韩国Amuse新款HelloKitty黑皮限定气垫唇颊两用腮红唇釉mini套装",
-      "title_cluster_id": "tc_5ad76d7ba7",
-      "n_goal_opts": 1,
-      "n_opt_groups": 1,
-      "n_goal_attrs": 4,
-      "opt_exceeds_budget": true,
-      "has_single_val_group": false,
-      "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
-      "quality_flags": []
-    },
-    {
-      "task_id": "860676935163",
-      "source_index": 12945,
-      "official_split": "train",
-      "domain_zh": "休闲娱乐文教",
-      "category": "模玩/动漫/周边/娃圈三坑/桌游›古风/国风服装›古风/国风套装",
-      "title": "2024国风大典走秀款异志阁【鸾羽双生】原创重工刺绣汉元素南北朝",
-      "title_cluster_id": "tc_7f74c19a93",
-      "n_goal_opts": 2,
-      "n_opt_groups": 2,
-      "n_goal_attrs": 7,
-      "opt_exceeds_budget": false,
-      "has_single_val_group": false,
-      "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -2487,7 +2334,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -2504,7 +2351,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -2521,7 +2368,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_smoke32_v1",
       "quality_flags": []
     },
     {
@@ -2538,7 +2385,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -2555,7 +2402,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -2572,7 +2419,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -2589,7 +2436,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -2606,7 +2453,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -2623,7 +2470,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -2640,7 +2487,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -2657,7 +2504,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -2674,7 +2521,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -2691,7 +2538,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -2708,7 +2555,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -2725,7 +2572,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -2742,7 +2589,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -2759,7 +2606,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -2776,7 +2623,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -2793,7 +2640,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -2810,7 +2657,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -2827,7 +2674,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "candidate_backup_unused_reserved",
       "quality_flags": []
     },
     {
@@ -2844,7 +2691,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -2861,7 +2708,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -2878,7 +2725,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -2895,7 +2742,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -2912,7 +2759,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -2929,7 +2776,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -2946,7 +2793,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -2963,7 +2810,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -2980,7 +2827,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -2997,7 +2844,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "candidate_backup_unused_reserved",
       "quality_flags": []
     },
     {
@@ -3014,24 +2861,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
-      "quality_flags": []
-    },
-    {
-      "task_id": "544536518628",
-      "source_index": 15092,
-      "official_split": "train",
-      "domain_zh": "生产材料农用品",
-      "category": "电子元器件市场›分立器件›场效应管",
-      "title": "60R360P 70R900P贴片场效应管液晶电源管70R600P 60R900P 60R580P",
-      "title_cluster_id": "tc_bea26a79dd",
-      "n_goal_opts": 1,
-      "n_opt_groups": 1,
-      "n_goal_attrs": 2,
-      "opt_exceeds_budget": false,
-      "has_single_val_group": false,
-      "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -3048,7 +2878,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -3065,7 +2895,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "candidate_backup_unused_reserved",
       "quality_flags": []
     },
     {
@@ -3082,24 +2912,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
-      "quality_flags": []
-    },
-    {
-      "task_id": "936546841203",
-      "source_index": 15448,
-      "official_split": "train",
-      "domain_zh": "服饰鞋包饰品",
-      "category": "饰品/流行首饰/时尚饰品新›半宝晶石›琉璃",
-      "title": "五台山香灰琉璃手串多宝吞金兽男女本命年手链老秦同款寺庙转运",
-      "title_cluster_id": "tc_c23fdae0a8",
-      "n_goal_opts": 1,
-      "n_opt_groups": 1,
-      "n_goal_attrs": 5,
-      "opt_exceeds_budget": true,
-      "has_single_val_group": false,
-      "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "frozen_dev_sp_256_smoke32_v1",
       "quality_flags": []
     },
     {
@@ -3116,7 +2929,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -3133,7 +2946,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -3150,7 +2963,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -3167,7 +2980,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -3184,7 +2997,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_smoke32_v1",
       "quality_flags": []
     },
     {
@@ -3201,7 +3014,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -3218,7 +3031,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "candidate_backup_unused_reserved",
       "quality_flags": []
     },
     {
@@ -3235,7 +3048,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -3252,7 +3065,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -3269,7 +3082,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -3286,7 +3099,24 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
+      "quality_flags": []
+    },
+    {
+      "task_id": "934941308735",
+      "source_index": 16056,
+      "official_split": "train",
+      "domain_zh": "生产材料农用品",
+      "category": "金属材料及制品›金属丝/绳/缆",
+      "title": "四川成都铅丝条硬细超软钓鱼保险丝融化铅条铅块各种规格电解铅丝",
+      "title_cluster_id": "tc_1641d32e94",
+      "n_goal_opts": 1,
+      "n_opt_groups": 1,
+      "n_goal_attrs": 9,
+      "opt_exceeds_budget": false,
+      "has_single_val_group": false,
+      "sft_pool": "rem_train_single",
+      "role_status": "dev_cluster_sibling_quarantine",
       "quality_flags": []
     },
     {
@@ -3303,7 +3133,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "candidate_backup_unused_reserved",
       "quality_flags": []
     },
     {
@@ -3320,7 +3150,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -3337,7 +3167,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -3354,7 +3184,24 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
+      "quality_flags": []
+    },
+    {
+      "task_id": "942909388313",
+      "source_index": 16168,
+      "official_split": "train",
+      "domain_zh": "家居家装",
+      "category": "家居饰品›贴饰›家居保护膜",
+      "title": "柯莱斯曼加厚石材软膜水晶膜防油防水耐高温灶台橱柜台面保护膜",
+      "title_cluster_id": "tc_ef57893bd6",
+      "n_goal_opts": 2,
+      "n_opt_groups": 2,
+      "n_goal_attrs": 7,
+      "opt_exceeds_budget": true,
+      "has_single_val_group": false,
+      "sft_pool": "rem_train_single",
+      "role_status": "dev_cluster_sibling_quarantine",
       "quality_flags": []
     },
     {
@@ -3371,7 +3218,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -3388,7 +3235,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -3405,7 +3252,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "frozen_dev_sp_256_smoke32_v1",
       "quality_flags": []
     },
     {
@@ -3422,7 +3269,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -3439,7 +3286,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -3456,7 +3303,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "candidate_backup_unused_reserved",
       "quality_flags": []
     },
     {
@@ -3473,7 +3320,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "candidate_backup_unused_reserved",
       "quality_flags": []
     },
     {
@@ -3490,7 +3337,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -3507,7 +3354,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -3524,7 +3371,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -3541,7 +3388,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -3558,7 +3405,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -3575,7 +3422,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "candidate_backup_unused_reserved",
       "quality_flags": []
     },
     {
@@ -3592,7 +3439,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -3609,7 +3456,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -3626,7 +3473,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -3643,7 +3490,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -3660,7 +3507,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -3677,7 +3524,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -3694,41 +3541,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
-      "quality_flags": []
-    },
-    {
-      "task_id": "894054508244",
-      "source_index": 17140,
-      "official_split": "train",
-      "domain_zh": "家用电器数码",
-      "category": "3C数码配件›便携电源›户外电源/移动电站",
-      "title": "野外捕鸡神器抓鸡专用网户外捕流浪猫鸽子抓鸭网兜抄网兔子捉猫",
-      "title_cluster_id": "tc_dcc8406fb3",
-      "n_goal_opts": 2,
-      "n_opt_groups": 2,
-      "n_goal_attrs": 1,
-      "opt_exceeds_budget": false,
-      "has_single_val_group": true,
-      "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
-      "quality_flags": []
-    },
-    {
-      "task_id": "875749751072",
-      "source_index": 17149,
-      "official_split": "train",
-      "domain_zh": "运动户外交通",
-      "category": "自行车/骑行装备/零配件›自行车零/配件›自行车轮组",
-      "title": "[全轴承】整套轻便自行车前后轮组总成24/26寸加厚铝合金车轮组",
-      "title_cluster_id": "tc_a6255c2896",
-      "n_goal_opts": 1,
-      "n_opt_groups": 1,
-      "n_goal_attrs": 1,
-      "opt_exceeds_budget": false,
-      "has_single_val_group": false,
-      "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -3745,7 +3558,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_smoke32_v1",
       "quality_flags": []
     },
     {
@@ -3762,7 +3575,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -3779,7 +3592,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -3796,7 +3609,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_smoke32_v1",
       "quality_flags": []
     },
     {
@@ -3813,7 +3626,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -3830,7 +3643,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -3847,7 +3660,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -3864,7 +3677,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "candidate_backup_unused_reserved",
       "quality_flags": []
     },
     {
@@ -3881,7 +3694,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -3898,7 +3711,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "candidate_backup_unused_reserved",
       "quality_flags": []
     },
     {
@@ -3915,7 +3728,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -3932,7 +3745,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -3949,7 +3762,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -3966,7 +3779,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "candidate_backup_unused_reserved",
       "quality_flags": []
     },
     {
@@ -3983,7 +3796,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -4000,7 +3813,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "candidate_backup_unused_reserved",
       "quality_flags": []
     },
     {
@@ -4017,7 +3830,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -4034,7 +3847,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -4051,7 +3864,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "candidate_backup_unused_reserved",
       "quality_flags": []
     },
     {
@@ -4068,7 +3881,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -4085,7 +3898,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -4102,7 +3915,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -4119,7 +3932,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -4136,7 +3949,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -4153,7 +3966,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -4170,7 +3983,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "candidate_backup_unused_reserved",
       "quality_flags": []
     },
     {
@@ -4187,7 +4000,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -4204,7 +4017,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -4221,7 +4034,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -4238,24 +4051,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
-      "quality_flags": []
-    },
-    {
-      "task_id": "897652516665",
-      "source_index": 19090,
-      "official_split": "train",
-      "domain_zh": "家用电器数码",
-      "category": "电脑硬件/显示器/电脑周边›服务器/工作站/企业级配件›企业级显卡",
-      "title": "国产Atlas 300i pro 300v pro 300i duo",
-      "title_cluster_id": "tc_149894ff57",
-      "n_goal_opts": 1,
-      "n_opt_groups": 1,
-      "n_goal_attrs": 1,
-      "opt_exceeds_budget": false,
-      "has_single_val_group": false,
-      "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -4272,7 +4068,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -4289,7 +4085,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -4306,7 +4102,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -4323,7 +4119,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -4340,7 +4136,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -4357,7 +4153,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -4374,41 +4170,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
-      "quality_flags": []
-    },
-    {
-      "task_id": "756118397216",
-      "source_index": 19532,
-      "official_split": "train",
-      "domain_zh": "家居家装",
-      "category": "餐饮具›咖啡器具›咖啡套具",
-      "title": "日本Tarachine咖啡手冲滤杯V30滤杯 AS树脂滴滤器甜筒杯滤斗滤杯",
-      "title_cluster_id": "tc_5720148830",
-      "n_goal_opts": 1,
-      "n_opt_groups": 1,
-      "n_goal_attrs": 3,
-      "opt_exceeds_budget": true,
-      "has_single_val_group": false,
-      "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
-      "quality_flags": []
-    },
-    {
-      "task_id": "779884137025",
-      "source_index": 19543,
-      "official_split": "train",
-      "domain_zh": "服饰鞋包饰品",
-      "category": "服饰配件/皮带/帽子/围巾›运动首饰›指环",
-      "title": "搞钱做慈善 260克重磅纯棉！美式人像男女情侣款小众纯棉短袖T恤",
-      "title_cluster_id": "tc_586c088d6a",
-      "n_goal_opts": 1,
-      "n_opt_groups": 1,
-      "n_goal_attrs": 5,
-      "opt_exceeds_budget": false,
-      "has_single_val_group": false,
-      "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_smoke32_v1",
       "quality_flags": []
     },
     {
@@ -4425,7 +4187,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "candidate_backup_unused_reserved",
       "quality_flags": []
     },
     {
@@ -4442,7 +4204,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -4459,7 +4221,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -4476,24 +4238,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
-      "quality_flags": []
-    },
-    {
-      "task_id": "939874434883",
-      "source_index": 20088,
-      "official_split": "train",
-      "domain_zh": "运动户外交通",
-      "category": "运动/瑜伽/健身/球迷用品›网球›网球服",
-      "title": "支持鉴定Lacoste鳄鱼男子短网球袖半拉链短裤套装速干200BF700E",
-      "title_cluster_id": "tc_b1d3de50c2",
-      "n_goal_opts": 2,
-      "n_opt_groups": 2,
-      "n_goal_attrs": 4,
-      "opt_exceeds_budget": false,
-      "has_single_val_group": false,
-      "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -4510,24 +4255,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
-      "quality_flags": []
-    },
-    {
-      "task_id": "937985534420",
-      "source_index": 20157,
-      "official_split": "train",
-      "domain_zh": "生产材料农用品",
-      "category": "清洗/食品/商业设备›食品加工设备›豆制品加工设备›磨浆机",
-      "title": "辽宁凌海商用磨浆机砂轮片130型150型180型豆浆机配件磨片砂轮",
-      "title_cluster_id": "tc_01b4d04a8a",
-      "n_goal_opts": 1,
-      "n_opt_groups": 1,
-      "n_goal_attrs": 2,
-      "opt_exceeds_budget": true,
-      "has_single_val_group": false,
-      "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "candidate_backup_unused_reserved",
       "quality_flags": []
     },
     {
@@ -4544,7 +4272,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -4561,7 +4289,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "candidate_backup_unused_reserved",
       "quality_flags": []
     },
     {
@@ -4578,7 +4306,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -4595,7 +4323,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "candidate_backup_unused_reserved",
       "quality_flags": []
     },
     {
@@ -4612,7 +4340,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -4629,7 +4357,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -4646,7 +4374,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "candidate_backup_unused_reserved",
       "quality_flags": []
     },
     {
@@ -4663,7 +4391,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -4680,7 +4408,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -4697,7 +4425,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -4714,7 +4442,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -4731,7 +4459,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -4748,7 +4476,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "candidate_backup_unused_reserved",
       "quality_flags": []
     },
     {
@@ -4765,7 +4493,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -4782,7 +4510,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "candidate_backup_unused_reserved",
       "quality_flags": []
     },
     {
@@ -4799,7 +4527,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -4816,7 +4544,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "candidate_backup_unused_reserved",
       "quality_flags": []
     },
     {
@@ -4833,7 +4561,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -4850,7 +4578,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -4867,7 +4595,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -4884,7 +4612,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "frozen_dev_sp_256_smoke32_v1",
       "quality_flags": []
     },
     {
@@ -4901,7 +4629,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -4918,7 +4646,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -4935,7 +4663,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -4952,7 +4680,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "candidate_backup_unused_reserved",
       "quality_flags": []
     },
     {
@@ -4969,7 +4697,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "candidate_backup_unused_reserved",
       "quality_flags": []
     },
     {
@@ -4986,7 +4714,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "candidate_backup_unused_reserved",
       "quality_flags": []
     },
     {
@@ -5003,7 +4731,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "candidate_backup_unused_reserved",
       "quality_flags": []
     },
     {
@@ -5020,7 +4748,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -5037,7 +4765,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_smoke32_v1",
       "quality_flags": []
     },
     {
@@ -5054,7 +4782,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_smoke32_v1",
       "quality_flags": []
     },
     {
@@ -5071,7 +4799,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -5088,7 +4816,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_smoke32_v1",
       "quality_flags": []
     },
     {
@@ -5105,7 +4833,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "candidate_backup_unused_reserved",
       "quality_flags": []
     },
     {
@@ -5122,7 +4850,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -5139,7 +4867,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "candidate_backup_unused_reserved",
       "quality_flags": []
     },
     {
@@ -5156,24 +4884,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
-      "quality_flags": []
-    },
-    {
-      "task_id": "806671360225",
-      "source_index": 22735,
-      "official_split": "train",
-      "domain_zh": "生产材料农用品",
-      "category": "鲜花速递/花卉仿真/绿植园艺›种子/种苗/球根›种球/裸根",
-      "title": "大花葱种球花苗耐热花卉盆栽大葱花种子室内庭院阳台球根四季易活",
-      "title_cluster_id": "tc_1cd0a6edfd",
-      "n_goal_opts": 2,
-      "n_opt_groups": 2,
-      "n_goal_attrs": 5,
-      "opt_exceeds_budget": true,
-      "has_single_val_group": true,
-      "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -5190,24 +4901,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
-      "quality_flags": []
-    },
-    {
-      "task_id": "731944404277",
-      "source_index": 22815,
-      "official_split": "train",
-      "domain_zh": "家居家装",
-      "category": "餐饮具›咖啡器具›咖啡套具",
-      "title": "永丰源月亮时光9头/10头茶具咖啡具咖啡杯套装",
-      "title_cluster_id": "tc_eea7b3b42b",
-      "n_goal_opts": 1,
-      "n_opt_groups": 1,
-      "n_goal_attrs": 4,
-      "opt_exceeds_budget": true,
-      "has_single_val_group": false,
-      "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -5224,7 +4918,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -5241,24 +4935,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
-      "quality_flags": []
-    },
-    {
-      "task_id": "761058577236",
-      "source_index": 22868,
-      "official_split": "train",
-      "domain_zh": "母婴儿童",
-      "category": "婴童用品›婴儿手推车/学步车›宝宝户外手推车",
-      "title": "小虎子T28大童推车4岁以上宝宝出门旅行代步溜娃神器10岁可折叠车",
-      "title_cluster_id": "tc_622e65d355",
-      "n_goal_opts": 1,
-      "n_opt_groups": 1,
-      "n_goal_attrs": 3,
-      "opt_exceeds_budget": false,
-      "has_single_val_group": false,
-      "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -5275,7 +4952,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_smoke32_v1",
       "quality_flags": []
     },
     {
@@ -5292,7 +4969,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -5309,7 +4986,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -5326,7 +5003,7 @@
       "opt_exceeds_budget": true,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "frozen_dev_sp_256_smoke32_v1",
       "quality_flags": []
     },
     {
@@ -5343,7 +5020,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": true,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_backup_not_generated",
+      "role_status": "candidate_backup_unused_reserved",
       "quality_flags": []
     },
     {
@@ -5360,7 +5037,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -5377,7 +5054,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -5394,7 +5071,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -5411,7 +5088,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -5428,7 +5105,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     },
     {
@@ -5445,7 +5122,7 @@
       "opt_exceeds_budget": false,
       "has_single_val_group": false,
       "sft_pool": "rem_train_single",
-      "role_status": "candidate_primary_not_generated",
+      "role_status": "frozen_dev_sp_256_v1",
       "quality_flags": []
     }
   ]

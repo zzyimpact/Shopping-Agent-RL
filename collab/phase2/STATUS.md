@@ -35,7 +35,19 @@
 2. **Stage 0B Authorization**: Confirm whether to scale `single → single_persona` generation to formal `Dev-SP-256` (optionally including approved Pilot-30 tasks with pilot provenance preserved, or generating 256 fresh tasks from `dev_sp_256_candidate_sources.json`), then pick `Dev-Smoke-32`.
 3. **Stage 1 Authorization**: Confirm launching Harness V2 (M1–M5) CPU implementation & mechanism test suite, and whether to authorize local Apple GPU / remote GPU small-scale E1 smoke calibration afterwards.
 
-## 4. Handoff Rule for Next Zero-Context Agent
+## 4. Verification & Git State
+
+- **Official `tools/handoff.py --verify --base origin/research/phase2-preliminary-investigation`** (with `.venv-shopsim-cpu`):
+  - `测试：通过 346，失败 24（基线上同样失败 24，为本机缺 untracked data/ 或 upstream path），跳过 11；相对基线回归 0`
+  - `冻结合同：未改动` | `实验记录：只追加，通过` | `数据/权重产物：未混入` | `密钥：未发现` | `新增宽泛 except 0 处` | **`验证：通过`**
+- **Targeted CPU + Upstream ShopSimulator Pytest** (`tests/data/ tests/rollout/ tests/analysis/ tests/rewards/ tests/env/ tests/tools/ tests/training/test_rollout.py tests/training/test_eval.py`): **186 passed, 0 failed, 4 skipped** (`5.72s`).
+- **Commits on `phase2/stage0a-pilot-and-eval-foundation`** (pushed to `origin`):
+  - `94ea8b0` Establish Phase II Stage 0A engineering entry and collaboration docs (WP1)
+  - `9a37169` Add lightweight task governance, candidate pools, and CPU-verified Hard-Slice-100 (WP2, WP4)
+  - `4c8688b` Complete 30-task single->single_persona pilot with dual audit and CPU env verification (WP3)
+  - `776ce61` Build Evaluation V2 native logging, dual-channel Harness hook interface, and CPU analytics CLI (WP5)
+
+## 5. Handoff Rule for Next Zero-Context Agent
 
 1. Read `collab/phase2/README.md`, this `STATUS.md`, and `docs/phase2/PHASE2_ROADMAP.md`.
 2. Verify current git branch (`phase2/stage0a-pilot-and-eval-foundation`) and run CPU verification:

@@ -1,0 +1,6 @@
+cohort,n_tasks,multi_opt_pct,single_val_group_pct,opt_exceeds_budget_pct,opt_exclusive_simple_pct,opt_redundant_both_pct,opt_exclusive_persona_pct,opt_added_beyond_orig_pct,task_persona_carries_either_pct,orig_len_mean,simple_len_mean,comp_ratio_mean,kw_count_mean,kw_len_mean,tags_count_mean,policy_chars_mean,S1_inst_hit1_pct,S2_kw0_hit1_pct,S3_merged_hit1_pct,S4_fixed3_hit20_pct,S5_hindsight_hit1_pct
+official_TRAIN_SP_3323,3323,22.09,22.54,20.22,4.88,49.29,38.72,17.43,96.18,69.899,26.336,0.415,2.265,12.218,4.107,1626.296,28.5,61.39,71.38,99.04,84.2
+official_Frozen_SFT_2659,2659,18.95,21.02,18.69,5.06,51.4,37.63,16.72,96.16,69.286,26.36,0.419,2.233,12.205,4.118,1625.968,30.35,63.67,73.71,99.14,85.56
+stage0a_Pilot_30,30,36.67,36.67,30.0,6.98,16.28,76.74,23.26,100.0,76.533,27.733,0.386,2.067,8.371,3.067,1588.1,36.67,56.67,76.67,100.0,83.33
+stage0b_Dev_SP_256_v1,256,25.0,25.78,26.56,17.28,34.57,35.19,8.64,99.22,70.566,30.129,0.447,2.074,12.441,4.0,1601.633,26.56,64.45,75.0,98.44,82.81
+stage0b_Dev_Smoke_32_v1,32,59.38,28.12,37.5,18.87,18.87,41.51,7.55,100.0,71.375,31.688,0.458,2.125,12.544,4.0,1604.75,28.12,71.88,81.25,100.0,87.5

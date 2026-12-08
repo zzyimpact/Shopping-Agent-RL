@@ -308,7 +308,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     os.environ["SHOPSIM_SEARCH_ROOT"] = str(args.search_root)
-    os.environ.setdefault("JAVA_TOOL_OPTIONS", "-Xint -Xmx256m -XX:MaxDirectMemorySize=128m")
+    os.environ.setdefault("JAVA_TOOL_OPTIONS", "-Xmx512m -XX:MaxDirectMemorySize=256m")
     sys.path[:0] = [str(args.upstream_root / "shop_env"), str(args.upstream_root / "shop_env/shop_env")]
 
     import web_agent_site.engine.engine as engine_module

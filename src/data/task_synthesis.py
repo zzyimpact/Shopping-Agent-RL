@@ -25,6 +25,7 @@ from data.task_governance import (
     classify_goal_option_cue,
     extract_core_tokens,
     extract_goal_options,
+    parse_budget_diagnostic,
     parse_budget_from_instruction,
 )
 from rollout.prompt import (
@@ -38,7 +39,7 @@ from rollout.prompt import (
 from rollout.protocol import build_reset_policy_observation
 
 
-SYNTHESIS_SCHEMA_VERSION = "phase2-sp-synthesis-v1"
+SYNTHESIS_SCHEMA_VERSION = "phase2-sp-synthesis-v2"
 
 REQUIRED_PERSONA_TOP_KEYS = (
     "注册时间",
@@ -147,6 +148,11 @@ def assemble_persona(
     domain_zh = str(source_item.get("domain_zh") or "")
     region_pool = _AGRI_INDUSTRIAL_REGIONS if domain_zh == "生产材料农用品" else _REGIONS
     prov, city, dist = region_pool[rng.randrange(len(region_pool))]
+    reg_override = semantic_core.get("地区信息")
+    if isinstance(reg_override, Mapping) and reg_override.get("省份") and reg_override.get("城市"):
+        prov = str(reg_override["省份"])
+        city = str(reg_override["城市"])
+        dist = str(reg_override.get("区县") or dist)
     reg_year = rng.choice((2020, 2021, 2022, 2023))
     reg_month = rng.randint(1, 12)
     reg_day = rng.randint(1, 28)
@@ -202,7 +208,7 @@ def assemble_persona(
             "日均浏览时长": rng.choice((900, 1200, 1500, 1800, 2100)),
             "近7天访问次数": rng.randint(5, 16),
             "活跃时间段": list(_ACTIVE_WINDOWS[rng.randrange(len(_ACTIVE_WINDOWS))]),
-            "常用设备": _DEVICES[rng.randrange(len(_DEVICES))],
+            "常用设备": str(semantic_core.get("常用设备") or _DEVICES[rng.randrange(len(_DEVICES))]),
             "最近14天搜索关键词": [str(k).strip() for k in (semantic_core.get("最近14天搜索关键词") or []) if str(k).strip()],
             "最近14天收藏商品": [],
             "最近14天加购商品": [],
@@ -407,13 +413,18 @@ def validate_synthesized_task(
     if verbatim_copy:
         errors.append(f"verbatim_title_copy:{verbatim_copy}")
 
-    # Gate 2b: Search-keyword naturalness & anti-overhinting (added after Pilot Round-1 semantic review)
+    # Gate 2b: Search-keyword naturalness & anti-overhinting (V2 calibrated on official TRAIN-SP 3,323:
+    # official mean=12.2 chars, P75=14, P90=17, 37.7% tasks >14 chars -> soft warn >18, hard reject >22;
+    # still strictly forbids verbatim >=9-char target SKU paste into search keywords).
     recent_kws = []
     if isinstance(persona.get("行为特征"), Mapping):
         recent_kws = [str(k).strip() for k in (persona["行为特征"].get("最近14天搜索关键词") or []) if str(k).strip()]
-    long_kws = [kw for kw in recent_kws if len(kw) > 14]
-    if long_kws:
-        errors.append(f"search_keyword_too_long_overhint:{long_kws}")
+    too_long_kws = [kw for kw in recent_kws if len(kw) > 22]
+    if too_long_kws:
+        errors.append(f"search_keyword_too_long_overhint:{too_long_kws}")
+    warn_long_kws = [kw for kw in recent_kws if 18 < len(kw) <= 22]
+    if warn_long_kws:
+        warnings.append(f"search_keyword_slightly_long:{warn_long_kws}")
     sku_copied_kws = []
     for kw in recent_kws:
         kw_compact = re.sub(r"\s+", "", kw).lower()
@@ -424,13 +435,28 @@ def validate_synthesized_task(
     if sku_copied_kws:
         errors.append(f"search_keyword_copies_sku_verbatim:{sku_copied_kws}")
 
+    # Soft check for answer-driven English brand/model tokens lifted from title but absent in original instruction
+    title_str = str(source_item.get("title") or "")
+    orig_and_attrs_low = f"{full_inst} {' '.join(goal_attrs)}".lower()
+    title_model_tokens = set(re.findall(r"[a-zA-Z]{3,}[0-9]*|[a-zA-Z]+[0-9]{2,}", title_str))
+    suspicious_novel_models: list[str] = []
+    for tok in sorted(title_model_tokens):
+        tl = tok.lower()
+        if tl in ("pro", "max", "plus", "mini", "new", "diy", "ins", "usb", "led", "pvc", "abs", "tpu", "cpu", "gpu", "ram", "rom", "wifi", "bluetooth"):
+            continue
+        if tl not in orig_and_attrs_low and re.search(rf"(?<![a-z0-9]){re.escape(tl)}(?![a-z0-9])", combined_visible.lower()):
+            suspicious_novel_models.append(tok)
+    if suspicious_novel_models:
+        warnings.append(f"potential_title_brand_or_model_addition:{suspicious_novel_models}")
+
     # Gate 3: Non-degenerate split check
     if len(simple_inst) < 8:
         errors.append("instruction_simple_too_short")
     if simple_inst == full_inst:
         errors.append("degenerate_identical_instruction")
     ratio = len(simple_inst) / max(1, len(full_inst))
-    if ratio > 0.85:
+    hard_ratio_cap = 0.90 if len(full_inst) < 35 else 0.85
+    if ratio > hard_ratio_cap:
         errors.append(f"compression_ratio_too_high:{ratio:.3f}")
     elif ratio > 0.72 or ratio < 0.18:
         warnings.append(f"compression_ratio_outside_typical:{ratio:.3f}")
@@ -457,11 +483,25 @@ def validate_synthesized_task(
     if paraphrased_attrs:
         warnings.append(f"attributes_paraphrased_check_semantically:{paraphrased_attrs}")
 
-    # Budget consistency check
-    orig_budget = parse_budget_from_instruction(full_inst)
-    simple_budget = parse_budget_from_instruction(simple_inst)
-    if orig_budget is not None and simple_budget is not None and abs(orig_budget - simple_budget) / max(1.0, orig_budget) > 0.25:
-        errors.append(f"budget_mismatch:orig={orig_budget}:simple={simple_budget}")
+    # Budget consistency check (V2: explicit diagnostic status, never silently treats unparsed null as verified)
+    orig_budget_diag = parse_budget_diagnostic(full_inst)
+    simple_budget_diag = parse_budget_diagnostic(simple_inst)
+    orig_budget = orig_budget_diag["budget"]
+    simple_budget = simple_budget_diag["budget"]
+    if orig_budget is not None and simple_budget is not None:
+        if abs(orig_budget - simple_budget) / max(1.0, orig_budget) > 0.25:
+            errors.append(f"budget_mismatch:orig={orig_budget}:simple={simple_budget}")
+            budget_check_status = "mismatch_error"
+        else:
+            budget_check_status = "verified_match"
+    elif orig_budget is not None and simple_budget is None:
+        warnings.append(f"budget_dropped_or_unparsed_in_simple:orig={orig_budget}:simple_status={simple_budget_diag['status']}")
+        budget_check_status = "orig_parsed_simple_unparsed_needs_review"
+    elif orig_budget_diag["status"] == "qualitative_or_unparsed":
+        warnings.append("orig_budget_unparsed_needs_semantic_review")
+        budget_check_status = "orig_unparsed_needs_semantic_review"
+    else:
+        budget_check_status = "no_budget_in_orig"
 
     # Gate 5: Governance isolation check
     if allowed_source_ids is not None and task_id not in allowed_source_ids:
@@ -488,4 +528,7 @@ def validate_synthesized_task(
         "attribute_cues": attr_cues,
         "orig_budget": orig_budget,
         "simple_budget": simple_budget,
+        "orig_budget_status": orig_budget_diag["status"],
+        "simple_budget_status": simple_budget_diag["status"],
+        "budget_check_status": budget_check_status,
     }

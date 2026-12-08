@@ -104,16 +104,138 @@ def parse_budget_from_instruction(text: str) -> float | None:
     return max(values) if values else None
 
 
+_ZH_DIGIT_MAP = {
+    "零": 0, "一": 1, "二": 2, "两": 2, "三": 3, "四": 4,
+    "五": 5, "六": 6, "七": 7, "八": 8, "九": 9,
+}
+_ZH_UNIT_MAP = {"十": 10, "百": 100, "千": 1000, "万": 10000}
+
+
+def _parse_zh_number(expr: str) -> float | None:
+    """Parse simple Chinese numerals like 二十, 三百, 一万, 两千五, 四百五十."""
+    s = str(expr or "").strip()
+    if not s:
+        return None
+    if re.fullmatch(r"[0-9]+(?:\.[0-9]+)?", s):
+        return float(s)
+    total = 0
+    current = 0
+    last_unit = 1
+    seen_any = False
+    for ch in s:
+        if ch in _ZH_DIGIT_MAP:
+            current = _ZH_DIGIT_MAP[ch]
+            seen_any = True
+        elif ch in _ZH_UNIT_MAP:
+            unit = _ZH_UNIT_MAP[ch]
+            seen_any = True
+            if current == 0:
+                current = 1
+            total += current * unit
+            current = 0
+            last_unit = unit
+        else:
+            return None
+    if not seen_any:
+        return None
+    if current > 0:
+        # Handle colloquial "两千五" (=2500), "三百五" (=350)
+        if total > 0 and last_unit >= 100:
+            total += current * (last_unit // 10)
+        else:
+            total += current
+    return float(total) if total > 0 else None
+
+
+def parse_budget_diagnostic(text: str) -> dict[str, Any]:
+    """Parse budget with explicit status distinguishing parsed vs unparsed vs absent.
+
+    Returns ``{"budget": float | None, "v1_budget": float | None, "status": str, "matched_span": str}``.
+    Statuses:
+      - ``parsed_v1``: parsed by original strict regex
+      - ``parsed_extended``: parsed by extended numeric / range / Chinese-numeral regex
+      - ``qualitative_or_unparsed``: contains budget/price wording that could not be numerically parsed
+      - ``no_budget_mentioned``: no budget wording detected
+    """
+    src = str(text or "")
+    v1_val = parse_budget_from_instruction(src)
+    if v1_val is not None:
+        return {"budget": v1_val, "v1_budget": v1_val, "status": "parsed_v1", "matched_span": ""}
+
+    candidates: list[tuple[float, str]] = []
+    # 1. Explicit numeric ranges with price context: e.g. 200-300元, 130到140左右, 250~300之间
+    for m in re.finditer(
+        r"(?:预算|价格|价位|花费|控制在|大概|约|在)?\s*([0-9]+(?:\.[0-9]+)?)\s*[-~～到至]\s*([0-9]+(?:\.[0-9]+)?)\s*(?:元|块钱|块|多元|多块|左右|之间|以内|以下)",
+        src,
+    ):
+        try:
+            v = float(m.group(2))
+            if v > 1.0:
+                candidates.append((v, m.group(0).strip()))
+        except ValueError:
+            pass
+
+    # 2. Numeric with "多元/多块/左右/以内/以下" near budget/price keywords
+    for m in re.finditer(r"([0-9]+(?:\.[0-9]+)?)\s*(?:多元|多块钱|多块)", src):
+        try:
+            v = float(m.group(1))
+            if v > 1.0:
+                candidates.append((v, m.group(0).strip()))
+        except ValueError:
+            pass
+
+    for m in re.finditer(
+        r"(?:预算|价位|价格|售价|费用|定价|定金|尾款)(?:在|为|大约|大概|约|不超过|控制在|最多|以内|以下|不高于|低于|小于|差不多|接近|不要超过|别超过|能接受)?\s*([0-9]+(?:\.[0-9]+)?)",
+        src,
+    ):
+        try:
+            v = float(m.group(1))
+            if v > 1.0:
+                candidates.append((v, m.group(0).strip()))
+        except ValueError:
+            pass
+
+    # 3. Chinese numeral budgets: e.g. 一万块, 三百预算内, 二十块预算, 两千出头, 五十块, 四百元左右
+    for m in re.finditer(
+        r"(?:预算|价位|价格|售价|费用|不超过|控制在|大概|约|差不多|接近|最多|不到|只需|只有)?([一二两三四五六七八九十百千万]{1,6})(?:多)?(?:元|块钱|块|预算)",
+        src,
+    ):
+        val = _parse_zh_number(m.group(1))
+        if val is not None and val >= 2.0:
+            candidates.append((val, m.group(0).strip()))
+
+    for m in re.finditer(
+        r"(?:预算|价位|价格|售价|费用)(?:在|为|是|大约|大概|约|不超过|控制在|最多|差不多|接近)?([一二两三四五六七八九十百千万]{1,6})(?:左右|以内|以下|上下|出头|多|块|元)?",
+        src,
+    ):
+        val = _parse_zh_number(m.group(1))
+        if val is not None and val >= 2.0:
+            candidates.append((val, m.group(0).strip()))
+
+    if candidates:
+        best_val, best_span = max(candidates, key=lambda x: x[0])
+        return {
+            "budget": best_val,
+            "v1_budget": None,
+            "status": "parsed_extended",
+            "matched_span": best_span,
+        }
+
+    if re.search(r"(预算|价位|价格|售价|费用|块钱|百元|千元|几十|几百|几千|出头|便宜|性价比|不贵|实惠)", src):
+        return {"budget": None, "v1_budget": None, "status": "qualitative_or_unparsed", "matched_span": ""}
+    return {"budget": None, "v1_budget": None, "status": "no_budget_mentioned", "matched_span": ""}
+
+
 def extract_core_tokens(opt_str: str) -> list[str]:
     text = opt_str.lower().strip()
     alnum = re.findall(
-        r"[0-9]+(?:\.[0-9]+)?(?:mm|cm|m|ml|l|g|kg|w|v|寸|码|岁|阶|只|片|装|罐|瓶|袋|盒|包|支|颗|个|条|件|双|套|副|扇|米)?|[a-z]{1,6}",
+        r"[0-9]+(?:\.[0-9]+)?(?:mm|cm|ml|kg|m|l|g|w|v|寸|码|岁|阶|只|片|装|罐|瓶|袋|盒|包|支|颗|个|条|件|双|套|副|扇|米)?|[a-z]{1,6}",
         text,
     )
     zh = re.findall(r"[\u4e00-\u9fff]{2,}", text)
     stop_zh = {
         "推荐", "适合", "分类", "颜色", "尺寸", "尺码", "规格", "款式",
-        "默认", "常规", "标准", "收藏", "加购", "发货", "现货",
+        "默认", "常规", "标准", "收藏", "加购", "发货",
     }
     tokens: list[str] = []
     for tok in alnum:
@@ -157,20 +279,95 @@ def classify_goal_option_cue(
     behavior = persona_clean.get("行为特征")
     kw_list = behavior.get("最近14天搜索关键词", []) if isinstance(behavior, Mapping) else []
     kw_text = json.dumps(kw_list, ensure_ascii=False).lower()
-    attr_pref = persona_clean.get("商品属性偏好")
+    interest = persona_clean.get("兴趣偏好")
+    attr_pref = (
+        interest.get("商品属性偏好")
+        if isinstance(interest, Mapping) and isinstance(interest.get("商品属性偏好"), Mapping)
+        else persona_clean.get("商品属性偏好")
+    )
     size_pref_val = attr_pref.get("尺码偏好", {}) if isinstance(attr_pref, Mapping) else {}
     size_pref = json.dumps(size_pref_val, ensure_ascii=False).lower()
     rest_persona = json.dumps(persona_clean, ensure_ascii=False).lower()
 
     tokens = extract_core_tokens(opt_norm) or [opt_norm]
 
+    _BASE_COLOR_STEMS = (
+        ("黑", ("黑", "深色")),
+        ("白", ("白", "米白", "浅色")),
+        ("红", ("红", "酒红", "枣红")),
+        ("蓝", ("蓝", "藏青", "海军蓝")),
+        ("绿", ("绿", "青绿", "军绿", "墨绿")),
+        ("灰", ("灰", "深灰", "浅灰")),
+        ("粉", ("粉", "桃色", "粉红")),
+        ("桃", ("桃", "桃色", "桃粉")),
+        ("紫", ("紫", "薰衣草")),
+        ("黄", ("黄", "姜黄", "土黄")),
+        ("棕", ("棕", "咖", "咖啡", "焦糖")),
+        ("橘", ("橘", "桔", "橙")),
+        ("橙", ("橙", "橘", "桔")),
+        ("金", ("金", "香槟")),
+        ("香槟", ("香槟", "金")),
+        ("银", ("银",)),
+        ("米", ("米", "杏", "卡其")),
+    )
+
     def matches_any(haystack: str) -> bool:
         if opt_norm and opt_norm in haystack:
             return True
-        return any(
+        if re.fullmatch(r"(xxs|xs|s|m|l|xl|xxl|xxxl|2xl|3xl|4xl|5xl)", opt_norm):
+            return bool(re.search(rf"(?<![a-z0-9]){re.escape(opt_norm)}(?![a-z0-9])", haystack))
+        if any(
             tok in haystack for tok in tokens
             if len(tok) >= 2 or any(ch.isdigit() for ch in tok)
-        )
+        ):
+            return True
+        # Allow natural base-color stem matching (e.g. option "象牙黑" <-> "黑色", "传家宝桃FSHL" <-> "桃色")
+        if len(opt_norm) <= 10:
+            for stem, syns in _BASE_COLOR_STEMS:
+                if stem in opt_norm and any(syn in haystack for syn in syns):
+                    return True
+        # Allow faithful approximate numeric+unit match (e.g. "接近100毫升" <-> "95ml", "20颗左右" <-> "18颗")
+        m_opt_num = re.fullmatch(r"([0-9]+(?:\.[0-9]+)?)\s*(ml|毫升|g|克|kg|公斤|片|颗|粒|杯|袋|瓶|盒|包|支|个|cm|厘米|mm|毫米)", opt_norm)
+        if m_opt_num:
+            o_val = float(m_opt_num.group(1))
+            o_unit = m_opt_num.group(2)
+            unit_family = {
+                "ml": ("ml", "毫升"), "毫升": ("ml", "毫升"),
+                "g": ("g", "克"), "克": ("g", "克"),
+                "kg": ("kg", "公斤", "千克"), "公斤": ("kg", "公斤", "千克"),
+                "cm": ("cm", "厘米", "公分"), "厘米": ("cm", "厘米", "公分"),
+                "mm": ("mm", "毫米"), "毫米": ("mm", "毫米"),
+            }.get(o_unit, (o_unit,))
+            for mh in re.finditer(r"([0-9]+(?:\.[0-9]+)?)\s*(ml|毫升|g|克|kg|公斤|千克|片|颗|粒|杯|袋|瓶|盒|包|支|个|cm|厘米|公分|mm|毫米)", haystack):
+                if mh.group(2) in unit_family:
+                    h_val = float(mh.group(1))
+                    if o_val > 0 and abs(h_val - o_val) / o_val <= 0.12:
+                        return True
+            # Also allow numeric range coverage (e.g. "100到200毫升" or "100毫升至200毫升" covering "150ml")
+            for mr in re.finditer(
+                r"([0-9]+(?:\.[0-9]+)?)\s*(?:ml|毫升|g|克|kg|公斤|千克|cm|厘米|公分|mm|毫米)?\s*(?:到|至|-|~|～)\s*([0-9]+(?:\.[0-9]+)?)\s*(ml|毫升|g|克|kg|公斤|千克|片|颗|粒|杯|袋|瓶|盒|包|支|个|cm|厘米|公分|mm|毫米)",
+                haystack,
+            ):
+                if mr.group(3) in unit_family:
+                    lo_v, hi_v = float(mr.group(1)), float(mr.group(2))
+                    if lo_v <= o_val <= hi_v:
+                        return True
+        if opt_norm == "1件" and re.search(r"(一|1)\s*(件|支|瓶|盒|个|袋|罐|包|只|条|套|份)", haystack):
+            return True
+        # Weight kg/公斤 -> 斤 range coverage (e.g. "85公斤"/"85kg" = 170斤 matching "3XL（160-175斤）")
+        m_jin_range = re.search(r"([0-9]+(?:\.[0-9]+)?)\s*[-~～到至]\s*([0-9]+(?:\.[0-9]+)?)\s*斤", opt_norm)
+        if m_jin_range:
+            lo_j, hi_j = float(m_jin_range.group(1)), float(m_jin_range.group(2))
+            for mw in re.finditer(r"([0-9]+(?:\.[0-9]+)?)\s*(kg|公斤|千克|斤)", haystack):
+                w_val = float(mw.group(1))
+                w_jin = w_val if mw.group(2) == "斤" else w_val * 2.0
+                if lo_j <= w_jin <= hi_j:
+                    return True
+        # Skincare water+lotion combo equivalence (e.g. "精华水15ml+精华乳15g" <-> "水乳"/"水和乳液")
+        if "水" in opt_norm and "乳" in opt_norm and "+" in opt_norm:
+            if "水乳" in haystack or ("水" in haystack and "乳液" in haystack):
+                return True
+        return False
 
     if matches_any(inst_low):
         return "explicit_in_instruction_simple"
@@ -914,7 +1111,7 @@ def verify_governance_isolation(
                 violations.append(f"task_id overlap between {r1} and {r2}: {ov}")
     checks["pairwise_task_id_disjoint"] = {"passed": not id_overlaps, "overlaps": id_overlaps}
 
-    # 3. Title-cluster isolation for all newly reserved Rem-TRAIN-single evaluation/holdout roles.
+    # 3. Title-cluster isolation for all evaluation/holdout/pilot/hard-slice roles against training & each other.
     cluster_pairs_to_enforce = [
         ("reserved_fresh_holdout_source", "milestone_test_1343"),
         ("reserved_fresh_holdout_source", "rem_test_single_116"),
@@ -928,10 +1125,14 @@ def verify_governance_isolation(
         ("pilot_30_source", "dev_sp_256_candidate_source"),
         ("pilot_30_source", "hard_slice_candidate"),
         ("pilot_30_source", "train_pool_v2_official_sp"),
+        ("pilot_30_source", "train_pool_v2_single_unallocated"),
         ("dev_sp_256_candidate_source", "milestone_test_1343"),
         ("dev_sp_256_candidate_source", "rem_test_single_116"),
         ("dev_sp_256_candidate_source", "hard_slice_candidate"),
         ("dev_sp_256_candidate_source", "train_pool_v2_official_sp"),
+        ("dev_sp_256_candidate_source", "train_pool_v2_single_unallocated"),
+        ("hard_slice_candidate", "train_pool_v2_official_sp"),
+        ("hard_slice_candidate", "train_pool_v2_single_unallocated"),
     ]
     cluster_overlaps: dict[str, int] = {}
     for r1, r2 in cluster_pairs_to_enforce:
@@ -958,7 +1159,7 @@ def verify_governance_isolation(
         rec = by_id[tid]
         if rec.get("in_frozen_sft") or rec.get("in_grpo_u50"):
             exposure_errors.append(f"hard_slice_candidate:{tid}:student_trained")
-        if rec.get("sft_pool") != "teacher_failed_598":
+        if rec.get("role_status") != "hard_slice_cluster_sibling_quarantine" and rec.get("sft_pool") != "teacher_failed_598":
             exposure_errors.append(f"hard_slice_candidate:{tid}:not_teacher_failed_598")
     if exposure_errors:
         violations.extend(exposure_errors[:10])
@@ -985,7 +1186,7 @@ def verify_governance_isolation(
                     derived_errors.append(f"protected_source_consumed:{src_id}:reg={reg_role}:derived={d_role}")
             if d_role == "pilot_30" and reg_role != "pilot_30_source":
                 derived_errors.append(f"pilot_role_mismatch:{src_id}:reg={reg_role}")
-            if d_role == "dev_sp_256" and reg_role not in ("dev_sp_256_candidate_source", "pilot_30_source"):
+            if d_role == "dev_sp_256" and reg_role != "dev_sp_256_candidate_source":
                 derived_errors.append(f"dev_role_mismatch:{src_id}:reg={reg_role}")
         for src_id, droles in source_roles_seen.items():
             if len(droles) > 1:
@@ -1046,6 +1247,11 @@ def build_governance_state(
     dev_backup_n: int = 64,
     hard_slice_n: int = 100,
     seed: int = 20261208,
+    hard_slice_verified_ids: set[str] | None = None,
+    dev_frozen_ids: set[str] | None = None,
+    dev_smoke_32_ids: set[str] | None = None,
+    dev_rejected_source_reasons: Mapping[str, str] | None = None,
+    quarantine_eval_cluster_siblings: bool = True,
 ) -> dict[str, Any]:
     """Build complete Phase II Stage 0A governance registry, candidate pools, and isolation report."""
     items = load_catalog(catalog_path)
@@ -1213,6 +1419,10 @@ def build_governance_state(
         target_n=hard_slice_n,
         seed=seed + 404,
     )
+    # Preserve previously CPU-verified Hard-Slice-100 identity when supplied (do not drift IDs across cue-classifier upgrades).
+    if hard_slice_verified_ids and len(hard_slice_verified_ids) == hard_slice_n:
+        rec_by_id = {r["task_id"]: r for r in records}
+        hard_slice_selected = [rec_by_id[tid] for tid in sorted(hard_slice_verified_ids) if tid in rec_by_id]
     hard_slice_ids = {r["task_id"] for r in hard_slice_selected}
 
     # Note: Fresh Holdout clusters must also stay disjoint from train_pool_v2_single_unallocated.
@@ -1222,6 +1432,23 @@ def build_governance_state(
     # Let's check if any Fresh Holdout selected item has cluster_size > 1; if so, keep cluster_size==1
     # preference or quarantine siblings. Let's enforce singleton-or-quarantined cleanly right here:
     holdout_clusters = {r["title_cluster_id"] for r in fresh_holdout_selected}
+    pilot_clusters = {r["title_cluster_id"] for r in pilot_30_selected}
+    dev_frozen_set = set(dev_frozen_ids or ())
+    dev_smoke_set = set(dev_smoke_32_ids or ())
+    dev_rejected_map = dict(dev_rejected_source_reasons or {})
+    hard_verified_set = set(hard_slice_verified_ids or ())
+
+    # If formal Dev-SP-256 frozen IDs are supplied (Stage 0B), they may include promoted backups
+    # or clean rem_train_single replacements; compute clusters across the active Dev pool + unused backups.
+    active_dev_ids = dev_frozen_set if dev_frozen_set else (dev_primary_ids | dev_backup_ids)
+    dev_all_reserved_ids = active_dev_ids | (dev_primary_ids | dev_backup_ids)
+    dev_clusters = {
+        r["title_cluster_id"]
+        for r in records
+        if r["task_id"] in dev_all_reserved_ids and r["task_id"] not in dev_rejected_map
+    }
+    hard_clusters = {r["title_cluster_id"] for r in hard_slice_selected}
+
     for rec in records:
         tid = rec["task_id"]
         if tid in test_sp_ids:
@@ -1243,19 +1470,49 @@ def build_governance_state(
         elif tid in pilot_30_ids:
             rec["governance_role"] = "pilot_30_source"
             rec["role_status"] = "stage0a_pilot_selected"
-            rec["role_notes"] = "WP3 30-task single->single_persona pilot source"
-        elif tid in dev_primary_ids:
+            rec["role_notes"] = "WP3 30-task single->single_persona pilot source (kept separate as synthesis regression asset)"
+        elif quarantine_eval_cluster_siblings and rec["sft_pool"] == "rem_train_single" and rec["title_cluster_id"] in pilot_clusters:
+            rec["governance_role"] = "pilot_30_source"
+            rec["role_status"] = "pilot_cluster_sibling_quarantine"
+            rec["role_notes"] = "Near-duplicate title sibling of Pilot-30 source; quarantined from train/dev"
+        elif tid in dev_frozen_set:
+            rec["governance_role"] = "dev_sp_256_candidate_source"
+            rec["role_status"] = "frozen_dev_sp_256_smoke32_v1" if tid in dev_smoke_set else "frozen_dev_sp_256_v1"
+            rec["role_notes"] = (
+                "Stage 0B frozen Dev-SP-256 v1 (also in Dev-Smoke-32)"
+                if tid in dev_smoke_set
+                else "Stage 0B frozen Dev-SP-256 v1"
+            )
+        elif tid in dev_rejected_map:
+            rec["governance_role"] = "train_pool_v2_single_unallocated"
+            rec["role_status"] = "dev_source_defect_rejected_retained"
+            rec["role_notes"] = f"Rejected from Dev-SP-256 due to upstream source defect (asset retained): {dev_rejected_map[tid]}"
+            if "dev_source_defect_rejected" not in rec["quality_flags"]:
+                rec["quality_flags"] = [*rec["quality_flags"], "dev_source_defect_rejected"]
+        elif not dev_frozen_set and tid in dev_primary_ids:
             rec["governance_role"] = "dev_sp_256_candidate_source"
             rec["role_status"] = "candidate_primary_not_generated"
             rec["role_notes"] = "Reserved primary candidate for Stage 0B Dev-SP-256 (awaiting pilot review)"
-        elif tid in dev_backup_ids:
+        elif tid in dev_backup_ids or (dev_frozen_set and tid in dev_primary_ids):
             rec["governance_role"] = "dev_sp_256_candidate_source"
-            rec["role_status"] = "candidate_backup_not_generated"
-            rec["role_notes"] = "Reserved stratified backup candidate for Stage 0B Dev-SP-256"
+            rec["role_status"] = "candidate_backup_unused_reserved" if dev_frozen_set else "candidate_backup_not_generated"
+            rec["role_notes"] = "Reserved stratified backup candidate for Dev-SP-256"
+        elif quarantine_eval_cluster_siblings and rec["sft_pool"] == "rem_train_single" and rec["title_cluster_id"] in dev_clusters:
+            rec["governance_role"] = "dev_sp_256_candidate_source"
+            rec["role_status"] = "dev_cluster_sibling_quarantine"
+            rec["role_notes"] = "Near-duplicate title sibling of Dev-SP-256 source; quarantined from train pool"
         elif tid in hard_slice_ids:
             rec["governance_role"] = "hard_slice_candidate"
-            rec["role_status"] = "candidate_pending_cpu_env_verification"
-            rec["role_notes"] = "Never-student-trained official TRAIN-SP Teacher-all-failed Hard-Slice"
+            if hard_verified_set and tid in hard_verified_set:
+                rec["role_status"] = "verified_cpu_env_100_of_100"
+                rec["role_notes"] = "Never-student-trained official TRAIN-SP Teacher-all-failed Hard-Slice (CPU env verified)"
+            else:
+                rec["role_status"] = "candidate_pending_cpu_env_verification"
+                rec["role_notes"] = "Never-student-trained official TRAIN-SP Teacher-all-failed Hard-Slice"
+        elif quarantine_eval_cluster_siblings and tid in train_sp_ids and rec["title_cluster_id"] in hard_clusters:
+            rec["governance_role"] = "hard_slice_candidate"
+            rec["role_status"] = "hard_slice_cluster_sibling_quarantine"
+            rec["role_notes"] = "Near-duplicate title sibling of Hard-Slice-100 in official TRAIN-SP; quarantined from training"
         elif tid in train_sp_ids:
             rec["governance_role"] = "train_pool_v2_official_sp"
             rec["role_status"] = "available_train_pool"
@@ -1294,14 +1551,30 @@ def build_governance_state(
             "fresh_holdout_primary": summarize_subset([r for r in records if r["role_status"] == "reserved_source_not_generated"]),
             "fresh_holdout_quarantine_siblings": sum(1 for r in records if r["role_status"] == "reserved_cluster_sibling_quarantine"),
             "pilot_30_source": summarize_subset([r for r in records if r["governance_role"] == "pilot_30_source"]),
-            "dev_sp_256_primary": summarize_subset([r for r in records if r["role_status"] == "candidate_primary_not_generated"]),
-            "dev_sp_256_backup": summarize_subset([r for r in records if r["role_status"] == "candidate_backup_not_generated"]),
+            "dev_sp_256_primary": summarize_subset([
+                r for r in records
+                if r["role_status"] in ("candidate_primary_not_generated", "frozen_dev_sp_256_v1", "frozen_dev_sp_256_smoke32_v1")
+            ]),
+            "dev_sp_256_smoke_32": summarize_subset([r for r in records if r["role_status"] == "frozen_dev_sp_256_smoke32_v1"]),
+            "dev_sp_256_backup": summarize_subset([
+                r for r in records
+                if r["role_status"] in ("candidate_backup_not_generated", "candidate_backup_unused_reserved")
+            ]),
+            "dev_sp_256_quarantine_siblings": sum(1 for r in records if r["role_status"] == "dev_cluster_sibling_quarantine"),
+            "dev_source_defect_rejected_retained": sum(1 for r in records if r["role_status"] == "dev_source_defect_rejected_retained"),
             "hard_slice_candidate": {
-                **summarize_subset([r for r in records if r["governance_role"] == "hard_slice_candidate"]),
+                **summarize_subset([
+                    r for r in records
+                    if r["governance_role"] == "hard_slice_candidate"
+                    and r["role_status"] != "hard_slice_cluster_sibling_quarantine"
+                ]),
+                "quarantine_siblings": sum(1 for r in records if r["role_status"] == "hard_slice_cluster_sibling_quarantine"),
                 "excluded_from_533_count": len(hard_slice_excluded),
                 "failure_bucket_dist": dict(sorted(Counter(
                     str(r.get("last_failure_bucket") or "unknown")
-                    for r in records if r["governance_role"] == "hard_slice_candidate"
+                    for r in records
+                    if r["governance_role"] == "hard_slice_candidate"
+                    and r["role_status"] != "hard_slice_cluster_sibling_quarantine"
                 ).items())),
             },
         },

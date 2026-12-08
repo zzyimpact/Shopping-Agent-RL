@@ -102,3 +102,46 @@ def test_validator_catches_search_keyword_overhint_stuffing():
     )
     assert report["passed"] is False
     assert any("search_keyword_too_long_overhint" in e for e in report["errors"])
+
+
+def test_validator_v2_allows_natural_16_char_kw_and_tracks_budget_status():
+    src = _source_item()
+    src["instructions"][0]["instruction"] = "想给冰箱贴膜改变颜色，要黑色拉丝纹理的款式，背面自带胶水，有防水性能，尺寸在50cmx100cm，二十五块预算。"
+    core = _semantic_core()
+    core["最近14天搜索关键词"] = ["黑色拉丝纹理自粘防水冰箱改色膜", "50x100cm冰箱贴纸"]  # 15 chars -> valid in V2
+    persona = assemble_persona(src, core)
+    report = validate_synthesized_task(
+        src,
+        instruction_simple="想买一款50x100cm的冰箱改色贴膜，预算25元以内。",
+        persona=persona,
+    )
+    assert report["passed"] is True, report["errors"]
+    assert report["orig_budget"] == 25.0
+    assert report["orig_budget_status"] == "parsed_extended"
+    assert report["budget_check_status"] == "verified_match"
+
+
+def test_validator_v2_recognizes_nested_size_pref_and_single_valid_option():
+    src = _source_item()
+    src["customization_options"] = {
+        "颜色分类": [{"value": "米白色", "price": 120.0}],  # single valid option in group
+        "尺码": [{"value": "S", "price": 120.0}, {"value": "L", "price": 120.0}],
+    }
+    src["instructions"][0]["instruction"] = "想买一件春秋通勤穿的纯棉休闲衬衫，要求透气亲肤，L码，价格不超过150元。"
+    src["instructions"][0]["attributes"] = ["纯棉", "休闲"]
+    src["instructions"][0]["instruction_options"] = ["米白色", "L"]
+    core = _semantic_core()
+    core["最近14天搜索关键词"] = ["纯棉休闲宽松衬衫"]
+    core["颜色"] = []
+    core["尺码偏好"] = {"上衣": "L"}
+    core["用户标签"] = ["通勤简约穿搭", "注重面料舒适度", "中端消费群体"]
+    persona = assemble_persona(src, core)
+    report = validate_synthesized_task(
+        src,
+        instruction_simple="想买一件日常穿的休闲衬衫，预算150元以内。",
+        persona=persona,
+    )
+    assert report["passed"] is True, report["errors"]
+    cue_map = {c["option"]: c["cue"] for c in report["option_cues"]}
+    assert cue_map["L"] == "implicit_in_persona_size_pref"
+    assert cue_map["米白色"] == "single_valid_option_in_group"

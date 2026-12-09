@@ -8,20 +8,21 @@
 from __future__ import annotations
 
 import argparse
-from contextlib import nullcontext
+from contextlib import contextmanager, nullcontext
 import hashlib
 import json
 import os
 from pathlib import Path
 import sys
 import threading
+from typing import Any
 import uuid
 
 from flask import Flask, jsonify, request
 
 # This file is copied to the remote CPU host by teacher_env_up.sh.  Importing
 # the small helper is safe there because it has no simulator dependencies;
-# keep the upstream parser itself as the execution source of truth below.
+# keep the upstream parser itself as the execution source of truth below in V1.
 try:
     from rollout.protocol import (
         POLICY_OBSERVATION_VERSION,
@@ -29,6 +30,7 @@ try:
         build_reset_policy_observation,
         build_step_policy_observation,
     )
+    from harness.normalizer import ACTION_PARSER_V2_VERSION, parse_action_v2
 except ModuleNotFoundError:  # remote service launched outside project venv
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
     from rollout.protocol import (  # type: ignore[no-redef]
@@ -37,6 +39,7 @@ except ModuleNotFoundError:  # remote service launched outside project venv
         build_reset_policy_observation,
         build_step_policy_observation,
     )
+    from harness.normalizer import ACTION_PARSER_V2_VERSION, parse_action_v2  # type: ignore[no-redef]
 
 app = Flask(__name__)
 # ``active`` remains as a compatibility shim for the old endpoint unit tests;
@@ -59,18 +62,59 @@ def _rng_scope(rng):
     return upstream_rng_scope(rng, (engine, goal, env_module))
 
 
+def _protocol_version() -> str:
+    return str(settings.get("protocol_version") or "v1")
+
+
+def _action_parser_version() -> str:
+    return ACTION_PARSER_V2_VERSION if _protocol_version() == "v2" else "upstream-greedy-v1"
+
+
+@contextmanager
+def _action_parser_scope(protocol_version: str):
+    """Under protocol v2, temporarily bind upstream `parse_action` to `parse_action_v2`.
+
+    Preserves V1 upstream greedy semantics byte-for-byte when `protocol_version != "v2"`,
+    and never mutates upstream ShopSimulator source files on disk.
+    """
+    if protocol_version != "v2":
+        yield
+        return
+    patched: list[tuple[Any, Any]] = []
+    for mod_name in ("web_agent_site.engine.engine", "web_agent_site.envs.web_agent_text_env"):
+        mod = sys.modules.get(mod_name)
+        if mod is not None and hasattr(mod, "parse_action"):
+            patched.append((mod, getattr(mod, "parse_action")))
+            setattr(mod, "parse_action", parse_action_v2)
+    try:
+        yield
+    finally:
+        for mod, original in patched:
+            setattr(mod, "parse_action", original)
+
+
+def _active_seed() -> int | None:
+    if settings.get("task_split", "train") == "test":
+        return settings.get("formal_eval_seed")
+    return settings.get("train_seed")
+
+
 def _test_rng(scope, scenario=None, task_id=None):
-    if settings.get("task_split", "train") != "test":
+    seed = _active_seed()
+    if seed is None:
         return None
     from env.evaluation_rng import local_rng
-    return local_rng(settings["formal_eval_seed"], scope, scenario, task_id)
+    return local_rng(seed, scope, scenario, task_id)
 
 
 def _rng_metadata():
-    if settings.get("task_split", "train") != "test":
+    seed = _active_seed()
+    if seed is None:
         return {}
     from env.evaluation_rng import rng_contract
-    return {"evaluation_rng": rng_contract(settings["formal_eval_seed"])}
+    if settings.get("task_split", "train") == "test":
+        return {"evaluation_rng": rng_contract(seed)}
+    return {"train_rng": rng_contract(seed)}
 
 
 def _extract_yaml_system_prompt(path: Path) -> str:
@@ -210,18 +254,44 @@ def close_active() -> None:
         active.update({"env": None, "session_id": None, "task_id": None, "scenario": None})
 
 
+def _rng_mode() -> str:
+    if settings.get("task_split", "train") == "test":
+        return "test_eval_rng"
+    if settings.get("train_seed") is not None:
+        return "train_seed_rng"
+    return "unseeded_train"
+
+
+def _file_sha256_or_none(path: Path | None) -> str | None:
+    if path is None or not Path(path).is_file():
+        return None
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
 @app.get("/health")
 def health():
     with environment_lock:
         metrics = _memory_metrics()
+        custom_ids = settings.get("custom_ids")
         return jsonify({
         "status": "ok", "mode": "task_scoped_multisession",
         "shared_runtime": True,
         "task_split": settings.get("task_split", "train"),
         "catalog": str(settings["catalog"]), "search_root": str(settings["search_root"]),
+        "catalog_sha256": settings.get("catalog_sha256"),
+        "custom_manifest_sha256": settings.get("custom_manifest_sha256"),
+        "custom_manifest_task_count": len(custom_ids.get("single_persona", ())) if isinstance(custom_ids, dict) else None,
         "source_fingerprint": settings["source_fingerprint"],
         "runtime_loaded": settings.get("server") is not None,
         "environment_version": ENVIRONMENT_VERSION,
+        "protocol_version": _protocol_version(),
+        "action_parser_version": _action_parser_version(),
+        "rng_mode": _rng_mode(),
+        "single_threaded": bool(settings.get("single_threaded", False)),
         "policy_observation_version": POLICY_OBSERVATION_VERSION,
         "profiler_protocol_version": PROFILER_PROTOCOL_VERSION,
         "active_sessions": len(sessions), "max_sessions": int(settings.get("max_sessions", MAX_SESSIONS)),
@@ -237,7 +307,8 @@ def reset():
     if scenario not in {"single", "single_persona"}:
         return jsonify({"error": "invalid scenario"}), 400
     task_split = settings.get("task_split", "train")
-    if task_id not in settings[f"{task_split}_ids"][scenario]:
+    allowed_ids = settings.get("custom_ids", {}).get(scenario) if settings.get("custom_ids") else settings[f"{task_split}_ids"][scenario]
+    if task_id not in allowed_ids:
         return jsonify({"error": f"task_id is not in frozen {task_split.upper()} manifest"}), 400
     with environment_lock:
         if len(sessions) >= int(settings.get("max_sessions", MAX_SESSIONS)):
@@ -337,6 +408,8 @@ def reset():
                 "instruction_simple": instruction_simple,
                 "policy_context": policy_context,
                 "environment_version": ENVIRONMENT_VERSION,
+                "protocol_version": _protocol_version(),
+                "action_parser_version": _action_parser_version(),
                 "policy_observation_version": POLICY_OBSERVATION_VERSION,
                 "profiler_protocol_version": PROFILER_PROTOCOL_VERSION,
                 "reward_deviation_version": "query-match-false-v1",
@@ -371,12 +444,14 @@ def step():
             return jsonify({"error": "unknown or expired session"}), 409
         try:
             from shop_agent import _extract_action_from_response
-            from web_agent_site.engine.engine import parse_action
+            from web_agent_site.engine.engine import parse_action as upstream_parse_action
             env = session["env"]
             if session_id in sessions:
                 _bind_server_slot(session)
+            proto_ver = _protocol_version()
+            active_parse_action = parse_action_v2 if proto_ver == "v2" else upstream_parse_action
             action = _extract_action_from_response(response.replace("\\n", "\n"))
-            action_name, action_arg = parse_action(action)
+            action_name, action_arg = active_parse_action(action)
             available_before = env.get_available_actions()
             clickable_before = set(getattr(env, "text_to_clickable", {}) or {})
             action_name = str(action_name)
@@ -386,7 +461,7 @@ def step():
                 return jsonify({"error": "malformed_action"}), 422
             action_valid = ((action_name == "search" and bool(action_arg)) or
                             (action_name == "click" and normalized_arg != "search" and normalized_arg in clickable_before))
-            with _rng_scope(session.get("rng")):
+            with _rng_scope(session.get("rng")), _action_parser_scope(proto_ver):
                 observation, status, _ = env.step(action)
             available_after = env.get_available_actions()
             instruction_simple = str(getattr(env, "instruction_simple", ""))
@@ -402,7 +477,10 @@ def step():
                 "pre_step_available_actions": available_before, "post_step_available_actions": available_after,
                 "action_valid": bool(action_valid), "policy_observation_version": POLICY_OBSERVATION_VERSION,
                 "profiler_protocol_version": PROFILER_PROTOCOL_VERSION,
-                "environment_version": ENVIRONMENT_VERSION, **status,
+                "environment_version": ENVIRONMENT_VERSION,
+                "protocol_version": proto_ver,
+                "action_parser_version": _action_parser_version(),
+                **status,
             })
         except Exception as exc:
             app.logger.exception("step failed")
@@ -430,6 +508,13 @@ def main() -> None:
     parser.add_argument("--port", default=5100, type=int)
     parser.add_argument("--task-split", choices=("train", "test"), default="train")
     parser.add_argument("--eval-seed", type=int, help="required TEST-only formal evaluation base seed")
+    parser.add_argument("--train-seed", type=int, help="optional PB-03 deterministic TRAIN/Dev base seed")
+    parser.add_argument("--protocol-version", choices=("v1", "v2"), default="v1",
+                        help="v1 preserves frozen Phase I greedy parser; v2 enables outer-boundary parser")
+    parser.add_argument("--custom-manifest", type=Path,
+                        help="optional explicit Dev/Smoke task manifest JSON/JSONL for isolated non-TEST eval")
+    parser.add_argument("--single-threaded", action=argparse.BooleanOptionalAction, default=None,
+                        help="run Flask single-threaded to prevent Pyserini JNI thread leaks (default True for v2)")
     parser.add_argument("--source-fingerprint", default="unknown")
     parser.add_argument("--max-sessions", default=MAX_SESSIONS, type=int)
     args = parser.parse_args()
@@ -439,22 +524,58 @@ def main() -> None:
             rng_contract(args.eval_seed)
         except ValueError as exc:
             parser.error(str(exc))
+        if args.train_seed is not None:
+            parser.error("--train-seed cannot be used with --task-split test")
     elif args.eval_seed is not None:
         parser.error("--eval-seed is TEST-only; TRAIN RNG semantics are unchanged")
+    if args.train_seed is not None:
+        from env.evaluation_rng import rng_contract
+        try:
+            rng_contract(args.train_seed)
+        except ValueError as exc:
+            parser.error(str(exc))
     pools = load_admission(args.manifests)
+    custom_ids: dict[str, set[str]] | None = None
+    if args.custom_manifest is not None:
+        if args.task_split == "test":
+            parser.error("--custom-manifest cannot override frozen TEST admission")
+        raw_text = args.custom_manifest.read_text(encoding="utf-8")
+        if args.custom_manifest.suffix == ".jsonl":
+            entries = [json.loads(line) for line in raw_text.splitlines() if line.strip()]
+        else:
+            parsed = json.loads(raw_text)
+            entries = parsed.get("tasks", parsed) if isinstance(parsed, dict) else parsed
+        ids = {str(item["task_id"] if isinstance(item, dict) else item) for item in entries}
+        # Protect frozen TEST split: custom manifest must never expose TEST tasks under train split.
+        test_union = pools["test"]["single"] | pools["test"]["single_persona"]
+        if ids & test_union:
+            parser.error("--custom-manifest overlaps frozen TEST split")
+        custom_ids = {"single": set(ids), "single_persona": set(ids)}
     upstream_root = Path(os.environ.get("UPSTREAM_ROOT", str(REMOTE_ROOT / "ShopSimulator")))
     sys.path[:0] = [str(upstream_root / "shop_env"), str(upstream_root / "shop_env/shop_env")]
     os.environ["SHOPSIM_SEARCH_ROOT"] = str(args.search_root)
-    os.environ.setdefault("JAVA_TOOL_OPTIONS", "-Xmx96m -XX:MaxDirectMemorySize=96m")
+    default_jvm_opts = "-Xmx512m -XX:MaxDirectMemorySize=128m" if args.protocol_version == "v2" else "-Xmx96m -XX:MaxDirectMemorySize=96m"
+    os.environ.setdefault("JAVA_TOOL_OPTIONS", default_jvm_opts)
+    use_single_threaded = (
+        args.single_threaded
+        if args.single_threaded is not None
+        else (args.protocol_version == "v2")
+    )
     settings.update({
         "catalog": args.catalog, "search_root": args.search_root,
+        "catalog_sha256": _file_sha256_or_none(args.catalog),
+        "custom_manifest_sha256": _file_sha256_or_none(args.custom_manifest),
+        "single_threaded": bool(use_single_threaded),
         "source_fingerprint": args.source_fingerprint,
         "max_sessions": max(1, min(int(args.max_sessions), MAX_SESSIONS)),
         "task_split": args.task_split,
         "formal_eval_seed": args.eval_seed,
+        "train_seed": args.train_seed,
+        "protocol_version": args.protocol_version,
+        "custom_ids": custom_ids,
         "train_ids": pools["train"], "test_ids": pools["test"],
     })
-    app.run(host=args.host, port=args.port, threaded=True, use_reloader=False)
+    app.run(host=args.host, port=args.port, threaded=not use_single_threaded, use_reloader=False)
 
 
 if __name__ == "__main__":

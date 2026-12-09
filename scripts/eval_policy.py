@@ -17,6 +17,7 @@ sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
 from env.teacher_env_client import TeacherEnvClient
 from env.evaluation_rng import ENVIRONMENT_RNG_STRATEGY, rng_contract
+from harness import HARNESS_PRESET_NAMES, build_harness, make_harness_factory
 from training.eval import (SAMPLING_SEED_STRATEGY, completed_rows, episode_seed,
                            evaluate_policy, load_task_ids)
 from training.few_shot import FEW_SHOT_FORMAT_VERSION, FewShotPolicy, select_demonstrations
@@ -48,6 +49,14 @@ def parse_config(argv=None):
     parser.add_argument("--few-shot-data", help="少样本基线：冻结的 SFT train.jsonl（只含 TRAIN 任务）")
     parser.add_argument("--few-shot-k", type=int, help="少样本示范条数；不传则为零样本")
     parser.add_argument("--few-shot-seed", type=int, help="示范抽样种子，默认 1")
+    parser.add_argument("--harness", choices=HARNESS_PRESET_NAMES,
+                        help="Phase II Harness preset (default omitted = V1 NoOpV1Harness)")
+    parser.add_argument("--harness-config", type=str,
+                        help="optional JSON file overriding Harness V2 config fields")
+    parser.add_argument("--allow-dev-manifest", action="store_true", default=None,
+                        help="allow non-TEST Dev/Smoke manifests (forbidden with --formal-evaluation/--fixed-128)")
+    parser.add_argument("--allow-unseeded-dev-env", action="store_true", default=None,
+                        help="opt-out of strict --train-seed RNG matching on Dev endpoints (debug only)")
     reward = parser.add_mutually_exclusive_group()
     reward.add_argument("--reward", choices=("strict", "loose"))
     reward.add_argument("--alpha", type=float)
@@ -81,6 +90,8 @@ def parse_config(argv=None):
     config.setdefault("base_seed", config["seed"])
     config.setdefault("sampling_seed_strategy", SAMPLING_SEED_STRATEGY)
     config.setdefault("use_model_defaults", False)
+    if config.get("harness_config") and (not config.get("harness") or config.get("harness") == "v1"):
+        parser.error("--harness-config requires a V2 --harness preset")
     return config
 
 
@@ -111,8 +122,50 @@ def validate_seed_contract(config):
         raise ValueError("evaluation requires use_model_defaults=false")
 
 
+def _load_harness_overrides(config):
+    cfg_path = config.get("harness_config")
+    raw: dict = {}
+    if cfg_path:
+        loaded = json.loads(Path(cfg_path).read_text(encoding="utf-8"))
+        if not isinstance(loaded, dict):
+            raise ValueError("harness_config must be a JSON object")
+        raw = dict(loaded)
+    max_steps = int(config.get("max_action_steps", 30))
+    if "max_total_turns" in raw and int(raw["max_total_turns"]) != max_steps:
+        raise ValueError(
+            f"conflicting generation budget: harness_config.max_total_turns={raw['max_total_turns']} "
+            f"!= eval max_action_steps={max_steps}"
+        )
+    # Keep HarnessV2Config.max_total_turns aligned with the single authoritative eval budget.
+    if config.get("harness") and config["harness"] != "v1":
+        raw.setdefault("max_total_turns", max_steps)
+    return raw or None
+
+
+def _resolve_harness_factory(config):
+    preset = config.get("harness")
+    if not preset or preset == "v1":
+        return None
+    overrides = _load_harness_overrides(config)
+    return make_harness_factory(preset, overrides=overrides)
+
+
+def _expected_protocol_version(config) -> str:
+    harness_factory = _resolve_harness_factory(config)
+    return harness_factory().identity().protocol_mode if harness_factory is not None else "v1"
+
+
 def validate_inputs(config):
-    tasks = load_task_ids(config["task_manifest"], scenario=config["scenario"], split="test")
+    allow_dev = bool(config.get("allow_dev_manifest"))
+    if allow_dev and (config.get("formal_evaluation") or config.get("fixed_128")):
+        raise ValueError("--allow-dev-manifest cannot be used with formal_evaluation or --fixed-128")
+    if config.get("harness") and config["harness"] != "v1" and (config.get("formal_evaluation") or config.get("fixed_128")):
+        raise ValueError("Harness V2 cannot be used with frozen Phase I formal_evaluation or --fixed-128")
+    tasks = load_task_ids(
+        config["task_manifest"],
+        scenario=config["scenario"],
+        split=None if allow_dev else "test",
+    )
     ids_hash = hashlib.sha256("\n".join(tasks).encode()).hexdigest()
     validate_seed_contract(config)
     episode_seed(config["base_seed"], len(tasks) - 1)
@@ -133,6 +186,11 @@ def validate_inputs(config):
             raise ValueError(f"missing local model/tokenizer metadata: {Path(root) / name}")
     inputs = {"task_manifest_sha256": sha256_file(config["task_manifest"]), "task_ids_sha256": ids_hash,
               "task_count": len(tasks), **model_metadata(config["model_path"], tokenizer)}
+    if config.get("harness") and config["harness"] != "v1":
+        probe = build_harness(config["harness"], overrides=_load_harness_overrides(config))
+        inputs["harness_identity"] = probe.identity().to_dict()
+        if config.get("harness_config"):
+            inputs["harness_config_sha256_file"] = sha256_file(config["harness_config"])
     if config.get("few_shot_k"):
         demos = few_shot_demonstrations(config, tasks)
         inputs.update(few_shot_data_sha256=sha256_file(config["few_shot_data"]),
@@ -176,13 +234,31 @@ def reject_invalidated_run(root):
         raise ValueError("PAUSED_FOR_BASELINE_SEMANTICS_AUDIT: DO NOT RESUME or reuse this output directory")
 
 
-def validate_eval_health(health, *, base_seed=None):
+def validate_eval_health(health, *, base_seed=None, allow_dev_manifest=False,
+                         expected_protocol_version="v1", expected_train_rng=None):
     if health.get("environment_version") != "task-scoped-v3-multisession":
         raise ValueError("incompatible environment protocol")
-    if health.get("status") != "ok" or health.get("task_split") != "test":
+    if health.get("status") != "ok":
+        raise ValueError("evaluation endpoint is not healthy")
+    if not allow_dev_manifest and health.get("task_split") != "test":
         raise ValueError("evaluation requires a healthy explicit TEST-only endpoint; use port 5200")
+    if allow_dev_manifest and health.get("task_split") == "test":
+        raise ValueError("--allow-dev-manifest must not run against a TEST-only endpoint")
+    # Legacy V1 endpoints may omit `protocol_version`; treat missing as "v1" so Phase I
+    # compatibility is preserved while explicitly rejecting V1 evaluator -> V2 server mismatches!
+    observed_proto = health.get("protocol_version", "v1")
+    if expected_protocol_version is not None and observed_proto != expected_protocol_version:
+        raise ValueError(
+            f"environment protocol_version mismatch: expected {expected_protocol_version!r}, "
+            f"got {observed_proto!r}"
+        )
     if base_seed is not None and health.get("evaluation_rng") != rng_contract(base_seed):
         raise ValueError("evaluation endpoint RNG strategy/base seed mismatch")
+    if expected_train_rng is not None and health.get("train_rng") != expected_train_rng:
+        raise ValueError(
+            "Dev evaluation endpoint train_rng mismatch: start the service with matching "
+            "--train-seed <seed> (or pass --allow-unseeded-dev-env for debug-only runs)"
+        )
 
 
 def restore_sigint():
@@ -206,7 +282,21 @@ def main(argv=None) -> int:
                        base_seed=config["base_seed"], start_index=config.get("start_index", 0))
     with TeacherEnvClient(config["endpoint"]) as env:
         health = env.health().payload
-    validate_eval_health(health, base_seed=config["base_seed"] if config.get("formal_evaluation") else None)
+    harness_factory = _resolve_harness_factory(config)
+    expected_proto = _expected_protocol_version(config)
+    allow_dev = bool(config.get("allow_dev_manifest"))
+    expected_train_rng = (
+        rng_contract(config["base_seed"])
+        if allow_dev and not config.get("allow_unseeded_dev_env")
+        else None
+    )
+    validate_eval_health(
+        health,
+        base_seed=config["base_seed"] if config.get("formal_evaluation") else None,
+        allow_dev_manifest=allow_dev,
+        expected_protocol_version=expected_proto,
+        expected_train_rng=expected_train_rng,
+    )
     print(json.dumps({"event": "environment_health", "health": health}), flush=True)
     import torch
     from transformers import set_seed
@@ -223,12 +313,35 @@ def main(argv=None) -> int:
         if [d["task_id"] for d in demos] != inputs["few_shot_task_ids"]:
             raise ValueError("few-shot demonstrations changed since validation")
         policy = FewShotPolicy(policy, demos)
+    run_id_meta = {
+        "task_manifest": str(config["task_manifest"]),
+        "task_manifest_sha256": inputs["task_manifest_sha256"],
+        "model_path": str(config["model_path"]),
+        "adapter_path": str(config["adapter_path"]) if config.get("adapter_path") else None,
+        "env_protocol_version": health.get("protocol_version", "v1"),
+        "env_action_parser_version": health.get("action_parser_version", "upstream-greedy-v1"),
+        "env_rng_mode": health.get("rng_mode", "unknown"),
+        "env_train_rng": health.get("train_rng"),
+        "env_evaluation_rng": health.get("evaluation_rng"),
+        "env_single_threaded": health.get("single_threaded"),
+        "env_catalog_sha256": health.get("catalog_sha256"),
+        "env_custom_manifest_sha256": health.get("custom_manifest_sha256"),
+        "env_source_fingerprint": health.get("source_fingerprint"),
+    }
     summary = evaluate_policy(policy=policy, scenario=config["scenario"], task_ids=task_ids,
-                              env_factory=lambda: TeacherEnvClient(config["endpoint"], expected_evaluation_rng=(
-                                  rng_contract(config["base_seed"]) if config.get("formal_evaluation") else None)),
+                              env_factory=lambda: TeacherEnvClient(
+                                  config["endpoint"],
+                                  expected_evaluation_rng=(
+                                      rng_contract(config["base_seed"]) if config.get("formal_evaluation") else None
+                                  ),
+                                  expected_protocol_version=expected_proto,
+                                  expected_train_rng=expected_train_rng,
+                              ),
                               reward_alpha=config["reward_alpha"],
                               max_action_steps=config["max_action_steps"], output_dir=root / "eval", resume=resume,
                               base_seed=config["base_seed"], start_index=config.get("start_index", 0),
+                              harness_factory=harness_factory,
+                              run_identity=run_id_meta,
                               sampling_seed_strategy=config["sampling_seed_strategy"])
     append_metrics(root / "metrics.jsonl", {"event": "eval", **summary})
     print(json.dumps({"event": "summary", **summary}, ensure_ascii=False), flush=True)

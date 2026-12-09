@@ -1,0 +1,1451 @@
+[
+  {
+    "case_id": "CASE_01_EMBEDDED_BRACKET_AND_SINGLE_VALID_GROUP",
+    "title": "内嵌 ASCII 方括号规格解析修复 (M1+服务端V2协议) + 单值有效组透明提示 (M3)",
+    "task_id": "931194526893",
+    "v2_preset": "v2_default",
+    "v1_outcome": {
+      "status": "malformed_action",
+      "r_succ": 0.0,
+      "steps": 2,
+      "generation_count": 3,
+      "actions": [
+        "search[漫野睫毛打底防水不易泛白晕染浓密型卷翘]",
+        "click[931194526893]"
+      ]
+    },
+    "v2_outcome": {
+      "status": "success",
+      "r_succ": 1.0,
+      "steps": 5,
+      "generation_count": 5,
+      "local_intervention_count": 0,
+      "normalized_action_count": 1,
+      "intervention_counts": {
+        "normalized_v2_bracket_parse": 1
+      },
+      "terminal_purchase": {
+        "purchased_asin": "931194526893",
+        "purchased_category": "彩妆/香水/美妆工具›眼部彩妆›睫毛膏",
+        "purchased_name": "漫野睫毛打底防水不易泛白晕染浓密型卷翘化妆前眼部持久定型膏",
+        "purchased_price": 56.61448855232805,
+        "purchased_options": {
+          "颜色分类": "卷翘cp[睫毛打底膏+持久卷翘睫毛夹]",
+          "净含量": "8g"
+        }
+      },
+      "actions": [
+        "search[漫野睫毛打底防水不易泛白晕染浓密型卷翘]",
+        "click[931194526893]",
+        "click[卷翘cp[睫毛打底膏+持久卷翘睫毛夹]]",
+        "click[8g]",
+        "click[buy now]"
+      ]
+    },
+    "v2_turns": [
+      {
+        "turn": 1,
+        "env_step": 1,
+        "sent_to_env": true,
+        "raw_extracted_action": "search[漫野睫毛打底防水不易泛白晕染浓密型卷翘]",
+        "harness_intervention": "none",
+        "intervention_reason": null,
+        "executed_action": "search[漫野睫毛打底防水不易泛白晕染浓密型卷翘]",
+        "action_valid": true,
+        "terminated_by": null,
+        "obs_raw_excerpt": "求安利一款适合化妆前使用的睫毛膏套装，价格不能超过45块。\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+        "obs_sent_diff": null,
+        "tracker_state": {
+          "page_type": "results",
+          "current_item_asin": null,
+          "tracking_degraded": false,
+          "selected_by_group": {},
+          "option_insertion_order": [],
+          "unselected_groups": [],
+          "single_valid_groups": {},
+          "initial_price_range": null,
+          "displayed_price": null,
+          "price_driver_group": null,
+          "price_jump_detected": false,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 0,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      {
+        "turn": 2,
+        "env_step": 2,
+        "sent_to_env": true,
+        "raw_extracted_action": "click[931194526893]",
+        "harness_intervention": "none",
+        "intervention_reason": null,
+        "executed_action": "click[931194526893]",
+        "action_valid": true,
+        "terminated_by": null,
+        "obs_raw_excerpt": "Instruction: [SEP] 求安利一款适合化妆前使用的睫毛膏套装，价格不能超过45块。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 931194526893 [SEP] 漫野睫毛打底防水不易泛白晕染浓密型卷翘化妆前眼部持久定型膏 [SEP] 43.0 to 79.0 [SEP] 828122387554 [SEP] CARM",
+        "obs_sent_diff": "Instruction: [SEP] 求安利一款适合化妆前使用的睫毛膏套装，价格不能超过45块。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 漫野睫毛打底膏#黑色 [SEP] 卷翘cp[睫毛打底膏+持久卷翘睫毛夹] [SEP] 净含量 [SEP] 8g [SEP] 漫野睫毛打底防水不易泛白晕染浓密型卷翘化妆前眼部持久定型膏 [SEP] 价格: 43.0 to 79.0 [SEP] 店铺: 金多多精品优选店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 页面未选规格组: [\"颜色分类\", \"净含量(仅1个有效项: '8g')\"]\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"漫野睫毛打底膏#黑色\", \"卷翘cp[睫毛打底膏+持久卷翘睫毛夹]\", \"8g\"]",
+        "tracker_state": {
+          "page_type": "item",
+          "current_item_asin": "931194526893",
+          "tracking_degraded": false,
+          "selected_by_group": {},
+          "option_insertion_order": [],
+          "unselected_groups": [
+            "颜色分类",
+            "净含量"
+          ],
+          "single_valid_groups": {
+            "净含量": "8g"
+          },
+          "initial_price_range": {
+            "low": 43.0,
+            "high": 79.0,
+            "is_range": true,
+            "raw_text": "43.0 to 79.0"
+          },
+          "displayed_price": {
+            "low": 43.0,
+            "high": 79.0,
+            "is_range": true,
+            "raw_text": "43.0 to 79.0"
+          },
+          "price_driver_group": null,
+          "price_jump_detected": false,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 0,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      {
+        "turn": 3,
+        "env_step": 3,
+        "sent_to_env": true,
+        "raw_extracted_action": "click[卷翘cp[睫毛打底膏+持久卷翘睫毛夹]]",
+        "harness_intervention": "normalized_v2_bracket_parse",
+        "intervention_reason": "embedded_bracket_clickable",
+        "executed_action": "click[卷翘cp[睫毛打底膏+持久卷翘睫毛夹]]",
+        "action_valid": true,
+        "terminated_by": null,
+        "obs_raw_excerpt": "Instruction: [SEP] 求安利一款适合化妆前使用的睫毛膏套装，价格不能超过45块。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 漫野睫毛打底膏#黑色 [SEP] 卷翘cp[睫毛打底膏+持久卷翘睫毛夹] [SEP] 净含量 [SEP] 8g [SEP] 漫野睫毛打底防水不易泛白晕染浓密型卷翘化妆前眼部持久定型膏 [SEP] 价格: 43.0 to 79.0 [SEP]",
+        "obs_sent_diff": "Instruction: [SEP] 求安利一款适合化妆前使用的睫毛膏套装，价格不能超过45块。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 漫野睫毛打底膏#黑色 [SEP] 卷翘cp[睫毛打底膏+持久卷翘睫毛夹] [SEP] 净含量 [SEP] 8g [SEP] 漫野睫毛打底防水不易泛白晕染浓密型卷翘化妆前眼部持久定型膏 [SEP] 价格: 43 [SEP] 店铺: 金多多精品优选店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"颜色分类\": \"卷翘cp[睫毛打底膏+持久卷翘睫毛夹]\"} | 页面未选规格组: [\"净含量(仅1个有效项: '8g')\"]\n[价格参考] 当前显示单项标价: 43（进页时商品区间价: 43.0 to 79.0；页面仅展示单个规格组的参考标价，并非叠加总价或最终结算价，请结合商品区间价与自身需求综合判断）\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"漫野睫毛打底膏#黑色\", \"卷翘cp[睫毛打底膏+持久卷翘睫毛夹]\", \"8g\"]",
+        "tracker_state": {
+          "page_type": "item",
+          "current_item_asin": "931194526893",
+          "tracking_degraded": false,
+          "selected_by_group": {
+            "颜色分类": "卷翘cp[睫毛打底膏+持久卷翘睫毛夹]"
+          },
+          "option_insertion_order": [
+            "颜色分类"
+          ],
+          "unselected_groups": [
+            "净含量"
+          ],
+          "single_valid_groups": {
+            "净含量": "8g"
+          },
+          "initial_price_range": {
+            "low": 43.0,
+            "high": 79.0,
+            "is_range": true,
+            "raw_text": "43.0 to 79.0"
+          },
+          "displayed_price": {
+            "low": 43.0,
+            "high": 43.0,
+            "is_range": false,
+            "raw_text": "43"
+          },
+          "price_driver_group": "颜色分类",
+          "price_jump_detected": false,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 0,
+            "total_normalizations": 1,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      {
+        "turn": 4,
+        "env_step": 4,
+        "sent_to_env": true,
+        "raw_extracted_action": "click[8g]",
+        "harness_intervention": "none",
+        "intervention_reason": null,
+        "executed_action": "click[8g]",
+        "action_valid": true,
+        "terminated_by": null,
+        "obs_raw_excerpt": "Instruction: [SEP] 求安利一款适合化妆前使用的睫毛膏套装，价格不能超过45块。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 漫野睫毛打底膏#黑色 [SEP] 卷翘cp[睫毛打底膏+持久卷翘睫毛夹] [SEP] 净含量 [SEP] 8g [SEP] 漫野睫毛打底防水不易泛白晕染浓密型卷翘化妆前眼部持久定型膏 [SEP] 价格: 43 [SEP] 店铺: 金多多精品",
+        "obs_sent_diff": "Instruction: [SEP] 求安利一款适合化妆前使用的睫毛膏套装，价格不能超过45块。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 漫野睫毛打底膏#黑色 [SEP] 卷翘cp[睫毛打底膏+持久卷翘睫毛夹] [SEP] 净含量 [SEP] 8g [SEP] 漫野睫毛打底防水不易泛白晕染浓密型卷翘化妆前眼部持久定型膏 [SEP] 价格: 43 [SEP] 店铺: 金多多精品优选店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"颜色分类\": \"卷翘cp[睫毛打底膏+持久卷翘睫毛夹]\", \"净含量\": \"8g\"} | 页面未选规格组: []\n[价格参考] 当前显示单项标价: 43（进页时商品区间价: 43.0 to 79.0；页面仅展示单个规格组的参考标价，并非叠加总价或最终结算价，请结合商品区间价与自身需求综合判断）\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"漫野睫毛打底膏#黑色\", \"卷翘cp[睫毛打底膏+持久卷翘睫毛夹]\", \"8g\"]",
+        "tracker_state": {
+          "page_type": "item",
+          "current_item_asin": "931194526893",
+          "tracking_degraded": false,
+          "selected_by_group": {
+            "颜色分类": "卷翘cp[睫毛打底膏+持久卷翘睫毛夹]",
+            "净含量": "8g"
+          },
+          "option_insertion_order": [
+            "颜色分类",
+            "净含量"
+          ],
+          "unselected_groups": [],
+          "single_valid_groups": {
+            "净含量": "8g"
+          },
+          "initial_price_range": {
+            "low": 43.0,
+            "high": 79.0,
+            "is_range": true,
+            "raw_text": "43.0 to 79.0"
+          },
+          "displayed_price": {
+            "low": 43.0,
+            "high": 43.0,
+            "is_range": false,
+            "raw_text": "43"
+          },
+          "price_driver_group": "净含量",
+          "price_jump_detected": false,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 0,
+            "total_normalizations": 1,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      {
+        "turn": 5,
+        "env_step": 5,
+        "sent_to_env": true,
+        "raw_extracted_action": "click[buy now]",
+        "harness_intervention": "none",
+        "intervention_reason": null,
+        "executed_action": "click[buy now]",
+        "action_valid": true,
+        "terminated_by": "success",
+        "obs_raw_excerpt": "Instruction: [SEP] 求安利一款适合化妆前使用的睫毛膏套装，价格不能超过45块。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 漫野睫毛打底膏#黑色 [SEP] 卷翘cp[睫毛打底膏+持久卷翘睫毛夹] [SEP] 净含量 [SEP] 8g [SEP] 漫野睫毛打底防水不易泛白晕染浓密型卷翘化妆前眼部持久定型膏 [SEP] 价格: 43 [SEP] 店铺: 金多多精品",
+        "obs_sent_diff": null,
+        "tracker_state": {
+          "page_type": "done",
+          "current_item_asin": "931194526893",
+          "tracking_degraded": false,
+          "selected_by_group": {
+            "颜色分类": "卷翘cp[睫毛打底膏+持久卷翘睫毛夹]",
+            "净含量": "8g"
+          },
+          "option_insertion_order": [
+            "颜色分类",
+            "净含量"
+          ],
+          "unselected_groups": [],
+          "single_valid_groups": {
+            "净含量": "8g"
+          },
+          "initial_price_range": {
+            "low": 43.0,
+            "high": 79.0,
+            "is_range": true,
+            "raw_text": "43.0 to 79.0"
+          },
+          "displayed_price": {
+            "low": 43.0,
+            "high": 43.0,
+            "is_range": false,
+            "raw_text": "43"
+          },
+          "price_driver_group": "净含量",
+          "price_jump_detected": false,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 0,
+            "total_normalizations": 1,
+            "total_buy_reminds": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "CASE_02_FULLWIDTH_BRACKET_NORMALIZATION",
+    "title": "中文全角方括号缺失外层 [] 的无歧义规范化修复 (M1)",
+    "task_id": "853213556344",
+    "v2_preset": "v2_default",
+    "v1_outcome": {
+      "status": "malformed_action",
+      "r_succ": 0.0,
+      "steps": 2,
+      "generation_count": 3,
+      "actions": [
+        "search[月之蓝染发膏 挂耳染 北极星绿]",
+        "click[853213556344]"
+      ]
+    },
+    "v2_outcome": {
+      "status": "success",
+      "r_succ": 1.0,
+      "steps": 4,
+      "generation_count": 4,
+      "local_intervention_count": 0,
+      "normalized_action_count": 1,
+      "intervention_counts": {
+        "normalized_fullwidth_bracket": 1
+      },
+      "terminal_purchase": {
+        "purchased_asin": "853213556344",
+        "purchased_category": "美发护发/假发›染发烫发›彩染",
+        "purchased_name": "月之蓝染发膏2025新款挂耳染挑染mp植物染发剂坏男孩蓝樱花粉显白",
+        "purchased_price": 29.246468082279513,
+        "purchased_options": {
+          "颜色分类": "【需漂发】北极星绿（底色够9度黄选这个）"
+        }
+      },
+      "actions": [
+        "search[月之蓝染发膏 挂耳染 北极星绿]",
+        "click[853213556344]",
+        "click[【需漂发】北极星绿（底色够9度黄选这个）]",
+        "click[buy now]"
+      ]
+    },
+    "v2_turns": [
+      {
+        "turn": 1,
+        "env_step": 1,
+        "sent_to_env": true,
+        "raw_extracted_action": "search[月之蓝染发膏 挂耳染 北极星绿]",
+        "harness_intervention": "none",
+        "intervention_reason": null,
+        "executed_action": "search[月之蓝染发膏 挂耳染 北极星绿]",
+        "action_valid": true,
+        "terminated_by": null,
+        "obs_raw_excerpt": "求种草一款适合底色够9度黄的冷调绿色染发膏，我就准备了不到30块。\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+        "obs_sent_diff": null,
+        "tracker_state": {
+          "page_type": "results",
+          "current_item_asin": null,
+          "tracking_degraded": false,
+          "selected_by_group": {},
+          "option_insertion_order": [],
+          "unselected_groups": [],
+          "single_valid_groups": {},
+          "initial_price_range": null,
+          "displayed_price": null,
+          "price_driver_group": null,
+          "price_jump_detected": false,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 0,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      {
+        "turn": 2,
+        "env_step": 2,
+        "sent_to_env": true,
+        "raw_extracted_action": "click[853213556344]",
+        "harness_intervention": "none",
+        "intervention_reason": null,
+        "executed_action": "click[853213556344]",
+        "action_valid": true,
+        "terminated_by": null,
+        "obs_raw_excerpt": "Instruction: [SEP] 求种草一款适合底色够9度黄的冷调绿色染发膏，我就准备了不到30块。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 853213556344 [SEP] 月之蓝染发膏2025新款挂耳染挑染mp植物染发剂坏男孩蓝樱花粉显白 [SEP] 25.0 to 35.0 [SEP] 926592719388 [S",
+        "obs_sent_diff": "Instruction: [SEP] 求种草一款适合底色够9度黄的冷调绿色染发膏，我就准备了不到30块。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 北极星绿+漂色粉【染过颜色头发选这个】 [SEP] 月之蓝+漂色粉【染过颜色头发选这个】 [SEP] 【需漂发】薄藤紫（底色够9度黄选这个） [SEP] 蓝灰色+漂色膏【自然黑头发选这个】 [SEP] 奶奶灰+漂色粉【染过颜色头发选这个】 [SEP] 樱花粉+漂色粉【染过颜色头发选这个】 [SEP] 薄藤紫+漂色膏【自然黑头发选这个】 [SEP] 薄藤紫+漂色粉【染过颜色头发选这个】 [SEP] 【需漂发】樱花粉（底色够9度黄选这个） [SEP] 【需漂发】北极星绿（底色够9度黄选这个） [SEP] 银灰色+漂色粉【染过颜色头发选这个】 [SEP] 【需漂发】银灰色（底色够9度黄选这个） [SEP] 樱花粉+漂色膏【自然黑头发选这个】 [SEP] 银灰色+漂色膏【自然黑头发选这个】 [SEP] 坏孩子蓝+漂色粉【染过颜色头发选这个】 [SEP] 月之蓝+漂色膏【自然黑头发选这个】 [SEP] 【需漂发】月之蓝（底色够9度黄选这个） [SEP] 【需漂发】坏孩子蓝（底色够9度黄选这个） [SEP] 蓝灰色+漂色粉【染过颜色头发选这个】 [SEP] 【需漂发】蓝灰色（底色够9度黄选这个） [SEP] 奶奶灰+漂色膏【自然黑头发选这个】 [SEP] 【需漂发】奶奶灰（底色够9度黄选这个） [SEP] 【需漂发】海王红（底色够9度黄选这个） [SEP] 北极星绿+漂色膏【自然黑头发选这个】 [SEP] 坏孩子蓝+漂色膏【自然黑头发选这个】 [SEP] 海王红+漂色粉【染过颜色头发选这个】 [SEP] 海王红+漂色膏【自然黑头发选这个】 [SEP] 月之蓝染发膏2025新款挂耳染挑染mp植物染发剂坏男孩蓝樱花粉显白 [SEP] 价格: 25.0 to 35.0 [SEP] 店铺: TF美约 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 页面未选规格组: [\"颜色分类\"]\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"北极星绿+漂色粉【染过颜色头发选这个】\", \"月之蓝+漂色粉【染过颜色头发选这个】\", \"【需漂发】薄藤紫（底色够9度黄选这个）\", \"蓝灰色+漂色膏【自然黑头发选这个】\", \"奶奶灰+漂色粉【染过颜色头发选这个】\", \"樱花粉+漂色粉【染过颜色头发选这个】\", \"薄藤紫+漂色膏【自然黑头发选这个】\", \"薄藤紫+漂色粉【染过颜色头发选这个】\", \"【需漂发】樱花粉（底色够9度黄选这个）\", \"【需漂发】北极星绿（底色够9度黄选这个）\", \"银灰色+漂色粉【染过颜色头发选这个】\", \"【需漂发】银灰色（底色够9度黄选这个）\", \"樱花粉+漂色膏【自然黑头发选这个】\", \"银灰色+漂色膏【自然黑头发选这个】\", \"坏孩子蓝+漂色粉【染过颜色头发选这个】\", \"月之蓝+漂色膏【自然黑头发选这个】\", \"【需漂发】月之蓝（底色够9度黄选这个）\", \"【需漂发】坏孩子蓝（底色够9度黄选这个）\", \"蓝灰色+漂色粉【染过颜色头发选这个】\", \"【需漂发】蓝灰色（底色够9度黄选这个）\", \"奶奶灰+漂色膏【自然黑头发选这个】\", \"【需漂发】奶奶灰（底色够9度黄选这个）\", \"【需漂发】海王红（底色够9度黄选这个）\", \"北极星绿+漂色膏【自然黑头发选这个】\", \"坏孩子蓝+漂色膏【自然黑头发选这个】\", \"海王红+漂色粉【染过颜色头发选这个】\", \"海王红+漂色膏【自然黑头发选这个】\"]",
+        "tracker_state": {
+          "page_type": "item",
+          "current_item_asin": "853213556344",
+          "tracking_degraded": false,
+          "selected_by_group": {},
+          "option_insertion_order": [],
+          "unselected_groups": [
+            "颜色分类"
+          ],
+          "single_valid_groups": {},
+          "initial_price_range": {
+            "low": 25.0,
+            "high": 35.0,
+            "is_range": true,
+            "raw_text": "25.0 to 35.0"
+          },
+          "displayed_price": {
+            "low": 25.0,
+            "high": 35.0,
+            "is_range": true,
+            "raw_text": "25.0 to 35.0"
+          },
+          "price_driver_group": null,
+          "price_jump_detected": false,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 0,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      {
+        "turn": 3,
+        "env_step": 3,
+        "sent_to_env": true,
+        "raw_extracted_action": "click【需漂发】北极星绿（底色够9度黄选这个）",
+        "harness_intervention": "normalized_fullwidth_bracket",
+        "intervention_reason": "missing_outer_brackets:exact",
+        "executed_action": "click[【需漂发】北极星绿（底色够9度黄选这个）]",
+        "action_valid": true,
+        "terminated_by": null,
+        "obs_raw_excerpt": "Instruction: [SEP] 求种草一款适合底色够9度黄的冷调绿色染发膏，我就准备了不到30块。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 北极星绿+漂色粉【染过颜色头发选这个】 [SEP] 月之蓝+漂色粉【染过颜色头发选这个】 [SEP] 【需漂发】薄藤紫（底色够9度黄选这个） [SEP] 蓝灰色+漂色膏【自然黑头发选这个】 [SEP] 奶奶灰+漂色粉【染过颜色头发选",
+        "obs_sent_diff": "Instruction: [SEP] 求种草一款适合底色够9度黄的冷调绿色染发膏，我就准备了不到30块。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 北极星绿+漂色粉【染过颜色头发选这个】 [SEP] 月之蓝+漂色粉【染过颜色头发选这个】 [SEP] 【需漂发】薄藤紫（底色够9度黄选这个） [SEP] 蓝灰色+漂色膏【自然黑头发选这个】 [SEP] 奶奶灰+漂色粉【染过颜色头发选这个】 [SEP] 樱花粉+漂色粉【染过颜色头发选这个】 [SEP] 薄藤紫+漂色膏【自然黑头发选这个】 [SEP] 薄藤紫+漂色粉【染过颜色头发选这个】 [SEP] 【需漂发】樱花粉（底色够9度黄选这个） [SEP] 【需漂发】北极星绿（底色够9度黄选这个） [SEP] 银灰色+漂色粉【染过颜色头发选这个】 [SEP] 【需漂发】银灰色（底色够9度黄选这个） [SEP] 樱花粉+漂色膏【自然黑头发选这个】 [SEP] 银灰色+漂色膏【自然黑头发选这个】 [SEP] 坏孩子蓝+漂色粉【染过颜色头发选这个】 [SEP] 月之蓝+漂色膏【自然黑头发选这个】 [SEP] 【需漂发】月之蓝（底色够9度黄选这个） [SEP] 【需漂发】坏孩子蓝（底色够9度黄选这个） [SEP] 蓝灰色+漂色粉【染过颜色头发选这个】 [SEP] 【需漂发】蓝灰色（底色够9度黄选这个） [SEP] 奶奶灰+漂色膏【自然黑头发选这个】 [SEP] 【需漂发】奶奶灰（底色够9度黄选这个） [SEP] 【需漂发】海王红（底色够9度黄选这个） [SEP] 北极星绿+漂色膏【自然黑头发选这个】 [SEP] 坏孩子蓝+漂色膏【自然黑头发选这个】 [SEP] 海王红+漂色粉【染过颜色头发选这个】 [SEP] 海王红+漂色膏【自然黑头发选这个】 [SEP] 月之蓝染发膏2025新款挂耳染挑染mp植物染发剂坏男孩蓝樱花粉显白 [SEP] 价格: 25 [SEP] 店铺: TF美约 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"颜色分类\": \"【需漂发】北极星绿（底色够9度黄选这个）\"} | 页面未选规格组: []\n[价格参考] 当前显示单项标价: 25（进页时商品区间价: 25.0 to 35.0；页面仅展示单个规格组的参考标价，并非叠加总价或最终结算价，请结合商品区间价与自身需求综合判断）\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"北极星绿+漂色粉【染过颜色头发选这个】\", \"月之蓝+漂色粉【染过颜色头发选这个】\", \"【需漂发】薄藤紫（底色够9度黄选这个）\", \"蓝灰色+漂色膏【自然黑头发选这个】\", \"奶奶灰+漂色粉【染过颜色头发选这个】\", \"樱花粉+漂色粉【染过颜色头发选这个】\", \"薄藤紫+漂色膏【自然黑头发选这个】\", \"薄藤紫+漂色粉【染过颜色头发选这个】\", \"【需漂发】樱花粉（底色够9度黄选这个）\", \"【需漂发】北极星绿（底色够9度黄选这个）\", \"银灰色+漂色粉【染过颜色头发选这个】\", \"【需漂发】银灰色（底色够9度黄选这个）\", \"樱花粉+漂色膏【自然黑头发选这个】\", \"银灰色+漂色膏【自然黑头发选这个】\", \"坏孩子蓝+漂色粉【染过颜色头发选这个】\", \"月之蓝+漂色膏【自然黑头发选这个】\", \"【需漂发】月之蓝（底色够9度黄选这个）\", \"【需漂发】坏孩子蓝（底色够9度黄选这个）\", \"蓝灰色+漂色粉【染过颜色头发选这个】\", \"【需漂发】蓝灰色（底色够9度黄选这个）\", \"奶奶灰+漂色膏【自然黑头发选这个】\", \"【需漂发】奶奶灰（底色够9度黄选这个）\", \"【需漂发】海王红（底色够9度黄选这个）\", \"北极星绿+漂色膏【自然黑头发选这个】\", \"坏孩子蓝+漂色膏【自然黑头发选这个】\", \"海王红+漂色粉【染过颜色头发选这个】\", \"海王红+漂色膏【自然黑头发选这个】\"]",
+        "tracker_state": {
+          "page_type": "item",
+          "current_item_asin": "853213556344",
+          "tracking_degraded": false,
+          "selected_by_group": {
+            "颜色分类": "【需漂发】北极星绿（底色够9度黄选这个）"
+          },
+          "option_insertion_order": [
+            "颜色分类"
+          ],
+          "unselected_groups": [],
+          "single_valid_groups": {},
+          "initial_price_range": {
+            "low": 25.0,
+            "high": 35.0,
+            "is_range": true,
+            "raw_text": "25.0 to 35.0"
+          },
+          "displayed_price": {
+            "low": 25.0,
+            "high": 25.0,
+            "is_range": false,
+            "raw_text": "25"
+          },
+          "price_driver_group": "颜色分类",
+          "price_jump_detected": false,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 0,
+            "total_normalizations": 1,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      {
+        "turn": 4,
+        "env_step": 4,
+        "sent_to_env": true,
+        "raw_extracted_action": "click[buy now]",
+        "harness_intervention": "none",
+        "intervention_reason": null,
+        "executed_action": "click[buy now]",
+        "action_valid": true,
+        "terminated_by": "success",
+        "obs_raw_excerpt": "Instruction: [SEP] 求种草一款适合底色够9度黄的冷调绿色染发膏，我就准备了不到30块。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 北极星绿+漂色粉【染过颜色头发选这个】 [SEP] 月之蓝+漂色粉【染过颜色头发选这个】 [SEP] 【需漂发】薄藤紫（底色够9度黄选这个） [SEP] 蓝灰色+漂色膏【自然黑头发选这个】 [SEP] 奶奶灰+漂色粉【染过颜色头发选",
+        "obs_sent_diff": null,
+        "tracker_state": {
+          "page_type": "done",
+          "current_item_asin": "853213556344",
+          "tracking_degraded": false,
+          "selected_by_group": {
+            "颜色分类": "【需漂发】北极星绿（底色够9度黄选这个）"
+          },
+          "option_insertion_order": [
+            "颜色分类"
+          ],
+          "unselected_groups": [],
+          "single_valid_groups": {},
+          "initial_price_range": {
+            "low": 25.0,
+            "high": 35.0,
+            "is_range": true,
+            "raw_text": "25.0 to 35.0"
+          },
+          "displayed_price": {
+            "low": 25.0,
+            "high": 25.0,
+            "is_range": false,
+            "raw_text": "25"
+          },
+          "price_driver_group": "颜色分类",
+          "price_jump_detected": false,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 0,
+            "total_normalizations": 1,
+            "total_buy_reminds": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "CASE_03_C03_PRICE_ANCHOR_RECLICK_REVISION_SUBPAGE_M5",
+    "title": "综合机制展示 (Case C03): 重复连点拦截 vs 合法改选放行 + 子页状态保留与软恢复 + M5单次软提醒 + M3价格安全区间锚定",
+    "task_id": "697892569507",
+    "v2_preset": "v2_with_buy_remind",
+    "v1_outcome": {
+      "status": "invalid_action",
+      "r_succ": 0.0,
+      "steps": 8,
+      "generation_count": 8,
+      "actions": [
+        "search[周六福 春秋 珠宝店 工作服 灰色 长袖 小西装 套装]",
+        "click[697892569507]",
+        "click[灰色外套]",
+        "click[灰色外套]",
+        "click[灰色外套+裤子]",
+        "click[灰色外套]",
+        "click[features]",
+        "click[buy now]"
+      ]
+    },
+    "v2_outcome": {
+      "status": "success",
+      "r_succ": 1.0,
+      "steps": 9,
+      "generation_count": 12,
+      "local_intervention_count": 3,
+      "normalized_action_count": 0,
+      "intervention_counts": {
+        "blocked_redundant_reclick": 1,
+        "soft_invalid_recovery": 1,
+        "soft_buy_remind_once": 1
+      },
+      "terminal_purchase": {
+        "purchased_asin": "697892569507",
+        "purchased_category": "女装/女士精品›套装/学生校服/工作制服›职业女裤套装",
+        "purchased_name": "2023年新款周六福春秋珠宝店金店银楼工作服灰色长袖小西装套装",
+        "purchased_price": 302.9678027398793,
+        "purchased_options": {
+          "颜色分类": "灰色外套",
+          "尺码": "s"
+        }
+      },
+      "actions": [
+        "search[周六福 春秋 珠宝店 工作服 灰色 长袖 小西装 套装]",
+        "click[697892569507]",
+        "click[灰色外套]",
+        "click[灰色外套+裤子]",
+        "click[灰色外套]",
+        "click[features]",
+        "click[< prev]",
+        "click[s]",
+        "click[buy now]"
+      ]
+    },
+    "v2_turns": [
+      {
+        "turn": 1,
+        "env_step": 1,
+        "sent_to_env": true,
+        "raw_extracted_action": "search[周六福 春秋 珠宝店 工作服 灰色 长袖 小西装 套装]",
+        "harness_intervention": "none",
+        "intervention_reason": null,
+        "executed_action": "search[周六福 春秋 珠宝店 工作服 灰色 长袖 小西装 套装]",
+        "action_valid": true,
+        "terminated_by": null,
+        "obs_raw_excerpt": "想买一件价格在500元以内的灰色西装外套。\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+        "obs_sent_diff": null,
+        "tracker_state": {
+          "page_type": "results",
+          "current_item_asin": null,
+          "tracking_degraded": false,
+          "selected_by_group": {},
+          "option_insertion_order": [],
+          "unselected_groups": [],
+          "single_valid_groups": {},
+          "initial_price_range": null,
+          "displayed_price": null,
+          "price_driver_group": null,
+          "price_jump_detected": false,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 0,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      {
+        "turn": 2,
+        "env_step": 2,
+        "sent_to_env": true,
+        "raw_extracted_action": "click[697892569507]",
+        "harness_intervention": "none",
+        "intervention_reason": null,
+        "executed_action": "click[697892569507]",
+        "action_valid": true,
+        "terminated_by": null,
+        "obs_raw_excerpt": "Instruction: [SEP] 想买一件价格在500元以内的灰色西装外套。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 697892569507 [SEP] 2023年新款周六福春秋珠宝店金店银楼工作服灰色长袖小西装套装 [SEP] 200.0 to 1086.0 [SEP] 906943193193 [SEP] 大福黄金周珠宝",
+        "obs_sent_diff": "Instruction: [SEP] 想买一件价格在500元以内的灰色西装外套。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 白衬衣+裤子 [SEP] 灰色外套+裤子 [SEP] 灰色裤子 [SEP] 白色衬衣 [SEP] 灰外套+裤子+白长衬衣 [SEP] 白衬衣+裙子 [SEP] 灰色外套 [SEP] 灰外套+裤+裙+白衬衣 [SEP] 灰色裙子 [SEP] 灰外套+裙子+白衬衣 [SEP] 灰色外套+裙子 [SEP] 尺码 [SEP] 4xl [SEP] xxxl [SEP] l [SEP] xxl [SEP] m [SEP] s [SEP] 5xl [SEP] xl [SEP] 2023年新款周六福春秋珠宝店金店银楼工作服灰色长袖小西装套装 [SEP] 价格: 200.0 to 1086.0 [SEP] 店铺: 颜职官方店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 页面未选规格组: [\"颜色分类\", \"尺码\"]\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"白衬衣+裤子\", \"灰色外套+裤子\", \"灰色裤子\", \"白色衬衣\", \"灰外套+裤子+白长衬衣\", \"白衬衣+裙子\", \"灰色外套\", \"灰外套+裤+裙+白衬衣\", \"灰色裙子\", \"灰外套+裙子+白衬衣\", \"灰色外套+裙子\", \"4xl\", \"xxxl\", \"l\", \"xxl\", \"m\", \"s\", \"5xl\", \"xl\"]",
+        "tracker_state": {
+          "page_type": "item",
+          "current_item_asin": "697892569507",
+          "tracking_degraded": false,
+          "selected_by_group": {},
+          "option_insertion_order": [],
+          "unselected_groups": [
+            "颜色分类",
+            "尺码"
+          ],
+          "single_valid_groups": {},
+          "initial_price_range": {
+            "low": 200.0,
+            "high": 1086.0,
+            "is_range": true,
+            "raw_text": "200.0 to 1086.0"
+          },
+          "displayed_price": {
+            "low": 200.0,
+            "high": 1086.0,
+            "is_range": true,
+            "raw_text": "200.0 to 1086.0"
+          },
+          "price_driver_group": null,
+          "price_jump_detected": false,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 0,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      {
+        "turn": 3,
+        "env_step": 3,
+        "sent_to_env": true,
+        "raw_extracted_action": "click[灰色外套]",
+        "harness_intervention": "none",
+        "intervention_reason": null,
+        "executed_action": "click[灰色外套]",
+        "action_valid": true,
+        "terminated_by": null,
+        "obs_raw_excerpt": "Instruction: [SEP] 想买一件价格在500元以内的灰色西装外套。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 白衬衣+裤子 [SEP] 灰色外套+裤子 [SEP] 灰色裤子 [SEP] 白色衬衣 [SEP] 灰外套+裤子+白长衬衣 [SEP] 白衬衣+裙子 [SEP] 灰色外套 [SEP] 灰外套+裤+裙+白衬衣 [SEP] 灰色裙子 [SEP] 灰外套+裙子+白",
+        "obs_sent_diff": "Instruction: [SEP] 想买一件价格在500元以内的灰色西装外套。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 白衬衣+裤子 [SEP] 灰色外套+裤子 [SEP] 灰色裤子 [SEP] 白色衬衣 [SEP] 灰外套+裤子+白长衬衣 [SEP] 白衬衣+裙子 [SEP] 灰色外套 [SEP] 灰外套+裤+裙+白衬衣 [SEP] 灰色裙子 [SEP] 灰外套+裙子+白衬衣 [SEP] 灰色外套+裙子 [SEP] 尺码 [SEP] 4xl [SEP] xxxl [SEP] l [SEP] xxl [SEP] m [SEP] s [SEP] 5xl [SEP] xl [SEP] 2023年新款周六福春秋珠宝店金店银楼工作服灰色长袖小西装套装 [SEP] 价格: 452 [SEP] 店铺: 颜职官方店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"颜色分类\": \"灰色外套\"} | 页面未选规格组: [\"尺码\"]\n[价格参考] 当前显示单项标价: 452（进页时商品区间价: 200.0 to 1086.0；页面仅展示单个规格组的参考标价，并非叠加总价或最终结算价，请结合商品区间价与自身需求综合判断）\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"白衬衣+裤子\", \"灰色外套+裤子\", \"灰色裤子\", \"白色衬衣\", \"灰外套+裤子+白长衬衣\", \"白衬衣+裙子\", \"灰色外套\", \"灰外套+裤+裙+白衬衣\", \"灰色裙子\", \"灰外套+裙子+白衬衣\", \"灰色外套+裙子\", \"4xl\", \"xxxl\", \"l\", \"xxl\", \"m\", \"s\", \"5xl\", \"xl\"]",
+        "tracker_state": {
+          "page_type": "item",
+          "current_item_asin": "697892569507",
+          "tracking_degraded": false,
+          "selected_by_group": {
+            "颜色分类": "灰色外套"
+          },
+          "option_insertion_order": [
+            "颜色分类"
+          ],
+          "unselected_groups": [
+            "尺码"
+          ],
+          "single_valid_groups": {},
+          "initial_price_range": {
+            "low": 200.0,
+            "high": 1086.0,
+            "is_range": true,
+            "raw_text": "200.0 to 1086.0"
+          },
+          "displayed_price": {
+            "low": 452.0,
+            "high": 452.0,
+            "is_range": false,
+            "raw_text": "452"
+          },
+          "price_driver_group": "颜色分类",
+          "price_jump_detected": true,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 0,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      {
+        "turn": 4,
+        "env_step": null,
+        "sent_to_env": false,
+        "raw_extracted_action": "click[灰色外套]",
+        "harness_intervention": "blocked_redundant_reclick",
+        "intervention_reason": "already_selected:颜色分类",
+        "executed_action": null,
+        "action_valid": false,
+        "terminated_by": null,
+        "obs_raw_excerpt": "Instruction: [SEP] 想买一件价格在500元以内的灰色西装外套。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 白衬衣+裤子 [SEP] 灰色外套+裤子 [SEP] 灰色裤子 [SEP] 白色衬衣 [SEP] 灰外套+裤子+白长衬衣 [SEP] 白衬衣+裙子 [SEP] 灰色外套 [SEP] 灰外套+裤+裙+白衬衣 [SEP] 灰色裙子 [SEP] 灰外套+裙子+白",
+        "obs_sent_diff": "[操作提示] 规格 \"灰色外套\" 在 \"颜色分类\" 中已处于选中状态，重复点击不会改变已选规格或页面价格。当前已选: {\"颜色分类\": \"灰色外套\"} | 页面未选规格组: [\"尺码\"]；如需修改请选择该组其他选项，或点击 buy now / < prev。\n[商品状态] 已选规格: {\"颜色分类\": \"灰色外套\"} | 页面未选规格组: [\"尺码\"]\n[价格参考] 当前显示单项标价: 452（进页时商品区间价: 200.0 to 1086.0；页面仅展示单个规格组的参考标价，并非叠加总价或最终结算价，请结合商品区间价与自身需求综合判断）\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"白衬衣+裤子\", \"灰色外套+裤子\", \"灰色裤子\", \"白色衬衣\", \"灰外套+裤子+白长衬衣\", \"白衬衣+裙子\", \"灰色外套\", \"灰外套+裤+裙+白衬衣\", \"灰色裙子\", \"灰外套+裙子+白衬衣\", \"灰色外套+裙子\", \"4xl\", \"xxxl\", \"l\", \"xxl\", \"m\", \"s\", \"5xl\", \"xl\"]",
+        "tracker_state": {
+          "page_type": "item",
+          "current_item_asin": "697892569507",
+          "tracking_degraded": false,
+          "selected_by_group": {
+            "颜色分类": "灰色外套"
+          },
+          "option_insertion_order": [
+            "颜色分类"
+          ],
+          "unselected_groups": [
+            "尺码"
+          ],
+          "single_valid_groups": {},
+          "initial_price_range": {
+            "low": 200.0,
+            "high": 1086.0,
+            "is_range": true,
+            "raw_text": "200.0 to 1086.0"
+          },
+          "displayed_price": {
+            "low": 452.0,
+            "high": 452.0,
+            "is_range": false,
+            "raw_text": "452"
+          },
+          "price_driver_group": "颜色分类",
+          "price_jump_detected": true,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "budget": {
+            "consecutive_blocking_interventions": 1,
+            "total_blocking_interventions": 1,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      {
+        "turn": 5,
+        "env_step": 4,
+        "sent_to_env": true,
+        "raw_extracted_action": "click[灰色外套+裤子]",
+        "harness_intervention": "none",
+        "intervention_reason": null,
+        "executed_action": "click[灰色外套+裤子]",
+        "action_valid": true,
+        "terminated_by": null,
+        "obs_raw_excerpt": "Instruction: [SEP] 想买一件价格在500元以内的灰色西装外套。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 白衬衣+裤子 [SEP] 灰色外套+裤子 [SEP] 灰色裤子 [SEP] 白色衬衣 [SEP] 灰外套+裤子+白长衬衣 [SEP] 白衬衣+裙子 [SEP] 灰色外套 [SEP] 灰外套+裤+裙+白衬衣 [SEP] 灰色裙子 [SEP] 灰外套+裙子+白",
+        "obs_sent_diff": "Instruction: [SEP] 想买一件价格在500元以内的灰色西装外套。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 白衬衣+裤子 [SEP] 灰色外套+裤子 [SEP] 灰色裤子 [SEP] 白色衬衣 [SEP] 灰外套+裤子+白长衬衣 [SEP] 白衬衣+裙子 [SEP] 灰色外套 [SEP] 灰外套+裤+裙+白衬衣 [SEP] 灰色裙子 [SEP] 灰外套+裙子+白衬衣 [SEP] 灰色外套+裙子 [SEP] 尺码 [SEP] 4xl [SEP] xxxl [SEP] l [SEP] xxl [SEP] m [SEP] s [SEP] 5xl [SEP] xl [SEP] 2023年新款周六福春秋珠宝店金店银楼工作服灰色长袖小西装套装 [SEP] 价格: 677 [SEP] 店铺: 颜职官方店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"颜色分类\": \"灰色外套+裤子\"} | 页面未选规格组: [\"尺码\"]\n[价格参考] 当前显示单项标价: 677（进页时商品区间价: 200.0 to 1086.0；页面仅展示单个规格组的参考标价，并非叠加总价或最终结算价，请结合商品区间价与自身需求综合判断）\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"白衬衣+裤子\", \"灰色外套+裤子\", \"灰色裤子\", \"白色衬衣\", \"灰外套+裤子+白长衬衣\", \"白衬衣+裙子\", \"灰色外套\", \"灰外套+裤+裙+白衬衣\", \"灰色裙子\", \"灰外套+裙子+白衬衣\", \"灰色外套+裙子\", \"4xl\", \"xxxl\", \"l\", \"xxl\", \"m\", \"s\", \"5xl\", \"xl\"]",
+        "tracker_state": {
+          "page_type": "item",
+          "current_item_asin": "697892569507",
+          "tracking_degraded": false,
+          "selected_by_group": {
+            "颜色分类": "灰色外套+裤子"
+          },
+          "option_insertion_order": [
+            "颜色分类"
+          ],
+          "unselected_groups": [
+            "尺码"
+          ],
+          "single_valid_groups": {},
+          "initial_price_range": {
+            "low": 200.0,
+            "high": 1086.0,
+            "is_range": true,
+            "raw_text": "200.0 to 1086.0"
+          },
+          "displayed_price": {
+            "low": 677.0,
+            "high": 677.0,
+            "is_range": false,
+            "raw_text": "677"
+          },
+          "price_driver_group": "颜色分类",
+          "price_jump_detected": true,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 1,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      {
+        "turn": 6,
+        "env_step": 5,
+        "sent_to_env": true,
+        "raw_extracted_action": "click[灰色外套]",
+        "harness_intervention": "none",
+        "intervention_reason": null,
+        "executed_action": "click[灰色外套]",
+        "action_valid": true,
+        "terminated_by": null,
+        "obs_raw_excerpt": "Instruction: [SEP] 想买一件价格在500元以内的灰色西装外套。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 白衬衣+裤子 [SEP] 灰色外套+裤子 [SEP] 灰色裤子 [SEP] 白色衬衣 [SEP] 灰外套+裤子+白长衬衣 [SEP] 白衬衣+裙子 [SEP] 灰色外套 [SEP] 灰外套+裤+裙+白衬衣 [SEP] 灰色裙子 [SEP] 灰外套+裙子+白",
+        "obs_sent_diff": "Instruction: [SEP] 想买一件价格在500元以内的灰色西装外套。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 白衬衣+裤子 [SEP] 灰色外套+裤子 [SEP] 灰色裤子 [SEP] 白色衬衣 [SEP] 灰外套+裤子+白长衬衣 [SEP] 白衬衣+裙子 [SEP] 灰色外套 [SEP] 灰外套+裤+裙+白衬衣 [SEP] 灰色裙子 [SEP] 灰外套+裙子+白衬衣 [SEP] 灰色外套+裙子 [SEP] 尺码 [SEP] 4xl [SEP] xxxl [SEP] l [SEP] xxl [SEP] m [SEP] s [SEP] 5xl [SEP] xl [SEP] 2023年新款周六福春秋珠宝店金店银楼工作服灰色长袖小西装套装 [SEP] 价格: 452 [SEP] 店铺: 颜职官方店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"颜色分类\": \"灰色外套\"} | 页面未选规格组: [\"尺码\"]\n[价格参考] 当前显示单项标价: 452（进页时商品区间价: 200.0 to 1086.0；页面仅展示单个规格组的参考标价，并非叠加总价或最终结算价，请结合商品区间价与自身需求综合判断）\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"白衬衣+裤子\", \"灰色外套+裤子\", \"灰色裤子\", \"白色衬衣\", \"灰外套+裤子+白长衬衣\", \"白衬衣+裙子\", \"灰色外套\", \"灰外套+裤+裙+白衬衣\", \"灰色裙子\", \"灰外套+裙子+白衬衣\", \"灰色外套+裙子\", \"4xl\", \"xxxl\", \"l\", \"xxl\", \"m\", \"s\", \"5xl\", \"xl\"]",
+        "tracker_state": {
+          "page_type": "item",
+          "current_item_asin": "697892569507",
+          "tracking_degraded": false,
+          "selected_by_group": {
+            "颜色分类": "灰色外套"
+          },
+          "option_insertion_order": [
+            "颜色分类"
+          ],
+          "unselected_groups": [
+            "尺码"
+          ],
+          "single_valid_groups": {},
+          "initial_price_range": {
+            "low": 200.0,
+            "high": 1086.0,
+            "is_range": true,
+            "raw_text": "200.0 to 1086.0"
+          },
+          "displayed_price": {
+            "low": 452.0,
+            "high": 452.0,
+            "is_range": false,
+            "raw_text": "452"
+          },
+          "price_driver_group": "颜色分类",
+          "price_jump_detected": true,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 1,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      {
+        "turn": 7,
+        "env_step": 6,
+        "sent_to_env": true,
+        "raw_extracted_action": "click[features]",
+        "harness_intervention": "none",
+        "intervention_reason": null,
+        "executed_action": "click[features]",
+        "action_valid": true,
+        "terminated_by": null,
+        "obs_raw_excerpt": "Instruction: [SEP] 想买一件价格在500元以内的灰色西装外套。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 白衬衣+裤子 [SEP] 灰色外套+裤子 [SEP] 灰色裤子 [SEP] 白色衬衣 [SEP] 灰外套+裤子+白长衬衣 [SEP] 白衬衣+裙子 [SEP] 灰色外套 [SEP] 灰外套+裤+裙+白衬衣 [SEP] 灰色裙子 [SEP] 灰外套+裙子+白",
+        "obs_sent_diff": null,
+        "tracker_state": {
+          "page_type": "item_sub",
+          "current_item_asin": "697892569507",
+          "tracking_degraded": false,
+          "selected_by_group": {
+            "颜色分类": "灰色外套"
+          },
+          "option_insertion_order": [
+            "颜色分类"
+          ],
+          "unselected_groups": [
+            "尺码"
+          ],
+          "single_valid_groups": {},
+          "initial_price_range": {
+            "low": 200.0,
+            "high": 1086.0,
+            "is_range": true,
+            "raw_text": "200.0 to 1086.0"
+          },
+          "displayed_price": {
+            "low": 452.0,
+            "high": 452.0,
+            "is_range": false,
+            "raw_text": "452"
+          },
+          "price_driver_group": "颜色分类",
+          "price_jump_detected": true,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 1,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      {
+        "turn": 8,
+        "env_step": null,
+        "sent_to_env": false,
+        "raw_extracted_action": "click[buy now]",
+        "harness_intervention": "soft_invalid_recovery",
+        "intervention_reason": "unmatched_click",
+        "executed_action": null,
+        "action_valid": false,
+        "terminated_by": null,
+        "obs_raw_excerpt": "Instruction: [SEP] 想买一件价格在500元以内的灰色西装外套。 [SEP] Back to Search [SEP] < Prev [SEP] \n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+        "obs_sent_diff": "[操作不可执行] 当前位于商品详情子页，不存在按钮 \"buy now\"；请先执行 click[< prev] 返回商品主页，再选择规格或下单。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+        "tracker_state": {
+          "page_type": "item_sub",
+          "current_item_asin": "697892569507",
+          "tracking_degraded": false,
+          "selected_by_group": {
+            "颜色分类": "灰色外套"
+          },
+          "option_insertion_order": [
+            "颜色分类"
+          ],
+          "unselected_groups": [
+            "尺码"
+          ],
+          "single_valid_groups": {},
+          "initial_price_range": {
+            "low": 200.0,
+            "high": 1086.0,
+            "is_range": true,
+            "raw_text": "200.0 to 1086.0"
+          },
+          "displayed_price": {
+            "low": 452.0,
+            "high": 452.0,
+            "is_range": false,
+            "raw_text": "452"
+          },
+          "price_driver_group": "颜色分类",
+          "price_jump_detected": true,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "budget": {
+            "consecutive_blocking_interventions": 1,
+            "total_blocking_interventions": 2,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      {
+        "turn": 9,
+        "env_step": 7,
+        "sent_to_env": true,
+        "raw_extracted_action": "click[< prev]",
+        "harness_intervention": "none",
+        "intervention_reason": null,
+        "executed_action": "click[< prev]",
+        "action_valid": true,
+        "terminated_by": null,
+        "obs_raw_excerpt": "Instruction: [SEP] 想买一件价格在500元以内的灰色西装外套。 [SEP] Back to Search [SEP] < Prev [SEP] \n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+        "obs_sent_diff": "Instruction: [SEP] 想买一件价格在500元以内的灰色西装外套。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 白衬衣+裤子 [SEP] 灰色外套+裤子 [SEP] 灰色裤子 [SEP] 白色衬衣 [SEP] 灰外套+裤子+白长衬衣 [SEP] 白衬衣+裙子 [SEP] 灰色外套 [SEP] 灰外套+裤+裙+白衬衣 [SEP] 灰色裙子 [SEP] 灰外套+裙子+白衬衣 [SEP] 灰色外套+裙子 [SEP] 尺码 [SEP] 4xl [SEP] xxxl [SEP] l [SEP] xxl [SEP] m [SEP] s [SEP] 5xl [SEP] xl [SEP] 2023年新款周六福春秋珠宝店金店银楼工作服灰色长袖小西装套装 [SEP] 价格: 452 [SEP] 店铺: 颜职官方店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"颜色分类\": \"灰色外套\"} | 页面未选规格组: [\"尺码\"]\n[价格参考] 当前显示单项标价: 452（进页时商品区间价: 200.0 to 1086.0；页面仅展示单个规格组的参考标价，并非叠加总价或最终结算价，请结合商品区间价与自身需求综合判断）\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"白衬衣+裤子\", \"灰色外套+裤子\", \"灰色裤子\", \"白色衬衣\", \"灰外套+裤子+白长衬衣\", \"白衬衣+裙子\", \"灰色外套\", \"灰外套+裤+裙+白衬衣\", \"灰色裙子\", \"灰外套+裙子+白衬衣\", \"灰色外套+裙子\", \"4xl\", \"xxxl\", \"l\", \"xxl\", \"m\", \"s\", \"5xl\", \"xl\"]",
+        "tracker_state": {
+          "page_type": "item",
+          "current_item_asin": "697892569507",
+          "tracking_degraded": false,
+          "selected_by_group": {
+            "颜色分类": "灰色外套"
+          },
+          "option_insertion_order": [
+            "颜色分类"
+          ],
+          "unselected_groups": [
+            "尺码"
+          ],
+          "single_valid_groups": {},
+          "initial_price_range": {
+            "low": 200.0,
+            "high": 1086.0,
+            "is_range": true,
+            "raw_text": "200.0 to 1086.0"
+          },
+          "displayed_price": {
+            "low": 452.0,
+            "high": 452.0,
+            "is_range": false,
+            "raw_text": "452"
+          },
+          "price_driver_group": "颜色分类",
+          "price_jump_detected": true,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 1,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 2,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      {
+        "turn": 10,
+        "env_step": null,
+        "sent_to_env": false,
+        "raw_extracted_action": "click[buy now]",
+        "harness_intervention": "soft_buy_remind_once",
+        "intervention_reason": "unselected_page_option_groups",
+        "executed_action": null,
+        "action_valid": false,
+        "terminated_by": null,
+        "obs_raw_excerpt": "Instruction: [SEP] 想买一件价格在500元以内的灰色西装外套。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 白衬衣+裤子 [SEP] 灰色外套+裤子 [SEP] 灰色裤子 [SEP] 白色衬衣 [SEP] 灰外套+裤子+白长衬衣 [SEP] 白衬衣+裙子 [SEP] 灰色外套 [SEP] 灰外套+裤+裙+白衬衣 [SEP] 灰色裙子 [SEP] 灰外套+裙子+白",
+        "obs_sent_diff": "[下单前提示] 当前商品仍有页面未选规格组: [\"尺码\"]（页面规格组不保证全部为必选）。请确认是否需要补选；若确认直接下单，请再次执行 click[buy now]。\n[商品状态] 已选规格: {\"颜色分类\": \"灰色外套\"} | 页面未选规格组: [\"尺码\"]\n[价格参考] 当前显示单项标价: 452（进页时商品区间价: 200.0 to 1086.0；页面仅展示单个规格组的参考标价，并非叠加总价或最终结算价，请结合商品区间价与自身需求综合判断）\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"白衬衣+裤子\", \"灰色外套+裤子\", \"灰色裤子\", \"白色衬衣\", \"灰外套+裤子+白长衬衣\", \"白衬衣+裙子\", \"灰色外套\", \"灰外套+裤+裙+白衬衣\", \"灰色裙子\", \"灰外套+裙子+白衬衣\", \"灰色外套+裙子\", \"4xl\", \"xxxl\", \"l\", \"xxl\", \"m\", \"s\", \"5xl\", \"xl\"]",
+        "tracker_state": {
+          "page_type": "item",
+          "current_item_asin": "697892569507",
+          "tracking_degraded": false,
+          "selected_by_group": {
+            "颜色分类": "灰色外套"
+          },
+          "option_insertion_order": [
+            "颜色分类"
+          ],
+          "unselected_groups": [
+            "尺码"
+          ],
+          "single_valid_groups": {},
+          "initial_price_range": {
+            "low": 200.0,
+            "high": 1086.0,
+            "is_range": true,
+            "raw_text": "200.0 to 1086.0"
+          },
+          "displayed_price": {
+            "low": 452.0,
+            "high": 452.0,
+            "is_range": false,
+            "raw_text": "452"
+          },
+          "price_driver_group": "颜色分类",
+          "price_jump_detected": true,
+          "buy_warned_for_current_item": true,
+          "subpage_return_count": 1,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 2,
+            "total_normalizations": 0,
+            "total_buy_reminds": 1
+          }
+        }
+      },
+      {
+        "turn": 11,
+        "env_step": 8,
+        "sent_to_env": true,
+        "raw_extracted_action": "click[s]",
+        "harness_intervention": "none",
+        "intervention_reason": null,
+        "executed_action": "click[s]",
+        "action_valid": true,
+        "terminated_by": null,
+        "obs_raw_excerpt": "Instruction: [SEP] 想买一件价格在500元以内的灰色西装外套。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 白衬衣+裤子 [SEP] 灰色外套+裤子 [SEP] 灰色裤子 [SEP] 白色衬衣 [SEP] 灰外套+裤子+白长衬衣 [SEP] 白衬衣+裙子 [SEP] 灰色外套 [SEP] 灰外套+裤+裙+白衬衣 [SEP] 灰色裙子 [SEP] 灰外套+裙子+白",
+        "obs_sent_diff": "Instruction: [SEP] 想买一件价格在500元以内的灰色西装外套。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 白衬衣+裤子 [SEP] 灰色外套+裤子 [SEP] 灰色裤子 [SEP] 白色衬衣 [SEP] 灰外套+裤子+白长衬衣 [SEP] 白衬衣+裙子 [SEP] 灰色外套 [SEP] 灰外套+裤+裙+白衬衣 [SEP] 灰色裙子 [SEP] 灰外套+裙子+白衬衣 [SEP] 灰色外套+裙子 [SEP] 尺码 [SEP] 4xl [SEP] xxxl [SEP] l [SEP] xxl [SEP] m [SEP] s [SEP] 5xl [SEP] xl [SEP] 2023年新款周六福春秋珠宝店金店银楼工作服灰色长袖小西装套装 [SEP] 价格: 1086 [SEP] 店铺: 颜职官方店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"颜色分类\": \"灰色外套\", \"尺码\": \"s\"} | 页面未选规格组: []\n[价格参考] 当前显示单项标价: 1086（进页时商品区间价: 200.0 to 1086.0；页面仅展示单个规格组的参考标价，并非叠加总价或最终结算价，请结合商品区间价与自身需求综合判断）\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"白衬衣+裤子\", \"灰色外套+裤子\", \"灰色裤子\", \"白色衬衣\", \"灰外套+裤子+白长衬衣\", \"白衬衣+裙子\", \"灰色外套\", \"灰外套+裤+裙+白衬衣\", \"灰色裙子\", \"灰外套+裙子+白衬衣\", \"灰色外套+裙子\", \"4xl\", \"xxxl\", \"l\", \"xxl\", \"m\", \"s\", \"5xl\", \"xl\"]",
+        "tracker_state": {
+          "page_type": "item",
+          "current_item_asin": "697892569507",
+          "tracking_degraded": false,
+          "selected_by_group": {
+            "颜色分类": "灰色外套",
+            "尺码": "s"
+          },
+          "option_insertion_order": [
+            "颜色分类",
+            "尺码"
+          ],
+          "unselected_groups": [],
+          "single_valid_groups": {},
+          "initial_price_range": {
+            "low": 200.0,
+            "high": 1086.0,
+            "is_range": true,
+            "raw_text": "200.0 to 1086.0"
+          },
+          "displayed_price": {
+            "low": 1086.0,
+            "high": 1086.0,
+            "is_range": false,
+            "raw_text": "1086"
+          },
+          "price_driver_group": "尺码",
+          "price_jump_detected": true,
+          "buy_warned_for_current_item": true,
+          "subpage_return_count": 1,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 2,
+            "total_normalizations": 0,
+            "total_buy_reminds": 1
+          }
+        }
+      },
+      {
+        "turn": 12,
+        "env_step": 9,
+        "sent_to_env": true,
+        "raw_extracted_action": "click[buy now]",
+        "harness_intervention": "none",
+        "intervention_reason": null,
+        "executed_action": "click[buy now]",
+        "action_valid": true,
+        "terminated_by": "success",
+        "obs_raw_excerpt": "Instruction: [SEP] 想买一件价格在500元以内的灰色西装外套。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 白衬衣+裤子 [SEP] 灰色外套+裤子 [SEP] 灰色裤子 [SEP] 白色衬衣 [SEP] 灰外套+裤子+白长衬衣 [SEP] 白衬衣+裙子 [SEP] 灰色外套 [SEP] 灰外套+裤+裙+白衬衣 [SEP] 灰色裙子 [SEP] 灰外套+裙子+白",
+        "obs_sent_diff": null,
+        "tracker_state": {
+          "page_type": "done",
+          "current_item_asin": "697892569507",
+          "tracking_degraded": false,
+          "selected_by_group": {
+            "颜色分类": "灰色外套",
+            "尺码": "s"
+          },
+          "option_insertion_order": [
+            "颜色分类",
+            "尺码"
+          ],
+          "unselected_groups": [],
+          "single_valid_groups": {},
+          "initial_price_range": {
+            "low": 200.0,
+            "high": 1086.0,
+            "is_range": true,
+            "raw_text": "200.0 to 1086.0"
+          },
+          "displayed_price": {
+            "low": 1086.0,
+            "high": 1086.0,
+            "is_range": false,
+            "raw_text": "1086"
+          },
+          "price_driver_group": "尺码",
+          "price_jump_detected": true,
+          "buy_warned_for_current_item": true,
+          "subpage_return_count": 1,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 2,
+            "total_normalizations": 0,
+            "total_buy_reminds": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "CASE_04_CONSECUTIVE_INTERVENTION_CIRCUIT_BREAKER",
+    "title": "M4 连续干预熔断保护（连续 3 次无效动作软恢复后第 4 次熔断为 invalid_action_exhausted，绝不无限空耗）",
+    "task_id": "697892569507",
+    "v2_preset": "v2_default",
+    "v1_outcome": {
+      "status": "invalid_action",
+      "r_succ": 0.0,
+      "steps": 3,
+      "generation_count": 3,
+      "actions": [
+        "search[周六福 春秋 珠宝店 工作服 灰色 长袖 小西装 套装]",
+        "click[697892569507]",
+        "click[不存在规格1]"
+      ]
+    },
+    "v2_outcome": {
+      "status": "invalid_action_exhausted",
+      "r_succ": 0.0,
+      "steps": 2,
+      "generation_count": 6,
+      "local_intervention_count": 3,
+      "normalized_action_count": 0,
+      "intervention_counts": {
+        "soft_invalid_recovery": 3,
+        "soft_invalid_recovery_exhausted": 1
+      },
+      "terminal_purchase": null,
+      "actions": [
+        "search[周六福 春秋 珠宝店 工作服 灰色 长袖 小西装 套装]",
+        "click[697892569507]"
+      ]
+    },
+    "v2_turns": [
+      {
+        "turn": 1,
+        "env_step": 1,
+        "sent_to_env": true,
+        "raw_extracted_action": "search[周六福 春秋 珠宝店 工作服 灰色 长袖 小西装 套装]",
+        "harness_intervention": "none",
+        "intervention_reason": null,
+        "executed_action": "search[周六福 春秋 珠宝店 工作服 灰色 长袖 小西装 套装]",
+        "action_valid": true,
+        "terminated_by": null,
+        "obs_raw_excerpt": "想买一件价格在500元以内的灰色西装外套。\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+        "obs_sent_diff": null,
+        "tracker_state": {
+          "page_type": "results",
+          "current_item_asin": null,
+          "tracking_degraded": false,
+          "selected_by_group": {},
+          "option_insertion_order": [],
+          "unselected_groups": [],
+          "single_valid_groups": {},
+          "initial_price_range": null,
+          "displayed_price": null,
+          "price_driver_group": null,
+          "price_jump_detected": false,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 0,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      {
+        "turn": 2,
+        "env_step": 2,
+        "sent_to_env": true,
+        "raw_extracted_action": "click[697892569507]",
+        "harness_intervention": "none",
+        "intervention_reason": null,
+        "executed_action": "click[697892569507]",
+        "action_valid": true,
+        "terminated_by": null,
+        "obs_raw_excerpt": "Instruction: [SEP] 想买一件价格在500元以内的灰色西装外套。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 697892569507 [SEP] 2023年新款周六福春秋珠宝店金店银楼工作服灰色长袖小西装套装 [SEP] 200.0 to 1086.0 [SEP] 906943193193 [SEP] 大福黄金周珠宝",
+        "obs_sent_diff": "Instruction: [SEP] 想买一件价格在500元以内的灰色西装外套。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 白衬衣+裤子 [SEP] 灰色外套+裤子 [SEP] 灰色裤子 [SEP] 白色衬衣 [SEP] 灰外套+裤子+白长衬衣 [SEP] 白衬衣+裙子 [SEP] 灰色外套 [SEP] 灰外套+裤+裙+白衬衣 [SEP] 灰色裙子 [SEP] 灰外套+裙子+白衬衣 [SEP] 灰色外套+裙子 [SEP] 尺码 [SEP] 4xl [SEP] xxxl [SEP] l [SEP] xxl [SEP] m [SEP] s [SEP] 5xl [SEP] xl [SEP] 2023年新款周六福春秋珠宝店金店银楼工作服灰色长袖小西装套装 [SEP] 价格: 200.0 to 1086.0 [SEP] 店铺: 颜职官方店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 页面未选规格组: [\"颜色分类\", \"尺码\"]\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"白衬衣+裤子\", \"灰色外套+裤子\", \"灰色裤子\", \"白色衬衣\", \"灰外套+裤子+白长衬衣\", \"白衬衣+裙子\", \"灰色外套\", \"灰外套+裤+裙+白衬衣\", \"灰色裙子\", \"灰外套+裙子+白衬衣\", \"灰色外套+裙子\", \"4xl\", \"xxxl\", \"l\", \"xxl\", \"m\", \"s\", \"5xl\", \"xl\"]",
+        "tracker_state": {
+          "page_type": "item",
+          "current_item_asin": "697892569507",
+          "tracking_degraded": false,
+          "selected_by_group": {},
+          "option_insertion_order": [],
+          "unselected_groups": [
+            "颜色分类",
+            "尺码"
+          ],
+          "single_valid_groups": {},
+          "initial_price_range": {
+            "low": 200.0,
+            "high": 1086.0,
+            "is_range": true,
+            "raw_text": "200.0 to 1086.0"
+          },
+          "displayed_price": {
+            "low": 200.0,
+            "high": 1086.0,
+            "is_range": true,
+            "raw_text": "200.0 to 1086.0"
+          },
+          "price_driver_group": null,
+          "price_jump_detected": false,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 0,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      {
+        "turn": 3,
+        "env_step": null,
+        "sent_to_env": false,
+        "raw_extracted_action": "click[不存在规格1]",
+        "harness_intervention": "soft_invalid_recovery",
+        "intervention_reason": "unmatched_click",
+        "executed_action": null,
+        "action_valid": false,
+        "terminated_by": null,
+        "obs_raw_excerpt": "Instruction: [SEP] 想买一件价格在500元以内的灰色西装外套。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 白衬衣+裤子 [SEP] 灰色外套+裤子 [SEP] 灰色裤子 [SEP] 白色衬衣 [SEP] 灰外套+裤子+白长衬衣 [SEP] 白衬衣+裙子 [SEP] 灰色外套 [SEP] 灰外套+裤+裙+白衬衣 [SEP] 灰色裙子 [SEP] 灰外套+裙子+白",
+        "obs_sent_diff": "[操作不可执行] 当前页面不存在按钮 \"不存在规格1\"，页面状态未变化。请从下方可点击按钮中选择一个合法操作。\n[商品状态] 已选规格: {} | 页面未选规格组: [\"颜色分类\", \"尺码\"]\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"白衬衣+裤子\", \"灰色外套+裤子\", \"灰色裤子\", \"白色衬衣\", \"灰外套+裤子+白长衬衣\", \"白衬衣+裙子\", \"灰色外套\", \"灰外套+裤+裙+白衬衣\", \"灰色裙子\", \"灰外套+裙子+白衬衣\", \"灰色外套+裙子\", \"4xl\", \"xxxl\", \"l\", \"xxl\", \"m\", \"s\", \"5xl\", \"xl\"]",
+        "tracker_state": {
+          "page_type": "item",
+          "current_item_asin": "697892569507",
+          "tracking_degraded": false,
+          "selected_by_group": {},
+          "option_insertion_order": [],
+          "unselected_groups": [
+            "颜色分类",
+            "尺码"
+          ],
+          "single_valid_groups": {},
+          "initial_price_range": {
+            "low": 200.0,
+            "high": 1086.0,
+            "is_range": true,
+            "raw_text": "200.0 to 1086.0"
+          },
+          "displayed_price": {
+            "low": 200.0,
+            "high": 1086.0,
+            "is_range": true,
+            "raw_text": "200.0 to 1086.0"
+          },
+          "price_driver_group": null,
+          "price_jump_detected": false,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "budget": {
+            "consecutive_blocking_interventions": 1,
+            "total_blocking_interventions": 1,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      {
+        "turn": 4,
+        "env_step": null,
+        "sent_to_env": false,
+        "raw_extracted_action": "click[不存在规格2]",
+        "harness_intervention": "soft_invalid_recovery",
+        "intervention_reason": "unmatched_click",
+        "executed_action": null,
+        "action_valid": false,
+        "terminated_by": null,
+        "obs_raw_excerpt": "Instruction: [SEP] 想买一件价格在500元以内的灰色西装外套。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 白衬衣+裤子 [SEP] 灰色外套+裤子 [SEP] 灰色裤子 [SEP] 白色衬衣 [SEP] 灰外套+裤子+白长衬衣 [SEP] 白衬衣+裙子 [SEP] 灰色外套 [SEP] 灰外套+裤+裙+白衬衣 [SEP] 灰色裙子 [SEP] 灰外套+裙子+白",
+        "obs_sent_diff": "[操作不可执行] 当前页面不存在按钮 \"不存在规格2\"，页面状态未变化。请从下方可点击按钮中选择一个合法操作。\n[商品状态] 已选规格: {} | 页面未选规格组: [\"颜色分类\", \"尺码\"]\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"白衬衣+裤子\", \"灰色外套+裤子\", \"灰色裤子\", \"白色衬衣\", \"灰外套+裤子+白长衬衣\", \"白衬衣+裙子\", \"灰色外套\", \"灰外套+裤+裙+白衬衣\", \"灰色裙子\", \"灰外套+裙子+白衬衣\", \"灰色外套+裙子\", \"4xl\", \"xxxl\", \"l\", \"xxl\", \"m\", \"s\", \"5xl\", \"xl\"]",
+        "tracker_state": {
+          "page_type": "item",
+          "current_item_asin": "697892569507",
+          "tracking_degraded": false,
+          "selected_by_group": {},
+          "option_insertion_order": [],
+          "unselected_groups": [
+            "颜色分类",
+            "尺码"
+          ],
+          "single_valid_groups": {},
+          "initial_price_range": {
+            "low": 200.0,
+            "high": 1086.0,
+            "is_range": true,
+            "raw_text": "200.0 to 1086.0"
+          },
+          "displayed_price": {
+            "low": 200.0,
+            "high": 1086.0,
+            "is_range": true,
+            "raw_text": "200.0 to 1086.0"
+          },
+          "price_driver_group": null,
+          "price_jump_detected": false,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "budget": {
+            "consecutive_blocking_interventions": 2,
+            "total_blocking_interventions": 2,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      {
+        "turn": 5,
+        "env_step": null,
+        "sent_to_env": false,
+        "raw_extracted_action": "click[不存在规格3]",
+        "harness_intervention": "soft_invalid_recovery",
+        "intervention_reason": "unmatched_click",
+        "executed_action": null,
+        "action_valid": false,
+        "terminated_by": null,
+        "obs_raw_excerpt": "Instruction: [SEP] 想买一件价格在500元以内的灰色西装外套。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 白衬衣+裤子 [SEP] 灰色外套+裤子 [SEP] 灰色裤子 [SEP] 白色衬衣 [SEP] 灰外套+裤子+白长衬衣 [SEP] 白衬衣+裙子 [SEP] 灰色外套 [SEP] 灰外套+裤+裙+白衬衣 [SEP] 灰色裙子 [SEP] 灰外套+裙子+白",
+        "obs_sent_diff": "[操作不可执行] 当前页面不存在按钮 \"不存在规格3\"，页面状态未变化。请从下方可点击按钮中选择一个合法操作。\n[商品状态] 已选规格: {} | 页面未选规格组: [\"颜色分类\", \"尺码\"]\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"白衬衣+裤子\", \"灰色外套+裤子\", \"灰色裤子\", \"白色衬衣\", \"灰外套+裤子+白长衬衣\", \"白衬衣+裙子\", \"灰色外套\", \"灰外套+裤+裙+白衬衣\", \"灰色裙子\", \"灰外套+裙子+白衬衣\", \"灰色外套+裙子\", \"4xl\", \"xxxl\", \"l\", \"xxl\", \"m\", \"s\", \"5xl\", \"xl\"]",
+        "tracker_state": {
+          "page_type": "item",
+          "current_item_asin": "697892569507",
+          "tracking_degraded": false,
+          "selected_by_group": {},
+          "option_insertion_order": [],
+          "unselected_groups": [
+            "颜色分类",
+            "尺码"
+          ],
+          "single_valid_groups": {},
+          "initial_price_range": {
+            "low": 200.0,
+            "high": 1086.0,
+            "is_range": true,
+            "raw_text": "200.0 to 1086.0"
+          },
+          "displayed_price": {
+            "low": 200.0,
+            "high": 1086.0,
+            "is_range": true,
+            "raw_text": "200.0 to 1086.0"
+          },
+          "price_driver_group": null,
+          "price_jump_detected": false,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "budget": {
+            "consecutive_blocking_interventions": 3,
+            "total_blocking_interventions": 3,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      {
+        "turn": 6,
+        "env_step": null,
+        "sent_to_env": false,
+        "raw_extracted_action": "click[不存在规格4]",
+        "harness_intervention": "soft_invalid_recovery_exhausted",
+        "intervention_reason": "unmatched_click;budget_exhausted",
+        "executed_action": null,
+        "action_valid": false,
+        "terminated_by": "invalid_action_exhausted",
+        "obs_raw_excerpt": "Instruction: [SEP] 想买一件价格在500元以内的灰色西装外套。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 白衬衣+裤子 [SEP] 灰色外套+裤子 [SEP] 灰色裤子 [SEP] 白色衬衣 [SEP] 灰外套+裤子+白长衬衣 [SEP] 白衬衣+裙子 [SEP] 灰色外套 [SEP] 灰外套+裤+裙+白衬衣 [SEP] 灰色裙子 [SEP] 灰外套+裙子+白",
+        "obs_sent_diff": null,
+        "tracker_state": {
+          "page_type": "item",
+          "current_item_asin": "697892569507",
+          "tracking_degraded": false,
+          "selected_by_group": {},
+          "option_insertion_order": [],
+          "unselected_groups": [
+            "颜色分类",
+            "尺码"
+          ],
+          "single_valid_groups": {},
+          "initial_price_range": {
+            "low": 200.0,
+            "high": 1086.0,
+            "is_range": true,
+            "raw_text": "200.0 to 1086.0"
+          },
+          "displayed_price": {
+            "low": 200.0,
+            "high": 1086.0,
+            "is_range": true,
+            "raw_text": "200.0 to 1086.0"
+          },
+          "price_driver_group": null,
+          "price_jump_detected": false,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "budget": {
+            "consecutive_blocking_interventions": 4,
+            "total_blocking_interventions": 4,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,583 @@
+{
+  "schema_version": "phase2-eval-v2-report-v1.1",
+  "baseline": {
+    "label": "RealCPU-Scripted-V1",
+    "source_path": "/var/folders/_5/gvs4wnz17dd_djsrwcs3n1m40000gn/T/tmp_q85ek6c/real_cpu_v1",
+    "trace_provenance": "synthetic_fixture",
+    "identity": {
+      "trace_provenance": "synthetic_fixture",
+      "scenario": "single_persona",
+      "reward_alpha": 1.0,
+      "max_action_steps": 30,
+      "base_seed": 1,
+      "start_index": 0,
+      "task_count": 3,
+      "harness": {
+        "harness_version": "v1-noop",
+        "harness_config_sha256": "e7ba0836cc04125260e4da401d9276602a4b58dfc28f148335bc786ad116a331",
+        "interface_version": "harness-interface-v1",
+        "protocol_mode": "v1"
+      },
+      "run_id": "real-cpu-scripted-v1"
+    },
+    "episodes": 3,
+    "has_turn_observations": true,
+    "terminal_metrics": {
+      "r_loose": 0.0,
+      "r_strict": 0.0,
+      "r_succ": 0.0,
+      "r_finish": 0.0,
+      "r_category": 0.0,
+      "r_attribute": 0.0,
+      "r_option": 0.0,
+      "r_price": 0.0
+    },
+    "status_counts": {
+      "invalid_action": 1,
+      "malformed_action": 2
+    },
+    "taxonomy_schema": "coarse_11_public_fields",
+    "taxonomy_note": "Uses the 11-class public-field error_taxonomy (with V2 terminations mapped into invalid_action/step_limit_loop), distinct from the Phase I retrospective 18-class MECE tree.",
+    "taxonomy_primary_counts": {
+      "success": 0,
+      "wrong_category": 0,
+      "attribute_mismatch": 0,
+      "option_mismatch": 0,
+      "over_budget": 0,
+      "other_unsuccessful": 0,
+      "format_error": 2,
+      "invalid_action": 1,
+      "context_limit": 0,
+      "step_limit_loop": 0,
+      "step_limit_wander": 0
+    },
+    "taxonomy_primary_rates": {
+      "success": 0.0,
+      "wrong_category": 0.0,
+      "attribute_mismatch": 0.0,
+      "option_mismatch": 0.0,
+      "over_budget": 0.0,
+      "other_unsuccessful": 0.0,
+      "format_error": 0.6667,
+      "invalid_action": 0.3333,
+      "context_limit": 0.0,
+      "step_limit_loop": 0.0,
+      "step_limit_wander": 0.0
+    },
+    "process_metrics": {
+      "search_attempted_rate": {
+        "numerator": 3,
+        "denominator": 3,
+        "rate": 1.0,
+        "status": "ok"
+      },
+      "nominal_target_click_rate": {
+        "numerator": 3,
+        "denominator": 3,
+        "rate": 1.0,
+        "status": "ok"
+      },
+      "target_reach_rate": {
+        "numerator": 3,
+        "denominator": 3,
+        "rate": 1.0,
+        "status": "ok"
+      },
+      "p_succ_given_reached_target": {
+        "numerator": 0,
+        "denominator": 3,
+        "rate": 0.0,
+        "status": "ok"
+      },
+      "backtrack_rate_given_wrong_first_click": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "status": "empty_denominator"
+      },
+      "recovery_rate_given_wrong_first_click": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "status": "empty_denominator"
+      },
+      "subpage_visit_rate": {
+        "numerator": 1,
+        "denominator": 3,
+        "rate": 0.3333,
+        "status": "ok"
+      },
+      "subpage_death_rate": {
+        "numerator": 1,
+        "denominator": 1,
+        "rate": 1.0,
+        "status": "ok"
+      },
+      "multi_group_completion_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "status": "empty_denominator"
+      },
+      "multi_group_correct_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "status": "empty_denominator"
+      },
+      "looping_rate": {
+        "numerator": 1,
+        "denominator": 3,
+        "rate": 0.3333,
+        "status": "ok"
+      },
+      "invalid_action_rate": {
+        "numerator": 1,
+        "denominator": 3,
+        "rate": 0.3333,
+        "status": "ok"
+      },
+      "malformed_action_rate": {
+        "numerator": 2,
+        "denominator": 3,
+        "rate": 0.6667,
+        "status": "ok"
+      },
+      "loop_aborted_rate": {
+        "numerator": 0,
+        "denominator": 3,
+        "rate": 0.0,
+        "status": "ok"
+      },
+      "context_limit_rate": {
+        "numerator": 0,
+        "denominator": 3,
+        "rate": 0.0,
+        "status": "ok"
+      },
+      "mean_steps": 4.0,
+      "mean_generation_turns": 4.667
+    },
+    "harness_audit": {
+      "harness_versions_seen": [
+        "v1-noop"
+      ],
+      "total_interventions": 0,
+      "total_local_interventions": 0,
+      "total_normalized_actions": 0,
+      "by_intervention_type": {},
+      "episodes_with_intervention": 0,
+      "raw_vs_executed_diff_turns": 0,
+      "turns_with_modified_observation": 0,
+      "recovered_after_intervention_episodes": 0,
+      "v2_termination_counts": {},
+      "causality_note": "Post-intervention success is descriptive only; causal attribution requires same-task controlled A/B comparison."
+    },
+    "capability_slices": {
+      "option_complexity": {
+        "single_opt": {
+          "n": 1,
+          "r_succ": 0.0,
+          "r_finish": 0.0,
+          "r_option": 0.0,
+          "r_attribute": 0.0
+        },
+        "multi_opt": {
+          "n": 2,
+          "r_succ": 0.0,
+          "r_finish": 0.0,
+          "r_option": 0.0,
+          "r_attribute": 0.0
+        }
+      },
+      "price_jump_risk": {
+        "opt_exceeds_budget": {
+          "n": 1,
+          "r_succ": 0.0,
+          "r_finish": 0.0,
+          "r_option": 0.0,
+          "r_attribute": 0.0
+        },
+        "within_budget": {
+          "n": 2,
+          "r_succ": 0.0,
+          "r_finish": 0.0,
+          "r_option": 0.0,
+          "r_attribute": 0.0
+        }
+      },
+      "price_jump_risk_p1_aligned": {
+        "opt_exceeds_budget_102pct": {
+          "n": 1,
+          "r_succ": 0.0,
+          "r_finish": 0.0,
+          "r_option": 0.0,
+          "r_attribute": 0.0
+        },
+        "within_budget_102pct": {
+          "n": 2,
+          "r_succ": 0.0,
+          "r_finish": 0.0,
+          "r_option": 0.0,
+          "r_attribute": 0.0
+        }
+      },
+      "domain_zh": {
+        "服饰鞋包饰品": {
+          "n": 1,
+          "r_succ": 0.0,
+          "r_finish": 0.0,
+          "r_option": 0.0,
+          "r_attribute": 0.0
+        },
+        "美妆个护健康": {
+          "n": 2,
+          "r_succ": 0.0,
+          "r_finish": 0.0,
+          "r_option": 0.0,
+          "r_attribute": 0.0
+        }
+      }
+    },
+    "slice_definitions": {
+      "price_jump_risk": "task_governance definition: substring-fallback option-price match & any goal option price > verbal_budget (no tolerance)",
+      "price_jump_risk_p1_aligned": "Phase I retrospective definition: exact option-price match & max(goal_opt_prices) > stated_budget * 1.02"
+    }
+  },
+  "candidate": {
+    "label": "RealCPU-Scripted-V2",
+    "source_path": "/var/folders/_5/gvs4wnz17dd_djsrwcs3n1m40000gn/T/tmp_q85ek6c/real_cpu_v2",
+    "trace_provenance": "synthetic_fixture",
+    "identity": {
+      "trace_provenance": "synthetic_fixture",
+      "scenario": "single_persona",
+      "reward_alpha": 1.0,
+      "max_action_steps": 30,
+      "base_seed": 1,
+      "start_index": 0,
+      "task_count": 3,
+      "harness": {
+        "harness_version": "v2.0-v2_with_buy_remind",
+        "harness_config_sha256": "88302f8d29043130198cb08420f080b869c4668f4e56601096199694c6f29e77",
+        "interface_version": "harness-interface-v1",
+        "protocol_mode": "v2"
+      },
+      "harness_config": {
+        "preset_name": "v2_with_buy_remind",
+        "harness_version": "v2.0",
+        "protocol_mode": "v2",
+        "enable_m1_normalizer": true,
+        "enable_m2_state_tracker": true,
+        "enable_m3_state_echo": true,
+        "enable_m3_price_anchor": true,
+        "enable_m4_loop_guard": true,
+        "redundant_reclick_mode": "block_all_redundant",
+        "oscillation_limit": 4,
+        "repeat_search_limit": 2,
+        "enable_m4_soft_invalid_recovery": true,
+        "max_total_turns": 30,
+        "max_consecutive_interventions": 3,
+        "max_total_interventions": 6,
+        "buy_guard_mode": "soft_remind_once",
+        "min_remaining_turns_for_buy_remind": 2
+      },
+      "run_id": "real-cpu-scripted-v2"
+    },
+    "episodes": 3,
+    "has_turn_observations": true,
+    "terminal_metrics": {
+      "r_loose": 1.0,
+      "r_strict": 1.0,
+      "r_succ": 1.0,
+      "r_finish": 1.0,
+      "r_category": 1.0,
+      "r_attribute": 1.0,
+      "r_option": 1.0,
+      "r_price": 1.0
+    },
+    "status_counts": {
+      "success": 3
+    },
+    "taxonomy_schema": "coarse_11_public_fields",
+    "taxonomy_note": "Uses the 11-class public-field error_taxonomy (with V2 terminations mapped into invalid_action/step_limit_loop), distinct from the Phase I retrospective 18-class MECE tree.",
+    "taxonomy_primary_counts": {
+      "success": 3,
+      "wrong_category": 0,
+      "attribute_mismatch": 0,
+      "option_mismatch": 0,
+      "over_budget": 0,
+      "other_unsuccessful": 0,
+      "format_error": 0,
+      "invalid_action": 0,
+      "context_limit": 0,
+      "step_limit_loop": 0,
+      "step_limit_wander": 0
+    },
+    "taxonomy_primary_rates": {
+      "success": 1.0,
+      "wrong_category": 0.0,
+      "attribute_mismatch": 0.0,
+      "option_mismatch": 0.0,
+      "over_budget": 0.0,
+      "other_unsuccessful": 0.0,
+      "format_error": 0.0,
+      "invalid_action": 0.0,
+      "context_limit": 0.0,
+      "step_limit_loop": 0.0,
+      "step_limit_wander": 0.0
+    },
+    "process_metrics": {
+      "search_attempted_rate": {
+        "numerator": 3,
+        "denominator": 3,
+        "rate": 1.0,
+        "status": "ok"
+      },
+      "nominal_target_click_rate": {
+        "numerator": 3,
+        "denominator": 3,
+        "rate": 1.0,
+        "status": "ok"
+      },
+      "target_reach_rate": {
+        "numerator": 3,
+        "denominator": 3,
+        "rate": 1.0,
+        "status": "ok"
+      },
+      "p_succ_given_reached_target": {
+        "numerator": 3,
+        "denominator": 3,
+        "rate": 1.0,
+        "status": "ok"
+      },
+      "backtrack_rate_given_wrong_first_click": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "status": "empty_denominator"
+      },
+      "recovery_rate_given_wrong_first_click": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "status": "empty_denominator"
+      },
+      "subpage_visit_rate": {
+        "numerator": 1,
+        "denominator": 3,
+        "rate": 0.3333,
+        "status": "ok"
+      },
+      "subpage_death_rate": {
+        "numerator": 0,
+        "denominator": 1,
+        "rate": 0.0,
+        "status": "ok"
+      },
+      "multi_group_completion_rate": {
+        "numerator": 2,
+        "denominator": 2,
+        "rate": 1.0,
+        "status": "ok"
+      },
+      "multi_group_correct_rate": {
+        "numerator": 2,
+        "denominator": 2,
+        "rate": 1.0,
+        "status": "ok"
+      },
+      "looping_rate": {
+        "numerator": 0,
+        "denominator": 3,
+        "rate": 0.0,
+        "status": "ok"
+      },
+      "invalid_action_rate": {
+        "numerator": 0,
+        "denominator": 3,
+        "rate": 0.0,
+        "status": "ok"
+      },
+      "malformed_action_rate": {
+        "numerator": 0,
+        "denominator": 3,
+        "rate": 0.0,
+        "status": "ok"
+      },
+      "loop_aborted_rate": {
+        "numerator": 0,
+        "denominator": 3,
+        "rate": 0.0,
+        "status": "ok"
+      },
+      "context_limit_rate": {
+        "numerator": 0,
+        "denominator": 3,
+        "rate": 0.0,
+        "status": "ok"
+      },
+      "mean_steps": 6.0,
+      "mean_generation_turns": 7.0
+    },
+    "harness_audit": {
+      "harness_versions_seen": [
+        "v2.0-v2_with_buy_remind"
+      ],
+      "total_interventions": 5,
+      "total_local_interventions": 3,
+      "total_normalized_actions": 2,
+      "by_intervention_type": {
+        "blocked_redundant_reclick": 1,
+        "normalized_fullwidth_bracket": 1,
+        "normalized_v2_bracket_parse": 1,
+        "soft_buy_remind_once": 1,
+        "soft_invalid_recovery": 1
+      },
+      "episodes_with_intervention": 3,
+      "raw_vs_executed_diff_turns": 5,
+      "turns_with_modified_observation": 14,
+      "recovered_after_intervention_episodes": 3,
+      "v2_termination_counts": {},
+      "causality_note": "Post-intervention success is descriptive only; causal attribution requires same-task controlled A/B comparison."
+    },
+    "capability_slices": {
+      "option_complexity": {
+        "single_opt": {
+          "n": 1,
+          "r_succ": 1.0,
+          "r_finish": 1.0,
+          "r_option": 1.0,
+          "r_attribute": 1.0
+        },
+        "multi_opt": {
+          "n": 2,
+          "r_succ": 1.0,
+          "r_finish": 1.0,
+          "r_option": 1.0,
+          "r_attribute": 1.0
+        }
+      },
+      "price_jump_risk": {
+        "opt_exceeds_budget": {
+          "n": 1,
+          "r_succ": 1.0,
+          "r_finish": 1.0,
+          "r_option": 1.0,
+          "r_attribute": 1.0
+        },
+        "within_budget": {
+          "n": 2,
+          "r_succ": 1.0,
+          "r_finish": 1.0,
+          "r_option": 1.0,
+          "r_attribute": 1.0
+        }
+      },
+      "price_jump_risk_p1_aligned": {
+        "opt_exceeds_budget_102pct": {
+          "n": 1,
+          "r_succ": 1.0,
+          "r_finish": 1.0,
+          "r_option": 1.0,
+          "r_attribute": 1.0
+        },
+        "within_budget_102pct": {
+          "n": 2,
+          "r_succ": 1.0,
+          "r_finish": 1.0,
+          "r_option": 1.0,
+          "r_attribute": 1.0
+        }
+      },
+      "domain_zh": {
+        "服饰鞋包饰品": {
+          "n": 1,
+          "r_succ": 1.0,
+          "r_finish": 1.0,
+          "r_option": 1.0,
+          "r_attribute": 1.0
+        },
+        "美妆个护健康": {
+          "n": 2,
+          "r_succ": 1.0,
+          "r_finish": 1.0,
+          "r_option": 1.0,
+          "r_attribute": 1.0
+        }
+      }
+    },
+    "slice_definitions": {
+      "price_jump_risk": "task_governance definition: substring-fallback option-price match & any goal option price > verbal_budget (no tolerance)",
+      "price_jump_risk_p1_aligned": "Phase I retrospective definition: exact option-price match & max(goal_opt_prices) > stated_budget * 1.02"
+    }
+  },
+  "paired_comparison": {
+    "common_tasks": 3,
+    "baseline_only_tasks": 0,
+    "candidate_only_tasks": 0,
+    "terminal_metric_deltas": {
+      "r_loose": 1.0,
+      "r_strict": 1.0,
+      "r_succ": 1.0,
+      "r_finish": 1.0,
+      "r_category": 1.0,
+      "r_attribute": 1.0,
+      "r_option": 1.0,
+      "r_price": 1.0
+    },
+    "r_succ_fixed_count": 3,
+    "r_succ_broken_count": 0,
+    "r_succ_mcnemar_p": 0.25,
+    "r_succ_bootstrap_95ci": [
+      1.0,
+      1.0
+    ],
+    "shared_finished_conditional": {
+      "common_finished_count": 0,
+      "methodological_note": "Conditioning on r_finish_A == 1 and r_finish_B == 1 mitigates survivorship shift from finish-rate changes, but does NOT eliminate all selection bias; interpret alongside full-set paired deltas.",
+      "metrics": {
+        "r_succ": {
+          "baseline": null,
+          "candidate": null,
+          "delta": null
+        },
+        "r_category": {
+          "baseline": null,
+          "candidate": null,
+          "delta": null
+        },
+        "r_attribute": {
+          "baseline": null,
+          "candidate": null,
+          "delta": null
+        },
+        "r_option": {
+          "baseline": null,
+          "candidate": null,
+          "delta": null
+        },
+        "r_price": {
+          "baseline": null,
+          "candidate": null,
+          "delta": null
+        }
+      }
+    },
+    "taxonomy_transition": {
+      "common_tasks": 3,
+      "fixed": 3,
+      "broken": 0,
+      "matrix": {
+        "format_error->success": 2,
+        "invalid_action->success": 1
+      }
+    },
+    "regressed_task_ids": [],
+    "recovered_task_ids": [
+      "697892569507",
+      "853213556344",
+      "931194526893"
+    ]
+  }
+}

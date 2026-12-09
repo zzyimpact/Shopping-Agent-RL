@@ -1,0 +1,32 @@
+{
+  "evidence_boundary": "Offline inspection of historical E0/E1/E3 Phase I trajectories using Closeout v2.1 SessionStateTracker. Observational only; never claims real-model R_succ gain.",
+  "models": {
+    "E0": {
+      "m2_sticky_degraded_episodes": 0,
+      "m4_new_value_revision_clicks": 150,
+      "m4_old_value_revisit_clicks": 226,
+      "episodes_exploring_4plus_distinct_values_in_one_group": 9,
+      "episodes_exploring_4plus_distinct_values_succeeded": 0,
+      "episodes_with_3plus_old_value_revisits_in_one_group": 13,
+      "episodes_with_3plus_old_value_revisits_succeeded": 0
+    },
+    "E1": {
+      "m2_sticky_degraded_episodes": 0,
+      "m4_new_value_revision_clicks": 161,
+      "m4_old_value_revisit_clicks": 327,
+      "episodes_exploring_4plus_distinct_values_in_one_group": 15,
+      "episodes_exploring_4plus_distinct_values_succeeded": 0,
+      "episodes_with_3plus_old_value_revisits_in_one_group": 16,
+      "episodes_with_3plus_old_value_revisits_succeeded": 0
+    },
+    "E3": {
+      "m2_sticky_degraded_episodes": 0,
+      "m4_new_value_revision_clicks": 131,
+      "m4_old_value_revisit_clicks": 233,
+      "episodes_exploring_4plus_distinct_values_in_one_group": 9,
+      "episodes_exploring_4plus_distinct_values_succeeded": 0,
+      "episodes_with_3plus_old_value_revisits_in_one_group": 12,
+      "episodes_with_3plus_old_value_revisits_succeeded": 0
+    }
+  }
+}

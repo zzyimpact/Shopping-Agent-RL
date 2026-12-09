@@ -1,0 +1,568 @@
+{
+  "evidence_boundary": "Offline inspection of historical E0/E1/E3 Phase I trajectories using production Harness V2 modules. Strictly observational: does NOT extrapolate counterfactual trajectories or claim real-model R_succ gains.",
+  "models": {
+    "E0": {
+      "episodes": 1343,
+      "m2_parsing_and_state_parity": {
+        "item_turns": 8153,
+        "parse_ok": 8153,
+        "parse_ok_pct": 100.0,
+        "parse_degraded": 0,
+        "parse_fail_reasons": {},
+        "finished_episodes": 541,
+        "terminal_purchase_parsed": 541,
+        "tracker_vs_server_options_exact_match": 541,
+        "tracker_vs_server_options_exact_match_pct": 100.0,
+        "tracker_mismatch_examples": []
+      },
+      "m1_normalization_audit": {
+        "malformed_total": 22,
+        "malformed_repaired_unambiguously": 14,
+        "malformed_breakdown": {
+          "normalized_fullwidth_bracket:missing_outer_brackets:exact": 12,
+          "unrepaired:unparseable_malformed": 8,
+          "normalized_v2_bracket_parse:embedded_bracket_clickable": 1,
+          "normalized_fullwidth_bracket:mixed_closing_fullwidth_bracket:exact": 1
+        },
+        "malformed_examples": [
+          {
+            "task_id": "800139878949",
+            "page_type": "item",
+            "raw_extracted": "click【模特同款】玫瑰金【升级版】",
+            "valid_after_m1": true,
+            "intervention": "normalized_fullwidth_bracket",
+            "normalized_action": "click[【模特同款】玫瑰金【升级版】]",
+            "reason": "missing_outer_brackets:exact",
+            "requires_v2_server_parser": false
+          },
+          {
+            "task_id": "860930560309",
+            "page_type": "item",
+            "raw_extracted": "back to search",
+            "valid_after_m1": false,
+            "intervention": "none",
+            "normalized_action": null,
+            "reason": "unparseable_malformed",
+            "requires_v2_server_parser": false
+          },
+          {
+            "task_id": "785127609595",
+            "page_type": "item",
+            "raw_extracted": "click【甜辣味】酱鹅肝30g*20袋",
+            "valid_after_m1": true,
+            "intervention": "normalized_fullwidth_bracket",
+            "normalized_action": "click[【甜辣味】酱鹅肝30g*20袋]",
+            "reason": "missing_outer_brackets:exact",
+            "requires_v2_server_parser": false
+          },
+          {
+            "task_id": "939114283632",
+            "page_type": "item",
+            "raw_extracted": "click【冰丝速干套装】基础黑 | 基础黑（短袖+短裤）",
+            "valid_after_m1": true,
+            "intervention": "normalized_fullwidth_bracket",
+            "normalized_action": "click[【冰丝速干套装】基础黑 | 基础黑（短袖+短裤）]",
+            "reason": "missing_outer_brackets:exact",
+            "requires_v2_server_parser": false
+          },
+          {
+            "task_id": "930070685758",
+            "page_type": "results",
+            "raw_extracted": "Thought: 用户希望购买红色儿童轮滑鞋，价格控制在200元以内。在当前页面中，我需要筛选出符合这两个条件的商品。首先，查看价格区间，寻找价格低于200元的商品。同时，注意是否有红色的描述。在商品列表中，发现商品编号为898881352",
+            "valid_after_m1": false,
+            "intervention": "none",
+            "normalized_action": null,
+            "reason": "unparseable_malformed",
+            "requires_v2_server_parser": false
+          },
+          {
+            "task_id": "933539665427",
+            "page_type": "results",
+            "raw_extracted": "Thought: 用户的目标是购买价格在50-60元之间的绿色铝单板。根据当前页面的信息，我需要筛选出价格在50-60元之间且颜色为绿色的商品。观察列表中的商品信息，发现商品编号为“923691808047”的商品“冲孔铝单板定制外墙铝单板",
+            "valid_after_m1": false,
+            "intervention": "none",
+            "normalized_action": null,
+            "reason": "unparseable_malformed",
+            "requires_v2_server_parser": false
+          },
+          {
+            "task_id": "608546247624",
+            "page_type": "item",
+            "raw_extracted": "click【伦敦街景】半透 | 每平方",
+            "valid_after_m1": true,
+            "intervention": "normalized_fullwidth_bracket",
+            "normalized_action": "click[【伦敦街景】半透 | 每平方]",
+            "reason": "missing_outer_brackets:exact",
+            "requires_v2_server_parser": false
+          },
+          {
+            "task_id": "941505969474",
+            "page_type": "results",
+            "raw_extracted": "Thought: 用户的目标是购买价格不超过30元的磨牙棒，且最近的搜索关键词表明对“耐咬”、“洁齿”、“中小型犬”等功能和适用对象有偏好。因此，我需要筛选出价格在30元以内，并且符合“耐咬”、“洁齿”、“中小型犬”等关键词的商品。\n\n从当",
+            "valid_after_m1": false,
+            "intervention": "none",
+            "normalized_action": null,
+            "reason": "unparseable_malformed",
+            "requires_v2_server_parser": false
+          },
+          {
+            "task_id": "722345444704",
+            "page_type": "item",
+            "raw_extracted": "back to search",
+            "valid_after_m1": false,
+            "intervention": "none",
+            "normalized_action": null,
+            "reason": "unparseable_malformed",
+            "requires_v2_server_parser": false
+          },
+          {
+            "task_id": "607343869426",
+            "page_type": "results",
+            "raw_extracted": "Thought: 用户预算在100元以内，需要一瓶自然黑色的染发剂，且偏好天然成分和植物萃取。在当前搜索结果中，我需要筛选出价格在100元以内、含有“自然黑”、“植物萃取”、“无刺激”等关键词的商品。从当前列表来看，以下商品符合要求：\n- ",
+            "valid_after_m1": false,
+            "intervention": "none",
+            "normalized_action": null,
+            "reason": "unparseable_malformed",
+            "requires_v2_server_parser": false
+          },
+          {
+            "task_id": "677027809772",
+            "page_type": "item",
+            "raw_extracted": "click【化工安全1科】真题+模拟试卷",
+            "valid_after_m1": true,
+            "intervention": "normalized_fullwidth_bracket",
+            "normalized_action": "click[【化工安全1科】真题+模拟试卷]",
+            "reason": "missing_outer_brackets:exact",
+            "requires_v2_server_parser": false
+          },
+          {
+            "task_id": "655299943959",
+            "page_type": "results",
+            "raw_extracted": "Thought: 用户希望找到一个适合餐馆使用的簸箕画，价格不超过80元。从当前搜索结果来看，商品价格区间大多在40元到几百元之间，但有些商品价格超过80元。我需要筛选出价格在80元以内的商品。根据商品列表，商品编号为\"5625619952",
+            "valid_after_m1": false,
+            "intervention": "none",
+            "normalized_action": null,
+            "reason": "unparseable_malformed",
+            "requires_v2_server_parser": false
+          }
+        ],
+        "invalid_total": 395,
+        "invalid_repaired_unambiguously": 46,
+        "invalid_breakdown": {
+          "unrepaired:unmatched_click": 349,
+          "normalized_quotes_ws:exact_stripped_quotes": 42,
+          "normalized_whitespace_unique:unique_whitespace_fold": 4
+        },
+        "invalid_by_page": {
+          "item_sub": 259,
+          "results": 42,
+          "item": 92,
+          "search": 2
+        },
+        "invalid_subpage_buy_now": 184
+      },
+      "m3_state_echo_audit": {
+        "echoed_item_turns": 8153,
+        "echo_chars_mean": 87.2,
+        "echo_chars_p95": 163,
+        "echo_chars_max": 206,
+        "price_anchor_turns": 3318,
+        "price_anchor_episodes": 582,
+        "safety_text_violations": 0
+      },
+      "m4_reclick_and_revision_audit": {
+        "total_opt_clicks": 3449,
+        "redundant_reclick_total": 1961,
+        "redundant_reclick_obs_changed": 0,
+        "redundant_reclick_after_other_group": 6,
+        "redundant_reclick_after_other_group_obs_changed": 0,
+        "legit_revision_total": 376,
+        "legit_revision_episodes": 70,
+        "legit_revision_succeeded": 5,
+        "oscillation_ge4_episodes": 15,
+        "oscillation_ge4_succeeded": 0
+      },
+      "m5_buy_remind_observational_touchpoints": {
+        "buy_now_total": 541,
+        "buy_now_with_unselected_groups": 215,
+        "buy_now_with_unselected_failed_r_option": 214,
+        "buy_now_with_unselected_single_val_only": 73,
+        "buy_now_skipped_near_turn_limit": 0
+      }
+    },
+    "E1": {
+      "episodes": 1343,
+      "m2_parsing_and_state_parity": {
+        "item_turns": 6689,
+        "parse_ok": 6689,
+        "parse_ok_pct": 100.0,
+        "parse_degraded": 0,
+        "parse_fail_reasons": {},
+        "finished_episodes": 1040,
+        "terminal_purchase_parsed": 1040,
+        "tracker_vs_server_options_exact_match": 1040,
+        "tracker_vs_server_options_exact_match_pct": 100.0,
+        "tracker_mismatch_examples": []
+      },
+      "m1_normalization_audit": {
+        "malformed_total": 16,
+        "malformed_repaired_unambiguously": 15,
+        "malformed_breakdown": {
+          "normalized_v2_bracket_parse:embedded_bracket_clickable": 9,
+          "normalized_fullwidth_bracket:missing_outer_brackets:exact": 6,
+          "unrepaired:unparseable_malformed": 1
+        },
+        "malformed_examples": [
+          {
+            "task_id": "577054232516",
+            "page_type": "item",
+            "raw_extracted": "click[太阳能暖光 - [带双面贴和磁铁]]",
+            "valid_after_m1": true,
+            "intervention": "normalized_v2_bracket_parse",
+            "normalized_action": "click[太阳能暖光 - [带双面贴和磁铁]]",
+            "reason": "embedded_bracket_clickable",
+            "requires_v2_server_parser": true
+          },
+          {
+            "task_id": "626920846324",
+            "page_type": "item",
+            "raw_extracted": "click[035[普通款]pc黑色 | 黑顶]",
+            "valid_after_m1": true,
+            "intervention": "normalized_v2_bracket_parse",
+            "normalized_action": "click[035[普通款]pc黑色 | 黑顶]",
+            "reason": "embedded_bracket_clickable",
+            "requires_v2_server_parser": true
+          },
+          {
+            "task_id": "645364971571",
+            "page_type": "item",
+            "raw_extracted": "click[[vin]二阶魔方-高清光面版]",
+            "valid_after_m1": true,
+            "intervention": "normalized_v2_bracket_parse",
+            "normalized_action": "click[[vin]二阶魔方-高清光面版]",
+            "reason": "embedded_bracket_clickable",
+            "requires_v2_server_parser": true
+          },
+          {
+            "task_id": "944896556569",
+            "page_type": "item",
+            "raw_extracted": "click【香辣口味】轻食鸡胸肉20包",
+            "valid_after_m1": true,
+            "intervention": "normalized_fullwidth_bracket",
+            "normalized_action": "click[【香辣口味】轻食鸡胸肉20包]",
+            "reason": "missing_outer_brackets:exact",
+            "requires_v2_server_parser": false
+          },
+          {
+            "task_id": "884573354730",
+            "page_type": "item",
+            "raw_extracted": "click【调节阀门 控制水滴】1个简易款",
+            "valid_after_m1": true,
+            "intervention": "normalized_fullwidth_bracket",
+            "normalized_action": "click[【调节阀门 控制水滴】1个简易款]",
+            "reason": "missing_outer_brackets:exact",
+            "requires_v2_server_parser": false
+          },
+          {
+            "task_id": "771572220995",
+            "page_type": "item",
+            "raw_extracted": "click[2025款s35 5.1英寸 [16g]（支持5gwifi）19种离线【148种语言+拍照 | 在线 | 离线 | 输入翻译】]",
+            "valid_after_m1": true,
+            "intervention": "normalized_v2_bracket_parse",
+            "normalized_action": "click[2025款s35 5.1英寸 [16g]（支持5gwifi）19种离线【148种语言+拍照 | 在线 | 离线 | 输入翻译】]",
+            "reason": "embedded_bracket_clickable",
+            "requires_v2_server_parser": true
+          },
+          {
+            "task_id": "692625458972",
+            "page_type": "item",
+            "raw_extracted": "click【升级加粗加厚⭐可升降调节+脚踏+免洗科技布】实木-柠檬黄",
+            "valid_after_m1": true,
+            "intervention": "normalized_fullwidth_bracket",
+            "normalized_action": "click[【升级加粗加厚⭐可升降调节+脚踏+免洗科技布】实木-柠檬黄]",
+            "reason": "missing_outer_brackets:exact",
+            "requires_v2_server_parser": false
+          },
+          {
+            "task_id": "745047128235",
+            "page_type": "item",
+            "raw_extracted": "click【护眼推荐】配1.67防蓝光辐射镜片（适合0-1000度，散光0-200度）",
+            "valid_after_m1": true,
+            "intervention": "normalized_fullwidth_bracket",
+            "normalized_action": "click[【护眼推荐】配1.67防蓝光辐射镜片（适合0-1000度，散光0-200度）]",
+            "reason": "missing_outer_brackets:exact",
+            "requires_v2_server_parser": false
+          },
+          {
+            "task_id": "667168561650",
+            "page_type": "item",
+            "raw_extracted": "click【2600w】30*60双电机 双电机 两档取暖+吹风+换气+双控照明",
+            "valid_after_m1": true,
+            "intervention": "normalized_fullwidth_bracket",
+            "normalized_action": "click[【2600w】30*60双电机 双电机 两档取暖+吹风+换气+双控照明]",
+            "reason": "missing_outer_brackets:exact",
+            "requires_v2_server_parser": false
+          },
+          {
+            "task_id": "934981949702",
+            "page_type": "item",
+            "raw_extracted": "click[[加厚邦带款-米棕]折叠椅-适用雅迪爱玛国标车]",
+            "valid_after_m1": true,
+            "intervention": "normalized_v2_bracket_parse",
+            "normalized_action": "click[[加厚邦带款-米棕]折叠椅-适用雅迪爱玛国标车]",
+            "reason": "embedded_bracket_clickable",
+            "requires_v2_server_parser": true
+          },
+          {
+            "task_id": "640381372439",
+            "page_type": "results",
+            "raw_extracted": "Thought: 首先，查看符合黑色、休闲、预算600元左右的商品。商品编号640381372439（FULL MONTY灰色西裤）接近预算上限，且品牌偏好中有“Rapha”和“Brooks Brothers”，但“FULL MONTY”未",
+            "valid_after_m1": false,
+            "intervention": "none",
+            "normalized_action": null,
+            "reason": "unparseable_malformed",
+            "requires_v2_server_parser": false
+          },
+          {
+            "task_id": "892188622413",
+            "page_type": "item",
+            "raw_extracted": "click[[蒸汽款]by2405]",
+            "valid_after_m1": true,
+            "intervention": "normalized_v2_bracket_parse",
+            "normalized_action": "click[[蒸汽款]by2405]",
+            "reason": "embedded_bracket_clickable",
+            "requires_v2_server_parser": true
+          }
+        ],
+        "invalid_total": 63,
+        "invalid_repaired_unambiguously": 15,
+        "invalid_breakdown": {
+          "unrepaired:unmatched_click": 48,
+          "normalized_quotes_ws:exact_stripped_quotes": 12,
+          "normalized_whitespace_unique:unique_whitespace_fold": 3
+        },
+        "invalid_by_page": {
+          "results": 13,
+          "item": 34,
+          "item_sub": 16
+        },
+        "invalid_subpage_buy_now": 8
+      },
+      "m3_state_echo_audit": {
+        "echoed_item_turns": 6689,
+        "echo_chars_mean": 108.0,
+        "echo_chars_p95": 170,
+        "echo_chars_max": 192,
+        "price_anchor_turns": 3961,
+        "price_anchor_episodes": 906,
+        "safety_text_violations": 0
+      },
+      "m4_reclick_and_revision_audit": {
+        "total_opt_clicks": 4946,
+        "redundant_reclick_total": 3029,
+        "redundant_reclick_obs_changed": 0,
+        "redundant_reclick_after_other_group": 55,
+        "redundant_reclick_after_other_group_obs_changed": 0,
+        "legit_revision_total": 488,
+        "legit_revision_episodes": 67,
+        "legit_revision_succeeded": 6,
+        "oscillation_ge4_episodes": 19,
+        "oscillation_ge4_succeeded": 0
+      },
+      "m5_buy_remind_observational_touchpoints": {
+        "buy_now_total": 1040,
+        "buy_now_with_unselected_groups": 213,
+        "buy_now_with_unselected_failed_r_option": 212,
+        "buy_now_with_unselected_single_val_only": 87,
+        "buy_now_skipped_near_turn_limit": 0
+      }
+    },
+    "E3": {
+      "episodes": 1343,
+      "m2_parsing_and_state_parity": {
+        "item_turns": 6770,
+        "parse_ok": 6770,
+        "parse_ok_pct": 100.0,
+        "parse_degraded": 0,
+        "parse_fail_reasons": {},
+        "finished_episodes": 1029,
+        "terminal_purchase_parsed": 1029,
+        "tracker_vs_server_options_exact_match": 1029,
+        "tracker_vs_server_options_exact_match_pct": 100.0,
+        "tracker_mismatch_examples": []
+      },
+      "m1_normalization_audit": {
+        "malformed_total": 23,
+        "malformed_repaired_unambiguously": 20,
+        "malformed_breakdown": {
+          "normalized_fullwidth_bracket:missing_outer_brackets:exact": 11,
+          "normalized_v2_bracket_parse:embedded_bracket_clickable": 9,
+          "unrepaired:unparseable_malformed": 3
+        },
+        "malformed_examples": [
+          {
+            "task_id": "800139878949",
+            "page_type": "item",
+            "raw_extracted": "click【模特同款】玫瑰金【升级版】",
+            "valid_after_m1": true,
+            "intervention": "normalized_fullwidth_bracket",
+            "normalized_action": "click[【模特同款】玫瑰金【升级版】]",
+            "reason": "missing_outer_brackets:exact",
+            "requires_v2_server_parser": false
+          },
+          {
+            "task_id": "905719182769",
+            "page_type": "results",
+            "raw_extracted": "Thought: 当前页面显示的商品中，价格在20元左右且符合“薄睡衣”需求的主要是编号为910562340047、942972559344、710364624667、676547055992、943045537478、7020491889",
+            "valid_after_m1": false,
+            "intervention": "none",
+            "normalized_action": null,
+            "reason": "unparseable_malformed",
+            "requires_v2_server_parser": false
+          },
+          {
+            "task_id": "577054232516",
+            "page_type": "item",
+            "raw_extracted": "click[太阳能暖光 - [带双面贴和磁铁]]",
+            "valid_after_m1": true,
+            "intervention": "normalized_v2_bracket_parse",
+            "normalized_action": "click[太阳能暖光 - [带双面贴和磁铁]]",
+            "reason": "embedded_bracket_clickable",
+            "requires_v2_server_parser": true
+          },
+          {
+            "task_id": "626920846324",
+            "page_type": "item",
+            "raw_extracted": "click[035[普通款]pc黑色 | 黑顶]",
+            "valid_after_m1": true,
+            "intervention": "normalized_v2_bracket_parse",
+            "normalized_action": "click[035[普通款]pc黑色 | 黑顶]",
+            "reason": "embedded_bracket_clickable",
+            "requires_v2_server_parser": true
+          },
+          {
+            "task_id": "842531114368",
+            "page_type": "item",
+            "raw_extracted": "click【飞袖】树叶",
+            "valid_after_m1": true,
+            "intervention": "normalized_fullwidth_bracket",
+            "normalized_action": "click[【飞袖】树叶]",
+            "reason": "missing_outer_brackets:exact",
+            "requires_v2_server_parser": false
+          },
+          {
+            "task_id": "645364971571",
+            "page_type": "item",
+            "raw_extracted": "click[[vin]二阶魔方-钻光轴磁版]",
+            "valid_after_m1": true,
+            "intervention": "normalized_v2_bracket_parse",
+            "normalized_action": "click[[vin]二阶魔方-钻光轴磁版]",
+            "reason": "embedded_bracket_clickable",
+            "requires_v2_server_parser": true
+          },
+          {
+            "task_id": "859328073681",
+            "page_type": "item",
+            "raw_extracted": "click【3c认证】黑色：延长线    10米",
+            "valid_after_m1": true,
+            "intervention": "normalized_fullwidth_bracket",
+            "normalized_action": "click[【3c认证】黑色：延长线    10米]",
+            "reason": "missing_outer_brackets:exact",
+            "requires_v2_server_parser": false
+          },
+          {
+            "task_id": "884573354730",
+            "page_type": "item",
+            "raw_extracted": "click【调节阀门 控制水滴】1个简易款",
+            "valid_after_m1": true,
+            "intervention": "normalized_fullwidth_bracket",
+            "normalized_action": "click[【调节阀门 控制水滴】1个简易款]",
+            "reason": "missing_outer_brackets:exact",
+            "requires_v2_server_parser": false
+          },
+          {
+            "task_id": "771572220995",
+            "page_type": "item",
+            "raw_extracted": "click[2025款s35 5.1英寸 [512g]（支持5gwifi）19种离线【148种语言+拍照 | 在线 | 离线 | 输入翻译】]",
+            "valid_after_m1": true,
+            "intervention": "normalized_v2_bracket_parse",
+            "normalized_action": "click[2025款s35 5.1英寸 [512g]（支持5gwifi）19种离线【148种语言+拍照 | 在线 | 离线 | 输入翻译】]",
+            "reason": "embedded_bracket_clickable",
+            "requires_v2_server_parser": true
+          },
+          {
+            "task_id": "889795522302",
+            "page_type": "item",
+            "raw_extracted": "click【成人初学】中阮-cr-50",
+            "valid_after_m1": true,
+            "intervention": "normalized_fullwidth_bracket",
+            "normalized_action": "click[【成人初学】中阮-cr-50]",
+            "reason": "missing_outer_brackets:exact",
+            "requires_v2_server_parser": false
+          },
+          {
+            "task_id": "941881095079",
+            "page_type": "item",
+            "raw_extracted": "click[100斤[地主常选]]",
+            "valid_after_m1": true,
+            "intervention": "normalized_v2_bracket_parse",
+            "normalized_action": "click[100斤[地主常选]]",
+            "reason": "embedded_bracket_clickable",
+            "requires_v2_server_parser": true
+          },
+          {
+            "task_id": "745047128235",
+            "page_type": "item",
+            "raw_extracted": "click【护眼推荐】配1.67防蓝光辐射镜片（适合0-1000度，散光0-200度）",
+            "valid_after_m1": true,
+            "intervention": "normalized_fullwidth_bracket",
+            "normalized_action": "click[【护眼推荐】配1.67防蓝光辐射镜片（适合0-1000度，散光0-200度）]",
+            "reason": "missing_outer_brackets:exact",
+            "requires_v2_server_parser": false
+          }
+        ],
+        "invalid_total": 63,
+        "invalid_repaired_unambiguously": 7,
+        "invalid_breakdown": {
+          "unrepaired:unmatched_click": 56,
+          "normalized_quotes_ws:exact_stripped_quotes": 5,
+          "normalized_whitespace_unique:unique_whitespace_fold": 2
+        },
+        "invalid_by_page": {
+          "results": 12,
+          "item": 29,
+          "item_sub": 22
+        },
+        "invalid_subpage_buy_now": 14
+      },
+      "m3_state_echo_audit": {
+        "echoed_item_turns": 6770,
+        "echo_chars_mean": 107.9,
+        "echo_chars_p95": 167,
+        "echo_chars_max": 215,
+        "price_anchor_turns": 3950,
+        "price_anchor_episodes": 903,
+        "safety_text_violations": 0
+      },
+      "m4_reclick_and_revision_audit": {
+        "total_opt_clicks": 5040,
+        "redundant_reclick_total": 3183,
+        "redundant_reclick_obs_changed": 0,
+        "redundant_reclick_after_other_group": 61,
+        "redundant_reclick_after_other_group_obs_changed": 0,
+        "legit_revision_total": 364,
+        "legit_revision_episodes": 66,
+        "legit_revision_succeeded": 9,
+        "oscillation_ge4_episodes": 14,
+        "oscillation_ge4_succeeded": 0
+      },
+      "m5_buy_remind_observational_touchpoints": {
+        "buy_now_total": 1029,
+        "buy_now_with_unselected_groups": 223,
+        "buy_now_with_unselected_failed_r_option": 221,
+        "buy_now_with_unselected_single_val_only": 89,
+        "buy_now_skipped_near_turn_limit": 0
+      }
+    }
+  }
+}

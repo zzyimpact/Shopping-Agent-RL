@@ -130,9 +130,10 @@ def test_server_http200_invalid_step_verifies_state_invariance_and_never_retries
     ok_done = step_payload(obs_same, done=True, success=True, valid=True)
     ok_done["available_actions"] = avail_same
 
-    # Case A: action_valid=False with IDENTICAL pre/post obs & clickables & done=False -> safe recovery!
+    # Case A: action_valid=False with IDENTICAL pre/post obs & clickables & done=False AND server_state_unchanged=True -> safe recovery!
     inv_unchanged = step_payload(obs_same, done=False, valid=False)
     inv_unchanged["available_actions"] = avail_same
+    inv_unchanged["server_state_unchanged"] = True
     res_safe = AgentRollout(
         policy=FakePolicy(["Thought: try\nAction: click[灰色]", "Thought: buy\nAction: click[buy now]"]),
         env_factory=lambda: _ScriptedServerEnv([inv_unchanged, ok_done]),
@@ -141,6 +142,21 @@ def test_server_http200_invalid_step_verifies_state_invariance_and_never_retries
     ).run("1000000001")
     assert res_safe.status == "success"
     assert res_safe.intervention_counts == {"server_invalid_recovery": 1}
+    # Valid button rejected by server MUST keep raw_action_class == "valid_exact" (not misattributed as model error)!
+    assert res_safe.turn_traces[0]["raw_action_class"] == "valid_exact"
+    assert res_safe.turn_traces[0]["execution_outcome"] == "server_rejected_valid_action"
+
+    # Case A2: action_valid=False with identical visible page BUT server did NOT attest server_state_unchanged=True -> MUST abort safely!
+    inv_unattested = step_payload(obs_same, done=False, valid=False)
+    inv_unattested["available_actions"] = avail_same
+    res_unattested = AgentRollout(
+        policy=FakePolicy(["Thought: try\nAction: click[灰色]"]),
+        env_factory=lambda: _ScriptedServerEnv([inv_unattested]),
+        scenario="single",
+        harness_factory=make_harness_factory("v2_default"),
+    ).run("1000000001")
+    assert res_unattested.status == "server_state_uncertain"
+    assert "server_did_not_attest_zero_internal_side_effects" in str(res_unattested.turn_traces[0]["intervention_reason"])
 
     # Case B: action_valid=False BUT post_obs diverged (side effect!) -> MUST abort as server_state_uncertain!
     inv_diverged = step_payload(obs_changed, done=False, valid=False)
@@ -296,12 +312,15 @@ def test_eval_v2_four_layer_audit_separates_model_errors_interventions_recovery_
     # Layer A: Model raw behavior
     mrb = fl["model_raw_behavior"]
     assert mrb["status"] == "ok"
-    # Task 1 turn 1 (model_invalid_action) + Task 3 turn 1 (server rejected -> model_invalid_action) = 2 raw model errors
-    # Task 2 redundant reclick & M5 buy now are NOT counted as raw model invalid/format errors!
-    assert mrb["raw_model_error_turn_rate"]["numerator"] == 2
+    # Task 1 turn 1 (model_invalid_action) = 1 raw model error;
+    # Task 3 turn 1 was a VALID button (`click[灰色]`) rejected by the server -> NOT misattributed as a raw model error!
+    # Task 2 redundant reclick & M5 buy now are also NOT counted as raw model invalid/format errors!
+    assert mrb["raw_model_error_turn_rate"]["numerator"] == 1
+    assert mrb["uniform_raw_model_error_turn_rate"]["numerator"] == 1
+    assert mrb["server_rejected_valid_action_turns"] == 1
     assert mrb["redundant_reclick_turns"] == 1
     assert mrb["valid_buy_with_unselected_turns"] == 2  # Task 1 turn 2 + Task 2 turn 3
-    assert mrb["episodes_with_raw_model_error_rate"]["numerator"] == 2
+    assert mrb["episodes_with_raw_model_error_rate"]["numerator"] == 1
     assert mrb["episodes_with_raw_model_error_rate"]["denominator"] == 3
 
     # Layer B: Harness interventions categorized cleanly
@@ -322,11 +341,12 @@ def test_eval_v2_four_layer_audit_separates_model_errors_interventions_recovery_
     assert mrd["m5_next_turn_env_progress_rate"]["rate"] == 1.0
     assert mrd["server_unsafe_abort_rate"] == {"numerator": 1, "denominator": 3, "rate": 0.3333, "status": "ok", "unit": "episodes"}
 
-    # Layer D: System outcomes & cost separate invalid termination (0/3!) from model raw errors (2/3!)
+    # Layer D: System outcomes & cost separate invalid termination (0/3!) from model raw errors (1/3!)
     soc = fl["system_outcomes_and_cost"]
     assert soc["system_invalid_termination_rate"]["numerator"] == 0
     assert soc["system_server_unsafe_abort_rate"]["numerator"] == 1
-    assert soc["mean_extra_recovery_turns"] > 0
+    assert soc["mean_non_env_generation_turns"] > 0
+    assert soc["mean_extra_recovery_turns"] == soc["mean_non_env_generation_turns"]
 
     md = render_markdown_report({"run": summary})
     assert "四层行为与系统解耦审计" in md
@@ -357,3 +377,37 @@ def test_legacy_run_marks_four_layer_raw_error_as_not_computable(tmp_path):
     md = render_markdown_report({"run": summary})
     assert "missing_native_raw_action_classification" in md
     assert "不视为零错误" in md
+
+
+def test_v1_and_v2_uniform_raw_action_classification_parity():
+    from rollout.harness_interface import NoOpV1Harness
+    from harness import make_harness_factory
+
+    obs, avail = _item_obs(clickables=["灰色", "卷翘cp[睫毛打底膏]", "buy now"])
+    v1 = NoOpV1Harness()
+    v2 = make_harness_factory("v2_default")()
+    v1.on_reset(task_id="1", scenario="single", raw_observation=obs, available_actions=avail)
+    v2.on_reset(task_id="1", scenario="single", raw_observation=obs, available_actions=avail)
+
+    # 1. Repairable fullwidth bracket -> both V1 and V2 classify as model_format_repairable,
+    #    while V1 still preserves strict Phase I termination behavior (send_to_env=False, malformed_action).
+    d1_fw = v1.before_step(raw_response="Thought: x\nAction: click【灰色】", raw_extracted_action="click【灰色】", canonical=False, available_actions=avail)
+    d2_fw = v2.before_step(raw_response="Thought: x\nAction: click【灰色】", raw_extracted_action="click【灰色】", canonical=False, available_actions=avail)
+    assert d1_fw.raw_action_class == "model_format_repairable"
+    assert d2_fw.raw_action_class == "model_format_repairable"
+    assert d1_fw.send_to_env is False and d1_fw.terminate_status == "malformed_action"
+    assert d2_fw.send_to_env is True and d2_fw.executed_action == "click[灰色]"
+
+    # 2. Embedded bracket V1 parser bug -> both V1 and V2 classify as valid_env_parser_bug_bracket (not a model error!)
+    act_br = "click[卷翘cp[睫毛打底膏]]"
+    d1_br = v1.before_step(raw_response=f"Thought: x\nAction: {act_br}", raw_extracted_action=act_br, canonical=True, available_actions=avail)
+    d2_br = v2.before_step(raw_response=f"Thought: x\nAction: {act_br}", raw_extracted_action=act_br, canonical=True, available_actions=avail)
+    assert d1_br.raw_action_class == "valid_env_parser_bug_bracket"
+    assert d2_br.raw_action_class == "valid_env_parser_bug_bracket"
+    assert d1_br.send_to_env is True and d1_br.env_response_payload == f"Thought: x\nAction: {act_br}"
+
+    # 3. Nonexistent button -> both V1 and V2 classify as model_invalid_action
+    d1_inv = v1.before_step(raw_response="Thought: x\nAction: click[不存在]", raw_extracted_action="click[不存在]", canonical=True, available_actions=avail)
+    d2_inv = v2.before_step(raw_response="Thought: x\nAction: click[不存在]", raw_extracted_action="click[不存在]", canonical=True, available_actions=avail)
+    assert d1_inv.raw_action_class == "model_invalid_action"
+    assert d2_inv.raw_action_class == "model_invalid_action"

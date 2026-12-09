@@ -3,7 +3,11 @@
   "parent_version": "dev_sp_256_v1",
   "parent_commit": "d618b51",
   "v1_task_ids_sha256": "13c7939c0f15e4dfba383e6851cc48092a43f85cae3215db41191e0c9a75d575",
+  "v1_dataset_file_sha256": "a5d8e9378f53b1109bfba3587ad4c1dfd679804a7d4f5b3cb8be1241b84af72c",
   "v1_1_task_ids_sha256": "73265b788293f3b8c1d7d7e57f7601b2e90236d73e158ba61348222aad497fa7",
+  "v1_1_dataset_file_sha256": "48b4ca7832826e447962824097e5f9756d4286a58be4edcd70ef28edfa50b424",
+  "v1_1_smoke_32_task_ids_sha256": "4e0b4758235ceefce3deb7d937b3700bd6fe3f41ff26eb0e2df0cb9433821874",
+  "v1_1_smoke_32_dataset_file_sha256": "681d63bff773f64a9720e7858dc1b3a3832c484e3b61e467b14a49c82f498f92",
   "total_tasks": 256,
   "unchanged_tasks": 250,
   "replaced_tasks": 6,
@@ -136,14 +140,14 @@
       "old_task_id": "852152025109",
       "action": "replaced",
       "new_task_id": "910449819807",
-      "reason": "两款蓝色加厚护膝（¥46 vs ¥49）存在真实歧义"
+      "reason": "大嘴青蛙造型手工编织手机包材料包的两个蓝色加厚款（¥46 vs ¥49）存在真实二选一歧义（WP6 勘误：此前误记为蓝色加厚护膝）"
     },
     {
       "dev_seq": "D178",
       "old_task_id": "819786919116",
       "action": "kept",
       "new_task_id": "819786919116",
-      "reason": "页面仅2项（水15ml+乳15g vs 水+乳+洁颜蜜），用户要求“只要水和乳液各10ml左右”与15ml旅行装无歧义，已通过严格GT-Free盲审"
+      "reason": "页面仅2项（水15ml+乳15g vs 水+乳+洁颜蜜），可区分套餐组成但15ml水+15g乳较“各10ml左右”仍具语义近似不确定性（偏大50%），如实留档保留"
     }
   ],
   "single_val_68_audit_summary": {
@@ -225,7 +229,7 @@
       ],
       "issue_type": "single_val_dimension_conflict",
       "source_origin": "backup_candidate_v1_1",
-      "rationale": "原题种球周长单值组为 '5-6cm'（SKU标价37元），直接矛盾于用户需求“周长8-10cm/预算20元”，属源任务缺陷，替换为同领域干净温控记忆丝任务（875195500331，24项无单值冲突、无版本A接触）。",
+      "rationale": "原题种球周长单值组为 '5-6cm'（SKU标价37元），直接矛盾于用户需求“周长8-10cm/预算20元”，属源任务缺陷，替换为同领域干净温控记忆丝任务（875195500331，24项无单值冲突；WP6 勘误：该题历史曾进入版本 A 正式 256 题，治理注册表已如实标注 in_stage0b_version_a_formal=True，属历史数据生产接触、非训练泄漏）。",
       "fidelity_verdict": "pass",
       "gt_free_blind_verdict": "unique_match",
       "gt_free_blind_passed": true
@@ -247,7 +251,7 @@
       ],
       "issue_type": "single_val_dimension_conflict",
       "source_origin": "backup_candidate_v1_1",
-      "rationale": "原题尺寸单值组为 '60x40x10cm'（SKU标价328元），直接矛盾于用户需求“60×40cm、6/8cm高低枕、≤300元”，属源任务缺陷，替换为同领域干净2规格组找平腻子膏任务（943592102498，单值白色与原指令一致、无版本A接触）。",
+      "rationale": "原题尺寸单值组为 '60x40x10cm'（SKU标价328元），直接矛盾于用户需求“60×40cm、6/8cm高低枕、≤300元”，属源任务缺陷，替换为同领域干净2规格组找平腻子膏任务（943592102498，单值白色与原指令一致；WP6 勘误：该题历史曾进入版本 A 正式 256 题，治理注册表已如实标注 in_stage0b_version_a_formal=True，属历史数据生产接触、非训练泄漏）。",
       "fidelity_verdict": "pass",
       "gt_free_blind_verdict": "unique_match",
       "gt_free_blind_passed": true
@@ -288,7 +292,7 @@
       ],
       "issue_type": "genuine_option_ambiguity",
       "source_origin": "clean_unallocated_single_v1_1",
-      "rationale": "原题“加厚星星蓝色款(¥46)”与“一体式加大加厚蓝色(¥49)”在用户“防风防寒/蓝色/45元左右”需求下存在真实二选一歧义；首发替补936546841203因源指令“3元”与定价24-44元笔误被生成端主动拦截后，改用干净未接触单例簇源任务910449819807（深蓝色vs蓝色清晰可分，¥58 vs 预算60元）。",
+      "rationale": "原题为大嘴青蛙造型手工编织手机包材料包，其中“加厚星星蓝色款材料包工具教程(¥46)”与“一体式加大加厚蓝色材料包工具教程(¥49)”在用户“大嘴青蛙手工编织手机包/加厚/蓝色/带工具教程/45元左右”需求下存在真实二选一歧义（WP6 勘误：此前误记为“防风防寒”）；首发替补936546841203因源指令“3元”与定价24-44元笔误被生成端主动拦截后，改用干净未接触单例簇源任务910449819807（深蓝色vs蓝色清晰可分，¥58 vs 预算60元）。",
       "fidelity_verdict": "pass",
       "gt_free_blind_verdict": "unique_match",
       "gt_free_blind_passed": true

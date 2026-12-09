@@ -9,6 +9,7 @@ import pytest
 
 from data.phase2_dataset_loader import (
     apply_synthesized_overlay_to_product,
+    compute_dataset_identity,
     load_phase2_dataset,
     load_smoke_subset,
 )
@@ -97,3 +98,11 @@ def test_load_phase2_dataset_and_smoke_subset_and_overlay(tmp_path: Path):
     bad_overlay = dict(smoke[0], ground_truth_sha256="0" * 64)
     with pytest.raises(ValueError, match="Ground-truth SHA-256 mismatch"):
         apply_synthesized_overlay_to_product(prod, bad_overlay, verify_gt_sha256=True)
+
+    # Verify dataset identity separates task_ids_sha256 from dataset_file_sha256 and visible content
+    ident = compute_dataset_identity(dev_jsonl, manifest_path=smoke_manifest)
+    assert ident["task_count"] == 1
+    assert ident["task_ids_sha256"] != ident["dataset_file_sha256"]
+    assert ident["policy_visible_content_sha256"] != ident["task_ids_sha256"]
+    assert ident["gt_fingerprints_sha256"] is not None
+    assert ident["manifest_file_sha256"] is not None

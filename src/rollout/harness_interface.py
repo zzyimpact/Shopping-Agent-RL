@@ -132,6 +132,19 @@ class NoOpV1Harness:
         canonical: bool,
         available_actions: Mapping[str, Any] | None = None,
     ) -> TurnDecision:
+        # Read-only uniform raw action classification for V1/V2 evaluation parity;
+        # does NOT alter V1 execution, payload, or termination semantics in any way.
+        from harness.normalizer import classify_raw_action_uniform
+
+        if isinstance(available_actions, Mapping):
+            raw_cls = classify_raw_action_uniform(
+                raw_response=raw_response,
+                raw_extracted_action=raw_extracted_action,
+                available_actions=available_actions,
+            )
+        else:
+            raw_cls = "valid_exact" if canonical else "model_format_unparseable"
+
         if not canonical:
             return TurnDecision(
                 raw_model_response=raw_response,
@@ -141,7 +154,7 @@ class NoOpV1Harness:
                 env_response_payload=None,
                 send_to_env=False,
                 terminate_status="malformed_action",
-                raw_action_class="model_format_unparseable",
+                raw_action_class=raw_cls,
                 intervention_category="none",
             )
         return TurnDecision(
@@ -151,7 +164,7 @@ class NoOpV1Harness:
             executed_action=raw_extracted_action,
             env_response_payload=raw_response,
             send_to_env=True,
-            raw_action_class="valid_exact",
+            raw_action_class=raw_cls,
             intervention_category="none",
         )
 

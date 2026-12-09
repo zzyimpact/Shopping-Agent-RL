@@ -430,55 +430,141 @@ def compare_blind_judgment_to_gt(
     source_item: Mapping[str, Any],
     blind_judgment: Mapping[str, Any],
 ) -> dict[str, Any]:
-    """Independent post-hoc comparator: reads GT ONLY AFTER blind reviewer finishes."""
+    """Independent post-hoc comparator: reads GT ONLY AFTER blind reviewer finishes.
+
+    WP6 strictness upgrade:
+    - Uses exact normalized option matching (`normalize_option_val(a) == normalize_option_val(b)`)
+      rather than loose bidirectional substring matching (`in`), preventing false positives such
+      as `L` matching `XL` or `蓝色` matching `深蓝色`.
+    - Tracks option-group membership from `customization_options`, flags extra wrong selections
+      within a group (or unexpected multi-selection), and marks unmapped/indeterminate options
+      explicitly instead of silently accepting them.
+    """
     from data.task_governance import normalize_option_val
 
     ins = (source_item.get("instructions") or [{}])[0]
     goal_opts = extract_goal_options(ins)
     cust = source_item.get("customization_options") or {}
 
-    def _opt_match(a: str, b: str) -> bool:
+    # Build group -> normalized value set & normalized value -> matching group names
+    group_norm_values: dict[str, set[str]] = {}
+    val_to_groups: dict[str, list[str]] = {}
+    for gname, entries in cust.items():
+        if not isinstance(entries, list):
+            continue
+        norm_vals: set[str] = set()
+        for entry in entries:
+            val = entry.get("value") if isinstance(entry, Mapping) else entry
+            nv = normalize_option_val(str(val or ""))
+            if nv:
+                norm_vals.add(nv)
+                val_to_groups.setdefault(nv, [])
+                if str(gname) not in val_to_groups[nv]:
+                    val_to_groups[nv].append(str(gname))
+        group_norm_values[str(gname)] = norm_vals
+
+    def _opt_exact_match(a: str, b: str) -> bool:
         na, nb = normalize_option_val(a), normalize_option_val(b)
-        return bool(na and nb and (na == nb or na in nb or nb in na))
+        return bool(na and nb and na == nb)
 
     # Support both v2.1 `candidate_options` (group -> list[str]) and legacy `predicted_options` (group -> str)
     cand_raw = blind_judgment.get("candidate_options")
     pred_raw = blind_judgment.get("predicted_options")
+    selected_by_group: dict[str, list[str]] = {}
     all_selected: list[str] = []
     if isinstance(cand_raw, Mapping):
-        for v in cand_raw.values():
-            if isinstance(v, list):
-                all_selected.extend(str(x) for x in v if x)
-            elif v:
-                all_selected.append(str(v))
+        for gname, v in cand_raw.items():
+            vals = [str(x) for x in v if x] if isinstance(v, list) else ([str(v)] if v else [])
+            selected_by_group[str(gname)] = vals
+            all_selected.extend(vals)
     elif isinstance(pred_raw, Mapping):
-        all_selected.extend(str(v) for v in pred_raw.values() if v)
+        for gname, v in pred_raw.items():
+            vals = [str(v)] if v else []
+            selected_by_group[str(gname)] = vals
+            all_selected.extend(vals)
 
     verdict = str(blind_judgment.get("verdict") or ("unique_match" if blind_judgment.get("blind_solvable") else "insufficient_info"))
     sv_conflict = bool(blind_judgment.get("single_val_conflict_detected", False))
 
+    goal_norm_set = {normalize_option_val(g) for g in goal_opts if normalize_option_val(g)}
+
     grades = []
     all_gt_matched = True
+    indeterminate_matches: list[str] = []
     for g in goal_opts:
+        ng = normalize_option_val(g)
         is_sv = is_single_valid_option(g, cust)
-        matched = any(_opt_match(s, g) for s in all_selected)
+        gt_groups = val_to_groups.get(ng, [])
+
+        # Prefer group-scoped exact match when group keys match `customization_options`;
+        # fall back to exact value match across selected_by_group if blind reviewer used anonymized group label
+        # (e.g., `group_1` / `unlabeled_option_groups`), while still forbidding substring conflation.
+        matched_in_gt_group = False
+        extra_wrong_in_gt_group: list[str] = []
+        if gt_groups and any(gg in selected_by_group for gg in gt_groups):
+            for gg in gt_groups:
+                if gg in selected_by_group:
+                    svals = selected_by_group[gg]
+                    if any(_opt_exact_match(s, g) for s in svals):
+                        matched_in_gt_group = True
+                    for s in svals:
+                        ns = normalize_option_val(s)
+                        if ns and ns not in goal_norm_set:
+                            extra_wrong_in_gt_group.append(s)
+            matched = matched_in_gt_group
+        else:
+            matched = any(_opt_exact_match(s, g) for s in all_selected)
+            if not gt_groups and not is_sv:
+                indeterminate_matches.append(g)
+
         if is_sv and not sv_conflict:
             st = "page_unique_matched" if matched else "page_unique_auto_resolved"
         elif is_sv and sv_conflict:
             st = "page_unique_conflict_flagged"
+            all_gt_matched = False
+        elif matched and extra_wrong_in_gt_group:
+            st = "gt_matched_with_extra_wrong_options"
             all_gt_matched = False
         elif matched:
             st = "gt_in_blind_selection"
         else:
             st = "gt_missed_by_blind"
             all_gt_matched = False
-        grades.append({"goal_option": g, "is_single_valid": is_sv, "status": st})
+        grade_entry: dict[str, Any] = {
+            "goal_option": g,
+            "goal_groups": gt_groups,
+            "is_single_valid": is_sv,
+            "status": st,
+        }
+        if extra_wrong_in_gt_group:
+            grade_entry["extra_wrong_options"] = extra_wrong_in_gt_group
+        grades.append(grade_entry)
 
-    passed = (verdict == "unique_match") and (not sv_conflict) and all_gt_matched
+    # Flag any extra selected values that are not in goal_norm_set (e.g. wrong selection in another group or multi-select)
+    extra_wrong_options: list[dict[str, str]] = []
+    for gname, vals in selected_by_group.items():
+        for s in vals:
+            ns = normalize_option_val(s)
+            if not ns or ns in goal_norm_set:
+                continue
+            # Allow page-unique single-valid auto options only if they belong to a single-val group
+            if is_single_valid_option(s, cust):
+                continue
+            extra_wrong_options.append({"group": gname, "selected": s})
+
+    passed = (
+        (verdict == "unique_match")
+        and (not sv_conflict)
+        and all_gt_matched
+        and (not extra_wrong_options)
+        and (not indeterminate_matches)
+    )
     return {
         "blind_verdict": verdict,
         "single_val_conflict_detected": sv_conflict,
         "all_gt_matched": all_gt_matched,
+        "extra_wrong_options": extra_wrong_options,
+        "indeterminate_matches": indeterminate_matches,
         "passed": passed,
         "option_grades": grades,
     }

@@ -32,14 +32,45 @@ def seed_episode(seed: int) -> None:
 
 def load_task_ids(path: str | Path, *, scenario: str | None = None,
                   split: str | None = None) -> list[str]:
-    value = json.loads(Path(path).read_text(encoding="utf-8"))
-    items = value.get("tasks") if isinstance(value, Mapping) else value
+    target = Path(path)
+    raw_text = target.read_text(encoding="utf-8")
+    if target.suffix == ".jsonl":
+        value: Any = [json.loads(line) for line in raw_text.splitlines() if line.strip()]
+        items = value
+        top_scenario = None
+    else:
+        value = json.loads(raw_text)
+        items = value.get("tasks") if isinstance(value, Mapping) else value
+        top_scenario = value.get("scenario_target") if isinstance(value, Mapping) else None
     if not isinstance(items, list) or not items:
         raise ValueError("task manifest must contain a non-empty task list")
     task_ids = []
     for item in items:
-        if scenario is not None and (not isinstance(item, Mapping) or item.get("scenario") != scenario):
-            raise ValueError("task manifest scenario mismatch")
+        if scenario is not None:
+            if not isinstance(item, Mapping):
+                raise ValueError("task manifest scenario mismatch")
+            item_scenario = item.get("scenario")
+            if item_scenario is not None:
+                if item_scenario != scenario:
+                    raise ValueError("task manifest scenario mismatch")
+            elif split is not None:
+                # Frozen Phase I TEST manifests always require explicit per-item scenario.
+                raise ValueError("task manifest scenario mismatch")
+            else:
+                # Phase II Dev manifests/JSONLs may declare scenario_target at top level
+                # or carry synthesized `instruction_simple` + `user_persona` for single_persona.
+                is_synth_sp = (
+                    scenario == "single_persona"
+                    and isinstance(item.get("instruction_simple"), str)
+                    and isinstance(item.get("user_persona"), Mapping)
+                )
+                is_smoke_sp = (
+                    scenario == "single_persona"
+                    and isinstance(value, Mapping)
+                    and str(value.get("dataset_version") or "").startswith("dev_smoke_")
+                )
+                if top_scenario != scenario and not is_synth_sp and not is_smoke_sp:
+                    raise ValueError("task manifest scenario mismatch")
         if split is not None and (not isinstance(item, Mapping) or item.get("official_split") != split):
             raise ValueError("task manifest official_split mismatch")
         task_id = item.get("task_id") if isinstance(item, Mapping) else item

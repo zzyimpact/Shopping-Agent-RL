@@ -241,13 +241,17 @@ class ShopHarnessV2:
         post_observation: str,
         post_available_actions: Mapping[str, Any] | None,
         step_done: bool,
+        server_state_unchanged: bool | None = None,
     ) -> ServerRejectionDecision:
-        """Handle HTTP 200 `action_valid=False` ONLY when state invariance is strictly verified.
+        """Handle HTTP 200 `action_valid=False` ONLY when server & visible state invariance are strictly verified.
 
-        Never claims 'page unchanged' without proof, never retries a potentially executed
-        `buy now`, and aborts safely (`server_state_uncertain`) if `step_done` is True,
-        observation/clickables are missing, or post-step observation/clickables diverged
-        from pre-step state.
+        WP6 safety hardening:
+        - Identical visible page/buttons alone does NOT strictly prove zero internal server/RNG
+          mutation when `env.step()` ran. Recovery is therefore allowed ONLY when the server
+          explicitly attests `server_state_unchanged=True` (i.e., V2 pre-step skip before `env.step()`)
+          AND all client-side safety gates pass (`done=False`, non-`buy now`, non-empty post state,
+          byte-identical observation & available actions).
+        - Otherwise, abort safely as `server_state_uncertain`.
         """
         if not self.config.enable_m4_soft_invalid_recovery:
             return ServerRejectionDecision(
@@ -307,6 +311,18 @@ class ShopHarnessV2:
                 reason="post_step_state_diverged_despite_action_valid_false",
             )
 
+        # Safety gate 5: require explicit server attestation that env.step/session/RNG was not mutated
+        if server_state_unchanged is not True:
+            self.tracker.mark_degraded("server_internal_state_unverified")
+            return ServerRejectionDecision(
+                should_continue=False,
+                feedback_observation=None,
+                intervention_tag="server_unsafe_rejection_abort",
+                intervention_category="m4_server_unsafe_abort",
+                terminate_status="server_state_uncertain",
+                reason="server_did_not_attest_zero_internal_side_effects",
+            )
+
         if not self._consume_server_recovery_budget():
             return ServerRejectionDecision(
                 should_continue=False,
@@ -318,8 +334,8 @@ class ShopHarnessV2:
             )
 
         msg = (
-            f'[服务端拒绝提示] 服务端返回动作 "{executed_action}" 不可执行（action_valid=False），'
-            "已核对最新观测与可用按钮与执行前一致。请从下方可点击按钮中选择一个合法操作。"
+            f'[服务端拒绝提示] 服务端在执行前拒绝了动作 "{executed_action}"（action_valid=False），'
+            "服务端已确认未修改会话状态，且最新观测与可用按钮与执行前一致。请从下方可点击按钮中选择一个合法操作。"
         )
         echo = format_state_echo(self.tracker, self.config) if self.config.enable_m2_state_tracker else None
         body = f"{msg}\n{echo}" if echo else msg
@@ -328,7 +344,7 @@ class ShopHarnessV2:
             feedback_observation=body + format_available_actions(post_available_actions),
             intervention_tag="server_invalid_recovery",
             intervention_category="m4_server_recovery",
-            reason="verified_unchanged_post_step_invalid",
+            reason="verified_pre_step_server_invalid_unchanged",
         )
 
     def state_snapshot(self) -> dict[str, Any] | None:

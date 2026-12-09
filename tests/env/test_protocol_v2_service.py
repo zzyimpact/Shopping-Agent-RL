@@ -105,7 +105,23 @@ def test_service_v1_preserves_greedy_malformed_and_v2_accepts_embedded_brackets(
         assert body["action_valid"] is True
         assert body["protocol_version"] == "v2"
         assert body["action_parser_version"] == ACTION_PARSER_V2_VERSION
+        assert body["env_step_skipped"] is False
+        assert body["server_state_unchanged"] is False
         assert env.parsed_in_step == ("click", opt)
+
+        # V2 invalid click skips env.step() completely and attests server_state_unchanged=True
+        env.observation = "page [SEP] unchanged"
+        env.parsed_in_step = None
+        r2_inv = client.post("/step", json={
+            "session_id": "s1",
+            "response": "Thought: bad\nAction: click[不存在按钮]",
+        })
+        assert r2_inv.status_code == 200
+        body_inv = r2_inv.get_json()
+        assert body_inv["action_valid"] is False
+        assert body_inv["env_step_skipped"] is True
+        assert body_inv["server_state_unchanged"] is True
+        assert env.parsed_in_step is None  # env.step() was NEVER invoked!
 
     # Confirm upstream module parse_action was cleanly restored after `_action_parser_scope` exited!
     assert engine_mod.parse_action(f"click[{opt}]")[0] == "click[卷翘cp"

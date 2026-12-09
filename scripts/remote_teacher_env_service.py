@@ -277,6 +277,7 @@ def health():
     with environment_lock:
         metrics = _memory_metrics()
         custom_ids = settings.get("custom_ids")
+        dev_overlay_id = settings.get("dev_overlay_identity") or {}
         return jsonify({
         "status": "ok", "mode": "task_scoped_multisession",
         "shared_runtime": True,
@@ -285,6 +286,11 @@ def health():
         "catalog_sha256": settings.get("catalog_sha256"),
         "custom_manifest_sha256": settings.get("custom_manifest_sha256"),
         "custom_manifest_task_count": len(custom_ids.get("single_persona", ())) if isinstance(custom_ids, dict) else None,
+        "dev_overlay_count": dev_overlay_id.get("task_count"),
+        "dev_overlay_file_sha256": dev_overlay_id.get("dataset_file_sha256"),
+        "dev_overlay_task_ids_sha256": dev_overlay_id.get("task_ids_sha256"),
+        "dev_overlay_visible_content_sha256": dev_overlay_id.get("policy_visible_content_sha256"),
+        "dev_overlay_gt_fingerprints_sha256": dev_overlay_id.get("gt_fingerprints_sha256"),
         "source_fingerprint": settings["source_fingerprint"],
         "runtime_loaded": settings.get("server") is not None,
         "environment_version": ENVIRONMENT_VERSION,
@@ -327,11 +333,21 @@ def reset():
                 with _rng_scope(goal_rng):
                     return original_get_goals(products, prices, if_persona=if_persona)
 
+            def _with_dev_overlay(product_obj):
+                overlays = settings.get("dev_overlays")
+                if not overlays or task_id not in overlays:
+                    return product_obj
+                from data.phase2_dataset_loader import apply_synthesized_overlay_to_product
+                return apply_synthesized_overlay_to_product(
+                    product_obj, overlays[task_id], verify_gt_sha256=True
+                )
+
             def current_task_goal(products, prices, if_persona=False):
                 selected = [product for product in products if str(product.get("asin")) == task_id]
                 if len(selected) != 1:
                     raise RuntimeError(f"task product not unique: {task_id}")
-                return task_goals(selected, {task_id: prices[task_id]}, if_persona=if_persona)
+                patched = _with_dev_overlay(selected[0])
+                return task_goals([patched], {task_id: prices[task_id]}, if_persona=if_persona)
 
             server = settings.get("server")
             if server is None:
@@ -352,8 +368,9 @@ def reset():
                 product = server.product_item_dict.get(task_id)
                 if product is None:
                     return jsonify({"error": "task product absent from Catalog-Fine"}), 500
+                patched = _with_dev_overlay(product)
                 goal = task_goals(
-                    [product], {task_id: server.product_prices[task_id]},
+                    [patched], {task_id: server.product_prices[task_id]},
                     if_persona=scenario == "single_persona",
                 )[0]
                 server.goals = _goal_slots(goal, int(slot))
@@ -395,7 +412,12 @@ def reset():
                 persona = getattr(env, "user_persona", None)
                 if not isinstance(persona, dict):
                     persona = (env.server.goals[int(slot)] or {}).get("user_persona")
-                policy_context["user_persona"] = _safe_persona(persona)
+                safe_p = _safe_persona(persona)
+                if settings.get("custom_ids") and (not instruction_simple or not safe_p):
+                    raise RuntimeError(
+                        f"custom single_persona task {task_id} missing synthesized instruction_simple/user_persona overlay"
+                    )
+                policy_context["user_persona"] = safe_p
             return jsonify({
                 "session_id": session_id, "task_id": task_id, "scenario": scenario,
                 "internal_slot": int(slot),
@@ -461,15 +483,26 @@ def step():
                 return jsonify({"error": "malformed_action"}), 422
             action_valid = ((action_name == "search" and bool(action_arg)) or
                             (action_name == "click" and normalized_arg != "search" and normalized_arg in clickable_before))
-            with _rng_scope(session.get("rng")), _action_parser_scope(proto_ver):
-                observation, status, _ = env.step(action)
-            available_after = env.get_available_actions()
+            env_step_skipped = False
+            server_state_unchanged = False
+            if proto_ver == "v2" and not action_valid:
+                # Provable zero-side-effect pre-step rejection under V2 protocol:
+                # do NOT invoke env.step(), browser, session state, or session RNG.
+                observation = str(getattr(env, "observation", ""))
+                status = {"reward": 0.0, "done": False}
+                available_after = available_before
+                env_step_skipped = True
+                server_state_unchanged = True
+            else:
+                with _rng_scope(session.get("rng")), _action_parser_scope(proto_ver):
+                    observation, status, _ = env.step(action)
+                available_after = env.get_available_actions()
             instruction_simple = str(getattr(env, "instruction_simple", ""))
             policy_observation = build_step_policy_observation(
                 str(observation), available_after, scenario=str(session["scenario"]),
                 instruction_simple=instruction_simple or None,
             )
-            return jsonify({
+            step_resp = {
                 "session_id": session_id, "task_id": session.get("task_id"),
                 "scenario": session.get("scenario"), "internal_slot": session.get("slot"),
                 "action": action, "observation": observation, "raw_observation": observation,
@@ -481,7 +514,11 @@ def step():
                 "protocol_version": proto_ver,
                 "action_parser_version": _action_parser_version(),
                 **status,
-            })
+            }
+            if proto_ver == "v2":
+                step_resp["env_step_skipped"] = env_step_skipped
+                step_resp["server_state_unchanged"] = server_state_unchanged
+            return jsonify(step_resp)
         except Exception as exc:
             app.logger.exception("step failed")
             return jsonify({"error": f"step failed: {type(exc).__name__}"}), 500
@@ -513,6 +550,8 @@ def main() -> None:
                         help="v1 preserves frozen Phase I greedy parser; v2 enables outer-boundary parser")
     parser.add_argument("--custom-manifest", type=Path,
                         help="optional explicit Dev/Smoke task manifest JSON/JSONL for isolated non-TEST eval")
+    parser.add_argument("--dev-overlay", type=Path,
+                        help="optional Phase II synthesized single_persona JSONL overlay (auto-detected if --custom-manifest is a synthesized JSONL)")
     parser.add_argument("--single-threaded", action=argparse.BooleanOptionalAction, default=None,
                         help="run Flask single-threaded to prevent Pyserini JNI thread leaks (default True for v2)")
     parser.add_argument("--source-fingerprint", default="unknown")
@@ -536,6 +575,8 @@ def main() -> None:
             parser.error(str(exc))
     pools = load_admission(args.manifests)
     custom_ids: dict[str, set[str]] | None = None
+    dev_overlays: dict[str, dict[str, object]] | None = None
+    dev_overlay_identity: dict[str, object] | None = None
     if args.custom_manifest is not None:
         if args.task_split == "test":
             parser.error("--custom-manifest cannot override frozen TEST admission")
@@ -551,6 +592,24 @@ def main() -> None:
         if ids & test_union:
             parser.error("--custom-manifest overlaps frozen TEST split")
         custom_ids = {"single": set(ids), "single_persona": set(ids)}
+    overlay_path = args.dev_overlay
+    if overlay_path is None and args.custom_manifest is not None and args.custom_manifest.suffix == ".jsonl":
+        # Auto-enable overlay when --custom-manifest is a Phase II synthesized JSONL.
+        first_line = next((ln for ln in args.custom_manifest.read_text(encoding="utf-8").splitlines() if ln.strip()), "")
+        if first_line:
+            sample_row = json.loads(first_line)
+            if isinstance(sample_row, dict) and "instruction_simple" in sample_row and "user_persona" in sample_row:
+                overlay_path = args.custom_manifest
+    if overlay_path is not None:
+        if args.task_split == "test":
+            parser.error("--dev-overlay cannot be used with frozen TEST split")
+        from data.phase2_dataset_loader import compute_dataset_identity, load_phase2_dataset
+        overlay_records = load_phase2_dataset(overlay_path)
+        dev_overlays = {str(r["task_id"]): r for r in overlay_records}
+        dev_overlay_identity = compute_dataset_identity(overlay_path)
+        test_union = pools["test"]["single"] | pools["test"]["single_persona"]
+        if set(dev_overlays) & test_union:
+            parser.error("--dev-overlay overlaps frozen TEST split")
     upstream_root = Path(os.environ.get("UPSTREAM_ROOT", str(REMOTE_ROOT / "ShopSimulator")))
     sys.path[:0] = [str(upstream_root / "shop_env"), str(upstream_root / "shop_env/shop_env")]
     os.environ["SHOPSIM_SEARCH_ROOT"] = str(args.search_root)
@@ -573,6 +632,8 @@ def main() -> None:
         "train_seed": args.train_seed,
         "protocol_version": args.protocol_version,
         "custom_ids": custom_ids,
+        "dev_overlays": dev_overlays,
+        "dev_overlay_identity": dev_overlay_identity,
         "train_ids": pools["train"], "test_ids": pools["test"],
     })
     app.run(host=args.host, port=args.port, threaded=not use_single_threaded, use_reloader=False)

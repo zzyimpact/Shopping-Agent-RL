@@ -11,12 +11,67 @@ Stage 1 Harness V2 / evaluation runner workstream:
 
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 from typing import Any, Mapping
 
 from data.task_synthesis import ground_truth_fingerprint
 from rollout.prompt import sanitize_persona
+
+
+def _sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def compute_dataset_identity(
+    dataset_path: Path,
+    *,
+    manifest_path: Path | None = None,
+) -> dict[str, Any]:
+    """Compute distinct dataset hashes separating task ID order, full file bytes,
+    policy-visible content, and per-task ground-truth fingerprints.
+    """
+    records = load_phase2_dataset(dataset_path)
+    ordered_ids = [str(r["task_id"]) for r in records]
+    task_ids_sha256 = hashlib.sha256("\n".join(ordered_ids).encode("utf-8")).hexdigest()
+    dataset_file_sha256 = _sha256_file(dataset_path)
+
+    visible_payload = [
+        {
+            "task_id": str(r["task_id"]),
+            "instruction_simple": str(r.get("instruction_simple") or "").strip(),
+            "user_persona": sanitize_persona(r["user_persona"]) if isinstance(r.get("user_persona"), Mapping) else None,
+        }
+        for r in records
+    ]
+    policy_visible_content_sha256 = hashlib.sha256(
+        json.dumps(visible_payload, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()
+
+    gt_fps = [str(r.get("ground_truth_sha256") or "") for r in records]
+    gt_fingerprints_sha256 = (
+        hashlib.sha256("\n".join(gt_fps).encode("utf-8")).hexdigest()
+        if all(gt_fps)
+        else None
+    )
+
+    out: dict[str, Any] = {
+        "dataset_path": str(dataset_path),
+        "task_count": len(records),
+        "task_ids_sha256": task_ids_sha256,
+        "dataset_file_sha256": dataset_file_sha256,
+        "policy_visible_content_sha256": policy_visible_content_sha256,
+        "gt_fingerprints_sha256": gt_fingerprints_sha256,
+    }
+    if manifest_path is not None and manifest_path.is_file():
+        out["manifest_path"] = str(manifest_path)
+        out["manifest_file_sha256"] = _sha256_file(manifest_path)
+    return out
 
 
 def load_phase2_dataset(

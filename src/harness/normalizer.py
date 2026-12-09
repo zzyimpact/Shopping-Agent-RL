@@ -591,3 +591,42 @@ def normalize_action(
         harness_intervention="none",
         reason="unparseable_malformed",
     )
+
+
+def classify_raw_action_uniform(
+    *,
+    raw_response: str,
+    raw_extracted_action: str | None,
+    available_actions: Mapping[str, Any] | None,
+) -> str:
+    """Pure read-only, cross-version raw action classifier for V1 and V2 parity.
+
+    Uses ONLY the raw model response, extracted action, and pre-step policy-visible
+    `available_actions` (zero GT, zero server execution outcome, zero side effects).
+    """
+    norm = normalize_action(
+        raw_response=raw_response,
+        raw_extracted_action=raw_extracted_action,
+        available_actions=available_actions,
+        enable_normalization=True,
+    )
+    if norm.valid_against_page:
+        if norm.harness_intervention == "none":
+            return "valid_exact"
+        if norm.harness_intervention == "normalized_v2_bracket_parse":
+            return "valid_env_parser_bug_bracket"
+        return "model_format_repairable"
+    if norm.ambiguous:
+        return "model_ambiguous_output"
+    if norm.reason in {
+        "empty_action",
+        "unparseable_malformed",
+        "empty_search_query",
+        "empty_click_arg",
+        "malformed_action",
+        "multiline_search_refused",
+    }:
+        return "model_format_unparseable"
+    if norm.reason == "embedded_bracket_blocked_without_m1":
+        return "valid_env_parser_bug_bracket"
+    return "model_invalid_action"

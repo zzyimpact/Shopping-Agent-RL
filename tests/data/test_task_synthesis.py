@@ -249,3 +249,43 @@ def test_boundary_aware_cue_matching_and_gt_free_blind_review():
     assert _token_matches_text("110", "110码秋装") is True
     assert _token_matches_text("25", "2025苏迪曼杯纪念款") is False
     assert _token_matches_text("100", "价格区间1000元") is False
+
+
+def test_compare_blind_judgment_to_gt_rejects_substring_conflation_and_extra_wrong_options():
+    from data.task_synthesis import compare_blind_judgment_to_gt
+
+    src = {
+        "asin": "888000111222",
+        "customization_options": {
+            "尺码": [{"value": "L"}, {"value": "XL"}],
+            "颜色分类": [{"value": "蓝色"}, {"value": "深蓝色"}],
+        },
+        "instructions": [{"instruction": "买深蓝色XL", "instruction_options": ["深蓝色", "XL"]}],
+    }
+
+    # 1. Substring conflation ('L' vs 'XL', '蓝色' vs '深蓝色') MUST fail!
+    bad_sub = compare_blind_judgment_to_gt(
+        src,
+        {"verdict": "unique_match", "candidate_options": {"尺码": ["L"], "颜色分类": ["蓝色"]}, "single_val_conflict_detected": False},
+    )
+    assert bad_sub["passed"] is False
+    assert bad_sub["all_gt_matched"] is False
+    assert len(bad_sub["extra_wrong_options"]) == 2
+
+    # 2. Selecting GT PLUS an extra wrong option in the same group MUST fail even if verdict says unique_match!
+    extra_opt = compare_blind_judgment_to_gt(
+        src,
+        {"verdict": "unique_match", "candidate_options": {"尺码": ["XL", "L"], "颜色分类": ["深蓝色"]}, "single_val_conflict_detected": False},
+    )
+    assert extra_opt["passed"] is False
+    assert extra_opt["all_gt_matched"] is False
+    assert extra_opt["extra_wrong_options"] == [{"group": "尺码", "selected": "L"}]
+
+    # 3. Exact normalized match in right groups passes cleanly
+    exact_ok = compare_blind_judgment_to_gt(
+        src,
+        {"verdict": "unique_match", "candidate_options": {"尺码": ["xl"], "颜色分类": ["深蓝色"]}, "single_val_conflict_detected": False},
+    )
+    assert exact_ok["passed"] is True
+    assert exact_ok["extra_wrong_options"] == []
+    assert exact_ok["indeterminate_matches"] == []

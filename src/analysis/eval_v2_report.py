@@ -35,7 +35,7 @@ from analysis.error_taxonomy import CATEGORIES, CATEGORY_LABELS_ZH, classify_epi
 from rewards.shopsim_reward import METRIC_KEYS
 
 
-EVAL_REPORT_SCHEMA_VERSION = "phase2-eval-v2-report-v1.2"
+EVAL_REPORT_SCHEMA_VERSION = "phase2-eval-v2-report-v1.3"
 _PRODUCT_CLICK_RE = re.compile(r"^click\[(\d{8,16})\]$", re.IGNORECASE)
 _SUBPAGE_ACTIONS = {"click[description]", "click[features]", "click[reviews]", "click[attributes]"}
 _BACKTRACK_ACTIONS = {"click[< prev]", "click[back to search]"}
@@ -403,17 +403,27 @@ def _episode_process_signals(
     obs_modified_turns = 0
     local_interception_turns = 0
     raw_class_counts: Counter[str] = Counter()
+    uniform_raw_class_counts: Counter[str] = Counter()
     inv_category_counts: Counter[str] = Counter()
     classified_turns = 0
     raw_model_error_turns = 0
+    uniform_classified_turns = 0
+    uniform_raw_model_error_turns = 0
+    server_rejected_valid_action_turns = 0
 
     # Recovery dynamics after M4 recovery feedback (local invalid/loop or verified-safe server recovery)
     m4_recovery_opportunities = 0
+    m4_recovery_next_raw_valid = 0
     m4_recovery_next_valid = 0
     m4_recovery_next_env_progress = 0
+    m4_recovery_next_obs_changed = 0
+    m4_recovery_next_repeat_raw_error = 0
+    m4_recovery_next_reintercepted = 0
     m4_recovery_next_repeat_error = 0
     m5_remind_opportunities = 0
     m5_remind_next_env_progress = 0
+
+    from harness.normalizer import classify_raw_action_uniform
 
     for idx, tr in enumerate(turns):
         raw_a = tr.get("raw_extracted_action")
@@ -434,6 +444,24 @@ def _episode_process_signals(
             if rc in MODEL_RAW_ERROR_CLASSES:
                 raw_model_error_turns += 1
 
+        # Cross-version uniform read-only classifier (identical semantics across V1 and V2)
+        raw_resp = tr.get("raw_model_response")
+        avail_tr = tr.get("available_actions")
+        if isinstance(raw_resp, str) and isinstance(avail_tr, Mapping) and rc != "context_limit_truncated":
+            u_cls = classify_raw_action_uniform(
+                raw_response=raw_resp,
+                raw_extracted_action=str(raw_a) if raw_a is not None else None,
+                available_actions=avail_tr,
+            )
+            uniform_classified_turns += 1
+            uniform_raw_class_counts[u_cls] += 1
+            if u_cls in MODEL_RAW_ERROR_CLASSES:
+                uniform_raw_model_error_turns += 1
+            if tr.get("sent_to_env") is True and tr.get("action_valid") is False and u_cls in EXECUTABLE_VALID_RAW_CLASSES:
+                server_rejected_valid_action_turns += 1
+        elif tr.get("execution_outcome") == "server_rejected_valid_action":
+            server_rejected_valid_action_turns += 1
+
         ic = tr.get("intervention_category")
         if isinstance(ic, str) and ic and ic != "none":
             inv_category_counts[ic] += 1
@@ -445,10 +473,20 @@ def _episode_process_signals(
                 nxt = turns[idx + 1]
                 nxt_rc = nxt.get("raw_action_class")
                 nxt_ic = nxt.get("intervention_category")
+                if nxt_rc in EXECUTABLE_VALID_RAW_CLASSES and nxt_ic != "m1_format_normalization":
+                    m4_recovery_next_raw_valid += 1
                 if nxt_rc in EXECUTABLE_VALID_RAW_CLASSES or nxt_ic in {"m1_parser_compat", "m1_format_normalization"}:
                     m4_recovery_next_valid += 1
                 if nxt.get("sent_to_env") is True and nxt.get("action_valid") is True:
                     m4_recovery_next_env_progress += 1
+                    nxt_pre = nxt.get("policy_observation_raw")
+                    nxt_post = nxt.get("post_step_observation_raw")
+                    if isinstance(nxt_pre, str) and isinstance(nxt_post, str) and nxt_post != nxt_pre:
+                        m4_recovery_next_obs_changed += 1
+                if nxt_rc in MODEL_RAW_ERROR_CLASSES:
+                    m4_recovery_next_repeat_raw_error += 1
+                if nxt_ic in M4_BLOCKING_OR_ABORT_CATEGORIES:
+                    m4_recovery_next_reintercepted += 1
                 if (nxt_rc in MODEL_RAW_ERROR_CLASSES) or (nxt_ic in M4_BLOCKING_OR_ABORT_CATEGORIES):
                     m4_recovery_next_repeat_error += 1
         elif ic == "m5_soft_buy_reminder" and tr.get("terminated_by") is None:
@@ -478,12 +516,21 @@ def _episode_process_signals(
         "recovered_after_intervention": (total_interventions > 0 and r_succ),
         "classified_turns": classified_turns,
         "raw_class_counts": dict(raw_class_counts),
+        "uniform_classified_turns": uniform_classified_turns,
+        "uniform_raw_class_counts": dict(uniform_raw_class_counts),
+        "uniform_raw_model_error_turns": uniform_raw_model_error_turns,
+        "had_uniform_raw_model_error": uniform_raw_model_error_turns > 0,
+        "server_rejected_valid_action_turns": server_rejected_valid_action_turns,
         "inv_category_counts": dict(inv_category_counts),
         "raw_model_error_turns": raw_model_error_turns,
         "had_raw_model_error": raw_model_error_turns > 0,
         "m4_recovery_opportunities": m4_recovery_opportunities,
+        "m4_recovery_next_raw_valid": m4_recovery_next_raw_valid,
         "m4_recovery_next_valid": m4_recovery_next_valid,
         "m4_recovery_next_env_progress": m4_recovery_next_env_progress,
+        "m4_recovery_next_obs_changed": m4_recovery_next_obs_changed,
+        "m4_recovery_next_repeat_raw_error": m4_recovery_next_repeat_raw_error,
+        "m4_recovery_next_reintercepted": m4_recovery_next_reintercepted,
         "m4_recovery_next_repeat_error": m4_recovery_next_repeat_error,
         "had_m4_recovery_and_succeeded": (m4_recovery_opportunities > 0 and r_succ),
         "m5_remind_opportunities": m5_remind_opportunities,
@@ -589,20 +636,31 @@ def summarize_single_run(
     )
     total_inv_cat: Counter[str] = Counter()
     total_raw_cls: Counter[str] = Counter()
+    total_uniform_raw_cls: Counter[str] = Counter()
     for s in signals:
         for k, v in s["inv_category_counts"].items():
             total_inv_cat[k] += int(v)
         for k, v in s["raw_class_counts"].items():
             total_raw_cls[k] += int(v)
+        for k, v in s["uniform_raw_class_counts"].items():
+            total_uniform_raw_cls[k] += int(v)
 
     total_classified_turns = sum(s["classified_turns"] for s in signals)
     has_raw_classification = total_classified_turns > 0
     total_raw_err_turns = sum(s["raw_model_error_turns"] for s in signals)
     eps_with_raw_err = sum(1 for s in signals if s["had_raw_model_error"])
+    total_uniform_classified_turns = sum(s["uniform_classified_turns"] for s in signals)
+    total_uniform_raw_err_turns = sum(s["uniform_raw_model_error_turns"] for s in signals)
+    eps_with_uniform_raw_err = sum(1 for s in signals if s["had_uniform_raw_model_error"])
+    total_srv_rejected_valid_turns = sum(s["server_rejected_valid_action_turns"] for s in signals)
 
     m4_rec_opp = sum(s["m4_recovery_opportunities"] for s in signals)
+    m4_rec_raw_valid = sum(s["m4_recovery_next_raw_valid"] for s in signals)
     m4_rec_valid = sum(s["m4_recovery_next_valid"] for s in signals)
     m4_rec_prog = sum(s["m4_recovery_next_env_progress"] for s in signals)
+    m4_rec_obs_changed = sum(s["m4_recovery_next_obs_changed"] for s in signals)
+    m4_rec_rep_raw = sum(s["m4_recovery_next_repeat_raw_error"] for s in signals)
+    m4_rec_reint = sum(s["m4_recovery_next_reintercepted"] for s in signals)
     m4_rec_rep = sum(s["m4_recovery_next_repeat_error"] for s in signals)
     m4_rec_ep_succ = sum(1 for s in signals if s["had_m4_recovery_and_succeeded"])
     m5_rem_opp = sum(s["m5_remind_opportunities"] for s in signals)
@@ -610,7 +668,7 @@ def summarize_single_run(
 
     mean_gen = round(sum(gen_counts) / n, 3) if n else None
     mean_env = round(sum(env_steps_list) / n, 3) if n else None
-    mean_extra_turns = round(mean_gen - mean_env, 3) if (mean_gen is not None and mean_env is not None) else None
+    mean_non_env_gen_turns = round(mean_gen - mean_env, 3) if (mean_gen is not None and mean_env is not None) else None
 
     if has_raw_classification:
         model_raw_behavior: dict[str, Any] = {
@@ -619,23 +677,45 @@ def summarize_single_run(
             "raw_model_error_turn_rate": _ratio(total_raw_err_turns, total_classified_turns, unit="turns"),
             "episodes_with_raw_model_error_rate": _ratio(eps_with_raw_err, n, unit="episodes"),
             "by_raw_action_class": dict(sorted(total_raw_cls.items())),
+            "uniform_classifier_status": "ok" if total_uniform_classified_turns > 0 else "not_computable",
+            "uniform_raw_model_error_turn_rate": (
+                _ratio(total_uniform_raw_err_turns, total_uniform_classified_turns, unit="turns")
+                if total_uniform_classified_turns > 0
+                else _ratio(0, 0, status="not_computable", reason="missing_raw_response_or_available_actions")
+            ),
+            "uniform_episodes_with_raw_model_error_rate": (
+                _ratio(eps_with_uniform_raw_err, n, unit="episodes")
+                if total_uniform_classified_turns > 0
+                else _ratio(0, 0, status="not_computable", reason="missing_raw_response_or_available_actions")
+            ),
+            "by_uniform_raw_action_class": dict(sorted(total_uniform_raw_cls.items())),
             "env_parser_bug_bracket_turns": total_raw_cls.get("valid_env_parser_bug_bracket", 0),
             "redundant_reclick_turns": total_raw_cls.get("valid_but_redundant_reclick", 0),
             "loop_repeat_turns": total_raw_cls.get("valid_but_loop_repeat", 0),
             "valid_buy_with_unselected_turns": total_raw_cls.get("valid_buy_with_unselected_groups", 0),
+            "server_rejected_valid_action_turns": total_srv_rejected_valid_turns,
             "classification_note": (
-                "Excludes upstream V1 bracket-parser defects (`valid_env_parser_bug_bracket`) and "
-                "valid purchases reminded by M5 (`valid_buy_with_unselected_groups`) from raw model errors."
+                "Excludes upstream V1 bracket-parser defects (`valid_env_parser_bug_bracket`), "
+                "valid purchases reminded by M5 (`valid_buy_with_unselected_groups`), and valid actions "
+                "rejected by server (`server_rejected_valid_action_turns`) from raw model errors. "
+                "`uniform_*` applies the exact same stateless read-only classifier across V1 and V2."
             ),
         }
         model_recovery_dynamics: dict[str, Any] = {
             "status": "ok",
             "m4_recovery_opportunities": m4_rec_opp,
+            "m4_next_turn_raw_valid_rate": _ratio(m4_rec_raw_valid, m4_rec_opp, unit="recovery_turns"),
+            "m4_next_turn_executable_after_m1_rate": _ratio(m4_rec_valid, m4_rec_opp, unit="recovery_turns"),
             "m4_next_turn_valid_action_rate": _ratio(m4_rec_valid, m4_rec_opp, unit="recovery_turns"),
+            "m4_next_turn_env_accepted_rate": _ratio(m4_rec_prog, m4_rec_opp, unit="recovery_turns"),
             "m4_next_turn_env_progress_rate": _ratio(m4_rec_prog, m4_rec_opp, unit="recovery_turns"),
+            "m4_next_turn_obs_changed_rate": _ratio(m4_rec_obs_changed, m4_rec_opp, unit="recovery_turns"),
+            "m4_next_turn_repeat_raw_error_rate": _ratio(m4_rec_rep_raw, m4_rec_opp, unit="recovery_turns"),
+            "m4_next_turn_reintercepted_rate": _ratio(m4_rec_reint, m4_rec_opp, unit="recovery_turns"),
             "m4_next_turn_repeat_error_rate": _ratio(m4_rec_rep, m4_rec_opp, unit="recovery_turns"),
             "m4_episodes_with_recovery_eventually_succeeded": m4_rec_ep_succ,
             "m5_buy_remind_opportunities": m5_rem_opp,
+            "m5_next_turn_env_accepted_rate": _ratio(m5_rem_prog, m5_rem_opp, unit="remind_turns"),
             "m5_next_turn_env_progress_rate": _ratio(m5_rem_prog, m5_rem_opp, unit="remind_turns"),
             "budget_exhaustion_abort_rate": _ratio(
                 status_counts.get("invalid_action_exhausted", 0) + status_counts.get("loop_aborted", 0),
@@ -644,8 +724,11 @@ def summarize_single_run(
             ),
             "server_unsafe_abort_rate": _ratio(status_counts.get("server_state_uncertain", 0), n, unit="episodes"),
             "causality_note": (
-                "Next-turn valid/progress rates measure immediate recovery execution; "
-                "eventual episode success after recovery is descriptive only, not causal proof."
+                "`m4_next_turn_raw_valid_rate` excludes M1 format repairs (`m4_next_turn_executable_after_m1_rate` / "
+                "legacy `m4_next_turn_valid_action_rate` includes them); `m4_next_turn_env_accepted_rate` (legacy "
+                "`m4_next_turn_env_progress_rate`) measures server acceptance (`action_valid=True`), while "
+                "`m4_next_turn_obs_changed_rate` checks actual raw observation change; `m4_next_turn_repeat_raw_error_rate` "
+                "separates raw model errors from valid actions re-intercepted by loop guard (`m4_next_turn_reintercepted_rate`)."
             ),
         }
     else:
@@ -683,10 +766,14 @@ def summarize_single_run(
             "system_server_unsafe_abort_rate": _ratio(status_counts.get("server_state_uncertain", 0), n, unit="episodes"),
             "mean_generation_turns": mean_gen,
             "mean_env_steps": mean_env,
-            "mean_extra_recovery_turns": mean_extra_turns,
+            "mean_non_env_generation_turns": mean_non_env_gen_turns,
+            "mean_extra_recovery_turns": mean_non_env_gen_turns,
             "metric_note": (
                 "`system_invalid_termination_rate` (and legacy `invalid_action_rate`) measures episode-level "
-                "termination due to invalid actions, NOT the model's raw invalid-action generation rate."
+                "termination due to invalid actions, NOT the model's raw invalid-action generation rate. "
+                "`mean_non_env_generation_turns` (legacy alias `mean_extra_recovery_turns`) is the observed "
+                "difference `mean_generation_turns - mean_env_steps` (local/intercepted turns), NOT a "
+                "counterfactual causal extra-cost estimate relative to V1."
             ),
         },
     }
@@ -945,19 +1032,19 @@ def render_markdown_report(report: Mapping[str, Any]) -> str:
             "",
             f"- **A. 模型原始行为**："
             + (
-                f"逐轮原始错误率=`{fmt_ratio_cell(mrb['raw_model_error_turn_rate'])}`，含原始错误局占比=`{fmt_ratio_cell(mrb['episodes_with_raw_model_error_rate'])}`"
-                f"（不含环境括号解析缺陷 `{mrb.get('env_parser_bug_bracket_turns', 0)}` 轮、合法购买提醒 `{mrb.get('valid_buy_with_unselected_turns', 0)}` 轮；同值连点 `{mrb.get('redundant_reclick_turns', 0)}` 轮）"
+                f"逐轮原始错误率=`{fmt_ratio_cell(mrb['raw_model_error_turn_rate'])}`，统一口径原始错误率=`{fmt_ratio_cell(mrb['uniform_raw_model_error_turn_rate'])}`，含原始错误局占比=`{fmt_ratio_cell(mrb['episodes_with_raw_model_error_rate'])}`"
+                f"（不含环境括号解析缺陷 `{mrb.get('env_parser_bug_bracket_turns', 0)}` 轮、合法购买提醒 `{mrb.get('valid_buy_with_unselected_turns', 0)}` 轮、合法动作被服务端拒绝 `{mrb.get('server_rejected_valid_action_turns', 0)}` 轮；同值连点 `{mrb.get('redundant_reclick_turns', 0)}` 轮）"
                 if mrb.get("status") == "ok"
                 else f"N/A (`{mrb.get('reason', 'not_computable')}` — 缺失原生字段，不视为零错误)"
             ),
             f"- **B. Harness 干预**：总计 `{run['harness_audit']['total_interventions']}` 次（本地拦截 `{run['harness_audit']['total_local_interventions']}`，规范化放行 `{run['harness_audit']['total_normalized_actions']}`，按类：`{json.dumps(run['harness_audit'].get('by_intervention_category', {}), ensure_ascii=False)}`，按细类：`{json.dumps(run['harness_audit']['by_intervention_type'], ensure_ascii=False)}`）",
             f"- **C. 模型恢复能力**："
             + (
-                f"M4 恢复机会=`{mrd['m4_recovery_opportunities']}`，下一轮合法动作率=`{fmt_ratio_cell(mrd['m4_next_turn_valid_action_rate'])}`，下一轮环境有效推进率=`{fmt_ratio_cell(mrd['m4_next_turn_env_progress_rate'])}`，下一轮复错率=`{fmt_ratio_cell(mrd['m4_next_turn_repeat_error_rate'])}`，预算熔断率=`{fmt_ratio_cell(mrd['budget_exhaustion_abort_rate'])}`，服务端不确定中止率=`{fmt_ratio_cell(mrd['server_unsafe_abort_rate'])}`"
+                f"M4 恢复机会=`{mrd['m4_recovery_opportunities']}`，下一轮原始合法率=`{fmt_ratio_cell(mrd['m4_next_turn_raw_valid_rate'])}`，含M1可执行率=`{fmt_ratio_cell(mrd['m4_next_turn_executable_after_m1_rate'])}`，下一轮环境接受率=`{fmt_ratio_cell(mrd['m4_next_turn_env_accepted_rate'])}`，下一轮观测变化率=`{fmt_ratio_cell(mrd['m4_next_turn_obs_changed_rate'])}`，下一轮原始复错率=`{fmt_ratio_cell(mrd['m4_next_turn_repeat_raw_error_rate'])}`，下一轮再被拦截率=`{fmt_ratio_cell(mrd['m4_next_turn_reintercepted_rate'])}`，预算熔断率=`{fmt_ratio_cell(mrd['budget_exhaustion_abort_rate'])}`，服务端不确定中止率=`{fmt_ratio_cell(mrd['server_unsafe_abort_rate'])}`"
                 if mrd.get("status") == "ok"
                 else f"N/A (`{mrd.get('reason', 'not_computable')}`)"
             ),
-            f"- **D. 系统终局与成本**：系统无效终止率=`{fmt_ratio_cell(soc['system_invalid_termination_rate'])}`（区别于模型原始错误率），平均生成轮数=`{soc.get('mean_generation_turns')}`，平均环境步数=`{soc.get('mean_env_steps')}`，平均额外恢复生成成本=`{soc.get('mean_extra_recovery_turns')}` 轮/题",
+            f"- **D. 系统终局与成本**：系统无效终止率=`{fmt_ratio_cell(soc['system_invalid_termination_rate'])}`（区别于模型原始错误率），平均生成轮数=`{soc.get('mean_generation_turns')}`，平均环境步数=`{soc.get('mean_env_steps')}`，生成数减环境步数差值=`{soc.get('mean_non_env_generation_turns')}` 轮/题（非反事实因果额外成本）",
             f"- 因果边界说明：{run['harness_audit']['causality_note']}",
             "",
         ]

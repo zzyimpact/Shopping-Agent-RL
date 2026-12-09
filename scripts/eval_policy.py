@@ -326,6 +326,11 @@ def main(argv=None) -> int:
         "env_single_threaded": health.get("single_threaded"),
         "env_catalog_sha256": health.get("catalog_sha256"),
         "env_custom_manifest_sha256": health.get("custom_manifest_sha256"),
+        "env_dev_overlay_count": health.get("dev_overlay_count"),
+        "env_dev_overlay_file_sha256": health.get("dev_overlay_file_sha256"),
+        "env_dev_overlay_task_ids_sha256": health.get("dev_overlay_task_ids_sha256"),
+        "env_dev_overlay_visible_content_sha256": health.get("dev_overlay_visible_content_sha256"),
+        "env_dev_overlay_gt_fingerprints_sha256": health.get("dev_overlay_gt_fingerprints_sha256"),
         "env_source_fingerprint": health.get("source_fingerprint"),
     }
     summary = evaluate_policy(policy=policy, scenario=config["scenario"], task_ids=task_ids,

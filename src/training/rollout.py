@@ -250,6 +250,7 @@ class AgentRollout:
                         "raw_model_response": response,
                         "raw_extracted_action": None,
                         "raw_action_class": "context_limit_truncated",
+                        "execution_outcome": "context_limit_truncated",
                         "harness_intervention": "none",
                         "intervention_category": "none",
                         "executed_action": None,
@@ -290,6 +291,7 @@ class AgentRollout:
                             "raw_model_response": response,
                             "raw_extracted_action": decision.raw_extracted_action,
                             "raw_action_class": decision.raw_action_class,
+                            "execution_outcome": "local_intercepted",
                             "harness_intervention": decision.harness_intervention,
                             "intervention_category": decision.intervention_category,
                             "intervention_reason": decision.intervention_reason,
@@ -321,6 +323,7 @@ class AgentRollout:
                         "raw_model_response": response,
                         "raw_extracted_action": decision.raw_extracted_action,
                         "raw_action_class": decision.raw_action_class,
+                        "execution_outcome": "terminated_pre_step",
                         "harness_intervention": decision.harness_intervention,
                         "intervention_category": decision.intervention_category,
                         "intervention_reason": decision.intervention_reason,
@@ -362,6 +365,11 @@ class AgentRollout:
                             episode.local_intervention_count += 1
                             episode.messages = append_turn(episode.messages, response, srv_dec.feedback_observation)
                             assert_no_evaluator_leakage(episode.messages)
+                            err_raw_cls = (
+                                decision.raw_action_class
+                                if decision.raw_action_class not in {"", "unknown"}
+                                else ("model_format_unparseable" if exc.error_code == "malformed_action" else "model_invalid_action")
+                            )
                             episode.turn_traces.append({
                                 "turn": turn_index,
                                 "env_step": None,
@@ -371,7 +379,12 @@ class AgentRollout:
                                 "available_actions": current_avail,
                                 "raw_model_response": response,
                                 "raw_extracted_action": decision.raw_extracted_action,
-                                "raw_action_class": "model_format_unparseable" if exc.error_code == "malformed_action" else "model_invalid_action",
+                                "raw_action_class": err_raw_cls,
+                                "execution_outcome": (
+                                    "server_rejected_422_malformed"
+                                    if exc.status_code == 422 and exc.error_code == "malformed_action"
+                                    else "server_rejected_4xx_error"
+                                ),
                                 "harness_intervention": srv_dec.intervention_tag,
                                 "intervention_category": srv_dec.intervention_category,
                                 "intervention_reason": srv_dec.reason or str(exc),
@@ -401,6 +414,11 @@ class AgentRollout:
                         episode.invalid_action_count += 1
                     elif term_status == "malformed_action":
                         episode.malformed_action_count += 1
+                    err_raw_cls = (
+                        decision.raw_action_class
+                        if decision.raw_action_class not in {"", "unknown"}
+                        else ("model_format_unparseable" if exc.error_code == "malformed_action" else "model_invalid_action")
+                    )
                     episode.turn_traces.append({
                         "turn": turn_index,
                         "env_step": None,
@@ -410,7 +428,12 @@ class AgentRollout:
                         "available_actions": current_avail,
                         "raw_model_response": response,
                         "raw_extracted_action": decision.raw_extracted_action,
-                        "raw_action_class": "model_format_unparseable" if exc.error_code == "malformed_action" else "model_invalid_action",
+                        "raw_action_class": err_raw_cls,
+                        "execution_outcome": (
+                            "server_rejected_422_malformed"
+                            if exc.status_code == 422 and exc.error_code == "malformed_action"
+                            else "server_rejected_4xx_error"
+                        ),
                         "harness_intervention": term_inv_tag,
                         "intervention_category": term_inv_cat,
                         "intervention_reason": term_reason,
@@ -443,18 +466,40 @@ class AgentRollout:
                 turn_intervention = decision.harness_intervention
                 turn_inv_cat = decision.intervention_category
                 turn_reason = decision.intervention_reason
+                turn_exec_outcome = "env_accepted"
                 if action_valid is False:
-                    turn_raw_class = "model_invalid_action"
+                    # Preserve pre-step raw action classification! Never blame the model
+                    # for a server-side rejection of a valid visible action.
+                    if turn_raw_class in {"", "unknown"}:
+                        turn_raw_class = "model_invalid_action"
+                    turn_exec_outcome = (
+                        "server_rejected_valid_action"
+                        if turn_raw_class in {
+                            "valid_exact",
+                            "valid_env_parser_bug_bracket",
+                            "valid_buy_with_unselected_groups",
+                            "valid_but_redundant_reclick",
+                            "valid_but_loop_repeat",
+                        }
+                        else "server_rejected_invalid_action"
+                    )
                     env_invalid_handler = getattr(harness, "on_env_invalid_step", None)
                     if callable(env_invalid_handler):
-                        srv_dec = env_invalid_handler(
-                            executed_action=executed_action,
-                            pre_observation=current_obs_raw,
-                            pre_available_actions=current_avail,
-                            post_observation=post_obs_raw,
-                            post_available_actions=post_avail,
-                            step_done=step_done,
-                        )
+                        handler_params = inspect.signature(env_invalid_handler).parameters
+                        inv_kwargs: dict[str, Any] = {
+                            "executed_action": executed_action,
+                            "pre_observation": current_obs_raw,
+                            "pre_available_actions": current_avail,
+                            "post_observation": post_obs_raw,
+                            "post_available_actions": post_avail,
+                            "step_done": step_done,
+                        }
+                        if "server_state_unchanged" in handler_params:
+                            srv_unchanged = payload.get("server_state_unchanged")
+                            inv_kwargs["server_state_unchanged"] = (
+                                bool(srv_unchanged) if isinstance(srv_unchanged, bool) else None
+                            )
+                        srv_dec = env_invalid_handler(**inv_kwargs)
                         if srv_dec.intervention_tag != "none":
                             episode.intervention_counts[srv_dec.intervention_tag] = (
                                 episode.intervention_counts.get(srv_dec.intervention_tag, 0) + 1
@@ -494,6 +539,7 @@ class AgentRollout:
                     "raw_model_response": response,
                     "raw_extracted_action": decision.raw_extracted_action,
                     "raw_action_class": turn_raw_class,
+                    "execution_outcome": turn_exec_outcome,
                     "harness_intervention": turn_intervention,
                     "intervention_category": turn_inv_cat,
                     "intervention_reason": turn_reason,

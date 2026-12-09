@@ -1,0 +1,23 @@
+# Phase II WP6 local Apple Silicon (MLX-LM) evaluation config.
+# Mirrors Phase I formal generation contract (`temperature=0.7, top_p=0.8, top_k=20, min_p=0.0,
+# max_new_tokens=512, max_context_tokens=32768, enable_thinking=false, max_action_steps=30, seed=1`)
+# while explicitly marking local MLX runs as diagnostic_only (never merged into Phase I formal TEST).
+scenario: single_persona
+seed: 1
+base_seed: 1
+max_action_steps: 30
+reward_alpha: 1.0
+use_model_defaults: false
+sampling_seed_strategy: per_episode_manifest_index_v1
+diagnostic_only: true
+merge_into_formal_results: false
+generation:
+  chat_template_kwargs:
+    enable_thinking: false
+  max_new_tokens: 512
+  max_context_tokens: 32768
+  do_sample: true
+  temperature: 0.7
+  top_p: 0.8
+  top_k: 20
+  min_p: 0.0

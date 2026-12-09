@@ -57,6 +57,10 @@ def parse_config(argv=None):
                         help="allow non-TEST Dev/Smoke manifests (forbidden with --formal-evaluation/--fixed-128)")
     parser.add_argument("--allow-unseeded-dev-env", action="store_true", default=None,
                         help="opt-out of strict --train-seed RNG matching on Dev endpoints (debug only)")
+    parser.add_argument("--backend", choices=("torch", "mlx"), default=None,
+                        help="inference backend (default omitted = torch CUDA; mlx = Apple Silicon Metal GPU for Phase II local Dev)")
+    parser.add_argument("--disable-prefix-cache", action="store_true", default=None,
+                        help="disable MLX incremental prefix KV-cache reuse across turns")
     reward = parser.add_mutually_exclusive_group()
     reward.add_argument("--reward", choices=("strict", "loose"))
     reward.add_argument("--alpha", type=float)
@@ -161,6 +165,8 @@ def validate_inputs(config):
         raise ValueError("--allow-dev-manifest cannot be used with formal_evaluation or --fixed-128")
     if config.get("harness") and config["harness"] != "v1" and (config.get("formal_evaluation") or config.get("fixed_128")):
         raise ValueError("Harness V2 cannot be used with frozen Phase I formal_evaluation or --fixed-128")
+    if config.get("backend") == "mlx" and (config.get("formal_evaluation") or config.get("fixed_128")):
+        raise ValueError("MLX local backend cannot be used with frozen Phase I formal_evaluation or --fixed-128")
     tasks = load_task_ids(
         config["task_manifest"],
         scenario=config["scenario"],
@@ -298,16 +304,33 @@ def main(argv=None) -> int:
         expected_train_rng=expected_train_rng,
     )
     print(json.dumps({"event": "environment_health", "health": health}), flush=True)
-    import torch
-    from transformers import set_seed
-    if not torch.cuda.is_available() or torch.cuda.device_count() != 1:
-        raise ValueError("formal evaluator requires one visible CUDA GPU; no CPU fallback")
-    root = prepare_eval_run(config, inputs, resume=resume)
-    set_seed(config["seed"])
-    print(json.dumps({"event": "model_loading", "path": config["model_path"], "run": str(root)}), flush=True)
-    policy = QwenPolicy(config["model_path"], tokenizer_path=config["tokenizer_path"] or config["model_path"],
-                       adapter_path=config["adapter_path"], generation=GenerationConfig(**config["generation"]),
-                       device_map={"": 0})
+    backend = config.get("backend", "torch")
+    if backend == "mlx":
+        import mlx.core as mx
+        from training.mlx_policy import MLXQwenPolicy
+        if mx.default_device().type != mx.DeviceType.gpu:
+            raise ValueError(f"MLX evaluator requires Apple Metal GPU; got {mx.default_device()}")
+        root = prepare_eval_run(config, inputs, resume=resume)
+        mx.random.seed(config["seed"])
+        print(json.dumps({"event": "model_loading", "backend": "mlx", "path": config["model_path"], "run": str(root)}), flush=True)
+        policy = MLXQwenPolicy(
+            config["model_path"],
+            generation=GenerationConfig(**config["generation"]),
+            enable_prefix_cache=not bool(config.get("disable_prefix_cache")),
+        )
+        backend_meta = policy.runtime_metadata
+    else:
+        import torch
+        from transformers import set_seed
+        if not torch.cuda.is_available() or torch.cuda.device_count() != 1:
+            raise ValueError("formal evaluator requires one visible CUDA GPU; no CPU fallback")
+        root = prepare_eval_run(config, inputs, resume=resume)
+        set_seed(config["seed"])
+        print(json.dumps({"event": "model_loading", "backend": "torch", "path": config["model_path"], "run": str(root)}), flush=True)
+        policy = QwenPolicy(config["model_path"], tokenizer_path=config["tokenizer_path"] or config["model_path"],
+                           adapter_path=config["adapter_path"], generation=GenerationConfig(**config["generation"]),
+                           device_map={"": 0})
+        backend_meta = {"backend": "torch-cuda"}
     if config.get("few_shot_k"):
         demos = few_shot_demonstrations(config, task_ids)
         if [d["task_id"] for d in demos] != inputs["few_shot_task_ids"]:
@@ -318,6 +341,10 @@ def main(argv=None) -> int:
         "task_manifest_sha256": inputs["task_manifest_sha256"],
         "model_path": str(config["model_path"]),
         "adapter_path": str(config["adapter_path"]) if config.get("adapter_path") else None,
+        "inference_backend": backend_meta,
+        "generation_config": config["generation"],
+        "diagnostic_only": True if backend == "mlx" else bool(config.get("diagnostic_only", False)),
+        "merge_into_formal_results": False if backend == "mlx" else bool(config.get("merge_into_formal_results", True)),
         "env_protocol_version": health.get("protocol_version", "v1"),
         "env_action_parser_version": health.get("action_parser_version", "upstream-greedy-v1"),
         "env_rng_mode": health.get("rng_mode", "unknown"),

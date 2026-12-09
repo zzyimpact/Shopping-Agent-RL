@@ -26,8 +26,23 @@ def episode_seed(base_seed: int, manifest_index: int) -> int:
 
 def seed_episode(seed: int) -> None:
     # Evaluator only: never reseed QwenPolicy.generate or GRPO group sampling.
-    from transformers import set_seed
-    set_seed(seed)  # Python, NumPy, torch CPU and all CUDA devices, once per episode.
+    import random
+    random.seed(seed)
+    try:
+        import numpy as np
+        np.random.seed(seed)
+    except ImportError:
+        pass
+    try:
+        from transformers import set_seed
+        set_seed(seed)  # Python, NumPy, torch CPU and all CUDA devices, once per episode.
+    except ImportError:
+        pass
+    try:
+        import mlx.core as mx
+        mx.random.seed(seed)
+    except ImportError:
+        pass
 
 
 def load_task_ids(path: str | Path, *, scenario: str | None = None,
@@ -108,7 +123,12 @@ def prompt_profile(policy: Any, messages: list[dict[str, str]]) -> dict[str, int
     kwargs = dict(policy.generation.chat_template_kwargs)
     text = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True, **kwargs)
     encoded = tokenizer(text, add_special_tokens=False, return_offsets_mapping=True)
-    actual = tokenizer.apply_chat_template(messages, tokenize=True, add_generation_prompt=True, **kwargs)
+    raw_actual = tokenizer.apply_chat_template(messages, tokenize=True, add_generation_prompt=True, **kwargs)
+    actual = (
+        list(raw_actual.input_ids)
+        if hasattr(raw_actual, "input_ids")
+        else list(raw_actual["input_ids"]) if isinstance(raw_actual, Mapping) else list(raw_actual)
+    )
     if encoded["input_ids"] != actual:
         raise ValueError("profiling template IDs disagree with generation input")
     # Role headers are externally inserted. Content + im_end inside historical

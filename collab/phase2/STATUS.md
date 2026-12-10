@@ -1,19 +1,42 @@
-# Phase II 统一工程状态与跨会话接管总入口（Harness V2.2 Frozen · Mainline Consolidated）
+# Phase II 统一工程状态与跨会话接管总入口（Harness V2.2 Full Dev Baseline Frozen）
 
-> **权威接管说明**：Phase II 多分支并行阶段已正式结束，全部已认可的 Phase II 成果与 **Harness V2.2** 已合入唯一活跃主线 **`main`**，本机默认工作目录已统一为 **`/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL`**。下一位无上下文 Agent 请直接以本文件作为唯一权威接管入口。
+> **权威接管说明**：Phase II 唯一活跃主线为 **`main`**，本机默认工作目录为 **`/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL`**。**Harness V2.2 全量 `Dev-SP-256 v1.1` 双模型开发评测基线（E0 Base & E1 SFT，256×2 = 512 条真实轨迹，0 基础设施错误）已正式完成并冻结**，下一阶段已就绪进入 **Teacher Data V2 方案讨论与设计阶段**（尚未启动正式采数或训练）。
 
 | 字段 | 当前状态 |
 |---|---|
 | **更新时间** | 2026-12-10 CST (+08:00) |
-| **当前阶段** | **Phase II — Harness V2.2 Frozen & Repository Consolidated** |
-| **状态** | **READY FOR FULL `Dev-SP-256 v1.1` DEV EVALUATION (E0 Base & E1 SFT, 256×2 = 512 episodes)** |
+| **当前阶段** | **Phase II — Harness V2.2 Full `Dev-SP-256 v1.1` Development Baseline Completed & Frozen** |
+| **状态** | **READY FOR TEACHER DATA V2 DESIGN DISCUSSION（不自动启动采数或训练）** |
 | **唯一活跃项目目录** | `/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL` |
 | **唯一活跃开发分支** | `main`（已与 `origin/main` 同步） |
-| **Harness V2.2 冻结版本** | `v2.2-v2_default`（代码冻结 commit：`c31475b`，`harness_config_sha256`：`7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9`） |
+| **Harness V2.2 冻结版本** | `v2.2-v2_default`（代码冻结 commit：`c31475b`，评测执行代码基线：`438607e` / tag `phase2-harness-v2.2`，`harness_config_sha256`：`7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9`） |
 | **历史 WP6 V2.1 追溯标签** | `phase2-wp6-v2.1`（commit `fd79f4d`） |
 | **CPU ShopSim + Lucene 环境** | `/Users/zzy/Desktop/Coding/shop-rl/.venv-shopsim-cpu/bin/python`（配套 OpenJDK 17） |
 | **Apple GPU MLX 推理环境** | `/Users/zzy/Desktop/Coding/shop-rl/.venv-mlx-gpu/bin/python`（`mlx 0.32.5`, `mlx-lm 0.32.2`, Apple M5 Pro 24 GB） |
 | **图表与统计 CPU 环境** | `/Users/zzy/Desktop/Coding/shop-rl/.venv-retrospective-cpu/bin/python` |
+
+---
+
+## 零、Phase II Harness V2.2 全量开发基线冻结结果（`Dev-SP-256 v1.1`, 512 条真实轨迹）
+
+> **口径标识**：`diagnostic_only = true` · `merge_into_formal_results = false`（Apple M5 Pro MLX 8-bit 本地开发基线，**严禁与 Phase I CUDA/Ascend BF16 正式 `Milestone-TEST-1343` 结果混并**）。
+
+| 冻结基线实验 | 模型身份（MLX 8-bit, group=64） | 题量 | `R_succ` | `R_strict` | `R_loose` | `R_finish` | `R_option` | `R_att` | `max_steps` | 均步数 | 单题均/中位耗时 | 总耗时 | 基础设施错误 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **Full-E0** | `Qwen3-8B` Base (`5db71029...`) | 256 | **51.56%** (`132`) | 54.37% | 67.28% | 82.03% (`210`) | 55.40% | 69.29% | **39** | 9.84 | 48.83s / 23.74s | 3h 28m 24s | **0** |
+| **Full-E1** | Phase I 正式 SFT (`7669546d...` 合并) | 256 | **60.55%** (`155`) | 63.34% | 76.46% | 93.75% (`240`) | 64.84% | 77.31% | **13** | 6.16 | 24.81s / 15.38s | 1h 45m 54s | **0** |
+| **配对 Δ (`E1 − E0`)** | 严格同序同种 (`seed=1..256`) | 256 | **+8.98 pp** (`+23 题`) | +8.97 pp | +9.19 pp | +11.72 pp | +9.44 pp | +8.03 pp | -26 | -37.4% | -49.2% | — | McNemar `p=0.0140` |
+
+- **核心研究结论**：
+  1. **全量显著修正 WP6 小样本局部观察**：在全量 256 题及全部 3 个互斥子切片（`Smoke-32: 62.5% vs 37.5%`、`Dev-Rep-64: 59.4% vs 54.7%`、`Remaining-160: 60.6% vs 53.1%`）上，`E1 SFT` 均稳定优于 `E0 Base`（`52` 仅 E1 胜 vs `29` 仅 E0 胜，精确双侧 McNemar `p = 0.0140`，Bootstrap 95% CI `[+1.95 pp, +15.62 pp]`），且成本减半（输入 tokens `-51.9%`、耗时 `-49.2%`）。
+  2. **非对称行为病理清晰解耦**：双模型目标到达率几乎相等（`E0 69.9% vs E1 70.7%`），但在共同完成交集（`n=199`）上成功率近乎打平（`E1 64.32% vs E0 63.32%`）。**E0 的主要失分是脱离 V1 子页暴毙后新暴露的“子页查验死循环（`features/description ↔ < prev`，`29/40 = 72.5%` 例 `max_steps`，其中 14 题已达目标）”与到达目标后放弃（17 题）**；而 **E1 的主要短板是冲动买错商品（`66/256 = 25.8%`，占其全部失败的 `65.3%`、占“仅 E0 胜”的 `58.6%`）与偏低的多品对比率（`9.4% vs 16.0%`）和错首品回退率（`26.9% vs 45.1%`）**。
+  3. **Harness V2.2 实证稳健**：M1+M4 将 E0（22.3% 含原始错任务）与 E1（5.9%）的系统无效终止均压至 `0.39% (1/256)`，M4 下一轮恢复率达 `93.6% / 96.0%`；M4 交替搜索保护共触发 45 次、**0 误拦截**，91.1% 促使下一轮改写并直接挽回 2 题（含 E1 `S23/719915979132` `0.8L → 800ml`）；M3 修订后单值切片双模型均达 `56.25%`（`R_finish 95.3%`），残余各 10 例多为源库通用占位标签（`其他/正常规格/官方标配`）；M5 严格保持 `0` 触发。
+- **报告与原生轨迹资产**：
+  - 主报告：[`docs/phase2/V22_FULL_BASELINE_EVALUATION_AND_RESEARCH_REPORT.md`](../../docs/phase2/V22_FULL_BASELINE_EVALUATION_AND_RESEARCH_REPORT.md)
+  - 10 组配对行为案例集：[`docs/phase2/V22_FULL_BASELINE_BEHAVIORAL_CASEBOOK.md`](../../docs/phase2/V22_FULL_BASELINE_BEHAVIORAL_CASEBOOK.md)
+  - 结构化产物、256 题配对 CSV、Eval V2 报告与图表：[`experiments/phase2/v22_full_baseline/`](../../experiments/phase2/v22_full_baseline/)
+  - 仓库外完整原生轨迹：`/Users/zzy/Desktop/Coding/shop-rl/phase2-dev256-v2_2-runs/`
+  - 审阅压缩包：`/Users/zzy/Desktop/Coding/shop-rl/Phase2-V22-Full-Baseline-Review.zip` 与 `/Users/zzy/Desktop/Coding/shop-rl/Phase2-V22-Full-Baseline-Native-Traces.zip`
 
 ---
 

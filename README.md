@@ -90,7 +90,10 @@ Phase I 完成了 `single_persona` 场景的完整 post-training 闭环：
 为支持高频机制研究与开发集迭代，项目内置了 Apple Silicon Metal GPU 推理后端（[`src/training/mlx_policy.py`](src/training/mlx_policy.py)），支持分片 FP32→BF16 LoRA 合并、MLX 8-bit 量化与精确公共前缀 KV-Cache 复用。
 
 - **严格口径区分**：本地 MLX 8-bit 评测强制标注 `diagnostic_only=true, merge_into_formal_results=false`，**不与 Phase I 正式 CUDA/Ascend BF16 结果混并**；同一 MLX 8-bit 后端下的模型/系统对照保持统一生成协议与逐题确定性播种。
-- **WP6 局部机制验证概要（Harness V2.1，非全量模型定论）**：在局部验证子集（`Smoke-32` 与 64 题互斥代表集）上，WP6 实证验证了 Harness V2 的核心收益来自 M3 状态回显与 M4 防环、同时显著降低平均步数与输入 tokens；同时也暴露了单值规格误读与交替搜索盲区（均已在 V2.2 修正），以及 E1 在候选商品比较/回退上的潜在窄化现象。上述小样本观察仅用于指导 V2.2 修订与后续研究设计，**全量 256 题基线结论待下一轮 `Dev-SP-256 v1.1` 评测后得出**。
+- **V2.2 全量开发基线结果（`Dev-SP-256 v1.1`，Apple M5 Pro MLX 8-bit，`diagnostic_only=true`，256×2 = 512 条真实轨迹）**：
+  - **Full-E0（`Qwen3-8B` Base + `v2.2-v2_default`）**：`R_succ = 51.56% (132/256)`，`R_strict = 54.37%`，`R_finish = 82.03%`，均步数 `9.84`，均耗时 `48.83s`（主要受 29 例“子页查验死循环”拖累）；
+  - **Full-E1（Phase I SFT + `v2.2-v2_default`）**：**`R_succ = 60.55% (155/256)`**，`R_strict = 63.34%`，`R_finish = 93.75%`，均步数 `6.16`，均耗时 `24.81s`（配对 **`+8.98 pp`，`52` 仅 E1 胜 vs `29` 仅 E0 胜，McNemar `p = 0.0140`**；剩余核心短板为冲动买错商品 `66/256` 与偏低的多品对比/回退率）。
+  - 详细研究报告、配对分析与 10 组真实轨迹案例集见 [`docs/phase2/V22_FULL_BASELINE_EVALUATION_AND_RESEARCH_REPORT.md`](docs/phase2/V22_FULL_BASELINE_EVALUATION_AND_RESEARCH_REPORT.md) 与 [`docs/phase2/V22_FULL_BASELINE_BEHAVIORAL_CASEBOOK.md`](docs/phase2/V22_FULL_BASELINE_BEHAVIORAL_CASEBOOK.md)。
 
 ---
 
@@ -184,7 +187,11 @@ PYTHONPATH=src /Users/zzy/Desktop/Coding/shop-rl/.venv-mlx-gpu/bin/python script
 
 - **当前活跃状态与下一轮评测接管**：[`collab/phase2/STATUS.md`](collab/phase2/STATUS.md)
 - **Phase II 文档总览**：[`docs/phase2/README.md`](docs/phase2/README.md) · [`docs/phase2/PHASE2_ROADMAP.md`](docs/phase2/PHASE2_ROADMAP.md)
-- **WP6 真实模型研究与工程报告（V2.1 归档）**：
+- **V2.2 全量开发基线研究主报告与案例集（最新冻结基线）**：
+  - [`docs/phase2/V22_FULL_BASELINE_EVALUATION_AND_RESEARCH_REPORT.md`](docs/phase2/V22_FULL_BASELINE_EVALUATION_AND_RESEARCH_REPORT.md)
+  - [`docs/phase2/V22_FULL_BASELINE_BEHAVIORAL_CASEBOOK.md`](docs/phase2/V22_FULL_BASELINE_BEHAVIORAL_CASEBOOK.md)
+  - [`experiments/phase2/v22_full_baseline/`](experiments/phase2/v22_full_baseline/)
+- **WP6 真实模型研究主报告 / 工程报告 / Casebook（V2.1 归档）**：
   - [`docs/phase2/WP6_MODEL_EVALUATION_AND_RESEARCH_REPORT.md`](docs/phase2/WP6_MODEL_EVALUATION_AND_RESEARCH_REPORT.md)
   - [`docs/phase2/WP6_INTEGRATION_AND_INFERENCE_REPORT.md`](docs/phase2/WP6_INTEGRATION_AND_INFERENCE_REPORT.md)
   - [`docs/phase2/WP6_BEHAVIORAL_CASEBOOK.md`](docs/phase2/WP6_BEHAVIORAL_CASEBOOK.md)
@@ -201,6 +208,5 @@ PYTHONPATH=src /Users/zzy/Desktop/Coding/shop-rl/.venv-mlx-gpu/bin/python script
 
 ## 七、当前开发状态与下一阶段方向
 
-- **已完成**：Phase I 基线归档、Phase II 数据治理与 `Dev-SP-256 v1.1` 冻结、Evaluation V2、本地 Apple GPU MLX 8-bit 评测管线、Harness V2.2 修订与验证，以及单主线 `main` 仓库整理。
-- **下一步（已就绪，尚未执行）**：在冻结的 Harness V2.2 (`v2.2-v2_default`) 与 `Dev-SP-256 v1.1` 上完成 **E0 Base** 与 **E1 SFT** 各 256 题的完整本地 MLX 8-bit 开发基线评测，形成无抽样偏差的全量配对归因。
-- **后续研究方向（尚未启动）**：基于全量 `Dev-SP-256 v1.1` 的系统与模型能力缺口分析，进一步设计和决策 Teacher Data V2 数据生产策略与下一阶段模型后训练方案。
+- **已完成**：Phase I 基线归档、Phase II 数据治理与 `Dev-SP-256 v1.1` 冻结、Evaluation V2、本地 Apple GPU MLX 8-bit 评测管线、Harness V2.2 修订与冻结，以及 **E0 Base & E1 SFT 全量 256×2 = 512 题开发评测基线与配对行为研究**。
+- **下一阶段研究方向（待方案讨论，尚未启动）**：基于全量 512 轨迹揭示的非对称能力缺口（E1 冲动买错品/低对比回退 vs E0 子页死循环/过探索），进一步设计与决策 Teacher Data V2 数据生产策略与下一阶段模型后训练方案。

@@ -228,26 +228,52 @@ def evaluate_guards(
 
     # 2. M4 Loop Guards on valid actions (when M4 loop guard + M2 tracker are active)
     if config.enable_m4_loop_guard and config.enable_m2_state_tracker:
-        # 2a. Repeated identical search guard
+        # 2a. Repeated identical search guard (strict consecutive + provably no-progress alternating)
         if norm.action_name == "search" and norm.action_arg is not None:
             q_norm = re.sub(r"\s+", " ", norm.action_arg.strip().lower())
-            if (
+            is_consecutive_repeat = (
                 tracker.last_search_query is not None
                 and q_norm == tracker.last_search_query
                 and tracker.consecutive_same_search >= config.repeat_search_limit
-            ):
+            )
+            is_alternating_no_progress_repeat = (
+                config.enable_m4_alternating_search_guard
+                and tracker.page_type == "search"
+                and tracker.search_bounced_via_back_to_search
+                and tracker.no_progress_search_query is not None
+                and q_norm == tracker.no_progress_search_query
+                and tracker.no_progress_search_streak >= config.alternating_search_limit
+            )
+            if is_consecutive_repeat or is_alternating_no_progress_repeat:
                 term = _consume_blocking_budget(budget, config, exhaust_status="loop_aborted")
                 if term is not None:
                     return GuardEvaluation(
                         send_to_env=False,
                         harness_intervention="blocked_repeat_search_exhausted",
-                        intervention_reason="repeat_search_budget_exhausted",
+                        intervention_reason=(
+                            "repeat_search_budget_exhausted"
+                            if is_consecutive_repeat
+                            else "alternating_search_budget_exhausted"
+                        ),
                         terminate_status=term,
                         raw_action_class="valid_but_loop_repeat",
                         intervention_category="m4_budget_exhausted",
                     )
+                if is_consecutive_repeat:
+                    msg = (
+                        f'[操作提示] 搜索词 "{norm.action_arg}" 已连续重复搜索，结果不会变化。'
+                        "请更换关键词或查看其他操作。"
+                    )
+                    reason = "consecutive_identical_search"
+                else:
+                    msg = (
+                        f'[操作提示] 搜索词 "{norm.action_arg}" 已多次重复搜索且期间未查看任何商品或翻页，'
+                        "继续重复相同关键词只会返回完全相同的搜索结果。"
+                        "请更换、精简或改写搜索关键词（如调整表述或单位）后再搜索。"
+                    )
+                    reason = "alternating_no_progress_search"
                 feedback = _build_local_feedback(
-                    f'[操作提示] 搜索词 "{norm.action_arg}" 已连续重复搜索，结果不会变化。请更换关键词或查看其他操作。',
+                    msg,
                     tracker=tracker,
                     config=config,
                     available_actions=available_actions,
@@ -255,7 +281,7 @@ def evaluate_guards(
                 return GuardEvaluation(
                     send_to_env=False,
                     harness_intervention="blocked_repeat_search",
-                    intervention_reason="consecutive_identical_search",
+                    intervention_reason=reason,
                     local_feedback_observation=feedback,
                     raw_action_class="valid_but_loop_repeat",
                     intervention_category="m4_local_loop_guard",
@@ -375,8 +401,10 @@ def evaluate_guards(
                 budget.total_buy_reminds += 1
                 unsel_fmt = json.dumps(format_unselected_groups(tracker), ensure_ascii=False)
                 msg = (
-                    f"[下单前提示] 当前商品仍有页面未选规格组: {unsel_fmt}（页面规格组不保证全部为必选）。"
-                    "请确认是否需要补选；若确认直接下单，请再次执行 click[buy now]。"
+                    f"[下单前提示] 当前商品仍有未选规格组: {unsel_fmt}。"
+                    "系统不会自动选中任何规格（即使某组仅有1个可选项）；"
+                    "如用户需求涉及其中规格请先点击对应选项，"
+                    "如确认无需选择这些规格并直接下单，请再次执行 click[buy now]。"
                 )
                 feedback = _build_local_feedback(
                     msg,

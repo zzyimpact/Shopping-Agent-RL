@@ -224,9 +224,10 @@ def test_real_cpu_embedded_bracket_option_fails_in_v1_and_succeeds_in_v2(real_sh
         "颜色分类": "卷翘cp[睫毛打底膏+持久卷翘睫毛夹]",
         "净含量": "8g",
     }
-    # Check M3 state echo transparently noted single-valid group `净含量(仅1个有效项: '8g')` before 8g was picked
+    # Check M3 state echo transparently noted unselected single-valid group `净含量` without auto-select illusion
     echo_turn3 = res_v2.turn_traces[2]["post_step_observation_sent"]
-    assert "净含量(仅1个有效项: '8g')" in echo_turn3
+    assert "净含量(未选中；仅1个可选项 '8g'，不会自动选中)" in echo_turn3
+    assert "仅1个有效项" not in echo_turn3
 
 
 def test_real_cpu_price_jump_reclick_invariance_subpage_recovery_and_m5(real_shopsim_server, tmp_path):

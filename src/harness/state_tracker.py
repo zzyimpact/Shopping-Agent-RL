@@ -267,6 +267,9 @@ class SessionStateTracker:
         self.buy_warned_for_current_item: bool = False
         self.last_search_query: str | None = None
         self.consecutive_same_search: int = 0
+        self.no_progress_search_query: str | None = None
+        self.no_progress_search_streak: int = 0
+        self.search_bounced_via_back_to_search: bool = False
         self.subpage_return_count: int = 0
         self.price_jump_detected: bool = False
 
@@ -330,7 +333,7 @@ class SessionStateTracker:
         if executed_action is not None and action_valid is True:
             act_name, act_arg = parse_action_v2(executed_action.strip())
 
-        # Track repeated identical searches.
+        # Track repeated identical searches (strict consecutive + provably no-progress alternating).
         if act_name == "search" and act_arg is not None:
             q_norm = re.sub(r"\s+", " ", act_arg.strip().lower())
             if q_norm == self.last_search_query:
@@ -338,8 +341,35 @@ class SessionStateTracker:
             else:
                 self.last_search_query = q_norm
                 self.consecutive_same_search = 1
+            if new_page_type in {"results", "search"}:
+                if q_norm == self.no_progress_search_query:
+                    self.no_progress_search_streak += 1
+                else:
+                    self.no_progress_search_query = q_norm
+                    self.no_progress_search_streak = 1
+            else:
+                self.no_progress_search_query = None
+                self.no_progress_search_streak = 0
+            self.search_bounced_via_back_to_search = False
         elif act_name == "click":
             self.consecutive_same_search = 0
+            is_direct_results_bounce = (
+                act_arg is not None
+                and act_arg.strip().lower() == "back to search"
+                and prev_page_type == "results"
+                and new_page_type == "search"
+                and self.no_progress_search_query is not None
+            )
+            if is_direct_results_bounce:
+                # Provably zero-progress bounce from results back to search without
+                # viewing any product, paginating, or inspecting subpages.
+                self.search_bounced_via_back_to_search = True
+            else:
+                # Any product click, pagination (`next >`/`< prev`), subpage, or return
+                # from an item page represents genuine exploration progress -> reset streak.
+                self.no_progress_search_query = None
+                self.no_progress_search_streak = 0
+                self.search_bounced_via_back_to_search = False
 
         # Server clears item & options upon entering search or search_results.
         if new_page_type in {"search", "results"}:
@@ -521,4 +551,7 @@ class SessionStateTracker:
             "price_jump_detected": self.price_jump_detected,
             "buy_warned_for_current_item": self.buy_warned_for_current_item,
             "subpage_return_count": self.subpage_return_count,
+            "no_progress_search_query": self.no_progress_search_query,
+            "no_progress_search_streak": self.no_progress_search_streak,
+            "search_bounced_via_back_to_search": self.search_bounced_via_back_to_search,
         }

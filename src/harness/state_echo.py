@@ -25,7 +25,7 @@ _SEARCH_MARKER_RE = re.compile(r"\n\n搜索功能是否可用:\s*(True|False)")
 
 
 def format_unselected_groups(tracker: SessionStateTracker) -> list[str]:
-    """Format unselected page option groups with transparent single-valid-option notes."""
+    """Format unselected page option groups truthfully without implying auto-selection."""
     unselected = tracker.unselected_groups()
     single_valid = (
         tracker.current_item_page.single_valid_groups
@@ -35,9 +35,11 @@ def format_unselected_groups(tracker: SessionStateTracker) -> list[str]:
     formatted: list[str] = []
     for grp in unselected:
         if grp in single_valid:
-            formatted.append(f"{grp}(仅1个有效项: '{single_valid[grp]}')")
+            formatted.append(
+                f"{grp}(未选中；仅1个可选项 '{single_valid[grp]}'，不会自动选中)"
+            )
         else:
-            formatted.append(grp)
+            formatted.append(f"{grp}(未选中)")
     return formatted
 
 
@@ -60,8 +62,13 @@ def format_state_echo(
     unselected_fmt = format_unselected_groups(tracker)
     unselected_json = json.dumps(unselected_fmt, ensure_ascii=False)
     lines = [
-        f"[商品状态] 已选规格: {selected_json} | 页面未选规格组: {unselected_json}"
+        f"[商品状态] 已选规格: {selected_json} | 未选规格组: {unselected_json}"
     ]
+    if unselected_fmt:
+        lines.append(
+            "[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；"
+            "如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。"
+        )
 
     if config.enable_m3_price_anchor:
         init_p = tracker.initial_price_range

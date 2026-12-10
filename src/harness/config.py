@@ -15,7 +15,10 @@ from rollout.harness_interface import (
     canonical_config_sha256,
 )
 
-HARNESS_V2_VERSION = "v2.1"
+HARNESS_V2_VERSION = "v2.2"
+HARNESS_OFFICIAL_DEFAULT_PRESET = "v2_default"
+HARNESS_V2_1_FROZEN_TAG = "phase2-wp6-v2.1"
+HARNESS_V2_1_FROZEN_COMMIT = "fd79f4d"
 
 RedundantReclickMode = Literal["block_all_redundant", "block_consecutive_only"]
 OptionOscillationMode = Literal["off", "revisit_guard"]
@@ -61,6 +64,11 @@ class HarnessV2Config:
     option_oscillation_mode: OptionOscillationMode = "off"
     oscillation_revisit_limit: int = 3
     repeat_search_limit: int = 2
+    # Provably no-progress alternating search guard (added in v2.2 based on WP6 S23/S12/Rep-64):
+    # intercepts `search[Q] -> click[back to search] -> search[Q]` ONLY when zero products were
+    # inspected and zero pagination occurred between identical searches.
+    enable_m4_alternating_search_guard: bool = True
+    alternating_search_limit: int = 2
     enable_m4_soft_invalid_recovery: bool = True
     max_total_turns: int = 30
     max_consecutive_interventions: int = 3
@@ -89,6 +97,8 @@ class HarnessV2Config:
             raise ValueError("oscillation_revisit_limit must be >= 2")
         if self.repeat_search_limit < 1:
             raise ValueError("repeat_search_limit must be >= 1")
+        if self.alternating_search_limit < 1:
+            raise ValueError("alternating_search_limit must be >= 1")
         if self.min_remaining_turns_for_buy_remind < 1:
             raise ValueError("min_remaining_turns_for_buy_remind must be >= 1")
         if (self.enable_m3_state_echo or self.enable_m3_price_anchor) and not self.enable_m2_state_tracker:
@@ -120,14 +130,16 @@ class HarnessV2Config:
         return cls(**merged)
 
 
-# Named presets for reproducible experiments and WP6 controlled V1 vs V2 comparisons.
+# Named presets for reproducible Phase II experiments (Harness V2.2).
+# Historical WP6 V2.1 runs remain strictly reproducible via tag `phase2-wp6-v2.1` (`fd79f4d`).
 #
+# - `v2_default` (OFFICIAL Harness V2.2 default; M5 OFF, option_oscillation_mode="off"):
+#     M1 + M2 + M3 (truthful single-value UI wording + price-range anchor) + M4
+#     (same-value redundant reclick + consecutive & provably no-progress alternating search
+#      + soft invalid recovery).
 # - `v2_minimal_guard` (zero normal-turn observation distribution shift):
 #     M1 normalizer + M2 tracker + M4 loop/invalid soft recovery; M3 & M5 off.
-# - `v2_default` (recommended Stage 1A default):
-#     M1 + M2 + M3 (minimal state echo + price-range anchor) + M4; M5 off by default
-#     pending WP6 real-model verification on E1.
-# - `v2_with_buy_remind` (candidate with M5 enabled):
+# - `v2_with_buy_remind` (research-only opt-in with M5 enabled; NOT default):
 #     Same as `v2_default` plus M5 `soft_remind_once` (bounded by remaining-turn guard).
 HARNESS_V2_PRESET_CONFIGS: dict[str, HarnessV2Config] = {
     "v2_minimal_guard": HarnessV2Config(

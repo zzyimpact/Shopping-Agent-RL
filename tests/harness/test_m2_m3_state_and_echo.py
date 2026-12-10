@@ -216,8 +216,12 @@ def test_m3_price_safe_echo_includes_range_anchor_and_transparent_single_valid_g
     cfg = HarnessV2Config()
     echo_init = format_state_echo(tracker, cfg)
     assert echo_init is not None
-    assert "页面未选规格组" in echo_init
-    assert "仅1个有效项: '其它'" in echo_init
+    assert "未选规格组" in echo_init
+    assert "未选中；仅1个可选项 '其它'，不会自动选中" in echo_init
+    assert "仅1个有效项" not in echo_init
+    assert "[规格说明]" in echo_init
+    assert "系统不会自动选中任何规格" in echo_init
+    assert "未涉及的页面规格组无需强行选择" in echo_init
     assert "[价格参考]" not in echo_init  # Still showing original range price
 
     # After clicking option -> displayed price switches from range to single value

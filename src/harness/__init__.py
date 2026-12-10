@@ -5,6 +5,9 @@ from __future__ import annotations
 from typing import Any, Callable, Mapping
 
 from harness.config import (
+    HARNESS_OFFICIAL_DEFAULT_PRESET,
+    HARNESS_V2_1_FROZEN_COMMIT,
+    HARNESS_V2_1_FROZEN_TAG,
     HARNESS_V2_PRESET_CONFIGS,
     HARNESS_V2_VERSION,
     HarnessV2Config,
@@ -62,7 +65,10 @@ def make_harness_factory(
 
 __all__ = [
     "ACTION_PARSER_V2_VERSION",
+    "HARNESS_OFFICIAL_DEFAULT_PRESET",
     "HARNESS_PRESET_NAMES",
+    "HARNESS_V2_1_FROZEN_COMMIT",
+    "HARNESS_V2_1_FROZEN_TAG",
     "HARNESS_V2_PRESET_CONFIGS",
     "HARNESS_V2_VERSION",
     "HarnessV2Config",

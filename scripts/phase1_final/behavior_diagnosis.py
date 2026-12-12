@@ -65,20 +65,22 @@ TEACHER_ATTEMPTS = ("phase1-final-audit-handoff-v1/x/teacher-raw-collection/data
 T004 = "t004-full-test-v1/x"
 T014 = "t014-grpo-fulltest-handoff-v1/x"
 FIX = "t005-t014-fixed128-v1/x"
+_EVAL = "autodl-root/root/autodl-tmp/shop-rl-eval/runs"
+T15D = f"phase1-final-closeout-v1/x/direct-grpo-final-fulltest-1343/{_EVAL}"
+T15S = f"phase1-final-closeout-v1/x/sft-subsets-fulltest-1343/{_EVAL}"
 DEFAULT_RUNS: list[dict[str, Any]] = [
     dict(exp="E0", task_set="full1343", role="core",
          shards=[(f"{T004}/sulab-base-full-single_persona-seed1-merged/sulab-base-full-single_persona-seed1-merged/run", None, None)]),
     dict(exp="E1", task_set="full1343", role="core",
          shards=[(f"{T004}/sulab-sft-full-single_persona-seed1-merged/sulab-sft-full-single_persona-seed1-merged/run", None, None)]),
     dict(exp="E2", task_set="full1343", role="core",
-         shards=[("phase1-final-audit-handoff-v1/x/direct-grpo-fulltest-partial-and-ascend-logs/remote-final-20261128-2345/fulltest", 0, 506)]),
+         shards=[(f"{T15D}/grpo-direct-final-full-single_persona-seed1-mixed-merged", None, None)]),
     dict(exp="E3", task_set="full1343", role="core",
          shards=[(f"{T014}/sulab-grpo-sft-init-final-full-single_persona-seed1-merged/sulab-grpo-sft-init-final-full-single_persona-seed1-merged/run", None, None)]),
     dict(exp="SFT-25", task_set="full1343", role="ablation",
-         shards=[(f"{T014}/sulab-sft025-full-single_persona-seed1/sulab-sft025-full-single_persona-seed1/run", 0, 863),
-                 (f"{T014}/sulab-sft025-full-single_persona-seed1-from1090/sulab-sft025-full-single_persona-seed1-from1090/run", 1090, 1120)]),
+         shards=[(f"{T15S}/sulab-sft025-full-single_persona-seed1-merged", None, None)]),
     dict(exp="SFT-50", task_set="full1343", role="ablation",
-         shards=[(f"{T014}/sulab-sft050-full-single_persona-seed1/sulab-sft050-full-single_persona-seed1/run", 0, 1164)]),
+         shards=[(f"{T15S}/sulab-sft050-full-single_persona-seed1-merged", None, None)]),
 ]
 for _exp, _dir in [("E0", "base-single-persona-fixed128-sanitized-post32k-v1"),
                    ("E1", "sft-single-persona-fixed128-sanitized-v1"),
@@ -206,6 +208,17 @@ def load_responses(path: Path, wanted: set[int] | None) -> tuple[dict[int, list[
     return last, attempts
 
 
+BACKEND_DEVICE = {"Ascend 910B4": "Ascend 910B4", "NVIDIA RTX 4090 D (sulab)": "sulab RTX 4090 D 48GB 单卡"}
+
+
+def merged_backends(run_dir: Path) -> list[tuple[int, int, str]]:
+    """跨后端合并目录的 model_path 已规范化，逐题设备取 merge.json 各段 backend。"""
+    p = run_dir / "merge.json"
+    if not p.exists():
+        return []
+    return [(*s["range"], BACKEND_DEVICE[s["backend"]]) for s in read_json(p)["sources"] if s.get("backend")]
+
+
 def load_run(spec: dict, recv: Path, manifests: dict) -> list[dict]:
     rows = []
     seen = set()
@@ -215,7 +228,7 @@ def load_run(spec: dict, recv: Path, manifests: dict) -> list[dict]:
         ep_path = ed / "episodes.jsonl"
         if not ep_path.exists():
             raise SystemExit(f"缺少 {ep_path}")
-        device = device_of(run_dir)
+        device, segs = device_of(run_dir), merged_backends(run_dir)
         eps = []
         with ep_path.open(encoding="utf-8") as fh:
             for ln, line in enumerate(fh, 1):
@@ -230,7 +243,7 @@ def load_run(spec: dict, recv: Path, manifests: dict) -> list[dict]:
                 seen.add(mi)
                 e["_source_file"] = str(ep_path.relative_to(recv)) if ep_path.is_relative_to(recv) else str(ep_path)
                 e["_source_line"] = ln
-                e["_device"] = device
+                e["_device"] = next((d for a, b, d in segs if a <= mi < b), device)
                 eps.append(e)
         resp, attempts = load_responses(ed / "responses.jsonl", {int(e["manifest_index"]) for e in eps})
         infra = 0

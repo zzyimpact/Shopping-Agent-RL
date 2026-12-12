@@ -101,19 +101,20 @@ REGISTRY: list[dict[str, Any]] = [
          variant="raw",
          locate="t014-grpo-fulltest-handoff-v1/x/sulab-grpo-sft-init-final-full-single_persona-seed1/sulab-grpo-sft-init-final-full-single_persona-seed1/run",
          canonical=False, note="E3 主运行（合并的唯一来源）"),
-    dict(run_id="sulab-sft025-full-single_persona-seed1", experiment="SFT-25", identity="partial", variant="raw",
+    dict(run_id="sulab-sft025-full-single_persona-seed1@t014-partial", archive_id="sulab-sft025-full-single_persona-seed1", experiment="SFT-25", identity="invalidated", variant="raw",
          locate="t014-grpo-fulltest-handoff-v1/x/sulab-sft025-full-single_persona-seed1/sulab-sft025-full-single_persona-seed1/run",
-         canonical=True, note="部分：[0,863)；剩余题正在 sulab 补跑，不在本审计范围"),
-    dict(run_id="sulab-sft025-full-single_persona-seed1-from1090", experiment="SFT-25", identity="partial",
+         canonical=False, note="t014 时点的部分快照 [0,863)，已被 closeout 完整分片取代"),
+    dict(run_id="sulab-sft025-full-single_persona-seed1-from1090@t014-partial", archive_id="sulab-sft025-full-single_persona-seed1-from1090", experiment="SFT-25", identity="invalidated",
          variant="shard",
          locate="t014-grpo-fulltest-handoff-v1/x/sulab-sft025-full-single_persona-seed1-from1090/sulab-sft025-full-single_persona-seed1-from1090/run",
-         canonical=True, note="部分分片：[1090,1120)"),
-    dict(run_id="sulab-sft050-full-single_persona-seed1", experiment="SFT-50", identity="partial", variant="raw",
+         canonical=False, note="t014 时点的部分快照 [1090,1120)，已被取代"),
+    dict(run_id="sulab-sft050-full-single_persona-seed1@t014-partial", archive_id="sulab-sft050-full-single_persona-seed1", experiment="SFT-50", identity="invalidated", variant="raw",
          locate="t014-grpo-fulltest-handoff-v1/x/sulab-sft050-full-single_persona-seed1/sulab-sft050-full-single_persona-seed1/run",
-         canonical=True, note="部分：[0,1164)"),
-    dict(run_id="direct-grpo-final-fulltest-ascend-partial", experiment="E2", identity="partial", variant="raw",
+         canonical=False, note="t014 时点的部分快照 [0,1164)，已被取代"),
+    dict(run_id="direct-grpo-final-fulltest-ascend-partial", merge_source_name="fulltest", experiment="E2",
+         identity="shard", variant="raw",
          locate="phase1-final-audit-handoff-v1/x/direct-grpo-fulltest-partial-and-ascend-logs/remote-final-20261128-2345/fulltest",
-         canonical=True, note="Direct GRPO final adapter，Ascend 910B4 上 [0,506)；剩余在 sulab 补跑"),
+         canonical=False, note="Direct GRPO final adapter，Ascend 910B4 上 [0,506)；mixed-backend 合并的第一段"),
     dict(run_id="direct-grpo-ascend-20261126-fulltest-snapshot", experiment="E2", identity="summary_only",
          variant="raw",
          locate="phase1-final-audit-handoff-v1/x/direct-grpo-continuation-and-migration/direct-grpo-ascend-20261126/evaluation/fulltest",
@@ -121,6 +122,37 @@ REGISTRY: list[dict[str, Any]] = [
     dict(run_id="mac-mps-direct-grpo-1000-1343", experiment="E2", identity="diagnostic", variant="shard",
          locate="phase1-final-audit-handoff-v1/x/mac-mps-diagnostics/mac-mps-direct-grpo-1000-1343/run",
          canonical=False, note="Mac MPS 尝试 [999,1343)，两次中断，0 题完成"),
+    # --- 12-12 补齐（Release phase1-final-closeout-v1） ---
+    dict(run_id="grpo-direct-final-full-single_persona-seed1-mixed-merged", archive_id=None, experiment="E2", identity="formal", variant="merged",
+         locate="phase1-final-closeout-v1/x/direct-grpo-final-fulltest-1343/autodl-root/root/autodl-tmp/shop-rl-eval/runs/grpo-direct-final-full-single_persona-seed1-mixed-merged",
+         canonical=True, note="mixed-backend 合并：Ascend [0,506) + sulab NVIDIA [506,1343) 四段；规则在启动补评前写定（STATUS 12-01 ~19:30）"),
+    dict(run_id="sulab-grpo-direct-final-full-single_persona-seed1-from506", archive_id=None, experiment="E2", identity="shard", variant="raw",
+         locate="phase1-final-closeout-v1/x/direct-grpo-final-fulltest-1343/autodl-root/root/autodl-tmp/shop-rl-eval/runs/sulab-grpo-direct-final-full-single_persona-seed1-from506",
+         canonical=False, note="NVIDIA 分段 [506,895)，responses 每轮带 policy_observation"),
+    dict(run_id="sulab-grpo-direct-final-full-single_persona-seed1-from895", archive_id=None, experiment="E2", identity="shard", variant="raw",
+         locate="phase1-final-closeout-v1/x/direct-grpo-final-fulltest-1343/autodl-root/root/autodl-tmp/shop-rl-eval/runs/sulab-grpo-direct-final-full-single_persona-seed1-from895",
+         canonical=False, note="NVIDIA 分段 [895,1013)，responses 每轮带 policy_observation"),
+    dict(run_id="sulab-grpo-direct-final-full-single_persona-seed1-from1013", archive_id=None, experiment="E2", identity="shard", variant="raw",
+         locate="phase1-final-closeout-v1/x/direct-grpo-final-fulltest-1343/autodl-root/root/autodl-tmp/shop-rl-eval/runs/sulab-grpo-direct-final-full-single_persona-seed1-from1013",
+         canonical=False, note="NVIDIA 分段 [1013,1188)，responses 每轮带 policy_observation"),
+    dict(run_id="sulab-grpo-direct-final-full-single_persona-seed1-from1188", archive_id=None, experiment="E2", identity="shard", variant="raw",
+         locate="phase1-final-closeout-v1/x/direct-grpo-final-fulltest-1343/autodl-root/root/autodl-tmp/shop-rl-eval/runs/sulab-grpo-direct-final-full-single_persona-seed1-from1188",
+         canonical=False, note="NVIDIA 分段 [1188,1343)，responses 每轮带 policy_observation"),
+    dict(run_id="sulab-sft025-full-single_persona-seed1-merged", archive_id=None, experiment="SFT-25", identity="formal", variant="merged",
+         locate="phase1-final-closeout-v1/x/sft-subsets-fulltest-1343/autodl-root/root/autodl-tmp/shop-rl-eval/runs/sulab-sft025-full-single_persona-seed1-merged",
+         canonical=True, note="主段 [0,1090) + 分片 [1090,1343)"),
+    dict(run_id="sulab-sft025-full-single_persona-seed1", archive_id=None, experiment="SFT-25", identity="shard", variant="raw",
+         locate="phase1-final-closeout-v1/x/sft-subsets-fulltest-1343/autodl-root/root/autodl-tmp/shop-rl-eval/runs/sulab-sft025-full-single_persona-seed1",
+         canonical=False, note="主段 [0,1090)"),
+    dict(run_id="sulab-sft025-full-single_persona-seed1-from1090", archive_id=None, experiment="SFT-25", identity="shard", variant="raw",
+         locate="phase1-final-closeout-v1/x/sft-subsets-fulltest-1343/autodl-root/root/autodl-tmp/shop-rl-eval/runs/sulab-sft025-full-single_persona-seed1-from1090",
+         canonical=False, note="分片 [1090,1343)"),
+    dict(run_id="sulab-sft050-full-single_persona-seed1-merged", archive_id=None, experiment="SFT-50", identity="formal", variant="merged",
+         locate="phase1-final-closeout-v1/x/sft-subsets-fulltest-1343/autodl-root/root/autodl-tmp/shop-rl-eval/runs/sulab-sft050-full-single_persona-seed1-merged",
+         canonical=True, note="单源“合并”（来源为同名主运行 [0,1343)）"),
+    dict(run_id="sulab-sft050-full-single_persona-seed1", archive_id=None, experiment="SFT-50", identity="duplicate", variant="raw",
+         locate="phase1-final-closeout-v1/x/sft-subsets-fulltest-1343/autodl-root/root/autodl-tmp/shop-rl-eval/runs/sulab-sft050-full-single_persona-seed1",
+         canonical=False, note="主运行（合并的唯一来源）"),
     # --- fixed-128（single_persona） ---
     dict(run_id="base-single-persona-fixed128-sanitized-post32k-v1", experiment="E0", identity="aux", variant="raw",
          locate="t005-t014-fixed128-v1/x/base-single-persona-fixed128-sanitized-post32k-v1/base-single-persona-fixed128-sanitized-post32k-v1/run",
@@ -193,6 +225,8 @@ ADAPTER_CANDIDATES = {
         "t014-grpo-fulltest-handoff-v1/x/project-grpo-g8k8-u50-v1-direct-single_persona-seed1/project-grpo-g8k8-u50-v1-direct-single_persona-seed1/run/checkpoints/checkpoint-14/adapter_model.safetensors"],
     "shoprl/work/run/checkpoints/final": [
         "phase1-final-audit-handoff-v1/x/direct-grpo-final-adapter/training/final/adapter_model.safetensors"],
+    "direct-grpo-final-adapter/training/final": [
+        "phase1-final-audit-handoff-v1/x/direct-grpo-final-adapter/training/final/adapter_model.safetensors"],
     "direct-grpo-ascend-20261126/training/final": [
         "phase1-final-audit-handoff-v1/x/direct-grpo-final-adapter/training/final/adapter_model.safetensors"],
 }
@@ -241,6 +275,17 @@ def device_of(config: dict) -> str:
     if mp.startswith("/Users/"):
         return "Mac MPS"
     return "未知"
+
+
+BACKEND_DEVICE = {"Ascend 910B4": "Ascend 910B4（NPU）", "NVIDIA RTX 4090 D (sulab)": "sulab RTX 4090 D 48GB（单卡）"}
+
+
+def device_at(inf: dict, index: int | None = None) -> str:
+    """合并目录的 model_path 已规范化，设备取 merge.json 各段 backend；index=None 时返回全部后端。"""
+    segs = [(s["range"], s["backend"]) for s in (inf.get("merge") or {}).get("sources", []) if s.get("backend")]
+    if not segs:
+        return device_of(inf.get("config") or {})
+    return " + ".join(dict.fromkeys(BACKEND_DEVICE[b] for (lo, hi), b in segs if index is None or lo <= index < hi))
 
 
 def model_name(config: dict) -> str:
@@ -400,7 +445,8 @@ def audit_run(spec: dict, recv: Path, manifests: dict, checks: Checks, archive: 
     info["episodes_rel"] = str(ep_path.relative_to(recv)) if ep_path.exists() else ""
 
     # 归档 files.tsv 对照（逐文件 sha）
-    arch_dir = archive / rid
+    # archive_id=None：新 Release 的运行，历史归档中的同名条目是旧的部分快照，不对照
+    arch_dir = archive / (spec.get("archive_id", rid) or "__none__")
     if arch_dir.exists() and ep_path.exists():
         tsv = {line.split("\t")[0]: line.split("\t")[2] for line in
                (arch_dir / "files.tsv").read_text().splitlines()[1:] if line.count("\t") >= 2}
@@ -637,7 +683,7 @@ def audit_merges(infos: dict, checks: Checks) -> list[dict]:
     results = []
     by_dirname = {}
     for rid, inf in infos.items():
-        by_dirname[rid] = inf
+        by_dirname[inf["spec"].get("merge_source_name", rid)] = inf
     for rid, inf in infos.items():
         merge = inf.get("merge")
         if not merge or not inf.get("rows"):
@@ -742,11 +788,12 @@ def compare_reports(infos: dict, recv: Path) -> list[dict]:
                 v = (rep["metrics"].get(name, {}).get(k) or {}).get("mean")
                 add(d, rel + f"[{name}]", k, v)
     idx = read_json(REPO / "experiments/archive/index.json") or []
+    by_archive = {s_["archive_id"]: s_["run_id"] for s_ in REGISTRY if s_.get("archive_id")}
     for e in idx:
         if e.get("metrics"):
             for k in METRIC_KEYS:
                 if k in e["metrics"]:
-                    add(e["name"], "archive_index.json", k, e["metrics"][k])
+                    add(by_archive.get(e["name"], e["name"]), "archive_index.json", k, e["metrics"][k])
     for rid, (label, v) in HISTORICAL_RSUCC.items():
         add(rid, "historical_handoff", "r_succ", v, label + "（两位小数百分比，容差 5e-5）")
     return rows
@@ -797,7 +844,7 @@ def long_rows(infos: dict, manifests: dict) -> list[dict]:
                 "environment_wait_s": round(r["environment_wait_s"], 3) if r.get("environment_wait_s") is not None else None,
                 "last_action": (r.get("actions") or [None])[-1],
                 "actions_json": json.dumps(r.get("actions") or [], ensure_ascii=False),
-                **rs, "device": device_of(config),
+                **rs, "device": device_at(inf, mi),
                 "git_commit": inf.get("git_commit") or next((c for lo, hi, c in src_commit if mi is not None and lo <= mi < hi), None),
                 "source_file": inf.get("episodes_rel"), "source_line": line_no,
             })
@@ -918,7 +965,7 @@ def main(argv=None) -> int:
                 s_["git_commit"] for s_ in (inf.get("merge") or {}).get("sources", []))),
             "git_dirty": m.get("git_dirty"),
             "torch": (m.get("dependencies") or {}).get("torch"), "transformers": (m.get("dependencies") or {}).get("transformers"),
-            "device": device_of(c) if c else "",
+            "device": device_at(inf) if c else "",
             "precision(inferred)": ("FP8 权重（vLLM 服务端）" if c.get("policy_endpoint") else
                                     "bfloat16（src/training/policy.py 默认；config 未记录）") if c else "",
             "enable_thinking": (gen.get("chat_template_kwargs") or {}).get("enable_thinking"),

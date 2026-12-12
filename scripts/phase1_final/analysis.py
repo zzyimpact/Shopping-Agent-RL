@@ -707,7 +707,7 @@ class Analysis:
             a, b = A["r_succ"].to_numpy() >= 1, Bf["r_succ"].to_numpy() >= 1
             dis = int((a != b).sum())
             lo, hi = wilson(dis, len(a))
-            rows.append({"kind": "不同模型·同 seed（full-test 正式）", "model_a": c["a"], "model_b": c["b"], "same_device": True,
+            rows.append({"kind": "不同模型·同 seed（full-test 正式）", "model_a": c["a"], "model_b": c["b"], "same_device": "E2" not in (c["a"], c["b"]),  # E2 为 mixed-backend
                          "note": c["label"], "n": len(a), "both_success": int((a & b).sum()), "only_a": int((a & ~b).sum()),
                          "only_b": int((b & ~a).sum()), "both_fail": int((~a & ~b).sum()), "discordant": dis,
                          "discordance_rate": dis / len(a), "disc_ci_lo": lo, "disc_ci_hi": hi,
@@ -901,7 +901,7 @@ class Analysis:
         pend = [r["experiment"] for _, r in self.main.iterrows() if r["task_set"] == "full1343" and r["identity"] == "partial"]
         ax.set_title("正式 full-test 八指标（TEST 1343 题，single_persona，512 tok）" + (f"；未纳入：{'/'.join(pend)} 部分覆盖" if pend else ""))
         ax.legend(frameon=False, fontsize=8)
-        self._foot(fig, "身份：正式；设备 sulab RTX 4090 D；每题单次采样（seed=1+index）。数据：eval_audit/episodes_long.csv.gz canonical 行。")
+        self._foot(fig, "身份：正式；设备 sulab RTX 4090 D（E2 的 [0,506) 为 Ascend 910B4）；每题单次采样（seed=1+index）。数据：eval_audit/episodes_long.csv.gz canonical 行。")
         fig.tight_layout(rect=(0, 0.04, 1, 1))
         fig.savefig(self.fig / "fig01_main_metrics_fulltest.png")
         plt.close(fig)
@@ -916,7 +916,7 @@ class Analysis:
                 col = PALETTE[0] if r["family"] == "primary" else (PALETTE[1] if r["family"] == "aux_fixed128" else PALETTE[6])
                 ax.errorbar(100 * r["delta"], y, xerr=[[100 * (r["delta"] - r["delta_ci_lo"])], [100 * (r["delta_ci_hi"] - r["delta"])]],
                             fmt="o", color=col, ms=6, capsize=3, lw=1.5)
-                ax.text(100 * r["delta"], y + 0.3, f"n={int(r['n'])}，改善 {int(r['mcnemar_only_b'])} / 退化 {int(r['mcnemar_only_a'])}，McNemar p={r['mcnemar_p']:.2g}",
+                ax.text(min(100 * r["delta"], 13.0), y + 0.3, f"n={int(r['n'])}，改善 {int(r['mcnemar_only_b'])} / 退化 {int(r['mcnemar_only_a'])}，McNemar p={r['mcnemar_p']:.2g}",
                         fontsize=7, color=INK2, ha="center")
             else:
                 ax.text(0, y, PENDING, fontsize=8, color=INK2, ha="center", va="center")
@@ -1178,10 +1178,18 @@ class Analysis:
                 f"首个点击即目标 {100 * e1s['first_product_is_target_given_click']:.1f}%（Teacher 冻结示范 4.73 步 / 94.5% / 97.5%）",
                 "tables/behavior_summary.csv；teacher_audit/distributions.json", "动作序列程序化分类（与 teacher_audit 同口径）", "中（分布比较，不同任务集）",
                 "Teacher 在 TRAIN、学生在 TEST，不配对；成功轨迹本身有选择偏差", "按首页目标排名分层比较（需重放取 Observation）")
-        add("CL-06", f"SFT 数据量：fixed-128 上 0/665/1330/2659 条对应 Rsucc 单调上升，但 SFT-25/50 的 full-test 尚不完整 {PENDING}；"
-            "数据量与 update 数（84/168/336）、训练设备同时变化",
-            "tables/sft_dose.csv、fig08；training_audit/sft_runs.csv", "聚合值 + bootstrap CI；fixed-128 SFT-25→50 同设备配对（A2）", "低–中（当前）",
-            "fixed-128 n=128 CI 宽；E1 fixed-128 在 AutoDL（EV-02）", "full-test 完整后重跑 C5–C7")
+        if any(self.d.exps[k]["identity"] != "formal" for k in ("SFT-25", "SFT-50")):
+            add("CL-06", f"SFT 数据量：fixed-128 上 0/665/1330/2659 条对应 Rsucc 单调上升，但 SFT-25/50 的 full-test 尚不完整 {PENDING}；"
+                "数据量与 update 数（84/168/336）、训练设备同时变化",
+                "tables/sft_dose.csv、fig08；training_audit/sft_runs.csv", "聚合值 + bootstrap CI；fixed-128 SFT-25→50 同设备配对（A2）", "低–中（当前）",
+                "fixed-128 n=128 CI 宽；E1 fixed-128 在 AutoDL（EV-02）", "full-test 完整后重跑 C5–C7")
+        else:
+            cs = [pc(k) for k in ("C5", "C6", "C7")]
+            txt = "；".join(f"{n} Δ={100 * c['delta']:+.2f}pp（CI [{100 * c['delta_ci_lo']:.2f}, {100 * c['delta_ci_hi']:.2f}]，p={c['mcnemar_p']:.2g}）"
+                           for n, c in zip(("0→25%", "25%→50%", "50%→100%"), cs))
+            add("CL-06", f"SFT 数据量（full-test，n=1343，评测同为 sulab）：0/665/1330/2659 条的 Rsucc 单调上升；{txt}；增益集中在 50%→100%",
+                "paired_comparisons.csv C5–C7；tables/sft_dose.csv、fig08；training_audit/sft_runs.csv", "配对 bootstrap + McNemar，Holm 族 m=7",
+                "高（总分差异）；低（归因于数据量）", "数据量与 update 数（84/168/336）同比例变化，E1 训练设备不同，单训练 seed；不能写成 scaling law", "固定 update 数只变数据量的对照训练")
         if self.d.exps["E2"]["identity"] != "formal":
             add("CL-07", f"Direct GRPO 的 full-test 结果 {PENDING}；现有 [0,506) Ascend 部分仅作同题子集描述", "tables/paired_partial_subset_descriptive.csv（C3/C4）",
                 "—", "待定", "EV-01 后端与题号区间混杂", "补跑完成后重跑 C3/C4/D1")
@@ -1208,7 +1216,7 @@ class Analysis:
                  if len(e1n) else "")
         add("CL-11", f"单次采样噪声大：同模型换 seed 的逐题 Rsucc 翻转率（SFT-25/50 同设备合并）{100 * nb['rate']:.1f}%（Wilson [{100 * nb['wilson'][0]:.1f}, {100 * nb['wilson'][1]:.1f}]），"
             f"对应 n=1343 时配对差的“同模型”标准差约 {nb['implied_null_sd_pp_n1343']:.2f}pp{e1txt}", "tables/noise_baseline.csv；eval_audit EV-03", "fixed-128 与 full-test 同题对照；Wilson CI",
-            "中", "仅 SFT-25/50 同设备；fixed-128 题非随机抽样的 full 子集（覆盖受部分运行限制）", "同设备多 seed 重评")
+            "中", "仅 SFT-25/50 同设备；fixed-128 题非随机抽样的 full 子集", "同设备多 seed 重评")
         ov = st.get("grpo_schedule_sft_overlap")
         if ov:
             add("CL-12", f"GRPO 400 个 TRAIN 任务中 {ov['in_sft_frozen']} 个（{100 * ov['in_sft_frozen'] / ov['tasks']:.1f}%）是 SFT 冻结示范的任务（Teacher 成功过、SFT 见过示范）；"

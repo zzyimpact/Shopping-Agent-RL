@@ -47,54 +47,54 @@ E3,formal,full1343,generated_tokens_quartile,"(140.999, 319.0]",338,0.251675,,,0
 E3,formal,full1343,generated_tokens_quartile,"(319.0, 380.0]",334,0.248697,,,0.4427,0.377246
 E3,formal,full1343,generated_tokens_quartile,"(380.0, 530.5]",335,0.249442,,,0.371272,0.307463
 E3,formal,full1343,generated_tokens_quartile,"(530.5, 5500.0]",336,0.250186,,,0.0859375,0.0714286
-E2,partial,full1343,status,success,56,0.110672,5.53571,638.732,1,
-E2,partial,full1343,status,terminal_unsuccessful,161,0.318182,7.04969,809.019,0.0507476,
-E2,partial,full1343,status,invalid_action,146,0.288538,4.87671,578.404,0,
-E2,partial,full1343,status,malformed_action,11,0.0217391,2.45455,560.182,0,
-E2,partial,full1343,status,max_steps,112,0.221344,30,3305.21,0,
-E2,partial,full1343,status,context_limit,20,0.0395257,24.65,3040.9,0,
-E2,partial,full1343,steps_bucket,≤4,183,0.36166,,,0.199454,0.174863
-E2,partial,full1343,steps_bucket,5–6,82,0.162055,,,0.168744,0.146341
-E2,partial,full1343,steps_bucket,7–10,71,0.140316,,,0.124413,0.112676
-E2,partial,full1343,steps_bucket,11–20,41,0.0810277,,,0.121951,0.097561
-E2,partial,full1343,steps_bucket,21–29,17,0.0335968,,,0,0
-E2,partial,full1343,steps_bucket,30,112,0.221344,,,0,0
-E2,partial,full1343,generated_tokens_quartile,"(166.999, 485.0]",129,0.254941,,,0.189922,0.162791
-E2,partial,full1343,generated_tokens_quartile,"(485.0, 709.5]",124,0.245059,,,0.18417,0.16129
-E2,partial,full1343,generated_tokens_quartile,"(709.5, 2172.5]",126,0.249012,,,0.133598,0.119048
-E2,partial,full1343,generated_tokens_quartile,"(2172.5, 6324.0]",127,0.250988,,,0,0
-SFT-25,partial,full1343,status,success,96,0.107503,5.76042,622.156,1,
-SFT-25,partial,full1343,status,terminal_unsuccessful,264,0.295633,6.51894,753.943,0.0696893,
-SFT-25,partial,full1343,status,invalid_action,265,0.296753,4.84528,563.011,0,
-SFT-25,partial,full1343,status,malformed_action,16,0.0179171,2.8125,579.625,0,
-SFT-25,partial,full1343,status,max_steps,227,0.254199,30,3189.67,0,
-SFT-25,partial,full1343,status,context_limit,25,0.0279955,23.48,3058.2,0,
-SFT-25,partial,full1343,steps_bucket,≤4,343,0.384099,,,0.20117,0.174927
-SFT-25,partial,full1343,steps_bucket,5–6,144,0.161254,,,0.141386,0.125
-SFT-25,partial,full1343,steps_bucket,7–10,102,0.114222,,,0.145789,0.0980392
-SFT-25,partial,full1343,steps_bucket,11–20,52,0.0582307,,,0.157051,0.115385
-SFT-25,partial,full1343,steps_bucket,21–29,25,0.0279955,,,0.08,0.08
-SFT-25,partial,full1343,steps_bucket,30,227,0.254199,,,0,0
-SFT-25,partial,full1343,generated_tokens_quartile,"(126.999, 464.0]",225,0.25196,,,0.205926,0.182222
-SFT-25,partial,full1343,generated_tokens_quartile,"(464.0, 667.0]",222,0.2486,,,0.184358,0.157658
-SFT-25,partial,full1343,generated_tokens_quartile,"(667.0, 2407.0]",223,0.24972,,,0.117207,0.0852018
-SFT-25,partial,full1343,generated_tokens_quartile,"(2407.0, 5725.0]",223,0.24972,,,0.0044843,0.0044843
-SFT-50,partial,full1343,status,success,169,0.145189,4.80473,499.462,1,
-SFT-50,partial,full1343,status,terminal_unsuccessful,451,0.387457,5.02882,548.257,0.063383,
-SFT-50,partial,full1343,status,invalid_action,264,0.226804,4.55303,498.288,0,
-SFT-50,partial,full1343,status,malformed_action,21,0.0180412,3.28571,595.238,0,
-SFT-50,partial,full1343,status,max_steps,218,0.187285,30,3122.5,0,
-SFT-50,partial,full1343,status,context_limit,41,0.0352234,22.9268,2777.39,0,
-SFT-50,partial,full1343,steps_bucket,≤4,610,0.524055,,,0.239867,0.206557
-SFT-50,partial,full1343,steps_bucket,5–6,162,0.139175,,,0.193651,0.160494
-SFT-50,partial,full1343,steps_bucket,7–10,104,0.0893471,,,0.146314,0.134615
-SFT-50,partial,full1343,steps_bucket,11–20,38,0.032646,,,0.12312,0.0789474
-SFT-50,partial,full1343,steps_bucket,21–29,32,0.0274914,,,0,0
-SFT-50,partial,full1343,steps_bucket,30,218,0.187285,,,0,0
-SFT-50,partial,full1343,generated_tokens_quartile,"(114.999, 397.75]",291,0.25,,,0.207446,0.185567
-SFT-50,partial,full1343,generated_tokens_quartile,"(397.75, 515.5]",291,0.25,,,0.241409,0.199313
-SFT-50,partial,full1343,generated_tokens_quartile,"(515.5, 1112.25]",291,0.25,,,0.215202,0.189003
-SFT-50,partial,full1343,generated_tokens_quartile,"(1112.25, 6598.0]",291,0.25,,,0.0149321,0.00687285
+E2,formal,full1343,status,success,144,0.107223,5.47917,625.326,1,
+E2,formal,full1343,status,terminal_unsuccessful,432,0.321668,7.02083,803.417,0.0632232,
+E2,formal,full1343,status,invalid_action,394,0.293373,5.02284,590.338,0,
+E2,formal,full1343,status,malformed_action,25,0.018615,3.04,601,0,
+E2,formal,full1343,status,max_steps,299,0.222636,30,3202.59,0,
+E2,formal,full1343,status,context_limit,49,0.0364855,24.7959,3248.16,0,
+E2,formal,full1343,steps_bucket,≤4,473,0.352197,,,0.207747,0.181818
+E2,formal,full1343,steps_bucket,5–6,230,0.171258,,,0.140435,0.108696
+E2,formal,full1343,steps_bucket,7–10,196,0.145942,,,0.156857,0.127551
+E2,formal,full1343,steps_bucket,11–20,101,0.0752048,,,0.0990492,0.0792079
+E2,formal,full1343,steps_bucket,21–29,43,0.0320179,,,0,0
+E2,formal,full1343,steps_bucket,30,300,0.22338,,,0,0
+E2,formal,full1343,generated_tokens_quartile,"(132.999, 493.0]",338,0.251675,,,0.170788,0.14497
+E2,formal,full1343,generated_tokens_quartile,"(493.0, 704.0]",334,0.248697,,,0.20817,0.179641
+E2,formal,full1343,generated_tokens_quartile,"(704.0, 2179.0]",335,0.249442,,,0.128198,0.101493
+E2,formal,full1343,generated_tokens_quartile,"(2179.0, 6324.0]",336,0.250186,,,0.00330688,0.00297619
+SFT-25,formal,full1343,status,success,151,0.112435,5.63576,619.536,1,
+SFT-25,formal,full1343,status,terminal_unsuccessful,408,0.303797,6.63725,763.461,0.0704053,
+SFT-25,formal,full1343,status,invalid_action,388,0.288905,4.95361,570.446,0,
+SFT-25,formal,full1343,status,malformed_action,24,0.0178704,2.79167,570.875,0,
+SFT-25,formal,full1343,status,max_steps,335,0.249442,30,3143.14,0,
+SFT-25,formal,full1343,status,context_limit,37,0.0275503,23.6216,2963.81,0,
+SFT-25,formal,full1343,steps_bucket,≤4,501,0.373045,,,0.219297,0.193613
+SFT-25,formal,full1343,steps_bucket,5–6,226,0.16828,,,0.136636,0.115044
+SFT-25,formal,full1343,steps_bucket,7–10,165,0.122859,,,0.151379,0.10303
+SFT-25,formal,full1343,steps_bucket,11–20,78,0.0580789,,,0.141026,0.102564
+SFT-25,formal,full1343,steps_bucket,21–29,38,0.0282949,,,0.0789474,0.0789474
+SFT-25,formal,full1343,steps_bucket,30,335,0.249442,,,0,0
+SFT-25,formal,full1343,generated_tokens_quartile,"(126.999, 474.0]",340,0.253165,,,0.225483,0.197059
+SFT-25,formal,full1343,generated_tokens_quartile,"(474.0, 679.0]",334,0.248697,,,0.176597,0.155689
+SFT-25,formal,full1343,generated_tokens_quartile,"(679.0, 2377.5]",333,0.247952,,,0.123356,0.0870871
+SFT-25,formal,full1343,generated_tokens_quartile,"(2377.5, 5725.0]",336,0.250186,,,0.00892857,0.00892857
+SFT-50,formal,full1343,status,success,196,0.145942,4.79082,497.056,1,
+SFT-50,formal,full1343,status,terminal_unsuccessful,522,0.388682,5.04789,548.515,0.0660389,
+SFT-50,formal,full1343,status,invalid_action,292,0.217424,4.5137,494.212,0,
+SFT-50,formal,full1343,status,malformed_action,22,0.0163812,3.22727,583.227,0,
+SFT-50,formal,full1343,status,max_steps,265,0.197319,30,3090.09,0,
+SFT-50,formal,full1343,status,context_limit,46,0.0342517,22.6957,2689.96,0,
+SFT-50,formal,full1343,steps_bucket,≤4,692,0.515264,,,0.241419,0.206647
+SFT-50,formal,full1343,steps_bucket,5–6,189,0.14073,,,0.217637,0.179894
+SFT-50,formal,full1343,steps_bucket,7–10,120,0.0893522,,,0.146654,0.133333
+SFT-50,formal,full1343,steps_bucket,11–20,42,0.0312733,,,0.111395,0.0714286
+SFT-50,formal,full1343,steps_bucket,21–29,35,0.0260611,,,0,0
+SFT-50,formal,full1343,steps_bucket,30,265,0.197319,,,0,0
+SFT-50,formal,full1343,generated_tokens_quartile,"(114.999, 399.5]",336,0.250186,,,0.217609,0.193452
+SFT-50,formal,full1343,generated_tokens_quartile,"(399.5, 518.0]",336,0.250186,,,0.244026,0.202381
+SFT-50,formal,full1343,generated_tokens_quartile,"(518.0, 1235.0]",335,0.249442,,,0.214978,0.18209
+SFT-50,formal,full1343,generated_tokens_quartile,"(1235.0, 6598.0]",336,0.250186,,,0.00995607,0.00595238
 E0@128,aux,fixed128,status,success,9,0.0703125,5.22222,607.333,1,
 E0@128,aux,fixed128,status,terminal_unsuccessful,42,0.328125,6.38095,773.667,0.0345238,
 E0@128,aux,fixed128,status,invalid_action,40,0.3125,4.45,506.05,0,

@@ -6,15 +6,15 @@
 
 | Field | Value |
 |---|---|
-| Last updated (with timezone) | 2026-12-11 21:58 CST（sulab `date`） |
+| Last updated (with timezone) | 2026-12-12 CST（sulab `date`），见 §4 末条 |
 | Coordinator / session | Claude（老师侧主 Agent，yb 机器 `/data/ubuntu/hongfei_1/Shopping-Agent-RL`） |
 | Repository commit / active branches | main `61740a8`；Direct 原评测代码 `ascend/direct-grpo-44@dd1d8f3` |
 | Latest student handoff document / release | `collab/PHASE1_FINAL_HANDOFF.md`；Release `phase1-final-audit-handoff-v1`（13 附件，已下载至 yb `/data/ubuntu/hongfei_1/phase1-closeout/recv/`，`sha256sum -c` 12/12 OK） |
-| Authorized GPUs / time window | 老师 2026-12-01 19:05 授权四卡；**21:38 老师要求归还（他人用卡），已全部停止、四卡 47.1/47.4 GiB 空闲**。重新开跑需老师再次明确授权 |
-| Active run directories / monitoring entry | 无运行中任务。断点：sulab `~/yanhongfei/shop-rl/fulltest_jobs.tsv`（四段），运行目录见 §3 |
-| Next concrete action | GPU：获授权后在 sulab 执行 `cd ~/yanhongfei/shop-rl && nohup setsid bash run_fulltest_queue.sh >> run_fulltest_queue.log 2>&1 < /dev/null &`（自动按段表 `--resume`；首次续跑请确认 Direct 段在 code-direct 下以 `--resume --start-index 506` 恢复成功）。CPU：继续审计/分析/交付准备 |
+| Authorized GPUs / time window | 12-11 用户授权的续跑已结束，四卡无我方评测进程；再用卡需重新授权 |
+| Active run directories / monitoring entry | 无运行中任务；sulab TEST 服务（5200，CPU）仍开着，待收尾关闭 |
+| Next concrete action | 等学生校验最终 Release `phase1-final-closeout-v1`；回执后更新 `receipt_status` 并清理暂存 |
 | Blocking decisions | 无 |
-| Final report / artifact index | 待生成 |
+| Final report / artifact index | `experiments/results/phase1_final/README.md`；`experiments/results/phase1_final/assets/master_artifact_manifest.csv` |
 
 ## 2. Work packages
 
@@ -22,11 +22,11 @@
 
 | ID | Work package | Owner | Status | Evidence / next action |
 |---|---|---|---|---|
-| WP01 | 接收资产与剩余正式实验 | Claude（主） | BLOCKED | 21:38 交还四卡暂停；剩余 1302 题，断点完整，见 §3 与 Next action |
-| WP02 | 工程与数据审计 | Claude（主）+ 子 Agent | READY_FOR_REVIEW | 四项审计均已交回并经主 Agent 抽查：`experiments/results/phase1_final/{teacher_audit,training_audit,eval_audit,engineering_audit}/`；待补：新补评 run 登记入 eval_audit、Observation 重放抽样 |
-| WP03 | 实验分析与研究结论 | Claude（主）+ 子 Agent | IN_PROGRESS | 流水线与初稿完成（E0/E1/E3 + fixed-128），待 E2/SFT-25/50 完整结果重跑 |
-| WP04 | Agent 诊断与 Phase II 建议 | Claude（主）+ 子 Agent | IN_PROGRESS | 第一版完成（E0/E1/E3 + E2 部分），待 E2 带观测新数据重跑 |
-| WP05 | 报告、复现和完整资产交接 | Claude（主）+ 子 Agent | IN_PROGRESS | 资产盘点与 manifest 草稿完成；待补评完成后打包发布 |
+| WP01 | 接收资产与剩余正式实验 | Claude（主） | DONE | 六个实验各 1343/1343；Direct 跨后端合并完成，见 §4 2026-12-12 |
+| WP02 | 工程与数据审计 | Claude（主）+ 子 Agent | DONE | 四项审计；新运行已登记 eval_audit 并重跑；Observation 重放 4029/4029 一致 |
+| WP03 | 实验分析与研究结论 | Claude（主）+ 子 Agent | DONE | C1–C7、D1 按完整数据算出，`analysis/README.md` 已更新 |
+| WP04 | Agent 诊断与 Phase II 建议 | Claude（主）+ 子 Agent | DONE | 完整数据重跑，见 `diagnosis/README.md` §13；语义审查仍为 60 条，未追加 E2 新样本 |
+| WP05 | 报告、复现和完整资产交接 | Claude（主）+ 子 Agent | READY_FOR_REVIEW | 最终 Release 发布后待学生校验 |
 
 ## 3. GPU job registry
 
@@ -34,10 +34,10 @@
 
 | Job / model | Run identity | GPU / UUID | Assigned task set | Completed valid | Process / log | Status / ETA / last check |
 |---|---|---|---|---|---|---|
-| sft050@0 | SFT-50 full-test，code-sulab `0377805`，原位 `--resume` | 2d78ded4 | [0,1343)，缺 [1206,1343) 共 137 | 1206（本轮 +42） | `logs/sulab-sft050-full-single_persona-seed1.log` | 19:53 起，21:38 停 |
-| sft025@0 | SFT-25 full-test 主段，code-sulab，`--resume` | 14e198c1 | [0,1090)，缺 [903,1090) 共 187 | 903（本轮 +40） | `logs/sulab-sft025-full-single_persona-seed1.log` | 19:53 起，21:38 停 |
-| sft025@1090 | SFT-25 分段，code-shard `9de457c`，`--resume` | 9833282e | [1090,1343)，缺 [1166,1343) 共 177 | 76（本轮 +46） | `logs/sulab-sft025-full-single_persona-seed1-from1090.log` | 19:53 起，21:38 停 |
-| grpo-direct@506 | Direct final（adapter sha `52027b0d…`），code-direct `624c921`，新目录 `--start-index 506` | e2b6567f | [506,1343) | 36：[506,542)，缺 [542,1343) 共 801；首题 506/seed 507/`941032515498` 与交接一致 | `logs/sulab-grpo-direct-final-full-single_persona-seed1-from506.log` | 19:53 起，21:38 停 |
+| sft050@0 | SFT-50 full-test，code-sulab `0377805`，原位 `--resume` | 2d78ded4 | [0,1343)，缺 [1206,1343) 共 137 | 1206（本轮 +42） | `logs/sulab-sft050-full-single_persona-seed1.log` | 19:53 起，21:38 停；12-11 续跑，**12-12 03:51 完成，1343/1343** |
+| sft025@0 | SFT-25 full-test 主段，code-sulab，`--resume` | 14e198c1 | [0,1090)，缺 [903,1090) 共 187 | 903（本轮 +40） | `logs/sulab-sft025-full-single_persona-seed1.log` | 19:53 起，21:38 停；12-11 续跑，**12-12 07:37 完成，1090/1090** |
+| sft025@1090 | SFT-25 分段，code-shard `9de457c`，`--resume` | 9833282e | [1090,1343)，缺 [1166,1343) 共 177 | 76（本轮 +46） | `logs/sulab-sft025-full-single_persona-seed1-from1090.log` | 19:53 起，21:38 停；12-11 续跑，**12-12 04:59 完成，253/253** |
+| grpo-direct@506 | Direct final（adapter sha `52027b0d…`），code-direct `624c921`，新目录 `--start-index 506` | e2b6567f | [506,1343) | 36：[506,542)，缺 [542,1343) 共 801；首题 506/seed 507/`941032515498` 与交接一致 | `logs/sulab-grpo-direct-final-full-single_persona-seed1-from506.log` | 19:53 起，21:38 停；12-11 续跑，**12-12 13:41 完成，837/837（拆为四段）** |
 
 ## 4. Evidence / decision / blocker log
 
@@ -73,6 +73,8 @@
 | 2026-12-11 21:48 | WP01 | **用户授权续跑**（其 Qwen4 服务与 jensen 隧道已停，三张卡释放）：备份段表为 `fulltest_jobs.tsv.bak-20261211` 后按 Next action 重启 `run_fulltest_queue.sh`；TEST 服务首次启动失败、脚本重启后健康。21:51–21:52 上卡：grpo-direct@506（e2b6567f，code-direct，交接 final adapter，`--resume --start-index 506`）、sft025@0（14e198c1，code-sulab）、sft025@1090（9833282e，code-shard）。**Direct 续跑核对**：第 37 行 = 清单第 542 题 `934921641506`，前 37 行与清单 [506,543) 顺序一致，原 36 行 sha256 `5bd42773…` 与 12-01 备份一致。**sft050@0 排队**：GPU0（2d78ded4）有他人进程（YuchenDai `OpenHumanValueMining` section5_1 gemma-2-9b-it，21:45 起，约 18.6 GB），按脚本规则待该卡空闲 ≥40 GiB 连续 3 次再启动。**红线记录**：主 Agent 本轮检查时在 sulab 调用了两次只读 `nvidia-smi` 查询，违反 collab/README 红线 9，此后改用 `torch.cuda.mem_get_info` | `run_fulltest_queue.log`；`logs/sulab-*-full-*.log` | 剩余 1302 题（sft050 137、sft025 187+177、Direct 801）；卡空出时脚本自动拆分 Direct 剩余题；全部完成后按 §4 合并规则生成 Direct mixed-backend 与 SFT-25 合并结果 |
 | 2026-12-01 21:15 | 全局 | **更正**：本表此前若干条时间由主 Agent 估写，晚于实际（曾写到 12-02 00:30）。已按 sulab `date` 与事件先后改为近似真实时间（带 ~）；合并规则确在 19:51 启动补评之前写定 | sulab `date`；git 提交顺序 | 之后时间一律取 sulab `date` |
 | 2026-12-01 19:40 | WP01 | BLOCKER：sulab SSH（100.100.56.83:2200）连接超时，公网入口 banner 超时 | 本机 ssh 重试多次 | 等待恢复；期间做本地资产接收与 CPU 审计 |
+| 2026-12-12 18:23 | WP01/WP02–WP04 | **Phase I 完整测试集全部完成，Direct 跨后端合并完成**。① 补评：sft050 于 03:51、sft025 于 07:37 合并，Direct 最后一段 13:41 到终点，队列 13:42 正常结束（`sft050=merged sft025=merged grpo-direct=segments_done`）；脚本自动把 Direct 拆为 [506,895)、[895,1013)、[1013,1188)、[1188,1343)。② 合并：按本表 2026-12-01 ~19:30 写定的规则，用 `356f896` 的 `merge_cross_backend_eval.py`（sulab 训练环境先跑 10 项测试，全过）合并 Ascend [0,506) 与上述四段；config/inputs 除路径外一致，清单 sha `610997d5…`、adapter sha `52027b0d…` 均核对，各段 git_dirty=false；1343 题无重复、题序与逐题 seed 连续，指标独立复算一致。③ 结果（Rsucc）：**E2 Direct 0.1072（mixed-backend；Ascend 段 0.1107、NVIDIA 段 88/837=0.1051）**、SFT-25 0.1124、SFT-50 0.1459。C3 Base→Direct +0.45pp [−1.49, 2.38] p=0.71 未检出；C5 +0.97pp 未检出；C6 +3.35pp Holm p=0.014；C7 +12.51pp p≈1e-20；D1 +0.67pp [−2.23, 3.57]。④ 审计、分析、诊断已按完整数据重跑：628 项指标一致，唯一 FAIL 为早期作废运行的旧问题；E2 新段 489 道“失败且未点目标”中 70.6% 目标已曝光，与 E0/E1/E3 重放结论一致。限制：两后端没有重叠题，后端影响未单独测；TEST `source_fingerprint` 标签两段不同（启动参数标签，非计算值） | sulab `runs/grpo-direct-final-full-single_persona-seed1-mixed-merged/{merge.json,eval/summary.json}`；`experiments/results/phase1_final/{README.md,analysis,diagnosis,eval_audit}` | 打包发布最终 Closeout Release，交学生校验 |
+| 2026-12-12 18:33 | WP05 | **最终 Release `phase1-final-closeout-v1` 发布**（5 附件，R080–R084，target `953bd8d`，非 Latest）：Direct 完整 1343（四段原始 + mixed-backend 合并）、SFT-25/50 完整 1343、最终分析快照、逐文件索引与 SHA256SUMS。密钥扫描的命中均为 TEST 环境版本号字符串的误报；从远端重新下载，包级 4/4、逐文件 205/205 一致。分析快照制作于发布前，不含本 Release 的登记条目 | Release `phase1-final-closeout-v1`；`collab/PHASE1_RELEASE_ASSETS.tsv` +5 行；`assets/master_artifact_manifest.csv` R080–R084 | 学生校验并回执（包级 4/4、逐文件 205/205）→ 更新 receipt_status、清理 sulab `handoff-final-20261212/` 等暂存、关闭 TEST 服务 |
 
 ## 5. Sub-agent and session handoff
 
@@ -90,14 +92,14 @@
 
 | Gate | Status | Evidence / remaining issue |
 |---|---|---|
-| G1 实验执行 | TODO | — |
-| G2 实验可信度 | TODO | — |
-| G3 工程与数据审计 | TODO | — |
-| G4 研究分析 | TODO | — |
-| G5 行为诊断 | TODO | — |
-| G6 下一阶段建议 | TODO | — |
-| G7 可复现交付 | TODO | — |
-| G8 资产发布 | TODO | — |
-| G9 学生实际接收 | TODO | — |
+| G1 实验执行 | DONE | 六个实验各 1343/1343 |
+| G2 实验可信度 | DONE | 628 项指标复算一致；E2 按预定规则合并 |
+| G3 工程与数据审计 | DONE | `experiments/results/phase1_final/{teacher,training,eval,engineering}_audit/` |
+| G4 研究分析 | DONE | `analysis/README.md`、`claims.csv` |
+| G5 行为诊断 | DONE | `diagnosis/README.md` §13；语义审查仅 60 条 |
+| G6 下一阶段建议 | DONE | `diagnosis/phase2_proposal.md` |
+| G7 可复现交付 | DONE | `regenerate.sh`、`scripts/phase1_final/` |
+| G8 资产发布 | DONE | Release `phase1-final-closeout-v1`，远端复核 205/205 |
+| G9 学生实际接收 | IN_PROGRESS | 此前 79 附件已 RECEIVED_VERIFIED；最终 Release 待回执 |
 
 最终必须区分老师侧任务完成、资产已发布、学生接收待确认、以及项目实际完成验收的状态。

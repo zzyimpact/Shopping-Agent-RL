@@ -29,17 +29,18 @@
    ]
   },
   "E2|full1343": {
-   "episodes": 506,
+   "episodes": 1343,
    "of": 1343,
    "shards": [
     [
-     "phase1-final-audit-handoff-v1/x/direct-grpo-fulltest-partial-and-ascend-logs/remote-final-20261128-2345/fulltest",
-     0,
-     506
+     "phase1-final-closeout-v1/x/direct-grpo-final-fulltest-1343/autodl-root/root/autodl-tmp/shop-rl-eval/runs/grpo-direct-final-full-single_persona-seed1-mixed-merged",
+     null,
+     null
     ]
    ],
    "devices": [
-    "Ascend 910B4"
+    "Ascend 910B4",
+    "sulab RTX 4090 D 48GB 单卡"
    ]
   },
   "E3|full1343": {
@@ -57,18 +58,13 @@
    ]
   },
   "SFT-25|full1343": {
-   "episodes": 893,
+   "episodes": 1343,
    "of": 1343,
    "shards": [
     [
-     "t014-grpo-fulltest-handoff-v1/x/sulab-sft025-full-single_persona-seed1/sulab-sft025-full-single_persona-seed1/run",
-     0,
-     863
-    ],
-    [
-     "t014-grpo-fulltest-handoff-v1/x/sulab-sft025-full-single_persona-seed1-from1090/sulab-sft025-full-single_persona-seed1-from1090/run",
-     1090,
-     1120
+     "phase1-final-closeout-v1/x/sft-subsets-fulltest-1343/autodl-root/root/autodl-tmp/shop-rl-eval/runs/sulab-sft025-full-single_persona-seed1-merged",
+     null,
+     null
     ]
    ],
    "devices": [
@@ -76,13 +72,13 @@
    ]
   },
   "SFT-50|full1343": {
-   "episodes": 1164,
+   "episodes": 1343,
    "of": 1343,
    "shards": [
     [
-     "t014-grpo-fulltest-handoff-v1/x/sulab-sft050-full-single_persona-seed1/sulab-sft050-full-single_persona-seed1/run",
-     0,
-     1164
+     "phase1-final-closeout-v1/x/sft-subsets-fulltest-1343/autodl-root/root/autodl-tmp/shop-rl-eval/runs/sulab-sft050-full-single_persona-seed1-merged",
+     null,
+     null
     ]
    ],
    "devices": [
@@ -205,7 +201,7 @@
  "label_counts": {
   "E0|full1343": {
    "SEARCH.NO_REWRITE_AFTER_FAIL": 607,
-   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 527,
+   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 396,
    "TOOL.INVALID": 395,
    "EVAL.INVALID_TERMINATES": 395,
    "STATE.LOOP": 392,
@@ -213,12 +209,12 @@
    "STATE.PAGE_CONFUSION": 286,
    "GROUND.ATTRIBUTE_NONTARGET": 284,
    "SEARCH.SINGLE_SHOT": 244,
+   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 178,
    "GROUND.NO_OPTION_SELECTED": 157,
    "GROUND.LEFT_TARGET": 128,
    "STATE.OPTION_RECLICK": 90,
    "GROUND.OPTION_ON_TARGET": 86,
    "STATE.CONTEXT_LIMIT": 57,
-   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 47,
    "GROUND.OVER_BUDGET": 41,
    "TERM.BUY_DESPITE_SELF_REPORTED_MISMATCH": 37,
    "STATE.LEFT_TARGET_AFTER_OPTION": 34,
@@ -232,7 +228,7 @@
   },
   "E1|full1343": {
    "SEARCH.NO_REWRITE_AFTER_FAIL": 695,
-   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 605,
+   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 574,
    "SEARCH.SINGLE_SHOT": 462,
    "GROUND.ATTRIBUTE_NONTARGET": 441,
    "STATE.LOOP": 225,
@@ -240,11 +236,11 @@
    "GROUND.OPTION_ON_TARGET": 170,
    "STATE.OPTION_RECLICK": 139,
    "GROUND.OVER_BUDGET": 85,
+   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 82,
    "GROUND.LEFT_TARGET": 73,
    "TOOL.INVALID": 63,
    "EVAL.INVALID_TERMINATES": 63,
    "GROUND.NO_OPTION_SELECTED": 61,
-   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 51,
    "STATE.CONTEXT_LIMIT": 42,
    "STATE.LEFT_TARGET_AFTER_OPTION": 31,
    "TERM.BUY_DESPITE_SELF_REPORTED_MISMATCH": 28,
@@ -258,35 +254,36 @@
    "SYSTEM.INFRA_RETRY": 4
   },
   "E2|full1343": {
-   "SEARCH.NO_REWRITE_AFTER_FAIL": 205,
+   "SEARCH.NO_REWRITE_AFTER_FAIL": 560,
+   "TOOL.INVALID": 394,
+   "EVAL.INVALID_TERMINATES": 394,
+   "STATE.LOOP": 353,
+   "TERM.NO_PURCHASE": 299,
+   "STATE.PAGE_CONFUSION": 298,
+   "GROUND.ATTRIBUTE_NONTARGET": 281,
+   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 241,
+   "SEARCH.SINGLE_SHOT": 234,
    "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 184,
-   "TOOL.INVALID": 146,
-   "EVAL.INVALID_TERMINATES": 146,
-   "STATE.LOOP": 135,
-   "TERM.NO_PURCHASE": 112,
-   "GROUND.ATTRIBUTE_NONTARGET": 104,
-   "STATE.PAGE_CONFUSION": 103,
-   "SEARCH.SINGLE_SHOT": 79,
-   "GROUND.NO_OPTION_SELECTED": 57,
-   "GROUND.LEFT_TARGET": 51,
-   "GROUND.OPTION_ON_TARGET": 48,
-   "STATE.OPTION_RECLICK": 29,
-   "STATE.CONTEXT_LIMIT": 20,
-   "GROUND.OVER_BUDGET": 18,
-   "STATE.LEFT_TARGET_AFTER_OPTION": 16,
-   "TERM.BUY_DESPITE_SELF_REPORTED_MISMATCH": 13,
-   "TOOL.OPTION_QUOTED": 11,
-   "GROUND.WRONG_CATEGORY": 11,
-   "TOOL.MALFORMED": 11,
-   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 10,
-   "RECOVERY.RECOVERED": 6,
-   "TOOL.NESTED_BRACKET": 3,
+   "GROUND.NO_OPTION_SELECTED": 156,
+   "GROUND.LEFT_TARGET": 138,
+   "GROUND.OPTION_ON_TARGET": 116,
+   "RETRIEVAL.TARGET_NOT_EXPOSED": 101,
+   "STATE.OPTION_RECLICK": 71,
+   "STATE.CONTEXT_LIMIT": 49,
+   "GROUND.OVER_BUDGET": 47,
+   "TERM.BUY_DESPITE_SELF_REPORTED_MISMATCH": 41,
+   "STATE.LEFT_TARGET_AFTER_OPTION": 40,
+   "TOOL.MALFORMED": 25,
+   "TOOL.OPTION_QUOTED": 24,
+   "GROUND.WRONG_CATEGORY": 20,
+   "RECOVERY.RECOVERED": 18,
+   "TOOL.NESTED_BRACKET": 4,
    "SYSTEM.INFRA_RETRY": 2,
    "EVAL.SUCCESS_NONTARGET": 2
   },
   "E3|full1343": {
    "SEARCH.NO_REWRITE_AFTER_FAIL": 674,
-   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 591,
+   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 568,
    "SEARCH.SINGLE_SHOT": 432,
    "GROUND.ATTRIBUTE_NONTARGET": 418,
    "STATE.LOOP": 230,
@@ -296,9 +293,9 @@
    "GROUND.LEFT_TARGET": 76,
    "GROUND.OVER_BUDGET": 72,
    "GROUND.NO_OPTION_SELECTED": 65,
+   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 64,
    "TOOL.INVALID": 63,
    "EVAL.INVALID_TERMINATES": 63,
-   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 41,
    "STATE.CONTEXT_LIMIT": 37,
    "STATE.LEFT_TARGET_AFTER_OPTION": 31,
    "STATE.PAGE_CONFUSION": 24,
@@ -313,62 +310,62 @@
    "STATE.PAGE_MODEL_MISMATCH_IN_HISTORY": 1
   },
   "SFT-25|full1343": {
-   "SEARCH.NO_REWRITE_AFTER_FAIL": 376,
-   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 317,
-   "TOOL.INVALID": 265,
-   "EVAL.INVALID_TERMINATES": 265,
-   "STATE.LOOP": 259,
-   "TERM.NO_PURCHASE": 227,
-   "STATE.PAGE_CONFUSION": 189,
-   "GROUND.ATTRIBUTE_NONTARGET": 182,
-   "SEARCH.SINGLE_SHOT": 147,
-   "GROUND.LEFT_TARGET": 107,
-   "GROUND.NO_OPTION_SELECTED": 101,
-   "GROUND.OPTION_ON_TARGET": 63,
-   "STATE.OPTION_RECLICK": 53,
-   "GROUND.OVER_BUDGET": 30,
-   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 29,
-   "STATE.LEFT_TARGET_AFTER_OPTION": 27,
-   "TERM.BUY_DESPITE_SELF_REPORTED_MISMATCH": 25,
-   "STATE.CONTEXT_LIMIT": 25,
-   "TOOL.OPTION_QUOTED": 17,
-   "TOOL.MALFORMED": 16,
-   "RECOVERY.RECOVERED": 11,
-   "GROUND.WRONG_CATEGORY": 9,
+   "SEARCH.NO_REWRITE_AFTER_FAIL": 558,
+   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 409,
+   "TOOL.INVALID": 388,
+   "EVAL.INVALID_TERMINATES": 388,
+   "STATE.LOOP": 382,
+   "TERM.NO_PURCHASE": 335,
+   "GROUND.ATTRIBUTE_NONTARGET": 287,
+   "STATE.PAGE_CONFUSION": 280,
+   "SEARCH.SINGLE_SHOT": 219,
+   "GROUND.LEFT_TARGET": 149,
+   "GROUND.NO_OPTION_SELECTED": 147,
+   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 126,
+   "GROUND.OPTION_ON_TARGET": 96,
+   "STATE.OPTION_RECLICK": 74,
+   "GROUND.OVER_BUDGET": 53,
+   "STATE.LEFT_TARGET_AFTER_OPTION": 40,
+   "STATE.CONTEXT_LIMIT": 37,
+   "TERM.BUY_DESPITE_SELF_REPORTED_MISMATCH": 35,
+   "TOOL.MALFORMED": 24,
+   "TOOL.OPTION_QUOTED": 23,
+   "RECOVERY.RECOVERED": 16,
+   "GROUND.WRONG_CATEGORY": 13,
+   "SYSTEM.INFRA_RETRY": 5,
    "EVAL.SUCCESS_NONTARGET": 4,
-   "SYSTEM.INFRA_RETRY": 2,
-   "TOOL.NESTED_BRACKET": 2
+   "TOOL.NESTED_BRACKET": 4
   },
   "SFT-50|full1343": {
-   "SEARCH.NO_REWRITE_AFTER_FAIL": 514,
-   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 454,
-   "GROUND.ATTRIBUTE_NONTARGET": 308,
-   "SEARCH.SINGLE_SHOT": 266,
-   "STATE.LOOP": 264,
-   "TOOL.INVALID": 264,
-   "EVAL.INVALID_TERMINATES": 264,
-   "TERM.NO_PURCHASE": 218,
-   "STATE.PAGE_CONFUSION": 174,
-   "GROUND.NO_OPTION_SELECTED": 149,
-   "GROUND.OPTION_ON_TARGET": 113,
-   "GROUND.LEFT_TARGET": 102,
-   "STATE.OPTION_RECLICK": 85,
-   "GROUND.OVER_BUDGET": 62,
-   "STATE.CONTEXT_LIMIT": 41,
-   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 41,
-   "STATE.LEFT_TARGET_AFTER_OPTION": 31,
-   "TOOL.OPTION_QUOTED": 27,
-   "TOOL.MALFORMED": 21,
-   "TERM.BUY_DESPITE_SELF_REPORTED_MISMATCH": 20,
-   "GROUND.WRONG_CATEGORY": 16,
-   "RECOVERY.RECOVERED": 14,
+   "SEARCH.NO_REWRITE_AFTER_FAIL": 605,
+   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 500,
+   "GROUND.ATTRIBUTE_NONTARGET": 361,
+   "STATE.LOOP": 316,
+   "SEARCH.SINGLE_SHOT": 310,
+   "TOOL.INVALID": 292,
+   "EVAL.INVALID_TERMINATES": 292,
+   "TERM.NO_PURCHASE": 265,
+   "STATE.PAGE_CONFUSION": 196,
+   "GROUND.NO_OPTION_SELECTED": 169,
+   "GROUND.OPTION_ON_TARGET": 127,
+   "GROUND.LEFT_TARGET": 123,
+   "STATE.OPTION_RECLICK": 100,
+   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 83,
+   "GROUND.OVER_BUDGET": 73,
+   "STATE.CONTEXT_LIMIT": 46,
+   "STATE.LEFT_TARGET_AFTER_OPTION": 39,
+   "TOOL.OPTION_QUOTED": 28,
+   "TERM.BUY_DESPITE_SELF_REPORTED_MISMATCH": 27,
+   "TOOL.MALFORMED": 22,
+   "RECOVERY.RECOVERED": 18,
+   "GROUND.WRONG_CATEGORY": 17,
    "TOOL.NESTED_BRACKET": 4,
    "EVAL.SUCCESS_NONTARGET": 4,
-   "SYSTEM.INFRA_RETRY": 2
+   "SYSTEM.INFRA_RETRY": 4
   },
   "E0|fixed128": {
    "SEARCH.NO_REWRITE_AFTER_FAIL": 55,
-   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 43,
+   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 42,
    "TOOL.INVALID": 40,
    "EVAL.INVALID_TERMINATES": 40,
    "STATE.LOOP": 34,
@@ -379,7 +376,7 @@
    "GROUND.NO_OPTION_SELECTED": 17,
    "GROUND.LEFT_TARGET": 14,
    "GROUND.OPTION_ON_TARGET": 10,
-   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 9,
+   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 10,
    "STATE.LEFT_TARGET_AFTER_OPTION": 6,
    "GROUND.OVER_BUDGET": 6,
    "STATE.OPTION_RECLICK": 6,
@@ -392,7 +389,7 @@
   },
   "E1|fixed128": {
    "SEARCH.NO_REWRITE_AFTER_FAIL": 61,
-   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 47,
+   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 46,
    "SEARCH.SINGLE_SHOT": 43,
    "GROUND.ATTRIBUTE_NONTARGET": 42,
    "GROUND.OPTION_ON_TARGET": 19,
@@ -402,9 +399,9 @@
    "GROUND.NO_OPTION_SELECTED": 11,
    "GROUND.OVER_BUDGET": 10,
    "GROUND.LEFT_TARGET": 9,
+   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 8,
    "TOOL.INVALID": 7,
    "EVAL.INVALID_TERMINATES": 7,
-   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 7,
    "STATE.LEFT_TARGET_AFTER_OPTION": 4,
    "TOOL.OPTION_QUOTED": 4,
    "TOOL.MALFORMED": 3,
@@ -417,7 +414,7 @@
   },
   "SFT-25|fixed128": {
    "SEARCH.NO_REWRITE_AFTER_FAIL": 54,
-   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 41,
+   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 38,
    "TOOL.INVALID": 37,
    "EVAL.INVALID_TERMINATES": 37,
    "SEARCH.SINGLE_SHOT": 31,
@@ -427,7 +424,7 @@
    "TERM.NO_PURCHASE": 26,
    "GROUND.NO_OPTION_SELECTED": 25,
    "GROUND.LEFT_TARGET": 14,
-   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 10,
+   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 13,
    "GROUND.OPTION_ON_TARGET": 10,
    "GROUND.OVER_BUDGET": 6,
    "STATE.OPTION_RECLICK": 4,
@@ -440,7 +437,7 @@
   },
   "SFT-50|fixed128": {
    "SEARCH.NO_REWRITE_AFTER_FAIL": 61,
-   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 52,
+   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 49,
    "GROUND.ATTRIBUTE_NONTARGET": 46,
    "SEARCH.SINGLE_SHOT": 39,
    "TOOL.INVALID": 27,
@@ -449,7 +446,7 @@
    "STATE.PAGE_CONFUSION": 21,
    "TERM.NO_PURCHASE": 19,
    "GROUND.NO_OPTION_SELECTED": 17,
-   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 11,
+   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 14,
    "GROUND.LEFT_TARGET": 8,
    "STATE.OPTION_RECLICK": 8,
    "GROUND.OPTION_ON_TARGET": 8,
@@ -487,12 +484,12 @@
   "E3@ckpt26|fixed128": {
    "SEARCH.NO_REWRITE_AFTER_FAIL": 64,
    "GROUND.ATTRIBUTE_NONTARGET": 48,
-   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 47,
+   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 45,
    "SEARCH.SINGLE_SHOT": 43,
    "GROUND.OPTION_ON_TARGET": 21,
    "STATE.LOOP": 17,
    "TERM.NO_PURCHASE": 15,
-   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 11,
+   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 13,
    "STATE.OPTION_RECLICK": 11,
    "GROUND.LEFT_TARGET": 10,
    "GROUND.NO_OPTION_SELECTED": 8,
@@ -511,7 +508,7 @@
    "SEARCH.NO_REWRITE_AFTER_FAIL": 54,
    "TOOL.INVALID": 42,
    "EVAL.INVALID_TERMINATES": 42,
-   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 41,
+   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 39,
    "STATE.PAGE_CONFUSION": 37,
    "STATE.LOOP": 35,
    "TERM.NO_PURCHASE": 27,
@@ -523,8 +520,8 @@
    "STATE.OPTION_RECLICK": 11,
    "STATE.LEFT_TARGET_AFTER_OPTION": 9,
    "STATE.CONTEXT_LIMIT": 8,
+   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 7,
    "GROUND.OVER_BUDGET": 5,
-   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 5,
    "TERM.BUY_DESPITE_SELF_REPORTED_MISMATCH": 4,
    "TOOL.MALFORMED": 4,
    "TOOL.OPTION_QUOTED": 2,
@@ -535,7 +532,7 @@
   "27B-ref|fixed128": {
    "GROUND.ATTRIBUTE_NONTARGET": 44,
    "TOOL.MALFORMED": 43,
-   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 39,
+   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 37,
    "SEARCH.NO_REWRITE_AFTER_FAIL": 33,
    "SEARCH.SINGLE_SHOT": 32,
    "TERM.BUY_DESPITE_SELF_REPORTED_MISMATCH": 13,
@@ -544,6 +541,7 @@
    "STATE.LEFT_TARGET_AFTER_OPTION": 6,
    "GROUND.OPTION_ON_TARGET": 3,
    "GROUND.WRONG_CATEGORY": 2,
+   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 2,
    "STATE.LOOP": 1,
    "STATE.OPTION_RECLICK": 1,
    "TERM.NO_PURCHASE": 1,
@@ -555,73 +553,74 @@
   "E0|full1343": {
    "TOOL.INVALID": 395,
    "STATE.LOOP": 328,
-   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 274,
+   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 207,
    "SUCCESS": 136,
+   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 91,
    "GROUND.OPTION_ON_TARGET": 86,
    "STATE.CONTEXT_LIMIT": 57,
-   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 24,
    "TOOL.MALFORMED": 22,
    "GROUND.LEFT_TARGET": 19,
    "EVAL.SUCCESS_NONTARGET": 2
   },
   "E1|full1343": {
-   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 455,
+   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 434,
    "SUCCESS": 353,
    "STATE.LOOP": 182,
    "GROUND.OPTION_ON_TARGET": 170,
    "TOOL.INVALID": 63,
+   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 60,
    "STATE.CONTEXT_LIMIT": 42,
-   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 39,
    "TOOL.MALFORMED": 16,
    "GROUND.LEFT_TARGET": 12,
    "EVAL.SUCCESS_NONTARGET": 11
   },
   "E2|full1343": {
-   "TOOL.INVALID": 146,
-   "STATE.LOOP": 112,
+   "TOOL.INVALID": 394,
+   "STATE.LOOP": 299,
+   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 148,
+   "SUCCESS": 142,
+   "GROUND.OPTION_ON_TARGET": 116,
    "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 100,
-   "SUCCESS": 54,
-   "GROUND.OPTION_ON_TARGET": 48,
-   "STATE.CONTEXT_LIMIT": 20,
-   "TOOL.MALFORMED": 11,
-   "GROUND.LEFT_TARGET": 9,
-   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 4,
+   "STATE.CONTEXT_LIMIT": 49,
+   "RETRIEVAL.TARGET_NOT_EXPOSED": 45,
+   "TOOL.MALFORMED": 25,
+   "GROUND.LEFT_TARGET": 23,
    "EVAL.SUCCESS_NONTARGET": 2
   },
   "E3|full1343": {
-   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 443,
+   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 425,
    "SUCCESS": 369,
    "STATE.LOOP": 191,
    "GROUND.OPTION_ON_TARGET": 169,
    "TOOL.INVALID": 63,
+   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 47,
    "STATE.CONTEXT_LIMIT": 37,
-   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 29,
    "TOOL.MALFORMED": 23,
    "EVAL.SUCCESS_NONTARGET": 10,
    "GROUND.LEFT_TARGET": 9
   },
   "SFT-25|full1343": {
-   "TOOL.INVALID": 265,
-   "STATE.LOOP": 227,
-   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 177,
-   "SUCCESS": 92,
-   "GROUND.OPTION_ON_TARGET": 63,
-   "STATE.CONTEXT_LIMIT": 25,
-   "TOOL.MALFORMED": 16,
-   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 13,
-   "GROUND.LEFT_TARGET": 11,
+   "TOOL.INVALID": 388,
+   "STATE.LOOP": 335,
+   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 223,
+   "SUCCESS": 147,
+   "GROUND.OPTION_ON_TARGET": 96,
+   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 70,
+   "STATE.CONTEXT_LIMIT": 37,
+   "TOOL.MALFORMED": 24,
+   "GROUND.LEFT_TARGET": 19,
    "EVAL.SUCCESS_NONTARGET": 4
   },
   "SFT-50|full1343": {
-   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 296,
-   "TOOL.INVALID": 264,
-   "STATE.LOOP": 218,
-   "SUCCESS": 165,
-   "GROUND.OPTION_ON_TARGET": 113,
-   "STATE.CONTEXT_LIMIT": 41,
-   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 27,
-   "TOOL.MALFORMED": 21,
-   "GROUND.LEFT_TARGET": 15,
+   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 320,
+   "TOOL.INVALID": 292,
+   "STATE.LOOP": 265,
+   "SUCCESS": 192,
+   "GROUND.OPTION_ON_TARGET": 127,
+   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 59,
+   "STATE.CONTEXT_LIMIT": 46,
+   "TOOL.MALFORMED": 22,
+   "GROUND.LEFT_TARGET": 16,
    "EVAL.SUCCESS_NONTARGET": 4
   },
   "E0|fixed128": {
@@ -636,12 +635,12 @@
    "TOOL.MALFORMED": 3
   },
   "E1|fixed128": {
-   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 38,
+   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 37,
    "SUCCESS": 35,
    "GROUND.OPTION_ON_TARGET": 19,
    "STATE.LOOP": 14,
    "TOOL.INVALID": 7,
-   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 6,
+   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 7,
    "TOOL.MALFORMED": 3,
    "STATE.CONTEXT_LIMIT": 3,
    "GROUND.LEFT_TARGET": 2,
@@ -649,22 +648,22 @@
   },
   "SFT-25|fixed128": {
    "TOOL.INVALID": 37,
-   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 27,
    "STATE.LOOP": 26,
+   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 25,
    "SUCCESS": 13,
    "GROUND.OPTION_ON_TARGET": 10,
-   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 7,
+   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 9,
    "STATE.CONTEXT_LIMIT": 4,
    "EVAL.SUCCESS_NONTARGET": 2,
    "GROUND.LEFT_TARGET": 1,
    "TOOL.MALFORMED": 1
   },
   "SFT-50|fixed128": {
-   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 39,
+   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 38,
    "TOOL.INVALID": 27,
    "STATE.LOOP": 19,
    "SUCCESS": 18,
-   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 8,
+   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 9,
    "GROUND.OPTION_ON_TARGET": 8,
    "TOOL.MALFORMED": 4,
    "STATE.CONTEXT_LIMIT": 4,
@@ -681,12 +680,12 @@
    "GROUND.LEFT_TARGET": 2
   },
   "E3@ckpt26|fixed128": {
-   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 41,
+   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 39,
    "SUCCESS": 30,
    "GROUND.OPTION_ON_TARGET": 21,
    "STATE.LOOP": 15,
+   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 10,
    "TOOL.INVALID": 8,
-   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 8,
    "STATE.CONTEXT_LIMIT": 2,
    "GROUND.LEFT_TARGET": 2,
    "TOOL.MALFORMED": 1
@@ -694,20 +693,21 @@
   "E2@ckpt14|fixed128": {
    "TOOL.INVALID": 42,
    "STATE.LOOP": 27,
-   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 19,
+   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 18,
    "GROUND.OPTION_ON_TARGET": 12,
    "SUCCESS": 8,
    "STATE.CONTEXT_LIMIT": 8,
-   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 5,
+   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 6,
    "TOOL.MALFORMED": 4,
    "GROUND.LEFT_TARGET": 3
   },
   "27B-ref|fixed128": {
    "TOOL.MALFORMED": 43,
-   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 38,
+   "RETR_OR_SELECT.TARGET_NEVER_CLICKED": 36,
    "SUCCESS": 35,
    "GROUND.LEFT_TARGET": 7,
    "GROUND.OPTION_ON_TARGET": 3,
+   "SELECT.TARGET_EXPOSED_NOT_CLICKED": 2,
    "STATE.LOOP": 1,
    "EVAL.SUCCESS_NONTARGET": 1
   }
@@ -740,17 +740,18 @@
    "product_click_on_item": 1
   },
   "E2|full1343": {
-   "buy_now_on_subpage": 72,
-   "option_text_not_available": 28,
-   "option_text_quoted": 11,
-   "features_unavailable_on_sub": 11,
-   "option_click_on_results": 8,
-   "option_click_on_sub": 7,
-   "product_click_on_item": 2,
-   "prev_on_first_results_page": 2,
-   "product_id_not_on_page": 2,
-   "description_unavailable_on_sub": 2,
-   "buy_now_on_search": 1
+   "buy_now_on_subpage": 202,
+   "option_text_not_available": 56,
+   "features_unavailable_on_sub": 39,
+   "option_text_quoted": 24,
+   "option_click_on_results": 19,
+   "description_unavailable_on_sub": 19,
+   "option_click_on_sub": 14,
+   "prev_on_first_results_page": 8,
+   "product_id_not_on_page": 8,
+   "product_click_on_item": 3,
+   "buy_now_on_search": 1,
+   "back_to_search_unavailable_on_search": 1
   },
   "E3|full1343": {
    "option_text_not_available": 23,
@@ -765,29 +766,32 @@
    "option_click_on_results": 1
   },
   "SFT-25|full1343": {
-   "buy_now_on_subpage": 121,
-   "option_text_not_available": 45,
-   "features_unavailable_on_sub": 22,
-   "description_unavailable_on_sub": 17,
-   "option_text_quoted": 17,
-   "option_click_on_sub": 15,
-   "option_click_on_results": 10,
-   "product_id_not_on_page": 9,
-   "prev_on_first_results_page": 5,
-   "product_click_on_item": 3,
-   "reviews_unavailable_on_sub": 1
+   "buy_now_on_subpage": 173,
+   "option_text_not_available": 69,
+   "features_unavailable_on_sub": 33,
+   "description_unavailable_on_sub": 28,
+   "option_text_quoted": 23,
+   "option_click_on_sub": 22,
+   "option_click_on_results": 13,
+   "product_id_not_on_page": 10,
+   "product_click_on_item": 7,
+   "prev_on_first_results_page": 6,
+   "reviews_unavailable_on_sub": 1,
+   "buy_now_on_search": 1,
+   "option_click_on_search": 1,
+   "back_to_search_unavailable_on_search": 1
   },
   "SFT-50|full1343": {
-   "buy_now_on_subpage": 113,
-   "option_text_not_available": 49,
-   "option_text_quoted": 27,
+   "buy_now_on_subpage": 129,
+   "option_text_not_available": 53,
+   "option_text_quoted": 28,
    "features_unavailable_on_sub": 26,
-   "option_click_on_sub": 15,
-   "description_unavailable_on_sub": 10,
-   "product_id_not_on_page": 10,
+   "option_click_on_sub": 18,
+   "description_unavailable_on_sub": 12,
+   "product_id_not_on_page": 11,
    "option_click_on_results": 8,
    "prev_on_first_results_page": 4,
-   "product_click_on_item": 2
+   "product_click_on_item": 3
   },
   "E0|fixed128": {
    "buy_now_on_subpage": 22,
@@ -869,9 +873,9 @@
    "token_cap_truncated": 1
   },
   "E2|full1343": {
-   "fullwidth_or_missing_bracket": 5,
-   "nested_bracket_option": 3,
-   "token_cap_truncated": 3
+   "fullwidth_or_missing_bracket": 15,
+   "token_cap_truncated": 6,
+   "nested_bracket_option": 4
   },
   "E3|full1343": {
    "fullwidth_or_missing_bracket": 11,
@@ -880,12 +884,13 @@
    "other_noncanonical": 1
   },
   "SFT-25|full1343": {
-   "fullwidth_or_missing_bracket": 9,
-   "token_cap_truncated": 5,
-   "nested_bracket_option": 2
+   "fullwidth_or_missing_bracket": 12,
+   "token_cap_truncated": 7,
+   "nested_bracket_option": 4,
+   "other_noncanonical": 1
   },
   "SFT-50|full1343": {
-   "fullwidth_or_missing_bracket": 11,
+   "fullwidth_or_missing_bracket": 12,
    "token_cap_truncated": 6,
    "nested_bracket_option": 4
   },
@@ -943,12 +948,13 @@
    "other": 2
   },
   "E2|full1343": {
-   "detail_page_oscillation": 57,
-   "option_reclick": 29,
-   "identical_search_repeat": 16,
-   "product_hopping": 12,
-   "search_back_no_click": 11,
-   "search_back_cycle": 7
+   "detail_page_oscillation": 158,
+   "option_reclick": 71,
+   "identical_search_repeat": 40,
+   "product_hopping": 37,
+   "search_back_no_click": 28,
+   "search_back_cycle": 12,
+   "other": 2
   },
   "E3|full1343": {
    "option_reclick": 141,
@@ -959,21 +965,21 @@
    "other": 1
   },
   "SFT-25|full1343": {
-   "detail_page_oscillation": 102,
-   "identical_search_repeat": 52,
-   "option_reclick": 51,
-   "search_back_no_click": 24,
-   "product_hopping": 20,
-   "search_back_cycle": 3
+   "detail_page_oscillation": 160,
+   "identical_search_repeat": 76,
+   "option_reclick": 72,
+   "search_back_no_click": 31,
+   "product_hopping": 28,
+   "search_back_cycle": 5
   },
   "SFT-50|full1343": {
-   "option_reclick": 84,
-   "detail_page_oscillation": 60,
-   "identical_search_repeat": 59,
-   "product_hopping": 24,
-   "search_back_no_click": 22,
-   "other": 5,
-   "search_back_cycle": 5
+   "option_reclick": 99,
+   "detail_page_oscillation": 73,
+   "identical_search_repeat": 70,
+   "product_hopping": 30,
+   "search_back_no_click": 28,
+   "search_back_cycle": 6,
+   "other": 5
   },
   "E0|fixed128": {
    "detail_page_oscillation": 16,
@@ -1122,50 +1128,46 @@
   "Base→Direct GRPO": {
    "left": "E0",
    "right": "E2",
-   "common_tasks": 506,
-   "regressed": 41,
-   "both_fail": 409,
-   "improved": 42,
-   "both_success": 14,
-   "net": 1,
-   "mcnemar_z": 0.10976425998969035,
-   "coverage_note": "仅 506 题同题子集",
+   "common_tasks": 1343,
+   "regressed": 87,
+   "both_fail": 1112,
+   "improved": 93,
+   "both_success": 51,
+   "net": 6,
+   "mcnemar_z": 0.4472135954999579,
+   "coverage_note": "",
    "top_transitions": [
     [
      "step_limit_loop->invalid_action",
-     33
+     84
     ],
     [
      "attribute_mismatch->invalid_action",
-     31
+     72
     ],
     [
      "invalid_action->step_limit_loop",
-     27
+     70
     ],
     [
      "invalid_action->attribute_mismatch",
-     24
+     65
     ],
     [
      "step_limit_loop->attribute_mismatch",
-     19
-    ],
-    [
-     "invalid_action->option_mismatch",
-     18
-    ],
-    [
-     "success->invalid_action",
-     17
+     55
     ],
     [
      "attribute_mismatch->step_limit_loop",
-     16
+     49
+    ],
+    [
+     "invalid_action->option_mismatch",
+     45
     ],
     [
      "invalid_action->success",
-     15
+     38
     ]
    ]
   },
@@ -1219,11 +1221,11 @@
    "common_tasks": 1343,
    "all_fail": 823,
    "all_success": 64,
-   "e1_e3_same_cause_in_all_fail": 510,
+   "e1_e3_same_cause_in_all_fail": 502,
    "all_fail_e3_cause_counts": [
     [
      "RETR_OR_SELECT.TARGET_NEVER_CLICKED",
-     405
+     388
     ],
     [
      "STATE.LOOP",
@@ -1238,6 +1240,10 @@
      51
     ],
     [
+     "SELECT.TARGET_EXPOSED_NOT_CLICKED",
+     35
+    ],
+    [
      "STATE.CONTEXT_LIMIT",
      32
     ],
@@ -1246,19 +1252,15 @@
      21
     ],
     [
-     "SELECT.TARGET_EXPOSED_NOT_CLICKED",
-     18
-    ],
-    [
      "GROUND.LEFT_TARGET",
      8
     ]
    ]
   },
   "four_model": {
-   "common_tasks": 506,
-   "all_fail": 297,
-   "all_success": 7,
+   "common_tasks": 1343,
+   "all_fail": 797,
+   "all_success": 26,
    "note": "E2 未补齐前仅覆盖 E2 已评题"
   }
  },
@@ -1327,16 +1329,16 @@
   "note": "TRAIN 任务，与学生 TEST 不同题；只作独立对照。genuine = status∈{candidate_success, terminal_unsuccessful, invalid/malformed/max_steps}。"
  },
  "bank": {
-  "entries": 3623,
+  "entries": 4372,
   "by_experiment": {
    "E0": 1207,
    "E1": 990,
-   "E2": 452,
+   "E2": 1201,
    "E3": 974
   },
-  "rule_labeled": 3623,
+  "rule_labeled": 4372,
   "agent_reviewed": 60,
-  "agent_reviewed_share": 0.016560861164780567,
+  "agent_reviewed_share": 0.013723696248856358,
   "agent_reviewed_by_experiment": {
    "E0": 10,
    "E1": 20,
@@ -1346,9 +1348,9 @@
   "agent_review_agree_with_rule_primary": 48,
   "orphan_reviews": [],
   "confidence": {
-   "low": 1272,
-   "high": 1160,
-   "medium": 1191
+   "low": 1166,
+   "high": 1466,
+   "medium": 1740
   }
  },
  "inputs": {

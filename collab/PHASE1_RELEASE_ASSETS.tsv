@@ -83,3 +83,6 @@ phase1-final-closeout-v1	sft-subsets-fulltest-1343.tar.gz	11788533	ce5fb92b0ca96
 phase1-final-closeout-v1	phase1-final-analysis.tar.gz	10046946	c80689346668861a56d4695359c982987b2e53b093099ac253d3aaa56bf65a34	phase1_final/ 完整快照（含 3 个未入 Git 的诊断大表新版）、scripts/phase1_final/、STATUS，共 127 文件 / 28,038,643 B	yb 仓库工作树（953bd8d + 2026-12-12 分析更新，发布前快照）	experiments/results/phase1_final/README.md	最终分析；取代 phase1-closeout-interim-v1 的诊断大表	否
 phase1-final-closeout-v1	files.tsv.gz	10822	93e8ae3ed7838db7a4da7f4355a245813292eb6752018c698a6f5c10f6b90aa9	205 行逐文件索引（附件、路径、字节、sha256）	本 Release 3 个 tar.gz	直接读取文件	发布附件	否
 phase1-final-closeout-v1	SHA256SUMS	378	e978396397c6e103c5b93fa456329c526cda235bc9e484bb1192721c6e801b24	本 Release 其余 4 个附件的 sha256	本 Release	直接读取文件	发布附件	否
+phase1-mac-benchmark-v1	t011-mac-benchmark-raw.tar.gz	151314	1049a0255af4e2b04a7955d95a7cf7608b38e829f2e4518ec1c33a2baa29d9bd	T-011 Mac 测速原始产物，89 文件 / 1273152 B	老师 MacBook Pro 项目目录（eb1a270）	docs/MAC_EVAL_BENCHMARK.md	补交 N016；diagnostic_only	否
+phase1-mac-benchmark-v1	files.tsv.gz	4358	db5296cbee637b73c073919098be634d4980294e85e25635f242c87301c278cc	89 行逐文件索引（附件、路径、字节、sha256）	本 Release	直接读取文件	发布附件	否
+phase1-mac-benchmark-v1	SHA256SUMS	175	55026994a3d9b4744deaf6c9b0e11659786096532e4be3565aa61162d5cd7176	本 Release 其余 2 个附件的 sha256	本 Release	直接读取文件	发布附件	否

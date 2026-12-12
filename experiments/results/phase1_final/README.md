@@ -1,6 +1,6 @@
 # Phase I 最终报告入口（Shopping-Agent-RL · single_persona）
 
-> 状态：**实验与分析已完成（2026-12-12）**。六个实验的 full-test 均已覆盖 1343 题，审计、分析和诊断已按完整数据重跑；最终 Release 的学生接收确认待回执。
+> 状态：**Phase I 全部实验、分析与学生侧最终接收验收已完成（2026-12-12）**。六个实验的 full-test 均已覆盖 1,343 题并通过本机接收校验（Release `phase1-final-closeout-v1`：包级 4/4、全 5 附件 5/5、逐文件 205/205 PASS），此前遗留的 1,302 条正式评测待办正式关闭。
 > 任务书：`collab/phase1-closeout/`；持久状态与决策日志：`collab/phase1-closeout/STATUS.md`。
 
 ## 1. Executive Summary
@@ -51,7 +51,7 @@
 
 然后做第一次 V1→V2：不训练，在 Agent 层加入“规格状态回显 + 动作校验”，在 TRAIN 中划出的 Dev 集上做配对评测。详见 `diagnosis/phase2_proposal.md`。
 
-**未完成。** 学生对最终 Release 的接收确认；E2 的跨后端敏感性抽样（可选，需要 GPU，未安排）；诊断的语义审查没有覆盖 E2 新增样本。
+**未完成与保留限制。** 最终 Release 学生侧接收校验已完成并出具回执（待老师侧据此清理 sulab 暂存副本并关闭 TEST 服务）；E2 的跨后端敏感性抽样（可选，需要 GPU，未安排）；诊断的语义审查仍沿用原 60 条，未追加 E2 新增样本。
 
 ## 2. 报告与数据索引
 
@@ -81,7 +81,7 @@
 | G6 下一阶段建议 | 完成 | `diagnosis/phase2_proposal.md`；Phase II 已由学生侧另行推进 |
 | G7 可复现交付 | 完成 | 脚本、`regenerate.sh` 与接收脚本 |
 | G8 资产发布 | 完成 | `phase1-final-closeout-v1` |
-| G9 学生接收 | 待回执 | 此前 79 个附件已 RECEIVED_VERIFIED；最终 Release 待学生校验 |
+| G9 学生接收 | 完成 | 全部 84/84 个已发布附件已 `RECEIVED_VERIFIED`；`phase1-final-closeout-v1` 本机包级 4/4（全 5 附件 5/5）、逐文件 205/205 PASS（2026-12-12） |
 
 ## 4. 原始资产位置（摘要）
 

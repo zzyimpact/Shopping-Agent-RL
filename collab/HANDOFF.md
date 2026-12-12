@@ -435,3 +435,15 @@
 
   逐项说明：4 个“回归”是新增的跨后端合并测试，本机因缺 torch（经 `eval_policy` 间接导入，与基线上同样失败的 `test_merge_eval_shards` 同因）失败，sulab 训练环境 10 passed；“冻结合同”命中的是审计脚本**只读导入** `sanitize_persona` 做比对，未改冻结合同，是否 `--ack-frozen` 请学生/老师拍板；“密钥形状”为误报（`task-scoped-v3-multisession` 中的 `sk-scoped…`）；4 处宽泛 except 都在只读审计脚本，为缺包/缺依赖时的降级并有注释；代码增量来自本轮分析脚本，未改训练/评测逻辑。
 - **Open**：GPU 重新授权后续跑 1302 题 → Direct 跨后端合并 → 重跑分析/诊断 → WP05 交付。环境重放抽样与 EA-01/02 离线 NLL 辨别实验（单卡约 10 分钟）待老师决定。
+
+### 2026-12-12 | Phase I Final Closeout 学生侧接收与验收通过（Release `phase1-final-closeout-v1`，关闭 1,302 条遗留评测待办）
+
+- **Git 同步**：本地主线 `main` 从 Phase II 交付 commit `5509551` 安全 fast-forward 至老师侧交付 commit `15b0dd7`（仅含 Phase I 43 个文件，零冲突）；Phase II 冻结成果（Harness V2.2 `438607e` / tag `phase2-harness-v2.2`、Dev-SP-256 v1.1、Evaluation V2、MLX 8-bit E0/E1 完整 256×2 基线 `5509551`）完整保留。顺手修复 `scripts/phase1_final/receive_assets.sh` 第 23 行在 macOS Bash 3.2 `set -u` 下空数组展开报错（`${args[@]+"${args[@]}"}`）。
+- **本地接收路径**：`/Users/zzy/Desktop/Coding/shop-rl/phase1-assets-intake/phase1-final-closeout-v1/`（共 5 附件、31,430,197 B，回执 `receipt-20261212T105000Z.jsonl`，独立两级校验报告 `verify-20261212-final-closeout-v1.{txt,json}`，本地总清单 `LOCAL_ASSET_RECEIPT_MANIFEST.csv` 更新至 8 Releases / 84/84 附件全部 `RECEIVED_VERIFIED`）。
+- **两级完整性校验**：
+  - 附件级：`sha256sum -c SHA256SUMS` **4/4 PASS**；全部 5 附件（含 `SHA256SUMS` 自身 378 B / `e9783963…`）对照 `collab/PHASE1_RELEASE_ASSETS.tsv` **5/5 PASS**。
+  - 包内逐文件：依据 `files.tsv.gz`（205 行，SHA-256 `93e8ae3e…`）**205/205 PASS**（43 + 35 + 127），0 缺失、0 额外文件、0 重复记录、0 哈希/大小不符。
+- **三组正式评测与跨平台合并验收**：E2 Direct GRPO（mixed-backend：Ascend `[0,506)` + NVIDIA 4 段 `[506,1343)`）、SFT-25%（`[0,1090)+[1090,1343)`）、SFT-50%（`[0,1343)`）均严格覆盖冻结 `test_single_persona.json`（`610997d5…`）完整 1,343 题、0 重复/缺失；各分片与合并产物逐行一致；Ascend 段与本地原件 `50535cc0…` 及 adapter `52027b0d…` 一致；NVIDIA 四段 `config.json`/`inputs` 除路径外与 Ascend 零差异且 100% 含 `policy_observation`（10,071/10,071 轮）。6 组原始 `episodes.jsonl` 独立复算与 `summary.json`、`main_metrics.csv`、`episodes_long.csv.gz`、`paired_comparisons.csv` 完全一致（Base→Direct +0.45 pp `p=0.71`、Base→SFT-25% +0.97 pp `p=0.38`、SFT-25%→SFT-50% +3.35 pp `p=0.0034`、SFT-50%→SFT-100% +12.51 pp `p=1.2e-20`）。
+- **保留限制**：E2 为跨硬件 mixed-backend 且两段无重叠题，无法独立估计硬件差异；`source_fingerprint` 差异为环境启动参数标签差异；诊断语义审查仍沿用原 60 条；SFT 数据量与更新步数同比例变化。
+- **工程验证**：合并工具 10 项测试全部通过；`tools/handoff.py --verify --base 5509551` 通过（0 回归）；Phase II CPU + 真实 ShopSimulator 回归套件 226 passed / 3 skipped / 0 failed。
+- **后续动作**：此前遗留 1,302 条正式评测待办正式关闭，G1–G9 全部完成；已满足老师侧更新状态、清理 `handoff-final-20261212/` 暂存目录及关闭 sulab TEST 服务（5200）的条件。Phase II 保持 READY FOR TEACHER DATA V2 DESIGN DISCUSSION，未启动新实验。

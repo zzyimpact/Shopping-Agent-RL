@@ -20,7 +20,7 @@ for TAG in "$@"; do
   dir="$ROOT/$TAG"; mkdir -p "$dir"
   echo "== $TAG → $dir"
   args=(); [ -n "${PATTERN:-}" ] && args=(-p "$PATTERN" -p SHA256SUMS)
-  (cd "$dir" && gh release download "$TAG" -R "$REPO" --skip-existing "${args[@]}")
+  (cd "$dir" && gh release download "$TAG" -R "$REPO" --skip-existing ${args[@]+"${args[@]}"})
   [ -f "$dir/SHA256SUMS" ] || { echo "缺 SHA256SUMS：$TAG"; fail=1; continue; }
   # 只校验已下载的附件（PATTERN 时为子集）
   (cd "$dir" && awk '{print $2}' SHA256SUMS | while read -r f; do [ -f "$f" ] && grep -F "  $f" SHA256SUMS; done > .sums.present

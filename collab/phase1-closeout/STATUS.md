@@ -6,13 +6,13 @@
 
 | Field | Value |
 |---|---|
-| Last updated (with timezone) | 2026-12-12 CST（sulab `date`），见 §4 末条 |
+| Last updated (with timezone) | 2026-12-12 19:00 CST (+08:00，学生侧完成最终 Release 接收与验收)，见 §4 末条 |
 | Coordinator / session | Claude（老师侧主 Agent，yb 机器 `/data/ubuntu/hongfei_1/Shopping-Agent-RL`） |
 | Repository commit / active branches | main `61740a8`；Direct 原评测代码 `ascend/direct-grpo-44@dd1d8f3` |
 | Latest student handoff document / release | `collab/PHASE1_FINAL_HANDOFF.md`；Release `phase1-final-audit-handoff-v1`（13 附件，已下载至 yb `/data/ubuntu/hongfei_1/phase1-closeout/recv/`，`sha256sum -c` 12/12 OK） |
 | Authorized GPUs / time window | 12-11 用户授权的续跑已结束，四卡无我方评测进程；再用卡需重新授权 |
 | Active run directories / monitoring entry | 无运行中任务；sulab TEST 服务（5200，CPU）仍开着，待收尾关闭 |
-| Next concrete action | 等学生校验最终 Release `phase1-final-closeout-v1`；回执后更新 `receipt_status` 并清理暂存 |
+| Next concrete action | 学生侧已完成最终 Release `phase1-final-closeout-v1` 两级校验与验收并出具回执；待老师侧收到回执后更新其本地状态、清理 `handoff-final-20261212/` 暂存副本并关闭 sulab TEST 服务（5200） |
 | Blocking decisions | 无 |
 | Final report / artifact index | `experiments/results/phase1_final/README.md`；`experiments/results/phase1_final/assets/master_artifact_manifest.csv` |
 
@@ -26,7 +26,7 @@
 | WP02 | 工程与数据审计 | Claude（主）+ 子 Agent | DONE | 四项审计；新运行已登记 eval_audit 并重跑；Observation 重放 4029/4029 一致 |
 | WP03 | 实验分析与研究结论 | Claude（主）+ 子 Agent | DONE | C1–C7、D1 按完整数据算出，`analysis/README.md` 已更新 |
 | WP04 | Agent 诊断与 Phase II 建议 | Claude（主）+ 子 Agent | DONE | 完整数据重跑，见 `diagnosis/README.md` §13；语义审查仍为 60 条，未追加 E2 新样本 |
-| WP05 | 报告、复现和完整资产交接 | Claude（主）+ 子 Agent | READY_FOR_REVIEW | 最终 Release 发布后待学生校验 |
+| WP05 | 报告、复现和完整资产交接 | Claude（主）+ 子 Agent / 学生侧验收 | DONE | 最终 Release `phase1-final-closeout-v1` 已由学生侧完成两级校验（包级 4/4、5 附件 5/5、逐文件 205/205）与轻量化验收，见 §4 末条 |
 
 ## 3. GPU job registry
 
@@ -75,6 +75,7 @@
 | 2026-12-01 19:40 | WP01 | BLOCKER：sulab SSH（100.100.56.83:2200）连接超时，公网入口 banner 超时 | 本机 ssh 重试多次 | 等待恢复；期间做本地资产接收与 CPU 审计 |
 | 2026-12-12 18:23 | WP01/WP02–WP04 | **Phase I 完整测试集全部完成，Direct 跨后端合并完成**。① 补评：sft050 于 03:51、sft025 于 07:37 合并，Direct 最后一段 13:41 到终点，队列 13:42 正常结束（`sft050=merged sft025=merged grpo-direct=segments_done`）；脚本自动把 Direct 拆为 [506,895)、[895,1013)、[1013,1188)、[1188,1343)。② 合并：按本表 2026-12-01 ~19:30 写定的规则，用 `356f896` 的 `merge_cross_backend_eval.py`（sulab 训练环境先跑 10 项测试，全过）合并 Ascend [0,506) 与上述四段；config/inputs 除路径外一致，清单 sha `610997d5…`、adapter sha `52027b0d…` 均核对，各段 git_dirty=false；1343 题无重复、题序与逐题 seed 连续，指标独立复算一致。③ 结果（Rsucc）：**E2 Direct 0.1072（mixed-backend；Ascend 段 0.1107、NVIDIA 段 88/837=0.1051）**、SFT-25 0.1124、SFT-50 0.1459。C3 Base→Direct +0.45pp [−1.49, 2.38] p=0.71 未检出；C5 +0.97pp 未检出；C6 +3.35pp Holm p=0.014；C7 +12.51pp p≈1e-20；D1 +0.67pp [−2.23, 3.57]。④ 审计、分析、诊断已按完整数据重跑：628 项指标一致，唯一 FAIL 为早期作废运行的旧问题；E2 新段 489 道“失败且未点目标”中 70.6% 目标已曝光，与 E0/E1/E3 重放结论一致。限制：两后端没有重叠题，后端影响未单独测；TEST `source_fingerprint` 标签两段不同（启动参数标签，非计算值） | sulab `runs/grpo-direct-final-full-single_persona-seed1-mixed-merged/{merge.json,eval/summary.json}`；`experiments/results/phase1_final/{README.md,analysis,diagnosis,eval_audit}` | 打包发布最终 Closeout Release，交学生校验 |
 | 2026-12-12 18:33 | WP05 | **最终 Release `phase1-final-closeout-v1` 发布**（5 附件，R080–R084，target `953bd8d`，非 Latest）：Direct 完整 1343（四段原始 + mixed-backend 合并）、SFT-25/50 完整 1343、最终分析快照、逐文件索引与 SHA256SUMS。密钥扫描的命中均为 TEST 环境版本号字符串的误报；从远端重新下载，包级 4/4、逐文件 205/205 一致。分析快照制作于发布前，不含本 Release 的登记条目 | Release `phase1-final-closeout-v1`；`collab/PHASE1_RELEASE_ASSETS.tsv` +5 行；`assets/master_artifact_manifest.csv` R080–R084 | 学生校验并回执（包级 4/4、逐文件 205/205）→ 更新 receipt_status、清理 sulab `handoff-final-20261212/` 等暂存、关闭 TEST 服务 |
+| 2026-12-12 19:00 | WP05 / G9 | **学生侧最终接收与轻量验收通过（1,302 条遗留评测待办正式关闭）**：① Git 主线由 `5509551` 安全 fast-forward 至 `15b0dd7`，Phase II 冻结成果（Harness V2.2 `438607e`、Dev-SP-256 v1.1、MLX 8-bit E0/E1 基线 `5509551`）零受影响；同时修复 `scripts/phase1_final/receive_assets.sh` 在 macOS Bash 3.2 `set -u` 下空数组展开兼容问题。② 下载解压至学生本机 `/Users/zzy/Desktop/Coding/shop-rl/phase1-assets-intake/phase1-final-closeout-v1/`；**附件级校验 `SHA256SUMS` 4/4 PASS**（全部 5 附件对照 `PHASE1_RELEASE_ASSETS.tsv` **5/5 PASS**），**包内逐文件 `files.tsv.gz` 205/205 PASS**（0 缺失、0 额外、0 重复、0 哈希/大小不符）。③ 三组正式评测（E2 Direct GRPO mixed-merged、SFT-25%、SFT-50%）均严格覆盖冻结 `test_single_persona.json`（`610997d5…`）完整 1,343 题、0 重复/缺失，分片原件（含本地 Ascend `[0,506)` 原件 `50535cc0…`）逐行匹配、adapter SHA-256（`52027b0d…`）与协议一致、NVIDIA 四段 100% 含 `policy_observation`；6 组完整原始 `episodes.jsonl` 独立复算与 `summary.json`、`main_metrics.csv`、`episodes_long.csv.gz`、`paired_comparisons.csv` 一致。④ 工程验证：合并工具测试 10/10 passed，`tools/handoff.py --verify --base 5509551` 通过（0 回归），Phase II CPU+ShopSim 套件 226 passed / 3 skipped / 0 failed。已满足老师侧清理暂存副本与关闭 sulab TEST 服务（5200）的条件；仍明确保留 E2 跨硬件无重叠题限制与语义审查 60 条限制 | 学生本机 `phase1-assets-intake/{receipt-20261212T105000Z.jsonl,verify-20261212-final-closeout-v1.{txt,json},LOCAL_ASSET_RECEIPT_MANIFEST.csv,LOCAL_FINAL_CLOSEOUT_RECEIPT.md}`；`master_artifact_manifest.csv` R080–R084 | 全部 8 个 Releases 共 84/84 附件本机校验通过，G1–G9 全部 DONE；向老师侧转发接收回执以完成远端收尾清理 |
 
 ## 5. Sub-agent and session handoff
 
@@ -100,6 +101,6 @@
 | G6 下一阶段建议 | DONE | `diagnosis/phase2_proposal.md` |
 | G7 可复现交付 | DONE | `regenerate.sh`、`scripts/phase1_final/` |
 | G8 资产发布 | DONE | Release `phase1-final-closeout-v1`，远端复核 205/205 |
-| G9 学生实际接收 | IN_PROGRESS | 此前 79 附件已 RECEIVED_VERIFIED；最终 Release 待回执 |
+| G9 学生实际接收 | DONE | 全部 8 个 Releases 共 84/84 附件已 `RECEIVED_VERIFIED`；`phase1-final-closeout-v1` 本机附件级 4/4（全 5 附件 5/5）、逐文件 205/205 PASS，1,302 条遗留评测待办正式关闭 |
 
 最终必须区分老师侧任务完成、资产已发布、学生接收待确认、以及项目实际完成验收的状态。

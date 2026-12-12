@@ -52,10 +52,13 @@ Phase I 完成了 `single_persona` 场景的完整 post-training 闭环：
 | 模型（Phase I 正式 BF16） | 评测题数 | Rloose | Rstrict | Rsucc | Rfinish | Rcategory | Rattribute | Roption | Rprice |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | **E0 Base** (`Qwen3-8B`) | 1,343 | 25.23 | 11.70 | 10.28 | 40.28 | 39.91 | 26.27 | 12.50 | 37.23 |
-| **E1 SFT** | 1,343 | 53.71 | 31.52 | 27.10 | 77.44 | 76.43 | 56.44 | 33.87 | 71.11 |
+| **SFT-25%**（665 条示范，84 updates） | 1,343 | 26.23 | 13.38 | 11.24 | 41.62 | 41.14 | 27.17 | 14.79 | 37.68 |
+| **SFT-50%**（1,330 条示范，168 updates） | 1,343 | 34.15 | 17.16 | 14.59 | 53.46 | 52.83 | 35.81 | 18.89 | 48.03 |
+| **E1 SFT-100%**（2,659 条示范，336 updates） | 1,343 | 53.71 | 31.52 | 27.10 | 77.44 | 76.43 | 56.44 | 33.87 | 71.11 |
+| **E2 Direct GRPO**（mixed-backend） | 1,343 | 27.37 | 12.76 | 10.72 | 42.89 | 42.14 | 29.03 | 14.00 | 39.39 |
 | **E3 SFT-init GRPO** | 1,343 | 54.50 | 33.08 | 28.22 | 76.62 | 75.99 | 57.16 | 35.01 | 71.26 |
 
-> 注：以上为单 seed 正式历史基线（E3 相对 E1 的 Rsucc 差异在配对检验中未达统计显著；E2 Direct GRPO 已完成前 506/1,343 题部分评测，完整结果待远端续评）。Phase I 深度归因与行为复盘见 [`experiments/results/phase1_retrospective/REPORT.md`](experiments/results/phase1_retrospective/REPORT.md)。
+> 注：以上全部 6 组为 Phase I 单 seed 正式 held-out 历史基线，已于 2026-12-12 通过 Release `phase1-final-closeout-v1` 完成全部 1,343 题交付与本机接收验收（两条 GRPO 路线相对各自起点均未检出统计显著的 `R_succ` 差异；E2 Direct GRPO 为 `Ascend 910B4 [0,506)` + `sulab RTX 4090 D [506,1343)` 按预定规则合并的 mixed-backend 结果，两段无重叠题，存在跨硬件可比性限制；SFT-25%/50%/100% 数据量与训练步数同比例变化，不可单独归因于数据量）。Phase I 最终正式总报告入口见 [`experiments/results/phase1_final/README.md`](experiments/results/phase1_final/README.md)，此前深度归因复盘见 [`experiments/results/phase1_retrospective/REPORT.md`](experiments/results/phase1_retrospective/REPORT.md)。
 
 ---
 

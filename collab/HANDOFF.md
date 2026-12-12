@@ -447,3 +447,12 @@
 - **保留限制**：E2 为跨硬件 mixed-backend 且两段无重叠题，无法独立估计硬件差异；`source_fingerprint` 差异为环境启动参数标签差异；诊断语义审查仍沿用原 60 条；SFT 数据量与更新步数同比例变化。
 - **工程验证**：合并工具 10 项测试全部通过；`tools/handoff.py --verify --base 5509551` 通过（0 回归）；Phase II CPU + 真实 ShopSimulator 回归套件 226 passed / 3 skipped / 0 failed。
 - **后续动作**：此前遗留 1,302 条正式评测待办正式关闭，G1–G9 全部完成；已满足老师侧更新状态、清理 `handoff-final-20261212/` 暂存目录及关闭 sulab TEST 服务（5200）的条件。Phase II 保持 READY FOR TEACHER DATA V2 DESIGN DISCUSSION，未启动新实验。
+
+### 2026-12-12 | 补交 T-011 Mac 测速原件（N016，`phase1-mac-benchmark-v1`）学生侧接收与校验通过
+
+- **Git 同步**：本地 `main` 从 `81acc57` 安全 fast-forward 至 `92e9c63`（老师侧关闭 TEST 服务、清理暂存、更正 N015 并发布 N016 补交 Release），Phase II 成果零改动。
+- **本地接收路径**：`/Users/zzy/Desktop/Coding/shop-rl/phase1-assets-intake/phase1-mac-benchmark-v1/`（解压目录 `x/` 已设只读保护 `a-w`；脚本回执 `receipt-20261212T115604Z.jsonl`；独立两级校验报告 `verify-20261212-mac-benchmark-v1.{txt,json}`）。
+- **两级完整性校验**：
+  - 附件级：`receive_assets.sh` 两附件均 `OK`、末尾显示“全部校验通过”；`SHA256SUMS` 独立核对 **2/2 PASS**，全部 3 附件（R085–R087，含 `SHA256SUMS` 自身 175 B / `55026994…`）对照 `collab/PHASE1_RELEASE_ASSETS.tsv` **3/3 PASS**。
+  - 包内逐文件：依据 `files.tsv.gz`（89 行，SHA-256 `db5296cb…`）独立核对 **89/89 PASS**（解压总字节 `1,273,152 B`，0 缺失、0 额外、0 重复、0 哈希/大小不符）。
+- **登记与边界**：已将 R085–R087 与 N016 登记为 `RECEIVED_VERIFIED`（全部 9 个 Releases 共 87/87 附件本机校验通过）。本批数据严格标注为 `diagnostic_only`，不与正式评测合并、不影响 Phase I 结论；包内含 TEST 题目清单与轨迹，严禁用于训练或调参。

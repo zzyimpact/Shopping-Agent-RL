@@ -6,13 +6,13 @@
 
 | Field | Value |
 |---|---|
-| Last updated (with timezone) | 2026-12-12 19:29 CST（sulab `date`，补交 Mac 测速原件），见 §4 末条 |
+| Last updated (with timezone) | 2026-12-12 19:58 CST (+08:00，学生侧完成补交 `phase1-mac-benchmark-v1` 接收与验收)，见 §4 末条 |
 | Coordinator / session | Claude（老师侧主 Agent，yb 机器 `/data/ubuntu/hongfei_1/Shopping-Agent-RL`） |
 | Repository commit / active branches | main `81acc57`（学生回执）及其后的老师侧收尾提交；Direct 原评测代码 `ascend/direct-grpo-44@dd1d8f3`，续评 `closeout/direct-eval-obslog@624c921` |
-| Latest student handoff document / release | 最终 Release `phase1-final-closeout-v1`，学生已验收（此前 8 个 Release 共 84 附件全部 RECEIVED_VERIFIED）；补交 `phase1-mac-benchmark-v1`（R085–R087）待学生接收 |
+| Latest student handoff document / release | 最终 Release `phase1-final-closeout-v1` 与补交 Release `phase1-mac-benchmark-v1` 均已验收；全部 9 个 Releases 共 87/87 附件及 N016 全部 `RECEIVED_VERIFIED` |
 | Authorized GPUs / time window | 12-11 用户授权的续跑已结束，四卡无我方评测进程；再用卡需重新授权 |
 | Active run directories / monitoring entry | 无运行中任务；sulab TEST 服务（5200）已于 2026-12-12 19:14 关闭 |
-| Next concrete action | 学生下载并校验补交的 `phase1-mac-benchmark-v1`，回执后登记 R085–R087、N016；Phase I 其余无待办，后续工作见 `collab/phase2/STATUS.md` |
+| Next concrete action | Phase I 收尾与补交验收全部完成，无待办；待老师侧收到回执后可清理补交暂存副本；后续工作见 `collab/phase2/STATUS.md` |
 | Blocking decisions | 无 |
 | Final report / artifact index | `experiments/results/phase1_final/README.md`；`experiments/results/phase1_final/assets/master_artifact_manifest.csv` |
 
@@ -78,6 +78,7 @@
 | 2026-12-12 19:00 | WP05 / G9 | **学生侧最终接收与轻量验收通过（1,302 条遗留评测待办正式关闭）**：① Git 主线由 `5509551` 安全 fast-forward 至 `15b0dd7`，Phase II 冻结成果（Harness V2.2 `438607e`、Dev-SP-256 v1.1、MLX 8-bit E0/E1 基线 `5509551`）零受影响；同时修复 `scripts/phase1_final/receive_assets.sh` 在 macOS Bash 3.2 `set -u` 下空数组展开兼容问题。② 下载解压至学生本机 `/Users/zzy/Desktop/Coding/shop-rl/phase1-assets-intake/phase1-final-closeout-v1/`；**附件级校验 `SHA256SUMS` 4/4 PASS**（全部 5 附件对照 `PHASE1_RELEASE_ASSETS.tsv` **5/5 PASS**），**包内逐文件 `files.tsv.gz` 205/205 PASS**（0 缺失、0 额外、0 重复、0 哈希/大小不符）。③ 三组正式评测（E2 Direct GRPO mixed-merged、SFT-25%、SFT-50%）均严格覆盖冻结 `test_single_persona.json`（`610997d5…`）完整 1,343 题、0 重复/缺失，分片原件（含本地 Ascend `[0,506)` 原件 `50535cc0…`）逐行匹配、adapter SHA-256（`52027b0d…`）与协议一致、NVIDIA 四段 100% 含 `policy_observation`；6 组完整原始 `episodes.jsonl` 独立复算与 `summary.json`、`main_metrics.csv`、`episodes_long.csv.gz`、`paired_comparisons.csv` 一致。④ 工程验证：合并工具测试 10/10 passed，`tools/handoff.py --verify --base 5509551` 通过（0 回归），Phase II CPU+ShopSim 套件 226 passed / 3 skipped / 0 failed。已满足老师侧清理暂存副本与关闭 sulab TEST 服务（5200）的条件；仍明确保留 E2 跨硬件无重叠题限制与语义审查 60 条限制 | 学生本机 `phase1-assets-intake/{receipt-20261212T105000Z.jsonl,verify-20261212-final-closeout-v1.{txt,json},LOCAL_ASSET_RECEIPT_MANIFEST.csv,LOCAL_FINAL_CLOSEOUT_RECEIPT.md}`；`master_artifact_manifest.csv` R080–R084 | 全部 8 个 Releases 共 84/84 附件本机校验通过，G1–G9 全部 DONE；向老师侧转发接收回执以完成远端收尾清理 |
 | 2026-12-12 19:14 | WP05 / G9 | **老师侧收尾清理完成**：收到学生回执（附件级 4/4、逐文件 205/205，提交 `81acc57`）。① sulab TEST 服务（pid 1949634）核对 pidfile 的 pid/starttime/argv 后 SIGTERM 停止并删 pidfile，5200 不可达；停前最后一次业务请求为 13:41:56，health 中 4 个活跃会话为评测进程被 SIGTERM 后的遗留。② 删除 sulab `handoff-final-20261212/` 与 yb `final-20261212/` 打包副本，复核已不存在；sulab 原始运行目录（Direct 四段与合并、SFT-25/50 分片与合并）逐个核对题数，均在。③ N010、N011、N013、N014、N018 的内容已随 R074/R075 由学生校验，`receipt_status` 补记为 RECEIVED_VERIFIED；N015（Liger A 摘录，已在 Git）与 N016（老师 Mac 测速目录，未定位）未随 Release 发布，保持原状 | 学生回执（经老师转发）；`assets/master_artifact_manifest.csv` | Phase I 关闭 |
 | 2026-12-12 19:29 | WP05 | **补交 N016，更正 N015**：T-011 Mac 测速原件在老师 MacBook Pro（M4 Max / 128 GB，仓库 `eb1a270`）找到，89 文件与原件 sha256 一致，密钥模式扫描无命中；估时 109.0 / 11.7 小时与 `docs/MAC_EVAL_BENCHMARK.md` 一致。经老师同意发布为私有 Release `phase1-mac-benchmark-v1`（3 附件，非 Latest），远端重新下载包级 2/2、逐文件 89/89 一致。N015 摘录早已入 Git，清单改为 IN_GIT。不影响 Phase I 结论 | `assets/master_artifact_manifest.csv`；`collab/PHASE1_RELEASE_ASSETS.tsv` | 待学生回执 |
+| 2026-12-12 19:58 | WP05 / G9 | **学生侧补交 `phase1-mac-benchmark-v1`（N016）接收与两级校验通过**：安全 fast-forward 同步 `92e9c63` 后，通过 `receive_assets.sh` 接收至 `/Users/zzy/Desktop/Coding/shop-rl/phase1-assets-intake/phase1-mac-benchmark-v1/`（解压目录设只读保护 `a-w`）。① 附件级：`SHA256SUMS` **2/2 PASS**（`t011-mac-benchmark-raw.tar.gz`、`files.tsv.gz` 均 OK，末尾显示“全部校验通过”）；全部 3 个附件（含 `SHA256SUMS` 自身 175 B / `55026994…`）对照 `PHASE1_RELEASE_ASSETS.tsv` **3/3 PASS**。② 包内逐文件：依据 `files.tsv.gz` **89/89 PASS**（总解压 `1,273,152 B`，0 缺失、0 额外、0 重复、0 哈希/大小不符，tar 成员清单完全匹配）。③ 已将 R085–R087 与 N016 登记为 `RECEIVED_VERIFIED`（全部 9 个 Releases 共 87/87 附件本机校验通过）。严格边界：本批数据仅供诊断（`diagnostic_only`），不与正式评测合并；包内含 TEST 题目清单与轨迹，严禁用于训练或调参 | 学生本机 `phase1-assets-intake/{receipt-20261212T115604Z.jsonl,verify-20261212-mac-benchmark-v1.{txt,json},LOCAL_ASSET_RECEIPT_MANIFEST.csv,LOCAL_FINAL_CLOSEOUT_RECEIPT.md}`；`master_artifact_manifest.csv` R085–R087、N016 | Phase I 全部资产归档闭环，向老师侧转发接收回执 |
 
 ## 5. Sub-agent and session handoff
 
@@ -103,6 +104,6 @@
 | G6 下一阶段建议 | DONE | `diagnosis/phase2_proposal.md` |
 | G7 可复现交付 | DONE | `regenerate.sh`、`scripts/phase1_final/` |
 | G8 资产发布 | DONE | Release `phase1-final-closeout-v1`，远端复核 205/205 |
-| G9 学生实际接收 | DONE | 全部 8 个 Releases 共 84/84 附件已 `RECEIVED_VERIFIED`；`phase1-final-closeout-v1` 本机附件级 4/4（全 5 附件 5/5）、逐文件 205/205 PASS，1,302 条遗留评测待办正式关闭 |
+| G9 学生实际接收 | DONE | 全部 9 个 Releases 共 87/87 附件及 N016 均已 `RECEIVED_VERIFIED`（`phase1-final-closeout-v1` 4/4 & 205/205 PASS；`phase1-mac-benchmark-v1` 2/2 & 89/89 PASS），1,302 条遗留评测待办与 N016 补交全部关闭 |
 
 最终必须区分老师侧任务完成、资产已发布、学生接收待确认、以及项目实际完成验收的状态。

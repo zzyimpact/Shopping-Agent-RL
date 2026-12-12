@@ -23,7 +23,7 @@
 
 上传后从远端重新下载：包级 4/4、逐文件 205/205 一致。**学生回执（2026-12-12）**：已接收至学生本机 `/Users/zzy/Desktop/Coding/shop-rl/phase1-assets-intake/phase1-final-closeout-v1/`，附件级 `SHA256SUMS` 4/4 PASS（全 5 附件对照 `PHASE1_RELEASE_ASSETS.tsv` 5/5 PASS），`files.tsv.gz` 包内逐文件 205/205 PASS（0 缺失、0 额外、0 重复），三组完整 1,343 题评测与指标复算验收通过；全部 84/84 个已发布附件现均已 `RECEIVED_VERIFIED`，已满足老师侧清理暂存目录（sulab `handoff-final-20261212/`、yb `final-20261212/`）与关闭 TEST 服务的条件。被取代的旧附件：t014 的 SFT-25/50 三个部分运行，以及 12-04 阶段性 Release 的 Direct 36 题快照（R077）和诊断大表（R076）。`sulab_inventory.csv` 仍是 12-01 的盘点，没有重采；本轮新增文件以 `files.tsv.gz` 为准。
 
-**补交（2026-12-12）**：N016 的 T-011 Mac 测速原件已在老师 MacBook Pro 上找到，发布为 `phase1-mac-benchmark-v1`（3 个附件，R085–R087，89 文件 / 1,273,152 B，tag 指向 `e1f360f`）。从远端重新下载：包级 2/2、逐文件 89/89 一致，并与 Mac 原件哈希一致。**待学生接收**。
+**补交（2026-12-12）**：N016 的 T-011 Mac 测速原件已在老师 MacBook Pro 上找到，发布为 `phase1-mac-benchmark-v1`（3 个附件，R085–R087，89 文件 / 1,273,152 B，tag 指向 `e1f360f`）。从远端重新下载：包级 2/2、逐文件 89/89 一致，并与 Mac 原件哈希一致。**学生回执（2026-12-12）**：已接收至学生本机 `/Users/zzy/Desktop/Coding/shop-rl/phase1-assets-intake/phase1-mac-benchmark-v1/`（解压目录设只读保护），`SHA256SUMS` 2/2 PASS（全 3 附件对照 TSV 3/3 PASS）、`files.tsv.gz` 逐文件 89/89 PASS（0 缺失、0 额外、0 重复），R085–R087 与 N016 已登记为 `RECEIVED_VERIFIED`（全部 9 个 Releases 共 87/87 附件均已 `RECEIVED_VERIFIED`）。本批数据严格标注为 `diagnostic_only`，不与正式评测合并；包内含 TEST 题目清单与轨迹，严禁用于训练或调参。
 
 ## 0. 更新（2026-12-04）：阶段性 Release
 

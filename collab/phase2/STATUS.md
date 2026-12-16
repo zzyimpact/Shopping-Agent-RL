@@ -1,12 +1,12 @@
-# Phase II 统一工程状态与跨会话接管总入口（Harness V2.2 Full Dev Baseline Frozen）
+# Phase II 统一工程状态与跨会话接管总入口（Stage A1 Completed · Ready for Stage A2 Pilot Design）
 
-> **权威接管说明**：Phase II 唯一活跃主线为 **`main`**，本机默认工作目录为 **`/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL`**。**Harness V2.2 全量 `Dev-SP-256 v1.1` 双模型开发评测基线（E0 Base & E1 SFT，256×2 = 512 条真实轨迹，0 基础设施错误）已正式完成并冻结**，下一阶段已就绪进入 **Teacher Data V2 方案讨论与设计阶段**（尚未启动正式采数或训练）。
+> **权威接管说明**：Phase II 唯一活跃主线为 **`main`**，本机默认工作目录为 **`/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL`**。**Stage A1 全部四个前置研究工作包（WP-A1-1 至 WP-A1-4，含 4,335 条历史 V2.2 CPU 重放与 240 条合法训练池本地 MLX 探针，0 基础设施错误）已正式完成落档**；Harness V2.2 全量 `Dev-SP-256 v1.1` 双模型开发评测基线保持原样冻结。现已停止于 Stage A1，等待负责人审阅并制定 Stage A2 具体试点方案（尚未启动 A2 正式工程开发、付费 API 采数或远程训练）。
 
 | 字段 | 当前状态 |
 |---|---|
-| **更新时间** | 2026-12-10 CST (+08:00) |
-| **当前阶段** | **Phase II — Harness V2.2 Full `Dev-SP-256 v1.1` Development Baseline Completed & Frozen** |
-| **状态** | **READY FOR TEACHER DATA V2 DESIGN DISCUSSION（不自动启动采数或训练）** |
+| **更新时间** | 2026-12-17 CST (+08:00) |
+| **当前阶段** | **Phase II — Stage A1 Completed (WP-A1-1 ~ WP-A1-4)** |
+| **状态** | **READY FOR STAGE A2 PILOT DESIGN DISCUSSION（已停止，不自动进入 A2 工程/采数/训练）** |
 | **唯一活跃项目目录** | `/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL` |
 | **唯一活跃开发分支** | `main`（已与 `origin/main` 同步） |
 | **Harness V2.2 冻结版本** | `v2.2-v2_default`（代码冻结 commit：`c31475b`，评测执行代码基线：`438607e` / tag `phase2-harness-v2.2`，`harness_config_sha256`：`7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9`） |
@@ -14,6 +14,18 @@
 | **CPU ShopSim + Lucene 环境** | `/Users/zzy/Desktop/Coding/shop-rl/.venv-shopsim-cpu/bin/python`（配套 OpenJDK 17） |
 | **Apple GPU MLX 推理环境** | `/Users/zzy/Desktop/Coding/shop-rl/.venv-mlx-gpu/bin/python`（`mlx 0.32.5`, `mlx-lm 0.32.2`, Apple M5 Pro 24 GB） |
 | **图表与统计 CPU 环境** | `/Users/zzy/Desktop/Coding/shop-rl/.venv-retrospective-cpu/bin/python` |
+
+---
+
+## 零-A、Phase II Stage A1 前置研究完成摘要（2026-12-17）
+
+- **正式修订规划**：[`docs/phase2/STAGE_A_IMPROVED_SFT_PLAN.md`](../../docs/phase2/STAGE_A_IMPROVED_SFT_PLAN.md)
+- **综合研究主报告**：[`docs/phase2/STAGE_A1_RESEARCH_REPORT.md`](../../docs/phase2/STAGE_A1_RESEARCH_REPORT.md)
+- **SFT-V2 工程合同草案**：[`docs/phase2/SFT_V2_ENGINEERING_CONTRACT_DRAFT.md`](../../docs/phase2/SFT_V2_ENGINEERING_CONTRACT_DRAFT.md)
+- **核心研究资产**：
+  - 四个工作包结构化统计、审计与 45 条合法训练侧真实学生错误前缀候选：[`experiments/phase2/stage_a1/`](../../experiments/phase2/stage_a1/)
+  - 仓库外完整原生探针轨迹（240 条：E1 120 轨 `44.31m` + E0 120 轨 `95.79m`，0 基础设施错误）：`/Users/zzy/Desktop/Coding/shop-rl/phase2-stage-a1-probe-runs/`
+  - 本轮交付压缩包：`/Users/zzy/Desktop/Coding/shop-rl/Phase2-StageA1-Review.zip` 与 `/Users/zzy/Desktop/Coding/shop-rl/Phase2-StageA1-Native-Traces.zip`
 
 ---
 

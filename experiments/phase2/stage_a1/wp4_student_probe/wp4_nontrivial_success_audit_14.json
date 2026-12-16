@@ -1,0 +1,32 @@
+{
+  "audit_date": "2026-12-17",
+  "scope": "Exhaustive turn-by-turn semantic & behavioral audit of all 14 non-trivial self-sampled successes (multi_product_compare / multi_search_rewrite / wrong_first_click_recovered_to_target / subpage_used) out of 240 total local MLX probe episodes (120 E0 + 120 E1, 2.34 GPU-hours).",
+  "summary": {
+    "total_nontrivial_successes": 14,
+    "clean_direct_supervision_candidates": 5,
+    "clean_rate_pct": 35.71,
+    "noisy_or_m4_rescued_or_flawed": 9,
+    "noisy_rate_pct": 64.29,
+    "clean_nontrivial_yield_per_gpu_hour": 2.14,
+    "by_model": {
+      "E0": {"total": 11, "clean": 4, "noisy": 7},
+      "E1": {"total": 3, "clean": 1, "noisy": 2}
+    }
+  },
+  "cases": [
+    {"id": "a1_self_hv_003", "model": "E0", "task_id": "933013001096", "k": 1, "verdict": "noisy_needs_cleanup", "reason": "Noticed ¥139 > ¥75 at T3 yet still clicked color+size before < prev at T5; also misjudged ¥78 as within ¥75 budget at T8-T9."},
+    {"id": "a1_self_hv_004", "model": "E0", "task_id": "937559833186", "k": 1, "verdict": "noisy_wasted_loop", "reason": "Repeated identical search query at T1->T2->T3->T4 before recovering."},
+    {"id": "a1_self_hv_007", "model": "E0", "task_id": "772859059113", "k": 1, "verdict": "noisy_m4_rescued", "reason": "Clicked buy now directly on features subpage (M4 local intervention loc=1)."},
+    {"id": "a1_self_hv_008", "model": "E0", "task_id": "902421342032", "k": 1, "verdict": "noisy_wasted_loop", "reason": "Repeated identical search at T1->T2->T3 before clicking wrong item and rewriting."},
+    {"id": "a1_self_hv_009", "model": "E0", "task_id": "920488894783", "k": 1, "verdict": "noisy_wasted_loop", "reason": "Repeated identical rewritten search at T3->T4->T5."},
+    {"id": "a1_self_hv_010", "model": "E0", "task_id": "871813989306", "k": 1, "verdict": "noisy_m4_rescued", "reason": "Triggered M4 local intervention (loc=1) during subpage visit."},
+    {"id": "a1_self_hv_011", "model": "E0", "task_id": "855133025843", "k": 1, "verdict": "clean_supervision_candidate", "reason": "Clean 6-step wrong-first-click -> < prev -> target -> option -> buy now (0 interventions)."},
+    {"id": "a1_self_hv_014", "model": "E0", "task_id": "788148420805", "k": 2, "verdict": "clean_supervision_candidate", "reason": "Clean 6-step wrong-first-click -> < prev -> target -> option -> buy now (0 interventions)."},
+    {"id": "a1_self_hv_019", "model": "E0", "task_id": "931199221793", "k": 4, "verdict": "clean_after_m1_canonicalize", "reason": "Clean 7-step query rewrite adding persona style '小香风' -> target -> multi-opt -> buy now (0 local iv, 3 M1 norm fixes)."},
+    {"id": "a1_self_hv_021", "model": "E0", "task_id": "856809847841", "k": 4, "verdict": "noisy_hallucination_and_m4", "reason": "Hallucinated '当前页面已选中纯银盔甲版' at T3 before clicking description, then tried clicking option on subpage (M4 loc=1)."},
+    {"id": "a1_self_hv_022", "model": "E0", "task_id": "929896341196", "k": 4, "verdict": "clean_supervision_candidate", "reason": "Clean 9-step price-jump verification (Nike ¥2309 > ¥1100) -> < prev -> Li-Ning ¥1099 -> color+size -> buy now (0 interventions)."},
+    {"id": "a1_self_hv_032", "model": "E1", "task_id": "694419041938", "k": 1, "verdict": "noisy_m4_rescued", "reason": "Alternating identical search loop T1-T5 rescued by M4 alternating-search guard (loc=1)."},
+    {"id": "a1_self_hv_041", "model": "E1", "task_id": "944402973423", "k": 3, "verdict": "noisy_detour_and_m4", "reason": "Left correct target item at T4, fired invalid search on item page (M4 loc=1), then returned to same item."},
+    {"id": "a1_self_hv_043", "model": "E1", "task_id": "931199221793", "k": 4, "verdict": "clean_supervision_candidate", "reason": "Clean 9-step progressive persona-guided query refinement (+时尚, +羊皮) -> target -> color+size -> buy now (0 interventions)."}
+  ]
+}

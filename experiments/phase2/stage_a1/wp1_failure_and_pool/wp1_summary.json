@@ -1,0 +1,538 @@
+{
+  "generated_at": "2026-12-17 02:16:53 CST",
+  "runtime_s": 10.11,
+  "governance_note": "Dev-SP-256 v1.1 used strictly for read-only failure mechanism statistics; zero Dev tasks enter training.",
+  "e1_failures_summary": {
+    "model": "E1",
+    "total_failures": 101,
+    "total_wrong_product_purchases": 66,
+    "all_failure_mechanisms": {
+      "recalled_missed_mismatch_or_poor_selection": 35,
+      "recalled_noticed_mismatch_failed_recovery": 16,
+      "recalled_but_timeout_or_loop": 11,
+      "target_reached_omitted_single_val_opt": 10,
+      "target_reached_option_error": 9,
+      "search_recall_page2_needs_pagination_or_rewrite": 6,
+      "search_recall_deficit_needs_rewrite": 5,
+      "reached_target_then_abandoned_to_wrong_buy": 4,
+      "target_reached_other_timeout_or_abort": 4,
+      "search_recall_deficit_timeout_or_loop": 1
+    },
+    "wrong_product_mechanisms": {
+      "recalled_missed_mismatch_or_poor_selection": 35,
+      "recalled_noticed_mismatch_failed_recovery": 16,
+      "search_recall_page2_needs_pagination_or_rewrite": 6,
+      "search_recall_deficit_needs_rewrite": 5,
+      "reached_target_then_abandoned_to_wrong_buy": 4
+    },
+    "wrong_product_recoverability": {
+      "high_backtrack_top5_visible": 39,
+      "medium_pagination_or_query_rewrite": 5,
+      "low_or_ambiguous_substitute_boundary": 5,
+      "requires_semantic_query_rewrite": 5,
+      "medium_backtrack_rank6_10_visible": 5,
+      "high_already_reached_target": 4,
+      "low_medium_rank11_20_needs_ranking_or_rewrite": 2,
+      "high_simple_price_strip_rewrite": 1
+    },
+    "wrong_product_actual_first_search_rank": {
+      "rank_21_to_40": 6,
+      "rank_2_to_5": 16,
+      "rank_1": 32,
+      "rank_41_to_150": 4,
+      "rank_6_to_10": 5,
+      "rank_11_to_20": 2,
+      "not_in_top150": 1
+    },
+    "wrong_product_blind_kw0_rank": {
+      "rank_1": 33,
+      "rank_2_to_5": 16,
+      "rank_11_to_20": 6,
+      "rank_41_to_150": 2,
+      "rank_6_to_10": 5,
+      "rank_21_to_40": 4
+    },
+    "wrong_product_reachability_gap": {
+      "blind_kw0_in_top20": 60,
+      "actual_first_search_p1_top20": 55,
+      "actual_any_shown_page_in_episode": 55,
+      "blind_top20_but_student_never_saw_target": 9,
+      "actual_first_search_has_price_term": 38,
+      "price_strip_improves_miss_to_top20": 1,
+      "price_strip_improves_to_top5": 2,
+      "purchased_was_rank1_on_p1": 16,
+      "purchased_rank_lt_target_rank": 14,
+      "target_rank_lt_purchased_rank": 39,
+      "possible_substitute_flagged": 6,
+      "thought_noticed_mismatch_cue": 20
+    }
+  },
+  "e0_failures_summary": {
+    "model": "E0",
+    "total_failures": 124,
+    "total_wrong_product_purchases": 54,
+    "all_failure_mechanisms": {
+      "recalled_noticed_mismatch_failed_recovery": 25,
+      "recalled_but_timeout_or_loop": 24,
+      "target_reached_other_timeout_or_abort": 19,
+      "recalled_missed_mismatch_or_poor_selection": 15,
+      "target_reached_option_error": 14,
+      "target_reached_omitted_single_val_opt": 10,
+      "search_recall_page2_needs_pagination_or_rewrite": 8,
+      "reached_target_then_abandoned_to_wrong_buy": 4,
+      "search_recall_deficit_timeout_or_loop": 3,
+      "search_recall_deficit_needs_rewrite": 2
+    },
+    "wrong_product_mechanisms": {
+      "recalled_noticed_mismatch_failed_recovery": 25,
+      "recalled_missed_mismatch_or_poor_selection": 15,
+      "search_recall_page2_needs_pagination_or_rewrite": 8,
+      "reached_target_then_abandoned_to_wrong_buy": 4,
+      "search_recall_deficit_needs_rewrite": 2
+    },
+    "wrong_product_recoverability": {
+      "high_backtrack_top5_visible": 32,
+      "medium_pagination_or_query_rewrite": 8,
+      "low_medium_rank11_20_needs_ranking_or_rewrite": 4,
+      "high_already_reached_target": 4,
+      "low_or_ambiguous_substitute_boundary": 3,
+      "requires_semantic_query_rewrite": 2,
+      "medium_backtrack_rank6_10_visible": 1
+    },
+    "wrong_product_actual_first_search_rank": {
+      "rank_21_to_40": 9,
+      "rank_1": 24,
+      "rank_2_to_5": 14,
+      "rank_41_to_150": 3,
+      "rank_11_to_20": 3,
+      "rank_6_to_10": 1
+    },
+    "wrong_product_blind_kw0_rank": {
+      "rank_21_to_40": 5,
+      "rank_1": 30,
+      "rank_2_to_5": 12,
+      "rank_41_to_150": 4,
+      "rank_6_to_10": 1,
+      "rank_11_to_20": 2
+    },
+    "wrong_product_reachability_gap": {
+      "blind_kw0_in_top20": 45,
+      "actual_first_search_p1_top20": 42,
+      "actual_any_shown_page_in_episode": 44,
+      "blind_top20_but_student_never_saw_target": 4,
+      "actual_first_search_has_price_term": 22,
+      "price_strip_improves_miss_to_top20": 2,
+      "price_strip_improves_to_top5": 1,
+      "purchased_was_rank1_on_p1": 7,
+      "purchased_rank_lt_target_rank": 10,
+      "target_rank_lt_purchased_rank": 29,
+      "possible_substitute_flagged": 4,
+      "thought_noticed_mismatch_cue": 36
+    }
+  },
+  "both_fail_72": {
+    "count": 72,
+    "target_visibility_matrix": {
+      "E0_saw=True|E1_saw=True": 61,
+      "E0_saw=False|E1_saw=False": 4,
+      "E0_saw=True|E1_saw=False": 5,
+      "E0_saw=False|E1_saw=True": 2
+    },
+    "same_wrong_asin_purchased_by_both": 16,
+    "e1_mechanisms_in_both_fail": {
+      "recalled_missed_mismatch_or_poor_selection": 27,
+      "recalled_noticed_mismatch_failed_recovery": 11,
+      "recalled_but_timeout_or_loop": 8,
+      "target_reached_option_error": 7,
+      "target_reached_omitted_single_val_opt": 6,
+      "search_recall_deficit_needs_rewrite": 5,
+      "search_recall_page2_needs_pagination_or_rewrite": 3,
+      "reached_target_then_abandoned_to_wrong_buy": 3,
+      "search_recall_deficit_timeout_or_loop": 1,
+      "target_reached_other_timeout_or_abort": 1
+    },
+    "e0_mechanisms_in_both_fail": {
+      "recalled_noticed_mismatch_failed_recovery": 16,
+      "recalled_missed_mismatch_or_poor_selection": 12,
+      "recalled_but_timeout_or_loop": 11,
+      "target_reached_option_error": 9,
+      "target_reached_other_timeout_or_abort": 8,
+      "target_reached_omitted_single_val_opt": 7,
+      "search_recall_page2_needs_pagination_or_rewrite": 6,
+      "reached_target_then_abandoned_to_wrong_buy": 3
+    },
+    "top_joint_pairs": {
+      "E0:recalled_missed_mismatch_or_poor_selection || E1:recalled_missed_mismatch_or_poor_selection": 8,
+      "E0:recalled_noticed_mismatch_failed_recovery || E1:recalled_missed_mismatch_or_poor_selection": 7,
+      "E0:recalled_noticed_mismatch_failed_recovery || E1:recalled_noticed_mismatch_failed_recovery": 6,
+      "E0:target_reached_omitted_single_val_opt || E1:target_reached_omitted_single_val_opt": 5,
+      "E0:target_reached_other_timeout_or_abort || E1:recalled_missed_mismatch_or_poor_selection": 4,
+      "E0:target_reached_option_error || E1:target_reached_option_error": 4,
+      "E0:recalled_but_timeout_or_loop || E1:recalled_noticed_mismatch_failed_recovery": 4,
+      "E0:recalled_but_timeout_or_loop || E1:recalled_but_timeout_or_loop": 4,
+      "E0:target_reached_option_error || E1:recalled_missed_mismatch_or_poor_selection": 3,
+      "E0:search_recall_page2_needs_pagination_or_rewrite || E1:search_recall_page2_needs_pagination_or_rewrite": 3,
+      "E0:target_reached_omitted_single_val_opt || E1:recalled_missed_mismatch_or_poor_selection": 2,
+      "E0:recalled_but_timeout_or_loop || E1:recalled_missed_mismatch_or_poor_selection": 2,
+      "E0:recalled_noticed_mismatch_failed_recovery || E1:recalled_but_timeout_or_loop": 1,
+      "E0:target_reached_option_error || E1:search_recall_deficit_needs_rewrite": 1,
+      "E0:target_reached_other_timeout_or_abort || E1:target_reached_option_error": 1
+    }
+  },
+  "only_e0_29_e1_failure_breakdown": {
+    "count": 29,
+    "e1_mechanisms": {
+      "recalled_missed_mismatch_or_poor_selection": 8,
+      "recalled_noticed_mismatch_failed_recovery": 5,
+      "target_reached_omitted_single_val_opt": 4,
+      "search_recall_page2_needs_pagination_or_rewrite": 3,
+      "target_reached_other_timeout_or_abort": 3,
+      "recalled_but_timeout_or_loop": 3,
+      "target_reached_option_error": 2,
+      "reached_target_then_abandoned_to_wrong_buy": 1
+    },
+    "e1_recoverability": {
+      "n/a": 12,
+      "high_backtrack_top5_visible": 9,
+      "medium_backtrack_rank6_10_visible": 3,
+      "medium_pagination_or_query_rewrite": 2,
+      "low_medium_rank11_20_needs_ranking_or_rewrite": 1,
+      "high_simple_price_strip_rewrite": 1,
+      "high_already_reached_target": 1
+    }
+  },
+  "only_e1_52_e0_failure_breakdown": {
+    "count": 52,
+    "e0_mechanisms": {
+      "recalled_but_timeout_or_loop": 13,
+      "target_reached_other_timeout_or_abort": 11,
+      "recalled_noticed_mismatch_failed_recovery": 9,
+      "target_reached_option_error": 5,
+      "recalled_missed_mismatch_or_poor_selection": 3,
+      "search_recall_deficit_timeout_or_loop": 3,
+      "target_reached_omitted_single_val_opt": 3,
+      "search_recall_page2_needs_pagination_or_rewrite": 2,
+      "search_recall_deficit_needs_rewrite": 2,
+      "reached_target_then_abandoned_to_wrong_buy": 1
+    }
+  },
+  "training_pool_audit": {
+    "official_sp_total": 3222,
+    "official_sp_frozen_sft": {
+      "n": 2659,
+      "v1_clean": 2552,
+      "v1_clean_pct": 95.98,
+      "is_multi_opt": 504,
+      "is_multi_opt_pct": 18.95,
+      "has_single_val_group": 559,
+      "has_single_val_group_pct": 21.02,
+      "opt_exceeds_budget": 590,
+      "opt_exceeds_budget_pct": 22.19,
+      "in_grpo_u50": 322,
+      "in_grpo_u50_pct": 12.11,
+      "domains": {
+        "美妆个护健康": 418,
+        "生产材料农用品": 394,
+        "家居家装": 393,
+        "服饰鞋包饰品": 383,
+        "休闲娱乐文教": 324,
+        "家用电器数码": 301,
+        "运动户外交通": 177,
+        "食品饮品": 166,
+        "母婴儿童": 103
+      },
+      "any_persona_only_opt": 1100,
+      "any_persona_only_opt_pct": 41.37,
+      "any_underspecified": 101,
+      "any_underspecified_pct": 3.8,
+      "blind_kw0_buckets": {
+        "rank_2_to_5": 508,
+        "rank_1": 1887,
+        "rank_21_to_40": 46,
+        "rank_6_to_10": 112,
+        "rank_11_to_20": 63,
+        "not_in_top150": 13,
+        "rank_41_to_150": 30
+      },
+      "blind_kw0_gt5": 264,
+      "blind_kw0_gt5_pct": 9.93
+    },
+    "official_sp_non_sft_563": {
+      "n": 563,
+      "v1_clean": 506,
+      "v1_clean_pct": 89.88,
+      "is_multi_opt": 188,
+      "is_multi_opt_pct": 33.39,
+      "has_single_val_group": 158,
+      "has_single_val_group_pct": 28.06,
+      "opt_exceeds_budget": 169,
+      "opt_exceeds_budget_pct": 30.02,
+      "in_grpo_u50": 78,
+      "in_grpo_u50_pct": 13.85,
+      "domains": {
+        "家居家装": 100,
+        "美妆个护健康": 82,
+        "服饰鞋包饰品": 81,
+        "休闲娱乐文教": 77,
+        "生产材料农用品": 76,
+        "家用电器数码": 69,
+        "食品饮品": 30,
+        "运动户外交通": 29,
+        "母婴儿童": 19
+      },
+      "any_persona_only_opt": 272,
+      "any_persona_only_opt_pct": 48.31,
+      "any_underspecified": 39,
+      "any_underspecified_pct": 6.93,
+      "blind_kw0_buckets": {
+        "rank_41_to_150": 18,
+        "rank_2_to_5": 129,
+        "rank_1": 343,
+        "rank_11_to_20": 21,
+        "rank_6_to_10": 36,
+        "rank_21_to_40": 14,
+        "not_in_top150": 2
+      },
+      "blind_kw0_gt5": 91,
+      "blind_kw0_gt5_pct": 16.16
+    },
+    "official_sp_non_sft_563_clean": {
+      "n": 506,
+      "v1_clean": 506,
+      "v1_clean_pct": 100.0,
+      "is_multi_opt": 174,
+      "is_multi_opt_pct": 34.39,
+      "has_single_val_group": 144,
+      "has_single_val_group_pct": 28.46,
+      "opt_exceeds_budget": 157,
+      "opt_exceeds_budget_pct": 31.03,
+      "in_grpo_u50": 69,
+      "in_grpo_u50_pct": 13.64,
+      "domains": {
+        "家居家装": 90,
+        "服饰鞋包饰品": 78,
+        "美妆个护健康": 72,
+        "生产材料农用品": 70,
+        "休闲娱乐文教": 69,
+        "家用电器数码": 62,
+        "食品饮品": 27,
+        "运动户外交通": 19,
+        "母婴儿童": 19
+      },
+      "any_persona_only_opt": 249,
+      "any_persona_only_opt_pct": 49.21,
+      "any_underspecified": 35,
+      "any_underspecified_pct": 6.92,
+      "blind_kw0_buckets": {
+        "rank_41_to_150": 16,
+        "rank_2_to_5": 117,
+        "rank_1": 312,
+        "rank_11_to_20": 18,
+        "rank_6_to_10": 29,
+        "rank_21_to_40": 12,
+        "not_in_top150": 2
+      },
+      "blind_kw0_gt5": 77,
+      "blind_kw0_gt5_pct": 15.22
+    },
+    "official_sp_non_sft_563_clean_no_underspec_count": 471,
+    "non_sft_563_historical_exposure": {
+      "teacher_attempted_all_failed|grpo=False": 432,
+      "teacher_attempted_all_failed|grpo=True": 65,
+      "teacher_never_attempted|grpo=False": 43,
+      "teacher_accepted_not_frozen|grpo=False": 10,
+      "teacher_never_attempted|grpo=True": 9,
+      "teacher_accepted_not_frozen|grpo=True": 4
+    },
+    "raw_sp_accepted_sql_count": 2673,
+    "raw_sp_accepted_dir_count": 2673,
+    "raw_sp_accepted_not_in_frozen_sft": {
+      "count": 14,
+      "roles": {
+        "train_pool_v2_official_sp:available_train_pool": 14
+      },
+      "task_ids": [
+        "683202460060",
+        "743037194972",
+        "800604673812",
+        "819906703977",
+        "845351266666",
+        "878922304785",
+        "889730359804",
+        "902402016730",
+        "902421342032",
+        "930026158309",
+        "931199221793",
+        "937559833186",
+        "939760437265",
+        "942712211629"
+      ]
+    },
+    "capability_matrix_official_sp": {
+      "all_3222": {
+        "total": 3222,
+        "clean": 3058,
+        "persona_only_opt": 1372,
+        "kw0_rank_ge2": 992,
+        "any_hard_dimension": 1806,
+        "price_jump": 759,
+        "multi_opt": 692,
+        "single_val": 717,
+        "kw0_rank_ge6": 355,
+        "kw0_not_in_top20": 123,
+        "multi_opt_and_price_jump": 266
+      },
+      "sft_2659": {
+        "total": 2659,
+        "clean": 2552,
+        "persona_only_opt": 1100,
+        "kw0_rank_ge2": 772,
+        "any_hard_dimension": 1415,
+        "price_jump": 590,
+        "multi_opt": 504,
+        "single_val": 559,
+        "kw0_rank_ge6": 264,
+        "kw0_not_in_top20": 89,
+        "multi_opt_and_price_jump": 168
+      },
+      "sft_clean": {
+        "total": 2552,
+        "clean": 2552,
+        "persona_only_opt": 1070,
+        "kw0_rank_ge2": 739,
+        "any_hard_dimension": 1368,
+        "price_jump": 577,
+        "multi_opt": 494,
+        "single_val": 545,
+        "kw0_rank_ge6": 252,
+        "kw0_not_in_top20": 83,
+        "multi_opt_and_price_jump": 164
+      },
+      "non_sft_563": {
+        "total": 563,
+        "clean": 506,
+        "multi_opt": 188,
+        "price_jump": 169,
+        "persona_only_opt": 272,
+        "kw0_rank_ge2": 220,
+        "kw0_rank_ge6": 91,
+        "kw0_not_in_top20": 34,
+        "multi_opt_and_price_jump": 98,
+        "any_hard_dimension": 391,
+        "single_val": 158
+      },
+      "non_sft_clean": {
+        "total": 506,
+        "clean": 506,
+        "multi_opt": 174,
+        "price_jump": 157,
+        "persona_only_opt": 249,
+        "kw0_rank_ge2": 194,
+        "kw0_rank_ge6": 77,
+        "kw0_not_in_top20": 30,
+        "multi_opt_and_price_jump": 90,
+        "any_hard_dimension": 353,
+        "single_val": 144
+      }
+    },
+    "unallocated_single_pool": {
+      "available_unallocated_single": {
+        "n": 17873,
+        "v1_clean": 17123,
+        "v1_clean_pct": 95.8,
+        "is_multi_opt": 4923,
+        "is_multi_opt_pct": 27.54,
+        "has_single_val_group": 3919,
+        "has_single_val_group_pct": 21.93,
+        "opt_exceeds_budget": 4747,
+        "opt_exceeds_budget_pct": 26.56,
+        "in_grpo_u50": 0,
+        "in_grpo_u50_pct": 0.0,
+        "domains": {
+          "家居家装": 3231,
+          "服饰鞋包饰品": 2748,
+          "休闲娱乐文教": 2515,
+          "美妆个护健康": 2296,
+          "生产材料农用品": 2129,
+          "家用电器数码": 1932,
+          "运动户外交通": 1278,
+          "食品饮品": 914,
+          "母婴儿童": 830
+        }
+      },
+      "available_clean": {
+        "n": 17123,
+        "v1_clean": 17123,
+        "v1_clean_pct": 100.0,
+        "is_multi_opt": 4799,
+        "is_multi_opt_pct": 28.03,
+        "has_single_val_group": 3789,
+        "has_single_val_group_pct": 22.13,
+        "opt_exceeds_budget": 4653,
+        "opt_exceeds_budget_pct": 27.17,
+        "in_grpo_u50": 0,
+        "in_grpo_u50_pct": 0.0,
+        "domains": {
+          "家居家装": 3088,
+          "服饰鞋包饰品": 2704,
+          "休闲娱乐文教": 2424,
+          "美妆个护健康": 2224,
+          "生产材料农用品": 2068,
+          "家用电器数码": 1765,
+          "运动户外交通": 1156,
+          "食品饮品": 878,
+          "母婴儿童": 816
+        }
+      },
+      "available_clean_excluding_version_a": {
+        "n": 17121,
+        "v1_clean": 17121,
+        "v1_clean_pct": 100.0,
+        "is_multi_opt": 4797,
+        "is_multi_opt_pct": 28.02,
+        "has_single_val_group": 3788,
+        "has_single_val_group_pct": 22.12,
+        "opt_exceeds_budget": 4652,
+        "opt_exceeds_budget_pct": 27.17,
+        "in_grpo_u50": 0,
+        "in_grpo_u50_pct": 0.0,
+        "domains": {
+          "家居家装": 3088,
+          "服饰鞋包饰品": 2704,
+          "休闲娱乐文教": 2424,
+          "美妆个护健康": 2224,
+          "生产材料农用品": 2067,
+          "家用电器数码": 1764,
+          "运动户外交通": 1156,
+          "食品饮品": 878,
+          "母婴儿童": 816
+        }
+      },
+      "available_with_historical_teacher_single": {
+        "n": 2913,
+        "v1_clean": 2780,
+        "v1_clean_pct": 95.43,
+        "is_multi_opt": 901,
+        "is_multi_opt_pct": 30.93,
+        "has_single_val_group": 738,
+        "has_single_val_group_pct": 25.33,
+        "opt_exceeds_budget": 801,
+        "opt_exceeds_budget_pct": 27.5,
+        "in_grpo_u50": 0,
+        "in_grpo_u50_pct": 0.0,
+        "domains": {
+          "家居家装": 560,
+          "服饰鞋包饰品": 415,
+          "休闲娱乐文教": 392,
+          "生产材料农用品": 380,
+          "家用电器数码": 345,
+          "美妆个护健康": 341,
+          "运动户外交通": 205,
+          "食品饮品": 144,
+          "母婴儿童": 131
+        }
+      },
+      "dev_rejected_retained": 45
+    }
+  }
+}

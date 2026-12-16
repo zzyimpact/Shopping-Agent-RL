@@ -1,0 +1,178 @@
+{
+  "mode": "pilot",
+  "timing_s": {
+    "frozen_40": 4.78,
+    "per_traj_frozen_ms": 119.5,
+    "fails_15": 1.79,
+    "single_15": 1.07,
+    "estimated_full_2659_s": 317.7
+  },
+  "frozen_gov_check": {
+    "train_pool_v2_official_sp": 2659
+  },
+  "frozen_pilot_summary": {
+    "n": 40,
+    "hist_r_succ_count": 40,
+    "hist_r_succ_pct": 100.0,
+    "v22_exec_completed_no_error": 40,
+    "v22_exec_completed_pct": 100.0,
+    "v22_r_succ_count": 40,
+    "v22_r_succ_pct": 100.0,
+    "m1_intervened_episodes": 1,
+    "m4_intervened_episodes": 0,
+    "m1_reason_counts": {
+      "trimmed_search_whitespace": 8,
+      "stripped_trailing_text:exact": 2,
+      "stripped_trailing_text_search": 1
+    },
+    "m4_reason_counts": {},
+    "m3_price_ref_episodes": 25,
+    "m3_single_val_note_episodes": 12,
+    "purch_price_drifted_episodes": 24,
+    "obs_price_drift_episodes": 0,
+    "thought_price_contradiction_episodes": 0,
+    "thought_unselected_tension_episodes": 0,
+    "outcome_flips": {
+      "1->1": 40
+    },
+    "mechanical_tiers": {
+      "Tier1_direct_reproject_candidate": 39,
+      "Tier2_m1_normalized_action_needs_check": 1
+    },
+    "behavior_counts": {
+      "4step_straight": 10,
+      "multi_product": 10,
+      "multi_search": 15,
+      "has_subpage": 9,
+      "has_backtrack": 20
+    },
+    "top_env_errors": {}
+  },
+  "sp_fail_pilot_summary": {
+    "n": 15,
+    "hist_r_succ_count": 0,
+    "hist_r_succ_pct": 0.0,
+    "v22_exec_completed_no_error": 13,
+    "v22_exec_completed_pct": 86.67,
+    "v22_r_succ_count": 0,
+    "v22_r_succ_pct": 0.0,
+    "m1_intervened_episodes": 0,
+    "m4_intervened_episodes": 3,
+    "m1_reason_counts": {},
+    "m4_reason_counts": {
+      "unmatched_click": 3,
+      "ambiguous_multiple_actions": 1,
+      "unmatched_click;budget_exhausted": 1,
+      "already_selected:总净含量": 1
+    },
+    "m3_price_ref_episodes": 12,
+    "m3_single_val_note_episodes": 5,
+    "purch_price_drifted_episodes": 11,
+    "obs_price_drift_episodes": 0,
+    "thought_price_contradiction_episodes": 0,
+    "thought_unselected_tension_episodes": 0,
+    "outcome_flips": {
+      "0->0": 15
+    },
+    "mechanical_tiers": {
+      "Tier4_v22_failed_outcome": 10,
+      "Tier3_partial_option_miss_prefix": 3,
+      "Tier4_exec_or_incomplete": 2
+    },
+    "behavior_counts": {
+      "4step_straight": 9,
+      "multi_product": 2,
+      "multi_search": 2,
+      "has_subpage": 0,
+      "has_backtrack": 2
+    },
+    "top_env_errors": {
+      "harness_terminated:invalid_action_exhausted": 1
+    }
+  },
+  "single_pilot_summary": {
+    "n": 15,
+    "hist_r_succ_count": 15,
+    "hist_r_succ_pct": 100.0,
+    "v22_exec_completed_no_error": 15,
+    "v22_exec_completed_pct": 100.0,
+    "v22_r_succ_count": 15,
+    "v22_r_succ_pct": 100.0,
+    "m1_intervened_episodes": 0,
+    "m4_intervened_episodes": 1,
+    "m1_reason_counts": {},
+    "m4_reason_counts": {
+      "already_selected:颜色分类": 1
+    },
+    "m3_price_ref_episodes": 9,
+    "m3_single_val_note_episodes": 4,
+    "purch_price_drifted_episodes": 9,
+    "obs_price_drift_episodes": 0,
+    "thought_price_contradiction_episodes": 0,
+    "thought_unselected_tension_episodes": 0,
+    "outcome_flips": {
+      "1->1": 15
+    },
+    "mechanical_tiers": {
+      "Tier1_direct_reproject_candidate": 14,
+      "Tier2_needs_thought_review_or_refresh": 1
+    },
+    "behavior_counts": {
+      "4step_straight": 11,
+      "multi_product": 1,
+      "multi_search": 1,
+      "has_subpage": 1,
+      "has_backtrack": 1
+    },
+    "top_env_errors": {}
+  },
+  "sp_fail_inventory": {
+    "total_sp_attempts_in_sqlite": 5997,
+    "attempts_by_governance_role": {
+      "train_pool_v2_official_sp": 5638,
+      "hard_slice_candidate": 359
+    },
+    "hard_slice_excluded": {
+      "attempts": 359,
+      "unique_tasks": 101
+    },
+    "legal_sp_attempts_by_status": {
+      "provider_config_error": 328,
+      "infrastructure_interrupted": 1262,
+      "accepted": 2673,
+      "invalid_action": 42,
+      "terminal_unsuccessful": 1061,
+      "max_steps": 24,
+      "malformed_action": 42,
+      "environment_fatal_error": 199,
+      "hygiene_reject": 7
+    },
+    "legal_sp_unique_tasks": {
+      "with_behavioral_failure_attempt": 679,
+      "with_infra_failure_attempt": 592,
+      "all_failed_never_accepted": 497,
+      "paired_any_fail_to_success": 624,
+      "paired_behavioral_fail_to_success": 182
+    },
+    "legal_behavioral_failure_attempts_total": 1176,
+    "legal_behavioral_failure_breakdown": {
+      "terminal:wrong_product_purchase": 721,
+      "terminal:target_asin_option_miss": 338,
+      "non_terminal:invalid_action": 42,
+      "non_terminal:malformed_action": 42,
+      "non_terminal:max_steps": 24,
+      "non_terminal:hygiene_reject": 7,
+      "terminal:target_asin_opt_and_price": 2
+    },
+    "rescueable_target_opt_miss_count": 338
+  },
+  "single_inventory": {
+    "total_raw_single_accepted_files": 2772,
+    "by_governance_role": {
+      "train_pool_v2_official_sp": 471,
+      "hard_slice_candidate": 11,
+      "train_pool_v2_single_unallocated": 2290
+    },
+    "legal_unique_single_unallocated": 2290
+  }
+}

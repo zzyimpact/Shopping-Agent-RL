@@ -1,0 +1,59 @@
+{
+  "audit_date": "2026-12-17",
+  "audit_method": "Turn-by-turn agent semantic inspection of 30 stratified trajectories from frozen_sft_2659 replayed through exact V2 protocol (train_seed=1) + Harness V2.2 (v2.2-v2_default). Strictly stratified sampling; sample pass rates are reported per stratum with exact sample size and population denominator, NOT extrapolated as exact full-corpus certified counts.",
+  "strata_results": [
+    {
+      "stratum": "tier1_clean_straight",
+      "population_n": 1554,
+      "audited_n": 5,
+      "semantic_pass_n": 5,
+      "assigned_tier": "Tier 1 (Direct reprojection candidate)",
+      "notes": "All 5 trajectories (886452340716, 610509333065, 521845096707, 834379264944, 570088873462) have clean Thought-Observation alignment with V2.2 [商品状态] and [价格参考]; compact ~55-75 tok/turn. Useful ONLY as fast-path anchor (already 70.6% of frozen corpus, must be downsampled in SFT-V2)."
+    },
+    {
+      "stratum": "tier1_multi_product_backtrack",
+      "population_n": 61,
+      "audited_n": 5,
+      "semantic_pass_n": 5,
+      "assigned_tier": "Tier 1 (High-priority direct reprojection)",
+      "notes": "High-value causal backtracking and query rewrite examples (e.g. 890982752128, 845425229544) rejecting mismatched candidates on visible evidence before locating target. Tiny volume (61/2659 = 2.29%)."
+    },
+    {
+      "stratum": "tier1_multi_opt",
+      "population_n": 448,
+      "audited_n": 5,
+      "semantic_pass_n": 5,
+      "assigned_tier": "Tier 1 (High-priority direct reprojection)",
+      "notes": "Clean sequential multi-option selection aligned with V2.2 [商品状态] (e.g. 934458259108, 684657442878, 933540023938)."
+    },
+    {
+      "stratum": "tier1_subpage",
+      "population_n": 124,
+      "audited_n": 5,
+      "semantic_pass_n": 5,
+      "assigned_tier": "Tier 1 (High-priority direct reprojection)",
+      "notes": "Exemplary bounded subpage inspection: checks description/features once, explicitly observes no extra info, clicks < prev and finishes (e.g. 722576349786, 680962132953, 827375559078)."
+    },
+    {
+      "stratum": "tier1_single_val_note",
+      "population_n": 325,
+      "audited_n": 5,
+      "semantic_pass_n": 5,
+      "assigned_tier": "Tier 1 (Direct reprojection candidate)",
+      "notes": "Explicitly clicks unique option group with reasoning consistent with V2.2 '不会自动选中' note (e.g. 745937031107, 935906123579, 847817082683)."
+    },
+    {
+      "stratum": "tier2_m1_or_m4_intervened",
+      "population_n": 35,
+      "audited_n": 5,
+      "semantic_pass_n": 1,
+      "assigned_tier": "Split: M1-only (pop=20, 1/1 pass after action canonicalization) -> Tier 2-light; M4-intervened (pop=15, 0/4 pass) -> Tier 2 (requires Thought/turn refresh) or Tier 4 exclude",
+      "notes": "847887658482 (M1 whitespace trim only) passes cleanly once Action is canonicalized. All 4 M4-intervened samples (787747399180, 614879608398, 677599541986, 692978130178) had V1 redundant option reclicks intercepted by M4 already_selected, causing original V1 Thoughts ('价格变了/规格未选中') to directly contradict V2.2 [商品状态] and [价格参考]."
+    }
+  ],
+  "limitations": [
+    "Stratified sample of 30/2,648 V2.2-passing trajectories (1.13%); subtle non-mechanical flaws (e.g., occasional mild persona over-interpretation or non-optimal search phrasing) in unsampled Tier-1 trajectories cannot be ruled out without broader review at A3 freeze time.",
+    "Because historical V1 collection lacked fixed train_seed while V2.2 replay fixes train_seed=1, 0/2,659 flipped r_price under seed=1, which verifies current V2.2 compatibility rather than exact reproduction of unseeded V1 checkout floats.",
+    "Original historical V1 Thoughts do not explicitly reference V2.2's newly added [商品状态] or [价格参考] header syntax (they do not contradict them in Tier 1, but also do not teach explicit reliance on V2.2 price-jump warnings when an option price jumps above budget)."
+  ]
+}

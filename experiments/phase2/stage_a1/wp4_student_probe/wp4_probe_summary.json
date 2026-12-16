@@ -1,0 +1,352 @@
+{
+  "generated_at": "2026-12-17 04:50:49 CST",
+  "governance_verification": "100% of tasks verified in train_pool_v2_official_sp (violation_count = 0)",
+  "fixed_48_k1_paired": {
+    "n_tasks": 48,
+    "e0_pass1": 16,
+    "e0_pass1_pct": 33.33,
+    "e1_pass1": 21,
+    "e1_pass1_pct": 43.75,
+    "union_pass1": 25,
+    "quadrant": {
+      "both_fail": 23,
+      "both_win": 12,
+      "only_e1": 9,
+      "only_e0": 4
+    },
+    "by_stratum": {
+      "non_sft_hard_retrieval": {
+        "n": 10,
+        "e0_win": 1,
+        "e1_win": 2,
+        "union_win": 2
+      },
+      "sft_seen_multi_opt_or_price_jump": {
+        "n": 8,
+        "e0_win": 4,
+        "e1_win": 4,
+        "union_win": 5
+      },
+      "non_sft_multi_opt_or_price_jump": {
+        "n": 12,
+        "e0_win": 3,
+        "e1_win": 6,
+        "union_win": 6
+      },
+      "non_sft_rank1_general": {
+        "n": 10,
+        "e0_win": 4,
+        "e1_win": 5,
+        "union_win": 6
+      },
+      "sft_seen_hard_retrieval": {
+        "n": 8,
+        "e0_win": 4,
+        "e1_win": 4,
+        "union_win": 6
+      }
+    }
+  },
+  "fixed_24_k4_pass_at_k": {
+    "K=1": {
+      "n_tasks": 24,
+      "e0_pass": 8,
+      "e0_pass_pct": 33.33,
+      "e1_pass": 10,
+      "e1_pass_pct": 41.67,
+      "union_e0_or_e1_pass": 14,
+      "union_pass_pct": 58.33,
+      "both_pass": 4,
+      "only_e1_pass": 6,
+      "only_e0_pass": 4,
+      "both_pass_zero": 10
+    },
+    "K=2": {
+      "n_tasks": 24,
+      "e0_pass": 11,
+      "e0_pass_pct": 45.83,
+      "e1_pass": 13,
+      "e1_pass_pct": 54.17,
+      "union_e0_or_e1_pass": 15,
+      "union_pass_pct": 62.5,
+      "both_pass": 9,
+      "only_e1_pass": 4,
+      "only_e0_pass": 2,
+      "both_pass_zero": 9
+    },
+    "K=3": {
+      "n_tasks": 24,
+      "e0_pass": 13,
+      "e0_pass_pct": 54.17,
+      "e1_pass": 15,
+      "e1_pass_pct": 62.5,
+      "union_e0_or_e1_pass": 17,
+      "union_pass_pct": 70.83,
+      "both_pass": 11,
+      "only_e1_pass": 4,
+      "only_e0_pass": 2,
+      "both_pass_zero": 7
+    },
+    "K=4": {
+      "n_tasks": 24,
+      "e0_pass": 15,
+      "e0_pass_pct": 62.5,
+      "e1_pass": 16,
+      "e1_pass_pct": 66.67,
+      "union_e0_or_e1_pass": 17,
+      "union_pass_pct": 70.83,
+      "both_pass": 14,
+      "only_e1_pass": 2,
+      "only_e0_pass": 1,
+      "both_pass_zero": 7
+    }
+  },
+  "k4_both_zero_tasks_count": 7,
+  "k4_both_zero_tasks": [
+    {
+      "task_id": "801190962445",
+      "probe_stratum": "non_sft_multi_opt_or_price_jump",
+      "in_frozen_sft": false,
+      "is_multi_opt": true,
+      "opt_exceeds_budget": true,
+      "blind_kw0_rank": 1,
+      "e1_fail_mechs": {
+        "target_reached_option_error": 4
+      },
+      "e0_fail_mechs": {
+        "wrong_product_target_visible_on_p1": 1,
+        "recalled_but_timeout_or_loop": 2,
+        "target_reached_option_error": 1
+      }
+    },
+    {
+      "task_id": "940128431496",
+      "probe_stratum": "non_sft_multi_opt_or_price_jump",
+      "in_frozen_sft": false,
+      "is_multi_opt": false,
+      "opt_exceeds_budget": true,
+      "blind_kw0_rank": 3,
+      "e1_fail_mechs": {
+        "wrong_product_target_visible_on_p1": 3,
+        "target_reached_option_error": 1
+      },
+      "e0_fail_mechs": {
+        "recalled_but_timeout_or_loop": 2,
+        "target_reached_option_error": 2
+      }
+    },
+    {
+      "task_id": "906610116335",
+      "probe_stratum": "non_sft_hard_retrieval",
+      "in_frozen_sft": false,
+      "is_multi_opt": true,
+      "opt_exceeds_budget": false,
+      "blind_kw0_rank": 49,
+      "e1_fail_mechs": {
+        "recalled_but_timeout_or_loop": 1,
+        "wrong_product_target_visible_on_p1": 2,
+        "target_reached_option_error": 1
+      },
+      "e0_fail_mechs": {
+        "wrong_product_target_visible_on_p1": 3,
+        "recalled_but_timeout_or_loop": 1
+      }
+    },
+    {
+      "task_id": "684362433648",
+      "probe_stratum": "non_sft_hard_retrieval",
+      "in_frozen_sft": false,
+      "is_multi_opt": false,
+      "opt_exceeds_budget": false,
+      "blind_kw0_rank": 21,
+      "e1_fail_mechs": {
+        "wrong_product_search_recall_miss": 4
+      },
+      "e0_fail_mechs": {
+        "wrong_product_search_recall_miss": 3,
+        "wrong_product_target_visible_on_p1": 1
+      }
+    },
+    {
+      "task_id": "781685061831",
+      "probe_stratum": "non_sft_hard_retrieval",
+      "in_frozen_sft": false,
+      "is_multi_opt": true,
+      "opt_exceeds_budget": false,
+      "blind_kw0_rank": 6,
+      "e1_fail_mechs": {
+        "wrong_product_search_recall_miss": 2,
+        "wrong_product_target_visible_on_p1": 2
+      },
+      "e0_fail_mechs": {
+        "wrong_product_target_visible_on_p1": 3,
+        "recalled_but_timeout_or_loop": 1
+      }
+    },
+    {
+      "task_id": "748868546863",
+      "probe_stratum": "non_sft_hard_retrieval",
+      "in_frozen_sft": false,
+      "is_multi_opt": false,
+      "opt_exceeds_budget": false,
+      "blind_kw0_rank": 2,
+      "e1_fail_mechs": {
+        "target_reached_subpage_loop_timeout": 1,
+        "recalled_but_timeout_or_loop": 1,
+        "wrong_product_target_visible_on_p1": 2
+      },
+      "e0_fail_mechs": {
+        "wrong_product_target_visible_on_p1": 2,
+        "target_reached_option_error": 1,
+        "target_reached_subpage_loop_timeout": 1
+      }
+    },
+    {
+      "task_id": "925667600591",
+      "probe_stratum": "non_sft_rank1_general",
+      "in_frozen_sft": false,
+      "is_multi_opt": true,
+      "opt_exceeds_budget": true,
+      "blind_kw0_rank": 1,
+      "e1_fail_mechs": {
+        "wrong_product_target_visible_on_p1": 2,
+        "target_reached_option_error": 2
+      },
+      "e0_fail_mechs": {
+        "wrong_product_target_visible_on_p1": 2,
+        "target_reached_option_error": 1,
+        "target_reached_timeout_or_abort": 1
+      }
+    }
+  ],
+  "model_summaries": {
+    "E0": {
+      "total_episodes": 120,
+      "total_wall_s": 5747.7,
+      "total_wall_min": 95.79,
+      "episodes_per_hour": 75.2,
+      "mean_wall_s": 47.9,
+      "peak_metal_gb_max": 14.062,
+      "mean_steps": 10.43,
+      "mean_generated_tokens_per_turn": 103.0,
+      "mean_thought_chars_per_turn": 140.3,
+      "status_counts": {
+        "invalid_action_exhausted": 3,
+        "terminal_unsuccessful": 50,
+        "success": 43,
+        "context_limit": 3,
+        "max_steps": 20,
+        "loop_aborted": 1
+      },
+      "total_successes": 43,
+      "overall_success_rate_pct": 35.83,
+      "clean_zero_iv_successes": 40,
+      "high_value_non_trivial_successes": 11,
+      "success_behavior_tags": {
+        "price_jump_task": 23,
+        "fast_path_4step": 21,
+        "multi_opt_task": 13,
+        "multi_product_compare": 6,
+        "wrong_first_click_recovered_to_target": 6,
+        "multi_search_rewrite": 4,
+        "subpage_used": 4
+      },
+      "yield_per_gpu_hour": {
+        "all_successes_per_h": 26.9,
+        "high_value_nontrivial_successes_per_h": 6.9,
+        "failure_episodes_per_h": 48.2
+      },
+      "failure_mechanism_counts": {
+        "wrong_product_target_visible_on_p1": 24,
+        "target_reached_option_error": 17,
+        "recalled_but_timeout_or_loop": 12,
+        "wrong_product_search_recall_miss": 8,
+        "target_reached_subpage_loop_timeout": 8,
+        "search_recall_deficit_timeout": 4,
+        "target_reached_timeout_or_abort": 3,
+        "reached_target_then_abandoned": 1
+      }
+    },
+    "E1": {
+      "total_episodes": 120,
+      "total_wall_s": 2658.6,
+      "total_wall_min": 44.31,
+      "episodes_per_hour": 162.5,
+      "mean_wall_s": 22.15,
+      "peak_metal_gb_max": 13.042,
+      "mean_steps": 5.88,
+      "mean_generated_tokens_per_turn": 83.3,
+      "mean_thought_chars_per_turn": 98.7,
+      "status_counts": {
+        "success": 53,
+        "terminal_unsuccessful": 61,
+        "max_steps": 5,
+        "invalid_action_exhausted": 1
+      },
+      "total_successes": 53,
+      "overall_success_rate_pct": 44.17,
+      "clean_zero_iv_successes": 50,
+      "high_value_non_trivial_successes": 3,
+      "success_behavior_tags": {
+        "fast_path_4step": 34,
+        "price_jump_task": 28,
+        "multi_opt_task": 16,
+        "multi_search_rewrite": 3
+      },
+      "yield_per_gpu_hour": {
+        "all_successes_per_h": 71.8,
+        "high_value_nontrivial_successes_per_h": 4.1,
+        "failure_episodes_per_h": 90.7
+      },
+      "failure_mechanism_counts": {
+        "wrong_product_target_visible_on_p1": 26,
+        "wrong_product_search_recall_miss": 18,
+        "target_reached_option_error": 17,
+        "recalled_but_timeout_or_loop": 4,
+        "target_reached_subpage_loop_timeout": 1,
+        "search_recall_deficit_timeout": 1
+      }
+    }
+  },
+  "curated_a2_error_prefixes_summary": {
+    "count": 45,
+    "by_prefix_model": {
+      "E1": 33,
+      "E0": 12
+    },
+    "by_failure_mechanism": {
+      "target_reached_option_error": 6,
+      "wrong_product_target_visible_on_p1": 19,
+      "wrong_product_search_recall_miss": 10,
+      "recalled_but_timeout_or_loop": 5,
+      "target_reached_subpage_loop_timeout": 3,
+      "search_recall_deficit_timeout": 1,
+      "reached_target_then_abandoned": 1
+    },
+    "by_recommended_a2_config": {
+      "alpha_one_step_patch": 7,
+      "alpha_or_beta_backtrack_compare": 19,
+      "gamma_query_rewrite": 11,
+      "beta_or_delta_recovery": 5,
+      "alpha_bounded_subpage_patch": 3
+    },
+    "unique_tasks": 35
+  },
+  "curated_hv_self_sampled_summary": {
+    "count": 49,
+    "by_model": {
+      "E0": 24,
+      "E1": 25
+    },
+    "by_behavior_tag": {
+      "price_jump_task": 35,
+      "fast_path_4step": 22,
+      "multi_opt_task": 17,
+      "multi_search_rewrite": 7,
+      "multi_product_compare": 6,
+      "wrong_first_click_recovered_to_target": 6,
+      "subpage_used": 4
+    },
+    "unique_tasks": 19
+  }
+}

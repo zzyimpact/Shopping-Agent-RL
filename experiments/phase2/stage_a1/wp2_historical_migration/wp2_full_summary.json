@@ -1,0 +1,745 @@
+{
+  "generated_at": "2026-12-17 02:29:16 CST",
+  "mode": "full",
+  "runtime_s": 340.95,
+  "replay_env_contract": {
+    "protocol_version": "v2",
+    "train_seed": 1,
+    "harness_preset": "v2_default (v2.2, M5 off)",
+    "note": "Historical V1 collection had no fixed train_seed; V2.2 train_seed=1 replay checks current-environment compatibility, not exact reproduction of unseeded historical RNG."
+  },
+  "frozen_sft_2659": {
+    "governance_check": {
+      "train_pool_v2_official_sp": 2659
+    },
+    "overall": {
+      "n": 2659,
+      "hist_r_succ_count": 2659,
+      "hist_r_succ_pct": 100.0,
+      "v22_exec_completed_no_error": 2648,
+      "v22_exec_completed_pct": 99.59,
+      "v22_r_succ_count": 2648,
+      "v22_r_succ_pct": 99.59,
+      "m1_intervened_episodes": 20,
+      "m4_intervened_episodes": 26,
+      "m1_reason_counts": {
+        "trimmed_search_whitespace": 30,
+        "stripped_trailing_text:exact": 16,
+        "stripped_trailing_text_search": 1
+      },
+      "m4_reason_counts": {
+        "unmatched_click": 20,
+        "already_selected:颜色分类": 16,
+        "ambiguous_multiple_actions": 10,
+        "unmatched_click;budget_exhausted": 7,
+        "already_selected:净含量": 2,
+        "already_selected:香味": 2,
+        "already_selected:尺寸": 1,
+        "already_selected:尺码": 1,
+        "redundant_reclick_budget_exhausted": 1,
+        "already_selected:黄金克重": 1
+      },
+      "m3_price_ref_episodes": 1722,
+      "m3_single_val_note_episodes": 566,
+      "purch_price_drifted_episodes": 1717,
+      "obs_price_drift_episodes": 0,
+      "thought_price_contradiction_episodes": 0,
+      "thought_unselected_tension_episodes": 0,
+      "outcome_flips": {
+        "1->1": 2648,
+        "1->0_exec_error": 8,
+        "1->0_incomplete": 3
+      },
+      "mechanical_tiers": {
+        "Tier1_direct_reproject_candidate": 2613,
+        "Tier2_m1_normalized_action_needs_check": 20,
+        "Tier2_needs_thought_review_or_refresh": 15,
+        "Tier4_exec_or_incomplete": 11
+      },
+      "behavior_counts": {
+        "4step_straight": 1878,
+        "multi_product": 66,
+        "multi_search": 138,
+        "has_subpage": 148,
+        "has_backtrack": 257
+      },
+      "top_env_errors": {
+        "harness_terminated:invalid_action_exhausted": 7,
+        "harness_terminated:loop_aborted": 1
+      }
+    },
+    "by_teacher_model": {
+      "gpt-5.6-sol": {
+        "n": 1739,
+        "hist_r_succ_count": 1739,
+        "hist_r_succ_pct": 100.0,
+        "v22_exec_completed_no_error": 1732,
+        "v22_exec_completed_pct": 99.6,
+        "v22_r_succ_count": 1732,
+        "v22_r_succ_pct": 99.6,
+        "m1_intervened_episodes": 14,
+        "m4_intervened_episodes": 10,
+        "m1_reason_counts": {
+          "trimmed_search_whitespace": 24,
+          "stripped_trailing_text:exact": 16,
+          "stripped_trailing_text_search": 1
+        },
+        "m4_reason_counts": {
+          "unmatched_click": 12,
+          "ambiguous_multiple_actions": 6,
+          "already_selected:颜色分类": 5,
+          "unmatched_click;budget_exhausted": 4,
+          "already_selected:香味": 2,
+          "already_selected:尺码": 1,
+          "already_selected:净含量": 1,
+          "redundant_reclick_budget_exhausted": 1
+        },
+        "m3_price_ref_episodes": 1114,
+        "m3_single_val_note_episodes": 371,
+        "purch_price_drifted_episodes": 1111,
+        "obs_price_drift_episodes": 0,
+        "thought_price_contradiction_episodes": 0,
+        "thought_unselected_tension_episodes": 0,
+        "outcome_flips": {
+          "1->1": 1732,
+          "1->0_exec_error": 5,
+          "1->0_incomplete": 2
+        },
+        "mechanical_tiers": {
+          "Tier1_direct_reproject_candidate": 1715,
+          "Tier2_m1_normalized_action_needs_check": 14,
+          "Tier4_exec_or_incomplete": 7,
+          "Tier2_needs_thought_review_or_refresh": 3
+        },
+        "behavior_counts": {
+          "4step_straight": 1228,
+          "multi_product": 55,
+          "multi_search": 100,
+          "has_subpage": 82,
+          "has_backtrack": 164
+        },
+        "top_env_errors": {
+          "harness_terminated:invalid_action_exhausted": 4,
+          "harness_terminated:loop_aborted": 1
+        }
+      },
+      "gpt-6-astra": {
+        "n": 271,
+        "hist_r_succ_count": 271,
+        "hist_r_succ_pct": 100.0,
+        "v22_exec_completed_no_error": 267,
+        "v22_exec_completed_pct": 98.52,
+        "v22_r_succ_count": 267,
+        "v22_r_succ_pct": 98.52,
+        "m1_intervened_episodes": 6,
+        "m4_intervened_episodes": 11,
+        "m1_reason_counts": {
+          "trimmed_search_whitespace": 6
+        },
+        "m4_reason_counts": {
+          "unmatched_click": 8,
+          "already_selected:颜色分类": 7,
+          "ambiguous_multiple_actions": 4,
+          "unmatched_click;budget_exhausted": 3,
+          "already_selected:尺寸": 1,
+          "already_selected:净含量": 1,
+          "already_selected:床垫尺寸": 1
+        },
+        "m3_price_ref_episodes": 181,
+        "m3_single_val_note_episodes": 59,
+        "purch_price_drifted_episodes": 179,
+        "obs_price_drift_episodes": 0,
+        "thought_price_contradiction_episodes": 0,
+        "thought_unselected_tension_episodes": 0,
+        "outcome_flips": {
+          "1->1": 267,
+          "1->0_exec_error": 3,
+          "1->0_incomplete": 1
+        },
+        "mechanical_tiers": {
+          "Tier1_direct_reproject_candidate": 254,
+          "Tier2_needs_thought_review_or_refresh": 7,
+          "Tier2_m1_normalized_action_needs_check": 6,
+          "Tier4_exec_or_incomplete": 4
+        },
+        "behavior_counts": {
+          "4step_straight": 197,
+          "multi_product": 6,
+          "multi_search": 11,
+          "has_subpage": 8,
+          "has_backtrack": 17
+        },
+        "top_env_errors": {
+          "harness_terminated:invalid_action_exhausted": 3
+        }
+      },
+      "gpt-6-sol": {
+        "n": 2,
+        "hist_r_succ_count": 2,
+        "hist_r_succ_pct": 100.0,
+        "v22_exec_completed_no_error": 2,
+        "v22_exec_completed_pct": 100.0,
+        "v22_r_succ_count": 2,
+        "v22_r_succ_pct": 100.0,
+        "m1_intervened_episodes": 0,
+        "m4_intervened_episodes": 0,
+        "m1_reason_counts": {},
+        "m4_reason_counts": {},
+        "m3_price_ref_episodes": 2,
+        "m3_single_val_note_episodes": 0,
+        "purch_price_drifted_episodes": 2,
+        "obs_price_drift_episodes": 0,
+        "thought_price_contradiction_episodes": 0,
+        "thought_unselected_tension_episodes": 0,
+        "outcome_flips": {
+          "1->1": 2
+        },
+        "mechanical_tiers": {
+          "Tier1_direct_reproject_candidate": 2
+        },
+        "behavior_counts": {
+          "4step_straight": 1,
+          "multi_product": 0,
+          "multi_search": 0,
+          "has_subpage": 0,
+          "has_backtrack": 0
+        },
+        "top_env_errors": {}
+      },
+      "grok-4.6": {
+        "n": 647,
+        "hist_r_succ_count": 647,
+        "hist_r_succ_pct": 100.0,
+        "v22_exec_completed_no_error": 647,
+        "v22_exec_completed_pct": 100.0,
+        "v22_r_succ_count": 647,
+        "v22_r_succ_pct": 100.0,
+        "m1_intervened_episodes": 0,
+        "m4_intervened_episodes": 5,
+        "m1_reason_counts": {},
+        "m4_reason_counts": {
+          "already_selected:颜色分类": 4,
+          "already_selected:黄金克重": 1
+        },
+        "m3_price_ref_episodes": 425,
+        "m3_single_val_note_episodes": 136,
+        "purch_price_drifted_episodes": 425,
+        "obs_price_drift_episodes": 0,
+        "thought_price_contradiction_episodes": 0,
+        "thought_unselected_tension_episodes": 0,
+        "outcome_flips": {
+          "1->1": 647
+        },
+        "mechanical_tiers": {
+          "Tier1_direct_reproject_candidate": 642,
+          "Tier2_needs_thought_review_or_refresh": 5
+        },
+        "behavior_counts": {
+          "4step_straight": 452,
+          "multi_product": 5,
+          "multi_search": 27,
+          "has_subpage": 58,
+          "has_backtrack": 76
+        },
+        "top_env_errors": {}
+      }
+    },
+    "by_behavior_slice": {
+      "4step_straight": {
+        "n": 1878,
+        "hist_r_succ_count": 1878,
+        "hist_r_succ_pct": 100.0,
+        "v22_exec_completed_no_error": 1874,
+        "v22_exec_completed_pct": 99.79,
+        "v22_r_succ_count": 1874,
+        "v22_r_succ_pct": 99.79,
+        "m1_intervened_episodes": 1,
+        "m4_intervened_episodes": 4,
+        "m1_reason_counts": {
+          "trimmed_search_whitespace": 1
+        },
+        "m4_reason_counts": {
+          "unmatched_click": 8,
+          "ambiguous_multiple_actions": 4,
+          "unmatched_click;budget_exhausted": 4
+        },
+        "m3_price_ref_episodes": 1251,
+        "m3_single_val_note_episodes": 320,
+        "purch_price_drifted_episodes": 1251,
+        "obs_price_drift_episodes": 0,
+        "thought_price_contradiction_episodes": 0,
+        "thought_unselected_tension_episodes": 0,
+        "outcome_flips": {
+          "1->1": 1874,
+          "1->0_exec_error": 4
+        },
+        "mechanical_tiers": {
+          "Tier1_direct_reproject_candidate": 1873,
+          "Tier4_exec_or_incomplete": 4,
+          "Tier2_m1_normalized_action_needs_check": 1
+        },
+        "behavior_counts": {
+          "4step_straight": 1878,
+          "multi_product": 0,
+          "multi_search": 0,
+          "has_subpage": 0,
+          "has_backtrack": 0
+        },
+        "top_env_errors": {
+          "harness_terminated:invalid_action_exhausted": 4
+        }
+      },
+      "has_subpage": {
+        "n": 148,
+        "hist_r_succ_count": 148,
+        "hist_r_succ_pct": 100.0,
+        "v22_exec_completed_no_error": 148,
+        "v22_exec_completed_pct": 100.0,
+        "v22_r_succ_count": 148,
+        "v22_r_succ_pct": 100.0,
+        "m1_intervened_episodes": 2,
+        "m4_intervened_episodes": 1,
+        "m1_reason_counts": {
+          "trimmed_search_whitespace": 2
+        },
+        "m4_reason_counts": {
+          "already_selected:颜色分类": 2
+        },
+        "m3_price_ref_episodes": 115,
+        "m3_single_val_note_episodes": 23,
+        "purch_price_drifted_episodes": 115,
+        "obs_price_drift_episodes": 0,
+        "thought_price_contradiction_episodes": 0,
+        "thought_unselected_tension_episodes": 0,
+        "outcome_flips": {
+          "1->1": 148
+        },
+        "mechanical_tiers": {
+          "Tier1_direct_reproject_candidate": 145,
+          "Tier2_m1_normalized_action_needs_check": 2,
+          "Tier2_needs_thought_review_or_refresh": 1
+        },
+        "behavior_counts": {
+          "4step_straight": 0,
+          "multi_product": 23,
+          "multi_search": 36,
+          "has_subpage": 148,
+          "has_backtrack": 147
+        },
+        "top_env_errors": {}
+      },
+      "multi_opt_task": {
+        "n": 504,
+        "hist_r_succ_count": 504,
+        "hist_r_succ_pct": 100.0,
+        "v22_exec_completed_no_error": 500,
+        "v22_exec_completed_pct": 99.21,
+        "v22_r_succ_count": 500,
+        "v22_r_succ_pct": 99.21,
+        "m1_intervened_episodes": 10,
+        "m4_intervened_episodes": 16,
+        "m1_reason_counts": {
+          "stripped_trailing_text:exact": 14,
+          "trimmed_search_whitespace": 12
+        },
+        "m4_reason_counts": {
+          "already_selected:颜色分类": 13,
+          "unmatched_click": 6,
+          "ambiguous_multiple_actions": 3,
+          "unmatched_click;budget_exhausted": 3,
+          "already_selected:香味": 2,
+          "already_selected:尺寸": 1,
+          "already_selected:尺码": 1,
+          "already_selected:净含量": 1,
+          "redundant_reclick_budget_exhausted": 1,
+          "already_selected:黄金克重": 1
+        },
+        "m3_price_ref_episodes": 261,
+        "m3_single_val_note_episodes": 216,
+        "purch_price_drifted_episodes": 259,
+        "obs_price_drift_episodes": 0,
+        "thought_price_contradiction_episodes": 0,
+        "thought_unselected_tension_episodes": 0,
+        "outcome_flips": {
+          "1->1": 500,
+          "1->0_exec_error": 4
+        },
+        "mechanical_tiers": {
+          "Tier1_direct_reproject_candidate": 478,
+          "Tier2_needs_thought_review_or_refresh": 12,
+          "Tier2_m1_normalized_action_needs_check": 10,
+          "Tier4_exec_or_incomplete": 4
+        },
+        "behavior_counts": {
+          "4step_straight": 1,
+          "multi_product": 17,
+          "multi_search": 35,
+          "has_subpage": 19,
+          "has_backtrack": 55
+        },
+        "top_env_errors": {
+          "harness_terminated:invalid_action_exhausted": 3,
+          "harness_terminated:loop_aborted": 1
+        }
+      },
+      "multi_product": {
+        "n": 66,
+        "hist_r_succ_count": 66,
+        "hist_r_succ_pct": 100.0,
+        "v22_exec_completed_no_error": 66,
+        "v22_exec_completed_pct": 100.0,
+        "v22_r_succ_count": 66,
+        "v22_r_succ_pct": 100.0,
+        "m1_intervened_episodes": 5,
+        "m4_intervened_episodes": 0,
+        "m1_reason_counts": {
+          "stripped_trailing_text:exact": 14,
+          "trimmed_search_whitespace": 5
+        },
+        "m4_reason_counts": {},
+        "m3_price_ref_episodes": 48,
+        "m3_single_val_note_episodes": 18,
+        "purch_price_drifted_episodes": 44,
+        "obs_price_drift_episodes": 0,
+        "thought_price_contradiction_episodes": 0,
+        "thought_unselected_tension_episodes": 0,
+        "outcome_flips": {
+          "1->1": 66
+        },
+        "mechanical_tiers": {
+          "Tier1_direct_reproject_candidate": 61,
+          "Tier2_m1_normalized_action_needs_check": 5
+        },
+        "behavior_counts": {
+          "4step_straight": 0,
+          "multi_product": 66,
+          "multi_search": 59,
+          "has_subpage": 23,
+          "has_backtrack": 65
+        },
+        "top_env_errors": {}
+      },
+      "multi_search": {
+        "n": 138,
+        "hist_r_succ_count": 138,
+        "hist_r_succ_pct": 100.0,
+        "v22_exec_completed_no_error": 138,
+        "v22_exec_completed_pct": 100.0,
+        "v22_r_succ_count": 138,
+        "v22_r_succ_pct": 100.0,
+        "m1_intervened_episodes": 9,
+        "m4_intervened_episodes": 1,
+        "m1_reason_counts": {
+          "trimmed_search_whitespace": 19,
+          "stripped_trailing_text:exact": 16,
+          "stripped_trailing_text_search": 1
+        },
+        "m4_reason_counts": {
+          "already_selected:颜色分类": 2
+        },
+        "m3_price_ref_episodes": 90,
+        "m3_single_val_note_episodes": 26,
+        "purch_price_drifted_episodes": 86,
+        "obs_price_drift_episodes": 0,
+        "thought_price_contradiction_episodes": 0,
+        "thought_unselected_tension_episodes": 0,
+        "outcome_flips": {
+          "1->1": 138
+        },
+        "mechanical_tiers": {
+          "Tier1_direct_reproject_candidate": 128,
+          "Tier2_m1_normalized_action_needs_check": 9,
+          "Tier2_needs_thought_review_or_refresh": 1
+        },
+        "behavior_counts": {
+          "4step_straight": 0,
+          "multi_product": 59,
+          "multi_search": 138,
+          "has_subpage": 36,
+          "has_backtrack": 137
+        },
+        "top_env_errors": {}
+      },
+      "price_jump_task": {
+        "n": 590,
+        "hist_r_succ_count": 590,
+        "hist_r_succ_pct": 100.0,
+        "v22_exec_completed_no_error": 588,
+        "v22_exec_completed_pct": 99.66,
+        "v22_r_succ_count": 588,
+        "v22_r_succ_pct": 99.66,
+        "m1_intervened_episodes": 5,
+        "m4_intervened_episodes": 9,
+        "m1_reason_counts": {
+          "stripped_trailing_text:exact": 16,
+          "trimmed_search_whitespace": 12,
+          "stripped_trailing_text_search": 1
+        },
+        "m4_reason_counts": {
+          "already_selected:颜色分类": 9,
+          "already_selected:净含量": 2,
+          "unmatched_click": 2,
+          "already_selected:香味": 2,
+          "ambiguous_multiple_actions": 1,
+          "unmatched_click;budget_exhausted": 1,
+          "already_selected:尺码": 1,
+          "redundant_reclick_budget_exhausted": 1,
+          "already_selected:黄金克重": 1
+        },
+        "m3_price_ref_episodes": 455,
+        "m3_single_val_note_episodes": 126,
+        "purch_price_drifted_episodes": 454,
+        "obs_price_drift_episodes": 0,
+        "thought_price_contradiction_episodes": 0,
+        "thought_unselected_tension_episodes": 0,
+        "outcome_flips": {
+          "1->1": 588,
+          "1->0_exec_error": 2
+        },
+        "mechanical_tiers": {
+          "Tier1_direct_reproject_candidate": 576,
+          "Tier2_needs_thought_review_or_refresh": 7,
+          "Tier2_m1_normalized_action_needs_check": 5,
+          "Tier4_exec_or_incomplete": 2
+        },
+        "behavior_counts": {
+          "4step_straight": 363,
+          "multi_product": 16,
+          "multi_search": 43,
+          "has_subpage": 36,
+          "has_backtrack": 69
+        },
+        "top_env_errors": {
+          "harness_terminated:invalid_action_exhausted": 1,
+          "harness_terminated:loop_aborted": 1
+        }
+      },
+      "single_val_task": {
+        "n": 559,
+        "hist_r_succ_count": 559,
+        "hist_r_succ_pct": 100.0,
+        "v22_exec_completed_no_error": 557,
+        "v22_exec_completed_pct": 99.64,
+        "v22_r_succ_count": 557,
+        "v22_r_succ_pct": 99.64,
+        "m1_intervened_episodes": 6,
+        "m4_intervened_episodes": 12,
+        "m1_reason_counts": {
+          "stripped_trailing_text:exact": 12,
+          "trimmed_search_whitespace": 5
+        },
+        "m4_reason_counts": {
+          "already_selected:颜色分类": 11,
+          "unmatched_click": 2,
+          "already_selected:香味": 2,
+          "ambiguous_multiple_actions": 1,
+          "unmatched_click;budget_exhausted": 1,
+          "already_selected:尺码": 1,
+          "already_selected:净含量": 1,
+          "redundant_reclick_budget_exhausted": 1,
+          "already_selected:黄金克重": 1,
+          "already_selected:床垫尺寸": 1
+        },
+        "m3_price_ref_episodes": 107,
+        "m3_single_val_note_episodes": 556,
+        "purch_price_drifted_episodes": 104,
+        "obs_price_drift_episodes": 0,
+        "thought_price_contradiction_episodes": 0,
+        "thought_unselected_tension_episodes": 0,
+        "outcome_flips": {
+          "1->1": 557,
+          "1->0_exec_error": 2
+        },
+        "mechanical_tiers": {
+          "Tier1_direct_reproject_candidate": 541,
+          "Tier2_needs_thought_review_or_refresh": 10,
+          "Tier2_m1_normalized_action_needs_check": 6,
+          "Tier4_exec_or_incomplete": 2
+        },
+        "behavior_counts": {
+          "4step_straight": 319,
+          "multi_product": 11,
+          "multi_search": 23,
+          "has_subpage": 20,
+          "has_backtrack": 35
+        },
+        "top_env_errors": {
+          "harness_terminated:invalid_action_exhausted": 1,
+          "harness_terminated:loop_aborted": 1
+        }
+      }
+    }
+  },
+  "legal_sp_failed_attempts": {
+    "inventory": {
+      "total_sp_attempts_in_sqlite": 5997,
+      "attempts_by_governance_role": {
+        "train_pool_v2_official_sp": 5638,
+        "hard_slice_candidate": 359
+      },
+      "hard_slice_excluded": {
+        "attempts": 359,
+        "unique_tasks": 101
+      },
+      "legal_sp_attempts_by_status": {
+        "provider_config_error": 328,
+        "infrastructure_interrupted": 1262,
+        "accepted": 2673,
+        "invalid_action": 42,
+        "terminal_unsuccessful": 1061,
+        "max_steps": 24,
+        "malformed_action": 42,
+        "environment_fatal_error": 199,
+        "hygiene_reject": 7
+      },
+      "legal_sp_unique_tasks": {
+        "with_behavioral_failure_attempt": 679,
+        "with_infra_failure_attempt": 592,
+        "all_failed_never_accepted": 497,
+        "paired_any_fail_to_success": 624,
+        "paired_behavioral_fail_to_success": 182
+      },
+      "legal_behavioral_failure_attempts_total": 1176,
+      "legal_behavioral_failure_breakdown": {
+        "terminal:wrong_product_purchase": 721,
+        "terminal:target_asin_option_miss": 338,
+        "non_terminal:invalid_action": 42,
+        "non_terminal:malformed_action": 42,
+        "non_terminal:max_steps": 24,
+        "non_terminal:hygiene_reject": 7,
+        "terminal:target_asin_opt_and_price": 2
+      },
+      "rescueable_target_opt_miss_count": 338
+    },
+    "behavioral_fail_replay_summary": {
+      "n": 1176,
+      "hist_r_succ_count": 0,
+      "hist_r_succ_pct": 0.0,
+      "v22_exec_completed_no_error": 1053,
+      "v22_exec_completed_pct": 89.54,
+      "v22_r_succ_count": 0,
+      "v22_r_succ_pct": 0.0,
+      "m1_intervened_episodes": 45,
+      "m4_intervened_episodes": 94,
+      "m1_reason_counts": {
+        "trimmed_search_whitespace": 24,
+        "embedded_bracket_clickable": 22,
+        "stripped_trailing_text:exact": 13,
+        "unique_whitespace_fold": 6,
+        "stripped_trailing_text_search": 1
+      },
+      "m4_reason_counts": {
+        "unmatched_click": 60,
+        "already_selected:颜色分类": 29,
+        "unparseable_malformed": 20,
+        "ambiguous_multiple_actions": 12,
+        "unmatched_click;budget_exhausted": 7,
+        "already_selected:尺码": 3,
+        "already_selected:款式": 2,
+        "already_selected:规格": 2,
+        "already_selected:容量": 2,
+        "already_selected:净含量": 2
+      },
+      "m3_price_ref_episodes": 838,
+      "m3_single_val_note_episodes": 339,
+      "purch_price_drifted_episodes": 789,
+      "obs_price_drift_episodes": 0,
+      "thought_price_contradiction_episodes": 0,
+      "thought_unselected_tension_episodes": 0,
+      "outcome_flips": {
+        "0->0": 1176
+      },
+      "mechanical_tiers": {
+        "Tier4_v22_failed_outcome": 856,
+        "Tier3_partial_option_miss_prefix": 197,
+        "Tier4_exec_or_incomplete": 123
+      },
+      "behavior_counts": {
+        "4step_straight": 572,
+        "multi_product": 184,
+        "multi_search": 224,
+        "has_subpage": 134,
+        "has_backtrack": 316
+      },
+      "top_env_errors": {
+        "harness_terminated:invalid_action_exhausted": 7
+      }
+    }
+  },
+  "legal_single_accepted": {
+    "inventory": {
+      "total_raw_single_accepted_files": 2772,
+      "by_governance_role": {
+        "train_pool_v2_official_sp": 471,
+        "hard_slice_candidate": 11,
+        "train_pool_v2_single_unallocated": 2290
+      },
+      "legal_unique_single_unallocated": 2290
+    },
+    "replayed_count": 500,
+    "replay_summary": {
+      "n": 500,
+      "hist_r_succ_count": 500,
+      "hist_r_succ_pct": 100.0,
+      "v22_exec_completed_no_error": 498,
+      "v22_exec_completed_pct": 99.6,
+      "v22_r_succ_count": 498,
+      "v22_r_succ_pct": 99.6,
+      "m1_intervened_episodes": 9,
+      "m4_intervened_episodes": 12,
+      "m1_reason_counts": {
+        "trimmed_search_whitespace": 8,
+        "stripped_trailing_text:exact": 2,
+        "stripped_trailing_text_search": 1
+      },
+      "m4_reason_counts": {
+        "already_selected:颜色分类": 8,
+        "unmatched_click": 4,
+        "ambiguous_multiple_actions": 2,
+        "already_selected:镜片折射率": 1,
+        "already_selected:食品口味": 1,
+        "unmatched_click;budget_exhausted": 1,
+        "already_selected:尺码": 1
+      },
+      "m3_price_ref_episodes": 321,
+      "m3_single_val_note_episodes": 114,
+      "purch_price_drifted_episodes": 319,
+      "obs_price_drift_episodes": 0,
+      "thought_price_contradiction_episodes": 0,
+      "thought_unselected_tension_episodes": 0,
+      "outcome_flips": {
+        "1->1": 498,
+        "1->0_exec_error": 1,
+        "1->0_incomplete": 1
+      },
+      "mechanical_tiers": {
+        "Tier1_direct_reproject_candidate": 479,
+        "Tier2_needs_thought_review_or_refresh": 10,
+        "Tier2_m1_normalized_action_needs_check": 9,
+        "Tier4_exec_or_incomplete": 2
+      },
+      "behavior_counts": {
+        "4step_straight": 309,
+        "multi_product": 36,
+        "multi_search": 52,
+        "has_subpage": 64,
+        "has_backtrack": 80
+      },
+      "top_env_errors": {
+        "harness_terminated:invalid_action_exhausted": 1
+      }
+    }
+  },
+  "semantic_audit_strata_populations": {
+    "tier1_clean_straight": 1554,
+    "tier1_price_drifted_no_contra": 0,
+    "tier1_multi_product_backtrack": 61,
+    "tier1_multi_opt": 448,
+    "tier1_subpage": 124,
+    "tier1_single_val_note": 325,
+    "tier2_thought_price_contra": 0,
+    "tier2_m1_or_m4_intervened": 35,
+    "tier3_price_seed_flip": 0
+  },
+  "semantic_audit_sample_count": 30
+}

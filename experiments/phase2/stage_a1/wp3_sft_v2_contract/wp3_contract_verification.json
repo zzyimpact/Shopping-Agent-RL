@@ -1,0 +1,277 @@
+{
+  "generated_at": "2026-12-17 02:25:30 CST",
+  "runtime_s": 1.63,
+  "pinned_training_stack_source_verified": {
+    "torch": "2.8.0",
+    "transformers": "4.57.6",
+    "trl": "1.12.0",
+    "peft": "0.19.1",
+    "default_loss_type": "chunked_nll (when use_liger_kernel=False)",
+    "model_accepts_loss_kwargs_with_peft": true,
+    "gradient_accumulation_formula": "sum_{b=1..32} sum_{t in T_b} CE(t) / sum_{b=1..32} |T_b| (exact global token mean; Trainer skips /grad_accum when model_accepts_loss_kwargs=True)"
+  },
+  "multiturn_template_audit": {
+    "tokenizer_class": "Qwen2Tokenizer",
+    "eos_im_end_id": 151645,
+    "empty_think_text": "<think>\\n\\n</think>\\n\\n",
+    "empty_think_token_ids": [
+      151667,
+      271,
+      151668,
+      271
+    ],
+    "empty_think_token_count": 4,
+    "path_A_sft_default_equals_sft_enable_thinking_false": true,
+    "path_A_sft_empty_think_count": 0,
+    "path_A_sft_note": "apply_chat_template(..., add_generation_prompt=False) NEVER inserts <think>\\n\\n</think>\\n\\n for any assistant turn (including the last) when messages end with user/assistant without reasoning_content.",
+    "path_B_eval_policy_per_turn": [
+      {
+        "turn_index": 1,
+        "ends_with_empty_think": true,
+        "empty_think_occurrences_in_prompt": 1,
+        "token_len": 40,
+        "tail_preview": "|>user\n想买黑色无线鼠标，100元以内。\n搜索功能是否可用: True<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+      },
+      {
+        "turn_index": 2,
+        "ends_with_empty_think": true,
+        "empty_think_occurrences_in_prompt": 1,
+        "token_len": 105,
+        "tail_preview": " 100001 无线鼠标A 89.0; 100002 无线鼠标B 120.0<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+      },
+      {
+        "turn_index": 3,
+        "ends_with_empty_think": true,
+        "empty_think_occurrences_in_prompt": 1,
+        "token_len": 169,
+        "tail_preview": "ser\n100001 详情页，价格 89.0。\n[商品状态] 颜色: 未选中<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+      }
+    ],
+    "path_B_kv_cache_prefix_divergence": {
+      "t1_full_len": 58,
+      "t2_prompt_len": 105,
+      "common_prefix_tokens": 36,
+      "t1_tokens_invalidated_at_t2": 22,
+      "diverge_t1_text": "<think>\n\n</think>\n\nThought: 先搜索黑色",
+      "diverge_t2_text": "Thought: 先搜索黑色无线鼠标。\n\nAction",
+      "explanation": "At Turn 2, apply_chat_template strips <think>\\n\\n</think>\\n\\n from Turn 1's historical assistant turn and moves it to Turn 2's generation header; MLX trim_prompt_cache therefore re-prefills Turn 1's assistant content (though system+user0 prefix stays cached)."
+    },
+    "path_C_token_trace_rl_stream": {
+      "empty_think_occurrences_in_3turn_stream": 3,
+      "matches_path_A_sft": false,
+      "explanation": "TokenTrace is append-only (never re-tokenizes prior turns), so EVERY assistant turn retains its leading <think>\\n\\n</think>\\n\\n (4 tokens/turn) owned by env_mask=0."
+    }
+  },
+  "turn_mask_prototype_verification": {
+    "full_3turns_no_think": {
+      "total_tokens": 156,
+      "supervised_tokens": 63,
+      "supervised_eos": 3,
+      "include_empty_think_prefix": false,
+      "mask_flags": [
+        true,
+        true,
+        true
+      ]
+    },
+    "last1turn_masked_no_think": {
+      "total_tokens": 156,
+      "supervised_tokens": 29,
+      "supervised_eos": 1,
+      "include_empty_think_prefix": false,
+      "mask_flags": [
+        false,
+        false,
+        true
+      ]
+    },
+    "last1turn_masked_with_think": {
+      "total_tokens": 168,
+      "supervised_tokens": 29,
+      "supervised_eos": 1,
+      "include_empty_think_prefix": true,
+      "mask_flags": [
+        false,
+        false,
+        true
+      ]
+    },
+    "verify_prefix_turns_strictly_minus_100": true,
+    "verify_eos_count_matches_supervised_turns": true
+  },
+  "synthetic_loss_normalization": {
+    "trl_1_12_global_token_mean": {
+      "mode": "trl_1_12_global_token_mean",
+      "num_items_in_batch": 1740,
+      "total_step_grad_l2": 0.123454,
+      "samples": {
+        "short_1turn_masked_patch": {
+          "supervised_tokens": 100,
+          "loss_contribution": 0.247908,
+          "sample_grad_l2": 0.022548,
+          "per_token_grad_l2": 0.00022548
+        },
+        "std_4step_fastpath_A": {
+          "supervised_tokens": 320,
+          "loss_contribution": 0.791971,
+          "sample_grad_l2": 0.043365,
+          "per_token_grad_l2": 0.00013551
+        },
+        "std_4step_fastpath_B": {
+          "supervised_tokens": 320,
+          "loss_contribution": 0.788813,
+          "sample_grad_l2": 0.042442,
+          "per_token_grad_l2": 0.00013263
+        },
+        "long_10step_recovery": {
+          "supervised_tokens": 1000,
+          "loss_contribution": 2.481905,
+          "sample_grad_l2": 0.086236,
+          "per_token_grad_l2": 8.624e-05
+        }
+      },
+      "ratios": {
+        "long_vs_short_sample_grad_ratio": 3.825,
+        "short_vs_long_per_token_grad_ratio": 2.615,
+        "std_vs_short_sample_grad_ratio": 1.923
+      }
+    },
+    "legacy_microbatch_sample_mean": {
+      "mode": "legacy_microbatch_sample_mean",
+      "num_items_in_batch": 1740,
+      "total_step_grad_l2": 0.148854,
+      "samples": {
+        "short_1turn_masked_patch": {
+          "supervised_tokens": 100,
+          "loss_contribution": 1.078402,
+          "sample_grad_l2": 0.098084,
+          "per_token_grad_l2": 0.00098084
+        },
+        "std_4step_fastpath_A": {
+          "supervised_tokens": 320,
+          "loss_contribution": 1.076585,
+          "sample_grad_l2": 0.058949,
+          "per_token_grad_l2": 0.00018422
+        },
+        "std_4step_fastpath_B": {
+          "supervised_tokens": 320,
+          "loss_contribution": 1.072292,
+          "sample_grad_l2": 0.057695,
+          "per_token_grad_l2": 0.0001803
+        },
+        "long_10step_recovery": {
+          "supervised_tokens": 1000,
+          "loss_contribution": 1.079629,
+          "sample_grad_l2": 0.037513,
+          "per_token_grad_l2": 3.751e-05
+        }
+      },
+      "ratios": {
+        "long_vs_short_sample_grad_ratio": 0.382,
+        "short_vs_long_per_token_grad_ratio": 26.149,
+        "std_vs_short_sample_grad_ratio": 0.601
+      }
+    },
+    "sample_vs_token_mixing_table": [
+      {
+        "scenario": "Mix-A: 60% fastpath / 25% 1-step patch / 15% multi-step",
+        "sample_share_pct": {
+          "fastpath_4step": 60,
+          "patch_1step_masked": 25,
+          "recovery_multistep": 15
+        },
+        "effective_token_gradient_share_pct": {
+          "fastpath_4step": 55.1,
+          "patch_1step_masked": 7.7,
+          "recovery_multistep": 37.2
+        }
+      },
+      {
+        "scenario": "Mix-B: 50% fastpath / 30% 1-step patch / 20% multi-step",
+        "sample_share_pct": {
+          "fastpath_4step": 50,
+          "patch_1step_masked": 30,
+          "recovery_multistep": 20
+        },
+        "effective_token_gradient_share_pct": {
+          "fastpath_4step": 43.9,
+          "patch_1step_masked": 8.8,
+          "recovery_multistep": 47.4
+        }
+      },
+      {
+        "scenario": "Mix-C: 40% fastpath / 20% 1-step patch / 40% multi-step",
+        "sample_share_pct": {
+          "fastpath_4step": 40,
+          "patch_1step_masked": 20,
+          "recovery_multistep": 40
+        },
+        "effective_token_gradient_share_pct": {
+          "fastpath_4step": 25.9,
+          "patch_1step_masked": 4.3,
+          "recovery_multistep": 69.8
+        }
+      }
+    ]
+  },
+  "real_thought_vs_action_token_audit": {
+    "frozen_sft_2659_turns": {
+      "total_assistant_turns": 12570,
+      "thought_tokens_per_turn": {
+        "n": 12570,
+        "mean": 58.05,
+        "p50": 56,
+        "p90": 79,
+        "max": 152
+      },
+      "action_tokens_per_turn": {
+        "n": 12570,
+        "mean": 14.3,
+        "p50": 15,
+        "p90": 23,
+        "max": 128
+      },
+      "total_supervised_tokens_per_turn": {
+        "n": 12570,
+        "mean": 73.35,
+        "p50": 72,
+        "p90": 99,
+        "max": 221
+      },
+      "mean_action_token_share_pct": 19.49,
+      "mean_thought_token_share_pct": 79.14
+    },
+    "e1_dev256_v22_turns": {
+      "total_turns": 1631,
+      "thought_tokens_per_turn": {
+        "n": 1631,
+        "mean": 74.75,
+        "p50": 73,
+        "p90": 107,
+        "max": 179
+      },
+      "action_tokens_per_turn": {
+        "n": 1631,
+        "mean": 15.08,
+        "p50": 16,
+        "p90": 26,
+        "max": 69
+      },
+      "total_tokens_per_turn": {
+        "n": 1631,
+        "mean": 90.83,
+        "p50": 89,
+        "p90": 126,
+        "max": 197
+      },
+      "mean_action_token_share_pct": 16.6,
+      "m3_echo_overhead_tokens_per_item_turn": {
+        "n": 743,
+        "mean": 88.22,
+        "p50": 91,
+        "p90": 118,
+        "max": 191
+      }
+    }
+  }
+}

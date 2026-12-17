@@ -1,0 +1,40 @@
+{
+  "schema_version": "sft-v2-teacher-obs-v2",
+  "delivery_kind": "step",
+  "session_id": "delta_case_a2_012_47f04862",
+  "anon_case_id": "case_a2_012",
+  "status": "active",
+  "env_done": false,
+  "episode_ended": false,
+  "teacher_step_executed": 1,
+  "next_teacher_step": 2,
+  "max_teacher_steps": 6,
+  "remaining_teacher_steps": 5,
+  "current_env_turn_1based": 5,
+  "remaining_env_turn_budget": 26,
+  "executed_action": "click[500ml]",
+  "sent_to_env": true,
+  "action_valid": true,
+  "harness_intervention": "none",
+  "intervention_reason": null,
+  "observation": "Instruction: [SEP] 请帮我找一款价格不超100元的白酒，一共需要两瓶，每瓶有单独的盒子装，外面还要有一个搭配的礼袋。 [SEP] Back to Search [SEP] < Prev [SEP] 总净含量 [SEP] 500ml [SEP] 规格描述 [SEP] 桂林漓江珍品20洞藏52度【6盒配3个礼袋】实惠 [SEP] 桂林漓江珍品20洞藏52度【2盒配1个礼袋】推荐 [SEP] 桂林老三花酒珍品20洞藏52度米香型白酒500ml/瓶漓江牌桂林特产 [SEP] 价格: 246 [SEP] 店铺: 建功酒业 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"规格描述\": \"桂林漓江珍品20洞藏52度【2盒配1个礼袋】推荐\", \"总净含量\": \"500ml\"} | 未选规格组: []\n[价格参考] 当前显示单项标价: 246（进页时商品区间价: 89.0 to 246.0；页面仅展示单个规格组的参考标价，并非叠加总价或最终结算价，请结合商品区间价与自身需求综合判断）\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"500ml\", \"桂林漓江珍品20洞藏52度【6盒配3个礼袋】实惠\", \"桂林漓江珍品20洞藏52度【2盒配1个礼袋】推荐\"]",
+  "observation_char_len": 670,
+  "observation_utf8_bytes": 1228,
+  "observation_sha256": "c6f16000e2acda600e543f2e4bdadf549378763a4c3b4ecc7536bbdac43529cd",
+  "available_actions": {
+    "has_search_bar": false,
+    "clickables": [
+      "back to search",
+      "< prev",
+      "description",
+      "features",
+      "reviews",
+      "buy now",
+      "500ml",
+      "桂林漓江珍品20洞藏52度【6盒配3个礼袋】实惠",
+      "桂林漓江珍品20洞藏52度【2盒配1个礼袋】推荐"
+    ]
+  },
+  "available_actions_sha256": "ae0b3edcc3b48d51e0ab1650d4ca13e175ff111a541c1c633f74dc93c0faede0",
+  "truncated": false
+}

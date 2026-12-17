@@ -1,16 +1,23 @@
-"""Phase II Stage A2: Verifiable Prefix Replay & Branched Environment Execution (Harness V2.2).
+"""Phase II Stage A2 / A3.0: Verifiable Prefix Replay & Branched Environment Execution (Harness V2.2).
 
 Reuses frozen Harness V2.2 (`ShopHarnessV2`, `v2.2-v2_default`), `TeacherEnvClient`,
 and V2 `remote_teacher_env_service` without modifying any Phase I or V2.2 frozen code.
 
-Key guarantee:
-  - Drives `ShopHarnessV2` using the authentic sequence of `raw_model_response` turns
-    (NOT merely `prefix_executed_actions`), so M1 normalizations, M4 local interventions,
-    loop counters, and recovery budgets are faithfully reconstructed.
-  - Verifies turn-by-turn parity against native `turns.jsonl` records:
-    `policy_observation_sent`, `available_actions`, `sent_to_env`, `executed_action`,
-    `harness_intervention`, and `tracker_state_snapshot`.
-  - Refuses to silently mask replay divergences; any mismatch is explicitly surfaced.
+Stage A3.0 hard guarantees (WP-A3.0-2):
+  1. Never returns misleading `verified_exact=True` when no expected native reference is provided.
+     Explicitly reports `verification_status`:
+       - `"verified_exact"`: reference turns AND branch reference provided, complete, and 0 diffs.
+       - `"unverified_no_reference"`: replay succeeded without error, but no reference was given.
+       - `"incomplete_reference"`: expected turn count != replayed prefix count, or critical fields missing.
+       - `"mismatch"`: one or more verified fields diverged from the reference.
+       - `"replay_error"`: runtime/environment/termination error during replay.
+  2. Verifies turn-by-turn parity across raw responses, visible observations (raw & sent SHA-256),
+     available actions, extracted/normalized/executed actions, `sent_to_env`, `action_valid`,
+     Harness interventions, post-step observations/actions, AND full `tracker_state_snapshot`
+     (repeat-search streak/query, bounce flag, blocking/normalization/invalid counters, selected
+     options, price reference state, and remaining turn budget).
+  3. Explicitly binds environment protocol version, Harness version/config SHA-256, seed, and
+     max_turns, and explicitly lists `verified_fields` vs `unverifiable_fields` boundaries.
 """
 
 from __future__ import annotations
@@ -21,7 +28,7 @@ from dataclasses import dataclass, field
 from typing import Any, Mapping, Sequence
 
 from env.teacher_env_client import TeacherEnvClient, TeacherEnvError
-from harness import HarnessV2Config, make_harness_factory
+from harness import make_harness_factory
 from rewards.shopsim_reward import metrics_from_environment
 from rollout.prompt import assert_no_evaluator_leakage, build_initial_messages, policy_context_from_reset
 from rollout.protocol import trace_visible_action
@@ -98,18 +105,24 @@ class ReplayVerificationResult:
     branch_turn_1based: int
     replay_mode: str
     verified_exact: bool
+    verification_status: str
     harness_version: str
     harness_config_sha256: str
     env_protocol_version: str
     env_seed: int
+    max_turns: int
+    remaining_env_turn_budget: int
     n_prefix_turns_replayed: int
     prefix_local_interventions: int
     prefix_norm_interventions: int
     diffs: list[TurnDiff] = field(default_factory=list)
     error: str | None = None
+    branch_observation_raw: str = ""
     branch_observation_sent: str = ""
     branch_available_actions: dict[str, Any] | None = None
     branch_tracker_snapshot: dict[str, Any] | None = None
+    verified_fields: list[str] = field(default_factory=list)
+    unverifiable_fields: list[str] = field(default_factory=list)
     replayed_turns: list[ReplayTurnRecord] = field(default_factory=list)
     messages_at_branch: list[dict[str, str]] = field(default_factory=list)
 
@@ -120,13 +133,18 @@ class ReplayVerificationResult:
             "branch_turn_1based": self.branch_turn_1based,
             "replay_mode": self.replay_mode,
             "verified_exact": self.verified_exact,
+            "verification_status": self.verification_status,
             "harness_version": self.harness_version,
             "harness_config_sha256": self.harness_config_sha256,
             "env_protocol_version": self.env_protocol_version,
             "env_seed": self.env_seed,
+            "max_turns": self.max_turns,
+            "remaining_env_turn_budget": self.remaining_env_turn_budget,
             "n_prefix_turns_replayed": self.n_prefix_turns_replayed,
             "prefix_local_interventions": self.prefix_local_interventions,
             "prefix_norm_interventions": self.prefix_norm_interventions,
+            "verified_fields": list(self.verified_fields),
+            "unverifiable_fields": list(self.unverifiable_fields),
             "diff_count": len(self.diffs),
             "diffs": [
                 {
@@ -151,6 +169,20 @@ def _normalize_avail(avail: Mapping[str, Any] | None) -> dict[str, Any] | None:
         "has_search_bar": bool(avail.get("has_search_bar")),
         "clickables": list(avail.get("clickables") or []),
     }
+
+
+def _canonical_tracker_snapshot(snap: Mapping[str, Any] | None) -> dict[str, Any] | None:
+    if not isinstance(snap, Mapping):
+        return None
+    out: dict[str, Any] = {}
+    for k, v in snap.items():
+        if isinstance(v, Mapping):
+            out[str(k)] = _canonical_tracker_snapshot(v)
+        elif isinstance(v, list):
+            out[str(k)] = list(v)
+        else:
+            out[str(k)] = v
+    return out
 
 
 def _execute_harness_turn(
@@ -184,6 +216,7 @@ def _execute_harness_turn(
     if not decision.send_to_env:
         next_obs_sent = decision.local_feedback_observation or current_obs_sent
         terminated_by = decision.terminate_status
+        snap = decision.tracker_state_snapshot or harness.state_snapshot()
         rec = ReplayTurnRecord(
             turn_1based=turn_1based,
             actor=actor,
@@ -191,11 +224,11 @@ def _execute_harness_turn(
             policy_observation_sent=current_obs_sent,
             available_actions=_normalize_avail(current_avail),
             raw_model_response=raw_response,
-            raw_extracted_action=raw_extracted,
+            raw_extracted_action=decision.raw_extracted_action if getattr(decision, "raw_extracted_action", None) is not None else raw_extracted,
             normalized_action=None,
             executed_action=None,
             sent_to_env=False,
-            action_valid=None,
+            action_valid=False,
             harness_intervention=str(decision.harness_intervention or "none"),
             intervention_category=str(decision.intervention_category or "none"),
             intervention_reason=decision.intervention_reason,
@@ -204,7 +237,7 @@ def _execute_harness_turn(
             post_step_available_actions=_normalize_avail(current_avail),
             step_done=bool(terminated_by),
             terminated_by=terminated_by,
-            tracker_state_snapshot=decision.tracker_state_snapshot,
+            tracker_state_snapshot=snap,
             observation_sent_sha256=sha256_text(current_obs_sent),
             latency_s=time.monotonic() - t0,
         )
@@ -374,6 +407,9 @@ class BranchedEnvSession:
         self.terminal_purchase: dict[str, Any] | None = None
         self._released = False
 
+    def current_tracker_snapshot(self) -> dict[str, Any]:
+        return _canonical_tracker_snapshot(self.harness.state_snapshot()) or {}
+
     def step_teacher(self, raw_response: str, *, actor: str = "teacher_sub") -> ReplayTurnRecord:
         if self.done:
             raise RuntimeError("Cannot step a session that has already terminated.")
@@ -420,6 +456,165 @@ class BranchedEnvSession:
         self.close()
 
 
+def _compare_turn_against_expected(
+    *,
+    turn_num: int,
+    rec: ReplayTurnRecord,
+    exp: Mapping[str, Any],
+    diffs: list[TurnDiff],
+    verified_fields: set[str],
+    unverifiable_fields: set[str],
+) -> None:
+    """Strictly compare one replayed turn against its expected reference record."""
+    # Mandatory core fields — missing in reference is an incomplete_reference diff, never silently skipped
+    for req_key in ("policy_observation_sent", "sent_to_env", "harness_intervention"):
+        if req_key not in exp or exp.get(req_key) is None:
+            diffs.append(TurnDiff(turn_num, f"missing_expected_field:{req_key}", "present", None))
+
+    if exp.get("policy_observation_sent") is not None:
+        verified_fields.add("turn.policy_observation_sent")
+        if exp.get("policy_observation_sent") != rec.policy_observation_sent:
+            diffs.append(
+                TurnDiff(
+                    turn_num,
+                    "policy_observation_sent",
+                    sha256_text(str(exp.get("policy_observation_sent"))),
+                    rec.observation_sent_sha256,
+                )
+            )
+
+    if "policy_observation_raw" in exp and exp.get("policy_observation_raw") is not None:
+        verified_fields.add("turn.policy_observation_raw")
+        if exp.get("policy_observation_raw") != rec.policy_observation_raw:
+            diffs.append(
+                TurnDiff(
+                    turn_num,
+                    "policy_observation_raw",
+                    sha256_text(str(exp.get("policy_observation_raw"))),
+                    sha256_text(rec.policy_observation_raw),
+                )
+            )
+    else:
+        unverifiable_fields.add("turn.policy_observation_raw")
+
+    if "available_actions" in exp and exp.get("available_actions") is not None:
+        verified_fields.add("turn.available_actions")
+        if _normalize_avail(exp.get("available_actions")) != rec.available_actions:
+            diffs.append(
+                TurnDiff(
+                    turn_num,
+                    "available_actions",
+                    _normalize_avail(exp.get("available_actions")),
+                    rec.available_actions,
+                )
+            )
+    else:
+        diffs.append(TurnDiff(turn_num, "missing_expected_field:available_actions", "present", None))
+
+    if "raw_model_response" in exp and exp.get("raw_model_response") is not None:
+        verified_fields.add("turn.raw_model_response")
+        if str(exp.get("raw_model_response")) != rec.raw_model_response:
+            diffs.append(
+                TurnDiff(
+                    turn_num,
+                    "raw_model_response",
+                    sha256_text(str(exp.get("raw_model_response"))),
+                    sha256_text(rec.raw_model_response),
+                )
+            )
+    else:
+        unverifiable_fields.add("turn.raw_model_response")
+
+    if "raw_extracted_action" in exp:
+        verified_fields.add("turn.raw_extracted_action")
+        if (exp.get("raw_extracted_action") or None) != (rec.raw_extracted_action or None):
+            diffs.append(TurnDiff(turn_num, "raw_extracted_action", exp.get("raw_extracted_action"), rec.raw_extracted_action))
+    else:
+        unverifiable_fields.add("turn.raw_extracted_action")
+
+    if "normalized_action" in exp:
+        verified_fields.add("turn.normalized_action")
+        if (exp.get("normalized_action") or None) != (rec.normalized_action or None):
+            diffs.append(TurnDiff(turn_num, "normalized_action", exp.get("normalized_action"), rec.normalized_action))
+    else:
+        unverifiable_fields.add("turn.normalized_action")
+
+    if "executed_action" in exp:
+        verified_fields.add("turn.executed_action")
+        if (exp.get("executed_action") or None) != (rec.executed_action or None):
+            diffs.append(TurnDiff(turn_num, "executed_action", exp.get("executed_action"), rec.executed_action))
+    else:
+        diffs.append(TurnDiff(turn_num, "missing_expected_field:executed_action", "present", None))
+
+    if exp.get("sent_to_env") is not None:
+        verified_fields.add("turn.sent_to_env")
+        if bool(exp.get("sent_to_env")) != rec.sent_to_env:
+            diffs.append(TurnDiff(turn_num, "sent_to_env", bool(exp.get("sent_to_env")), rec.sent_to_env))
+
+    if "action_valid" in exp:
+        verified_fields.add("turn.action_valid")
+        if exp.get("action_valid") != rec.action_valid:
+            diffs.append(TurnDiff(turn_num, "action_valid", exp.get("action_valid"), rec.action_valid))
+    else:
+        unverifiable_fields.add("turn.action_valid")
+
+    if exp.get("harness_intervention") is not None:
+        verified_fields.add("turn.harness_intervention")
+        if str(exp.get("harness_intervention") or "none") != rec.harness_intervention:
+            diffs.append(TurnDiff(turn_num, "harness_intervention", exp.get("harness_intervention"), rec.harness_intervention))
+
+    if "intervention_category" in exp:
+        verified_fields.add("turn.intervention_category")
+        if str(exp.get("intervention_category") or "none") != rec.intervention_category:
+            diffs.append(TurnDiff(turn_num, "intervention_category", exp.get("intervention_category"), rec.intervention_category))
+    else:
+        unverifiable_fields.add("turn.intervention_category")
+
+    if "intervention_reason" in exp:
+        verified_fields.add("turn.intervention_reason")
+        if (exp.get("intervention_reason") or None) != (rec.intervention_reason or None):
+            diffs.append(TurnDiff(turn_num, "intervention_reason", exp.get("intervention_reason"), rec.intervention_reason))
+    else:
+        unverifiable_fields.add("turn.intervention_reason")
+
+    if "post_step_observation_sent" in exp and exp.get("post_step_observation_sent") is not None:
+        verified_fields.add("turn.post_step_observation_sent")
+        if exp.get("post_step_observation_sent") != rec.post_step_observation_sent:
+            diffs.append(
+                TurnDiff(
+                    turn_num,
+                    "post_step_observation_sent",
+                    sha256_text(str(exp.get("post_step_observation_sent"))),
+                    sha256_text(str(rec.post_step_observation_sent or "")),
+                )
+            )
+    else:
+        unverifiable_fields.add("turn.post_step_observation_sent")
+
+    if "post_step_available_actions" in exp and exp.get("post_step_available_actions") is not None:
+        verified_fields.add("turn.post_step_available_actions")
+        if _normalize_avail(exp.get("post_step_available_actions")) != rec.post_step_available_actions:
+            diffs.append(
+                TurnDiff(
+                    turn_num,
+                    "post_step_available_actions",
+                    _normalize_avail(exp.get("post_step_available_actions")),
+                    rec.post_step_available_actions,
+                )
+            )
+    else:
+        unverifiable_fields.add("turn.post_step_available_actions")
+
+    if "tracker_state_snapshot" in exp and exp.get("tracker_state_snapshot") is not None:
+        verified_fields.add("turn.tracker_state_snapshot")
+        exp_snap = _canonical_tracker_snapshot(exp.get("tracker_state_snapshot"))
+        act_snap = _canonical_tracker_snapshot(rec.tracker_state_snapshot)
+        if exp_snap != act_snap:
+            diffs.append(TurnDiff(turn_num, "tracker_state_snapshot", exp_snap, act_snap))
+    else:
+        unverifiable_fields.add("turn.tracker_state_snapshot")
+
+
 def replay_to_branch(
     *,
     client: TeacherEnvClient,
@@ -428,6 +623,8 @@ def replay_to_branch(
     prefix_raw_responses: Sequence[str],
     expected_native_turns: Sequence[Mapping[str, Any]] | None = None,
     expected_branch_turn_record: Mapping[str, Any] | None = None,
+    expected_harness_config_sha256: str | None = None,
+    expected_env_seed: int | None = None,
     harness_preset: str = "v2_default",
     env_seed: int = 1,
     max_turns: int = 30,
@@ -437,24 +634,58 @@ def replay_to_branch(
 ) -> tuple[ReplayVerificationResult, BranchedEnvSession | None]:
     """Replay a student prefix through frozen Harness V2.2 + V2 Env and verify exact state parity.
 
-    Args:
-        prefix_raw_responses: The raw student model responses for turns 1 .. branch_turn-1.
-        expected_native_turns: Optional native `turns.jsonl` records for turns 1 .. branch_turn-1.
-        expected_branch_turn_record: Optional native `turns.jsonl` record AT `branch_turn_1based`
-            to verify the exact observation, available actions, and tracker state entering the branch!
+    Strict Stage A3.0 verification semantics:
+      - `verified_exact` is True ONLY when BOTH `expected_native_turns` (matching exact prefix length)
+        AND `expected_branch_turn_record` (with `policy_observation_sent` & `available_actions`) are
+        supplied AND every checked field matches with zero diffs and zero errors.
+      - When no expected references are passed, returns `verified_exact=False` and
+        `verification_status="unverified_no_reference"` (never masquerades as verified_exact!).
     """
     harness_factory = make_harness_factory(harness_preset)
     harness = harness_factory()
     hid = harness.identity()
     branch_turn_1based = len(prefix_raw_responses) + 1
+    remaining_budget = max(0, int(max_turns) - branch_turn_1based + 1)
 
     diffs: list[TurnDiff] = []
     replayed_turns: list[ReplayTurnRecord] = []
+    verified_fields: set[str] = set()
+    unverifiable_fields: set[str] = set()
     session_id: str | None = None
     prefix_local_iv = 0
     prefix_norm_iv = 0
 
+    has_prefix_ref = expected_native_turns is not None
+    has_branch_ref = expected_branch_turn_record is not None
+    incomplete_ref = False
+
     try:
+        # Environment & Harness identity binding checks
+        if expected_harness_config_sha256 is not None:
+            verified_fields.add("config.harness_config_sha256")
+            if str(expected_harness_config_sha256) != str(hid.harness_config_sha256):
+                diffs.append(TurnDiff(0, "harness_config_sha256", expected_harness_config_sha256, hid.harness_config_sha256))
+        else:
+            unverifiable_fields.add("config.harness_config_sha256")
+
+        if expected_env_seed is not None:
+            verified_fields.add("config.env_seed")
+            if int(expected_env_seed) != int(env_seed):
+                diffs.append(TurnDiff(0, "env_seed", int(expected_env_seed), int(env_seed)))
+        else:
+            unverifiable_fields.add("config.env_seed")
+
+        if has_prefix_ref and len(expected_native_turns) != len(prefix_raw_responses):
+            incomplete_ref = True
+            diffs.append(
+                TurnDiff(
+                    0,
+                    "expected_native_turns_length",
+                    len(expected_native_turns),
+                    len(prefix_raw_responses),
+                )
+            )
+
         reset_payload = client.reset(scenario, str(task_id)).payload
         session_id = reset_payload["session_id"]
         context = policy_context_from_reset(reset_payload, scenario)
@@ -491,19 +722,20 @@ def replay_to_branch(
             elif rec.harness_intervention != "none":
                 prefix_norm_iv += 1
 
-            # Compare with expected native turn if provided
-            if expected_native_turns is not None and idx < len(expected_native_turns):
+            if has_prefix_ref and idx < len(expected_native_turns):
                 exp = expected_native_turns[idx]
-                if exp.get("policy_observation_sent") != rec.policy_observation_sent:
-                    diffs.append(TurnDiff(turn_num, "policy_observation_sent", sha256_text(str(exp.get("policy_observation_sent"))), rec.observation_sent_sha256))
-                if _normalize_avail(exp.get("available_actions")) != rec.available_actions:
-                    diffs.append(TurnDiff(turn_num, "available_actions", _normalize_avail(exp.get("available_actions")), rec.available_actions))
-                if bool(exp.get("sent_to_env")) != rec.sent_to_env:
-                    diffs.append(TurnDiff(turn_num, "sent_to_env", bool(exp.get("sent_to_env")), rec.sent_to_env))
-                if exp.get("executed_action") != rec.executed_action:
-                    diffs.append(TurnDiff(turn_num, "executed_action", exp.get("executed_action"), rec.executed_action))
-                if str(exp.get("harness_intervention") or "none") != rec.harness_intervention:
-                    diffs.append(TurnDiff(turn_num, "harness_intervention", exp.get("harness_intervention"), rec.harness_intervention))
+                if not isinstance(exp, Mapping):
+                    incomplete_ref = True
+                    diffs.append(TurnDiff(turn_num, "expected_turn_type", "Mapping", type(exp).__name__))
+                else:
+                    _compare_turn_against_expected(
+                        turn_num=turn_num,
+                        rec=rec,
+                        exp=exp,
+                        diffs=diffs,
+                        verified_fields=verified_fields,
+                        unverifiable_fields=unverifiable_fields,
+                    )
 
             messages.append({"role": "assistant", "content": raw_resp})
             current_obs_raw = next_raw
@@ -513,47 +745,139 @@ def replay_to_branch(
                 raise RuntimeError(f"Prefix terminated unexpectedly at turn {turn_num} before branch turn {branch_turn_1based}")
             messages.append({"role": "user", "content": current_obs_sent})
 
-        # Verify state ENTERING branch_turn_1based
-        branch_snap = harness.state_snapshot()
-        if expected_branch_turn_record is not None:
+        # Verify state ENTERING branch_turn_1based (observation + available actions + tracker state + budget)
+        branch_snap = _canonical_tracker_snapshot(harness.state_snapshot())
+
+        if has_branch_ref:
             exp_b = expected_branch_turn_record
-            if exp_b.get("policy_observation_sent") != current_obs_sent:
-                diffs.append(
-                    TurnDiff(
-                        branch_turn_1based,
-                        "branch_policy_observation_sent",
-                        sha256_text(str(exp_b.get("policy_observation_sent"))),
-                        sha256_text(current_obs_sent),
-                    )
-                )
-            if _normalize_avail(exp_b.get("available_actions")) != current_avail:
-                diffs.append(
-                    TurnDiff(
-                        branch_turn_1based,
-                        "branch_available_actions",
-                        _normalize_avail(exp_b.get("available_actions")),
-                        current_avail,
-                    )
-                )
+            if not isinstance(exp_b, Mapping):
+                incomplete_ref = True
+                diffs.append(TurnDiff(branch_turn_1based, "expected_branch_turn_record", "Mapping", type(exp_b).__name__))
+            else:
+                if exp_b.get("policy_observation_sent") is None:
+                    incomplete_ref = True
+                    diffs.append(TurnDiff(branch_turn_1based, "missing_expected_field:branch_policy_observation_sent", "present", None))
+                else:
+                    verified_fields.add("branch.policy_observation_sent")
+                    if exp_b.get("policy_observation_sent") != current_obs_sent:
+                        diffs.append(
+                            TurnDiff(
+                                branch_turn_1based,
+                                "branch_policy_observation_sent",
+                                sha256_text(str(exp_b.get("policy_observation_sent"))),
+                                sha256_text(current_obs_sent),
+                            )
+                        )
+
+                if exp_b.get("policy_observation_raw") is not None:
+                    verified_fields.add("branch.policy_observation_raw")
+                    if exp_b.get("policy_observation_raw") != current_obs_raw:
+                        diffs.append(
+                            TurnDiff(
+                                branch_turn_1based,
+                                "branch_policy_observation_raw",
+                                sha256_text(str(exp_b.get("policy_observation_raw"))),
+                                sha256_text(current_obs_raw),
+                            )
+                        )
+                else:
+                    unverifiable_fields.add("branch.policy_observation_raw")
+
+                if exp_b.get("available_actions") is None:
+                    incomplete_ref = True
+                    diffs.append(TurnDiff(branch_turn_1based, "missing_expected_field:branch_available_actions", "present", None))
+                else:
+                    verified_fields.add("branch.available_actions")
+                    if _normalize_avail(exp_b.get("available_actions")) != current_avail:
+                        diffs.append(
+                            TurnDiff(
+                                branch_turn_1based,
+                                "branch_available_actions",
+                                _normalize_avail(exp_b.get("available_actions")),
+                                current_avail,
+                            )
+                        )
+
+                # Verify tracker state entering the branch point:
+                # Prefer explicit `pre_step_tracker_state_snapshot` on expected_branch_turn_record;
+                # otherwise fall back to last prefix turn's post-step `tracker_state_snapshot` (which IS
+                # the exact harness state entering branch_turn_1based!).
+                exp_branch_snap = exp_b.get("pre_step_tracker_state_snapshot")
+                if exp_branch_snap is None and has_prefix_ref and len(expected_native_turns) == len(prefix_raw_responses) and len(expected_native_turns) > 0:
+                    exp_branch_snap = expected_native_turns[-1].get("tracker_state_snapshot")
+                if exp_branch_snap is not None:
+                    verified_fields.add("branch.tracker_state_snapshot")
+                    if _canonical_tracker_snapshot(exp_branch_snap) != branch_snap:
+                        diffs.append(
+                            TurnDiff(
+                                branch_turn_1based,
+                                "branch_tracker_state_snapshot",
+                                _canonical_tracker_snapshot(exp_branch_snap),
+                                branch_snap,
+                            )
+                        )
+                else:
+                    unverifiable_fields.add("branch.tracker_state_snapshot")
+
+                if exp_b.get("env_seed") is not None:
+                    verified_fields.add("branch.env_seed")
+                    if int(exp_b["env_seed"]) != int(env_seed):
+                        diffs.append(TurnDiff(branch_turn_1based, "branch_env_seed", int(exp_b["env_seed"]), int(env_seed)))
+
+                if exp_b.get("turn") is not None or exp_b.get("turn_1based") is not None:
+                    exp_bt = int(exp_b.get("turn") if exp_b.get("turn") is not None else exp_b.get("turn_1based"))
+                    verified_fields.add("branch.turn_1based")
+                    if exp_bt != branch_turn_1based:
+                        diffs.append(TurnDiff(branch_turn_1based, "branch_turn_1based", exp_bt, branch_turn_1based))
+
+        # Determine truthful verification_status (NEVER return verified_exact=True without reference!)
+        missing_field_diffs = [d for d in diffs if d.field.startswith("missing_expected_field:") or d.field == "expected_native_turns_length"]
+        if not has_prefix_ref and not has_branch_ref:
+            verification_status = "unverified_no_reference"
+            verified_exact = False
+        elif not has_prefix_ref or not has_branch_ref:
+            if diffs:
+                verification_status = "incomplete_reference" if (incomplete_ref or missing_field_diffs) else "mismatch"
+            else:
+                verification_status = "incomplete_reference"
+            verified_exact = False
+        elif incomplete_ref or missing_field_diffs:
+            verification_status = "incomplete_reference"
+            verified_exact = False
+        elif diffs:
+            verification_status = "mismatch"
+            verified_exact = False
+        else:
+            verification_status = "verified_exact"
+            verified_exact = True
+
+        # Clean up overlap between verified_fields and unverifiable_fields
+        unverifiable_fields -= verified_fields
 
         ver = ReplayVerificationResult(
             task_id=str(task_id),
             scenario=scenario,
             branch_turn_1based=branch_turn_1based,
             replay_mode=replay_mode,
-            verified_exact=(len(diffs) == 0),
+            verified_exact=verified_exact,
+            verification_status=verification_status,
             harness_version=hid.harness_version,
             harness_config_sha256=hid.harness_config_sha256,
             env_protocol_version="v2",
-            env_seed=env_seed,
+            env_seed=int(env_seed),
+            max_turns=int(max_turns),
+            remaining_env_turn_budget=remaining_budget,
             n_prefix_turns_replayed=len(replayed_turns),
             prefix_local_interventions=prefix_local_iv,
             prefix_norm_interventions=prefix_norm_iv,
             diffs=diffs,
             error=None,
+            branch_observation_raw=current_obs_raw,
             branch_observation_sent=current_obs_sent,
             branch_available_actions=current_avail,
             branch_tracker_snapshot=branch_snap,
+            verified_fields=sorted(verified_fields),
+            unverifiable_fields=sorted(unverifiable_fields),
             replayed_turns=replayed_turns,
             messages_at_branch=messages,
         )
@@ -591,15 +915,20 @@ def replay_to_branch(
             branch_turn_1based=branch_turn_1based,
             replay_mode=replay_mode,
             verified_exact=False,
+            verification_status="replay_error",
             harness_version=hid.harness_version,
             harness_config_sha256=hid.harness_config_sha256,
             env_protocol_version="v2",
-            env_seed=env_seed,
+            env_seed=int(env_seed),
+            max_turns=int(max_turns),
+            remaining_env_turn_budget=remaining_budget,
             n_prefix_turns_replayed=len(replayed_turns),
             prefix_local_interventions=prefix_local_iv,
             prefix_norm_interventions=prefix_norm_iv,
             diffs=diffs,
             error=f"{type(exc).__name__}: {exc}",
+            verified_fields=sorted(verified_fields),
+            unverifiable_fields=sorted(unverifiable_fields),
             replayed_turns=replayed_turns,
         )
         return ver, None

@@ -1,0 +1,33 @@
+{
+  "schema_version": "sft-v2-selection-manifest-v2",
+  "manifest_name": "stage_a3_0_pilot_with_cli_v2_regressions_v2",
+  "data_version": "pilot-rev2-with-3-regressions",
+  "approval_status": "pilot_engineering_verification_only_not_frozen_for_training",
+  "master_pool_sha256": "8a9dfdb3f28d54a33309092bd5a029a24ef7187163fda09ea2673e3238295f42",
+  "governance_registry_sha256": "ffcd13ebe355bcfef440572552125a0f4fbc8308f74b608955e722bc2330a889",
+  "selection_policy": "Revised A3.0 pilot view: replaces superseded A2 delta 003/005/012 with their CLI-v2 file-verified regressions (all 3 approved full_supervision_candidate), keeps 9 other approved A2 delta (7 full + 2 partial: 010/017), keeps 7 non-overlapping approved A2 alpha (002/004/006/007/011/013/015; excludes needs_repair 018 & diagnostic_only 016), and keeps 3 unique-task approved A1 self-sampled (011/023/019; excludes needs_repair 014). Zero duplicate tasks, zero duplicate lineages.",
+  "selected_record_ids": [
+    "sftv2_a3_0_reg_delta_case_a2_003",
+    "sftv2_a3_0_reg_delta_case_a2_005",
+    "sftv2_a3_0_reg_delta_case_a2_012",
+    "sftv2_a2_delta_case_a2_001",
+    "sftv2_a2_delta_case_a2_008",
+    "sftv2_a2_delta_case_a2_009",
+    "sftv2_a2_delta_case_a2_010",
+    "sftv2_a2_delta_case_a2_014",
+    "sftv2_a2_delta_case_a2_016",
+    "sftv2_a2_delta_case_a2_017",
+    "sftv2_a2_delta_case_a2_019",
+    "sftv2_a2_delta_case_a2_020",
+    "sftv2_a2_alpha_case_a2_002",
+    "sftv2_a2_alpha_case_a2_004",
+    "sftv2_a2_alpha_case_a2_006",
+    "sftv2_a2_alpha_case_a2_007",
+    "sftv2_a2_alpha_case_a2_011",
+    "sftv2_a2_alpha_case_a2_013",
+    "sftv2_a2_alpha_case_a2_015",
+    "sftv2_a1self_a1_self_hv_011",
+    "sftv2_a1self_a1_self_hv_023",
+    "sftv2_a1self_a1_self_hv_019"
+  ]
+}

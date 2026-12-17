@@ -1,28 +1,28 @@
-"""Phase II Stage A2.4: SFT-V2 Master Pool, Selection Manifest Projection, Turn-Masked SFT & Template Contract.
+"""Phase II Stage A2.4 / A3.0: Fail-Closed SFT-V2 Master Pool, Selection Manifest Projection,
+Turn-Masked SFT & Template Contract.
 
 Strictly isolated from Phase I frozen `src/training/sft_data.py`.
-Implements:
-  1. Stratified Master Pool record validation & provenance tracking (4 text tiers:
-     raw_model_response, normalized_action, executed_action + obs_sent, supervised_content).
-  2. Multi-view projection from shared native lineage (`derive_views_from_record`) with
-     explicit duplicate-lineage guard in `load_sft_v2_selection_view` to prevent unintended
-     double-weighting of derived views in the same training manifest.
-  3. Phase II governance gate enforcement (`assert_sft_v2_task_ids_allowed`).
-  4. Configurable Qwen3 template contract (`assistant_prefix_mode`:
-     - `"empty_think_all_turns"` (default): prepends `<think>\n\n</think>\n\n` (masked -100)
-       to every assistant turn, matching Stage D `TokenTrace` and inference generation head
-       (NOTE: frozen V2.2 `eval_policy.py` strips empty think blocks from historical assistant
-       turns, so we do NOT claim 100% token-for-token identity across all three paths).
-     - `"no_think"`: Phase I compatible baseline mode for controlled ablations.
-  5. Strict Turn-Masked SFT tokenization:
-     - Authentic student error prefix turns remain verbatim in `input_ids` with `labels = -100`.
-     - Rejects all-masked samples (`sum(turn_loss_mask) == 0`).
-     - Rejects over-length samples explicitly (zero silent truncation) with statistics.
-     - Verifies exact EOS (`<|im_end|>`) supervision count == supervised turn count and zero
-       token-boundary straddling.
-  6. Comprehensive view statistics reporting unique tasks, unique native lineages, sample counts,
-     supervised turns, supervised tokens, total input tokens, Thought/Action/EOS breakdown, and
-     nominal token supervision shares by sample_type, data_origin, and capability_tag.
+
+Stage A3.0 fail-closed hardening (WP-A3.0-4):
+  1. Strict `turn_loss_mask` type & length checking: ONLY Python `bool` accepted (rejects
+     `"false"`, `"true"`, `0`, `1`, `None`).
+  2. Mandatory `turn_records` completeness & 4-tier text fidelity: missing, empty, or
+     wrong-length `turn_records` fail closed (never silently skipped!).
+  3. Explicit provenance without silent defaults: `source_lineage_id`, `task_id`, `scenario`,
+     `sample_type`, `data_origin`, `review_status` must all be explicitly present (never
+     silently defaulted).
+  4. Strict native vs M1-canonicalized vs revised-Thought consistency:
+     - Masked turns MUST match `raw_model_response` verbatim.
+     - Unflagged supervised turns MUST match `raw_model_response` verbatim.
+     - M1-canonicalized supervised turns MUST match `canonicalize_m1_action_in_response(...)`.
+     - Thought-revised supervised turns MUST supply `revised_supervised_content`,
+       `revision_reason`, `revision_origin`, `revision_audit_status == "approved"`, and preserve
+       the exact executed/normalized trailing Action line.
+  5. Preserves `audit_caveats`, `masked_turn_reasons`, and `verification_boundaries` across
+     projection so minor-caveat or partial-mask qualifiers are never silently lost.
+  6. Enforces `master_pool_sha256` and `governance_registry_sha256` hash bindings on
+     `selection_manifest`, conversion-proof governance gate, formal-training approval check,
+     duplicate `source_lineage_id` guard, AND same-task multi-sample / α-δ overlap telemetry.
 """
 
 from __future__ import annotations
@@ -68,6 +68,10 @@ class OverLengthSampleError(ValueError):
         self.max_length = max_length
 
 
+class ManifestIntegrityError(ValueError):
+    """Raised when selection_manifest hash bindings or formal approval gates fail."""
+
+
 @dataclass(frozen=True)
 class SFTV2Example:
     record_id: str
@@ -81,7 +85,20 @@ class SFTV2Example:
     messages: list[dict[str, str]]
     turn_loss_mask: list[bool]
     turn_records: list[dict[str, Any]] = field(default_factory=list)
+    audit_caveats: tuple[str, ...] = ()
+    masked_turn_reasons: dict[str, str] = field(default_factory=dict)
+    verification_boundaries: tuple[str, ...] = ()
+    conversion_proof: dict[str, Any] | None = None
     metadata: dict[str, Any] = field(default_factory=dict)
+
+
+def sha256_file(path: str | Path) -> str:
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def extract_trailing_action(text: str) -> str | None:
+    m = ACTION_LINE_RE.search(text.rstrip())
+    return m.group(2).strip() if m else None
 
 
 def canonicalize_m1_action_in_response(raw_response: str, normalized_action: str) -> tuple[str, bool]:
@@ -98,20 +115,43 @@ def canonicalize_m1_action_in_response(raw_response: str, normalized_action: str
     return replaced, True
 
 
-def validate_sft_v2_record(record: Mapping[str, Any]) -> SFTV2Example:
-    """Validate a master-pool JSON record and project it into an SFTV2Example."""
-    record_id = str(record.get("record_id") or "").strip()
-    source_lineage_id = str(record.get("source_lineage_id") or record_id).strip()
-    task_id = str(record.get("task_id") or "").strip()
-    scenario = str(record.get("scenario") or "single_persona").strip()
-    sample_type = str(record.get("sample_type") or "").strip()
-    data_origin = str(record.get("data_origin") or "").strip()
-    review_status = str(record.get("review_status") or "").strip()
+def _require_nonempty_str(record: Mapping[str, Any], key: str, record_id: str) -> str:
+    val = record.get(key)
+    if not isinstance(val, str) or not val.strip():
+        raise ValueError(f"SFT-V2 record '{record_id}' missing required non-empty string field '{key}' (no silent default)")
+    return val.strip()
 
-    if not record_id or not task_id:
-        raise ValueError("SFT-V2 record missing record_id or task_id")
+
+def validate_sft_v2_record(
+    record: Mapping[str, Any],
+    *,
+    strict_provenance: bool = True,
+) -> SFTV2Example:
+    """Strictly validate a master-pool JSON record and project it into an SFTV2Example (fail-closed)."""
+    if not isinstance(record, Mapping):
+        raise ValueError("SFT-V2 record must be a mapping")
+
+    record_id = _require_nonempty_str(record, "record_id", "<unknown>")
+    source_lineage_id = _require_nonempty_str(record, "source_lineage_id", record_id)
+    task_id = _require_nonempty_str(record, "task_id", record_id)
+    scenario = _require_nonempty_str(record, "scenario", record_id)
+    sample_type = _require_nonempty_str(record, "sample_type", record_id)
+    data_origin = _require_nonempty_str(record, "data_origin", record_id)
+    review_status = _require_nonempty_str(record, "review_status", record_id)
+
     if review_status not in ALLOWED_REVIEW_STATUSES:
         raise ValueError(f"Unsupported review_status={review_status!r} for {record_id}")
+
+    # Check consistency between review_status and audit_record (if attached)
+    audit_rec = record.get("audit_record")
+    if audit_rec is not None:
+        if not isinstance(audit_rec, Mapping):
+            raise ValueError(f"Record {record_id} audit_record must be a mapping")
+        ar_status = audit_rec.get("final_review_status")
+        if ar_status is not None and str(ar_status).strip() != review_status:
+            raise ValueError(
+                f"Record {record_id} review_status={review_status!r} mismatches audit_record.final_review_status={ar_status!r}"
+            )
 
     raw_messages = record.get("messages")
     if not isinstance(raw_messages, list) or len(raw_messages) < 3:
@@ -134,42 +174,118 @@ def validate_sft_v2_record(record: Mapping[str, Any]) -> SFTV2Example:
         if msg["role"] != expected_role:
             raise ValueError(f"Record {record_id} breaks alternating user/assistant structure at index {idx}")
 
-    # Trim trailing user observation if present (keep messages ending on last assistant turn for supervision check)
     assistant_indices = [i for i, m in enumerate(messages) if m["role"] == "assistant"]
     if not assistant_indices:
         raise ValueError(f"Record {record_id} has no assistant turns")
 
+    # Strict boolean-only Turn-Mask check (rejects "false", "true", 0, 1, None!)
     raw_mask = record.get("turn_loss_mask")
     if not isinstance(raw_mask, list) or len(raw_mask) != len(assistant_indices):
         raise ValueError(
             f"Record {record_id} turn_loss_mask length {len(raw_mask) if isinstance(raw_mask, list) else None} "
             f"!= assistant turn count {len(assistant_indices)}"
         )
-    turn_loss_mask = [bool(x) for x in raw_mask]
+    turn_loss_mask: list[bool] = []
+    for k, val in enumerate(raw_mask):
+        if type(val) is not bool:
+            raise ValueError(
+                f"Record {record_id} turn_loss_mask[{k}] must be strictly Python bool, got {type(val).__name__} ({val!r})"
+            )
+        turn_loss_mask.append(val)
 
-    # Enforce 4-tier text fidelity on turn_records if provided
-    turn_records = list(record.get("turn_records") or [])
-    if turn_records and len(turn_records) == len(assistant_indices):
-        for k, (msg_idx, trec) in enumerate(zip(assistant_indices, turn_records)):
-            raw_resp = trec.get("raw_model_response")
-            if not turn_loss_mask[k]:
-                # Unsupervised prefix turn MUST keep raw student text verbatim (never rewrite history!)
-                if isinstance(raw_resp, str) and messages[msg_idx]["content"] != raw_resp:
+    # Strict mandatory turn_records validation (NEVER silently skip missing or wrong-length turn_records!)
+    raw_turn_records = record.get("turn_records")
+    if not isinstance(raw_turn_records, list) or len(raw_turn_records) != len(assistant_indices):
+        raise ValueError(
+            f"Record {record_id} missing or mismatched turn_records: "
+            f"got {len(raw_turn_records) if isinstance(raw_turn_records, list) else type(raw_turn_records).__name__}, "
+            f"expected {len(assistant_indices)}"
+        )
+
+    turn_records: list[dict[str, Any]] = []
+    for k, (msg_idx, trec) in enumerate(zip(assistant_indices, raw_turn_records)):
+        if not isinstance(trec, Mapping):
+            raise ValueError(f"Record {record_id} turn_records[{k}] must be a mapping")
+        if trec.get("turn_index") is not None and int(trec["turn_index"]) != k:
+            raise ValueError(f"Record {record_id} turn_records[{k}] has mismatched turn_index={trec.get('turn_index')}")
+        raw_resp = trec.get("raw_model_response")
+        if not isinstance(raw_resp, str) or not raw_resp.strip():
+            raise ValueError(f"Record {record_id} turn_records[{k}] missing non-empty raw_model_response")
+
+        msg_content = messages[msg_idx]["content"]
+        is_canon = bool(trec.get("action_canonicalized", False))
+        is_revised = bool(trec.get("thought_revised", False))
+
+        if not turn_loss_mask[k]:
+            # Unsupervised prefix / masked detour turn MUST preserve authentic raw text verbatim!
+            if is_canon or is_revised:
+                raise ValueError(f"Record {record_id} turn {k} is masked (False) and must not be canonicalized or revised")
+            if msg_content != raw_resp:
+                raise ValueError(
+                    f"Record {record_id} modified masked prefix turn {k}; masked student/detour history must remain verbatim"
+                )
+        else:
+            if is_revised:
+                rev_content = trec.get("revised_supervised_content")
+                rev_reason = trec.get("revision_reason")
+                rev_origin = trec.get("revision_origin")
+                rev_audit = trec.get("revision_audit_status")
+                if not isinstance(rev_content, str) or not rev_content.strip():
+                    raise ValueError(f"Record {record_id} turn {k} thought_revised=True missing revised_supervised_content")
+                if not isinstance(rev_reason, str) or not rev_reason.strip():
+                    raise ValueError(f"Record {record_id} turn {k} thought_revised=True missing revision_reason")
+                if not isinstance(rev_origin, str) or not rev_origin.strip():
+                    raise ValueError(f"Record {record_id} turn {k} thought_revised=True missing revision_origin")
+                if str(rev_audit or "").strip() != "approved":
                     raise ValueError(
-                        f"Record {record_id} modified masked prefix turn {k}; masked student history must remain verbatim"
+                        f"Record {record_id} turn {k} thought_revised=True requires revision_audit_status='approved', got {rev_audit!r}"
+                    )
+                if msg_content != rev_content:
+                    raise ValueError(
+                        f"Record {record_id} turn {k} message content does not match revised_supervised_content"
+                    )
+                # Revised Thought must NEVER alter the real executed/normalized Action!
+                expected_act = str(trec["normalized_action"]).strip() if (is_canon and trec.get("normalized_action")) else extract_trailing_action(raw_resp)
+                actual_act = extract_trailing_action(rev_content)
+                if expected_act and actual_act != expected_act:
+                    raise ValueError(
+                        f"Record {record_id} turn {k} thought revision altered Action ({actual_act!r} != {expected_act!r})"
+                    )
+            elif is_canon:
+                if not trec.get("normalized_action"):
+                    raise ValueError(f"Record {record_id} turn {k} action_canonicalized=True missing normalized_action")
+                expected_canon, _ = canonicalize_m1_action_in_response(raw_resp, str(trec["normalized_action"]))
+                if msg_content != expected_canon:
+                    raise ValueError(
+                        f"Record {record_id} turn {k} flagged action_canonicalized=True but content mismatches normalized_action"
                     )
             else:
-                # Supervised turn: allow optional traceable M1 canonicalization ONLY when flagged
-                if trec.get("action_canonicalized") and isinstance(raw_resp, str) and trec.get("normalized_action"):
-                    expected_canon, _ = canonicalize_m1_action_in_response(raw_resp, str(trec["normalized_action"]))
-                    if messages[msg_idx]["content"] != expected_canon:
-                        raise ValueError(
-                            f"Record {record_id} turn {k} flagged action_canonicalized=True but content mismatches normalized_action"
-                        )
+                # Unflagged supervised turn MUST match raw_model_response verbatim (prevents silent edits!)
+                if msg_content != raw_resp:
+                    raise ValueError(
+                        f"Record {record_id} turn {k} supervised content diverges from raw_model_response without "
+                        "action_canonicalized=True or thought_revised=True provenance"
+                    )
+
+        turn_records.append(dict(trec))
+
+    if strict_provenance and review_status in TRAINABLE_REVIEW_STATUSES:
+        for req_k in ("source_pool", "harness_version"):
+            _require_nonempty_str(record, req_k, record_id)
+        if record.get("env_seed") is None or type(record.get("env_seed")) is bool:
+            raise ValueError(f"Record {record_id} missing integer env_seed")
 
     assert_no_evaluator_leakage(messages)
 
     tags = tuple(str(t) for t in (record.get("capability_tags") or []))
+    raw_caveats = record.get("audit_caveats") or (audit_rec.get("audit_caveats") if isinstance(audit_rec, Mapping) else None) or []
+    audit_caveats = tuple(str(c) for c in raw_caveats if str(c).strip())
+    raw_mask_reasons = record.get("masked_turn_reasons") or (audit_rec.get("mask_reasons") if isinstance(audit_rec, Mapping) else None) or {}
+    masked_turn_reasons = {str(k): str(v) for k, v in raw_mask_reasons.items()} if isinstance(raw_mask_reasons, Mapping) else {}
+    raw_bounds = record.get("verification_boundaries") or []
+    verification_boundaries = tuple(str(b) for b in raw_bounds if str(b).strip())
+    conv_proof = dict(record["conversion_proof"]) if isinstance(record.get("conversion_proof"), Mapping) else None
+
     return SFTV2Example(
         record_id=record_id,
         source_lineage_id=source_lineage_id,
@@ -182,6 +298,10 @@ def validate_sft_v2_record(record: Mapping[str, Any]) -> SFTV2Example:
         messages=messages,
         turn_loss_mask=turn_loss_mask,
         turn_records=turn_records,
+        audit_caveats=audit_caveats,
+        masked_turn_reasons=masked_turn_reasons,
+        verification_boundaries=verification_boundaries,
+        conversion_proof=conv_proof,
         metadata={k: v for k, v in record.items() if k not in ("messages", "turn_loss_mask", "turn_records")},
     )
 
@@ -189,9 +309,10 @@ def validate_sft_v2_record(record: Mapping[str, Any]) -> SFTV2Example:
 def derive_single_step_view_from_recovery(record: Mapping[str, Any], *, new_record_id: str) -> dict[str, Any]:
     """Derive a valid single-step patch view from a multi-step Teacher recovery record.
 
-    Preserves `source_lineage_id` so manifests can detect and prevent unintended double-weighting.
+    Preserves `source_lineage_id` and `audit_caveats` so manifests can detect and prevent
+    unintended double-weighting and never drop review qualifiers.
     """
-    ex = validate_sft_v2_record(record)
+    ex = validate_sft_v2_record(record, strict_provenance=False)
     first_sup_idx = next((i for i, flag in enumerate(ex.turn_loss_mask) if flag), None)
     if first_sup_idx is None:
         raise ValueError(f"Record {ex.record_id} has no supervised turn to derive single-step view")
@@ -200,7 +321,7 @@ def derive_single_step_view_from_recovery(record: Mapping[str, Any], *, new_reco
     cutoff_msg_idx = assistant_positions[first_sup_idx]
     sliced_messages = [dict(m) for m in ex.messages[: cutoff_msg_idx + 1]]
     sliced_mask = [False] * first_sup_idx + [True]
-    sliced_turns = [dict(t) for t in ex.turn_records[: first_sup_idx + 1]] if ex.turn_records else []
+    sliced_turns = [dict(t) for t in ex.turn_records[: first_sup_idx + 1]]
 
     derived = dict(record)
     derived["record_id"] = new_record_id
@@ -209,8 +330,9 @@ def derive_single_step_view_from_recovery(record: Mapping[str, Any], *, new_reco
     derived["sample_type"] = "single_step_patch_derived_from_delta"
     derived["messages"] = sliced_messages
     derived["turn_loss_mask"] = sliced_mask
-    if sliced_turns:
-        derived["turn_records"] = sliced_turns
+    derived["turn_records"] = sliced_turns
+    if ex.audit_caveats:
+        derived["audit_caveats"] = list(ex.audit_caveats)
     return derived
 
 
@@ -221,21 +343,55 @@ def load_sft_v2_selection_view(
     registry_path: str | Path = DEFAULT_GOVERNANCE_REGISTRY_PATH,
     allow_converted_single: bool = False,
     allow_duplicate_lineage: bool = False,
+    require_formal_approval: bool = False,
 ) -> tuple[list[SFTV2Example], dict[str, Any]]:
-    """Load a governed, quality-gated, deduplicated training view from Master Pool + selection_manifest."""
+    """Load a governed, hash-bound, quality-gated, deduplicated training view from Master Pool + selection_manifest."""
+    pool_path = Path(master_pool_jsonl)
+    manifest_path = Path(selection_manifest_json)
+    actual_pool_sha = sha256_file(pool_path)
+    actual_manifest_sha = sha256_file(manifest_path)
+
     pool_by_id: dict[str, dict[str, Any]] = {}
-    with Path(master_pool_jsonl).open("r", encoding="utf-8") as fh:
-        for line in fh:
+    with pool_path.open("r", encoding="utf-8") as fh:
+        for line_no, line in enumerate(fh, 1):
             line = line.strip()
             if not line:
                 continue
             rec = json.loads(line)
-            rid = str(rec["record_id"])
+            rid = str(rec.get("record_id") or "").strip()
+            if not rid:
+                raise ValueError(f"Master pool line {line_no} missing record_id")
             if rid in pool_by_id:
                 raise ValueError(f"Duplicate record_id in master pool: {rid}")
             pool_by_id[rid] = rec
 
-    manifest = json.loads(Path(selection_manifest_json).read_text(encoding="utf-8"))
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if not isinstance(manifest, Mapping):
+        raise ManifestIntegrityError("selection_manifest must be a JSON object")
+
+    # Hash binding verification (fail-closed if manifest specifies a hash that mismatches disk)
+    declared_pool_sha = manifest.get("master_pool_sha256")
+    if declared_pool_sha is not None and str(declared_pool_sha).strip() != actual_pool_sha:
+        raise ManifestIntegrityError(
+            f"MASTER_POOL_SHA256_MISMATCH: manifest declares {declared_pool_sha}, actual file is {actual_pool_sha}"
+        )
+
+    declared_reg_sha = manifest.get("governance_registry_sha256")
+
+    if require_formal_approval:
+        approval_status = str(manifest.get("approval_status") or "").strip()
+        if approval_status != "approved_for_formal_training":
+            raise ManifestIntegrityError(
+                f"FORMAL_TRAINING_NOT_APPROVED: manifest approval_status={approval_status!r} "
+                "(must be 'approved_for_formal_training')"
+            )
+        for req_mkey in ("data_version", "approved_by", "master_pool_sha256", "governance_registry_sha256"):
+            val = manifest.get(req_mkey)
+            if not isinstance(val, str) or not val.strip():
+                raise ManifestIntegrityError(
+                    f"FORMAL_TRAINING_MANIFEST_INCOMPLETE: missing required '{req_mkey}'"
+                )
+
     selected_ids = manifest.get("selected_record_ids")
     if not isinstance(selected_ids, list) or not selected_ids:
         raise ValueError("selection_manifest must contain non-empty 'selected_record_ids'")
@@ -243,6 +399,7 @@ def load_sft_v2_selection_view(
     examples: list[SFTV2Example] = []
     seen_records: set[str] = set()
     seen_lineages: set[str] = set()
+    conversion_proofs: dict[str, Mapping[str, Any]] = {}
 
     for rid in selected_ids:
         rid = str(rid)
@@ -252,7 +409,7 @@ def load_sft_v2_selection_view(
             raise KeyError(f"Selected record_id '{rid}' not found in master pool")
         seen_records.add(rid)
 
-        ex = validate_sft_v2_record(pool_by_id[rid])
+        ex = validate_sft_v2_record(pool_by_id[rid], strict_provenance=True)
         if ex.review_status not in TRAINABLE_REVIEW_STATUSES:
             raise ValueError(
                 f"Record '{rid}' has non-trainable review_status={ex.review_status!r}; "
@@ -266,13 +423,34 @@ def load_sft_v2_selection_view(
                 f"(record '{rid}'); set allow_duplicate_lineage=True only for deliberate controlled experiments"
             )
         seen_lineages.add(ex.source_lineage_id)
+        if ex.conversion_proof is not None:
+            conversion_proofs[ex.task_id] = ex.conversion_proof
         examples.append(ex)
 
     gov_report = assert_sft_v2_task_ids_allowed(
         [ex.task_id for ex in examples],
         registry_path=registry_path,
         allow_converted_single=allow_converted_single,
+        conversion_proofs=conversion_proofs,
+        expected_registry_sha256=(str(declared_reg_sha).strip() if declared_reg_sha else None),
     )
+
+    # Also verify per-record governance_registry_sha256 if present on records
+    actual_reg_sha = gov_report["governance_registry_sha256"]
+    for ex in examples:
+        rec_reg_sha = ex.metadata.get("governance_registry_sha256")
+        if rec_reg_sha is not None and str(rec_reg_sha).strip() != actual_reg_sha:
+            raise ManifestIntegrityError(
+                f"Record '{ex.record_id}' governance_registry_sha256={rec_reg_sha} != registry {actual_reg_sha}"
+            )
+
+    gov_report["master_pool_path"] = str(pool_path)
+    gov_report["master_pool_sha256"] = actual_pool_sha
+    gov_report["master_pool_sha256_bound"] = declared_pool_sha is not None
+    gov_report["selection_manifest_path"] = str(manifest_path)
+    gov_report["selection_manifest_sha256"] = actual_manifest_sha
+    gov_report["manifest_approval_status"] = manifest.get("approval_status", "unapproved_exploratory")
+    gov_report["require_formal_approval"] = bool(require_formal_approval)
     return examples, gov_report
 
 
@@ -282,20 +460,16 @@ def render_qwen3_messages_with_spans(
     *,
     assistant_prefix_mode: str = "empty_think_all_turns",
 ) -> tuple[str, list[tuple[int, int]], list[dict[str, Any]]]:
-    """Render Qwen3 chat text with exact character spans for supervised assistant turns.
-
-    Returns:
-      - rendered_text (truncated right after the final supervised assistant `<|im_end|>`)
-      - supervised_spans: list of (char_lo, char_hi) covering `<content><|im_end|>` for each
-        assistant turn where `turn_loss_mask[k] == True`
-      - turn_span_details: per-supervised-turn breakdown of Thought / Action / EOS char spans
-    """
+    """Render Qwen3 chat text with exact character spans for supervised assistant turns."""
     if assistant_prefix_mode not in ALLOWED_ASSISTANT_PREFIX_MODES:
         raise ValueError(f"Unsupported assistant_prefix_mode={assistant_prefix_mode!r}")
 
     assistant_count = sum(1 for m in messages if m["role"] == "assistant")
     if len(turn_loss_mask) != assistant_count:
         raise ValueError(f"turn_loss_mask length {len(turn_loss_mask)} != assistant_count {assistant_count}")
+    for k, flag in enumerate(turn_loss_mask):
+        if type(flag) is not bool:
+            raise ValueError(f"turn_loss_mask[{k}] must be bool, got {type(flag).__name__}")
     if not any(turn_loss_mask):
         raise ValueError("SFT-V2 sample has all-masked assistant turns (zero supervision tokens)")
 
@@ -345,8 +519,6 @@ def render_qwen3_messages_with_spans(
         offset += len(block)
 
     full_rendered = "".join(parts)
-    # Trim sequence right after the last supervised assistant EOS so trailing unsupervised
-    # observations or trailing masked turns do not waste compute.
     rendered = full_rendered[: supervised_spans[-1][1]]
     return rendered, supervised_spans, turn_span_details
 
@@ -367,8 +539,6 @@ def tokenize_sft_v2_example(
     )
 
     if verify_native_no_think_parity and assistant_prefix_mode == "no_think" and hasattr(tokenizer, "apply_chat_template"):
-        # Note: Qwen3's Jinja template injects `<think>\n\n</think>\n\n` ONLY on assistant turns
-        # after the last user turn; appending a sentinel user turn matches Phase I `sft_data.py` behavior.
         msgs_for_native = list(example.messages)
         if msgs_for_native[-1]["role"] == "assistant":
             msgs_for_native.append({"role": "user", "content": ""})
@@ -422,7 +592,6 @@ def tokenize_sft_v2_example(
             elif t_lo <= start and end <= t_hi:
                 thought_tokens += 1
             else:
-                # Token straddles Thought/Action boundary (e.g. '\nAction'); count toward action
                 action_tokens += 1
 
     supervised_token_count = sum(1 for x in labels if x != -100)
@@ -438,12 +607,17 @@ def tokenize_sft_v2_example(
                 f"found {supervised_eos_count}, expected {len(supervised_spans)}"
             )
 
+    has_revised_turn = any(bool(t.get("thought_revised")) for t in example.turn_records)
+
     return {
         "record_id": example.record_id,
         "source_lineage_id": example.source_lineage_id,
         "task_id": example.task_id,
         "sample_type": example.sample_type,
         "data_origin": example.data_origin,
+        "review_status": example.review_status,
+        "audit_caveats": list(example.audit_caveats),
+        "has_thought_revision": has_revised_turn,
         "capability_tags": list(example.capability_tags),
         "assistant_prefix_mode": assistant_prefix_mode,
         "input_ids": input_ids,
@@ -499,6 +673,11 @@ def build_tokenized_view_and_stats(
     total_action = sum(r["stats"]["action_tokens"] for r in tokenized)
     total_eos = sum(r["stats"]["eos_tokens"] for r in tokenized)
 
+    task_counts = Counter(r["task_id"] for r in tokenized)
+    tasks_with_multiple = {tid: cnt for tid, cnt in sorted(task_counts.items()) if cnt > 1}
+    lineage_counts = Counter(r["source_lineage_id"] for r in tokenized)
+    review_status_counts = Counter(r["review_status"] for r in tokenized)
+
     by_sample_type: dict[str, dict[str, Any]] = {}
     by_origin: dict[str, dict[str, Any]] = {}
     by_capability: dict[str, dict[str, Any]] = {}
@@ -526,23 +705,39 @@ def build_tokenized_view_and_stats(
                 100.0 * cur["supervised_tokens"] / max(1, total_sup_tokens), 2
             )
 
+    # Stable projection hash binding tokenized input_ids + labels
+    proj_hasher = hashlib.sha256()
+    for r in tokenized:
+        proj_hasher.update(
+            json.dumps({"record_id": r["record_id"], "input_ids": r["input_ids"], "labels": r["labels"]}, separators=(",", ":")).encode("utf-8")
+        )
+
     summary = {
         "assistant_prefix_mode": assistant_prefix_mode,
         "max_length": max_length,
-        "unique_tasks": len(set(r["task_id"] for r in tokenized)),
-        "unique_native_lineages": len(set(r["source_lineage_id"] for r in tokenized)),
+        "unique_tasks": len(task_counts),
+        "unique_native_lineages": len(lineage_counts),
         "actual_training_samples": len(tokenized),
+        "duplicate_task_samples_count": len(tokenized) - len(task_counts),
+        "tasks_with_multiple_samples": tasks_with_multiple,
+        "full_supervision_samples": int(review_status_counts.get("full_supervision_candidate", 0)),
+        "partial_supervision_samples": int(review_status_counts.get("partial_supervision_candidate", 0)),
+        "samples_with_audit_caveats": sum(1 for r in tokenized if r["audit_caveats"]),
+        "samples_with_thought_revision": sum(1 for r in tokenized if r["has_thought_revision"]),
+        "audit_caveats_by_record": {r["record_id"]: r["audit_caveats"] for r in tokenized if r["audit_caveats"]},
         "rejected_over_length_count": len(rejected_over_length),
         "rejected_over_length_samples": rejected_over_length,
         "total_supervised_turns": total_sup_turns,
         "total_supervised_tokens": total_sup_tokens,
         "total_input_tokens": total_input_tokens,
+        "input_to_supervised_token_ratio": round(total_input_tokens / max(1, total_sup_tokens), 2),
         "thought_tokens": total_thought,
         "action_tokens": total_action,
         "eos_tokens": total_eos,
         "thought_token_pct": round(100.0 * total_thought / max(1, total_sup_tokens), 2),
         "action_token_pct": round(100.0 * total_action / max(1, total_sup_tokens), 2),
         "eos_token_pct": round(100.0 * total_eos / max(1, total_sup_tokens), 2),
+        "projected_view_sha256": proj_hasher.hexdigest(),
         "nominal_weight_disclaimer": (
             "nominal_supervised_token_share_pct reflects direct per-token Loss coefficient share under "
             "TRL global-token-mean normalization, NOT measured parameter gradient norm contribution."

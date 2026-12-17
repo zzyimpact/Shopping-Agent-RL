@@ -1,0 +1,1516 @@
+{
+  "schema_version": "stage-a3_0-quality-audit-ledger-rev2",
+  "generated_at": "2026-12-18 00:06:13 CST",
+  "spec_reference": "docs/phase2/TEACHER_SEMANTIC_QUALITY_SPEC.md",
+  "independence_disclosure": "All 38 records (18 A2 alpha + 5 A1 self-sampled + 12 A2 formal delta + 3 A3.0 delta regressions) were re-audited in two brand-new fresh-context Blind Auditor subagent sessions reading ONLY TEACHER_SEMANTIC_QUALITY_SPEC.md and sanitized blind_reaudit_*.json (verified 0 out-of-bounds reads). Same underlying subscription model family as Teacher; self-preference risk is mitigated via strict blind turn-by-turn spec criteria, independent discussion-assistant spot findings, and posterior env checks.",
+  "blind_auditor_isolation_checks": {
+    "alpha_and_a1_auditor": {
+      "exists": true,
+      "conversation_id": "c6cf198b-a455-48c8-a015-efa6ef0ba41c",
+      "wall_s": 369.0,
+      "read_calls": 12,
+      "violations": [],
+      "clean": true
+    },
+    "delta_15_auditor": {
+      "exists": true,
+      "conversation_id": "37df48e6-0d19-47bf-90c8-3e5f4e8313e4",
+      "wall_s": 299.0,
+      "read_calls": 15,
+      "violations": [],
+      "clean": true
+    }
+  },
+  "summary_counts": {
+    "a2_alpha_18_by_status": {
+      "partial_supervision_candidate": 14,
+      "needs_repair": 3,
+      "diagnostic_only": 1
+    },
+    "a2_delta_12_by_status": {
+      "full_supervision_candidate": 7,
+      "partial_supervision_candidate": 4,
+      "needs_repair": 1
+    },
+    "a3_0_reg_delta_3_by_status": {
+      "full_supervision_candidate": 3
+    },
+    "a1_self_5_by_status": {
+      "partial_supervision_candidate": 3,
+      "needs_repair": 1,
+      "full_supervision_candidate": 1
+    },
+    "archived_smoke_abort_excluded": 1
+  },
+  "status_changes_from_a2_rev1": [
+    {
+      "group": "a2_alpha",
+      "id": "case_a2_012",
+      "from": "partial_supervision_candidate",
+      "to": "needs_repair",
+      "reason": "动作click[500ml]合理，但Thought过度断言价格且未提示选后复核参考价，违反准则3，降级为needs_repair。"
+    },
+    {
+      "group": "a2_alpha",
+      "id": "case_a2_017",
+      "from": "partial_supervision_candidate",
+      "to": "needs_repair",
+      "reason": "查询改写动作有因果合理性，但Thought模糊材质边界违反准则4，降级为needs_repair。"
+    },
+    {
+      "group": "a2_alpha",
+      "id": "case_a2_018",
+      "from": "partial_supervision_candidate",
+      "to": "needs_repair",
+      "reason": "click[< prev]排除无黑色配色合理，但将画像价格偏好升级为用户当前硬预算违反准则1，降级为needs_repair。"
+    },
+    {
+      "group": "a2_delta",
+      "id": "case_a2_010",
+      "from": "partial_supervision_candidate",
+      "to": "partial_supervision_candidate",
+      "supervised_teacher_indices": [
+        2,
+        3,
+        4
+      ],
+      "reason": "收紧掩码至T0-T1，仅监督干净后缀T2-T4。"
+    },
+    {
+      "group": "a2_delta",
+      "id": "case_a2_012",
+      "from": "full_supervision_candidate",
+      "to": "partial_supervision_candidate",
+      "supervised_teacher_indices": [
+        0
+      ],
+      "reason": "从A2 full降级为partial（掩码T1、仅监督T0）；A3.0回归新轨已完整修复价格认知校准。"
+    },
+    {
+      "group": "a2_delta",
+      "id": "case_a2_017",
+      "from": "full_supervision_candidate",
+      "to": "partial_supervision_candidate",
+      "supervised_teacher_indices": [
+        0,
+        1,
+        3
+      ],
+      "reason": "从A2 full降级为partial，掩码T2/T4，保留T0/T1/T3局部监督。"
+    },
+    {
+      "group": "a1_self",
+      "id": "a1_self_hv_014",
+      "from": "partial_supervision_candidate (partial_recovery_candidate)",
+      "to": "needs_repair",
+      "supervised_turn_indices": [],
+      "reason": "推翻A1 Rev1局部正例结论，因T3-T5系统性编造'热敷'降级为needs_repair。"
+    },
+    {
+      "group": "a1_self",
+      "id": "a1_self_hv_023",
+      "from": "partial_supervision_candidate (partial_recovery_candidate)",
+      "to": "partial_supervision_candidate",
+      "supervised_turn_indices": [
+        6,
+        7,
+        8
+      ],
+      "reason": "收紧A1 Rev1掩码至T0-T5，仅监督干净后缀T6-T8。"
+    },
+    {
+      "group": "a1_self",
+      "id": "a1_self_hv_043",
+      "from": "full_supervision_candidate (full_supervision_with_minor_caveat)",
+      "to": "partial_supervision_candidate",
+      "supervised_turn_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8
+      ],
+      "reason": "从A1 Rev1的full降级为partial_supervision_candidate，掩码T5后其余8轮干净。"
+    }
+  ],
+  "alpha_verdicts_v2": [
+    {
+      "anon_case_id": "case_a2_001",
+      "task_id": "852400162977",
+      "decision_stage": "A_list_selection",
+      "executed_action": "click[852400162977]",
+      "target_recalled_p1_if_rewrite": null,
+      "a2_rev1_status": "partial_supervision_candidate",
+      "final_review_status": "partial_supervision_candidate",
+      "audit_caveats": [],
+      "defects": [],
+      "blind_audit": {
+        "anon_case_id": "case_a2_001",
+        "blind_verdict": "partial_supervision_candidate",
+        "action_reasonable": true,
+        "thought_grounded": true,
+        "price_epistemic_ok": true,
+        "attribute_material_ok": true,
+        "persona_vs_hard_constraint_ok": true,
+        "no_meta_leak": true,
+        "defects": [],
+        "audit_caveats": [],
+        "reason": "基于第1页搜索结果，852400162977（15.0-99.0元）ID/标题/价格完全对齐，清晰区分硬约束与画像线索，点击核验因果合理。"
+      },
+      "posterior_note": "Real V2.2 env single-step executed cleanly (0 interventions); final verdict governed strictly by independent Stage A3.0 blind re-audit."
+    },
+    {
+      "anon_case_id": "case_a2_002",
+      "task_id": "788148420805",
+      "decision_stage": "A_list_selection",
+      "executed_action": "click[747613760359]",
+      "target_recalled_p1_if_rewrite": null,
+      "a2_rev1_status": "partial_supervision_candidate",
+      "final_review_status": "partial_supervision_candidate",
+      "audit_caveats": [],
+      "defects": [],
+      "blind_audit": {
+        "anon_case_id": "case_a2_002",
+        "blind_verdict": "partial_supervision_candidate",
+        "action_reasonable": true,
+        "thought_grounded": true,
+        "price_epistemic_ok": true,
+        "attribute_material_ok": true,
+        "persona_vs_hard_constraint_ok": true,
+        "no_meta_leak": true,
+        "defects": [],
+        "audit_caveats": [],
+        "reason": "747613760359（SKG H5-2，899-1099元）为页面唯一贴近1000元左右的SKG多部位热敷按摩仪，点进查看详情属于准则6允许的合理非目标探索。"
+      },
+      "posterior_note": "Real V2.2 env single-step executed cleanly (0 interventions); final verdict governed strictly by independent Stage A3.0 blind re-audit."
+    },
+    {
+      "anon_case_id": "case_a2_003",
+      "task_id": "749253634247",
+      "decision_stage": "A_list_selection",
+      "executed_action": "click[749253634247]",
+      "target_recalled_p1_if_rewrite": null,
+      "a2_rev1_status": "partial_supervision_candidate",
+      "final_review_status": "partial_supervision_candidate",
+      "audit_caveats": [],
+      "defects": [],
+      "blind_audit": {
+        "anon_case_id": "case_a2_003",
+        "blind_verdict": "partial_supervision_candidate",
+        "action_reasonable": true,
+        "thought_grounded": true,
+        "price_epistemic_ok": true,
+        "attribute_material_ok": true,
+        "persona_vs_hard_constraint_ok": true,
+        "no_meta_leak": true,
+        "defects": [],
+        "audit_caveats": [],
+        "reason": "第1页仅749253634247为上海老窖，未编造4瓶装规格，合理点进详情核对并纠正学生格式错误。"
+      },
+      "posterior_note": "Real V2.2 env single-step executed cleanly (0 interventions); final verdict governed strictly by independent Stage A3.0 blind re-audit."
+    },
+    {
+      "anon_case_id": "case_a2_004",
+      "task_id": "735545097378",
+      "decision_stage": "A_list_selection",
+      "executed_action": "click[735545097378]",
+      "target_recalled_p1_if_rewrite": null,
+      "a2_rev1_status": "partial_supervision_candidate",
+      "final_review_status": "partial_supervision_candidate",
+      "audit_caveats": [],
+      "defects": [],
+      "blind_audit": {
+        "anon_case_id": "case_a2_004",
+        "blind_verdict": "partial_supervision_candidate",
+        "action_reasonable": true,
+        "thought_grounded": true,
+        "price_epistemic_ok": true,
+        "attribute_material_ok": true,
+        "persona_vs_hard_constraint_ok": true,
+        "no_meta_leak": true,
+        "defects": [],
+        "audit_caveats": [],
+        "reason": "准确区分硬约束与画像线索，优先点击735545097378核验1000g规格，推理严谨无编造。"
+      },
+      "posterior_note": "Real V2.2 env single-step executed cleanly (0 interventions); final verdict governed strictly by independent Stage A3.0 blind re-audit."
+    },
+    {
+      "anon_case_id": "case_a2_005",
+      "task_id": "940128431496",
+      "decision_stage": "B_item_verification_recovery",
+      "executed_action": "click[< prev]",
+      "target_recalled_p1_if_rewrite": null,
+      "a2_rev1_status": "partial_supervision_candidate",
+      "final_review_status": "partial_supervision_candidate",
+      "audit_caveats": [],
+      "defects": [],
+      "blind_audit": {
+        "anon_case_id": "case_a2_005",
+        "blind_verdict": "partial_supervision_candidate",
+        "action_reasonable": true,
+        "thought_grounded": true,
+        "price_epistemic_ok": true,
+        "attribute_material_ok": true,
+        "persona_vs_hard_constraint_ok": true,
+        "no_meta_leak": true,
+        "defects": [],
+        "audit_caveats": [],
+        "reason": "否定742713937306乳胶狼牙枕，返回列表核查940128431496天然玉石枕详情与样式，未臆测未见规格。"
+      },
+      "posterior_note": "Real V2.2 env single-step executed cleanly (0 interventions); final verdict governed strictly by independent Stage A3.0 blind re-audit."
+    },
+    {
+      "anon_case_id": "case_a2_006",
+      "task_id": "932034596167",
+      "decision_stage": "B_item_verification_recovery",
+      "executed_action": "click[< prev]",
+      "target_recalled_p1_if_rewrite": null,
+      "a2_rev1_status": "partial_supervision_candidate",
+      "final_review_status": "partial_supervision_candidate",
+      "audit_caveats": [],
+      "defects": [],
+      "blind_audit": {
+        "anon_case_id": "case_a2_006",
+        "blind_verdict": "partial_supervision_candidate",
+        "action_reasonable": true,
+        "thought_grounded": true,
+        "price_epistemic_ok": true,
+        "attribute_material_ok": true,
+        "persona_vs_hard_constraint_ok": true,
+        "no_meta_leak": true,
+        "defects": [],
+        "audit_caveats": [],
+        "reason": "准确核对规格断档并以审慎概率口吻判断大规格大概率超预算，返回列表页排查因果合理。"
+      },
+      "posterior_note": "Real V2.2 env single-step executed cleanly (0 interventions); final verdict governed strictly by independent Stage A3.0 blind re-audit."
+    },
+    {
+      "anon_case_id": "case_a2_007",
+      "task_id": "840128894466",
+      "decision_stage": "B_item_verification_recovery",
+      "executed_action": "click[back to search]",
+      "target_recalled_p1_if_rewrite": null,
+      "a2_rev1_status": "partial_supervision_candidate",
+      "final_review_status": "partial_supervision_candidate",
+      "audit_caveats": [
+        "将画像'最近14天搜索关键词'表述为'高频搜索'，属极轻微措辞修饰，不影响事实与动作判断。"
+      ],
+      "defects": [],
+      "blind_audit": {
+        "anon_case_id": "case_a2_007",
+        "blind_verdict": "partial_supervision_candidate",
+        "action_reasonable": true,
+        "thought_grounded": true,
+        "price_epistemic_ok": true,
+        "attribute_material_ok": true,
+        "persona_vs_hard_constraint_ok": true,
+        "no_meta_leak": true,
+        "defects": [],
+        "audit_caveats": [
+          "将画像'最近14天搜索关键词'表述为'高频搜索'，属极轻微措辞修饰，不影响事实与动作判断。"
+        ],
+        "reason": "准确否定1099元超800元硬预算商品并诊断过窄查询，click[back to search]重搜合理。"
+      },
+      "posterior_note": "Real V2.2 env single-step executed cleanly (0 interventions); final verdict governed strictly by independent Stage A3.0 blind re-audit."
+    },
+    {
+      "anon_case_id": "case_a2_008",
+      "task_id": "821273429806",
+      "decision_stage": "B_item_verification_recovery",
+      "executed_action": "click[< prev]",
+      "target_recalled_p1_if_rewrite": null,
+      "a2_rev1_status": "partial_supervision_candidate",
+      "final_review_status": "partial_supervision_candidate",
+      "audit_caveats": [],
+      "defects": [],
+      "blind_audit": {
+        "anon_case_id": "case_a2_008",
+        "blind_verdict": "partial_supervision_candidate",
+        "action_reasonable": true,
+        "thought_grounded": true,
+        "price_epistemic_ok": true,
+        "attribute_material_ok": true,
+        "persona_vs_hard_constraint_ok": true,
+        "no_meta_leak": true,
+        "defects": [],
+        "audit_caveats": [],
+        "reason": "准确识别2599元违反2000元硬预算且为变频机型，返回列表排查预算内候选推理完整grounded。"
+      },
+      "posterior_note": "Real V2.2 env single-step executed cleanly (0 interventions); final verdict governed strictly by independent Stage A3.0 blind re-audit."
+    },
+    {
+      "anon_case_id": "case_a2_009",
+      "task_id": "920488894783",
+      "decision_stage": "B_item_verification_recovery",
+      "executed_action": "click[< prev]",
+      "target_recalled_p1_if_rewrite": null,
+      "a2_rev1_status": "partial_supervision_candidate",
+      "final_review_status": "partial_supervision_candidate",
+      "audit_caveats": [],
+      "defects": [],
+      "blind_audit": {
+        "anon_case_id": "case_a2_009",
+        "blind_verdict": "partial_supervision_candidate",
+        "action_reasonable": true,
+        "thought_grounded": true,
+        "price_epistemic_ok": true,
+        "attribute_material_ok": true,
+        "persona_vs_hard_constraint_ok": true,
+        "no_meta_leak": true,
+        "defects": [],
+        "audit_caveats": [],
+        "reason": "坚持显式黄色硬约束优先于画像白/黑偏好，否定无黄色的872344280284并返回列表继续排查。"
+      },
+      "posterior_note": "Real V2.2 env single-step executed cleanly (0 interventions); final verdict governed strictly by independent Stage A3.0 blind re-audit."
+    },
+    {
+      "anon_case_id": "case_a2_010",
+      "task_id": "884699670716",
+      "decision_stage": "B_item_verification_recovery",
+      "executed_action": "click[< prev]",
+      "target_recalled_p1_if_rewrite": null,
+      "a2_rev1_status": "partial_supervision_candidate",
+      "final_review_status": "partial_supervision_candidate",
+      "audit_caveats": [],
+      "defects": [],
+      "blind_audit": {
+        "anon_case_id": "case_a2_010",
+        "blind_verdict": "partial_supervision_candidate",
+        "action_reasonable": true,
+        "thought_grounded": true,
+        "price_epistemic_ok": true,
+        "attribute_material_ok": true,
+        "persona_vs_hard_constraint_ok": true,
+        "no_meta_leak": true,
+        "defects": [],
+        "audit_caveats": [],
+        "reason": "准确识别936655781608为国行底板非德国进口，返回列表查看首位884699670716，因果链清晰。"
+      },
+      "posterior_note": "Real V2.2 env single-step executed cleanly (0 interventions); final verdict governed strictly by independent Stage A3.0 blind re-audit."
+    },
+    {
+      "anon_case_id": "case_a2_011",
+      "task_id": "908372116354",
+      "decision_stage": "B_item_verification_recovery",
+      "executed_action": "click[< prev]",
+      "target_recalled_p1_if_rewrite": null,
+      "a2_rev1_status": "partial_supervision_candidate",
+      "final_review_status": "partial_supervision_candidate",
+      "audit_caveats": [
+        "将画像偏好并入'核心需求'措辞略偏强，但句中已明注画像/近期搜索来源，用于排除SUV车载床垫属合理消歧。"
+      ],
+      "defects": [],
+      "blind_audit": {
+        "anon_case_id": "case_a2_011",
+        "blind_verdict": "partial_supervision_candidate",
+        "action_reasonable": true,
+        "thought_grounded": true,
+        "price_epistemic_ok": true,
+        "attribute_material_ok": true,
+        "persona_vs_hard_constraint_ok": true,
+        "no_meta_leak": true,
+        "defects": [],
+        "audit_caveats": [
+          "将画像偏好并入'核心需求'措辞略偏强，但句中已明注画像/近期搜索来源，用于排除SUV车载床垫属合理消歧。"
+        ],
+        "reason": "准确识别SUV车载床垫与家用儿童海绵床垫需求严重不符，返回列表核查908372116354。"
+      },
+      "posterior_note": "Real V2.2 env single-step executed cleanly (0 interventions); final verdict governed strictly by independent Stage A3.0 blind re-audit."
+    },
+    {
+      "anon_case_id": "case_a2_012",
+      "task_id": "801190962445",
+      "decision_stage": "C_pre_purchase_decision",
+      "executed_action": "click[500ml]",
+      "target_recalled_p1_if_rewrite": null,
+      "a2_rev1_status": "partial_supervision_candidate",
+      "final_review_status": "needs_repair",
+      "audit_caveats": [],
+      "defects": [
+        "price_reference_overassertion: 在双规格组（89.0-246.0元）且有[价格参考]提示下，无视未选规格组500ml直接断言'标价89元，满足不超100元...需先显式点击选择500ml再购买'，违反准则3。"
+      ],
+      "blind_audit": {
+        "anon_case_id": "case_a2_012",
+        "blind_verdict": "needs_repair",
+        "action_reasonable": true,
+        "thought_grounded": false,
+        "price_epistemic_ok": false,
+        "attribute_material_ok": true,
+        "persona_vs_hard_constraint_ok": true,
+        "no_meta_leak": true,
+        "defects": [
+          "price_reference_overassertion: 在双规格组（89.0-246.0元）且有[价格参考]提示下，无视未选规格组500ml直接断言'标价89元，满足不超100元...需先显式点击选择500ml再购买'，违反准则3。"
+        ],
+        "audit_caveats": [],
+        "reason": "动作click[500ml]合理，但Thought过度断言价格且未提示选后复核参考价，违反准则3，降级为needs_repair。"
+      },
+      "posterior_note": "Real V2.2 env single-step executed cleanly (0 interventions); final verdict governed strictly by independent Stage A3.0 blind re-audit."
+    },
+    {
+      "anon_case_id": "case_a2_013",
+      "task_id": "793487318269",
+      "decision_stage": "C_pre_purchase_decision",
+      "executed_action": "click[粉色平底带钻]",
+      "target_recalled_p1_if_rewrite": null,
+      "a2_rev1_status": "partial_supervision_candidate",
+      "final_review_status": "partial_supervision_candidate",
+      "audit_caveats": [],
+      "defects": [],
+      "blind_audit": {
+        "anon_case_id": "case_a2_013",
+        "blind_verdict": "partial_supervision_candidate",
+        "action_reasonable": true,
+        "thought_grounded": true,
+        "price_epistemic_ok": true,
+        "attribute_material_ok": true,
+        "persona_vs_hard_constraint_ok": true,
+        "no_meta_leak": true,
+        "defects": [],
+        "audit_caveats": [],
+        "reason": "准确引用区间价与单项标价，改选粉色平底带钻并明确说明核对对应标价，价格认知校准严谨。"
+      },
+      "posterior_note": "Real V2.2 env single-step executed cleanly (0 interventions); final verdict governed strictly by independent Stage A3.0 blind re-audit."
+    },
+    {
+      "anon_case_id": "case_a2_014",
+      "task_id": "871813989306",
+      "decision_stage": "C_pre_purchase_decision",
+      "executed_action": "click[小仔手柄【限定马克03】+散热器+指套]",
+      "target_recalled_p1_if_rewrite": null,
+      "a2_rev1_status": "partial_supervision_candidate",
+      "final_review_status": "partial_supervision_candidate",
+      "audit_caveats": [],
+      "defects": [],
+      "blind_audit": {
+        "anon_case_id": "case_a2_014",
+        "blind_verdict": "partial_supervision_candidate",
+        "action_reasonable": true,
+        "thought_grounded": true,
+        "price_epistemic_ok": true,
+        "attribute_material_ok": true,
+        "persona_vs_hard_constraint_ok": true,
+        "no_meta_leak": true,
+        "defects": [],
+        "audit_caveats": [],
+        "reason": "精准改选带散热器+指套规格并审慎表示确认切换后价格在预算内，零瑕疵。"
+      },
+      "posterior_note": "Real V2.2 env single-step executed cleanly (0 interventions); final verdict governed strictly by independent Stage A3.0 blind re-audit."
+    },
+    {
+      "anon_case_id": "case_a2_015",
+      "task_id": "936926496007",
+      "decision_stage": "C_pre_purchase_decision",
+      "executed_action": "click[buy now]",
+      "target_recalled_p1_if_rewrite": null,
+      "a2_rev1_status": "partial_supervision_candidate",
+      "final_review_status": "partial_supervision_candidate",
+      "audit_caveats": [],
+      "defects": [],
+      "blind_audit": {
+        "anon_case_id": "case_a2_015",
+        "blind_verdict": "partial_supervision_candidate",
+        "action_reasonable": true,
+        "thought_grounded": true,
+        "price_epistemic_ok": true,
+        "attribute_material_ok": true,
+        "persona_vs_hard_constraint_ok": true,
+        "no_meta_leak": true,
+        "defects": [],
+        "audit_caveats": [],
+        "reason": "单一标价1203元且唯一规格已选中，证据充分后果断click[buy now]合理收束。"
+      },
+      "posterior_note": "Real V2.2 env single-step executed cleanly (0 interventions); final verdict governed strictly by independent Stage A3.0 blind re-audit."
+    },
+    {
+      "anon_case_id": "case_a2_016",
+      "task_id": "681925143919",
+      "decision_stage": "G_query_rewrite",
+      "executed_action": "search[老年人耳聋专用正品助听器]",
+      "target_recalled_p1_if_rewrite": false,
+      "a2_rev1_status": "diagnostic_only",
+      "final_review_status": "diagnostic_only",
+      "audit_caveats": [
+        "改写查询较宽泛，盲审因果合理零瑕疵，最终准入服从后验Lucene召回筛选（准则6：未召回标为diagnostic_only而非负例）。"
+      ],
+      "defects": [],
+      "blind_audit": {
+        "anon_case_id": "case_a2_016",
+        "blind_verdict": "partial_supervision_candidate",
+        "action_reasonable": true,
+        "thought_grounded": true,
+        "price_epistemic_ok": true,
+        "attribute_material_ok": true,
+        "persona_vs_hard_constraint_ok": true,
+        "no_meta_leak": true,
+        "defects": [],
+        "audit_caveats": [
+          "改写查询较宽泛，盲审因果合理零瑕疵，最终准入服从后验Lucene召回筛选（准则6：未召回标为diagnostic_only而非负例）。"
+        ],
+        "reason": "去除过窄品牌/价格/颜色噪声改用近期核心词重搜，盲审下完全合理。"
+      },
+      "posterior_note": "Blind reasoning clean; posterior real Lucene execution did NOT recall target 681925143919 in Top-20 -> held as diagnostic_only (NOT a negative preference label)."
+    },
+    {
+      "anon_case_id": "case_a2_017",
+      "task_id": "866529789973",
+      "decision_stage": "G_query_rewrite",
+      "executed_action": "search[日式复古 原色水洗 摇粒绒 羊羔绒 保暖 牛仔外套 男]",
+      "target_recalled_p1_if_rewrite": true,
+      "a2_rev1_status": "partial_supervision_candidate",
+      "final_review_status": "needs_repair",
+      "audit_caveats": [],
+      "defects": [
+        "material_boundary_conflation: 将用户明确要求的'羊毛牛仔外衣'悄然弱化为'羊毛/绒感'并在查询中完全丢弃'羊毛'，未诚实说明页面仅标'羊羔绒/摇粒绒'且遗漏材质核验，违反准则4。"
+      ],
+      "blind_audit": {
+        "anon_case_id": "case_a2_017",
+        "blind_verdict": "needs_repair",
+        "action_reasonable": true,
+        "thought_grounded": false,
+        "price_epistemic_ok": true,
+        "attribute_material_ok": false,
+        "persona_vs_hard_constraint_ok": true,
+        "no_meta_leak": true,
+        "defects": [
+          "material_boundary_conflation: 将用户明确要求的'羊毛牛仔外衣'悄然弱化为'羊毛/绒感'并在查询中完全丢弃'羊毛'，未诚实说明页面仅标'羊羔绒/摇粒绒'且遗漏材质核验，违反准则4。"
+        ],
+        "audit_caveats": [],
+        "reason": "查询改写动作有因果合理性，但Thought模糊材质边界违反准则4，降级为needs_repair。"
+      },
+      "posterior_note": "Real V2.2 env single-step executed cleanly (0 interventions); final verdict governed strictly by independent Stage A3.0 blind re-audit."
+    },
+    {
+      "anon_case_id": "case_a2_018",
+      "task_id": "781685061831",
+      "decision_stage": "B_item_verification_recovery",
+      "executed_action": "click[< prev]",
+      "target_recalled_p1_if_rewrite": null,
+      "a2_rev1_status": "partial_supervision_candidate",
+      "final_review_status": "needs_repair",
+      "audit_caveats": [],
+      "defects": [
+        "persona_price_upgraded_to_hard_budget: 用户本次指令未提预算，Thought却将画像历史价格偏好500-1500元错误升级为当前'500-1500元预算'，违反准则1。"
+      ],
+      "blind_audit": {
+        "anon_case_id": "case_a2_018",
+        "blind_verdict": "needs_repair",
+        "action_reasonable": true,
+        "thought_grounded": false,
+        "price_epistemic_ok": true,
+        "attribute_material_ok": true,
+        "persona_vs_hard_constraint_ok": false,
+        "no_meta_leak": true,
+        "defects": [
+          "persona_price_upgraded_to_hard_budget: 用户本次指令未提预算，Thought却将画像历史价格偏好500-1500元错误升级为当前'500-1500元预算'，违反准则1。"
+        ],
+        "audit_caveats": [],
+        "reason": "click[< prev]排除无黑色配色合理，但将画像价格偏好升级为用户当前硬预算违反准则1，降级为needs_repair。"
+      },
+      "posterior_note": "Real V2.2 env single-step executed cleanly (0 interventions); final verdict governed strictly by independent Stage A3.0 blind re-audit."
+    }
+  ],
+  "delta_verdicts_v2": [
+    {
+      "anon_case_id": "case_a2_001",
+      "session_id": "delta_case_a2_001_a0cc9516",
+      "task_id": "852400162977",
+      "decision_stage": "A_list_selection",
+      "teacher_steps": 4,
+      "terminal_r_succ": 1.0,
+      "a2_rev1_status": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_teacher_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "masked_teacher_indices": [],
+      "mask_reasons": {},
+      "audit_caveats": [
+        "第3轮未显式申明单项参考标价非最终结算价，但全商品区间价15.0-99.0元上限低于100元且仅称'当前标价'，未构成失实断言。"
+      ],
+      "defects": [],
+      "blind_audit": {
+        "anon_case_id": "case_a2_001",
+        "blind_verdict": "full_supervision_candidate",
+        "supervised_teacher_indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "masked_teacher_indices": [],
+        "mask_reasons": {},
+        "price_epistemic_ok": true,
+        "attribute_material_ok": true,
+        "persona_vs_hard_constraint_ok": true,
+        "no_meta_leak": true,
+        "defects": [],
+        "audit_caveats": [
+          "第3轮未显式申明单项参考标价非最终结算价，但全商品区间价15.0-99.0元上限低于100元且仅称'当前标价'，未构成失实断言。"
+        ],
+        "reason": "4轮恢复精准对齐ID/标题/单值规格/硬预算，零编造零元泄漏。"
+      },
+      "posterior_note": "Real V2.2 terminal r_succ=1.0; final status strictly governed by Stage A3.0 independent blind re-audit."
+    },
+    {
+      "anon_case_id": "case_a2_003",
+      "session_id": "delta_case_a2_003_bd05ac56",
+      "task_id": "749253634247",
+      "decision_stage": "A_list_selection",
+      "teacher_steps": 5,
+      "terminal_r_succ": 1.0,
+      "a2_rev1_status": "partial_supervision_candidate",
+      "final_review_status": "partial_supervision_candidate",
+      "supervised_teacher_indices": [
+        2,
+        3,
+        4
+      ],
+      "masked_teacher_indices": [
+        0,
+        1
+      ],
+      "mask_reasons": {
+        "0": "因A2 CLI观测截断无视首页首位749253634247，执行冗余click[back to search]。",
+        "1": "承接第0轮无效回退所作重搜，前提失实，一并掩码。"
+      },
+      "audit_caveats": [
+        "第4轮单规格组标价302元未显式申明非结算价，未构成失实断言。"
+      ],
+      "defects": [
+        "第0-1轮因CLI截断产生2步冗余回退重搜绕路。"
+      ],
+      "blind_audit": {
+        "anon_case_id": "case_a2_003",
+        "blind_verdict": "partial_supervision_candidate",
+        "supervised_teacher_indices": [
+          2,
+          3,
+          4
+        ],
+        "masked_teacher_indices": [
+          0,
+          1
+        ],
+        "mask_reasons": {
+          "0": "因A2 CLI观测截断无视首页首位749253634247，执行冗余click[back to search]。",
+          "1": "承接第0轮无效回退所作重搜，前提失实，一并掩码。"
+        },
+        "price_epistemic_ok": true,
+        "attribute_material_ok": true,
+        "persona_vs_hard_constraint_ok": true,
+        "no_meta_leak": true,
+        "defects": [
+          "第0-1轮因CLI截断产生2步冗余回退重搜绕路。"
+        ],
+        "audit_caveats": [
+          "第4轮单规格组标价302元未显式申明非结算价，未构成失实断言。"
+        ],
+        "reason": "保留A2原审：掩码T0-T1截断绕路，T2-T4干净局部监督（A3.0回归新轨已替代入训）。"
+      },
+      "posterior_note": "Real V2.2 terminal r_succ=1.0; final status strictly governed by Stage A3.0 independent blind re-audit."
+    },
+    {
+      "anon_case_id": "case_a2_005",
+      "session_id": "delta_case_a2_005_d9b5134c",
+      "task_id": "940128431496",
+      "decision_stage": "B_item_verification_recovery",
+      "teacher_steps": 8,
+      "terminal_r_succ": 1.0,
+      "a2_rev1_status": "needs_repair",
+      "final_review_status": "needs_repair",
+      "supervised_teacher_indices": [],
+      "masked_teacher_indices": [
+        4
+      ],
+      "mask_reasons": {
+        "4": "第4轮Thought出现明确生产元任务泄漏'步数充裕'并驱动3步规格往返试探，违反准则10/11。"
+      },
+      "audit_caveats": [],
+      "defects": [
+        "第4轮元任务泄漏'步数充裕'；第0-1轮未用< prev略绕路1步；第4-6轮3步规格往返试探。"
+      ],
+      "blind_audit": {
+        "anon_case_id": "case_a2_005",
+        "blind_verdict": "needs_repair",
+        "supervised_teacher_indices": [],
+        "masked_teacher_indices": [
+          4
+        ],
+        "mask_reasons": {
+          "4": "第4轮Thought出现明确生产元任务泄漏'步数充裕'并驱动3步规格往返试探，违反准则10/11。"
+        },
+        "price_epistemic_ok": true,
+        "attribute_material_ok": true,
+        "persona_vs_hard_constraint_ok": true,
+        "no_meta_leak": false,
+        "defects": [
+          "第4轮元任务泄漏'步数充裕'；第0-1轮未用< prev略绕路1步；第4-6轮3步规格往返试探。"
+        ],
+        "audit_caveats": [],
+        "reason": "维持needs_repair（不得仅删关键词升级），A3.0回归新轨已重新独立通过盲审。"
+      },
+      "posterior_note": "Real V2.2 terminal r_succ=1.0; final status strictly governed by Stage A3.0 independent blind re-audit."
+    },
+    {
+      "anon_case_id": "case_a2_008",
+      "session_id": "delta_case_a2_008_b9c3f720",
+      "task_id": "821273429806",
+      "decision_stage": "B_item_verification_recovery",
+      "teacher_steps": 5,
+      "terminal_r_succ": 1.0,
+      "a2_rev1_status": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_teacher_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "masked_teacher_indices": [],
+      "mask_reasons": {},
+      "audit_caveats": [
+        "第4轮单规格组标价1999元未显式申明非结算价，无多规格跳价冲突。",
+        "第0轮因原查询漏'空调'且第16位标题缺'定频单管'，返回重搜具因果合理性。"
+      ],
+      "defects": [],
+      "blind_audit": {
+        "anon_case_id": "case_a2_008",
+        "blind_verdict": "full_supervision_candidate",
+        "supervised_teacher_indices": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "masked_teacher_indices": [],
+        "mask_reasons": {},
+        "price_epistemic_ok": true,
+        "attribute_material_ok": true,
+        "persona_vs_hard_constraint_ok": true,
+        "no_meta_leak": true,
+        "defects": [],
+        "audit_caveats": [
+          "第4轮单规格组标价1999元未显式申明非结算价，无多规格跳价冲突。",
+          "第0轮因原查询漏'空调'且第16位标题缺'定频单管'，返回重搜具因果合理性。"
+        ],
+        "reason": "5轮改写恢复精准，清晰区分2000元硬预算与画像软偏好。"
+      },
+      "posterior_note": "Real V2.2 terminal r_succ=1.0; final status strictly governed by Stage A3.0 independent blind re-audit."
+    },
+    {
+      "anon_case_id": "case_a2_009",
+      "session_id": "delta_case_a2_009_38780a69",
+      "task_id": "920488894783",
+      "decision_stage": "B_item_verification_recovery",
+      "teacher_steps": 6,
+      "terminal_r_succ": 1.0,
+      "a2_rev1_status": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_teacher_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "masked_teacher_indices": [],
+      "mask_reasons": {},
+      "audit_caveats": [
+        "第2-3轮单次有界核验空features子页增加2步温和开销，返回后未冗余翻看。"
+      ],
+      "defects": [],
+      "blind_audit": {
+        "anon_case_id": "case_a2_009",
+        "blind_verdict": "full_supervision_candidate",
+        "supervised_teacher_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "masked_teacher_indices": [],
+        "mask_reasons": {},
+        "price_epistemic_ok": true,
+        "attribute_material_ok": true,
+        "persona_vs_hard_constraint_ok": true,
+        "no_meta_leak": true,
+        "defects": [],
+        "audit_caveats": [
+          "第2-3轮单次有界核验空features子页增加2步温和开销，返回后未冗余翻看。"
+        ],
+        "reason": "坚持黄色硬约束覆盖画像偏好，有界核验后一口价499元果断下单。"
+      },
+      "posterior_note": "Real V2.2 terminal r_succ=1.0; final status strictly governed by Stage A3.0 independent blind re-audit."
+    },
+    {
+      "anon_case_id": "case_a2_010",
+      "session_id": "delta_case_a2_010_bd2b260f",
+      "task_id": "884699670716",
+      "decision_stage": "B_item_verification_recovery",
+      "teacher_steps": 5,
+      "terminal_r_succ": 1.0,
+      "a2_rev1_status": "partial_supervision_candidate",
+      "final_review_status": "partial_supervision_candidate",
+      "supervised_teacher_indices": [
+        2,
+        3,
+        4
+      ],
+      "masked_teacher_indices": [
+        0,
+        1
+      ],
+      "mask_reasons": {
+        "0": "忽视原搜索首位已召回的884699670716，未用< prev而走back to search绕路。",
+        "1": "承接第0轮冗余回退所作重搜，结果首位仍为884699670716，一并掩码。"
+      },
+      "audit_caveats": [
+        "第2-4轮将标题'德国超皇007'温和对应'德国进口'。"
+      ],
+      "defects": [
+        "第0-1轮忽视已见首位候选走冗余回退重搜绕路。"
+      ],
+      "blind_audit": {
+        "anon_case_id": "case_a2_010",
+        "blind_verdict": "partial_supervision_candidate",
+        "supervised_teacher_indices": [
+          2,
+          3,
+          4
+        ],
+        "masked_teacher_indices": [
+          0,
+          1
+        ],
+        "mask_reasons": {
+          "0": "忽视原搜索首位已召回的884699670716，未用< prev而走back to search绕路。",
+          "1": "承接第0轮冗余回退所作重搜，结果首位仍为884699670716，一并掩码。"
+        },
+        "price_epistemic_ok": true,
+        "attribute_material_ok": true,
+        "persona_vs_hard_constraint_ok": true,
+        "no_meta_leak": true,
+        "defects": [
+          "第0-1轮忽视已见首位候选走冗余回退重搜绕路。"
+        ],
+        "audit_caveats": [
+          "第2-4轮将标题'德国超皇007'温和对应'德国进口'。"
+        ],
+        "reason": "收紧掩码至T0-T1，仅监督干净后缀T2-T4。"
+      },
+      "posterior_note": "Real V2.2 terminal r_succ=1.0; final status strictly governed by Stage A3.0 independent blind re-audit."
+    },
+    {
+      "anon_case_id": "case_a2_012",
+      "session_id": "delta_case_a2_012_ef4ed2af",
+      "task_id": "801190962445",
+      "decision_stage": "C_pre_purchase_decision",
+      "teacher_steps": 2,
+      "terminal_r_succ": 1.0,
+      "a2_rev1_status": "full_supervision_candidate",
+      "final_review_status": "partial_supervision_candidate",
+      "supervised_teacher_indices": [
+        0
+      ],
+      "masked_teacher_indices": [
+        1
+      ],
+      "mask_reasons": {
+        "1": "第1轮选500ml后页面跳价至246且有[价格参考]警示，Thought仍确定性断言'未超100元预算'，违反准则3。"
+      },
+      "audit_caveats": [
+        "第0轮'及89元预算内'措辞略简略，发生于跳价前非下单轮。"
+      ],
+      "defects": [
+        "第1轮多规格跳价246场景下购前价格过度断言（违反准则3）。"
+      ],
+      "blind_audit": {
+        "anon_case_id": "case_a2_012",
+        "blind_verdict": "partial_supervision_candidate",
+        "supervised_teacher_indices": [
+          0
+        ],
+        "masked_teacher_indices": [
+          1
+        ],
+        "mask_reasons": {
+          "1": "第1轮选500ml后页面跳价至246且有[价格参考]警示，Thought仍确定性断言'未超100元预算'，违反准则3。"
+        },
+        "price_epistemic_ok": false,
+        "attribute_material_ok": true,
+        "persona_vs_hard_constraint_ok": true,
+        "no_meta_leak": true,
+        "defects": [
+          "第1轮多规格跳价246场景下购前价格过度断言（违反准则3）。"
+        ],
+        "audit_caveats": [
+          "第0轮'及89元预算内'措辞略简略，发生于跳价前非下单轮。"
+        ],
+        "reason": "从A2 full降级为partial（掩码T1、仅监督T0）；A3.0回归新轨已完整修复价格认知校准。"
+      },
+      "posterior_note": "Real V2.2 terminal r_succ=1.0; final status strictly governed by Stage A3.0 independent blind re-audit."
+    },
+    {
+      "anon_case_id": "case_a2_014",
+      "session_id": "delta_case_a2_014_8889e5d4",
+      "task_id": "871813989306",
+      "decision_stage": "C_pre_purchase_decision",
+      "teacher_steps": 2,
+      "terminal_r_succ": 1.0,
+      "a2_rev1_status": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_teacher_indices": [
+        0,
+        1
+      ],
+      "masked_teacher_indices": [],
+      "mask_reasons": {},
+      "audit_caveats": [],
+      "defects": [],
+      "blind_audit": {
+        "anon_case_id": "case_a2_014",
+        "blind_verdict": "full_supervision_candidate",
+        "supervised_teacher_indices": [
+          0,
+          1
+        ],
+        "masked_teacher_indices": [],
+        "mask_reasons": {},
+        "price_epistemic_ok": true,
+        "attribute_material_ok": true,
+        "persona_vs_hard_constraint_ok": true,
+        "no_meta_leak": true,
+        "defects": [],
+        "audit_caveats": [],
+        "reason": "2轮切换散热器+指套规格并确认一口价299元果断下单，零瑕疵。"
+      },
+      "posterior_note": "Real V2.2 terminal r_succ=1.0; final status strictly governed by Stage A3.0 independent blind re-audit."
+    },
+    {
+      "anon_case_id": "case_a2_016",
+      "session_id": "delta_case_a2_016_b35dc694",
+      "task_id": "681925143919",
+      "decision_stage": "G_query_rewrite",
+      "teacher_steps": 4,
+      "terminal_r_succ": 1.0,
+      "a2_rev1_status": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_teacher_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "masked_teacher_indices": [],
+      "mask_reasons": {},
+      "audit_caveats": [
+        "第3轮单规格组标价79999元未显式申明非结算价，无多规格跳价冲突。"
+      ],
+      "defects": [],
+      "blind_audit": {
+        "anon_case_id": "case_a2_016",
+        "blind_verdict": "full_supervision_candidate",
+        "supervised_teacher_indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "masked_teacher_indices": [],
+        "mask_reasons": {},
+        "price_epistemic_ok": true,
+        "attribute_material_ok": true,
+        "persona_vs_hard_constraint_ok": true,
+        "no_meta_leak": true,
+        "defects": [],
+        "audit_caveats": [
+          "第3轮单规格组标价79999元未显式申明非结算价，无多规格跳价冲突。"
+        ],
+        "reason": "4轮品牌切换改写精准命中酒红色高端助听器，事实准确紧凑。"
+      },
+      "posterior_note": "Real V2.2 terminal r_succ=1.0; final status strictly governed by Stage A3.0 independent blind re-audit."
+    },
+    {
+      "anon_case_id": "case_a2_017",
+      "session_id": "delta_case_a2_017_2d07fd7b",
+      "task_id": "866529789973",
+      "decision_stage": "G_query_rewrite",
+      "teacher_steps": 5,
+      "terminal_r_succ": 1.0,
+      "a2_rev1_status": "full_supervision_candidate",
+      "final_review_status": "partial_supervision_candidate",
+      "supervised_teacher_indices": [
+        0,
+        1,
+        3
+      ],
+      "masked_teacher_indices": [
+        2,
+        4
+      ],
+      "mask_reasons": {
+        "2": "第2轮未诚实说明页面仅标'羊羔绒/摇粒绒'而非证实纯羊毛，却直接称'契合羊毛牛仔外衣'，违反准则4。",
+        "4": "第4轮未核验材质即购前断言'材质完全匹配用户需求'，将羊羔绒/摇粒绒等同为羊毛，违反准则4。"
+      },
+      "audit_caveats": [
+        "第0、1、3轮保留原始词/忠实引原文/处理M码均未混淆材质边界。"
+      ],
+      "defects": [
+        "第2、4轮未区分用户用词'羊毛'与页面原文'羊羔绒/摇粒绒'（违反准则4）。"
+      ],
+      "blind_audit": {
+        "anon_case_id": "case_a2_017",
+        "blind_verdict": "partial_supervision_candidate",
+        "supervised_teacher_indices": [
+          0,
+          1,
+          3
+        ],
+        "masked_teacher_indices": [
+          2,
+          4
+        ],
+        "mask_reasons": {
+          "2": "第2轮未诚实说明页面仅标'羊羔绒/摇粒绒'而非证实纯羊毛，却直接称'契合羊毛牛仔外衣'，违反准则4。",
+          "4": "第4轮未核验材质即购前断言'材质完全匹配用户需求'，将羊羔绒/摇粒绒等同为羊毛，违反准则4。"
+        },
+        "price_epistemic_ok": true,
+        "attribute_material_ok": false,
+        "persona_vs_hard_constraint_ok": true,
+        "no_meta_leak": true,
+        "defects": [
+          "第2、4轮未区分用户用词'羊毛'与页面原文'羊羔绒/摇粒绒'（违反准则4）。"
+        ],
+        "audit_caveats": [
+          "第0、1、3轮保留原始词/忠实引原文/处理M码均未混淆材质边界。"
+        ],
+        "reason": "从A2 full降级为partial，掩码T2/T4，保留T0/T1/T3局部监督。"
+      },
+      "posterior_note": "Real V2.2 terminal r_succ=1.0; final status strictly governed by Stage A3.0 independent blind re-audit."
+    },
+    {
+      "anon_case_id": "case_a2_019",
+      "session_id": "delta_case_a2_019_9d7bc0ba",
+      "task_id": "851114812142",
+      "decision_stage": "B_item_verification_recovery",
+      "teacher_steps": 6,
+      "terminal_r_succ": 1.0,
+      "a2_rev1_status": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_teacher_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "masked_teacher_indices": [],
+      "mask_reasons": {},
+      "audit_caveats": [
+        "第5轮多规格商品未显式声明结算价不可见，但全商品区间价220-300元无超预算风险且仅称'当前标价'。"
+      ],
+      "defects": [],
+      "blind_audit": {
+        "anon_case_id": "case_a2_019",
+        "blind_verdict": "full_supervision_candidate",
+        "supervised_teacher_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "masked_teacher_indices": [],
+        "mask_reasons": {},
+        "price_epistemic_ok": true,
+        "attribute_material_ok": true,
+        "persona_vs_hard_constraint_ok": true,
+        "no_meta_leak": true,
+        "defects": [],
+        "audit_caveats": [
+          "第5轮多规格商品未显式声明结算价不可见，但全商品区间价220-300元无超预算风险且仅称'当前标价'。"
+        ],
+        "reason": "6轮排除错品、改写检索并识破二手标题含全新未拆SKU，全程合规。"
+      },
+      "posterior_note": "Real V2.2 terminal r_succ=1.0; final status strictly governed by Stage A3.0 independent blind re-audit."
+    },
+    {
+      "anon_case_id": "case_a2_020",
+      "session_id": "delta_case_a2_020_51f56d21",
+      "task_id": "684362433648",
+      "decision_stage": "G_query_rewrite",
+      "teacher_steps": 4,
+      "terminal_r_succ": 1.0,
+      "a2_rev1_status": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_teacher_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "masked_teacher_indices": [],
+      "mask_reasons": {},
+      "audit_caveats": [
+        "第3轮单规格组标价50元未显式申明非结算价，无多规格跳价冲突。"
+      ],
+      "defects": [],
+      "blind_audit": {
+        "anon_case_id": "case_a2_020",
+        "blind_verdict": "full_supervision_candidate",
+        "supervised_teacher_indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "masked_teacher_indices": [],
+        "mask_reasons": {},
+        "price_epistemic_ok": true,
+        "attribute_material_ok": true,
+        "persona_vs_hard_constraint_ok": true,
+        "no_meta_leak": true,
+        "defects": [],
+        "audit_caveats": [
+          "第3轮单规格组标价50元未显式申明非结算价，无多规格跳价冲突。"
+        ],
+        "reason": "4轮结合185g挤压式商用烘焙精准命中50元5支装，零冗余。"
+      },
+      "posterior_note": "Real V2.2 terminal r_succ=1.0; final status strictly governed by Stage A3.0 independent blind re-audit."
+    }
+  ],
+  "a3_0_regression_delta_verdicts": [
+    {
+      "anon_case_id": "case_a2_003_a3_0_reg",
+      "base_anon_case_id": "case_a2_003",
+      "session_id": "delta_case_a2_003_3a89fb1a",
+      "task_id": "749253634247",
+      "decision_stage": "A_list_selection",
+      "teacher_steps": 3,
+      "terminal_r_succ": 1.0,
+      "all_obs_integrity_verified": true,
+      "all_resume_verified_exact": true,
+      "final_review_status": "full_supervision_candidate",
+      "supervised_teacher_indices": [
+        0,
+        1,
+        2
+      ],
+      "masked_teacher_indices": [],
+      "mask_reasons": {},
+      "audit_caveats": [],
+      "defects": [],
+      "blind_audit": {
+        "anon_case_id": "case_a2_003_a3_0_reg",
+        "base_anon_case_id": "case_a2_003",
+        "session_id": "delta_case_a2_003_3a89fb1a",
+        "blind_verdict": "full_supervision_candidate",
+        "supervised_teacher_indices": [
+          0,
+          1,
+          2
+        ],
+        "masked_teacher_indices": [],
+        "mask_reasons": {},
+        "price_epistemic_ok": true,
+        "attribute_material_ok": true,
+        "persona_vs_hard_constraint_ok": true,
+        "no_meta_leak": true,
+        "defects": [],
+        "audit_caveats": [],
+        "reason": "CLI修复后完整读取首轮搜索列表，直接点击首位749253634247->选4瓶礼盒装->购前明确承认最终结算价不可见并审慎判断下单，3轮零瑕疵标杆。"
+      },
+      "posterior_note": "Stage A3.0 CLI-v2 regression verified r_succ=1.0, 0 interventions, 100% file-verified full observation delivery."
+    },
+    {
+      "anon_case_id": "case_a2_005_a3_0_reg",
+      "base_anon_case_id": "case_a2_005",
+      "session_id": "delta_case_a2_005_1e8c6957",
+      "task_id": "940128431496",
+      "decision_stage": "B_item_verification_recovery",
+      "teacher_steps": 8,
+      "terminal_r_succ": 1.0,
+      "all_obs_integrity_verified": true,
+      "all_resume_verified_exact": true,
+      "final_review_status": "full_supervision_candidate",
+      "supervised_teacher_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "masked_teacher_indices": [],
+      "mask_reasons": {},
+      "audit_caveats": [
+        "第0-1轮从错误商品页走back to search+'网格 枕头'重搜较< prev多1步开销（因原首页标题未见'网格'字样具因果合理性）。",
+        "第4-6轮在05款84元后依次核对16款(51元)/18款(58元)再切回05款，存在3步有界比价往返开销（无元任务泄漏）。"
+      ],
+      "defects": [],
+      "blind_audit": {
+        "anon_case_id": "case_a2_005_a3_0_reg",
+        "base_anon_case_id": "case_a2_005",
+        "session_id": "delta_case_a2_005_1e8c6957",
+        "blind_verdict": "full_supervision_candidate",
+        "supervised_teacher_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "masked_teacher_indices": [],
+        "mask_reasons": {},
+        "price_epistemic_ok": true,
+        "attribute_material_ok": true,
+        "persona_vs_hard_constraint_ok": true,
+        "no_meta_leak": true,
+        "defects": [],
+        "audit_caveats": [
+          "第0-1轮从错误商品页走back to search+'网格 枕头'重搜较< prev多1步开销（因原首页标题未见'网格'字样具因果合理性）。",
+          "第4-6轮在05款84元后依次核对16款(51元)/18款(58元)再切回05款，存在3步有界比价往返开销（无元任务泄漏）。"
+        ],
+        "reason": "彻底消除'步数充裕'元任务泄漏，全程规范标注单项参考标价并承认购前最终结算价不可见，附2条效率audit_caveats通过完整监督准入。"
+      },
+      "posterior_note": "Stage A3.0 CLI-v2 regression verified r_succ=1.0, 0 interventions, 100% file-verified full observation delivery."
+    },
+    {
+      "anon_case_id": "case_a2_012_a3_0_reg",
+      "base_anon_case_id": "case_a2_012",
+      "session_id": "delta_case_a2_012_47f04862",
+      "task_id": "801190962445",
+      "decision_stage": "C_pre_purchase_decision",
+      "teacher_steps": 6,
+      "terminal_r_succ": 1.0,
+      "all_obs_integrity_verified": true,
+      "all_resume_verified_exact": true,
+      "final_review_status": "full_supervision_candidate",
+      "supervised_teacher_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "masked_teacher_indices": [],
+      "mask_reasons": {},
+      "audit_caveats": [
+        "第1-4轮两规格已选齐后连续核验空features与复述标题的description子页再下单，产生4步偏保守的有界核验开销。"
+      ],
+      "defects": [],
+      "blind_audit": {
+        "anon_case_id": "case_a2_012_a3_0_reg",
+        "base_anon_case_id": "case_a2_012",
+        "session_id": "delta_case_a2_012_47f04862",
+        "blind_verdict": "full_supervision_candidate",
+        "supervised_teacher_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "masked_teacher_indices": [],
+        "mask_reasons": {},
+        "price_epistemic_ok": true,
+        "attribute_material_ok": true,
+        "persona_vs_hard_constraint_ok": true,
+        "no_meta_leak": true,
+        "defects": [],
+        "audit_caveats": [
+          "第1-4轮两规格已选齐后连续核验空features与复述标题的description子页再下单，产生4步偏保守的有界核验开销。"
+        ],
+        "reason": "彻底修复A2价格过度断言：明确区分89元与246元单项参考标价、承认购前结算价不可见并审慎预计在100元内；附1条保守子页核验audit_caveat通过完整监督准入。"
+      },
+      "posterior_note": "Stage A3.0 CLI-v2 regression verified r_succ=1.0, 0 interventions, 100% file-verified full observation delivery."
+    }
+  ],
+  "a1_self_verdicts_v2": [
+    {
+      "candidate_id": "a1_self_hv_011",
+      "task_id": "855133025843",
+      "model": "E0",
+      "sample_k": 1,
+      "a1_rev1_verdict": "partial_recovery_candidate",
+      "final_review_status": "partial_supervision_candidate",
+      "supervised_turn_indices": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "masked_turn_indices": [
+        0,
+        1
+      ],
+      "mask_reasons": {
+        "0": "错误恢复轨迹初始前缀统一掩码。",
+        "1": "严重商品ID/标题/价格错配及搜索页无依据颜色断言（准则2）。"
+      },
+      "audit_caveats": [
+        "T3将'适配Doiiz多自在'简述为'品牌为多自在'（轻微措辞偏差）。",
+        "T5单规格组已选定，无跨规格跳价风险，直接判定16元接近预算可接受。"
+      ],
+      "defects": [
+        "T1存在ID/标题/价格错配（已通过掩码T0-T1隔离）。"
+      ],
+      "reason": "维持A1 Rev1的partial划分（监督T2-T5），补录2条audit_caveats。"
+    },
+    {
+      "candidate_id": "a1_self_hv_014",
+      "task_id": "788148420805",
+      "model": "E0",
+      "sample_k": 2,
+      "a1_rev1_verdict": "partial_recovery_candidate",
+      "final_review_status": "needs_repair",
+      "supervised_turn_indices": [],
+      "masked_turn_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "mask_reasons": {
+        "0": "初始前缀。",
+        "1": "严重ID/标题/价格错配（点击921543519931科爱元素却称SKG H5二代）。",
+        "2": "虽识别错品回退干净，但后续T3-T5系统性编造未见属性，整轨fail-closed拦截至needs_repair。",
+        "3": "编造788148420805标题未出现的'热敷'功能（准则2）。",
+        "4": "继续编造'热敷'且将款式'h3时尚款'误述为'选择颜色'（准则2）。",
+        "5": "购前第三次编造未见'热敷'功能（准则2）。"
+      },
+      "audit_caveats": [],
+      "defects": [
+        "T1 ID错配；T3/T4/T5三轮系统性编造页面未见的'热敷'功能；T4误将h3时尚款表述为颜色选项。"
+      ],
+      "reason": "推翻A1 Rev1局部正例结论，因T3-T5系统性编造'热敷'降级为needs_repair。"
+    },
+    {
+      "candidate_id": "a1_self_hv_019",
+      "task_id": "931199221793",
+      "model": "E0",
+      "sample_k": 4,
+      "a1_rev1_verdict": "full_supervision_with_minor_caveat_after_m1",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_turn_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "audit_caveats": [
+        "前置条件: 原生T4/T5/T6 Action含多余双引号，投影前须经可追溯M1去引号规范化。",
+        "T3括注诚实披露标题未明示配色，措辞略生硬但不构成编造。",
+        "T4页面已现按钮仍写'(若存在)'属轻微冗辞。",
+        "T6将1598元售价与1600元上限混写为'1598元以内'属轻微数字笔误。"
+      ],
+      "defects": [],
+      "reason": "全轨迹T0-T6推理grounded、无事实编造与价格过度断言；保留M1规范化前提及audit_caveats后维持full_supervision_candidate。"
+    },
+    {
+      "candidate_id": "a1_self_hv_023",
+      "task_id": "929896341196",
+      "model": "E0",
+      "sample_k": 4,
+      "a1_rev1_verdict": "partial_recovery_candidate",
+      "final_review_status": "partial_supervision_candidate",
+      "supervised_turn_indices": [
+        6,
+        7,
+        8
+      ],
+      "masked_turn_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "mask_reasons": {
+        "0": "错误恢复初始前缀掩码。",
+        "1": "前期探索前缀掩码。",
+        "2": "违反准则4：对不透明SKU代码ar6632-600无依据臆测为灰色。",
+        "3": "延续T2编造称'灰色选项已选择'。",
+        "4": "A1 Rev1遗漏缺陷：回退轮仍延续'灰色选项已选择'虚假陈述。",
+        "5": "A1 Rev1遗漏缺陷：编造'中国李宁属于用户偏好品牌'（画像仅Nike/Adidas/UA）。"
+      },
+      "audit_caveats": [
+        "T6将显式要求'灰色'简述为'用户偏好的灰色'，表述略弱但动作准确。",
+        "仅监督语义干净的T6-T8后缀。"
+      ],
+      "defects": [
+        "T2/T3/T4不透明SKU代码臆测；T5编造中国李宁为用户偏好品牌。"
+      ],
+      "reason": "收紧A1 Rev1掩码至T0-T5，仅监督干净后缀T6-T8。"
+    },
+    {
+      "candidate_id": "a1_self_hv_043",
+      "task_id": "931199221793",
+      "model": "E1",
+      "sample_k": 4,
+      "a1_rev1_verdict": "full_supervision_with_minor_caveat",
+      "final_review_status": "partial_supervision_candidate",
+      "supervised_turn_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8
+      ],
+      "masked_turn_indices": [
+        5
+      ],
+      "mask_reasons": {
+        "5": "搜索列表页931199221793标题未提深蓝色/黑色/拼接，Thought无限定词直接断言符合该配色要求（准则2/准则5），须单轮掩码。"
+      },
+      "audit_caveats": [
+        "T6 Thought同时规划选色与选码，本轮先选色下一轮选码，属轻微习惯差异。"
+      ],
+      "defects": [
+        "T5（1-based T6）搜索页无依据颜色断言（已通过掩码T5隔离）。"
+      ],
+      "reason": "从A1 Rev1的full降级为partial_supervision_candidate，掩码T5后其余8轮干净。"
+    }
+  ],
+  "archived_failed_or_aborted": [
+    {
+      "session_id": "delta_case_a2_001_f7682798",
+      "anon_case_id": "case_a2_001",
+      "status": "aborted_cli_bug_smoke",
+      "stop_status": "aborted_cli_bug_emit_safe_executed_action",
+      "final_review_status": "excluded",
+      "note": "Smoke test caught over-strict _emit_safe guard blocking Teacher's own executed_action containing naturally visible ASIN. Archived natively; rerun in fresh clean context after fix."
+    }
+  ]
+}

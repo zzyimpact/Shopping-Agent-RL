@@ -1,6 +1,6 @@
 # Shopping-Agent-RL — Phase II 工程与研究文档索引
 
-**当前阶段：Stage A2 Completed · Ready for Stage A2 Review & Stage A3 Approval (`main`)**  
+**当前阶段：Stage A3.0 Completed · Stopped at A3.0 Review Gate Before A3.1 (`main`)**  
 **权威状态与接管入口**：[`collab/phase2/STATUS.md`](../../collab/phase2/STATUS.md) · [`collab/phase2/README.md`](../../collab/phase2/README.md)
 
 本目录承载 Phase II（Data-centric AI 与 Agent Evaluation）的总体路线、数据治理与任务生产规范、Harness V2 工程实现与 WP6 真实模型研究报告。文档随工程进展维护，不覆盖 Phase I 冻结合同与历史只读快照。
@@ -12,12 +12,15 @@
 3. [`EVALUATION_AND_HARNESS_GUIDANCE.md`](EVALUATION_AND_HARNESS_GUIDANCE.md)：Evaluation V2 四层解耦原则与 Harness V2 五模块设计方向。
 4. [`TASK_PRODUCTION_SPEC_V2.md`](TASK_PRODUCTION_SPEC_V2.md)：现行 `Dev-SP-256 v1.1` 任务合成、脱敏与双审质量规范（取代试点期 [`TASK_PRODUCTION_SPEC_V1.md`](TASK_PRODUCTION_SPEC_V1.md)）。
 5. [`STAGE_0A_MISSION.md`](STAGE_0A_MISSION.md)：*(历史归档)* Stage 0A 试点阶段任务书。
-6. [`STAGE_A_IMPROVED_SFT_PLAN.md`](STAGE_A_IMPROVED_SFT_PLAN.md)：**Stage A 正式研究规划（Rev 1.1）** — Improved SFT（A0–A5）技术路线、资源授权边界、经 A2 实证校准的生产构型分工（δ 主力 + α 补齐 + γ 并入 δ + β 离线审计）及 A3/A4a 衔接规则。
-7. [`SFT_V2_ENGINEERING_CONTRACT.md`](SFT_V2_ENGINEERING_CONTRACT.md)：**SFT-V2 正式数据与训练工程合同（Stage A2）** — 四级文本保真分层、可配置三模式 `<think>` 模板合同、Turn-Mask 与 EOS/32K 边界、CPU 集成验证与远程 A4a 预检边界、治理门禁与双起点 LoRA 加载合同（取代历史草案 [`SFT_V2_ENGINEERING_CONTRACT_DRAFT.md`](SFT_V2_ENGINEERING_CONTRACT_DRAFT.md)）。
+6. [`STAGE_A_IMPROVED_SFT_PLAN.md`](STAGE_A_IMPROVED_SFT_PLAN.md)：**Stage A 正式研究规划（Rev 1.2）** — Improved SFT（A0–A5）技术路线、资源授权边界、Stage A3.0 质量补丁状态及 A3.1/A4a 衔接规则。
+7. [`SFT_V2_ENGINEERING_CONTRACT.md`](SFT_V2_ENGINEERING_CONTRACT.md)：**SFT-V2 正式数据与训练工程合同（Rev 1.1 · Stage A3.0 Hardened）** — CLI v2 文件验真观测交付、精确重放状态分界、三视图严格白名单、Fail-Closed 数据准入门禁、哈希绑定与正式训练授权护栏（取代历史草案 [`SFT_V2_ENGINEERING_CONTRACT_DRAFT.md`](SFT_V2_ENGINEERING_CONTRACT_DRAFT.md)）。
+8. [`TEACHER_SEMANTIC_QUALITY_SPEC.md`](TEACHER_SEMANTIC_QUALITY_SPEC.md)：**Teacher 语义质量与行为规范（Rev 1.0 · Stage A3.0）** — 十一条核心语义准则（含价格参考认知校准、材质边界、画像偏好与硬约束区分、禁元信息泄漏）、五级审核分类与受控修订派生规则。
 
-## 2. Harness V2、WP6、V2.2 全量基线与 Stage A1/A2 实证研究报告
+## 2. Harness V2、WP6、V2.2 全量基线与 Stage A1/A2/A3.0 实证研究报告
 
-1. [`STAGE_A2_RESEARCH_REPORT.md`](STAGE_A2_RESEARCH_REPORT.md)：**最新研究主报告（Stage A2）** — 45 前缀复核与 45/45 精确重放验证、三视图因果隔离、订阅 Agent 真实小规模 Teacher 试点（18 α + 12 正式 δ 含 4 γ，10 重叠对照，33/33 隔离审计零越界）、独立盲审+后验审核、SFT-V2 最小实现与 24 条试点干跑预检、A3 方案及 API 必要性实证判断（完整回答 12 项核心问题）。
+1. [`STAGE_A3_0_QUALITY_PATCH_REPORT.md`](STAGE_A3_0_QUALITY_PATCH_REPORT.md)：**最新主报告（Stage A3.0 Quality & Engineering Patch）** — CLI v2 观测截断根因与 3 例真实回归（0 截断、100% 实读）、45 前缀 22 字段精确重放验真、零侧信道三视图白名单、全量 38 条轨迹独立盲审复审（9 项降级/收紧）、Fail-Closed 门禁与修订干跑对比。
+2. [`A3_PRODUCTION_READINESS_AND_OPEN_DECISIONS.md`](A3_PRODUCTION_READINESS_AND_OPEN_DECISIONS.md)：**A3 正式数据生产前决策备忘录** — 现有 240 探针与历史资产剩余供给精确盘点、本地 rollout 成本估算、八类行为覆盖、多维配比框架、精确分口径耗时核查、去阈值化 API 判据、A3.1 参考批次可行性分析及 7 项待裁决开放问题。
+3. [`STAGE_A2_RESEARCH_REPORT.md`](STAGE_A2_RESEARCH_REPORT.md)：Stage A2 工程建设与小规模订阅 Agent 试点研究报告。
 2. [`STAGE_A1_REVIEW_AMENDMENTS.md`](STAGE_A1_REVIEW_AMENDMENTS.md)：**Stage A1 审阅定向修正记录** — WP4 `a1_self_hv_014/011/023` 语义复核降级、历史机械 Tier 1 缺失 101 条全量分类补齐与轻抽检、以及 A1 五项严谨性表述校准。
 3. [`STAGE_A1_RESEARCH_REPORT.md`](STAGE_A1_RESEARCH_REPORT.md)：**Stage A1 实证研究主报告（Rev 1.1）** — WP-A1-1 至 WP-A1-4 全部实证结论（E1 错买三维机理、4,335 条历史 V2.2 CPU 重放、SFT-V2 损失归一化核验、合法训练池 240 条本地 MLX 探针与 A2 构型评估）。
 4. [`V22_FULL_BASELINE_EVALUATION_AND_RESEARCH_REPORT.md`](V22_FULL_BASELINE_EVALUATION_AND_RESEARCH_REPORT.md)：**冻结开发基线** — Harness V2.2 (`v2.2-v2_default`, M5 off) 全量 `Dev-SP-256 v1.1`（E0 Base vs E1 SFT，256×2 = 512 条真实轨迹）配对评测、行为解耦与 Teacher Data V2 实证启发主报告。

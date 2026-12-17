@@ -1,0 +1,39 @@
+{
+  "schema_version": "sft-v2-teacher-obs-v2",
+  "delivery_kind": "step",
+  "session_id": "delta_case_a2_003_3a89fb1a",
+  "anon_case_id": "case_a2_003",
+  "status": "active",
+  "env_done": false,
+  "episode_ended": false,
+  "teacher_step_executed": 2,
+  "next_teacher_step": 3,
+  "max_teacher_steps": 8,
+  "remaining_teacher_steps": 6,
+  "current_env_turn_1based": 5,
+  "remaining_env_turn_budget": 26,
+  "executed_action": "click[46度上海老窖4瓶礼盒装]",
+  "sent_to_env": true,
+  "action_valid": true,
+  "harness_intervention": "none",
+  "intervention_reason": null,
+  "observation": "Instruction: [SEP] 有没有4瓶只卖300块钱左右的陈酿上海老窖？ [SEP] Back to Search [SEP] < Prev [SEP] 规格描述 [SEP] 46度上海老窖1盒 [SEP] 46度上海老窖4瓶礼盒装 [SEP] 神仙大曲 上海老窖1608五年陈酿46度浓香型纯粮白酒500ml [SEP] 价格: 302 [SEP] 店铺: 第一物选店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"规格描述\": \"46度上海老窖4瓶礼盒装\"} | 未选规格组: []\n[价格参考] 当前显示单项标价: 302（进页时商品区间价: 80.0 to 302.0；页面仅展示单个规格组的参考标价，并非叠加总价或最终结算价，请结合商品区间价与自身需求综合判断）\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"46度上海老窖1盒\", \"46度上海老窖4瓶礼盒装\"]",
+  "observation_char_len": 528,
+  "observation_utf8_bytes": 908,
+  "observation_sha256": "c894748416b1056cd75d17d52b4030020dea97bb695dd171e0f147dc25141468",
+  "available_actions": {
+    "has_search_bar": false,
+    "clickables": [
+      "back to search",
+      "< prev",
+      "description",
+      "features",
+      "reviews",
+      "buy now",
+      "46度上海老窖1盒",
+      "46度上海老窖4瓶礼盒装"
+    ]
+  },
+  "available_actions_sha256": "7e4d3af4fc28a842aed04f620f3a7a8d8f8891e805e1feb99f685e7709a5a0a6",
+  "truncated": false
+}

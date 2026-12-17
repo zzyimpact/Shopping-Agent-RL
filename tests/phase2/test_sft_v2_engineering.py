@@ -66,6 +66,9 @@ def _sample_record(
         "source_lineage_id": lineage_id,
         "task_id": task_id,
         "scenario": "single_persona",
+        "source_pool": "train_pool_v2_official_sp",
+        "harness_version": "v2.2-v2_default",
+        "env_seed": 1,
         "sample_type": "multi_step_recovery",
         "data_origin": "teacher_delta",
         "review_status": review_status,
@@ -120,13 +123,31 @@ def test_governance_gate_allows_official_sp_and_blocks_protected():
         with pytest.raises(GovernanceLeakageViolation, match="GOVERNANCE_LEAKAGE_VIOLATION"):
             assert_sft_v2_task_ids_allowed([tid], registry_path=REGISTRY_PATH)
 
-    # Unconverted TRAIN-single is blocked by default for single_persona SFT-V2
+    # Unconverted TRAIN-single is blocked by default AND blocked even if allow_converted_single=True without proof!
     assert unallocated_single is not None
     with pytest.raises(GovernanceLeakageViolation):
         assert_sft_v2_task_ids_allowed([unallocated_single], registry_path=REGISTRY_PATH, allow_converted_single=False)
-    # Allowed only with explicit allow_converted_single=True
-    ok_single = assert_sft_v2_task_ids_allowed([unallocated_single], registry_path=REGISTRY_PATH, allow_converted_single=True)
+    with pytest.raises(GovernanceLeakageViolation, match="missing_conversion_proof"):
+        assert_sft_v2_task_ids_allowed([unallocated_single], registry_path=REGISTRY_PATH, allow_converted_single=True)
+    # Allowed ONLY with explicit allow_converted_single=True AND approved conversion_proof
+    proof = {
+        unallocated_single: {
+            "task_id": unallocated_single,
+            "conversion_spec_version": "spec_v2",
+            "conversion_review_status": "approved",
+            "conversion_manifest_sha256": "a" * 64,
+            "converted_task_sha256": "b" * 64,
+            "source_role": "train_pool_v2_single_unallocated",
+        }
+    }
+    ok_single = assert_sft_v2_task_ids_allowed(
+        [unallocated_single],
+        registry_path=REGISTRY_PATH,
+        allow_converted_single=True,
+        conversion_proofs=proof,
+    )
     assert ok_single["violation_count"] == 0
+    assert ok_single["verified_converted_single_count"] == 1
 
 
 def test_causal_decision_view_anti_leakage():

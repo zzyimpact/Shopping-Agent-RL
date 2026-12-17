@@ -23,6 +23,31 @@ from typing import Any, Mapping, Sequence
 ALLOWED_INIT_MODES = ("base_fresh_lora", "adapter_continue", "merged_base_fresh_lora")
 
 
+class FormalTrainingAuthorizationError(PermissionError):
+    """Raised fail-closed when formal SFT-V2 training is invoked without explicit authorization & approved manifest."""
+
+
+def assert_formal_training_authorized(
+    *,
+    dry_run: bool,
+    authorize_formal_training: bool,
+    manifest_approval_status: str | None,
+) -> None:
+    """Strictly separate exploratory `--dry-run` preflight from authorized formal training."""
+    if dry_run:
+        return
+    if not authorize_formal_training:
+        raise FormalTrainingAuthorizationError(
+            "FORMAL_TRAINING_BLOCKED: Refusing to start SFT-V2 training without explicit "
+            "--authorize-formal-training flag (use --dry-run for exploratory preflight)."
+        )
+    if str(manifest_approval_status or "").strip() != "approved_for_formal_training":
+        raise FormalTrainingAuthorizationError(
+            f"FORMAL_TRAINING_BLOCKED: selection_manifest approval_status={manifest_approval_status!r} "
+            "is not 'approved_for_formal_training'."
+        )
+
+
 @dataclass(frozen=True)
 class SFTV2ConfigSpec:
     output_dir: Path

@@ -1,0 +1,59 @@
+{
+  "schema_version": "stage-a3_0-regression-audit-v1",
+  "records": [
+    {
+      "anon_case_id": "case_a2_003",
+      "session_id": "delta_case_a2_003_3a89fb1a",
+      "conversation_id": "b1574e8b-5e5d-4541-aebc-37bf14fc1f93",
+      "wall_s": 85.0,
+      "env_total_s": 0.644,
+      "teacher_steps": 3,
+      "status": "completed_env",
+      "r_succ": 1.0,
+      "all_obs_integrity_verified": true,
+      "all_resume_verified_exact": true,
+      "real_tool_truncation_count_full_transcript": 0,
+      "delivered_obs_files_count": 4,
+      "teacher_read_obs_files_count": 4,
+      "missing_required_obs_reads": [],
+      "isolation_violations": [],
+      "clean_isolation_and_delivery": true
+    },
+    {
+      "anon_case_id": "case_a2_005",
+      "session_id": "delta_case_a2_005_1e8c6957",
+      "conversation_id": "8519bead-9617-47e5-a7aa-f32a49b5a4d3",
+      "wall_s": 161.0,
+      "env_total_s": 0.832,
+      "teacher_steps": 8,
+      "status": "completed_env",
+      "r_succ": 1.0,
+      "all_obs_integrity_verified": true,
+      "all_resume_verified_exact": true,
+      "real_tool_truncation_count_full_transcript": 0,
+      "delivered_obs_files_count": 9,
+      "teacher_read_obs_files_count": 9,
+      "missing_required_obs_reads": [],
+      "isolation_violations": [],
+      "clean_isolation_and_delivery": true
+    },
+    {
+      "anon_case_id": "case_a2_012",
+      "session_id": "delta_case_a2_012_47f04862",
+      "conversation_id": "f7178dce-7c8e-442a-a4af-f50086eac225",
+      "wall_s": 143.0,
+      "env_total_s": 0.476,
+      "teacher_steps": 6,
+      "status": "completed_env",
+      "r_succ": 1.0,
+      "all_obs_integrity_verified": true,
+      "all_resume_verified_exact": true,
+      "real_tool_truncation_count_full_transcript": 0,
+      "delivered_obs_files_count": 7,
+      "teacher_read_obs_files_count": 7,
+      "missing_required_obs_reads": [],
+      "isolation_violations": [],
+      "clean_isolation_and_delivery": true
+    }
+  ]
+}

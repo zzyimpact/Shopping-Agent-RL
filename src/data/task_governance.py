@@ -1502,32 +1502,72 @@ def load_governance_registry_index(
     return index, reg_sha
 
 
+REQUIRED_CONVERSION_PROOF_FIELDS = (
+    "conversion_spec_version",
+    "conversion_review_status",
+    "conversion_manifest_sha256",
+    "converted_task_sha256",
+    "source_role",
+)
+
+
+def _validate_conversion_proof(task_id: str, proof: Mapping[str, Any] | None) -> str | None:
+    """Return an error reason string if conversion proof is missing or invalid, else None."""
+    if not isinstance(proof, Mapping):
+        return "missing_conversion_proof_for_unallocated_single"
+    for key in REQUIRED_CONVERSION_PROOF_FIELDS:
+        val = proof.get(key)
+        if not isinstance(val, str) or not val.strip():
+            return f"invalid_conversion_proof_missing_{key}"
+    if str(proof.get("conversion_review_status")).strip() != "approved":
+        return f"conversion_proof_not_approved:{proof.get('conversion_review_status')}"
+    if str(proof.get("source_role")).strip() != "train_pool_v2_single_unallocated":
+        return f"conversion_proof_wrong_source_role:{proof.get('source_role')}"
+    for sha_key in ("conversion_manifest_sha256", "converted_task_sha256"):
+        sha_val = str(proof.get(sha_key) or "").strip()
+        if len(sha_val) < 16 or not re.fullmatch(r"[0-9a-fA-F]+", sha_val):
+            return f"conversion_proof_malformed_{sha_key}"
+    if proof.get("task_id") is not None and str(proof["task_id"]).strip() != task_id:
+        return "conversion_proof_task_id_mismatch"
+    return None
+
+
 def assert_sft_v2_task_ids_allowed(
     task_ids: Sequence[str],
     *,
     registry_path: Path | str = DEFAULT_GOVERNANCE_REGISTRY_PATH,
     allow_converted_single: bool = False,
+    conversion_proofs: Mapping[str, Mapping[str, Any]] | None = None,
+    expected_registry_sha256: str | None = None,
     forbid_version_a_touched: bool = True,
 ) -> dict[str, Any]:
-    """Strict read-only Phase II governance gate for SFT-V2 candidates and training views.
+    """Strict fail-closed Phase II governance gate for SFT-V2 candidates and training views.
 
     Rules:
       - Every task_id must exist in the frozen Phase II governance registry.
+      - If `expected_registry_sha256` is supplied, registry SHA-256 must match verbatim.
       - Any task_id in EVAL_PROTECTED_ROLES (Dev, Hard-Slice + quarantined siblings, Pilot,
         Fresh Holdout, Milestone-TEST-1343, Rem-TEST-single) raises GovernanceLeakageViolation.
       - By default (`allow_converted_single=False`), ONLY `train_pool_v2_official_sp` is
-        permitted as `single_persona` supervision (unallocated `TRAIN-single` cannot be
-        directly admitted without formal Spec V2 conversion & review).
-      - Even when `allow_converted_single=True`, `available_unallocated_single_dev_rejected`
-        is always rejected.
+        permitted as `single_persona` supervision.
+      - Even when `allow_converted_single=True`, `train_pool_v2_single_unallocated` tasks are
+        REJECTED fail-closed unless a valid, approved `conversion_proof` is supplied for each
+        such task_id (a boolean flag alone NEVER admits unconverted TRAIN-single tasks!).
+      - `available_unallocated_single_dev_rejected` and Version-A touched items are always rejected.
     """
     index, reg_sha = load_governance_registry_index(registry_path)
+    if expected_registry_sha256 is not None and str(expected_registry_sha256).strip() != reg_sha:
+        raise GovernanceLeakageViolation(
+            f"GOVERNANCE_REGISTRY_SHA256_MISMATCH: expected={expected_registry_sha256}, actual={reg_sha}"
+        )
+
     allowed_roles = {"train_pool_v2_official_sp"}
     if allow_converted_single:
         allowed_roles.add("train_pool_v2_single_unallocated")
 
     violations: list[dict[str, Any]] = []
     role_counts: Counter[str] = Counter()
+    verified_converted_count = 0
 
     for raw_tid in task_ids:
         tid = str(raw_tid).strip()
@@ -1549,6 +1589,13 @@ def assert_sft_v2_task_ids_allowed(
         if forbid_version_a_touched and "version_a" in str(row.get("role_notes") or "").lower():
             violations.append({"task_id": tid, "governance_role": role, "role_status": status, "reason": "version_a_touched_forbidden"})
             continue
+        if role == "train_pool_v2_single_unallocated":
+            proof = conversion_proofs.get(tid) if isinstance(conversion_proofs, Mapping) else None
+            proof_err = _validate_conversion_proof(tid, proof)
+            if proof_err is not None:
+                violations.append({"task_id": tid, "governance_role": role, "role_status": status, "reason": proof_err})
+                continue
+            verified_converted_count += 1
         role_counts[role] += 1
 
     if violations:
@@ -1565,5 +1612,6 @@ def assert_sft_v2_task_ids_allowed(
         "governance_registry_path": str(registry_path),
         "governance_registry_sha256": reg_sha,
         "allow_converted_single": bool(allow_converted_single),
+        "verified_converted_single_count": verified_converted_count,
         "role_counts": dict(role_counts),
     }

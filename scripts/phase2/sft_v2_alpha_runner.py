@@ -51,17 +51,30 @@ def main() -> None:
         icase = by_case[cid]
         raw_resp = str(sub["raw_response"]).strip()
         t0 = time.monotonic()
+        exp_prefix_turns = icase.get("prefix_turns_verified")
+        exp_branch_rec = {
+            "policy_observation_sent": icase["branch_observation_sent"],
+            "available_actions": icase["branch_available_actions"],
+            "pre_step_tracker_state_snapshot": icase.get("branch_tracker_snapshot"),
+            "env_seed": int(icase["env_seed"]),
+            "turn_1based": int(icase["branch_turn_1based"]),
+        }
         ver, live = replay_to_branch(
             client=client,
             task_id=icase["task_id"],
             scenario=icase["scenario"],
             prefix_raw_responses=icase["prefix_raw_responses"],
+            expected_native_turns=exp_prefix_turns,
+            expected_branch_turn_record=exp_branch_rec,
+            expected_harness_config_sha256=icase.get("harness_config_sha256"),
+            expected_env_seed=int(icase["env_seed"]),
             harness_preset="v2_default",
             env_seed=int(icase["env_seed"]),
             keep_session_open=True,
             replay_mode="raw_responses",
         )
-        if not ver.verified_exact or live is None:
+        replay_ok = (ver.verified_exact if exp_prefix_turns is not None else (not ver.diffs and not ver.error))
+        if not replay_ok or live is None:
             if live is not None:
                 live.close()
             runs.append({
@@ -72,7 +85,8 @@ def main() -> None:
                 "isolation_level": sub.get("isolation_level", "restricted_context_procedural"),
                 "teacher_actor": sub.get("teacher_actor", "teacher_sub_alpha"),
                 "replay_verified_exact": False,
-                "error": ver.error,
+                "replay_verification_status": ver.verification_status,
+                "error": ver.error or str(ver.diffs),
                 "teacher_turns": [],
                 "stop_status": "replay_failed",
             })

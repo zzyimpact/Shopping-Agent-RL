@@ -21,7 +21,12 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from data.task_governance import DEFAULT_GOVERNANCE_REGISTRY_PATH
-from training.sft_v2 import ALLOWED_INIT_MODES, SFTV2ConfigSpec, build_sft_v2_trainer
+from training.sft_v2 import (
+    ALLOWED_INIT_MODES,
+    SFTV2ConfigSpec,
+    assert_formal_training_authorized,
+    build_sft_v2_trainer,
+)
 from training.sft_v2_data import (
     ALLOWED_ASSISTANT_PREFIX_MODES,
     build_tokenized_view_and_stats,
@@ -50,6 +55,11 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--allow-converted-single", action="store_true")
     p.add_argument("--fail-on-over-length", action="store_true")
     p.add_argument("--dry-run", action="store_true", help="Verify governance, tokenization, stats, and config without training")
+    p.add_argument(
+        "--authorize-formal-training",
+        action="store_true",
+        help="Explicit authorization guard required for non-dry-run formal training (must also pair with an approved manifest)",
+    )
     return p.parse_args()
 
 
@@ -57,6 +67,14 @@ def main() -> None:
     args = parse_args()
     out_dir = Path(args.output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
+
+    # Fail-closed guard BEFORE loading weights if invoked without --dry-run and without formal authorization
+    manifest_peek = json.loads(Path(args.selection_manifest).read_text(encoding="utf-8"))
+    assert_formal_training_authorized(
+        dry_run=bool(args.dry_run),
+        authorize_formal_training=bool(args.authorize_formal_training),
+        manifest_approval_status=manifest_peek.get("approval_status") if isinstance(manifest_peek, dict) else None,
+    )
 
     spec = SFTV2ConfigSpec(
         output_dir=out_dir,
@@ -80,6 +98,7 @@ def main() -> None:
         registry_path=args.registry_path,
         allow_converted_single=args.allow_converted_single,
         allow_duplicate_lineage=args.allow_duplicate_lineage,
+        require_formal_approval=not bool(args.dry_run),
     )
 
     from transformers import AutoTokenizer

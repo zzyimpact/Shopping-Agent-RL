@@ -1,0 +1,33 @@
+{
+  "schema_version": "sft-v2-teacher-obs-v2",
+  "delivery_kind": "step",
+  "session_id": "delta_case_a2_012_47f04862",
+  "anon_case_id": "case_a2_012",
+  "status": "active",
+  "env_done": false,
+  "episode_ended": false,
+  "teacher_step_executed": 2,
+  "next_teacher_step": 3,
+  "max_teacher_steps": 6,
+  "remaining_teacher_steps": 4,
+  "current_env_turn_1based": 6,
+  "remaining_env_turn_budget": 25,
+  "executed_action": "click[features]",
+  "sent_to_env": true,
+  "action_valid": true,
+  "harness_intervention": "none",
+  "intervention_reason": null,
+  "observation": "Instruction: [SEP] 请帮我找一款价格不超100元的白酒，一共需要两瓶，每瓶有单独的盒子装，外面还要有一个搭配的礼袋。 [SEP] Back to Search [SEP] < Prev [SEP] \n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+  "observation_char_len": 163,
+  "observation_utf8_bytes": 281,
+  "observation_sha256": "2c806ca35116e3a6590536a9e8211a6566ec316716cf6e512dd1e90ff2cafbe5",
+  "available_actions": {
+    "has_search_bar": false,
+    "clickables": [
+      "back to search",
+      "< prev"
+    ]
+  },
+  "available_actions_sha256": "7da70331bee5d88a1537268984b6dea96493e74120a305a4c569dc26d592bd06",
+  "truncated": false
+}

@@ -1,12 +1,12 @@
-# Phase II 统一工程状态与跨会话接管总入口（Stage A2 Completed · Ready for Review, Stopped Before A3）
+# Phase II 统一工程状态与跨会话接管总入口（Stage A3.0 Completed · Stopped at A3.0 Review Gate）
 
-> **权威接管说明**：Phase II 唯一活跃主线为 **`main`**，本机默认工作目录为 **`/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL`**。**Stage A1 审阅定向修正 + Stage A2 核心工程建设 + 真实小规模订阅 Agent Teacher 试点（20 独立任务：18 α + 12 正式 δ 含 4 γ，10 重叠对照，33/33 独立子代理隔离零越界，SFT-V2 CPU 集成测试 6/6 通过，24 条试点母库干跑预检 0 治理违规）已正式完成落档**；Phase I 冻结合同与 Harness V2.2 全量 `Dev-SP-256 v1.1` 基线均保持原样冻结。**现已严格停止于 Stage A2 审阅线**，等待项目负责人与讨论助手审阅后决定是否启动 Stage A3（本轮零付费 API 调用、零远程 GPU / 正式训练）。
+> **权威接管说明**：Phase II 唯一活跃主线为 **`main`**，本机默认工作目录为 **`/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL`**。**Stage A3.0 Quality & Engineering Patch（WP-A3.0-1 至 WP-A3.0-5）已全部完成落档**：完成 Teacher CLI v2 文件验真完整观测修复及 3 例真实 δ 回归（0 截断、100% 实读、零侧信道）、45/45 前缀 22 字段精确重放与三视图严格白名单、11 条正式语义规范与全量 38 条轨迹独立盲审复审、SFT-V2 全量 Fail-Closed 准入门禁（`12/12` 专项单测通过 + 全仓 `handoff --verify` 0 回归）、修订试点母库/干跑对比以及 A3 生产前决策备忘录。Phase I 冻结合同、Harness V2.2 基线及全部 A1/A2 原生实验资产均保持只读未改。**现严格停止于 A3.0 Review Gate，未经负责人后续授权不得启动 A3.1、A3.2 或 A4a。**
 
 | 字段 | 当前状态 |
 |---|---|
-| **更新时间** | 2026-12-17 CST (+08:00) |
-| **当前阶段** | **Phase II — Stage A2 Completed (A1 Amendments + A2 Engineering & Real Teacher Pilot)** |
-| **状态** | **READY FOR STAGE A2 REVIEW（已停止，不自动进入 A3 正式数据生产或 A4 模型训练）** |
+| **更新时间** | 2026-12-18 CST (+08:00) |
+| **当前阶段** | **Phase II — Stage A3.0 Completed (Quality & Engineering Patch, WP-A3.0-1 ~ WP-A3.0-5)** |
+| **状态** | **STOPPED AT A3.0 REVIEW GATE（等待负责人与讨论助手审阅并裁决 7 项生产前决策，不自动进入 A3.1 / A3.2 / A4a）** |
 | **唯一活跃项目目录** | `/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL` |
 | **唯一活跃开发分支** | `main`（已与 `origin/main` 同步） |
 | **Harness V2.2 冻结版本** | `v2.2-v2_default`（代码冻结 commit：`c31475b`，评测执行代码基线：`438607e` / tag `phase2-harness-v2.2`，`harness_config_sha256`：`7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9`） |
@@ -14,6 +14,23 @@
 | **CPU ShopSim + Lucene 环境** | `/Users/zzy/Desktop/Coding/shop-rl/.venv-shopsim-cpu/bin/python`（配套 OpenJDK 17） |
 | **Apple GPU MLX 推理环境** | `/Users/zzy/Desktop/Coding/shop-rl/.venv-mlx-gpu/bin/python`（`mlx 0.32.5`, `mlx-lm 0.32.2`, Apple M5 Pro 24 GB） |
 | **图表与统计 CPU 环境** | `/Users/zzy/Desktop/Coding/shop-rl/.venv-retrospective-cpu/bin/python` |
+
+---
+
+## 零-C、Phase II Stage A3.0 工程质量补丁与试点复审完成摘要（2026-12-18）
+
+- **综合质量补丁报告**（回答 8 项停止线问题与 6 类边界分层）：[`docs/phase2/STAGE_A3_0_QUALITY_PATCH_REPORT.md`](../../docs/phase2/STAGE_A3_0_QUALITY_PATCH_REPORT.md)
+- **A3 正式生产前决策备忘录**（供给盘点、成本核查、A3.1 参考规模可行性与 7 项待裁决决策）：[`docs/phase2/A3_PRODUCTION_READINESS_AND_OPEN_DECISIONS.md`](../../docs/phase2/A3_PRODUCTION_READINESS_AND_OPEN_DECISIONS.md)
+- **Teacher 语义质量与行为规范**：[`docs/phase2/TEACHER_SEMANTIC_QUALITY_SPEC.md`](../../docs/phase2/TEACHER_SEMANTIC_QUALITY_SPEC.md)
+- **修订合同与规划**：[`docs/phase2/SFT_V2_ENGINEERING_CONTRACT.md`](../../docs/phase2/SFT_V2_ENGINEERING_CONTRACT.md)（Rev 1.1）· [`docs/phase2/STAGE_A_IMPROVED_SFT_PLAN.md`](../../docs/phase2/STAGE_A_IMPROVED_SFT_PLAN.md)（Rev 1.2）
+- **核心工程修复与实证数据**：
+  - **WP-A3.0-1**：定位 A2 `13/13` δ 会话存在 `run_command` stdout 截断；升级 `sft_v2_teacher_cli.py` 为受限目录原子观测文件 + 写后回读 SHA-256 + 紧凑 stdout + `--ack-obs-sha256` 强制确认 + 零隐藏 `task_id` 侧信道。3 例真实订阅 Agent 回归（`case_a2_003`/`005`/`012`）实现 `3/3` `r_succ=1.0`、完整转录 `0` 截断、`100%` 实读、`0` 越界，`case_a2_003` 由 5 步绕路收敛为 3 步零瑕疵。
+  - **WP-A3.0-2**：`sft_v2_replay.py` 严格区分 `verified_exact` vs `unverified_no_reference`/`incomplete_reference`/`mismatch`，修复本地干预 `action_valid` 偏差，重跑 45 前缀实现原始与修订分叉点双 `45/45` 覆盖 22 项字段（含 `tracker_state_snapshot`）；`sft_v2_teacher_views.py` 升级为严格结构化键名白名单。
+  - **WP-A3.0-3**：2 名独立盲审子代理（`0` 越界）按 11 条新规范复审全部 38 条轨迹，形成 9 项严格降级/收紧调整（含新检出的 `a1_self_hv_014` 编造热敷降级、`a1_self_hv_023/043` 与 `delta 012/017/010`、`alpha 012/017/018`），3 例 A3.0 回归全部独立盲审通过。
+  - **WP-A3.0-4**：`sft_v2_data.py`/`task_governance.py`/`sft_v2.py`/`train_sft_v2.py` 全量 fail-closed 加固（严格 bool Mask、强制 `turn_records`、转换证明、哈希绑定、正式训练授权护栏）；12/12 Phase II 专项单测通过；修订母库（48 条）双视图干跑对比完成（严格复审 A2 资产：`22` 样本 / `63` 轮 / `8,021` tok；纳入 3 例回归：`22` 样本 / `75` 轮 / `9,523` tok，输入/监督比 `12.99×`，`15` 条保留 `audit_caveats`，`0` 违规）。
+- **结构化产物与原生回归资产**：
+  - 目录索引：[`experiments/phase2/stage_a3_0/README.md`](../../experiments/phase2/stage_a3_0/README.md)
+  - 双交付压缩包：`/Users/zzy/Desktop/Coding/shop-rl/Phase2-StageA3.0-Quality-Patch-Review.zip` 与 `/Users/zzy/Desktop/Coding/shop-rl/Phase2-StageA3.0-Regression-Native-Traces.zip`
 
 ---
 

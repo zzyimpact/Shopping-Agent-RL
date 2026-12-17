@@ -1,0 +1,166 @@
+{
+  "schema_version": "stage-a3_0-dry-run-comparison-v1",
+  "generated_at": "2026-12-18 00:06:17 CST",
+  "master_pool_rev2_sha256": "8a9dfdb3f28d54a33309092bd5a029a24ef7187163fda09ea2673e3238295f42",
+  "master_pool_rev2_total_records": 48,
+  "master_pool_rev2_derived_1step_count": 10,
+  "comparison": [
+    {
+      "label": "A2_original_v1 (before A3.0 strict re-audit)",
+      "master_pool_records": 44,
+      "actual_training_samples": 24,
+      "unique_tasks": 23,
+      "unique_native_lineages": 24,
+      "duplicate_task_samples_count": 1,
+      "full_supervision_samples": null,
+      "partial_supervision_samples": null,
+      "samples_with_audit_caveats": null,
+      "total_supervised_turns": 76,
+      "total_supervised_tokens": 9037,
+      "total_input_tokens": 128177,
+      "input_to_supervised_token_ratio": 14.18,
+      "thought_token_pct": 89.06,
+      "action_token_pct": 10.1,
+      "eos_token_pct": 0.84,
+      "rejected_over_length_count": 0,
+      "governance_violations": 0,
+      "projected_view_sha256": null
+    },
+    {
+      "label": "A3.0_strict_reaudit_of_A2_only_v2",
+      "master_pool_records": 48,
+      "actual_training_samples": 22,
+      "unique_tasks": 22,
+      "unique_native_lineages": 22,
+      "duplicate_task_samples_count": 0,
+      "full_supervision_samples": 8,
+      "partial_supervision_samples": 14,
+      "samples_with_audit_caveats": 15,
+      "total_supervised_turns": 63,
+      "total_supervised_tokens": 8021,
+      "total_input_tokens": 117217,
+      "input_to_supervised_token_ratio": 14.61,
+      "thought_token_pct": 89.65,
+      "action_token_pct": 9.56,
+      "eos_token_pct": 0.79,
+      "rejected_over_length_count": 0,
+      "governance_violations": 0,
+      "projected_view_sha256": "1f4cd10be19129b40e34c96193da1c9a0006eb3614b0748324d4a77ac995d6e3"
+    },
+    {
+      "label": "A3.0_revised_pilot_with_3_CLI_v2_regressions_v2",
+      "master_pool_records": 48,
+      "actual_training_samples": 22,
+      "unique_tasks": 22,
+      "unique_native_lineages": 22,
+      "duplicate_task_samples_count": 0,
+      "full_supervision_samples": 11,
+      "partial_supervision_samples": 11,
+      "samples_with_audit_caveats": 15,
+      "total_supervised_turns": 75,
+      "total_supervised_tokens": 9523,
+      "total_input_tokens": 123751,
+      "input_to_supervised_token_ratio": 12.99,
+      "thought_token_pct": 89.82,
+      "action_token_pct": 9.39,
+      "eos_token_pct": 0.79,
+      "rejected_over_length_count": 0,
+      "governance_violations": 0,
+      "projected_view_sha256": "b0ed8822f0370d0837fde17952fc17d9e333ec805e15c6d4b5beef508625b58e"
+    }
+  ],
+  "status_changes_from_a2_rev1": [
+    {
+      "group": "a2_alpha",
+      "id": "case_a2_012",
+      "from": "partial_supervision_candidate",
+      "to": "needs_repair",
+      "reason": "动作click[500ml]合理，但Thought过度断言价格且未提示选后复核参考价，违反准则3，降级为needs_repair。"
+    },
+    {
+      "group": "a2_alpha",
+      "id": "case_a2_017",
+      "from": "partial_supervision_candidate",
+      "to": "needs_repair",
+      "reason": "查询改写动作有因果合理性，但Thought模糊材质边界违反准则4，降级为needs_repair。"
+    },
+    {
+      "group": "a2_alpha",
+      "id": "case_a2_018",
+      "from": "partial_supervision_candidate",
+      "to": "needs_repair",
+      "reason": "click[< prev]排除无黑色配色合理，但将画像价格偏好升级为用户当前硬预算违反准则1，降级为needs_repair。"
+    },
+    {
+      "group": "a2_delta",
+      "id": "case_a2_010",
+      "from": "partial_supervision_candidate",
+      "to": "partial_supervision_candidate",
+      "supervised_teacher_indices": [
+        2,
+        3,
+        4
+      ],
+      "reason": "收紧掩码至T0-T1，仅监督干净后缀T2-T4。"
+    },
+    {
+      "group": "a2_delta",
+      "id": "case_a2_012",
+      "from": "full_supervision_candidate",
+      "to": "partial_supervision_candidate",
+      "supervised_teacher_indices": [
+        0
+      ],
+      "reason": "从A2 full降级为partial（掩码T1、仅监督T0）；A3.0回归新轨已完整修复价格认知校准。"
+    },
+    {
+      "group": "a2_delta",
+      "id": "case_a2_017",
+      "from": "full_supervision_candidate",
+      "to": "partial_supervision_candidate",
+      "supervised_teacher_indices": [
+        0,
+        1,
+        3
+      ],
+      "reason": "从A2 full降级为partial，掩码T2/T4，保留T0/T1/T3局部监督。"
+    },
+    {
+      "group": "a1_self",
+      "id": "a1_self_hv_014",
+      "from": "partial_supervision_candidate (partial_recovery_candidate)",
+      "to": "needs_repair",
+      "supervised_turn_indices": [],
+      "reason": "推翻A1 Rev1局部正例结论，因T3-T5系统性编造'热敷'降级为needs_repair。"
+    },
+    {
+      "group": "a1_self",
+      "id": "a1_self_hv_023",
+      "from": "partial_supervision_candidate (partial_recovery_candidate)",
+      "to": "partial_supervision_candidate",
+      "supervised_turn_indices": [
+        6,
+        7,
+        8
+      ],
+      "reason": "收紧A1 Rev1掩码至T0-T5，仅监督干净后缀T6-T8。"
+    },
+    {
+      "group": "a1_self",
+      "id": "a1_self_hv_043",
+      "from": "full_supervision_candidate (full_supervision_with_minor_caveat)",
+      "to": "partial_supervision_candidate",
+      "supervised_turn_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8
+      ],
+      "reason": "从A1 Rev1的full降级为partial_supervision_candidate，掩码T5后其余8轮干净。"
+    }
+  ]
+}

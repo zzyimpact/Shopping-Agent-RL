@@ -1,0 +1,32 @@
+{
+  "schema_version": "sft-v2-teacher-obs-v2",
+  "delivery_kind": "step",
+  "session_id": "delta_case_a2_005_1e8c6957",
+  "anon_case_id": "case_a2_005",
+  "status": "active",
+  "env_done": false,
+  "episode_ended": false,
+  "teacher_step_executed": 1,
+  "next_teacher_step": 2,
+  "max_teacher_steps": 8,
+  "remaining_teacher_steps": 7,
+  "current_env_turn_1based": 4,
+  "remaining_env_turn_budget": 27,
+  "executed_action": "click[back to search]",
+  "sent_to_env": true,
+  "action_valid": true,
+  "harness_intervention": "none",
+  "intervention_reason": null,
+  "observation": "WebShop [SEP] 请帮我找一款网格样式的枕头，预算在80元左右。 [SEP] 请帮我找一款网格样式的枕头，预算在80元左右。 [SEP] Search\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+  "observation_char_len": 108,
+  "observation_utf8_bytes": 220,
+  "observation_sha256": "5cb4617f15077f7669bf98b11013d879113ffe6bbd3b420c517ae4594786b11a",
+  "available_actions": {
+    "has_search_bar": true,
+    "clickables": [
+      "search"
+    ]
+  },
+  "available_actions_sha256": "e6398a35d6641cb51fe81c4c8b3590ddc75704235854a3894b95eee3ef5abc77",
+  "truncated": false
+}

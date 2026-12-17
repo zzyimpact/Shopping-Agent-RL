@@ -1,8 +1,9 @@
-# Phase II Stage A：改进型监督微调（Improved SFT）正式研究规划（Rev 1.1）
+# Phase II Stage A：改进型监督微调（Improved SFT）正式研究规划（Rev 1.2）
 
 > **文档状态与修订说明**：
 > - **Rev 1.0**（Stage A0）：经项目负责人与讨论助手审阅修订后正式落档，确立 Phase II Stage A（A1–A5）总体路线与资源边界。
-> - **Rev 1.1**（Stage A2 收尾修订）：根据 Stage A1 审阅修订（[`STAGE_A1_REVIEW_AMENDMENTS.md`](STAGE_A1_REVIEW_AMENDMENTS.md)）与 Stage A2 核心工程建设及真实小规模订阅 Agent 试点实证（[`STAGE_A2_RESEARCH_REPORT.md`](STAGE_A2_RESEARCH_REPORT.md)），同步更新当前推进状态、Teacher 生产构型分工（**构型 δ 升为主力、γ 并入 δ、β 降级为离线审计**）、当前无需付费 API 的实证结论以及面向 A3/A4a 的衔接规则。不覆盖 Phase I 冻结合同与 Harness V2.2 冻结基线。
+> - **Rev 1.1**（Stage A2）：同步 Stage A1 审阅修订（[`STAGE_A1_REVIEW_AMENDMENTS.md`](STAGE_A1_REVIEW_AMENDMENTS.md)）与 Stage A2 工程建设及真实试点结论（[`STAGE_A2_RESEARCH_REPORT.md`](STAGE_A2_RESEARCH_REPORT.md)）。
+> - **Rev 1.2**（Stage A3.0 收尾修订）：记录 **Stage A3.0 Quality & Engineering Patch** 完成（[`STAGE_A3_0_QUALITY_PATCH_REPORT.md`](STAGE_A3_0_QUALITY_PATCH_REPORT.md)、[`TEACHER_SEMANTIC_QUALITY_SPEC.md`](TEACHER_SEMANTIC_QUALITY_SPEC.md)、[`A3_PRODUCTION_READINESS_AND_OPEN_DECISIONS.md`](A3_PRODUCTION_READINESS_AND_OPEN_DECISIONS.md)），现严格停驻于 **A3.0 Review Gate**，待负责人就生产前 7 项开放决策裁决后再启动 A3.1。不覆盖 Phase I 冻结合同与 Harness V2.2 冻结基线。
 >
 > **证据分层约定**：本文档严格区分四类信息——**[已确认决策]**、**[已有实验证据]**、**[机制假说]** 与 **[待验证问题]**，防止将未证实的推测当作既定结论。
 
@@ -14,7 +15,7 @@
 
 **[已确认决策]** Phase II 的总体技术路线保持如下：
 
-- **Stage A：Improved SFT**（必选，**当前已完成 Stage A1 及审阅修订、Stage A2 工程建设与真实 Teacher 试点，停驻于 A2 审阅线，尚未进入 A3/A4**）
+- **Stage A：Improved SFT**（必选，**当前已完成 Stage A1 及审阅修订、Stage A2 试点与 Stage A3.0 工程质量补丁及全量复审，严格停驻于 A3.0 Review Gate，尚未启动 A3.1/A3.2/A4a**）
 - **Stage B：Self-Distillation**（探索）
 - **Stage C：Preference Optimization**（探索）
 - **Stage D：Modern Multi-turn Agentic RL**（必选）
@@ -85,8 +86,9 @@
 | --- | --- | --- | --- |
 | **A0：研究规划与问题定义** *(已完成并修订落档)* | 确定技术路线、治理边界、工作包与资源授权。 | 本文档（`STAGE_A_IMPROVED_SFT_PLAN.md`）。 | 负责人审阅确认（已完成）。 |
 | **A1：实证诊断、历史迁移核验、工程合同与学生探针** *(已完成并完成 Rev 1.1 审阅修订)* | 以零远程训练、零付费 API 成本拿齐真实证据，支撑制定具体的 A2 试点方案。 | 完整执行 `WP-A1-1` 至 `WP-A1-4`；产出综合研究报告（Rev 1.1）、审阅修订记录、统计证据、4,335 条历史重放与完整 2,613 机械 Tier 1 分层补齐、240 条本地探针原生轨迹与 45 个学生错误前缀候选。 | 已通过审阅验收并完成全部定向修正（[`STAGE_A1_REVIEW_AMENDMENTS.md`](STAGE_A1_REVIEW_AMENDMENTS.md)）。 |
-| **A2：最小工程建设与多构型小规模数据试点** *(本轮已完成，待审阅)* | 补齐 `SFT-V2` 最小可用工程链路，用真实训练侧样本实测数据生产构型、隔离边界与审核标准。 | 45 前缀复核账本与 45/45 精确重放器；三视图因果隔离与受限 δ CLI；20 独立任务真实订阅 Agent 试点（18 α + 12 正式 δ 含 4 γ，10 重叠对照，33/33 子代理隔离零越界）；独立双阶段审核；SFT-V2 母库/Turn-Mask/三模板/治理门禁实现与 CPU 集成测试（6/6 通过）及 24 条试点干跑预检。 | **已完成并停驻于 A2 审阅线**（详见 [`STAGE_A2_RESEARCH_REPORT.md`](STAGE_A2_RESEARCH_REPORT.md) 与 [`SFT_V2_ENGINEERING_CONTRACT.md`](SFT_V2_ENGINEERING_CONTRACT.md)）；须先修复 δ CLI stdout 截断缺陷并经负责人批准后再进入 A3。 |
-| **A3：正式数据生产、分级质量审核与母库冻结** *(待审批启动)* | 构造高质量、可追溯、行为覆盖均衡的分层母库与候选视图。 | 以**订阅 Agent 构型 δ（含 γ 查询改写）为主力（~200–300 案例）+ 构型 α 定向补齐（~80–120 案例）**，配对历史 V2.2 兼容顺风正例与学生自采局部恢复片段；全部执行独立盲审+后验双阶段审核、治理零泄漏校验与同源去重；冻结分层母库与轻量前向兼容原始记录。 | `violation_count = 0`、δ CLI 零截断验证通过、盲审+后验分层准入达标、目标能力切片（A 列表选品 / B 错品回退 / C 购买前核验 / G 查询改写 / 顺风直接收束）覆盖均衡。 |
+| **A2：最小工程建设与多构型小规模数据试点** *(已完成并通过审阅)* | 补齐 `SFT-V2` 最小可用工程链路，用真实训练侧样本实测数据生产构型、隔离边界与审核标准。 | 45 前缀复核账本与精确重放器；三视图因果隔离与受限 δ CLI；20 独立任务真实订阅 Agent 试点（18 α + 12 正式 δ 含 4 γ）；独立双阶段审核；SFT-V2 最小实现与试点干跑预检。 | 已通过审阅验收；审阅暴露的 CLI 截断、重放边界、侧信道、语义瑕疵与 fail-closed 缺口已转入 A3.0 补丁关闭。 |
+| **A3.0：工程质量补丁与试点数据复审** *(本轮已完成，停驻于 A3.0 Review Gate)* | 在规模化生产前关闭全部工程缺陷与语义边界漏洞，输出生产前决策备忘录。 | CLI v2 文件验真完整观测交付（0 截断）与 3 例真实 δ 回归（`003/005/012`）；45/45 前缀 22 字段精确重放验真；严格白名单与零侧信道隔离；11 条正式语义规范与 38 条轨迹独立盲审复审；SFT-V2 全量 fail-closed 门禁与 12 项回归测试；A3 生产前决策备忘录。 | **已完成并严格停驻于 A3.0 Review Gate**（[`STAGE_A3_0_QUALITY_PATCH_REPORT.md`](STAGE_A3_0_QUALITY_PATCH_REPORT.md)），等待负责人就 [`A3_PRODUCTION_READINESS_AND_OPEN_DECISIONS.md`](A3_PRODUCTION_READINESS_AND_OPEN_DECISIONS.md) 的 7 项决策裁决后方可启动 A3.1。 |
+| **A3.1 / A3.2：正式数据生产、分级质量审核与母库冻结** *(待 A3.0 Review Gate 审批后启动)* | 构造高质量、可追溯、行为覆盖均衡的分层母库与候选视图。 | 经负责人裁决前缀供给（如补跑轻量 E1 `K=1` rollout）、首批参考规模（参考：30–50 δ + 15–25 α + 50–80 历史 Tier 1）与修订规则后分批推进；全量经 CLI v2 + 独立双审 + fail-closed 门禁冻结母库。 | `violation_count = 0`、盲审+后验分层准入达标、八类核心行为覆盖均衡、hash 绑定审批通过。 |
 | **A4：受控裁决（A4a）与主力训练评测（A4b）** | 实证裁决关键训练分歧，产出优于现有基线且保留 RL 探索空间的 $\theta_A$。 | **A4a**：轻量远程 GPU 补做固定训练栈（`TRL 1.12.0 + PEFT 0.19.1`）预检，并对关键训练分歧做受控对照（E0 重训 vs E1 续训 vs merged_base、模板模式 `empty_think_all_turns` vs `eval_policy_last_turn_only`、单步 α vs 多步 δ 混合配比与有效 Token 权重）；**A4b**：主力训练并在 `Dev-SP-256 v1.1` 与 `Hard-Slice-100 v1` 上进行四层配对评测与探索空间诊断（`Pass@K`）。 | 总体与核心短板显著改善，未出现机械过度回退或探索坍缩；否则进入 A5 定向迭代。 |
 | **A5：归因总结与 Stage B/C/D 交接** | 厘清各类数据对不同能力的边际贡献，划分剩余 Badcase 归属。 | 四象限行为转移分析；区分已解决 / `Pass@K > 0`（交 Stage D RL）/ `Pass@K = 0`（评估 Stage B/C 或补数）；仅在版本完全锁定后按计划调用 `Milestone-TEST-1343`。 | 产出 Stage A 总结与交接资产。 |
 
@@ -178,11 +180,11 @@
 
 ---
 
-## 六、当前阶段（Stage A2）交付物与停止线
+## 六、当前阶段（Stage A3.0）交付物与停止线
 
-Stage A1（含审阅定向修订）与 Stage A2 核心工程建设及真实小规模 Teacher 试点均已完成，**现正式停止于 Stage A2 审阅线**，等待项目负责人与讨论助手审阅，**不自行进入 Stage A3 正式数据生产或 A4 模型训练**。主要交付物包括：
-- A1 修订与规划更新：[`STAGE_A1_REVIEW_AMENDMENTS.md`](STAGE_A1_REVIEW_AMENDMENTS.md)、[`STAGE_A1_RESEARCH_REPORT.md`](STAGE_A1_RESEARCH_REPORT.md)（Rev 1.1）与本文档（Rev 1.1）；
-- A2 正式工程合同与综合研究报告：[`SFT_V2_ENGINEERING_CONTRACT.md`](SFT_V2_ENGINEERING_CONTRACT.md) 与 [`STAGE_A2_RESEARCH_REPORT.md`](STAGE_A2_RESEARCH_REPORT.md)（完整回答 12 项核心研究问题及 API 必要性判断）；
-- A2 工程实现与回归测试：`src/training/sft_v2_{replay,teacher_views,data}.py`、`src/training/sft_v2.py`、`src/data/task_governance.py`、`scripts/phase2/{sft_v2_teacher_cli,sft_v2_alpha_runner,train_sft_v2,stage_a2_*}.py`、`tests/phase2/test_sft_v2_engineering.py`；
-- A2 结构化资产与完整原生试点轨迹（含全部成功、局部、待修复及 1 例已归档的 CLI smoke 中止记录）：[`experiments/phase2/stage_a2/`](../../experiments/phase2/stage_a2/)；
-- 双包交付：`/Users/zzy/Desktop/Coding/shop-rl/Phase2-StageA2-Review.zip` 与 `/Users/zzy/Desktop/Coding/shop-rl/Phase2-StageA2-Native-Traces.zip`。
+Stage A3.0（Quality & Engineering Patch）五个工作包（WP-A3.0-1 至 WP-A3.0-5）已全部完成，**现严格停止于 A3.0 Review Gate**，等待项目负责人与讨论助手审阅并就 7 项生产前决策拍板，**不自行启动 A3.1、A3.2 或 A4a**。主要交付物包括：
+- 综合质量补丁报告、Teacher 语义质量规范与 A3 生产前决策备忘录：[`STAGE_A3_0_QUALITY_PATCH_REPORT.md`](STAGE_A3_0_QUALITY_PATCH_REPORT.md)、[`TEACHER_SEMANTIC_QUALITY_SPEC.md`](TEACHER_SEMANTIC_QUALITY_SPEC.md)、[`A3_PRODUCTION_READINESS_AND_OPEN_DECISIONS.md`](A3_PRODUCTION_READINESS_AND_OPEN_DECISIONS.md)；
+- 修订合同与规划：[`SFT_V2_ENGINEERING_CONTRACT.md`](SFT_V2_ENGINEERING_CONTRACT.md)（Rev 1.1）与本文档（Rev 1.2）；
+- 加固代码与 12 项回归测试：`sft_v2_teacher_cli.py`（v2）、`sft_v2_replay.py`、`sft_v2_teacher_views.py`、`sft_v2_data.py`、`sft_v2.py`、`task_governance.py`、`train_sft_v2.py`、`tests/phase2/test_stage_a3_0_quality_patch.py`；
+- Stage A3.0 结构化证据、3 例 CLI v2 原生回归轨迹与修订母库/干跑对比：[`experiments/phase2/stage_a3_0/`](../../experiments/phase2/stage_a3_0/)；
+- 双包交付：`/Users/zzy/Desktop/Coding/shop-rl/Phase2-StageA3.0-Quality-Patch-Review.zip` 与 `/Users/zzy/Desktop/Coding/shop-rl/Phase2-StageA3.0-Regression-Native-Traces.zip`。

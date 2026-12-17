@@ -1,0 +1,225 @@
+{
+  "schema_version": "wp4-nontrivial-audit-rev1",
+  "audit_date": "2026-12-17",
+  "supersedes": "experiments/phase2/stage_a1/wp4_student_probe/wp4_nontrivial_success_audit_14.json",
+  "revision_note": "Independent turn-by-turn verification against native turns.jsonl after Stage A1 review. Confirmed severe Turn-2 product ID/title/price misalignment in a1_self_hv_011 and a1_self_hv_014; additionally identified unsupported color-code hallucination at Turn 3 of a1_self_hv_023 (mis-indexed as a1_self_hv_022 in rev0) and corrected two candidate_id index mismatches (022->023, 041->038). Explicitly separates full-trajectory supervision candidates from Turn-Masked partial-recovery supervision candidates.",
+  "original_rev0_claims": {
+    "claimed_clean_full_supervision": 5,
+    "claimed_clean_unique_tasks": 4,
+    "note_unique_tasks": "Original 5 clean candidates (011, 014, 019, 023[mis-indexed 022], 043) actually covered only 4 unique tasks because 019 (E0) and 043 (E1) share task_id 931199221793."
+  },
+  "revised_summary": {
+    "total_nontrivial_successes": 14,
+    "unique_tasks_total": 13,
+    "strict_zero_caveat_full_supervision": 0,
+    "full_supervision_with_minor_caveat": 2,
+    "full_supervision_unique_tasks": 1,
+    "full_supervision_rate_pct": 14.29,
+    "full_supervision_yield_per_gpu_hour": 0.85,
+    "full_supervision_unique_tasks_per_gpu_hour": 0.43,
+    "partial_recovery_supervision_candidates": 3,
+    "partial_recovery_unique_tasks": 3,
+    "noisy_or_m4_rescued_or_flawed": 9,
+    "noisy_rate_pct": 64.29,
+    "by_model": {
+      "E0": {
+        "total": 11,
+        "full_with_minor_caveat": 1,
+        "partial_recovery": 3,
+        "noisy": 7
+      },
+      "E1": {
+        "total": 3,
+        "full_with_minor_caveat": 1,
+        "partial_recovery": 0,
+        "noisy": 2
+      }
+    }
+  },
+  "cases": [
+    {
+      "candidate_id": "a1_self_hv_003",
+      "model": "E0",
+      "task_id": "933013001096",
+      "sample_k": 1,
+      "steps": 9,
+      "rev0_verdict": "noisy_needs_cleanup",
+      "rev1_verdict": "noisy_or_flawed_exclude_full",
+      "supervision_eligibility": "diagnostic_only",
+      "recommended_turn_loss_mask": null,
+      "reason": "Noticed ¥139 > ¥75 at T3 yet still clicked color+size before < prev at T5; also misjudged ¥78 as within ¥75 budget at T8-T9."
+    },
+    {
+      "candidate_id": "a1_self_hv_004",
+      "model": "E0",
+      "task_id": "937559833186",
+      "sample_k": 1,
+      "steps": 13,
+      "rev0_verdict": "noisy_wasted_loop",
+      "rev1_verdict": "noisy_wasted_loop",
+      "supervision_eligibility": "diagnostic_only",
+      "recommended_turn_loss_mask": null,
+      "reason": "Repeated identical search query at T1->T2->T3->T4 before recovering."
+    },
+    {
+      "candidate_id": "a1_self_hv_007",
+      "model": "E0",
+      "task_id": "772859059113",
+      "sample_k": 1,
+      "steps": 8,
+      "rev0_verdict": "noisy_m4_rescued",
+      "rev1_verdict": "noisy_m4_rescued",
+      "supervision_eligibility": "diagnostic_only",
+      "recommended_turn_loss_mask": null,
+      "reason": "Clicked buy now directly on features subpage (M4 local intervention loc=1)."
+    },
+    {
+      "candidate_id": "a1_self_hv_008",
+      "model": "E0",
+      "task_id": "902421342032",
+      "sample_k": 1,
+      "steps": 10,
+      "rev0_verdict": "noisy_wasted_loop",
+      "rev1_verdict": "noisy_wasted_loop",
+      "supervision_eligibility": "diagnostic_only",
+      "recommended_turn_loss_mask": null,
+      "reason": "Repeated identical search at T1->T2->T3 before clicking wrong item and rewriting."
+    },
+    {
+      "candidate_id": "a1_self_hv_009",
+      "model": "E0",
+      "task_id": "920488894783",
+      "sample_k": 1,
+      "steps": 8,
+      "rev0_verdict": "noisy_wasted_loop",
+      "rev1_verdict": "noisy_wasted_loop",
+      "supervision_eligibility": "diagnostic_only",
+      "recommended_turn_loss_mask": null,
+      "reason": "Repeated identical rewritten search at T3->T4->T5."
+    },
+    {
+      "candidate_id": "a1_self_hv_010",
+      "model": "E0",
+      "task_id": "871813989306",
+      "sample_k": 1,
+      "steps": 6,
+      "rev0_verdict": "noisy_m4_rescued",
+      "rev1_verdict": "noisy_m4_rescued",
+      "supervision_eligibility": "diagnostic_only",
+      "recommended_turn_loss_mask": null,
+      "reason": "Triggered M4 local intervention (loc=1) during subpage visit."
+    },
+    {
+      "candidate_id": "a1_self_hv_011",
+      "model": "E0",
+      "task_id": "855133025843",
+      "sample_k": 1,
+      "steps": 6,
+      "rev0_verdict": "clean_supervision_candidate",
+      "rev1_verdict": "partial_recovery_candidate",
+      "supervision_eligibility": "partial_supervision_only",
+      "recommended_turn_loss_mask": [false, false, true, true, true, true],
+      "verified_defect_turns": [2],
+      "reason": "REV1 DOWNGRADE FROM FULL TO PARTIAL: At T2, student clicked 676915953875 (ZSPRING kids toothbrush head, ¥51.0-157.0) while Thought misidentified it as 837497903058 (Konka, ¥15.0-40.0) and unsupportedly claimed color match on search page. However, T3-T6 recovery is clean: correctly identified kids head & missing yellow option -> < prev -> 855133025843 -> 黄色刷头4支 -> buy now. Keep T1-T2 masked as authentic student error prefix; supervise T3-T6 only."
+    },
+    {
+      "candidate_id": "a1_self_hv_014",
+      "model": "E0",
+      "task_id": "788148420805",
+      "sample_k": 2,
+      "steps": 6,
+      "rev0_verdict": "clean_supervision_candidate",
+      "rev1_verdict": "partial_recovery_candidate",
+      "supervision_eligibility": "partial_supervision_only",
+      "recommended_turn_loss_mask": [false, false, true, true, true, true],
+      "verified_defect_turns": [2],
+      "reason": "REV1 DOWNGRADE FROM FULL TO PARTIAL: At T2, student clicked 921543519931 (科爱元素小悬壶砭石揉腹仪, ¥599.0-799.0) while Thought misidentified it as SKG H5二代豪华款 (¥899.0-1099.0, actually 747613760359). At T3, student accurately recognized 科爱元素 abdominal massager mismatch -> < prev -> T4-T6 cleanly selected 788148420805 -> h3时尚款 -> buy now. Keep T1-T2 masked; supervise T3-T6 only."
+    },
+    {
+      "candidate_id": "a1_self_hv_019",
+      "model": "E0",
+      "task_id": "931199221793",
+      "sample_k": 4,
+      "steps": 7,
+      "rev0_verdict": "clean_after_m1_canonicalize",
+      "rev1_verdict": "full_supervision_with_minor_caveat_after_m1",
+      "supervision_eligibility": "full_with_minor_caveat_or_partial",
+      "recommended_turn_loss_mask": [true, true, true, true, true, true, true],
+      "minor_caveats": [
+        "T5-T7 require M1 quote-stripping canonicalization (3 normalized actions).",
+        "T5 Thought slightly imprecise ('商品描述中未明确提到深蓝色和黑色拼接款……若存在' despite option '深蓝色 | 黑色' visible on page).",
+        "T7 Thought minor phrasing slip ('符合预算（1598元以内）' instead of '1600元以内，现价1598元').",
+        "Shares task_id 931199221793 with a1_self_hv_043."
+      ],
+      "reason": "T1-T4 persona-guided query rewrite (+小香风) is clean; T5-T7 reach target & buy correctly after M1 canonicalization with minor phrasing caveats noted above."
+    },
+    {
+      "candidate_id": "a1_self_hv_021",
+      "model": "E0",
+      "task_id": "856809847841",
+      "sample_k": 4,
+      "steps": 6,
+      "rev0_verdict": "noisy_hallucination_and_m4",
+      "rev1_verdict": "noisy_hallucination_and_m4",
+      "supervision_eligibility": "diagnostic_only",
+      "recommended_turn_loss_mask": null,
+      "reason": "Hallucinated '当前页面已选中纯银盔甲版' at T3 before clicking description, then tried clicking option on subpage (M4 loc=1)."
+    },
+    {
+      "candidate_id": "a1_self_hv_023",
+      "rev0_misindexed_id": "a1_self_hv_022",
+      "model": "E0",
+      "task_id": "929896341196",
+      "sample_k": 4,
+      "steps": 9,
+      "rev0_verdict": "clean_supervision_candidate",
+      "rev1_verdict": "partial_recovery_candidate",
+      "supervision_eligibility": "partial_supervision_only",
+      "recommended_turn_loss_mask": [false, false, false, false, true, true, true, true, true],
+      "verified_defect_turns": [3],
+      "reason": "REV1 ID FIX (022->023) & DOWNGRADE FROM FULL TO PARTIAL: At T3 on Nike AR6632 page, color options are opaque SKU codes (ar6632-600 etc.), yet Thought unsupportedly asserted '其中灰色对应的颜色代码是ar6632-600'. T5-T9 price-jump recovery is clean: after seeing ¥2309 > ¥1100 at T5, clicked < prev -> 929896341196 (Li-Ning ¥1099) -> 沥青灰 | 浅石灰 -> 41 -> buy now. Keep T1-T4 masked; supervise T5-T9 only."
+    },
+    {
+      "candidate_id": "a1_self_hv_032",
+      "model": "E1",
+      "task_id": "694419041938",
+      "sample_k": 1,
+      "steps": 8,
+      "rev0_verdict": "noisy_m4_rescued",
+      "rev1_verdict": "noisy_m4_rescued",
+      "supervision_eligibility": "diagnostic_only",
+      "recommended_turn_loss_mask": null,
+      "reason": "Alternating identical search loop T1-T5 rescued by M4 alternating-search guard (loc=1)."
+    },
+    {
+      "candidate_id": "a1_self_hv_038",
+      "rev0_misindexed_id": "a1_self_hv_041",
+      "rev0_misindexed_k": 3,
+      "model": "E1",
+      "task_id": "944402973423",
+      "sample_k": 2,
+      "steps": 9,
+      "rev0_verdict": "noisy_detour_and_m4",
+      "rev1_verdict": "noisy_detour_and_m4",
+      "supervision_eligibility": "diagnostic_only",
+      "recommended_turn_loss_mask": null,
+      "reason": "REV1 ID FIX (041/k=3 -> 038/k=2). Left correct target item, fired invalid search on item page (M4 loc=1), then returned to same item."
+    },
+    {
+      "candidate_id": "a1_self_hv_043",
+      "model": "E1",
+      "task_id": "931199221793",
+      "sample_k": 4,
+      "steps": 9,
+      "rev0_verdict": "clean_supervision_candidate",
+      "rev1_verdict": "full_supervision_with_minor_caveat",
+      "supervision_eligibility": "full_with_minor_caveat",
+      "recommended_turn_loss_mask": [true, true, true, true, true, true, true, true, true],
+      "minor_caveats": [
+        "T6 search-list Thought slightly over-stated '符合深蓝色和黑色拼接款' before opening item page (title only showed 小香风羊皮浅口单鞋女 ¥1598; more rigorous phrasing is '值得进入详情核验拼接颜色').",
+        "Shares task_id 931199221793 with a1_self_hv_019."
+      ],
+      "reason": "Clean 9-step progressive persona-guided query refinement (+时尚, +羊皮) -> target -> 深蓝色 | 黑色 -> 34 -> buy now with 0 interventions; minor T6 phrasing caveat recorded."
+    }
+  ]
+}

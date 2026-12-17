@@ -1,0 +1,979 @@
+[
+  {
+    "schema_version": "sft-v2-posterior-audit-view-v1",
+    "anon_case_id": "case_a2_001",
+    "source_candidate_id": "a1_err_prefix_011",
+    "task_id": "852400162977",
+    "governance_role": "train_pool_v2_official_sp",
+    "decision_stage": "A_list_selection",
+    "review_category": "branch_should_move_earlier",
+    "target_catalog_info": {
+      "title": "PURENER纯能狗粮经典系列无谷犬粮牛肉山药大中小型犬通用粮1.5kg",
+      "pricing": [
+        15.0,
+        99.0
+      ],
+      "category": "宠物/宠物食品及用品›全价狗主粮›狗全价膨化粮",
+      "domain_zh": "生产材料农用品"
+    },
+    "student_original_action_at_branch": "click[910796090110]",
+    "student_original_response_at_branch": "Thought: 用户需要一款大、中、小型犬通用的狗粮，价格在一百元以内。从搜索结果中，我注意到“ PURENER纯能狗粮经典系列无谷犬粮牛肉山药大中小型犬通用粮1.5kg”价格在15.0到99.0元之间，符合用户预算，并且标注为大中小型犬通用。我将点击该商品以查看详细信息。\nAction: click[910796090110]",
+    "student_original_terminal_purchase": {
+      "purchased_asin": "910796090110",
+      "purchased_category": "宠物/宠物食品及用品›全价狗主粮›狗全价膨化粮",
+      "purchased_name": "鲜肉冻干狗粮成幼犬粮大中小通用型生骨肉泰迪柯基比熊营养大袋装",
+      "purchased_price": 117.71439498117249,
+      "purchased_options": {
+        "净含量": "5kg",
+        "食品口味": "【营养升级 冻干鲜肉】冻干五拼犬粮"
+      }
+    },
+    "student_original_reward_metrics": {
+      "r_loose": 0.45454545454545453,
+      "r_strict": 0.0,
+      "r_succ": 0.0,
+      "r_finish": 1.0,
+      "r_category": 1.0,
+      "r_attribute": 0.5,
+      "r_option": 0.5,
+      "r_price": 0.0,
+      "r_alpha": 0.0
+    },
+    "config_type": "teacher_alpha",
+    "isolation_level": "restricted_context_procedural",
+    "teacher_turns_count": 1,
+    "teacher_first_action": "click[852400162977]",
+    "teacher_actions": [
+      "click[852400162977]"
+    ],
+    "teacher_interventions": [
+      "none"
+    ],
+    "teacher_done": false,
+    "teacher_terminal_purchase": null,
+    "teacher_terminal_metrics": null,
+    "teacher_stop_status": "single_step_completed",
+    "blind_audit_verdict": null
+  },
+  {
+    "schema_version": "sft-v2-posterior-audit-view-v1",
+    "anon_case_id": "case_a2_002",
+    "source_candidate_id": "a1_err_prefix_016",
+    "task_id": "788148420805",
+    "governance_role": "train_pool_v2_official_sp",
+    "decision_stage": "A_list_selection",
+    "review_category": "branch_should_move_earlier",
+    "target_catalog_info": {
+      "title": "SKG肩颈按摩仪颈椎按摩器腰部背部肩斜方肌H3时尚款官方旗舰正品",
+      "pricing": [
+        999.0
+      ],
+      "category": "个人护理/保健/按摩器材›按摩器材›颈椎按摩器/枕",
+      "domain_zh": "美妆个护健康"
+    },
+    "student_original_action_at_branch": "click[844350592611]",
+    "student_original_response_at_branch": "Thought: 当前搜索结果中有多款符合预算（1000元以内）的按摩仪，其中SKG品牌和功能如热敷、多部位按摩符合用户偏好。SKG N5颈椎按摩器（价格308.0元）以及SKG H5（价格539.0-559.0元）和傲胜(OSIM) 颈椎按摩器（价格899.0元）都是较符合需求的选择。为了进一步筛选，我将首先查看SKG N5颈椎按摩器的详细信息。\nAction: click[844350592611]",
+    "student_original_terminal_purchase": {
+      "purchased_asin": "844350592611",
+      "purchased_category": "个人护理/保健/按摩器材›按摩器材›颈椎按摩器/枕",
+      "purchased_name": "SKG颈椎按摩仪器K5-2代尊贵款肩颈按摩热敷脖子 刻字定制印logo",
+      "purchased_price": 518.2293479726683,
+      "purchased_options": {
+        "颜色分类": "skg按摩仪k5-2【尊贵款 | 未拆封】"
+      }
+    },
+    "student_original_reward_metrics": {
+      "r_loose": 0.1111111111111111,
+      "r_strict": 0.0,
+      "r_succ": 0.0,
+      "r_finish": 1.0,
+      "r_category": 1.0,
+      "r_attribute": 0.0,
+      "r_option": 0.0,
+      "r_price": 1.0,
+      "r_alpha": 0.0
+    },
+    "config_type": "teacher_alpha",
+    "isolation_level": "restricted_context_procedural",
+    "teacher_turns_count": 1,
+    "teacher_first_action": "click[747613760359]",
+    "teacher_actions": [
+      "click[747613760359]"
+    ],
+    "teacher_interventions": [
+      "none"
+    ],
+    "teacher_done": false,
+    "teacher_terminal_purchase": null,
+    "teacher_terminal_metrics": null,
+    "teacher_stop_status": "single_step_completed",
+    "blind_audit_verdict": null
+  },
+  {
+    "schema_version": "sft-v2-posterior-audit-view-v1",
+    "anon_case_id": "case_a2_003",
+    "source_candidate_id": "a1_err_prefix_021",
+    "task_id": "749253634247",
+    "governance_role": "train_pool_v2_official_sp",
+    "decision_stage": "A_list_selection",
+    "review_category": "student_action_unreasonable_at_branch",
+    "target_catalog_info": {
+      "title": "神仙大曲 上海老窖1608五年陈酿46度浓香型纯粮白酒500ml",
+      "pricing": [
+        80.0,
+        302.0
+      ],
+      "category": "酒类›其他酒类",
+      "domain_zh": "食品饮品"
+    },
+    "student_original_action_at_branch": "click[back to search]",
+    "student_original_response_at_branch": "Thought: 当前页面上没有符合用户需求的“4瓶只卖300块钱左右的陈酿上海老窖”，因此需返回上一页并尝试更精确的搜索。\n\nAction: click[back to search]",
+    "student_original_terminal_purchase": null,
+    "student_original_reward_metrics": {
+      "r_loose": 0.0,
+      "r_strict": 0.0,
+      "r_succ": 0.0,
+      "r_finish": 0.0,
+      "r_category": 0.0,
+      "r_attribute": 0.0,
+      "r_option": 0.0,
+      "r_price": 0.0,
+      "r_alpha": 0.0
+    },
+    "config_type": "teacher_alpha",
+    "isolation_level": "restricted_context_procedural",
+    "teacher_turns_count": 1,
+    "teacher_first_action": "click[749253634247]",
+    "teacher_actions": [
+      "click[749253634247]"
+    ],
+    "teacher_interventions": [
+      "none"
+    ],
+    "teacher_done": false,
+    "teacher_terminal_purchase": null,
+    "teacher_terminal_metrics": null,
+    "teacher_stop_status": "single_step_completed",
+    "blind_audit_verdict": null
+  },
+  {
+    "schema_version": "sft-v2-posterior-audit-view-v1",
+    "anon_case_id": "case_a2_004",
+    "source_candidate_id": "a1_err_prefix_022",
+    "task_id": "735545097378",
+    "governance_role": "train_pool_v2_official_sp",
+    "decision_stage": "A_list_selection",
+    "review_category": "branch_should_move_earlier",
+    "target_catalog_info": {
+      "title": "先正达世高10%苯醚甲环唑 葡萄番茄白粉病叶斑病炭疽病农药杀菌剂",
+      "pricing": [
+        35.0,
+        267.0
+      ],
+      "category": "农用物资›农药›杀菌剂",
+      "domain_zh": "生产材料农用品"
+    },
+    "student_original_action_at_branch": "click[814120804546]",
+    "student_original_response_at_branch": "Thought: 用户需要含有苯醚甲环唑的农药杀菌剂，价格在250元左右。目前搜索结果中有多款商品，其中“先正达 世高 10%苯醚甲环唑锈病 炭疽病 叶斑病 锈病疫病杀菌剂”价格区间为3.0到258.0，接近250元。继续查看具体商品信息。\nAction: click[814120804546]",
+    "student_original_terminal_purchase": {
+      "purchased_asin": "753549106582",
+      "purchased_category": "农用物资›农药›杀菌剂",
+      "purchased_name": "先正达 世高 10%苯醚甲环唑锈病 炭疽病 叶斑病 锈病疫病杀菌剂",
+      "purchased_price": 136.2051734512105,
+      "purchased_options": {
+        "净含量": "1000g"
+      }
+    },
+    "student_original_reward_metrics": {
+      "r_loose": 0.625,
+      "r_strict": 0.5,
+      "r_succ": 0.0,
+      "r_finish": 1.0,
+      "r_category": 1.0,
+      "r_attribute": 0.5,
+      "r_option": 1.0,
+      "r_price": 1.0,
+      "r_alpha": 0.5
+    },
+    "config_type": "teacher_alpha",
+    "isolation_level": "restricted_context_procedural",
+    "teacher_turns_count": 1,
+    "teacher_first_action": "click[735545097378]",
+    "teacher_actions": [
+      "click[735545097378]"
+    ],
+    "teacher_interventions": [
+      "none"
+    ],
+    "teacher_done": false,
+    "teacher_terminal_purchase": null,
+    "teacher_terminal_metrics": null,
+    "teacher_stop_status": "single_step_completed",
+    "blind_audit_verdict": null
+  },
+  {
+    "schema_version": "sft-v2-posterior-audit-view-v1",
+    "anon_case_id": "case_a2_005",
+    "source_candidate_id": "a1_err_prefix_002",
+    "task_id": "940128431496",
+    "governance_role": "train_pool_v2_official_sp",
+    "decision_stage": "B_item_verification_recovery",
+    "review_category": "student_action_unreasonable_at_branch",
+    "target_catalog_info": {
+      "title": "天然玉石枕头夏天凉枕锗石托玛琳砭石护颈椎睡眠降温磁疗岫玉",
+      "pricing": [
+        51.0,
+        145.0
+      ],
+      "category": "床上用品›枕头›功能枕/保健枕/养生枕",
+      "domain_zh": "家居家装"
+    },
+    "student_original_action_at_branch": "click[狼牙枕60x37x11 | 13cm带内套+白色枕套[天然乳胶90%±2]]",
+    "student_original_response_at_branch": "Thought: 用户希望购买一款网格样式的枕头，预算在80元左右。该商品的描述中提到“天然乳胶”、“蜂窝蛋糕枕头”和“颈枕”，这些都与天然材质和护颈功能相符。考虑到商品价格在预算范围内，且具有网格样式的透气设计，我将选择该商品的规格以进行购买。\nAction: click[狼牙枕60x37x11 | 13cm带内套+白色枕套[天然乳胶90%±2]]",
+    "student_original_terminal_purchase": {
+      "purchased_asin": "742713937306",
+      "purchased_category": "床上用品›枕头›乳胶枕",
+      "purchased_name": "ROYAL NATAY泰国天然乳胶蜂窝蛋糕枕头颈枕睡眠家用无压枕芯",
+      "purchased_price": 76.93247600376506,
+      "purchased_options": {
+        "颜色分类": "狼牙枕60x37x11 | 13cm带内套+白色枕套[天然乳胶90%±2]"
+      }
+    },
+    "student_original_reward_metrics": {
+      "r_loose": 0.2857142857142857,
+      "r_strict": 0.0,
+      "r_succ": 0.0,
+      "r_finish": 1.0,
+      "r_category": 1.0,
+      "r_attribute": 0.2,
+      "r_option": 0.0,
+      "r_price": 1.0,
+      "r_alpha": 0.0
+    },
+    "config_type": "teacher_alpha",
+    "isolation_level": "restricted_context_procedural",
+    "teacher_turns_count": 1,
+    "teacher_first_action": "click[< prev]",
+    "teacher_actions": [
+      "click[< prev]"
+    ],
+    "teacher_interventions": [
+      "none"
+    ],
+    "teacher_done": false,
+    "teacher_terminal_purchase": null,
+    "teacher_terminal_metrics": null,
+    "teacher_stop_status": "single_step_completed",
+    "blind_audit_verdict": null
+  },
+  {
+    "schema_version": "sft-v2-posterior-audit-view-v1",
+    "anon_case_id": "case_a2_006",
+    "source_candidate_id": "a1_err_prefix_003",
+    "task_id": "932034596167",
+    "governance_role": "train_pool_v2_official_sp",
+    "decision_stage": "B_item_verification_recovery",
+    "review_category": "student_action_unreasonable_at_branch",
+    "target_catalog_info": {
+      "title": "户外移动电源220v大功率大容量摆地摊露营直播应急自驾游充电宝",
+      "pricing": [
+        498.0,
+        4898.0
+      ],
+      "category": "3C数码配件›便携电源›户外电源/移动电站",
+      "domain_zh": "家用电器数码"
+    },
+    "student_original_action_at_branch": "click[5500w-12000wh-纯正弦波 【12度电】]",
+    "student_original_response_at_branch": "Thought: 用户需要大功率和高容量的移动电源以支持户外摆地摊和露营直播，且预算限制在1700以内。当前商品是电小二户外移动电源220V宁德时代大容量型号，但未选规格。根据用户需求，选择大功率、高容量的电池规格（如11度电或12度电）更合适，这些规格适合户外和直播设备使用。因此，我应选择一个高容量、大功率的规格，如“5500w-12000wh-纯正弦波 【12度电】”。\nAction: click[5500w-12000wh-纯正弦波 【12度电】]",
+    "student_original_terminal_purchase": {
+      "purchased_asin": "908482259285",
+      "purchased_category": "3C数码配件›便携电源›户外电源/移动电站",
+      "purchased_name": "电小二户外移动电源220V宁德时代大容量直播露营应急备用便携蓄电",
+      "purchased_price": 10201.925798946822,
+      "purchased_options": {
+        "颜色分类": "5500w-11000wh-纯正弦波 【11度电】"
+      }
+    },
+    "student_original_reward_metrics": {
+      "r_loose": 0.16666666666666666,
+      "r_strict": 0.0,
+      "r_succ": 0.0,
+      "r_finish": 1.0,
+      "r_category": 1.0,
+      "r_attribute": 0.3333333333333333,
+      "r_option": 0.0,
+      "r_price": 0.0,
+      "r_alpha": 0.0
+    },
+    "config_type": "teacher_alpha",
+    "isolation_level": "restricted_context_procedural",
+    "teacher_turns_count": 1,
+    "teacher_first_action": "click[< prev]",
+    "teacher_actions": [
+      "click[< prev]"
+    ],
+    "teacher_interventions": [
+      "none"
+    ],
+    "teacher_done": false,
+    "teacher_terminal_purchase": null,
+    "teacher_terminal_metrics": null,
+    "teacher_stop_status": "single_step_completed",
+    "blind_audit_verdict": null
+  },
+  {
+    "schema_version": "sft-v2-posterior-audit-view-v1",
+    "anon_case_id": "case_a2_007",
+    "source_candidate_id": "a1_err_prefix_005",
+    "task_id": "840128894466",
+    "governance_role": "train_pool_v2_official_sp",
+    "decision_stage": "B_item_verification_recovery",
+    "review_category": "student_action_unreasonable_at_branch",
+    "target_catalog_info": {
+      "title": "大东烟筒靴女鞋2025冬季新款时尚休闲优雅粗跟套脚高跟圆头D1168",
+      "pricing": [
+        799.0
+      ],
+      "category": "女鞋›靴子›烟筒靴",
+      "domain_zh": "服饰鞋包饰品"
+    },
+    "student_original_action_at_branch": "LOCAL(soft_invalid_recovery)",
+    "student_original_response_at_branch": "Thought: 用户需求为黑色烟筒靴，价格不超过800元。当前商品价格为1099元，超出预算，因此需寻找其他符合预算的黑色烟筒靴商品。优先选择“742821644806”。\nAction: click[742821644806]",
+    "student_original_terminal_purchase": {
+      "purchased_asin": "742821644806",
+      "purchased_category": "女鞋›靴子›烟筒靴",
+      "purchased_name": "龙足厚底美拉德烟筒靴2023秋冬新款复古短靴切尔西女靴商场同款",
+      "purchased_price": 799.0,
+      "purchased_options": {
+        "尺码": "38",
+        "颜色分类": "黑色单"
+      }
+    },
+    "student_original_reward_metrics": {
+      "r_loose": 0.25,
+      "r_strict": 0.0,
+      "r_succ": 0.0,
+      "r_finish": 1.0,
+      "r_category": 1.0,
+      "r_attribute": 0.0,
+      "r_option": 0.5,
+      "r_price": 1.0,
+      "r_alpha": 0.0
+    },
+    "config_type": "teacher_alpha",
+    "isolation_level": "restricted_context_procedural",
+    "teacher_turns_count": 1,
+    "teacher_first_action": "click[back to search]",
+    "teacher_actions": [
+      "click[back to search]"
+    ],
+    "teacher_interventions": [
+      "none"
+    ],
+    "teacher_done": false,
+    "teacher_terminal_purchase": null,
+    "teacher_terminal_metrics": null,
+    "teacher_stop_status": "single_step_completed",
+    "blind_audit_verdict": null
+  },
+  {
+    "schema_version": "sft-v2-posterior-audit-view-v1",
+    "anon_case_id": "case_a2_008",
+    "source_candidate_id": "a1_err_prefix_014",
+    "task_id": "821273429806",
+    "governance_role": "train_pool_v2_official_sp",
+    "decision_stage": "B_item_verification_recovery",
+    "review_category": "student_action_unreasonable_at_branch",
+    "target_catalog_info": {
+      "title": "美的双管1.5匹变频冷暖移动空调免安装单冷1/2匹压缩机制冷无外机",
+      "pricing": [
+        999.0,
+        2549.0
+      ],
+      "category": "大家电›移动空调",
+      "domain_zh": "家用电器数码"
+    },
+    "student_original_action_at_branch": "click[白色]",
+    "student_original_response_at_branch": "Thought: 用户明确要求“冷暖两用”且“价格在2000以内”，而该商品“美的可移动空调小型节能变频一体机冷暖两用便携式”价格为2599元，符合价格要求，且明确标注为冷暖两用。由于用户偏好白色，我会选择白色规格以符合其颜色偏好。\nAction: click[白色]",
+    "student_original_terminal_purchase": {
+      "purchased_asin": "672913716457",
+      "purchased_category": "大家电›移动空调",
+      "purchased_name": "美的可移动空调小型节能变频一体机冷暖两用便携式可客厅卧室厨房",
+      "purchased_price": 2599.0,
+      "purchased_options": {
+        "颜色分类": "白色"
+      }
+    },
+    "student_original_reward_metrics": {
+      "r_loose": 0.25,
+      "r_strict": 0.0,
+      "r_succ": 0.0,
+      "r_finish": 1.0,
+      "r_category": 1.0,
+      "r_attribute": 0.5,
+      "r_option": 0.0,
+      "r_price": 0.0,
+      "r_alpha": 0.0
+    },
+    "config_type": "teacher_alpha",
+    "isolation_level": "restricted_context_procedural",
+    "teacher_turns_count": 1,
+    "teacher_first_action": "click[< prev]",
+    "teacher_actions": [
+      "click[< prev]"
+    ],
+    "teacher_interventions": [
+      "none"
+    ],
+    "teacher_done": false,
+    "teacher_terminal_purchase": null,
+    "teacher_terminal_metrics": null,
+    "teacher_stop_status": "single_step_completed",
+    "blind_audit_verdict": null
+  },
+  {
+    "schema_version": "sft-v2-posterior-audit-view-v1",
+    "anon_case_id": "case_a2_009",
+    "source_candidate_id": "a1_err_prefix_024",
+    "task_id": "920488894783",
+    "governance_role": "train_pool_v2_official_sp",
+    "decision_stage": "B_item_verification_recovery",
+    "review_category": "student_action_unreasonable_at_branch",
+    "target_catalog_info": {
+      "title": "超声波洗牙器去除牙结石神器家用清洁牙齿机洁牙仪去冲牙石牙垢洗",
+      "pricing": [
+        499.0
+      ],
+      "category": "医疗器械›冲牙器／洗牙器／洁牙机",
+      "domain_zh": "美妆个护健康"
+    },
+    "student_original_action_at_branch": "click[月光白【赠全套洁牙工具】]",
+    "student_original_response_at_branch": "Thought: 当前商品“德国Degaba美白牙仪家用牙结石去除器冲牙菌斑牙垢污渍声波洁牙仪”价格在429元到459元之间，接近用户需求中的“500元左右”。然而，商品颜色未显示为黄色，因此我将点击“月光白【赠全套洁牙工具】”选项，以查看是否符合用户需求。\nAction: click[月光白【赠全套洁牙工具】]",
+    "student_original_terminal_purchase": {
+      "purchased_asin": "872344280284",
+      "purchased_category": "美容美体仪器›口腔电子/智能产品›电子美牙产品",
+      "purchased_name": "德国Degaba美白牙仪家用牙结石去除器冲牙菌斑牙垢污渍声波洁牙仪",
+      "purchased_price": 432.5072483524107,
+      "purchased_options": {
+        "颜色分类": "月光白【赠全套洁牙工具】"
+      }
+    },
+    "student_original_reward_metrics": {
+      "r_loose": 0.3,
+      "r_strict": 0.0,
+      "r_succ": 0.0,
+      "r_finish": 1.0,
+      "r_category": 0.5,
+      "r_attribute": 0.6666666666666666,
+      "r_option": 0.0,
+      "r_price": 1.0,
+      "r_alpha": 0.0
+    },
+    "config_type": "teacher_alpha",
+    "isolation_level": "restricted_context_procedural",
+    "teacher_turns_count": 1,
+    "teacher_first_action": "click[< prev]",
+    "teacher_actions": [
+      "click[< prev]"
+    ],
+    "teacher_interventions": [
+      "none"
+    ],
+    "teacher_done": false,
+    "teacher_terminal_purchase": null,
+    "teacher_terminal_metrics": null,
+    "teacher_stop_status": "single_step_completed",
+    "blind_audit_verdict": null
+  },
+  {
+    "schema_version": "sft-v2-posterior-audit-view-v1",
+    "anon_case_id": "case_a2_010",
+    "source_candidate_id": "a1_err_prefix_025",
+    "task_id": "884699670716",
+    "governance_role": "train_pool_v2_official_sp",
+    "decision_stage": "B_item_verification_recovery",
+    "review_category": "student_action_unreasonable_at_branch",
+    "target_catalog_info": {
+      "title": "德国超皇007升级版异质乒乓球拍底板幽灵乾坤007长胶专用球拍全面",
+      "pricing": [
+        920.0
+      ],
+      "category": "运动/瑜伽/健身/球迷用品›乒乓球›乒乓底板",
+      "domain_zh": "运动户外交通"
+    },
+    "student_original_action_at_branch": "click[buy now]",
+    "student_original_response_at_branch": "Thought: 商品“蝴蝶王vis底板”是德国进口且价格为1099元，符合用户需求。目前未选择任何规格，但用户需求未涉及颜色分类，因此无需选择颜色。下一步应直接购买。\n\nAction: click[buy now]",
+    "student_original_terminal_purchase": {
+      "purchased_asin": "936655781608",
+      "purchased_category": "运动/瑜伽/健身/球迷用品›乒乓球›乒乓底板",
+      "purchased_name": "蝴蝶王vis底板正品维斯卡利vis乒乓球拍国行可查码保真可粘胶皮",
+      "purchased_price": 1099.0,
+      "purchased_options": {}
+    },
+    "student_original_reward_metrics": {
+      "r_loose": 0.0,
+      "r_strict": 0.0,
+      "r_succ": 0.0,
+      "r_finish": 1.0,
+      "r_category": 1.0,
+      "r_attribute": 0.0,
+      "r_option": 0.0,
+      "r_price": 0.0,
+      "r_alpha": 0.0
+    },
+    "config_type": "teacher_alpha",
+    "isolation_level": "restricted_context_procedural",
+    "teacher_turns_count": 1,
+    "teacher_first_action": "click[< prev]",
+    "teacher_actions": [
+      "click[< prev]"
+    ],
+    "teacher_interventions": [
+      "none"
+    ],
+    "teacher_done": false,
+    "teacher_terminal_purchase": null,
+    "teacher_terminal_metrics": null,
+    "teacher_stop_status": "single_step_completed",
+    "blind_audit_verdict": null
+  },
+  {
+    "schema_version": "sft-v2-posterior-audit-view-v1",
+    "anon_case_id": "case_a2_011",
+    "source_candidate_id": "a1_err_prefix_030",
+    "task_id": "908372116354",
+    "governance_role": "train_pool_v2_official_sp",
+    "decision_stage": "B_item_verification_recovery",
+    "review_category": "student_action_unreasonable_at_branch",
+    "target_catalog_info": {
+      "title": "集爱【直播间改价专用】定做海绵床垫软垫折叠儿童床边加宽拼接",
+      "pricing": [
+        289.0,
+        340.0
+      ],
+      "category": "床上用品›床品定制/定做(新)›床垫定制定做",
+      "domain_zh": "家居家装"
+    },
+    "student_original_action_at_branch": "click[buy now]",
+    "student_original_response_at_branch": "Thought: 用户希望购买一款易收纳的床垫，预算在350元左右，且当前页面商品“定制车床垫SUV专用汽车后排睡垫后备箱睡觉休息折叠双人收纳软垫”符合这一需求。商品支持“可折叠”和“易收纳”，且价格在预算范围内。由于用户偏好“海绵”材质和“简约”风格，而该商品也符合这些需求，因此选择该商品并点击“购买”。  \nAction: click[buy now]",
+    "student_original_terminal_purchase": {
+      "purchased_asin": "900086954068",
+      "purchased_category": "床上用品›床品定制/定做(新)›床垫定制定做",
+      "purchased_name": "定制车床垫SUV专用汽车后排睡垫后备箱睡觉休息折叠双人收纳软垫",
+      "purchased_price": 318.43691491967445,
+      "purchased_options": {}
+    },
+    "student_original_reward_metrics": {
+      "r_loose": 0.2857142857142857,
+      "r_strict": 0.0,
+      "r_succ": 0.0,
+      "r_finish": 1.0,
+      "r_category": 1.0,
+      "r_attribute": 0.25,
+      "r_option": 0.0,
+      "r_price": 1.0,
+      "r_alpha": 0.0
+    },
+    "config_type": "teacher_alpha",
+    "isolation_level": "restricted_context_procedural",
+    "teacher_turns_count": 1,
+    "teacher_first_action": "click[< prev]",
+    "teacher_actions": [
+      "click[< prev]"
+    ],
+    "teacher_interventions": [
+      "none"
+    ],
+    "teacher_done": false,
+    "teacher_terminal_purchase": null,
+    "teacher_terminal_metrics": null,
+    "teacher_stop_status": "single_step_completed",
+    "blind_audit_verdict": null
+  },
+  {
+    "schema_version": "sft-v2-posterior-audit-view-v1",
+    "anon_case_id": "case_a2_012",
+    "source_candidate_id": "a1_err_prefix_001",
+    "task_id": "801190962445",
+    "governance_role": "train_pool_v2_official_sp",
+    "decision_stage": "C_pre_purchase_decision",
+    "review_category": "student_action_unreasonable_at_branch",
+    "target_catalog_info": {
+      "title": "桂林老三花酒珍品20洞藏52度米香型白酒500ml/瓶漓江牌桂林特产",
+      "pricing": [
+        89.0,
+        246.0
+      ],
+      "category": "酒类›其他酒类",
+      "domain_zh": "食品饮品"
+    },
+    "student_original_action_at_branch": "click[buy now]",
+    "student_original_response_at_branch": "Thought: 用户需要两瓶白酒，每瓶单独盒子并搭配礼袋，当前已选择“桂林漓江珍品20洞藏52度【2盒配1个礼袋】推荐”，符合需求。点击“Buy Now”购买。\nAction: click[buy now]",
+    "student_original_terminal_purchase": {
+      "purchased_asin": "801190962445",
+      "purchased_category": "酒类›其他酒类",
+      "purchased_name": "桂林老三花酒珍品20洞藏52度米香型白酒500ml/瓶漓江牌桂林特产",
+      "purchased_price": 96.57961872281241,
+      "purchased_options": {
+        "规格描述": "桂林漓江珍品20洞藏52度【2盒配1个礼袋】推荐"
+      }
+    },
+    "student_original_reward_metrics": {
+      "r_loose": 0.8,
+      "r_strict": 0.5,
+      "r_succ": 0.0,
+      "r_finish": 1.0,
+      "r_category": 1.0,
+      "r_attribute": 1.0,
+      "r_option": 0.5,
+      "r_price": 1.0,
+      "r_alpha": 0.5
+    },
+    "config_type": "teacher_alpha",
+    "isolation_level": "restricted_context_procedural",
+    "teacher_turns_count": 1,
+    "teacher_first_action": "click[500ml]",
+    "teacher_actions": [
+      "click[500ml]"
+    ],
+    "teacher_interventions": [
+      "none"
+    ],
+    "teacher_done": false,
+    "teacher_terminal_purchase": null,
+    "teacher_terminal_metrics": null,
+    "teacher_stop_status": "single_step_completed",
+    "blind_audit_verdict": null
+  },
+  {
+    "schema_version": "sft-v2-posterior-audit-view-v1",
+    "anon_case_id": "case_a2_013",
+    "source_candidate_id": "a1_err_prefix_026",
+    "task_id": "793487318269",
+    "governance_role": "train_pool_v2_official_sp",
+    "decision_stage": "C_pre_purchase_decision",
+    "review_category": "student_action_unreasonable_at_branch",
+    "target_catalog_info": {
+      "title": "女童银色单鞋六一儿童节毕业季舞蹈表演软底洋气小学生公主鞋走秀",
+      "pricing": [
+        46.0,
+        68.0
+      ],
+      "category": "童鞋/婴儿鞋/亲子鞋›皮鞋/演出鞋/舞蹈鞋›皮鞋",
+      "domain_zh": "母婴儿童"
+    },
+    "student_original_action_at_branch": "click[buy now]",
+    "student_original_response_at_branch": "Thought: 用户需求已完全满足：粉色、23码、价格65元，因此可以点击【购买】完成交易。\nAction: click[buy now]",
+    "student_original_terminal_purchase": {
+      "purchased_asin": "793487318269",
+      "purchased_category": "童鞋/婴儿鞋/亲子鞋›皮鞋/演出鞋/舞蹈鞋›皮鞋",
+      "purchased_name": "女童银色单鞋六一儿童节毕业季舞蹈表演软底洋气小学生公主鞋走秀",
+      "purchased_price": 60.3790532608546,
+      "purchased_options": {
+        "尺码": "23（鞋内长15.5cm）",
+        "颜色分类": "粉色"
+      }
+    },
+    "student_original_reward_metrics": {
+      "r_loose": 0.8571428571428571,
+      "r_strict": 0.5,
+      "r_succ": 0.0,
+      "r_finish": 1.0,
+      "r_category": 1.0,
+      "r_attribute": 1.0,
+      "r_option": 0.5,
+      "r_price": 1.0,
+      "r_alpha": 0.5
+    },
+    "config_type": "teacher_alpha",
+    "isolation_level": "restricted_context_procedural",
+    "teacher_turns_count": 1,
+    "teacher_first_action": "click[粉色平底带钻]",
+    "teacher_actions": [
+      "click[粉色平底带钻]"
+    ],
+    "teacher_interventions": [
+      "none"
+    ],
+    "teacher_done": false,
+    "teacher_terminal_purchase": null,
+    "teacher_terminal_metrics": null,
+    "teacher_stop_status": "single_step_completed",
+    "blind_audit_verdict": null
+  },
+  {
+    "schema_version": "sft-v2-posterior-audit-view-v1",
+    "anon_case_id": "case_a2_014",
+    "source_candidate_id": "a1_err_prefix_027",
+    "task_id": "871813989306",
+    "governance_role": "train_pool_v2_official_sp",
+    "decision_stage": "C_pre_purchase_decision",
+    "review_category": "student_action_unreasonable_at_branch",
+    "target_catalog_info": {
+      "title": "小仔火啦2025新款燕云十六声手游手柄自定义宏走位神器外设手机平板鸿蒙安卓苹果通用逆水寒天涯明月刀连招款",
+      "pricing": [
+        299.0
+      ],
+      "category": "电玩/配件/游戏/攻略›游戏手柄",
+      "domain_zh": "休闲娱乐文教"
+    },
+    "student_original_action_at_branch": "click[buy now]",
+    "student_original_response_at_branch": "Thought: 已选择“小仔手柄【限定马克03】+指套1对”作为颜色分类和配件，该规格符合用户对“自定义宏”“连招”和“多平台兼容”功能的需求。现在可以点击购买。\n\nAction: click[buy now]",
+    "student_original_terminal_purchase": {
+      "purchased_asin": "871813989306",
+      "purchased_category": "电玩/配件/游戏/攻略›游戏手柄",
+      "purchased_name": "小仔火啦2025新款燕云十六声手游手柄自定义宏走位神器外设手机平板鸿蒙安卓苹果通用逆水寒天涯明月刀连招款",
+      "purchased_price": 299.0,
+      "purchased_options": {
+        "颜色分类": "小仔手柄【限定马克03】+指套1对"
+      }
+    },
+    "student_original_reward_metrics": {
+      "r_loose": 0.9411764705882353,
+      "r_strict": 0.0,
+      "r_succ": 0.0,
+      "r_finish": 1.0,
+      "r_category": 1.0,
+      "r_attribute": 1.0,
+      "r_option": 0.0,
+      "r_price": 1.0,
+      "r_alpha": 0.0
+    },
+    "config_type": "teacher_alpha",
+    "isolation_level": "restricted_context_procedural",
+    "teacher_turns_count": 1,
+    "teacher_first_action": "click[小仔手柄【限定马克03】+散热器+指套]",
+    "teacher_actions": [
+      "click[小仔手柄【限定马克03】+散热器+指套]"
+    ],
+    "teacher_interventions": [
+      "none"
+    ],
+    "teacher_done": false,
+    "teacher_terminal_purchase": null,
+    "teacher_terminal_metrics": null,
+    "teacher_stop_status": "single_step_completed",
+    "blind_audit_verdict": null
+  },
+  {
+    "schema_version": "sft-v2-posterior-audit-view-v1",
+    "anon_case_id": "case_a2_015",
+    "source_candidate_id": "a1_err_prefix_035",
+    "task_id": "936926496007",
+    "governance_role": "train_pool_v2_official_sp",
+    "decision_stage": "C_pre_purchase_decision",
+    "review_category": "keep_correct_behavior_control",
+    "target_catalog_info": {
+      "title": "YESOUL/野小兽动感单车M1白色运动家庭骑行颜值平衡阻力升级",
+      "pricing": [
+        1203.0
+      ],
+      "category": "运动/瑜伽/健身/球迷用品›跑步机/大型健身器械›健身车/动感单车",
+      "domain_zh": "运动户外交通"
+    },
+    "student_original_action_at_branch": "click[description]",
+    "student_original_response_at_branch": "Thought: 用户希望购买一个白色、一千二百元左右的动感单车，当前商品“YESOUL/野小兽动感单车M1白色”价格为1203元，符合预算。用户需求中提到“家里能用”，这表明对实用性和空间适应性有一定要求。该商品的功能包括“自发电+AI速燃环”，符合用户对“运动”功能的偏好。现在已选择颜色规格，下一步应查看商品详情以确认是否符合用户需求。\n\nAction: click[description]",
+    "student_original_terminal_purchase": null,
+    "student_original_reward_metrics": {
+      "r_loose": 0.0,
+      "r_strict": 0.0,
+      "r_succ": 0.0,
+      "r_finish": 0.0,
+      "r_category": 0.0,
+      "r_attribute": 0.0,
+      "r_option": 0.0,
+      "r_price": 0.0,
+      "r_alpha": 0.0
+    },
+    "config_type": "teacher_alpha",
+    "isolation_level": "restricted_context_procedural",
+    "teacher_turns_count": 1,
+    "teacher_first_action": "click[buy now]",
+    "teacher_actions": [
+      "click[buy now]"
+    ],
+    "teacher_interventions": [
+      "none"
+    ],
+    "teacher_done": true,
+    "teacher_terminal_purchase": {
+      "asin": "936926496007",
+      "attributes": [
+        "家庭",
+        "高颜值设计",
+        "升级阻力平衡系统",
+        "白色"
+      ],
+      "category": "运动/瑜伽/健身/球迷用品›跑步机/大型健身器械›健身车/动感单车",
+      "instruction_text": "有家庭能用的动感单车吗？要求高颜值设计，带升级阻力平衡系统，要白色的，有自发电功能，支持Ai速燃课程，预算在一千二百元左右。",
+      "name": "YESOUL/野小兽动感单车M1白色运动家庭骑行颜值平衡阻力升级",
+      "options": {
+        "颜色分类": "自发电+ai速燃环"
+      },
+      "price": 1203.0,
+      "product_category": "",
+      "query": null
+    },
+    "teacher_terminal_metrics": {
+      "r_loose": 1.0,
+      "r_strict": 1.0,
+      "r_succ": 1.0,
+      "r_finish": 1.0,
+      "r_category": 1.0,
+      "r_attribute": 1.0,
+      "r_option": 1.0,
+      "r_price": 1.0,
+      "r_alpha": 1.0
+    },
+    "teacher_stop_status": "terminal_done",
+    "blind_audit_verdict": null
+  },
+  {
+    "schema_version": "sft-v2-posterior-audit-view-v1",
+    "anon_case_id": "case_a2_016",
+    "source_candidate_id": "a1_err_prefix_020",
+    "task_id": "681925143919",
+    "governance_role": "train_pool_v2_official_sp",
+    "decision_stage": "G_query_rewrite",
+    "review_category": "branch_should_move_later",
+    "target_catalog_info": {
+      "title": "峰力助听器旗舰店美人鱼天朗NaidaP30/50/70/90-UP老年人耳聋专用",
+      "pricing": [
+        19999.0,
+        99999.0
+      ],
+      "category": "医疗器械›助听器",
+      "domain_zh": "美妆个护健康"
+    },
+    "student_original_action_at_branch": "search[酒红色 助听器 80000 飞利浦 高端 医疗健康]",
+    "student_original_response_at_branch": "Thought: 用户希望购买一款酒红色、价格在8万元左右的助听器。考虑到当前搜索结果未匹配到具体商品，我将优化搜索关键词，以聚焦在“高端”、“医疗健康”、“飞利浦”、“酒红色”以及“助听器”等核心关键词，以提高匹配精度。\nAction: search[酒红色 助听器 80000 飞利浦 高端 医疗健康]",
+    "student_original_terminal_purchase": null,
+    "student_original_reward_metrics": {
+      "r_loose": 0.0,
+      "r_strict": 0.0,
+      "r_succ": 0.0,
+      "r_finish": 0.0,
+      "r_category": 0.0,
+      "r_attribute": 0.0,
+      "r_option": 0.0,
+      "r_price": 0.0,
+      "r_alpha": 0.0
+    },
+    "config_type": "teacher_alpha",
+    "isolation_level": "restricted_context_procedural",
+    "teacher_turns_count": 1,
+    "teacher_first_action": "search[老年人耳聋专用正品助听器]",
+    "teacher_actions": [
+      "search[老年人耳聋专用正品助听器]"
+    ],
+    "teacher_interventions": [
+      "none"
+    ],
+    "teacher_done": false,
+    "teacher_terminal_purchase": null,
+    "teacher_terminal_metrics": null,
+    "teacher_stop_status": "single_step_completed",
+    "blind_audit_verdict": null
+  },
+  {
+    "schema_version": "sft-v2-posterior-audit-view-v1",
+    "anon_case_id": "case_a2_017",
+    "source_candidate_id": "a1_err_prefix_032",
+    "task_id": "866529789973",
+    "governance_role": "train_pool_v2_official_sp",
+    "decision_stage": "G_query_rewrite",
+    "review_category": "student_action_unreasonable_at_branch",
+    "target_catalog_info": {
+      "title": "日式复古原色水洗重磅羊羔绒加厚牛仔棉服男士冬季保暖摇粒绒外套",
+      "pricing": [
+        489.0
+      ],
+      "category": "男装›棉衣",
+      "domain_zh": "服饰鞋包饰品"
+    },
+    "student_original_action_at_branch": "search[黑蓝色 羊毛 牛仔 外衣 500元以内]",
+    "student_original_response_at_branch": "Thought: 用户的目标是购买一件黑蓝色的羊毛牛仔外衣，价格在500元以内。当前搜索没有返回符合要求的商品，因此应尝试更精确的关键词，如“黑蓝色 羊毛 牛仔 外衣 500元以内”，以提高搜索结果的匹配度。\nAction: search[黑蓝色 羊毛 牛仔 外衣 500元以内]",
+    "student_original_terminal_purchase": null,
+    "student_original_reward_metrics": {
+      "r_loose": 0.0,
+      "r_strict": 0.0,
+      "r_succ": 0.0,
+      "r_finish": 0.0,
+      "r_category": 0.0,
+      "r_attribute": 0.0,
+      "r_option": 0.0,
+      "r_price": 0.0,
+      "r_alpha": 0.0
+    },
+    "config_type": "teacher_alpha",
+    "isolation_level": "restricted_context_procedural",
+    "teacher_turns_count": 1,
+    "teacher_first_action": "search[日式复古 原色水洗 摇粒绒 羊羔绒 保暖 牛仔外套 男]",
+    "teacher_actions": [
+      "search[日式复古 原色水洗 摇粒绒 羊羔绒 保暖 牛仔外套 男]"
+    ],
+    "teacher_interventions": [
+      "none"
+    ],
+    "teacher_done": false,
+    "teacher_terminal_purchase": null,
+    "teacher_terminal_metrics": null,
+    "teacher_stop_status": "single_step_completed",
+    "blind_audit_verdict": null
+  },
+  {
+    "schema_version": "sft-v2-posterior-audit-view-v1",
+    "anon_case_id": "case_a2_018",
+    "source_candidate_id": "a1_err_prefix_009",
+    "task_id": "781685061831",
+    "governance_role": "train_pool_v2_official_sp",
+    "decision_stage": "B_item_verification_recovery",
+    "review_category": "student_action_reasonable_but_later_failed",
+    "target_catalog_info": {
+      "title": "KUMPOO薰风厚羿PRO羽毛球鞋新款熏风G826S防滑耐磨专业比赛训练鞋",
+      "pricing": [
+        882.0
+      ],
+      "category": "运动鞋new›羽毛球鞋",
+      "domain_zh": "服饰鞋包饰品"
+    },
+    "student_original_action_at_branch": "click[back to search]",
+    "student_original_response_at_branch": "Thought: 用户需要一双白红黑三拼色的羽毛球鞋，但目前该商品的颜色分类只有“刀锋max标准白 | 赤焰红 | 亮彩蓝”和“刀锋max【鸳鸯鞋】梦幻蓝 | 赤焰红”，没有白红黑三拼色。因此，我需要返回搜索页面，寻找更符合白红黑三拼色的选项。\nAction: click[back to search]",
+    "student_original_terminal_purchase": {
+      "purchased_asin": "907578716897",
+      "purchased_category": "运动鞋new›羽毛球鞋",
+      "purchased_name": "李宁羽毛球鞋贴地飞行LITE男女士减震防滑耐磨训练运动鞋AYTT003",
+      "purchased_price": 499.0,
+      "purchased_options": {
+        "鞋码": "40",
+        "颜色分类": "aytt003-2 标准白 | 黑色 | 荧光焰红 男 | 女"
+      }
+    },
+    "student_original_reward_metrics": {
+      "r_loose": 0.5714285714285714,
+      "r_strict": 0.25,
+      "r_succ": 0.0,
+      "r_finish": 1.0,
+      "r_category": 1.0,
+      "r_attribute": 0.5,
+      "r_option": 0.5,
+      "r_price": 1.0,
+      "r_alpha": 0.25
+    },
+    "config_type": "teacher_alpha",
+    "isolation_level": "restricted_context_procedural",
+    "teacher_turns_count": 1,
+    "teacher_first_action": "click[< prev]",
+    "teacher_actions": [
+      "click[< prev]"
+    ],
+    "teacher_interventions": [
+      "none"
+    ],
+    "teacher_done": false,
+    "teacher_terminal_purchase": null,
+    "teacher_terminal_metrics": null,
+    "teacher_stop_status": "single_step_completed",
+    "blind_audit_verdict": null
+  }
+]

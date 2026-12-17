@@ -1,0 +1,57 @@
+{
+  "schema_version": "sft-v2-decision-views-index-v1",
+  "generated_at": "2026-12-17",
+  "note": "Sanitized index for Decision Teachers. Contains zero ground truth or task_id.",
+  "alpha_case_ids": [
+    "case_a2_001",
+    "case_a2_002",
+    "case_a2_003",
+    "case_a2_004",
+    "case_a2_005",
+    "case_a2_006",
+    "case_a2_007",
+    "case_a2_008",
+    "case_a2_009",
+    "case_a2_010",
+    "case_a2_011",
+    "case_a2_012",
+    "case_a2_013",
+    "case_a2_014",
+    "case_a2_015",
+    "case_a2_016",
+    "case_a2_017",
+    "case_a2_018"
+  ],
+  "delta_case_ids": [
+    "case_a2_001",
+    "case_a2_003",
+    "case_a2_005",
+    "case_a2_008",
+    "case_a2_009",
+    "case_a2_010",
+    "case_a2_012",
+    "case_a2_014",
+    "case_a2_016",
+    "case_a2_017",
+    "case_a2_019",
+    "case_a2_020"
+  ],
+  "gamma_case_ids": [
+    "case_a2_016",
+    "case_a2_017",
+    "case_a2_019",
+    "case_a2_020"
+  ],
+  "overlap_case_ids": [
+    "case_a2_001",
+    "case_a2_003",
+    "case_a2_005",
+    "case_a2_008",
+    "case_a2_009",
+    "case_a2_010",
+    "case_a2_012",
+    "case_a2_014",
+    "case_a2_016",
+    "case_a2_017"
+  ]
+}

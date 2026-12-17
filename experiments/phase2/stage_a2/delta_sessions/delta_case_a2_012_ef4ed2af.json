@@ -1,0 +1,275 @@
+{
+  "schema_version": "sft-v2-delta-session-v1",
+  "session_id": "delta_case_a2_012_ef4ed2af",
+  "anon_case_id": "case_a2_012",
+  "source_candidate_id": "a1_err_prefix_001",
+  "task_id": "801190962445",
+  "scenario": "single_persona",
+  "config_type": "teacher_delta",
+  "isolation_level": "restricted_context_procedural",
+  "teacher_actor": "teacher_sub_delta",
+  "harness_version": "v2.2-v2_default",
+  "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+  "env_seed": 1,
+  "branch_turn_1based": 4,
+  "max_teacher_steps": 8,
+  "created_at": "2026-12-17 16:14:56 CST",
+  "updated_at": "2026-12-17 16:15:40 CST",
+  "status": "completed_env",
+  "stop_status": "terminal_done",
+  "stop_note": null,
+  "env_done": true,
+  "prefix_replay_s": 0.056,
+  "env_step_total_s": 0.643,
+  "prefix_raw_responses": [
+    "Thought: 用户需要价格不超100元的白酒，两瓶并配有单独盒子和礼袋。根据用户偏好，应搜索“桂林特产”、“52度”、“500ml”等关键词，以提高精准度。同时考虑“礼盒装”和“礼袋”作为附加条件。\nAction: search[桂林特产 52度 500ml 白酒 礼盒装 礼袋]",
+    "Thought: 用户需要价格不超过100元的白酒，且需要每瓶单独盒子和礼袋。目前看到的“桂林老三花酒珍品20洞藏52度米香型白酒500ml/瓶漓江牌桂林特产”价格在89.0到246.0元之间，符合“桂林特产”和“52度”的偏好，可点击查看详情。\nAction: click[801190962445]",
+    "Thought: 用户需要每瓶有单独盒子并搭配礼袋，该商品提供了“桂林漓江珍品20洞藏52度【2盒配1个礼袋】推荐”规格，符合需求，点击选择。\nAction: click[桂林漓江珍品20洞藏52度【2盒配1个礼袋】推荐]"
+  ],
+  "prefix_messages": [
+    {
+      "role": "system",
+      "content": "你正在进行一次网上购物模拟，目标是从商品库中选购最符合需求的商品。\n我会提供他们的目标商品以及个人文档。请注意，商品库中存在大量同类商品，你必须通过合理操作，综合分析用户需求和当前页面信息，最终购买到最符合用户要求的商品。\n购物流程采用多轮对话形式，每一轮我会提供当前页面的观察结果，以及你可执行的操作列表。你需要根据当前状态和可选操作，选择并执行最合适的一步。\n\n操作分为两类：\n1. 搜索操作\n    格式：search[关键词]\n    你可以根据当前需求，自主决定搜索关键词。\n    只有在搜索功能可用时，才能使用该操作。\n2. 点击操作\n    格式：click[值]\n    你只能点击当前可用操作列表中的按钮或选项，值必须严格对应操作列表中的内容。\n\n规则说明：\n1. 在点击【购买】前，必须至少选择一个商品规格（如颜色、尺码等）。\n2. 你的目标是综合所有已知信息，通过搜索、筛选和选择，最终购买到“最符合需求的”商品，而非随意购买任意商品。\n3. 如果你给出的操作在当前环境中不可执行，则页面不会有任何变化。\n4. 提示：当你点击某一个商品规格时，页面其他信息不会发生变化，但该规格会被选中。请据此判断后续操作。\n\n输出格式\n在每一步，你必须按照下面格式输出：\nThought: 简要说明你在当前状态下的思考过程和操作依据。\nAction: 用规定格式输出你选择的操作。\n\n用户的个人文档是：{\"交易特征\": {\"优惠券使用率\": 0.3, \"复购率\": 0.65, \"平均客单价\": 225, \"支付方式偏好\": \"微信支付\", \"是否促销敏感\": false, \"近30天消费金额\": 1800, \"近90天订单数\": 8}, \"人口属性\": {\"会员等级\": \"黄金会员\", \"年龄段\": \"35-44, \", \"性别\": \"男\", \"消费等级\": \"中\"}, \"兴趣偏好\": {\"品牌偏好\": [{\"偏好程度\": \"高\", \"品牌名称\": \"桂林三花\"}, {\"偏好程度\": \"高\", \"品牌名称\": \"漓泉\"}, {\"偏好程度\": \"高\", \"品牌名称\": \"丹泉\"}], \"商品属性偏好\": {\"价格区间\": {\"最大值\": 300, \"最小值\": 50}, \"功能\": [\"送礼\", \"收藏\"], \"尺码偏好\": {\"上衣\": \", \", \"内衣\": \", \", \"裙装\": \", \", \"裤子\": \", \", \"鞋码\": \", \"}, \"材质\": [\", \"], \"颜色\": [\"红色\", \"金色\"], \"风格\": [\"传统\", \"民族风\"]}, \"类目偏好\": {\"地方特产\": \"中\", \"礼品\": \"高\", \"酒类\": \"高\", \"食品饮料\": \"中\"}}, \"地区信息\": {\"区县\": \"秀峰区\", \"城市\": \"桂林\", \"时区\": \"UTC+8, \", \"省份\": \"广西\"}, \"最后更新时间\": \"2023-06-20T09:15:00Z\", \"注册时间\": \"2020-08-15T14:22:00Z\", \"注册渠道\": \"App\", \"用户标签\": [\"礼品采购达人\", \"地方酒类爱好者\", \"中高端消费群体\", \"非促销敏感型\"], \"行为特征\": {\"常用设备\": \"安卓手机\", \"日均浏览时长\": 1200, \"最近14天关注店铺\": [], \"最近14天加购商品\": [], \"最近14天搜索关键词\": [\"桂林漓江特产的米香型白酒\", \"单瓶500ml的52度白酒\"], \"最近14天收藏商品\": [], \"活跃时间段\": [19, 20, 21], \"近7天访问次数\": 5}}"
+    },
+    {
+      "role": "user",
+      "content": "请帮我找一款价格不超100元的白酒，一共需要两瓶，每瓶有单独的盒子装，外面还要有一个搭配的礼袋。\n\n搜索功能是否可用: True\n\n可点击的按钮: []"
+    },
+    {
+      "role": "assistant",
+      "content": "Thought: 用户需要价格不超100元的白酒，两瓶并配有单独盒子和礼袋。根据用户偏好，应搜索“桂林特产”、“52度”、“500ml”等关键词，以提高精准度。同时考虑“礼盒装”和“礼袋”作为附加条件。\nAction: search[桂林特产 52度 500ml 白酒 礼盒装 礼袋]"
+    },
+    {
+      "role": "user",
+      "content": "Instruction: [SEP] 请帮我找一款价格不超100元的白酒，一共需要两瓶，每瓶有单独的盒子装，外面还要有一个搭配的礼袋。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 801190962445 [SEP] 桂林老三花酒珍品20洞藏52度米香型白酒500ml/瓶漓江牌桂林特产 [SEP] 89.0 to 246.0 [SEP] 863304332403 [SEP] 泸州传世窖池一马腾飞52度浓香型白酒500ml*6瓶节日送礼/礼盒装 [SEP] 999.0 [SEP] 763253474026 [SEP] 景芝白酒景阳春珍藏陈酿52度500ml*6瓶浓香型整箱节日礼品礼盒 [SEP] 390.0 [SEP] 914463298892 [SEP] 景芝6年52度500ml*6瓶整箱 浓香型纯粮白酒节日礼品礼盒山东酒 [SEP] 480.0 [SEP] 891068888486 [SEP] 俄罗斯进口伏特加沙皇金银标白酒原装礼盒40度原味洋酒鸡尾酒酒带 [SEP] 99.0 to 169.0 [SEP] 640204500087 [SEP] 正宗白俄罗斯酒白酒单瓶高度纯粮食酒网红伏特加500ml原瓶进口洋 [SEP] 70.0 to 420.0 [SEP] 929446050406 [SEP] 克里姆林宫伏特加俄罗斯原装进口伏特加礼盒装酒吧洋酒伴手送礼品 [SEP] 198.0 to 398.0 [SEP] 897265126519 [SEP] 俄罗斯原装进口拉茜娅牌帝豪伏特加40度洋酒1L基酒鸡尾酒高档礼盒 [SEP] 98.0 to 598.0 [SEP] 740543021565 [SEP] 【官方正品】56度俄罗斯原装进口伏特加700ml洋酒高度烈酒礼盒装 [SEP] 78.0 to 398.0 [SEP] 757567217667 [SEP] 五醍浆酒古瓷特曲42度纯粮酒整箱6瓶礼盒装送礼高档江苏盐城滨海 [SEP] 150.0 to 768.0 [SEP] 766903759649 [SEP] 俄罗斯正品大西洋伏特加金银鲟鱼帆船高档贵族礼盒原装进口礼品盒 [SEP] 198.0 to 798.0 [SEP] 901847913257 [SEP] 贵州金酱传承工匠 53度酱香型500ML*4瓶整箱国产白酒收藏送礼 [SEP] 285.0 [SEP] 944461990461 [SEP] 白俄罗斯原装进口正品黑天鹅伏特加拉达米尔洋酒白烈酒高档礼盒装 [SEP] 165.0 to 195.0 [SEP] 709268264088 [SEP] 父亲节佳礼交天下1668高端42度6瓶纯粮500ml浓香型白酒礼盒纯粮酒 [SEP] 169.0 [SEP] 902272419498 [SEP] 老四川酒52度500ml浓香型纯粮食酒2瓶装试饮装四川白酒高粱酒整箱 [SEP] 46.0 to 121.0 [SEP] 911285774084 [SEP] 涟江黑金惠水黑糯米酒18度礼盒装正宗纯粮微醺低度酒贵州老字号 [SEP] 138.0 to 776.0 [SEP] 871689034150 [SEP] 陈一凡 陈皮白茶新会陈皮福鼎白茶桂花白茶老寿眉茶叶礼盒装300g [SEP] 69.0 to 148.0 [SEP] 910039131048 [SEP] 云门酱酒青州陈酿53度商务版国标酱香型500ml/瓶纯粮食酒云门酱酒 [SEP] 238.0 to 695.0 [SEP] 923851584024 [SEP] 内蒙古乌兰察布市特产纳尔松蒙元王朝浓香型52％vol白酒盒装包邮 [SEP] 80.0 to 418.0 [SEP] 749253634247 [SEP] 神仙大曲 上海老窖1608五年陈酿46度浓香型纯粮白酒500ml [SEP] 80.0 to 302.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"801190962445\", \"863304332403\", \"763253474026\", \"914463298892\", \"891068888486\", \"640204500087\", \"929446050406\", \"897265126519\", \"740543021565\", \"757567217667\", \"766903759649\", \"901847913257\", \"944461990461\", \"709268264088\", \"902272419498\", \"911285774084\", \"871689034150\", \"910039131048\", \"923851584024\", \"749253634247\"]"
+    },
+    {
+      "role": "assistant",
+      "content": "Thought: 用户需要价格不超过100元的白酒，且需要每瓶单独盒子和礼袋。目前看到的“桂林老三花酒珍品20洞藏52度米香型白酒500ml/瓶漓江牌桂林特产”价格在89.0到246.0元之间，符合“桂林特产”和“52度”的偏好，可点击查看详情。\nAction: click[801190962445]"
+    },
+    {
+      "role": "user",
+      "content": "Instruction: [SEP] 请帮我找一款价格不超100元的白酒，一共需要两瓶，每瓶有单独的盒子装，外面还要有一个搭配的礼袋。 [SEP] Back to Search [SEP] < Prev [SEP] 总净含量 [SEP] 500ml [SEP] 规格描述 [SEP] 桂林漓江珍品20洞藏52度【6盒配3个礼袋】实惠 [SEP] 桂林漓江珍品20洞藏52度【2盒配1个礼袋】推荐 [SEP] 桂林老三花酒珍品20洞藏52度米香型白酒500ml/瓶漓江牌桂林特产 [SEP] 价格: 89.0 to 246.0 [SEP] 店铺: 建功酒业 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"总净含量(未选中；仅1个可选项 '500ml'，不会自动选中)\", \"规格描述(未选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"500ml\", \"桂林漓江珍品20洞藏52度【6盒配3个礼袋】实惠\", \"桂林漓江珍品20洞藏52度【2盒配1个礼袋】推荐\"]"
+    },
+    {
+      "role": "assistant",
+      "content": "Thought: 用户需要每瓶有单独盒子并搭配礼袋，该商品提供了“桂林漓江珍品20洞藏52度【2盒配1个礼袋】推荐”规格，符合需求，点击选择。\nAction: click[桂林漓江珍品20洞藏52度【2盒配1个礼袋】推荐]"
+    },
+    {
+      "role": "user",
+      "content": "Instruction: [SEP] 请帮我找一款价格不超100元的白酒，一共需要两瓶，每瓶有单独的盒子装，外面还要有一个搭配的礼袋。 [SEP] Back to Search [SEP] < Prev [SEP] 总净含量 [SEP] 500ml [SEP] 规格描述 [SEP] 桂林漓江珍品20洞藏52度【6盒配3个礼袋】实惠 [SEP] 桂林漓江珍品20洞藏52度【2盒配1个礼袋】推荐 [SEP] 桂林老三花酒珍品20洞藏52度米香型白酒500ml/瓶漓江牌桂林特产 [SEP] 价格: 89 [SEP] 店铺: 建功酒业 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"规格描述\": \"桂林漓江珍品20洞藏52度【2盒配1个礼袋】推荐\"} | 未选规格组: [\"总净含量(未选中；仅1个可选项 '500ml'，不会自动选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n[价格参考] 当前显示单项标价: 89（进页时商品区间价: 89.0 to 246.0；页面仅展示单个规格组的参考标价，并非叠加总价或最终结算价，请结合商品区间价与自身需求综合判断）\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"500ml\", \"桂林漓江珍品20洞藏52度【6盒配3个礼袋】实惠\", \"桂林漓江珍品20洞藏52度【2盒配1个礼袋】推荐\"]"
+    }
+  ],
+  "current_observation_sent": "Thank you for shopping with us! [SEP] 请帮我找一款价格不超100元的白酒，一共需要两瓶，每瓶有单独的盒子装，外面还要有一个搭配的礼袋。 [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] 801190962445 [SEP] options [SEP] {\"\\u603b\\u51c0\\u542b\\u91cf\": \"500ml\", \"\\u89c4\\u683c\\u63cf\\u8ff0\": \"\\u6842\\u6797\\u6f13\\u6c5f\\u73cd\\u54c120\\u6d1e\\u85cf52\\u5ea6\\u30102\\u76d2\\u914d1\\u4e2a\\u793c\\u888b\\u3011\\u63a8\\u8350\"} [SEP] attrs [SEP] None [SEP] category [SEP] None [SEP] query [SEP] None [SEP] product category [SEP] None [SEP] Target [SEP] asin [SEP] options [SEP] attrs [SEP] price upper [SEP] instuction text [SEP] category [SEP] product category [SEP] query [SEP] Goal [SEP] None [SEP] Reward [SEP] Your score (min 0.0, max 1.0) [SEP] 1.0 [SEP] Reward Details [SEP] None\n\n搜索功能是否可用: False\n\n可点击的按钮: []",
+  "current_available_actions": {
+    "has_search_bar": false,
+    "clickables": []
+  },
+  "teacher_turns": [
+    {
+      "turn_1based": 4,
+      "actor": "teacher_sub_delta",
+      "policy_observation_raw": "Instruction: [SEP] 请帮我找一款价格不超100元的白酒，一共需要两瓶，每瓶有单独的盒子装，外面还要有一个搭配的礼袋。 [SEP] Back to Search [SEP] < Prev [SEP] 总净含量 [SEP] 500ml [SEP] 规格描述 [SEP] 桂林漓江珍品20洞藏52度【6盒配3个礼袋】实惠 [SEP] 桂林漓江珍品20洞藏52度【2盒配1个礼袋】推荐 [SEP] 桂林老三花酒珍品20洞藏52度米香型白酒500ml/瓶漓江牌桂林特产 [SEP] 价格: 89 [SEP] 店铺: 建功酒业 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"500ml\", \"桂林漓江珍品20洞藏52度【6盒配3个礼袋】实惠\", \"桂林漓江珍品20洞藏52度【2盒配1个礼袋】推荐\"]",
+      "policy_observation_sent": "Instruction: [SEP] 请帮我找一款价格不超100元的白酒，一共需要两瓶，每瓶有单独的盒子装，外面还要有一个搭配的礼袋。 [SEP] Back to Search [SEP] < Prev [SEP] 总净含量 [SEP] 500ml [SEP] 规格描述 [SEP] 桂林漓江珍品20洞藏52度【6盒配3个礼袋】实惠 [SEP] 桂林漓江珍品20洞藏52度【2盒配1个礼袋】推荐 [SEP] 桂林老三花酒珍品20洞藏52度米香型白酒500ml/瓶漓江牌桂林特产 [SEP] 价格: 89 [SEP] 店铺: 建功酒业 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"规格描述\": \"桂林漓江珍品20洞藏52度【2盒配1个礼袋】推荐\"} | 未选规格组: [\"总净含量(未选中；仅1个可选项 '500ml'，不会自动选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n[价格参考] 当前显示单项标价: 89（进页时商品区间价: 89.0 to 246.0；页面仅展示单个规格组的参考标价，并非叠加总价或最终结算价，请结合商品区间价与自身需求综合判断）\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"500ml\", \"桂林漓江珍品20洞藏52度【6盒配3个礼袋】实惠\", \"桂林漓江珍品20洞藏52度【2盒配1个礼袋】推荐\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "500ml",
+          "桂林漓江珍品20洞藏52度【6盒配3个礼袋】实惠",
+          "桂林漓江珍品20洞藏52度【2盒配1个礼袋】推荐"
+        ]
+      },
+      "raw_model_response": "Thought: 当前商品“桂林老三花酒珍品20洞藏52度米香型白酒500ml/瓶漓江牌桂林特产”在品类、52度米香型、桂林漓江特产及89元预算内均与需求和画像高度吻合，且已选中“桂林漓江珍品20洞藏52度【2盒配1个礼袋】推荐”。但页面提示“总净含量”组的唯一选项“500ml”尚未选中，而用户近期搜索明确偏好500ml规格，系统不会自动勾选，需先显式点击“500ml”。\nAction: click[500ml]",
+      "raw_extracted_action": "click[500ml]",
+      "normalized_action": "click[500ml]",
+      "executed_action": "click[500ml]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 请帮我找一款价格不超100元的白酒，一共需要两瓶，每瓶有单独的盒子装，外面还要有一个搭配的礼袋。 [SEP] Back to Search [SEP] < Prev [SEP] 总净含量 [SEP] 500ml [SEP] 规格描述 [SEP] 桂林漓江珍品20洞藏52度【6盒配3个礼袋】实惠 [SEP] 桂林漓江珍品20洞藏52度【2盒配1个礼袋】推荐 [SEP] 桂林老三花酒珍品20洞藏52度米香型白酒500ml/瓶漓江牌桂林特产 [SEP] 价格: 246 [SEP] 店铺: 建功酒业 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"500ml\", \"桂林漓江珍品20洞藏52度【6盒配3个礼袋】实惠\", \"桂林漓江珍品20洞藏52度【2盒配1个礼袋】推荐\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 请帮我找一款价格不超100元的白酒，一共需要两瓶，每瓶有单独的盒子装，外面还要有一个搭配的礼袋。 [SEP] Back to Search [SEP] < Prev [SEP] 总净含量 [SEP] 500ml [SEP] 规格描述 [SEP] 桂林漓江珍品20洞藏52度【6盒配3个礼袋】实惠 [SEP] 桂林漓江珍品20洞藏52度【2盒配1个礼袋】推荐 [SEP] 桂林老三花酒珍品20洞藏52度米香型白酒500ml/瓶漓江牌桂林特产 [SEP] 价格: 246 [SEP] 店铺: 建功酒业 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"规格描述\": \"桂林漓江珍品20洞藏52度【2盒配1个礼袋】推荐\", \"总净含量\": \"500ml\"} | 未选规格组: []\n[价格参考] 当前显示单项标价: 246（进页时商品区间价: 89.0 to 246.0；页面仅展示单个规格组的参考标价，并非叠加总价或最终结算价，请结合商品区间价与自身需求综合判断）\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"500ml\", \"桂林漓江珍品20洞藏52度【6盒配3个礼袋】实惠\", \"桂林漓江珍品20洞藏52度【2盒配1个礼袋】推荐\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "500ml",
+          "桂林漓江珍品20洞藏52度【6盒配3个礼袋】实惠",
+          "桂林漓江珍品20洞藏52度【2盒配1个礼袋】推荐"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item",
+        "current_item_asin": "801190962445",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {
+          "规格描述": "桂林漓江珍品20洞藏52度【2盒配1个礼袋】推荐",
+          "总净含量": "500ml"
+        },
+        "option_insertion_order": [
+          "规格描述",
+          "总净含量"
+        ],
+        "group_revisit_counts": {},
+        "unselected_groups": [],
+        "single_valid_groups": {
+          "总净含量": "500ml"
+        },
+        "initial_price_range": {
+          "low": 89.0,
+          "high": 246.0,
+          "is_range": true,
+          "raw_text": "89.0 to 246.0"
+        },
+        "displayed_price": {
+          "low": 246.0,
+          "high": 246.0,
+          "is_range": false,
+          "raw_text": "246"
+        },
+        "price_driver_group": "总净含量",
+        "price_jump_detected": true,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "72558138755dd3badaa1a6d774f63f9d4afe749308c378b25f5cd0a0cf31e4a8",
+      "latency_s": 0.0087
+    },
+    {
+      "turn_1based": 5,
+      "actor": "teacher_sub_delta",
+      "policy_observation_raw": "Instruction: [SEP] 请帮我找一款价格不超100元的白酒，一共需要两瓶，每瓶有单独的盒子装，外面还要有一个搭配的礼袋。 [SEP] Back to Search [SEP] < Prev [SEP] 总净含量 [SEP] 500ml [SEP] 规格描述 [SEP] 桂林漓江珍品20洞藏52度【6盒配3个礼袋】实惠 [SEP] 桂林漓江珍品20洞藏52度【2盒配1个礼袋】推荐 [SEP] 桂林老三花酒珍品20洞藏52度米香型白酒500ml/瓶漓江牌桂林特产 [SEP] 价格: 246 [SEP] 店铺: 建功酒业 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"500ml\", \"桂林漓江珍品20洞藏52度【6盒配3个礼袋】实惠\", \"桂林漓江珍品20洞藏52度【2盒配1个礼袋】推荐\"]",
+      "policy_observation_sent": "Instruction: [SEP] 请帮我找一款价格不超100元的白酒，一共需要两瓶，每瓶有单独的盒子装，外面还要有一个搭配的礼袋。 [SEP] Back to Search [SEP] < Prev [SEP] 总净含量 [SEP] 500ml [SEP] 规格描述 [SEP] 桂林漓江珍品20洞藏52度【6盒配3个礼袋】实惠 [SEP] 桂林漓江珍品20洞藏52度【2盒配1个礼袋】推荐 [SEP] 桂林老三花酒珍品20洞藏52度米香型白酒500ml/瓶漓江牌桂林特产 [SEP] 价格: 246 [SEP] 店铺: 建功酒业 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"规格描述\": \"桂林漓江珍品20洞藏52度【2盒配1个礼袋】推荐\", \"总净含量\": \"500ml\"} | 未选规格组: []\n[价格参考] 当前显示单项标价: 246（进页时商品区间价: 89.0 to 246.0；页面仅展示单个规格组的参考标价，并非叠加总价或最终结算价，请结合商品区间价与自身需求综合判断）\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"500ml\", \"桂林漓江珍品20洞藏52度【6盒配3个礼袋】实惠\", \"桂林漓江珍品20洞藏52度【2盒配1个礼袋】推荐\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "500ml",
+          "桂林漓江珍品20洞藏52度【6盒配3个礼袋】实惠",
+          "桂林漓江珍品20洞藏52度【2盒配1个礼袋】推荐"
+        ]
+      },
+      "raw_model_response": "Thought: 两个规格组现已全部选中，包括“桂林漓江珍品20洞藏52度【2盒配1个礼袋】推荐”和“500ml”。当前显示的246元仅为“500ml”规格组的单项参考标价，结合商品区间价89.0至246.0及此前选中2盒配1礼袋规格时的89元标价，所选两瓶盒装带礼袋组合未超100元预算。商品的桂林漓江特产、米香型、52度及500ml单瓶均完全契合需求与画像，可直接点击购买。\nAction: click[buy now]",
+      "raw_extracted_action": "click[buy now]",
+      "normalized_action": "click[buy now]",
+      "executed_action": "click[buy now]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Thank you for shopping with us! [SEP] 请帮我找一款价格不超100元的白酒，一共需要两瓶，每瓶有单独的盒子装，外面还要有一个搭配的礼袋。 [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] 801190962445 [SEP] options [SEP] {\"\\u603b\\u51c0\\u542b\\u91cf\": \"500ml\", \"\\u89c4\\u683c\\u63cf\\u8ff0\": \"\\u6842\\u6797\\u6f13\\u6c5f\\u73cd\\u54c120\\u6d1e\\u85cf52\\u5ea6\\u30102\\u76d2\\u914d1\\u4e2a\\u793c\\u888b\\u3011\\u63a8\\u8350\"} [SEP] attrs [SEP] None [SEP] category [SEP] None [SEP] query [SEP] None [SEP] product category [SEP] None [SEP] Target [SEP] asin [SEP] options [SEP] attrs [SEP] price upper [SEP] instuction text [SEP] category [SEP] product category [SEP] query [SEP] Goal [SEP] None [SEP] Reward [SEP] Your score (min 0.0, max 1.0) [SEP] 1.0 [SEP] Reward Details [SEP] None\n\n搜索功能是否可用: False\n\n可点击的按钮: []",
+      "post_step_observation_sent": "Thank you for shopping with us! [SEP] 请帮我找一款价格不超100元的白酒，一共需要两瓶，每瓶有单独的盒子装，外面还要有一个搭配的礼袋。 [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] 801190962445 [SEP] options [SEP] {\"\\u603b\\u51c0\\u542b\\u91cf\": \"500ml\", \"\\u89c4\\u683c\\u63cf\\u8ff0\": \"\\u6842\\u6797\\u6f13\\u6c5f\\u73cd\\u54c120\\u6d1e\\u85cf52\\u5ea6\\u30102\\u76d2\\u914d1\\u4e2a\\u793c\\u888b\\u3011\\u63a8\\u8350\"} [SEP] attrs [SEP] None [SEP] category [SEP] None [SEP] query [SEP] None [SEP] product category [SEP] None [SEP] Target [SEP] asin [SEP] options [SEP] attrs [SEP] price upper [SEP] instuction text [SEP] category [SEP] product category [SEP] query [SEP] Goal [SEP] None [SEP] Reward [SEP] Your score (min 0.0, max 1.0) [SEP] 1.0 [SEP] Reward Details [SEP] None\n\n搜索功能是否可用: False\n\n可点击的按钮: []",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": []
+      },
+      "step_done": true,
+      "terminated_by": "terminal_done",
+      "tracker_state_snapshot": {
+        "page_type": "done",
+        "current_item_asin": "801190962445",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {
+          "规格描述": "桂林漓江珍品20洞藏52度【2盒配1个礼袋】推荐",
+          "总净含量": "500ml"
+        },
+        "option_insertion_order": [
+          "规格描述",
+          "总净含量"
+        ],
+        "group_revisit_counts": {},
+        "unselected_groups": [],
+        "single_valid_groups": {
+          "总净含量": "500ml"
+        },
+        "initial_price_range": {
+          "low": 89.0,
+          "high": 246.0,
+          "is_range": true,
+          "raw_text": "89.0 to 246.0"
+        },
+        "displayed_price": {
+          "low": 246.0,
+          "high": 246.0,
+          "is_range": false,
+          "raw_text": "246"
+        },
+        "price_driver_group": "总净含量",
+        "price_jump_detected": true,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "c6f16000e2acda600e543f2e4bdadf549378763a4c3b4ecc7536bbdac43529cd",
+      "latency_s": 0.5194
+    }
+  ],
+  "terminal_metrics": {
+    "r_loose": 1.0,
+    "r_strict": 1.0,
+    "r_succ": 1.0,
+    "r_finish": 1.0,
+    "r_category": 1.0,
+    "r_attribute": 1.0,
+    "r_option": 1.0,
+    "r_price": 1.0,
+    "r_alpha": 1.0
+  },
+  "terminal_purchase": {
+    "asin": "801190962445",
+    "attributes": [
+      "米香型",
+      "特产"
+    ],
+    "category": "酒类›其他酒类",
+    "instruction_text": "请帮我找一款桂林比较出名有特色的52度白酒，香型要要米香型，容量是500毫升装，一共需要两瓶，每瓶有单独的盒子装，外面还要有一个搭配的礼袋，我需要送人，整体价格不超100元。",
+    "name": "桂林老三花酒珍品20洞藏52度米香型白酒500ml/瓶漓江牌桂林特产",
+    "options": {
+      "总净含量": "500ml",
+      "规格描述": "桂林漓江珍品20洞藏52度【2盒配1个礼袋】推荐"
+    },
+    "price": 96.57961872281241,
+    "product_category": "",
+    "query": null
+  },
+  "duplicate_or_rejected_submissions": []
+}

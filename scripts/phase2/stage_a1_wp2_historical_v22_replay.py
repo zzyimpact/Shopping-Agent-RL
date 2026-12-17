@@ -97,6 +97,7 @@ def analyze_trajectory_behavior(actions: list[str]) -> dict[str, Any]:
     backtracks = 0
     opt_clicks = 0
     for a in actions:
+        a = a.strip()
         if a.startswith("click[") and a.endswith("]"):
             tgt = a[6:-1].strip()
             if tgt.isdigit() and len(tgt) >= 10:
@@ -762,6 +763,8 @@ def main() -> None:
         "tier1_multi_opt": [],
         "tier1_subpage": [],
         "tier1_single_val_note": [],
+        "tier1_other_multi_search_single_product": [],
+        "tier1_other_pagination_or_option_switch_or_misc": [],
         "tier2_thought_price_contra": [],
         "tier2_m1_or_m4_intervened": [],
         "tier3_price_seed_flip": [],
@@ -790,6 +793,10 @@ def main() -> None:
                 audit_strata["tier1_price_drifted_no_contra"].append(r)
             elif r["behavior"]["is_4step_straight"]:
                 audit_strata["tier1_clean_straight"].append(r)
+            elif r["behavior"]["is_multi_search"]:
+                audit_strata["tier1_other_multi_search_single_product"].append(r)
+            else:
+                audit_strata["tier1_other_pagination_or_option_switch_or_misc"].append(r)
 
     semantic_audit_samples = []
     for stratum, pool in audit_strata.items():

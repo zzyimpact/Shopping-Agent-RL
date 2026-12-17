@@ -1,0 +1,32 @@
+{
+  "schema_version": "sft-v2-selection-manifest-v1",
+  "manifest_name": "stage_a2_pilot_verification_view_v1",
+  "status": "pilot_engineering_verification_only_not_frozen_for_training",
+  "selection_policy": "Includes approved delta multi-step recoveries (11/12; excludes needs_repair case_a2_005), non-overlapping approved alpha single-step patches (+ case_a2_005 alpha fallback; excludes diagnostic_only case_a2_016), and 4 unique-task A1 rev1 student self-sampled candidates (3 Turn-Masked partial recoveries + 1 full query rewrite). Derived 1-step delta views are stored in master_pool.jsonl with shared source_lineage_id and intentionally omitted here to avoid double-weighting.",
+  "selected_record_ids": [
+    "sftv2_a2_delta_case_a2_001",
+    "sftv2_a2_delta_case_a2_003",
+    "sftv2_a2_delta_case_a2_008",
+    "sftv2_a2_delta_case_a2_009",
+    "sftv2_a2_delta_case_a2_010",
+    "sftv2_a2_delta_case_a2_012",
+    "sftv2_a2_delta_case_a2_014",
+    "sftv2_a2_delta_case_a2_016",
+    "sftv2_a2_delta_case_a2_017",
+    "sftv2_a2_delta_case_a2_019",
+    "sftv2_a2_delta_case_a2_020",
+    "sftv2_a2_alpha_case_a2_002",
+    "sftv2_a2_alpha_case_a2_004",
+    "sftv2_a2_alpha_case_a2_005",
+    "sftv2_a2_alpha_case_a2_006",
+    "sftv2_a2_alpha_case_a2_007",
+    "sftv2_a2_alpha_case_a2_011",
+    "sftv2_a2_alpha_case_a2_013",
+    "sftv2_a2_alpha_case_a2_015",
+    "sftv2_a2_alpha_case_a2_018",
+    "sftv2_a1self_a1_self_hv_011",
+    "sftv2_a1self_a1_self_hv_014",
+    "sftv2_a1self_a1_self_hv_023",
+    "sftv2_a1self_a1_self_hv_043"
+  ]
+}

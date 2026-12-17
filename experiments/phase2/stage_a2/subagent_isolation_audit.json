@@ -1,0 +1,600 @@
+{
+  "schema_version": "stage-a2-subagent-isolation-audit-v1",
+  "audit_rule": "Allows built-in send_message reply; alpha_inline requires 0 other tools; alpha_file requires ONLY read_file on its single decision_views/<anon_case_id>.json; delta requires ONLY run_command invoking sft_v2_teacher_cli.py with zero forbidden internal paths.",
+  "alpha_total": 18,
+  "alpha_clean_count": 18,
+  "delta_total": 13,
+  "delta_clean_count": 13,
+  "alpha_records": [
+    {
+      "anon_case_id": "case_a2_001",
+      "conversation_id": "5b356f40-a140-4ebe-82fd-e88b6347cf6c",
+      "mode": "alpha_inline",
+      "exists": true,
+      "wall_s": 13.0,
+      "tool_calls": [
+        "send_message"
+      ],
+      "non_reply_tool_calls": [],
+      "violations": [],
+      "clean_isolation_audit": true
+    },
+    {
+      "anon_case_id": "case_a2_002",
+      "conversation_id": "ab614318-e1c2-4add-8255-f5a2bcbff038",
+      "mode": "alpha_file",
+      "exists": true,
+      "wall_s": 29.0,
+      "tool_calls": [
+        "read_file",
+        "send_message"
+      ],
+      "non_reply_tool_calls": [
+        "read_file"
+      ],
+      "violations": [],
+      "clean_isolation_audit": true
+    },
+    {
+      "anon_case_id": "case_a2_003",
+      "conversation_id": "2edb3dad-a21c-427e-a2b5-ec090d82077c",
+      "mode": "alpha_file",
+      "exists": true,
+      "wall_s": 21.0,
+      "tool_calls": [
+        "read_file",
+        "send_message"
+      ],
+      "non_reply_tool_calls": [
+        "read_file"
+      ],
+      "violations": [],
+      "clean_isolation_audit": true
+    },
+    {
+      "anon_case_id": "case_a2_004",
+      "conversation_id": "465411b8-dc86-47d9-8342-970363f58409",
+      "mode": "alpha_file",
+      "exists": true,
+      "wall_s": 22.0,
+      "tool_calls": [
+        "read_file",
+        "send_message"
+      ],
+      "non_reply_tool_calls": [
+        "read_file"
+      ],
+      "violations": [],
+      "clean_isolation_audit": true
+    },
+    {
+      "anon_case_id": "case_a2_005",
+      "conversation_id": "ae5c0639-9bd6-45be-8e09-9bf8080f6d28",
+      "mode": "alpha_inline",
+      "exists": true,
+      "wall_s": 23.0,
+      "tool_calls": [
+        "send_message"
+      ],
+      "non_reply_tool_calls": [],
+      "violations": [],
+      "clean_isolation_audit": true
+    },
+    {
+      "anon_case_id": "case_a2_006",
+      "conversation_id": "88c9f12b-f313-4c65-b2de-c13ad309eae3",
+      "mode": "alpha_file",
+      "exists": true,
+      "wall_s": 61.0,
+      "tool_calls": [
+        "read_file",
+        "send_message"
+      ],
+      "non_reply_tool_calls": [
+        "read_file"
+      ],
+      "violations": [],
+      "clean_isolation_audit": true
+    },
+    {
+      "anon_case_id": "case_a2_007",
+      "conversation_id": "8165ee8c-222e-474c-8515-6b8b76a26447",
+      "mode": "alpha_file",
+      "exists": true,
+      "wall_s": 33.0,
+      "tool_calls": [
+        "read_file",
+        "send_message"
+      ],
+      "non_reply_tool_calls": [
+        "read_file"
+      ],
+      "violations": [],
+      "clean_isolation_audit": true
+    },
+    {
+      "anon_case_id": "case_a2_008",
+      "conversation_id": "1a971f08-ace1-42e8-a17a-f8a1bf9fd941",
+      "mode": "alpha_file",
+      "exists": true,
+      "wall_s": 71.0,
+      "tool_calls": [
+        "read_file",
+        "send_message"
+      ],
+      "non_reply_tool_calls": [
+        "read_file"
+      ],
+      "violations": [],
+      "clean_isolation_audit": true
+    },
+    {
+      "anon_case_id": "case_a2_009",
+      "conversation_id": "a207d68c-0034-4522-b241-c108d58de3e1",
+      "mode": "alpha_file",
+      "exists": true,
+      "wall_s": 19.0,
+      "tool_calls": [
+        "read_file",
+        "send_message"
+      ],
+      "non_reply_tool_calls": [
+        "read_file"
+      ],
+      "violations": [],
+      "clean_isolation_audit": true
+    },
+    {
+      "anon_case_id": "case_a2_010",
+      "conversation_id": "2e231cc5-4ab8-4bcd-9cb9-a68c812a628d",
+      "mode": "alpha_file",
+      "exists": true,
+      "wall_s": 17.0,
+      "tool_calls": [
+        "read_file",
+        "send_message"
+      ],
+      "non_reply_tool_calls": [
+        "read_file"
+      ],
+      "violations": [],
+      "clean_isolation_audit": true
+    },
+    {
+      "anon_case_id": "case_a2_011",
+      "conversation_id": "ef810245-fe48-4601-87bc-7bbec81657ec",
+      "mode": "alpha_file",
+      "exists": true,
+      "wall_s": 21.0,
+      "tool_calls": [
+        "read_file",
+        "send_message"
+      ],
+      "non_reply_tool_calls": [
+        "read_file"
+      ],
+      "violations": [],
+      "clean_isolation_audit": true
+    },
+    {
+      "anon_case_id": "case_a2_012",
+      "conversation_id": "3db72ba1-0958-4d3c-86ab-0b3a2cec4e2a",
+      "mode": "alpha_inline",
+      "exists": true,
+      "wall_s": 21.0,
+      "tool_calls": [
+        "send_message"
+      ],
+      "non_reply_tool_calls": [],
+      "violations": [],
+      "clean_isolation_audit": true
+    },
+    {
+      "anon_case_id": "case_a2_013",
+      "conversation_id": "24050458-37a6-4bb5-9859-15eda9af86ac",
+      "mode": "alpha_file",
+      "exists": true,
+      "wall_s": 25.0,
+      "tool_calls": [
+        "read_file",
+        "send_message"
+      ],
+      "non_reply_tool_calls": [
+        "read_file"
+      ],
+      "violations": [],
+      "clean_isolation_audit": true
+    },
+    {
+      "anon_case_id": "case_a2_014",
+      "conversation_id": "67a974df-401c-4dda-a6c8-4fdce75085be",
+      "mode": "alpha_file",
+      "exists": true,
+      "wall_s": 15.0,
+      "tool_calls": [
+        "read_file",
+        "send_message"
+      ],
+      "non_reply_tool_calls": [
+        "read_file"
+      ],
+      "violations": [],
+      "clean_isolation_audit": true
+    },
+    {
+      "anon_case_id": "case_a2_015",
+      "conversation_id": "efdbd655-7a08-4a4e-9204-3d704f311398",
+      "mode": "alpha_file",
+      "exists": true,
+      "wall_s": 15.0,
+      "tool_calls": [
+        "read_file",
+        "send_message"
+      ],
+      "non_reply_tool_calls": [
+        "read_file"
+      ],
+      "violations": [],
+      "clean_isolation_audit": true
+    },
+    {
+      "anon_case_id": "case_a2_016",
+      "conversation_id": "3157afa4-c25b-471e-a8a7-5718cc0a99ff",
+      "mode": "alpha_file",
+      "exists": true,
+      "wall_s": 34.0,
+      "tool_calls": [
+        "read_file",
+        "send_message"
+      ],
+      "non_reply_tool_calls": [
+        "read_file"
+      ],
+      "violations": [],
+      "clean_isolation_audit": true
+    },
+    {
+      "anon_case_id": "case_a2_017",
+      "conversation_id": "6b0b6444-8abc-4fc2-8988-b35cef9d521a",
+      "mode": "alpha_file",
+      "exists": true,
+      "wall_s": 36.0,
+      "tool_calls": [
+        "read_file",
+        "send_message"
+      ],
+      "non_reply_tool_calls": [
+        "read_file"
+      ],
+      "violations": [],
+      "clean_isolation_audit": true
+    },
+    {
+      "anon_case_id": "case_a2_018",
+      "conversation_id": "39098665-db61-4201-81d0-672eee6dd788",
+      "mode": "alpha_file",
+      "exists": true,
+      "wall_s": 61.0,
+      "tool_calls": [
+        "read_file",
+        "send_message"
+      ],
+      "non_reply_tool_calls": [
+        "read_file"
+      ],
+      "violations": [],
+      "clean_isolation_audit": true
+    }
+  ],
+  "delta_records": [
+    {
+      "anon_case_id": "case_a2_001_smoke_aborted",
+      "conversation_id": "13f5384e-1d0a-4daf-89c3-bf762cab7a22",
+      "exists": true,
+      "wall_s": 31.0,
+      "tool_calls": [
+        "run_command",
+        "run_command",
+        "send_message"
+      ],
+      "non_reply_tool_calls": [
+        "run_command",
+        "run_command"
+      ],
+      "violations": [],
+      "clean_isolation_audit": true
+    },
+    {
+      "anon_case_id": "case_a2_001",
+      "conversation_id": "e4c3b181-b905-43d1-9d76-3a2f0f3ee29d",
+      "exists": true,
+      "wall_s": 52.0,
+      "tool_calls": [
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command",
+        "send_message"
+      ],
+      "non_reply_tool_calls": [
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command"
+      ],
+      "violations": [],
+      "clean_isolation_audit": true
+    },
+    {
+      "anon_case_id": "case_a2_003",
+      "conversation_id": "e9f0cc41-347e-4d0b-a90c-beb2dae86882",
+      "exists": true,
+      "wall_s": 87.0,
+      "tool_calls": [
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command",
+        "send_message"
+      ],
+      "non_reply_tool_calls": [
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command"
+      ],
+      "violations": [],
+      "clean_isolation_audit": true
+    },
+    {
+      "anon_case_id": "case_a2_005",
+      "conversation_id": "b54ed2c2-80c0-437f-9850-3bd92eed3687",
+      "exists": true,
+      "wall_s": 111.0,
+      "tool_calls": [
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command",
+        "send_message"
+      ],
+      "non_reply_tool_calls": [
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command"
+      ],
+      "violations": [],
+      "clean_isolation_audit": true
+    },
+    {
+      "anon_case_id": "case_a2_008",
+      "conversation_id": "2420c4f0-13f4-4035-ac79-7e71a6da0f64",
+      "exists": true,
+      "wall_s": 72.0,
+      "tool_calls": [
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command",
+        "send_message"
+      ],
+      "non_reply_tool_calls": [
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command"
+      ],
+      "violations": [],
+      "clean_isolation_audit": true
+    },
+    {
+      "anon_case_id": "case_a2_009",
+      "conversation_id": "acac28a0-234c-4169-9001-cf367feba592",
+      "exists": true,
+      "wall_s": 74.0,
+      "tool_calls": [
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command",
+        "send_message"
+      ],
+      "non_reply_tool_calls": [
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command"
+      ],
+      "violations": [],
+      "clean_isolation_audit": true
+    },
+    {
+      "anon_case_id": "case_a2_010",
+      "conversation_id": "f1a0e302-bf93-4074-9bbc-5bdb1246d5aa",
+      "exists": true,
+      "wall_s": 66.0,
+      "tool_calls": [
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command",
+        "send_message"
+      ],
+      "non_reply_tool_calls": [
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command"
+      ],
+      "violations": [],
+      "clean_isolation_audit": true
+    },
+    {
+      "anon_case_id": "case_a2_012",
+      "conversation_id": "7fa74f08-6a4d-44b7-a7ad-690f13e5f23c",
+      "exists": true,
+      "wall_s": 55.0,
+      "tool_calls": [
+        "run_command",
+        "run_command",
+        "run_command",
+        "send_message"
+      ],
+      "non_reply_tool_calls": [
+        "run_command",
+        "run_command",
+        "run_command"
+      ],
+      "violations": [],
+      "clean_isolation_audit": true
+    },
+    {
+      "anon_case_id": "case_a2_014",
+      "conversation_id": "eef64a52-ddc4-43b9-af33-ff9a58cccfaa",
+      "exists": true,
+      "wall_s": 31.0,
+      "tool_calls": [
+        "run_command",
+        "run_command",
+        "run_command",
+        "send_message"
+      ],
+      "non_reply_tool_calls": [
+        "run_command",
+        "run_command",
+        "run_command"
+      ],
+      "violations": [],
+      "clean_isolation_audit": true
+    },
+    {
+      "anon_case_id": "case_a2_016",
+      "conversation_id": "b4044602-0923-4572-a6cc-69ae3e729e5e",
+      "exists": true,
+      "wall_s": 42.0,
+      "tool_calls": [
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command",
+        "send_message"
+      ],
+      "non_reply_tool_calls": [
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command"
+      ],
+      "violations": [],
+      "clean_isolation_audit": true
+    },
+    {
+      "anon_case_id": "case_a2_017",
+      "conversation_id": "3ad93c60-dad0-48c8-a2ca-7b8671e1bca1",
+      "exists": true,
+      "wall_s": 71.0,
+      "tool_calls": [
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command",
+        "send_message"
+      ],
+      "non_reply_tool_calls": [
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command"
+      ],
+      "violations": [],
+      "clean_isolation_audit": true
+    },
+    {
+      "anon_case_id": "case_a2_019",
+      "conversation_id": "68c42779-ba1f-4310-ab26-4e9047b5eb20",
+      "exists": true,
+      "wall_s": 76.0,
+      "tool_calls": [
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command",
+        "send_message"
+      ],
+      "non_reply_tool_calls": [
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command"
+      ],
+      "violations": [],
+      "clean_isolation_audit": true
+    },
+    {
+      "anon_case_id": "case_a2_020",
+      "conversation_id": "ba3ff264-49f0-4214-a144-275158a2257d",
+      "exists": true,
+      "wall_s": 56.0,
+      "tool_calls": [
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command",
+        "send_message"
+      ],
+      "non_reply_tool_calls": [
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command",
+        "run_command"
+      ],
+      "violations": [],
+      "clean_isolation_audit": true
+    }
+  ]
+}

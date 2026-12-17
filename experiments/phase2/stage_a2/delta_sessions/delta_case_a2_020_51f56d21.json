@@ -1,0 +1,461 @@
+{
+  "schema_version": "sft-v2-delta-session-v1",
+  "session_id": "delta_case_a2_020_51f56d21",
+  "anon_case_id": "case_a2_020",
+  "source_candidate_id": "a1_err_prefix_038",
+  "task_id": "684362433648",
+  "scenario": "single_persona",
+  "config_type": "teacher_delta_gamma",
+  "isolation_level": "restricted_context_procedural",
+  "teacher_actor": "teacher_sub_delta",
+  "harness_version": "v2.2-v2_default",
+  "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+  "env_seed": 1,
+  "branch_turn_1based": 4,
+  "max_teacher_steps": 10,
+  "created_at": "2026-12-17 16:17:47 CST",
+  "updated_at": "2026-12-17 16:18:27 CST",
+  "status": "completed_env",
+  "stop_status": "terminal_done",
+  "stop_note": null,
+  "env_done": true,
+  "prefix_replay_s": 0.044,
+  "env_step_total_s": 0.352,
+  "prefix_raw_responses": [
+    "Thought: 用户需要一款商业甜品店使用的炼乳，价格控制在50元左右。根据用户兴趣偏好，她偏好“烘焙”功能，且对“安佳”品牌有高偏好。同时，用户最近14天搜索过与炼乳相关的关键词，如“家用烘焙蛋挞挤压式炼乳”，说明她可能倾向于方便使用、适合烘焙的炼乳产品。结合这些信息，我应该优先搜索“安佳”品牌的炼乳产品，并关注其是否适合商业用途和价格是否在预算范围内。\n\nAction: search[安佳 炼乳 商业用途]",
+    "Thought: 根据用户需求，需要一款适合商业甜品店使用的炼乳，价格控制在50元左右。从当前搜索结果来看，\"熊猫炼乳小包装12g商用家用甜品蛋挞咖啡奶茶奶油小馒头炼奶烘焙\" 价格区间为 4.0 到 44.0，价格较低，但可能不适合商业用途。而 \"熊猫炼乳商用家用烘培蛋挞奶油小馒头奶茶店专用小包装炼奶雀巢\" 价格区间为 59.0 到 99.0，价格略高，但更可能适合商业用途。同时，用户对 \"安佳\" 品牌有高偏好，但当前搜索结果中没有 \"安佳\" 品牌的产品。因此，我需要进一步筛选出价格在50元以内的产品，并查看是否有适合商业用途的炼乳。\n\nAction: click[753374003051]",
+    "Thought: 当前商品为“熊猫炼乳小包装12g商用家用甜品蛋挞咖啡奶茶奶油小馒头炼奶烘焙”，价格区间为4.0到44.0元，明显低于用户预算的50元。然而，用户明确要求的是商业甜品店使用的产品，而该商品价格偏低，可能更适合家庭使用。此外，用户对“安佳”品牌有高偏好，但当前商品并非安佳品牌。因此，我需要寻找价格在50元以内、适合商业用途且品牌更符合用户偏好的产品。\n\nAction: click[back to search]"
+  ],
+  "prefix_messages": [
+    {
+      "role": "system",
+      "content": "你正在进行一次网上购物模拟，目标是从商品库中选购最符合需求的商品。\n我会提供他们的目标商品以及个人文档。请注意，商品库中存在大量同类商品，你必须通过合理操作，综合分析用户需求和当前页面信息，最终购买到最符合用户要求的商品。\n购物流程采用多轮对话形式，每一轮我会提供当前页面的观察结果，以及你可执行的操作列表。你需要根据当前状态和可选操作，选择并执行最合适的一步。\n\n操作分为两类：\n1. 搜索操作\n    格式：search[关键词]\n    你可以根据当前需求，自主决定搜索关键词。\n    只有在搜索功能可用时，才能使用该操作。\n2. 点击操作\n    格式：click[值]\n    你只能点击当前可用操作列表中的按钮或选项，值必须严格对应操作列表中的内容。\n\n规则说明：\n1. 在点击【购买】前，必须至少选择一个商品规格（如颜色、尺码等）。\n2. 你的目标是综合所有已知信息，通过搜索、筛选和选择，最终购买到“最符合需求的”商品，而非随意购买任意商品。\n3. 如果你给出的操作在当前环境中不可执行，则页面不会有任何变化。\n4. 提示：当你点击某一个商品规格时，页面其他信息不会发生变化，但该规格会被选中。请据此判断后续操作。\n\n输出格式\n在每一步，你必须按照下面格式输出：\nThought: 简要说明你在当前状态下的思考过程和操作依据。\nAction: 用规定格式输出你选择的操作。\n\n用户的个人文档是：{\"交易特征\": {\"优惠券使用率\": 0.3, \"复购率\": 0.6, \"平均客单价\": 180, \"支付方式偏好\": \"支付宝\", \"是否促销敏感\": false, \"近30天消费金额\": 1500, \"近90天订单数\": 8}, \"人口属性\": {\"会员等级\": \"黄金会员\", \"年龄段\": \"35+\", \"性别\": \"女\", \"消费等级\": \"中\"}, \"兴趣偏好\": {\"品牌偏好\": [{\"偏好程度\": \"高\", \"品牌名称\": \"安佳\"}, {\"偏好程度\": \"中\", \"品牌名称\": \"雀巢\"}, {\"偏好程度\": \"低\", \"品牌名称\": \"伊利\"}], \"商品属性偏好\": {\"价格区间\": {\"最大值\": 200, \"最小值\": 10}, \"功能\": [\"烘焙\"], \"尺码偏好\": {\"上衣\": \", \", \"内衣\": \", \", \"裙装\": \", \", \"裤子\": \", \", \"鞋码\": \", \"}, \"材质\": [\", \"], \"颜色\": [\"白色\", \"蓝色\"], \"风格\": [\"简约\", \"实用\"]}, \"类目偏好\": {\"家居生活\": \"高\", \"母婴用品\": \"中\", \"美妆护肤\": \"低\", \"食品饮料\": \"高\"}}, \"地区信息\": {\"区县\": \"天河区\", \"城市\": \"广州市\", \"时区\": \"UTC+8, \", \"省份\": \"广东省\"}, \"最后更新时间\": \"2023-04-10T09:15:00Z\", \"注册时间\": \"2022-03-15T14:22:00Z\", \"注册渠道\": \"App\", \"用户标签\": [\"烘焙爱好者\", \"家庭主妇\", \"中端消费\", \"实用主义者\"], \"行为特征\": {\"常用设备\": \"安卓手机\", \"日均浏览时长\": 1200, \"最近14天关注店铺\": [], \"最近14天加购商品\": [], \"最近14天搜索关键词\": [\"5支185g小支装炼乳\", \"沾馒头吃的奶油炼乳\", \"家用烘焙蛋挞挤压式炼乳\"], \"最近14天收藏商品\": [], \"活跃时间段\": [10, 12, 20, 21], \"近7天访问次数\": 5}}"
+    },
+    {
+      "role": "user",
+      "content": "推荐一款商业甜品店用的炼乳，价格控制在50元左右。\n\n搜索功能是否可用: True\n\n可点击的按钮: []"
+    },
+    {
+      "role": "assistant",
+      "content": "Thought: 用户需要一款商业甜品店使用的炼乳，价格控制在50元左右。根据用户兴趣偏好，她偏好“烘焙”功能，且对“安佳”品牌有高偏好。同时，用户最近14天搜索过与炼乳相关的关键词，如“家用烘焙蛋挞挤压式炼乳”，说明她可能倾向于方便使用、适合烘焙的炼乳产品。结合这些信息，我应该优先搜索“安佳”品牌的炼乳产品，并关注其是否适合商业用途和价格是否在预算范围内。\n\nAction: search[安佳 炼乳 商业用途]"
+    },
+    {
+      "role": "user",
+      "content": "Instruction: [SEP] 推荐一款商业甜品店用的炼乳，价格控制在50元左右。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 761986686347 [SEP] 熊猫炼乳商用家用小包装蛋挞烘焙奶茶店专用12g*10袋奶油小馒头 [SEP] 3.0 to 38.0 [SEP] 814258151113 [SEP] 雀巢炼乳鹰唛炼奶350g罐装商用家用烘焙奶茶店专用蛋挞奶油甜练乳 [SEP] 16.0 to 598.0 [SEP] 937481176929 [SEP] 展艺炼乳小包装自制炼奶咖啡甜品无儿童家用奶茶专用烘焙家用商用 [SEP] 7.0 to 35.0 [SEP] 646701746622 [SEP] 熊猫炼乳炼奶350g*6罐蛋挞商用家用奶油小馒头奶茶店专用小包装牌 [SEP] 32.0 to 225.0 [SEP] 668035696277 [SEP] 熊猫炼乳商用家用烘培蛋挞奶油小馒头奶茶店专用小包装炼奶雀巢 [SEP] 59.0 to 99.0 [SEP] 753374003051 [SEP] 熊猫炼乳小包装12g商用家用甜品蛋挞咖啡奶茶奶油小馒头炼奶烘焙 [SEP] 4.0 to 44.0 [SEP] 910727716440 [SEP] 风行炼乳小包装家用淡奶油小馒头烘培蛋挞咖啡奶茶店专用商用 [SEP] 2.0 to 39.0 [SEP] 892141130156 [SEP] 熊猫炼乳小包装家用商用黄油蛋挞用芝士淡奶油馒头炼奶烘焙 [SEP] 39.0 to 112.0 [SEP] 739103367218 [SEP] 俄罗斯进口炼乳炼奶瓶装烘焙原料商家用奶茶店奶香小馒头咖啡甜点 [SEP] 24.0 to 120.0 [SEP] 906088281617 [SEP] 熊猫炼乳小包装家用儿童淡奶油小馒头烘培蛋挞咖啡奶茶店专用商用 [SEP] 3.0 to 24.0 [SEP] 891867648893 [SEP] 雀巢鹰唛炼奶350g*48罐炼乳奶茶店专用雀巢炼乳商用咖啡炼奶批发 [SEP] 400.0 to 700.0 [SEP] 919628899223 [SEP] 熊猫炼乳小包装家用商用咖啡炼奶蛋挞儿童淡奶油无小馒头烘焙添加 [SEP] 5.0 to 91.0 [SEP] 809688259924 [SEP] 雀巢炼乳鹰唛炼奶商用罐装炼乳奶茶店专用小包装家用350g*24罐 [SEP] 325.0 [SEP] 944239473597 [SEP] 熊猫炼乳小包装烘培家用商用雀炼奶巢官方蛋挞馒头咖啡专用旗舰店 [SEP] 6.0 to 24.0 [SEP] 932605415005 [SEP] PANDA熊猫炼乳350g商用罐装面包烘焙店专用奶油小馒头蛋挞水果捞 [SEP] 14.0 to 542.0 [SEP] 583797911949 [SEP] 正品雀巢鹰唛炼奶350g*5罐炼乳雀巢炼乳商用烘焙练乳练奶鹰麦炼奶 [SEP] 30.0 to 90.0 [SEP] 783771875887 [SEP] 思味特香滑炼乳150g/300g/1000g选实惠装咖啡饮品早餐奶烘焙商用 [SEP] 5.0 to 57.0 [SEP] 829531599263 [SEP] 俄罗斯进口炼乳600g瓶装烘焙原料家商用奶茶馒头甜点咖啡奶茶炼奶 [SEP] 15.0 to 64.0 [SEP] 582941013676 [SEP] 雀巢炼乳鹰唛炼奶烘焙家用商用巢雀练奶咖啡专用练乳酱蛋挞小包装 [SEP] 89.0 [SEP] 683436048059 [SEP] 熊猫炼乳185g*24支整箱商用奶香小馒头奶茶店小包装烘焙咖啡炼奶 [SEP] 162.0 to 486.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"761986686347\", \"814258151113\", \"937481176929\", \"646701746622\", \"668035696277\", \"753374003051\", \"910727716440\", \"892141130156\", \"739103367218\", \"906088281617\", \"891867648893\", \"919628899223\", \"809688259924\", \"944239473597\", \"932605415005\", \"583797911949\", \"783771875887\", \"829531599263\", \"582941013676\", \"683436048059\"]"
+    },
+    {
+      "role": "assistant",
+      "content": "Thought: 根据用户需求，需要一款适合商业甜品店使用的炼乳，价格控制在50元左右。从当前搜索结果来看，\"熊猫炼乳小包装12g商用家用甜品蛋挞咖啡奶茶奶油小馒头炼奶烘焙\" 价格区间为 4.0 到 44.0，价格较低，但可能不适合商业用途。而 \"熊猫炼乳商用家用烘培蛋挞奶油小馒头奶茶店专用小包装炼奶雀巢\" 价格区间为 59.0 到 99.0，价格略高，但更可能适合商业用途。同时，用户对 \"安佳\" 品牌有高偏好，但当前搜索结果中没有 \"安佳\" 品牌的产品。因此，我需要进一步筛选出价格在50元以内的产品，并查看是否有适合商业用途的炼乳。\n\nAction: click[753374003051]"
+    },
+    {
+      "role": "user",
+      "content": "Instruction: [SEP] 推荐一款商业甜品店用的炼乳，价格控制在50元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 熊猫炼乳12g10包 [SEP] 熊猫炼乳12g50包 [SEP] 熊猫炼乳12g 2包 [SEP] 熊猫炼乳12g30包 [SEP] 熊猫炼乳12g100包 [SEP] 熊猫炼乳12g20包 [SEP] 熊猫炼乳小包装12g商用家用甜品蛋挞咖啡奶茶奶油小馒头炼奶烘焙 [SEP] 价格: 4.0 to 44.0 [SEP] 店铺: 乐趣烘焙diy [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"颜色分类(未选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"熊猫炼乳12g10包\", \"熊猫炼乳12g50包\", \"熊猫炼乳12g 2包\", \"熊猫炼乳12g30包\", \"熊猫炼乳12g100包\", \"熊猫炼乳12g20包\"]"
+    },
+    {
+      "role": "assistant",
+      "content": "Thought: 当前商品为“熊猫炼乳小包装12g商用家用甜品蛋挞咖啡奶茶奶油小馒头炼奶烘焙”，价格区间为4.0到44.0元，明显低于用户预算的50元。然而，用户明确要求的是商业甜品店使用的产品，而该商品价格偏低，可能更适合家庭使用。此外，用户对“安佳”品牌有高偏好，但当前商品并非安佳品牌。因此，我需要寻找价格在50元以内、适合商业用途且品牌更符合用户偏好的产品。\n\nAction: click[back to search]"
+    },
+    {
+      "role": "user",
+      "content": "WebShop [SEP] 推荐一款商业甜品店用的炼乳，价格控制在50元左右。 [SEP] 推荐一款商业甜品店用的炼乳，价格控制在50元左右。 [SEP] Search\n\n搜索功能是否可用: True\n\n可点击的按钮: []"
+    }
+  ],
+  "current_observation_sent": "Thank you for shopping with us! [SEP] 推荐一款商业甜品店用的炼乳，价格控制在50元左右。 [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] 684362433648 [SEP] options [SEP] {\"\\u989c\\u8272\\u5206\\u7c7b\": \"\\u3010\\u5546\\u7528\\u3011185gx5\\u652f\"} [SEP] attrs [SEP] None [SEP] category [SEP] None [SEP] query [SEP] None [SEP] product category [SEP] None [SEP] Target [SEP] asin [SEP] options [SEP] attrs [SEP] price upper [SEP] instuction text [SEP] category [SEP] product category [SEP] query [SEP] Goal [SEP] None [SEP] Reward [SEP] Your score (min 0.0, max 1.0) [SEP] 1.0 [SEP] Reward Details [SEP] None\n\n搜索功能是否可用: False\n\n可点击的按钮: []",
+  "current_available_actions": {
+    "has_search_bar": false,
+    "clickables": []
+  },
+  "teacher_turns": [
+    {
+      "turn_1based": 4,
+      "actor": "teacher_sub_delta",
+      "policy_observation_raw": "WebShop [SEP] 推荐一款商业甜品店用的炼乳，价格控制在50元左右。 [SEP] 推荐一款商业甜品店用的炼乳，价格控制在50元左右。 [SEP] Search\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+      "policy_observation_sent": "WebShop [SEP] 推荐一款商业甜品店用的炼乳，价格控制在50元左右。 [SEP] 推荐一款商业甜品店用的炼乳，价格控制在50元左右。 [SEP] Search\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+      "available_actions": {
+        "has_search_bar": true,
+        "clickables": [
+          "search"
+        ]
+      },
+      "raw_model_response": "Thought: 用户需要商业甜品店用的炼乳，价格控制在50元左右。结合画像，她偏好烘焙用途，品牌上高偏好安佳、中偏好雀巢，且近14天频繁搜索“5支185g小支装炼乳”“沾馒头吃的奶油炼乳”“家用烘焙蛋挞挤压式炼乳”。前面已回到搜索页，先用挤压式、185g、烘焙商用等强区分词检索，看是否有安佳、雀巢或其他高匹配度的50元左右炼乳。\nAction: search[185g 挤压式 炼乳 商用 烘焙]",
+      "raw_extracted_action": "search[185g 挤压式 炼乳 商用 烘焙]",
+      "normalized_action": "search[185g 挤压式 炼乳 商用 烘焙]",
+      "executed_action": "search[185g 挤压式 炼乳 商用 烘焙]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 推荐一款商业甜品店用的炼乳，价格控制在50元左右。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 901964804605 [SEP] 熊猫炼乳185g支装咖啡伴侣黄金小馒头蛋挞专用挤压瓶装烘焙家用 [SEP] 9.0 to 37.0 [SEP] 829531599263 [SEP] 俄罗斯进口炼乳600g瓶装烘焙原料家商用奶茶馒头甜点咖啡奶茶炼奶 [SEP] 15.0 to 64.0 [SEP] 684362433648 [SEP] 熊猫牌炼乳小支家用烘焙练乳商用沾馒头吃的奶油练奶淡奶蛋挞挤压 [SEP] 21.0 to 212.0 [SEP] 683436048059 [SEP] 熊猫炼乳185g*24支整箱商用奶香小馒头奶茶店小包装烘焙咖啡炼奶 [SEP] 162.0 to 486.0 [SEP] 546055105501 [SEP] 炼乳灌装雀巢鹰麦炼奶小包装沾油炸小馒头的奶油面包烘焙材料商用 [SEP] 8.0 to 16.0 [SEP] 621843933360 [SEP] 雀巢鹰唛炼奶炼乳185g克原滋原味甜点蛋糕烘焙面包原料商用家用奶 [SEP] 10.0 to 60.0 [SEP] 761986686347 [SEP] 熊猫炼乳商用家用小包装蛋挞烘焙奶茶店专用12g*10袋奶油小馒头 [SEP] 3.0 to 38.0 [SEP] 668035696277 [SEP] 熊猫炼乳商用家用烘培蛋挞奶油小馒头奶茶店专用小包装炼奶雀巢 [SEP] 59.0 to 99.0 [SEP] 845706993870 [SEP] 雀巢鹰唛炼乳 牙膏型烘焙原料 蛋挞面包酱咖啡伴侣炼奶小支装185g [SEP] 5.0 to 58.0 [SEP] 631444362876 [SEP] 雀巢鹰唛炼奶炼乳草莓味185g 蛋挞面包咖啡淡奶调制烘焙烘焙原料 [SEP] 14.0 [SEP] 705958379697 [SEP] 雀巢鹰唛炼奶185g克支装加糖炼乳原味草莓巧克力原味烘焙原料 [SEP] 9.0 to 33.0 [SEP] 694315346766 [SEP] 香港雀巢鹰唛炼奶450g家用甜品炼乳烘培蛋挞奶茶店专用烘焙原材料 [SEP] 23.0 to 45.0 [SEP] 597065238221 [SEP] 熊猫牌调制炼奶炼乳12g*30包蛋挞饼干甜品早餐吐司家用烘焙原料 [SEP] 15.0 to 50.0 [SEP] 932557372901 [SEP] 【内购会】雀巢鹰唛原味脱脂炼奶奶酱炼乳烘焙原料自制甜点185g [SEP] 39.0 [SEP] 692299616778 [SEP] 【旗舰店】 雀巢鹰唛巧克力味炼奶奶酱炼乳烘焙原料185g*3支 [SEP] 50.0 [SEP] 657087536327 [SEP] 雀巢鹰唛脱脂原味草莓香浓巧克力炼奶炼乳早餐甜点烘焙原料185g [SEP] 8.0 to 35.0 [SEP] 925906871865 [SEP] 雀巢鹰唛炼乳原味咖啡伴侣调味烘焙原料185gx2支 [SEP] 49.0 [SEP] 753374003051 [SEP] 熊猫炼乳小包装12g商用家用甜品蛋挞咖啡奶茶奶油小馒头炼奶烘焙 [SEP] 4.0 to 44.0 [SEP] 814258151113 [SEP] 雀巢炼乳鹰唛炼奶350g罐装商用家用烘焙奶茶店专用蛋挞奶油甜练乳 [SEP] 16.0 to 598.0 [SEP] 937481176929 [SEP] 展艺炼乳小包装自制炼奶咖啡甜品无儿童家用奶茶专用烘焙家用商用 [SEP] 7.0 to 35.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"901964804605\", \"829531599263\", \"684362433648\", \"683436048059\", \"546055105501\", \"621843933360\", \"761986686347\", \"668035696277\", \"845706993870\", \"631444362876\", \"705958379697\", \"694315346766\", \"597065238221\", \"932557372901\", \"692299616778\", \"657087536327\", \"925906871865\", \"753374003051\", \"814258151113\", \"937481176929\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 推荐一款商业甜品店用的炼乳，价格控制在50元左右。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 901964804605 [SEP] 熊猫炼乳185g支装咖啡伴侣黄金小馒头蛋挞专用挤压瓶装烘焙家用 [SEP] 9.0 to 37.0 [SEP] 829531599263 [SEP] 俄罗斯进口炼乳600g瓶装烘焙原料家商用奶茶馒头甜点咖啡奶茶炼奶 [SEP] 15.0 to 64.0 [SEP] 684362433648 [SEP] 熊猫牌炼乳小支家用烘焙练乳商用沾馒头吃的奶油练奶淡奶蛋挞挤压 [SEP] 21.0 to 212.0 [SEP] 683436048059 [SEP] 熊猫炼乳185g*24支整箱商用奶香小馒头奶茶店小包装烘焙咖啡炼奶 [SEP] 162.0 to 486.0 [SEP] 546055105501 [SEP] 炼乳灌装雀巢鹰麦炼奶小包装沾油炸小馒头的奶油面包烘焙材料商用 [SEP] 8.0 to 16.0 [SEP] 621843933360 [SEP] 雀巢鹰唛炼奶炼乳185g克原滋原味甜点蛋糕烘焙面包原料商用家用奶 [SEP] 10.0 to 60.0 [SEP] 761986686347 [SEP] 熊猫炼乳商用家用小包装蛋挞烘焙奶茶店专用12g*10袋奶油小馒头 [SEP] 3.0 to 38.0 [SEP] 668035696277 [SEP] 熊猫炼乳商用家用烘培蛋挞奶油小馒头奶茶店专用小包装炼奶雀巢 [SEP] 59.0 to 99.0 [SEP] 845706993870 [SEP] 雀巢鹰唛炼乳 牙膏型烘焙原料 蛋挞面包酱咖啡伴侣炼奶小支装185g [SEP] 5.0 to 58.0 [SEP] 631444362876 [SEP] 雀巢鹰唛炼奶炼乳草莓味185g 蛋挞面包咖啡淡奶调制烘焙烘焙原料 [SEP] 14.0 [SEP] 705958379697 [SEP] 雀巢鹰唛炼奶185g克支装加糖炼乳原味草莓巧克力原味烘焙原料 [SEP] 9.0 to 33.0 [SEP] 694315346766 [SEP] 香港雀巢鹰唛炼奶450g家用甜品炼乳烘培蛋挞奶茶店专用烘焙原材料 [SEP] 23.0 to 45.0 [SEP] 597065238221 [SEP] 熊猫牌调制炼奶炼乳12g*30包蛋挞饼干甜品早餐吐司家用烘焙原料 [SEP] 15.0 to 50.0 [SEP] 932557372901 [SEP] 【内购会】雀巢鹰唛原味脱脂炼奶奶酱炼乳烘焙原料自制甜点185g [SEP] 39.0 [SEP] 692299616778 [SEP] 【旗舰店】 雀巢鹰唛巧克力味炼奶奶酱炼乳烘焙原料185g*3支 [SEP] 50.0 [SEP] 657087536327 [SEP] 雀巢鹰唛脱脂原味草莓香浓巧克力炼奶炼乳早餐甜点烘焙原料185g [SEP] 8.0 to 35.0 [SEP] 925906871865 [SEP] 雀巢鹰唛炼乳原味咖啡伴侣调味烘焙原料185gx2支 [SEP] 49.0 [SEP] 753374003051 [SEP] 熊猫炼乳小包装12g商用家用甜品蛋挞咖啡奶茶奶油小馒头炼奶烘焙 [SEP] 4.0 to 44.0 [SEP] 814258151113 [SEP] 雀巢炼乳鹰唛炼奶350g罐装商用家用烘焙奶茶店专用蛋挞奶油甜练乳 [SEP] 16.0 to 598.0 [SEP] 937481176929 [SEP] 展艺炼乳小包装自制炼奶咖啡甜品无儿童家用奶茶专用烘焙家用商用 [SEP] 7.0 to 35.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"901964804605\", \"829531599263\", \"684362433648\", \"683436048059\", \"546055105501\", \"621843933360\", \"761986686347\", \"668035696277\", \"845706993870\", \"631444362876\", \"705958379697\", \"694315346766\", \"597065238221\", \"932557372901\", \"692299616778\", \"657087536327\", \"925906871865\", \"753374003051\", \"814258151113\", \"937481176929\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "next >",
+          "901964804605",
+          "829531599263",
+          "684362433648",
+          "683436048059",
+          "546055105501",
+          "621843933360",
+          "761986686347",
+          "668035696277",
+          "845706993870",
+          "631444362876",
+          "705958379697",
+          "694315346766",
+          "597065238221",
+          "932557372901",
+          "692299616778",
+          "657087536327",
+          "925906871865",
+          "753374003051",
+          "814258151113",
+          "937481176929"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "results",
+        "current_item_asin": null,
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {},
+        "option_insertion_order": [],
+        "group_revisit_counts": {},
+        "unselected_groups": [],
+        "single_valid_groups": {},
+        "initial_price_range": null,
+        "displayed_price": null,
+        "price_driver_group": null,
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": "185g 挤压式 炼乳 商用 烘焙",
+        "no_progress_search_streak": 1,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "37ba7b6f013d64b794fff20c8622bf8beb0770ba17f7edf5283b5aa156a49beb",
+      "latency_s": 0.0395
+    },
+    {
+      "turn_1based": 5,
+      "actor": "teacher_sub_delta",
+      "policy_observation_raw": "Instruction: [SEP] 推荐一款商业甜品店用的炼乳，价格控制在50元左右。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 901964804605 [SEP] 熊猫炼乳185g支装咖啡伴侣黄金小馒头蛋挞专用挤压瓶装烘焙家用 [SEP] 9.0 to 37.0 [SEP] 829531599263 [SEP] 俄罗斯进口炼乳600g瓶装烘焙原料家商用奶茶馒头甜点咖啡奶茶炼奶 [SEP] 15.0 to 64.0 [SEP] 684362433648 [SEP] 熊猫牌炼乳小支家用烘焙练乳商用沾馒头吃的奶油练奶淡奶蛋挞挤压 [SEP] 21.0 to 212.0 [SEP] 683436048059 [SEP] 熊猫炼乳185g*24支整箱商用奶香小馒头奶茶店小包装烘焙咖啡炼奶 [SEP] 162.0 to 486.0 [SEP] 546055105501 [SEP] 炼乳灌装雀巢鹰麦炼奶小包装沾油炸小馒头的奶油面包烘焙材料商用 [SEP] 8.0 to 16.0 [SEP] 621843933360 [SEP] 雀巢鹰唛炼奶炼乳185g克原滋原味甜点蛋糕烘焙面包原料商用家用奶 [SEP] 10.0 to 60.0 [SEP] 761986686347 [SEP] 熊猫炼乳商用家用小包装蛋挞烘焙奶茶店专用12g*10袋奶油小馒头 [SEP] 3.0 to 38.0 [SEP] 668035696277 [SEP] 熊猫炼乳商用家用烘培蛋挞奶油小馒头奶茶店专用小包装炼奶雀巢 [SEP] 59.0 to 99.0 [SEP] 845706993870 [SEP] 雀巢鹰唛炼乳 牙膏型烘焙原料 蛋挞面包酱咖啡伴侣炼奶小支装185g [SEP] 5.0 to 58.0 [SEP] 631444362876 [SEP] 雀巢鹰唛炼奶炼乳草莓味185g 蛋挞面包咖啡淡奶调制烘焙烘焙原料 [SEP] 14.0 [SEP] 705958379697 [SEP] 雀巢鹰唛炼奶185g克支装加糖炼乳原味草莓巧克力原味烘焙原料 [SEP] 9.0 to 33.0 [SEP] 694315346766 [SEP] 香港雀巢鹰唛炼奶450g家用甜品炼乳烘培蛋挞奶茶店专用烘焙原材料 [SEP] 23.0 to 45.0 [SEP] 597065238221 [SEP] 熊猫牌调制炼奶炼乳12g*30包蛋挞饼干甜品早餐吐司家用烘焙原料 [SEP] 15.0 to 50.0 [SEP] 932557372901 [SEP] 【内购会】雀巢鹰唛原味脱脂炼奶奶酱炼乳烘焙原料自制甜点185g [SEP] 39.0 [SEP] 692299616778 [SEP] 【旗舰店】 雀巢鹰唛巧克力味炼奶奶酱炼乳烘焙原料185g*3支 [SEP] 50.0 [SEP] 657087536327 [SEP] 雀巢鹰唛脱脂原味草莓香浓巧克力炼奶炼乳早餐甜点烘焙原料185g [SEP] 8.0 to 35.0 [SEP] 925906871865 [SEP] 雀巢鹰唛炼乳原味咖啡伴侣调味烘焙原料185gx2支 [SEP] 49.0 [SEP] 753374003051 [SEP] 熊猫炼乳小包装12g商用家用甜品蛋挞咖啡奶茶奶油小馒头炼奶烘焙 [SEP] 4.0 to 44.0 [SEP] 814258151113 [SEP] 雀巢炼乳鹰唛炼奶350g罐装商用家用烘焙奶茶店专用蛋挞奶油甜练乳 [SEP] 16.0 to 598.0 [SEP] 937481176929 [SEP] 展艺炼乳小包装自制炼奶咖啡甜品无儿童家用奶茶专用烘焙家用商用 [SEP] 7.0 to 35.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"901964804605\", \"829531599263\", \"684362433648\", \"683436048059\", \"546055105501\", \"621843933360\", \"761986686347\", \"668035696277\", \"845706993870\", \"631444362876\", \"705958379697\", \"694315346766\", \"597065238221\", \"932557372901\", \"692299616778\", \"657087536327\", \"925906871865\", \"753374003051\", \"814258151113\", \"937481176929\"]",
+      "policy_observation_sent": "Instruction: [SEP] 推荐一款商业甜品店用的炼乳，价格控制在50元左右。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 901964804605 [SEP] 熊猫炼乳185g支装咖啡伴侣黄金小馒头蛋挞专用挤压瓶装烘焙家用 [SEP] 9.0 to 37.0 [SEP] 829531599263 [SEP] 俄罗斯进口炼乳600g瓶装烘焙原料家商用奶茶馒头甜点咖啡奶茶炼奶 [SEP] 15.0 to 64.0 [SEP] 684362433648 [SEP] 熊猫牌炼乳小支家用烘焙练乳商用沾馒头吃的奶油练奶淡奶蛋挞挤压 [SEP] 21.0 to 212.0 [SEP] 683436048059 [SEP] 熊猫炼乳185g*24支整箱商用奶香小馒头奶茶店小包装烘焙咖啡炼奶 [SEP] 162.0 to 486.0 [SEP] 546055105501 [SEP] 炼乳灌装雀巢鹰麦炼奶小包装沾油炸小馒头的奶油面包烘焙材料商用 [SEP] 8.0 to 16.0 [SEP] 621843933360 [SEP] 雀巢鹰唛炼奶炼乳185g克原滋原味甜点蛋糕烘焙面包原料商用家用奶 [SEP] 10.0 to 60.0 [SEP] 761986686347 [SEP] 熊猫炼乳商用家用小包装蛋挞烘焙奶茶店专用12g*10袋奶油小馒头 [SEP] 3.0 to 38.0 [SEP] 668035696277 [SEP] 熊猫炼乳商用家用烘培蛋挞奶油小馒头奶茶店专用小包装炼奶雀巢 [SEP] 59.0 to 99.0 [SEP] 845706993870 [SEP] 雀巢鹰唛炼乳 牙膏型烘焙原料 蛋挞面包酱咖啡伴侣炼奶小支装185g [SEP] 5.0 to 58.0 [SEP] 631444362876 [SEP] 雀巢鹰唛炼奶炼乳草莓味185g 蛋挞面包咖啡淡奶调制烘焙烘焙原料 [SEP] 14.0 [SEP] 705958379697 [SEP] 雀巢鹰唛炼奶185g克支装加糖炼乳原味草莓巧克力原味烘焙原料 [SEP] 9.0 to 33.0 [SEP] 694315346766 [SEP] 香港雀巢鹰唛炼奶450g家用甜品炼乳烘培蛋挞奶茶店专用烘焙原材料 [SEP] 23.0 to 45.0 [SEP] 597065238221 [SEP] 熊猫牌调制炼奶炼乳12g*30包蛋挞饼干甜品早餐吐司家用烘焙原料 [SEP] 15.0 to 50.0 [SEP] 932557372901 [SEP] 【内购会】雀巢鹰唛原味脱脂炼奶奶酱炼乳烘焙原料自制甜点185g [SEP] 39.0 [SEP] 692299616778 [SEP] 【旗舰店】 雀巢鹰唛巧克力味炼奶奶酱炼乳烘焙原料185g*3支 [SEP] 50.0 [SEP] 657087536327 [SEP] 雀巢鹰唛脱脂原味草莓香浓巧克力炼奶炼乳早餐甜点烘焙原料185g [SEP] 8.0 to 35.0 [SEP] 925906871865 [SEP] 雀巢鹰唛炼乳原味咖啡伴侣调味烘焙原料185gx2支 [SEP] 49.0 [SEP] 753374003051 [SEP] 熊猫炼乳小包装12g商用家用甜品蛋挞咖啡奶茶奶油小馒头炼奶烘焙 [SEP] 4.0 to 44.0 [SEP] 814258151113 [SEP] 雀巢炼乳鹰唛炼奶350g罐装商用家用烘焙奶茶店专用蛋挞奶油甜练乳 [SEP] 16.0 to 598.0 [SEP] 937481176929 [SEP] 展艺炼乳小包装自制炼奶咖啡甜品无儿童家用奶茶专用烘焙家用商用 [SEP] 7.0 to 35.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"901964804605\", \"829531599263\", \"684362433648\", \"683436048059\", \"546055105501\", \"621843933360\", \"761986686347\", \"668035696277\", \"845706993870\", \"631444362876\", \"705958379697\", \"694315346766\", \"597065238221\", \"932557372901\", \"692299616778\", \"657087536327\", \"925906871865\", \"753374003051\", \"814258151113\", \"937481176929\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "next >",
+          "901964804605",
+          "829531599263",
+          "684362433648",
+          "683436048059",
+          "546055105501",
+          "621843933360",
+          "761986686347",
+          "668035696277",
+          "845706993870",
+          "631444362876",
+          "705958379697",
+          "694315346766",
+          "597065238221",
+          "932557372901",
+          "692299616778",
+          "657087536327",
+          "925906871865",
+          "753374003051",
+          "814258151113",
+          "937481176929"
+        ]
+      },
+      "raw_model_response": "Thought: 搜索结果中商品684362433648“熊猫牌炼乳小支家用烘焙练乳商用沾馒头吃的奶油练奶淡奶蛋挞挤压”（价格21.0到212.0元）高度贴合用户的商业甜品店/商用需求，同时也几乎完整命中她近14天搜索的小支、沾馒头吃的奶油、家用烘焙、蛋挞、挤压等偏好词。先进详情页查看其具体规格（尤其是是否有5支185g装）及价格是否在50元左右。\nAction: click[684362433648]",
+      "raw_extracted_action": "click[684362433648]",
+      "normalized_action": "click[684362433648]",
+      "executed_action": "click[684362433648]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 推荐一款商业甜品店用的炼乳，价格控制在50元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 【尝鲜】185gx1支 [SEP] 【划算】185gx2支 [SEP] 【商用】185gx5支 [SEP] 【量贩】185gx3支 [SEP] 【批发】185gx12支 [SEP] 【整箱】185gx24支 [SEP] 熊猫牌炼乳小支家用烘焙练乳商用沾馒头吃的奶油练奶淡奶蛋挞挤压 [SEP] 价格: 21.0 to 212.0 [SEP] 店铺: 星夜食品 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"【尝鲜】185gx1支\", \"【划算】185gx2支\", \"【商用】185gx5支\", \"【量贩】185gx3支\", \"【批发】185gx12支\", \"【整箱】185gx24支\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 推荐一款商业甜品店用的炼乳，价格控制在50元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 【尝鲜】185gx1支 [SEP] 【划算】185gx2支 [SEP] 【商用】185gx5支 [SEP] 【量贩】185gx3支 [SEP] 【批发】185gx12支 [SEP] 【整箱】185gx24支 [SEP] 熊猫牌炼乳小支家用烘焙练乳商用沾馒头吃的奶油练奶淡奶蛋挞挤压 [SEP] 价格: 21.0 to 212.0 [SEP] 店铺: 星夜食品 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"颜色分类(未选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"【尝鲜】185gx1支\", \"【划算】185gx2支\", \"【商用】185gx5支\", \"【量贩】185gx3支\", \"【批发】185gx12支\", \"【整箱】185gx24支\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "【尝鲜】185gx1支",
+          "【划算】185gx2支",
+          "【商用】185gx5支",
+          "【量贩】185gx3支",
+          "【批发】185gx12支",
+          "【整箱】185gx24支"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item",
+        "current_item_asin": "684362433648",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {},
+        "option_insertion_order": [],
+        "group_revisit_counts": {},
+        "unselected_groups": [
+          "颜色分类"
+        ],
+        "single_valid_groups": {},
+        "initial_price_range": {
+          "low": 21.0,
+          "high": 212.0,
+          "is_range": true,
+          "raw_text": "21.0 to 212.0"
+        },
+        "displayed_price": {
+          "low": 21.0,
+          "high": 212.0,
+          "is_range": true,
+          "raw_text": "21.0 to 212.0"
+        },
+        "price_driver_group": null,
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "bed3cb0e74770d47e9961bf44523e8b7b3772de5c232dbf4d443f0bfc7581bdb",
+      "latency_s": 0.0165
+    },
+    {
+      "turn_1based": 6,
+      "actor": "teacher_sub_delta",
+      "policy_observation_raw": "Instruction: [SEP] 推荐一款商业甜品店用的炼乳，价格控制在50元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 【尝鲜】185gx1支 [SEP] 【划算】185gx2支 [SEP] 【商用】185gx5支 [SEP] 【量贩】185gx3支 [SEP] 【批发】185gx12支 [SEP] 【整箱】185gx24支 [SEP] 熊猫牌炼乳小支家用烘焙练乳商用沾馒头吃的奶油练奶淡奶蛋挞挤压 [SEP] 价格: 21.0 to 212.0 [SEP] 店铺: 星夜食品 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"【尝鲜】185gx1支\", \"【划算】185gx2支\", \"【商用】185gx5支\", \"【量贩】185gx3支\", \"【批发】185gx12支\", \"【整箱】185gx24支\"]",
+      "policy_observation_sent": "Instruction: [SEP] 推荐一款商业甜品店用的炼乳，价格控制在50元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 【尝鲜】185gx1支 [SEP] 【划算】185gx2支 [SEP] 【商用】185gx5支 [SEP] 【量贩】185gx3支 [SEP] 【批发】185gx12支 [SEP] 【整箱】185gx24支 [SEP] 熊猫牌炼乳小支家用烘焙练乳商用沾馒头吃的奶油练奶淡奶蛋挞挤压 [SEP] 价格: 21.0 to 212.0 [SEP] 店铺: 星夜食品 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"颜色分类(未选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"【尝鲜】185gx1支\", \"【划算】185gx2支\", \"【商用】185gx5支\", \"【量贩】185gx3支\", \"【批发】185gx12支\", \"【整箱】185gx24支\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "【尝鲜】185gx1支",
+          "【划算】185gx2支",
+          "【商用】185gx5支",
+          "【量贩】185gx3支",
+          "【批发】185gx12支",
+          "【整箱】185gx24支"
+        ]
+      },
+      "raw_model_response": "Thought: 该商品颜色分类下正好有“【商用】185gx5支”规格，直接对应用户的“商业甜品店用”需求和近14天搜索的“5支185g小支装炼乳”，标题也完整包含“家用烘焙”“沾馒头吃的奶油”“蛋挞”“挤压”等核心诉求。按规格区间21.0到212.0元（1支到24支）估算，5支装正处于50元左右。先显式点击选中“【商用】185gx5支”规格。\nAction: click[【商用】185gx5支]",
+      "raw_extracted_action": "click[【商用】185gx5支]",
+      "normalized_action": "click[【商用】185gx5支]",
+      "executed_action": "click[【商用】185gx5支]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 推荐一款商业甜品店用的炼乳，价格控制在50元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 【尝鲜】185gx1支 [SEP] 【划算】185gx2支 [SEP] 【商用】185gx5支 [SEP] 【量贩】185gx3支 [SEP] 【批发】185gx12支 [SEP] 【整箱】185gx24支 [SEP] 熊猫牌炼乳小支家用烘焙练乳商用沾馒头吃的奶油练奶淡奶蛋挞挤压 [SEP] 价格: 50 [SEP] 店铺: 星夜食品 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"【尝鲜】185gx1支\", \"【划算】185gx2支\", \"【商用】185gx5支\", \"【量贩】185gx3支\", \"【批发】185gx12支\", \"【整箱】185gx24支\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 推荐一款商业甜品店用的炼乳，价格控制在50元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 【尝鲜】185gx1支 [SEP] 【划算】185gx2支 [SEP] 【商用】185gx5支 [SEP] 【量贩】185gx3支 [SEP] 【批发】185gx12支 [SEP] 【整箱】185gx24支 [SEP] 熊猫牌炼乳小支家用烘焙练乳商用沾馒头吃的奶油练奶淡奶蛋挞挤压 [SEP] 价格: 50 [SEP] 店铺: 星夜食品 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"颜色分类\": \"【商用】185gx5支\"} | 未选规格组: []\n[价格参考] 当前显示单项标价: 50（进页时商品区间价: 21.0 to 212.0；页面仅展示单个规格组的参考标价，并非叠加总价或最终结算价，请结合商品区间价与自身需求综合判断）\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"【尝鲜】185gx1支\", \"【划算】185gx2支\", \"【商用】185gx5支\", \"【量贩】185gx3支\", \"【批发】185gx12支\", \"【整箱】185gx24支\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "【尝鲜】185gx1支",
+          "【划算】185gx2支",
+          "【商用】185gx5支",
+          "【量贩】185gx3支",
+          "【批发】185gx12支",
+          "【整箱】185gx24支"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item",
+        "current_item_asin": "684362433648",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {
+          "颜色分类": "【商用】185gx5支"
+        },
+        "option_insertion_order": [
+          "颜色分类"
+        ],
+        "group_revisit_counts": {},
+        "unselected_groups": [],
+        "single_valid_groups": {},
+        "initial_price_range": {
+          "low": 21.0,
+          "high": 212.0,
+          "is_range": true,
+          "raw_text": "21.0 to 212.0"
+        },
+        "displayed_price": {
+          "low": 50.0,
+          "high": 50.0,
+          "is_range": false,
+          "raw_text": "50"
+        },
+        "price_driver_group": "颜色分类",
+        "price_jump_detected": true,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "97d54f5d6e541eea43468af02b04762c8c01b6e9f69eec339da7ad50c7a52ebe",
+      "latency_s": 0.0113
+    },
+    {
+      "turn_1based": 7,
+      "actor": "teacher_sub_delta",
+      "policy_observation_raw": "Instruction: [SEP] 推荐一款商业甜品店用的炼乳，价格控制在50元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 【尝鲜】185gx1支 [SEP] 【划算】185gx2支 [SEP] 【商用】185gx5支 [SEP] 【量贩】185gx3支 [SEP] 【批发】185gx12支 [SEP] 【整箱】185gx24支 [SEP] 熊猫牌炼乳小支家用烘焙练乳商用沾馒头吃的奶油练奶淡奶蛋挞挤压 [SEP] 价格: 50 [SEP] 店铺: 星夜食品 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"【尝鲜】185gx1支\", \"【划算】185gx2支\", \"【商用】185gx5支\", \"【量贩】185gx3支\", \"【批发】185gx12支\", \"【整箱】185gx24支\"]",
+      "policy_observation_sent": "Instruction: [SEP] 推荐一款商业甜品店用的炼乳，价格控制在50元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 【尝鲜】185gx1支 [SEP] 【划算】185gx2支 [SEP] 【商用】185gx5支 [SEP] 【量贩】185gx3支 [SEP] 【批发】185gx12支 [SEP] 【整箱】185gx24支 [SEP] 熊猫牌炼乳小支家用烘焙练乳商用沾馒头吃的奶油练奶淡奶蛋挞挤压 [SEP] 价格: 50 [SEP] 店铺: 星夜食品 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"颜色分类\": \"【商用】185gx5支\"} | 未选规格组: []\n[价格参考] 当前显示单项标价: 50（进页时商品区间价: 21.0 to 212.0；页面仅展示单个规格组的参考标价，并非叠加总价或最终结算价，请结合商品区间价与自身需求综合判断）\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"【尝鲜】185gx1支\", \"【划算】185gx2支\", \"【商用】185gx5支\", \"【量贩】185gx3支\", \"【批发】185gx12支\", \"【整箱】185gx24支\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "【尝鲜】185gx1支",
+          "【划算】185gx2支",
+          "【商用】185gx5支",
+          "【量贩】185gx3支",
+          "【批发】185gx12支",
+          "【整箱】185gx24支"
+        ]
+      },
+      "raw_model_response": "Thought: 选中“【商用】185gx5支”后，页面显示价格恰好为50元，精准契合用户“商业甜品店用、价格控制在50元左右”的硬需求；同时该商品为挤压小支装，兼顾商用与家用烘焙、蛋挞、沾馒头等画像偏好及近14天高频搜索词，且所有规格组均已正确选中。信息已充分匹配，直接点击购买完成下单。\nAction: click[buy now]",
+      "raw_extracted_action": "click[buy now]",
+      "normalized_action": "click[buy now]",
+      "executed_action": "click[buy now]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Thank you for shopping with us! [SEP] 推荐一款商业甜品店用的炼乳，价格控制在50元左右。 [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] 684362433648 [SEP] options [SEP] {\"\\u989c\\u8272\\u5206\\u7c7b\": \"\\u3010\\u5546\\u7528\\u3011185gx5\\u652f\"} [SEP] attrs [SEP] None [SEP] category [SEP] None [SEP] query [SEP] None [SEP] product category [SEP] None [SEP] Target [SEP] asin [SEP] options [SEP] attrs [SEP] price upper [SEP] instuction text [SEP] category [SEP] product category [SEP] query [SEP] Goal [SEP] None [SEP] Reward [SEP] Your score (min 0.0, max 1.0) [SEP] 1.0 [SEP] Reward Details [SEP] None\n\n搜索功能是否可用: False\n\n可点击的按钮: []",
+      "post_step_observation_sent": "Thank you for shopping with us! [SEP] 推荐一款商业甜品店用的炼乳，价格控制在50元左右。 [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] 684362433648 [SEP] options [SEP] {\"\\u989c\\u8272\\u5206\\u7c7b\": \"\\u3010\\u5546\\u7528\\u3011185gx5\\u652f\"} [SEP] attrs [SEP] None [SEP] category [SEP] None [SEP] query [SEP] None [SEP] product category [SEP] None [SEP] Target [SEP] asin [SEP] options [SEP] attrs [SEP] price upper [SEP] instuction text [SEP] category [SEP] product category [SEP] query [SEP] Goal [SEP] None [SEP] Reward [SEP] Your score (min 0.0, max 1.0) [SEP] 1.0 [SEP] Reward Details [SEP] None\n\n搜索功能是否可用: False\n\n可点击的按钮: []",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": []
+      },
+      "step_done": true,
+      "terminated_by": "terminal_done",
+      "tracker_state_snapshot": {
+        "page_type": "done",
+        "current_item_asin": "684362433648",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {
+          "颜色分类": "【商用】185gx5支"
+        },
+        "option_insertion_order": [
+          "颜色分类"
+        ],
+        "group_revisit_counts": {},
+        "unselected_groups": [],
+        "single_valid_groups": {},
+        "initial_price_range": {
+          "low": 21.0,
+          "high": 212.0,
+          "is_range": true,
+          "raw_text": "21.0 to 212.0"
+        },
+        "displayed_price": {
+          "low": 50.0,
+          "high": 50.0,
+          "is_range": false,
+          "raw_text": "50"
+        },
+        "price_driver_group": "颜色分类",
+        "price_jump_detected": true,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "8b98d38da81131f071f9fd86079cf9c96acbb9114f0650bd7cbc962d0edc80b4",
+      "latency_s": 0.0105
+    }
+  ],
+  "terminal_metrics": {
+    "r_loose": 1.0,
+    "r_strict": 1.0,
+    "r_succ": 1.0,
+    "r_finish": 1.0,
+    "r_category": 1.0,
+    "r_attribute": 1.0,
+    "r_option": 1.0,
+    "r_price": 1.0,
+    "r_alpha": 1.0
+  },
+  "terminal_purchase": {
+    "asin": "684362433648",
+    "attributes": [
+      "小支",
+      "家用",
+      "沾馒头吃",
+      "奶油",
+      "淡奶"
+    ],
+    "category": "粮油调味/速食/干货/烘焙›烘焙原料/辅料/食品添加剂›烘培原料›奶精炼乳",
+    "instruction_text": "提供下商业甜品店制作时用的淡奶油炼乳，要分成独立小支包装，需要5支，平时在家也适合沾馒头吃，价格控制在50元左右就可以。",
+    "name": "熊猫牌炼乳小支家用烘焙练乳商用沾馒头吃的奶油练奶淡奶蛋挞挤压",
+    "options": {
+      "颜色分类": "【商用】185gx5支"
+    },
+    "price": 86.69709183635472,
+    "product_category": "",
+    "query": null
+  },
+  "duplicate_or_rejected_submissions": []
+}

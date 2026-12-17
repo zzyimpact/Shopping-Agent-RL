@@ -1,0 +1,610 @@
+{
+  "schema_version": "sft-v2-delta-session-v1",
+  "session_id": "delta_case_a2_019_9d7bc0ba",
+  "anon_case_id": "case_a2_019",
+  "source_candidate_id": "a1_err_prefix_018",
+  "task_id": "851114812142",
+  "scenario": "single_persona",
+  "config_type": "teacher_delta_gamma",
+  "isolation_level": "restricted_context_procedural",
+  "teacher_actor": "teacher_sub_delta",
+  "harness_version": "v2.2-v2_default",
+  "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+  "env_seed": 1,
+  "branch_turn_1based": 3,
+  "max_teacher_steps": 10,
+  "created_at": "2026-12-17 16:17:49 CST",
+  "updated_at": "2026-12-17 16:18:53 CST",
+  "status": "completed_env",
+  "stop_status": "terminal_done",
+  "stop_note": null,
+  "env_done": true,
+  "prefix_replay_s": 0.039,
+  "env_step_total_s": 0.554,
+  "prefix_raw_responses": [
+    "Thought: 用户需要一款价格在300元左右的PS5游戏，且有现货能立即发货。由于搜索功能可用，我将首先搜索与用户需求高度匹配的关键词，如“PS5游戏 现货 300元”以快速定位符合需求的商品。\nAction: search[PS5游戏 现货 300元]",
+    "Thought: 用户需要一款价格在300元左右的PS5游戏，且有现货能立即发货。当前页面显示多个商品，其中“710401701827”和“718757944940”是价格在299元左右的PS5游戏，且标明“现货”。优先选择价格接近300元且符合用户需求的商品。\nAction: click[710401701827]"
+  ],
+  "prefix_messages": [
+    {
+      "role": "system",
+      "content": "你正在进行一次网上购物模拟，目标是从商品库中选购最符合需求的商品。\n我会提供他们的目标商品以及个人文档。请注意，商品库中存在大量同类商品，你必须通过合理操作，综合分析用户需求和当前页面信息，最终购买到最符合用户要求的商品。\n购物流程采用多轮对话形式，每一轮我会提供当前页面的观察结果，以及你可执行的操作列表。你需要根据当前状态和可选操作，选择并执行最合适的一步。\n\n操作分为两类：\n1. 搜索操作\n    格式：search[关键词]\n    你可以根据当前需求，自主决定搜索关键词。\n    只有在搜索功能可用时，才能使用该操作。\n2. 点击操作\n    格式：click[值]\n    你只能点击当前可用操作列表中的按钮或选项，值必须严格对应操作列表中的内容。\n\n规则说明：\n1. 在点击【购买】前，必须至少选择一个商品规格（如颜色、尺码等）。\n2. 你的目标是综合所有已知信息，通过搜索、筛选和选择，最终购买到“最符合需求的”商品，而非随意购买任意商品。\n3. 如果你给出的操作在当前环境中不可执行，则页面不会有任何变化。\n4. 提示：当你点击某一个商品规格时，页面其他信息不会发生变化，但该规格会被选中。请据此判断后续操作。\n\n输出格式\n在每一步，你必须按照下面格式输出：\nThought: 简要说明你在当前状态下的思考过程和操作依据。\nAction: 用规定格式输出你选择的操作。\n\n用户的个人文档是：{\"交易特征\": {\"优惠券使用率\": 0.3, \"复购率\": 0.75, \"平均客单价\": 350, \"支付方式偏好\": \"支付宝\", \"是否促销敏感\": false, \"近30天消费金额\": 2800, \"近90天订单数\": 8}, \"人口属性\": {\"会员等级\": \"黄金会员\", \"年龄段\": \"25-34, \", \"性别\": \"男\", \"消费等级\": \"中\"}, \"兴趣偏好\": {\"品牌偏好\": [{\"偏好程度\": \"高\", \"品牌名称\": \"PlayStation\"}, {\"偏好程度\": \"中\", \"品牌名称\": \"Xbox\"}, {\"偏好程度\": \"低\", \"品牌名称\": \"Nintendo\"}], \"商品属性偏好\": {\"价格区间\": {\"最大值\": 500, \"最小值\": 200}, \"功能\": [\"联机对战\"], \"尺码偏好\": {\"上衣\": \", \", \"内衣\": \", \", \"裙装\": \", \", \"裤子\": \", \", \"鞋码\": \", \"}, \"材质\": [\"塑料\", \"金属\"], \"颜色\": [\"黑色\", \"蓝色\", \"红色\"], \"风格\": [\"科幻\", \"军事\", \"冒险\"]}, \"类目偏好\": {\"家居生活\": \"低\", \"数码电子\": \"高\", \"游戏\": \"高\", \"运动户外\": \"中\"}}, \"地区信息\": {\"区县\": \"南山区\", \"城市\": \"深圳市\", \"时区\": \"UTC+8, \", \"省份\": \"广东省\"}, \"最后更新时间\": \"2023-11-05T09:15:00Z\", \"注册时间\": \"2021-03-15T14:22:00Z\", \"注册渠道\": \"App\", \"用户标签\": [\"游戏爱好者\", \"联机游戏玩家\", \"数码达人\", \"中高端消费\"], \"行为特征\": {\"常用设备\": \"安卓手机\", \"日均浏览时长\": 1800, \"最近14天关注店铺\": [], \"最近14天加购商品\": [], \"最近14天搜索关键词\": [\"简体中文使命召唤21黑色行动6游戏\", \"全新未拆支持全程联网游戏\", \"配港服账号和加速器的游戏\"], \"最近14天收藏商品\": [], \"活跃时间段\": [19, 20, 21, 22], \"近7天访问次数\": 12}}"
+    },
+    {
+      "role": "user",
+      "content": "需要一款价格在300元左右的PS5游戏，有现货能立即发货的。\n\n搜索功能是否可用: True\n\n可点击的按钮: []"
+    },
+    {
+      "role": "assistant",
+      "content": "Thought: 用户需要一款价格在300元左右的PS5游戏，且有现货能立即发货。由于搜索功能可用，我将首先搜索与用户需求高度匹配的关键词，如“PS5游戏 现货 300元”以快速定位符合需求的商品。\nAction: search[PS5游戏 现货 300元]"
+    },
+    {
+      "role": "user",
+      "content": "Instruction: [SEP] 需要一款价格在300元左右的PS5游戏，有现货能立即发货的。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 942133003945 [SEP] 香港直邮 中文 PS5游戏光盘 宇宙机器人 太空机器人 Astro Bot PS5游戏 现货 [SEP] 379.0 [SEP] 830882121808 [SEP] 香港直邮 PS5游戏光盘 港行中文原封 勇者斗恶龙3 HD-2D 首发版 PS5游戏 现货 [SEP] 308.0 [SEP] 901383542656 [SEP] PS5全新游戏 忍者龙剑传2黑之章 忍龙2 港版中文 原封现货 [SEP] 210.0 to 255.0 [SEP] 750808072822 [SEP] 现货 索尼PS5游戏 赛博朋克2077 终极版 含DLC 往日之影 自由幻局 中文游戏 [SEP] 445.0 to 448.0 [SEP] 785592245589 [SEP] PS5游戏 F1 足球经理2024 F1 Manager24 赛车游戏 中文版 现货 [SEP] 230.0 [SEP] 755496528896 [SEP] 港版海外版 索尼PS5游戏 战神5 诸神黄昏 中文 God of War Ragnarok 现货 [SEP] 328.0 to 338.0 [SEP] 744868498860 [SEP] 索尼PS5游戏 漫威蜘蛛侠2 Spider-Man 2 动作游戏 港版中文 现货 [SEP] 252.0 to 288.0 [SEP] 895493081960 [SEP] 索尼PS5游戏 双影奇境 幻裂奇境 双人成行2续作 双女二手中文现货 [SEP] 245.0 to 270.0 [SEP] 710401701827 [SEP] 现货全新PS5模拟经营游戏 过山车之星 中文正版 索尼PS5版 云霄飞车 Console Edition [SEP] 299.0 [SEP] 718757944940 [SEP] 现货全新索尼PS5游戏 死亡搁浅1 导演剪辑版 PS5版 Death Stranding 沙盒动作冒险射击类型 死亡搁浅 [SEP] 299.0 [SEP] 801152184581 [SEP] 现货 港版 索尼ps5游戏 浪人崛起 港版 Rise of the Ronin 中文 [SEP] 388.0 [SEP] 891260557602 [SEP] 全新现货PS5游戏 狙击精英6 抵抗 Sniper Elite Resistance中文 [SEP] 279.0 [SEP] 741781745253 [SEP] 空运包邮 PS5游戏 机械战警 暴戾都市 铁甲威龙 恶棍城市中文现货 [SEP] 168.0 [SEP] 733806369173 [SEP] PS4 PS5 8月新游戏 死亡细胞年度版 重返恶魔城 全DLC 中文现货 [SEP] 155.0 to 170.0 [SEP] 792600601924 [SEP] 全新现货 索尼PS5游戏光盘 杀手 暗杀世界 1 2 3合集 中文版 全新正品 PS5新主机专用 [SEP] 215.0 [SEP] 938207803518 [SEP] 全新港版PS5游戏光盘 NS绝影战士赤影战士重置 中文 双人现货 [SEP] 199.0 [SEP] 664748103370 [SEP] 顺丰包邮 索尼PS5游戏 神秘海域合集 秘境探险 盗贼传奇 中文现货 [SEP] 179.0 [SEP] 713242542120 [SEP] PS5二手游戏 暗黑破坏神4 大菠萝4 Diablo4 全程联网中文现货即发 [SEP] 160.0 to 210.0 [SEP] 823330953026 [SEP] 索尼PS5游戏盘 刺客信条 影 暗影者 Assassin's Creed 中文 现货 [SEP] 292.0 to 405.0 [SEP] 889733772652 [SEP] PS5二手游戏光盘 使命召唤19 现代战争2 COD19 中文 现货即发 [SEP] 255.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"942133003945\", \"830882121808\", \"901383542656\", \"750808072822\", \"785592245589\", \"755496528896\", \"744868498860\", \"895493081960\", \"710401701827\", \"718757944940\", \"801152184581\", \"891260557602\", \"741781745253\", \"733806369173\", \"792600601924\", \"938207803518\", \"664748103370\", \"713242542120\", \"823330953026\", \"889733772652\"]"
+    },
+    {
+      "role": "assistant",
+      "content": "Thought: 用户需要一款价格在300元左右的PS5游戏，且有现货能立即发货。当前页面显示多个商品，其中“710401701827”和“718757944940”是价格在299元左右的PS5游戏，且标明“现货”。优先选择价格接近300元且符合用户需求的商品。\nAction: click[710401701827]"
+    },
+    {
+      "role": "user",
+      "content": "Instruction: [SEP] 需要一款价格在300元左右的PS5游戏，有现货能立即发货的。 [SEP] Back to Search [SEP] < Prev [SEP] 语种分类 [SEP] 繁体中文 [SEP] 游戏版本 [SEP] 标准版（盒装） [SEP] 现货全新PS5模拟经营游戏 过山车之星 中文正版 索尼PS5版 云霄飞车 Console Edition [SEP] 价格: 299.0 [SEP] 店铺: 鑫依豪数码专营店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"语种分类(未选中；仅1个可选项 '繁体中文'，不会自动选中)\", \"游戏版本(未选中；仅1个可选项 '标准版（盒装）'，不会自动选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"繁体中文\", \"标准版（盒装）\"]"
+    }
+  ],
+  "current_observation_sent": "Thank you for shopping with us! [SEP] 需要一款价格在300元左右的PS5游戏，有现货能立即发货的。 [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] 851114812142 [SEP] options [SEP] {\"\\u6e38\\u620f\\u7248\\u672c\": \"\\u5168\\u65b0\\u672a\\u62c6\\u3010\\u6e2f\\u533a\\u4e2d\\u6587\\u3011\\u9700\\u6e2f\\u670d\\u8d26\\u53f7\\u548c\\u52a0\\u901f\\u5668\", \"\\u8bed\\u79cd\\u5206\\u7c7b\": \"\\u7b80\\u4f53\\u4e2d\\u6587\"} [SEP] attrs [SEP] None [SEP] category [SEP] None [SEP] query [SEP] None [SEP] product category [SEP] None [SEP] Target [SEP] asin [SEP] options [SEP] attrs [SEP] price upper [SEP] instuction text [SEP] category [SEP] product category [SEP] query [SEP] Goal [SEP] None [SEP] Reward [SEP] Your score (min 0.0, max 1.0) [SEP] 1.0 [SEP] Reward Details [SEP] None\n\n搜索功能是否可用: False\n\n可点击的按钮: []",
+  "current_available_actions": {
+    "has_search_bar": false,
+    "clickables": []
+  },
+  "teacher_turns": [
+    {
+      "turn_1based": 3,
+      "actor": "teacher_sub_delta",
+      "policy_observation_raw": "Instruction: [SEP] 需要一款价格在300元左右的PS5游戏，有现货能立即发货的。 [SEP] Back to Search [SEP] < Prev [SEP] 语种分类 [SEP] 繁体中文 [SEP] 游戏版本 [SEP] 标准版（盒装） [SEP] 现货全新PS5模拟经营游戏 过山车之星 中文正版 索尼PS5版 云霄飞车 Console Edition [SEP] 价格: 299.0 [SEP] 店铺: 鑫依豪数码专营店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"繁体中文\", \"标准版（盒装）\"]",
+      "policy_observation_sent": "Instruction: [SEP] 需要一款价格在300元左右的PS5游戏，有现货能立即发货的。 [SEP] Back to Search [SEP] < Prev [SEP] 语种分类 [SEP] 繁体中文 [SEP] 游戏版本 [SEP] 标准版（盒装） [SEP] 现货全新PS5模拟经营游戏 过山车之星 中文正版 索尼PS5版 云霄飞车 Console Edition [SEP] 价格: 299.0 [SEP] 店铺: 鑫依豪数码专营店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"语种分类(未选中；仅1个可选项 '繁体中文'，不会自动选中)\", \"游戏版本(未选中；仅1个可选项 '标准版（盒装）'，不会自动选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"繁体中文\", \"标准版（盒装）\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "繁体中文",
+          "标准版（盒装）"
+        ]
+      },
+      "raw_model_response": "Thought: 当前商品“过山车之星”是繁体中文模拟经营类游戏，虽价格299元且有现货，但与用户画像不符。用户偏好军事/科幻风格与联机对战，且最近14天搜索过“简体中文使命召唤21黑色行动6游戏”“全新未拆支持全程联网游戏”“配港服账号和加速器的游戏”。因此应返回搜索页，直接检索300元左右的PS5使命召唤21黑色行动6全新现货商品。\nAction: click[back to search]",
+      "raw_extracted_action": "click[back to search]",
+      "normalized_action": "click[back to search]",
+      "executed_action": "click[back to search]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "WebShop [SEP] 需要一款价格在300元左右的PS5游戏，有现货能立即发货的。 [SEP] 需要一款价格在300元左右的PS5游戏，有现货能立即发货的。 [SEP] Search\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+      "post_step_observation_sent": "WebShop [SEP] 需要一款价格在300元左右的PS5游戏，有现货能立即发货的。 [SEP] 需要一款价格在300元左右的PS5游戏，有现货能立即发货的。 [SEP] Search\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+      "post_step_available_actions": {
+        "has_search_bar": true,
+        "clickables": [
+          "search"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "search",
+        "current_item_asin": null,
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {},
+        "option_insertion_order": [],
+        "group_revisit_counts": {},
+        "unselected_groups": [],
+        "single_valid_groups": {},
+        "initial_price_range": null,
+        "displayed_price": null,
+        "price_driver_group": null,
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "472db415ae562b2f257cc34d45e0818a10505fdc6125ee9ade93e84858809ad1",
+      "latency_s": 0.0037
+    },
+    {
+      "turn_1based": 4,
+      "actor": "teacher_sub_delta",
+      "policy_observation_raw": "WebShop [SEP] 需要一款价格在300元左右的PS5游戏，有现货能立即发货的。 [SEP] 需要一款价格在300元左右的PS5游戏，有现货能立即发货的。 [SEP] Search\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+      "policy_observation_sent": "WebShop [SEP] 需要一款价格在300元左右的PS5游戏，有现货能立即发货的。 [SEP] 需要一款价格在300元左右的PS5游戏，有现货能立即发货的。 [SEP] Search\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+      "available_actions": {
+        "has_search_bar": true,
+        "clickables": [
+          "search"
+        ]
+      },
+      "raw_model_response": "Thought: 已回到搜索页面。结合用户需求（300元左右、PS5游戏、现货）及画像中最近14天搜索记录（简体中文使命召唤21黑色行动6、全新未拆支持全程联网、配港服账号和加速器），先用核心关键词“PS5 使命召唤21 黑色行动6 现货”检索，以便查看所有候选商品的价格、版本和规格。\nAction: search[PS5 使命召唤21 黑色行动6 现货]",
+      "raw_extracted_action": "search[PS5 使命召唤21 黑色行动6 现货]",
+      "normalized_action": "search[PS5 使命召唤21 黑色行动6 现货]",
+      "executed_action": "search[PS5 使命召唤21 黑色行动6 现货]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 需要一款价格在300元左右的PS5游戏，有现货能立即发货的。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 851114812142 [SEP] 索尼PS5游戏 使命召唤21 黑色行动6 中文二手 现货即发 全程联网 [SEP] 220.0 to 300.0 [SEP] 889733772652 [SEP] PS5二手游戏光盘 使命召唤19 现代战争2 COD19 中文 现货即发 [SEP] 255.0 [SEP] 800165572848 [SEP] PS4正版二手游戏光盘 使命召唤19 现代战争2 【全程联网】中文 包 [SEP] 220.0 to 240.0 [SEP] 541863235564 [SEP] 适用Psvita1000后盖 PSV外壳 PSV1000机壳 触摸板 WIFI 3G 原装 [SEP] 110.0 to 185.0 [SEP] 717232398263 [SEP] 墨将彩虹C1 Lite游戏手柄全新升级有线PC电脑APEX使命召唤PS4战神 [SEP] 169.0 to 189.0 [SEP] 910992307226 [SEP] 正版炫卡斗士2召唤器S第二季手表变身器变形机器人旋卡牌男孩玩具 [SEP] 68.0 to 100.0 [SEP] 895493081960 [SEP] 索尼PS5游戏 双影奇境 幻裂奇境 双人成行2续作 双女二手中文现货 [SEP] 245.0 to 270.0 [SEP] 830882121808 [SEP] 香港直邮 PS5游戏光盘 港行中文原封 勇者斗恶龙3 HD-2D 首发版 PS5游戏 现货 [SEP] 308.0 [SEP] 891260557602 [SEP] 全新现货PS5游戏 狙击精英6 抵抗 Sniper Elite Resistance中文 [SEP] 279.0 [SEP] 879095264842 [SEP] 25年现货进口百合种球-老虎系 虎宝宝花饰艾米卷单百合耐寒多年生 [SEP] 17.0 to 31.0 [SEP] 936056805015 [SEP] 现货PS5游戏 街头霸王6 街霸 快打旋风 Years 1-2 年度版 中文 [SEP] 328.0 [SEP] 901383542656 [SEP] PS5全新游戏 忍者龙剑传2黑之章 忍龙2 港版中文 原封现货 [SEP] 210.0 to 255.0 [SEP] 718757944940 [SEP] 现货全新索尼PS5游戏 死亡搁浅1 导演剪辑版 PS5版 Death Stranding 沙盒动作冒险射击类型 死亡搁浅 [SEP] 299.0 [SEP] 713242542120 [SEP] PS5二手游戏 暗黑破坏神4 大菠萝4 Diablo4 全程联网中文现货即发 [SEP] 160.0 to 210.0 [SEP] 931657051603 [SEP] 全新原封港版现货PS5游戏 艾尔登法环黑夜君临铁盒豪华版 中文 [SEP] 398.0 [SEP] 744868498860 [SEP] 索尼PS5游戏 漫威蜘蛛侠2 Spider-Man 2 动作游戏 港版中文 现货 [SEP] 252.0 to 288.0 [SEP] 876201805926 [SEP] 正版炫卡斗士2第二季S爆旋洛克汽车玩具钻机旋卡牌机甲变形机器人 [SEP] 99.0 to 399.0 [SEP] 917170926600 [SEP] 万向移动电动地平车5吨至100吨运行时间长工厂重型货物搬运使用 [SEP] 200.0 to 2000.0 [SEP] 900249106326 [SEP] 临期特价！保税仓现货CANMAKE染眉膏定型液睫毛膏隔离散粉妆前乳 [SEP] 20.0 to 48.0 [SEP] 755496528896 [SEP] 港版海外版 索尼PS5游戏 战神5 诸神黄昏 中文 God of War Ragnarok 现货 [SEP] 328.0 to 338.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"851114812142\", \"889733772652\", \"800165572848\", \"541863235564\", \"717232398263\", \"910992307226\", \"895493081960\", \"830882121808\", \"891260557602\", \"879095264842\", \"936056805015\", \"901383542656\", \"718757944940\", \"713242542120\", \"931657051603\", \"744868498860\", \"876201805926\", \"917170926600\", \"900249106326\", \"755496528896\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 需要一款价格在300元左右的PS5游戏，有现货能立即发货的。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 851114812142 [SEP] 索尼PS5游戏 使命召唤21 黑色行动6 中文二手 现货即发 全程联网 [SEP] 220.0 to 300.0 [SEP] 889733772652 [SEP] PS5二手游戏光盘 使命召唤19 现代战争2 COD19 中文 现货即发 [SEP] 255.0 [SEP] 800165572848 [SEP] PS4正版二手游戏光盘 使命召唤19 现代战争2 【全程联网】中文 包 [SEP] 220.0 to 240.0 [SEP] 541863235564 [SEP] 适用Psvita1000后盖 PSV外壳 PSV1000机壳 触摸板 WIFI 3G 原装 [SEP] 110.0 to 185.0 [SEP] 717232398263 [SEP] 墨将彩虹C1 Lite游戏手柄全新升级有线PC电脑APEX使命召唤PS4战神 [SEP] 169.0 to 189.0 [SEP] 910992307226 [SEP] 正版炫卡斗士2召唤器S第二季手表变身器变形机器人旋卡牌男孩玩具 [SEP] 68.0 to 100.0 [SEP] 895493081960 [SEP] 索尼PS5游戏 双影奇境 幻裂奇境 双人成行2续作 双女二手中文现货 [SEP] 245.0 to 270.0 [SEP] 830882121808 [SEP] 香港直邮 PS5游戏光盘 港行中文原封 勇者斗恶龙3 HD-2D 首发版 PS5游戏 现货 [SEP] 308.0 [SEP] 891260557602 [SEP] 全新现货PS5游戏 狙击精英6 抵抗 Sniper Elite Resistance中文 [SEP] 279.0 [SEP] 879095264842 [SEP] 25年现货进口百合种球-老虎系 虎宝宝花饰艾米卷单百合耐寒多年生 [SEP] 17.0 to 31.0 [SEP] 936056805015 [SEP] 现货PS5游戏 街头霸王6 街霸 快打旋风 Years 1-2 年度版 中文 [SEP] 328.0 [SEP] 901383542656 [SEP] PS5全新游戏 忍者龙剑传2黑之章 忍龙2 港版中文 原封现货 [SEP] 210.0 to 255.0 [SEP] 718757944940 [SEP] 现货全新索尼PS5游戏 死亡搁浅1 导演剪辑版 PS5版 Death Stranding 沙盒动作冒险射击类型 死亡搁浅 [SEP] 299.0 [SEP] 713242542120 [SEP] PS5二手游戏 暗黑破坏神4 大菠萝4 Diablo4 全程联网中文现货即发 [SEP] 160.0 to 210.0 [SEP] 931657051603 [SEP] 全新原封港版现货PS5游戏 艾尔登法环黑夜君临铁盒豪华版 中文 [SEP] 398.0 [SEP] 744868498860 [SEP] 索尼PS5游戏 漫威蜘蛛侠2 Spider-Man 2 动作游戏 港版中文 现货 [SEP] 252.0 to 288.0 [SEP] 876201805926 [SEP] 正版炫卡斗士2第二季S爆旋洛克汽车玩具钻机旋卡牌机甲变形机器人 [SEP] 99.0 to 399.0 [SEP] 917170926600 [SEP] 万向移动电动地平车5吨至100吨运行时间长工厂重型货物搬运使用 [SEP] 200.0 to 2000.0 [SEP] 900249106326 [SEP] 临期特价！保税仓现货CANMAKE染眉膏定型液睫毛膏隔离散粉妆前乳 [SEP] 20.0 to 48.0 [SEP] 755496528896 [SEP] 港版海外版 索尼PS5游戏 战神5 诸神黄昏 中文 God of War Ragnarok 现货 [SEP] 328.0 to 338.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"851114812142\", \"889733772652\", \"800165572848\", \"541863235564\", \"717232398263\", \"910992307226\", \"895493081960\", \"830882121808\", \"891260557602\", \"879095264842\", \"936056805015\", \"901383542656\", \"718757944940\", \"713242542120\", \"931657051603\", \"744868498860\", \"876201805926\", \"917170926600\", \"900249106326\", \"755496528896\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "next >",
+          "851114812142",
+          "889733772652",
+          "800165572848",
+          "541863235564",
+          "717232398263",
+          "910992307226",
+          "895493081960",
+          "830882121808",
+          "891260557602",
+          "879095264842",
+          "936056805015",
+          "901383542656",
+          "718757944940",
+          "713242542120",
+          "931657051603",
+          "744868498860",
+          "876201805926",
+          "917170926600",
+          "900249106326",
+          "755496528896"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "results",
+        "current_item_asin": null,
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {},
+        "option_insertion_order": [],
+        "group_revisit_counts": {},
+        "unselected_groups": [],
+        "single_valid_groups": {},
+        "initial_price_range": null,
+        "displayed_price": null,
+        "price_driver_group": null,
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": "ps5 使命召唤21 黑色行动6 现货",
+        "no_progress_search_streak": 1,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "8fb737f14bfbb9cf4cfa04820f752e7c03b8aa4e329f00ab1d2d8d1d980c8e3f",
+      "latency_s": 0.0236
+    },
+    {
+      "turn_1based": 5,
+      "actor": "teacher_sub_delta",
+      "policy_observation_raw": "Instruction: [SEP] 需要一款价格在300元左右的PS5游戏，有现货能立即发货的。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 851114812142 [SEP] 索尼PS5游戏 使命召唤21 黑色行动6 中文二手 现货即发 全程联网 [SEP] 220.0 to 300.0 [SEP] 889733772652 [SEP] PS5二手游戏光盘 使命召唤19 现代战争2 COD19 中文 现货即发 [SEP] 255.0 [SEP] 800165572848 [SEP] PS4正版二手游戏光盘 使命召唤19 现代战争2 【全程联网】中文 包 [SEP] 220.0 to 240.0 [SEP] 541863235564 [SEP] 适用Psvita1000后盖 PSV外壳 PSV1000机壳 触摸板 WIFI 3G 原装 [SEP] 110.0 to 185.0 [SEP] 717232398263 [SEP] 墨将彩虹C1 Lite游戏手柄全新升级有线PC电脑APEX使命召唤PS4战神 [SEP] 169.0 to 189.0 [SEP] 910992307226 [SEP] 正版炫卡斗士2召唤器S第二季手表变身器变形机器人旋卡牌男孩玩具 [SEP] 68.0 to 100.0 [SEP] 895493081960 [SEP] 索尼PS5游戏 双影奇境 幻裂奇境 双人成行2续作 双女二手中文现货 [SEP] 245.0 to 270.0 [SEP] 830882121808 [SEP] 香港直邮 PS5游戏光盘 港行中文原封 勇者斗恶龙3 HD-2D 首发版 PS5游戏 现货 [SEP] 308.0 [SEP] 891260557602 [SEP] 全新现货PS5游戏 狙击精英6 抵抗 Sniper Elite Resistance中文 [SEP] 279.0 [SEP] 879095264842 [SEP] 25年现货进口百合种球-老虎系 虎宝宝花饰艾米卷单百合耐寒多年生 [SEP] 17.0 to 31.0 [SEP] 936056805015 [SEP] 现货PS5游戏 街头霸王6 街霸 快打旋风 Years 1-2 年度版 中文 [SEP] 328.0 [SEP] 901383542656 [SEP] PS5全新游戏 忍者龙剑传2黑之章 忍龙2 港版中文 原封现货 [SEP] 210.0 to 255.0 [SEP] 718757944940 [SEP] 现货全新索尼PS5游戏 死亡搁浅1 导演剪辑版 PS5版 Death Stranding 沙盒动作冒险射击类型 死亡搁浅 [SEP] 299.0 [SEP] 713242542120 [SEP] PS5二手游戏 暗黑破坏神4 大菠萝4 Diablo4 全程联网中文现货即发 [SEP] 160.0 to 210.0 [SEP] 931657051603 [SEP] 全新原封港版现货PS5游戏 艾尔登法环黑夜君临铁盒豪华版 中文 [SEP] 398.0 [SEP] 744868498860 [SEP] 索尼PS5游戏 漫威蜘蛛侠2 Spider-Man 2 动作游戏 港版中文 现货 [SEP] 252.0 to 288.0 [SEP] 876201805926 [SEP] 正版炫卡斗士2第二季S爆旋洛克汽车玩具钻机旋卡牌机甲变形机器人 [SEP] 99.0 to 399.0 [SEP] 917170926600 [SEP] 万向移动电动地平车5吨至100吨运行时间长工厂重型货物搬运使用 [SEP] 200.0 to 2000.0 [SEP] 900249106326 [SEP] 临期特价！保税仓现货CANMAKE染眉膏定型液睫毛膏隔离散粉妆前乳 [SEP] 20.0 to 48.0 [SEP] 755496528896 [SEP] 港版海外版 索尼PS5游戏 战神5 诸神黄昏 中文 God of War Ragnarok 现货 [SEP] 328.0 to 338.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"851114812142\", \"889733772652\", \"800165572848\", \"541863235564\", \"717232398263\", \"910992307226\", \"895493081960\", \"830882121808\", \"891260557602\", \"879095264842\", \"936056805015\", \"901383542656\", \"718757944940\", \"713242542120\", \"931657051603\", \"744868498860\", \"876201805926\", \"917170926600\", \"900249106326\", \"755496528896\"]",
+      "policy_observation_sent": "Instruction: [SEP] 需要一款价格在300元左右的PS5游戏，有现货能立即发货的。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 851114812142 [SEP] 索尼PS5游戏 使命召唤21 黑色行动6 中文二手 现货即发 全程联网 [SEP] 220.0 to 300.0 [SEP] 889733772652 [SEP] PS5二手游戏光盘 使命召唤19 现代战争2 COD19 中文 现货即发 [SEP] 255.0 [SEP] 800165572848 [SEP] PS4正版二手游戏光盘 使命召唤19 现代战争2 【全程联网】中文 包 [SEP] 220.0 to 240.0 [SEP] 541863235564 [SEP] 适用Psvita1000后盖 PSV外壳 PSV1000机壳 触摸板 WIFI 3G 原装 [SEP] 110.0 to 185.0 [SEP] 717232398263 [SEP] 墨将彩虹C1 Lite游戏手柄全新升级有线PC电脑APEX使命召唤PS4战神 [SEP] 169.0 to 189.0 [SEP] 910992307226 [SEP] 正版炫卡斗士2召唤器S第二季手表变身器变形机器人旋卡牌男孩玩具 [SEP] 68.0 to 100.0 [SEP] 895493081960 [SEP] 索尼PS5游戏 双影奇境 幻裂奇境 双人成行2续作 双女二手中文现货 [SEP] 245.0 to 270.0 [SEP] 830882121808 [SEP] 香港直邮 PS5游戏光盘 港行中文原封 勇者斗恶龙3 HD-2D 首发版 PS5游戏 现货 [SEP] 308.0 [SEP] 891260557602 [SEP] 全新现货PS5游戏 狙击精英6 抵抗 Sniper Elite Resistance中文 [SEP] 279.0 [SEP] 879095264842 [SEP] 25年现货进口百合种球-老虎系 虎宝宝花饰艾米卷单百合耐寒多年生 [SEP] 17.0 to 31.0 [SEP] 936056805015 [SEP] 现货PS5游戏 街头霸王6 街霸 快打旋风 Years 1-2 年度版 中文 [SEP] 328.0 [SEP] 901383542656 [SEP] PS5全新游戏 忍者龙剑传2黑之章 忍龙2 港版中文 原封现货 [SEP] 210.0 to 255.0 [SEP] 718757944940 [SEP] 现货全新索尼PS5游戏 死亡搁浅1 导演剪辑版 PS5版 Death Stranding 沙盒动作冒险射击类型 死亡搁浅 [SEP] 299.0 [SEP] 713242542120 [SEP] PS5二手游戏 暗黑破坏神4 大菠萝4 Diablo4 全程联网中文现货即发 [SEP] 160.0 to 210.0 [SEP] 931657051603 [SEP] 全新原封港版现货PS5游戏 艾尔登法环黑夜君临铁盒豪华版 中文 [SEP] 398.0 [SEP] 744868498860 [SEP] 索尼PS5游戏 漫威蜘蛛侠2 Spider-Man 2 动作游戏 港版中文 现货 [SEP] 252.0 to 288.0 [SEP] 876201805926 [SEP] 正版炫卡斗士2第二季S爆旋洛克汽车玩具钻机旋卡牌机甲变形机器人 [SEP] 99.0 to 399.0 [SEP] 917170926600 [SEP] 万向移动电动地平车5吨至100吨运行时间长工厂重型货物搬运使用 [SEP] 200.0 to 2000.0 [SEP] 900249106326 [SEP] 临期特价！保税仓现货CANMAKE染眉膏定型液睫毛膏隔离散粉妆前乳 [SEP] 20.0 to 48.0 [SEP] 755496528896 [SEP] 港版海外版 索尼PS5游戏 战神5 诸神黄昏 中文 God of War Ragnarok 现货 [SEP] 328.0 to 338.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"851114812142\", \"889733772652\", \"800165572848\", \"541863235564\", \"717232398263\", \"910992307226\", \"895493081960\", \"830882121808\", \"891260557602\", \"879095264842\", \"936056805015\", \"901383542656\", \"718757944940\", \"713242542120\", \"931657051603\", \"744868498860\", \"876201805926\", \"917170926600\", \"900249106326\", \"755496528896\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "next >",
+          "851114812142",
+          "889733772652",
+          "800165572848",
+          "541863235564",
+          "717232398263",
+          "910992307226",
+          "895493081960",
+          "830882121808",
+          "891260557602",
+          "879095264842",
+          "936056805015",
+          "901383542656",
+          "718757944940",
+          "713242542120",
+          "931657051603",
+          "744868498860",
+          "876201805926",
+          "917170926600",
+          "900249106326",
+          "755496528896"
+        ]
+      },
+      "raw_model_response": "Thought: 搜索结果第一条商品 851114812142 为“索尼PS5游戏 使命召唤21 黑色行动6 中文二手 现货即发 全程联网”，价格区间 220.0 到 300.0 元，高度契合用户需求（300元左右、PS5、现货即发）与画像搜索词（使命召唤21黑色行动6、全程联网）。虽然标题含“二手”，但多价格区间通常包含全新未拆或其他配置规格，需先点进详情页查看具体语言与版本选项。\nAction: click[851114812142]",
+      "raw_extracted_action": "click[851114812142]",
+      "normalized_action": "click[851114812142]",
+      "executed_action": "click[851114812142]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 需要一款价格在300元左右的PS5游戏，有现货能立即发货的。 [SEP] Back to Search [SEP] < Prev [SEP] 语种分类 [SEP] 简体中文 [SEP] 游戏版本 [SEP] 二手带盒【需港服账号和加速器】 [SEP] 全新未拆【港区中文】需港服账号和加速器 [SEP] 索尼PS5游戏 使命召唤21 黑色行动6 中文二手 现货即发 全程联网 [SEP] 价格: 220.0 to 300.0 [SEP] 店铺: 清安电玩 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"简体中文\", \"二手带盒【需港服账号和加速器】\", \"全新未拆【港区中文】需港服账号和加速器\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 需要一款价格在300元左右的PS5游戏，有现货能立即发货的。 [SEP] Back to Search [SEP] < Prev [SEP] 语种分类 [SEP] 简体中文 [SEP] 游戏版本 [SEP] 二手带盒【需港服账号和加速器】 [SEP] 全新未拆【港区中文】需港服账号和加速器 [SEP] 索尼PS5游戏 使命召唤21 黑色行动6 中文二手 现货即发 全程联网 [SEP] 价格: 220.0 to 300.0 [SEP] 店铺: 清安电玩 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"语种分类(未选中；仅1个可选项 '简体中文'，不会自动选中)\", \"游戏版本(未选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"简体中文\", \"二手带盒【需港服账号和加速器】\", \"全新未拆【港区中文】需港服账号和加速器\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "简体中文",
+          "二手带盒【需港服账号和加速器】",
+          "全新未拆【港区中文】需港服账号和加速器"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item",
+        "current_item_asin": "851114812142",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {},
+        "option_insertion_order": [],
+        "group_revisit_counts": {},
+        "unselected_groups": [
+          "语种分类",
+          "游戏版本"
+        ],
+        "single_valid_groups": {
+          "语种分类": "简体中文"
+        },
+        "initial_price_range": {
+          "low": 220.0,
+          "high": 300.0,
+          "is_range": true,
+          "raw_text": "220.0 to 300.0"
+        },
+        "displayed_price": {
+          "low": 220.0,
+          "high": 300.0,
+          "is_range": true,
+          "raw_text": "220.0 to 300.0"
+        },
+        "price_driver_group": null,
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "4f6937ece5e8c516951651c80b87289cd879c1cafad01d6fa9045eaabb6d7156",
+      "latency_s": 0.0141
+    },
+    {
+      "turn_1based": 6,
+      "actor": "teacher_sub_delta",
+      "policy_observation_raw": "Instruction: [SEP] 需要一款价格在300元左右的PS5游戏，有现货能立即发货的。 [SEP] Back to Search [SEP] < Prev [SEP] 语种分类 [SEP] 简体中文 [SEP] 游戏版本 [SEP] 二手带盒【需港服账号和加速器】 [SEP] 全新未拆【港区中文】需港服账号和加速器 [SEP] 索尼PS5游戏 使命召唤21 黑色行动6 中文二手 现货即发 全程联网 [SEP] 价格: 220.0 to 300.0 [SEP] 店铺: 清安电玩 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"简体中文\", \"二手带盒【需港服账号和加速器】\", \"全新未拆【港区中文】需港服账号和加速器\"]",
+      "policy_observation_sent": "Instruction: [SEP] 需要一款价格在300元左右的PS5游戏，有现货能立即发货的。 [SEP] Back to Search [SEP] < Prev [SEP] 语种分类 [SEP] 简体中文 [SEP] 游戏版本 [SEP] 二手带盒【需港服账号和加速器】 [SEP] 全新未拆【港区中文】需港服账号和加速器 [SEP] 索尼PS5游戏 使命召唤21 黑色行动6 中文二手 现货即发 全程联网 [SEP] 价格: 220.0 to 300.0 [SEP] 店铺: 清安电玩 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"语种分类(未选中；仅1个可选项 '简体中文'，不会自动选中)\", \"游戏版本(未选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"简体中文\", \"二手带盒【需港服账号和加速器】\", \"全新未拆【港区中文】需港服账号和加速器\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "简体中文",
+          "二手带盒【需港服账号和加速器】",
+          "全新未拆【港区中文】需港服账号和加速器"
+        ]
+      },
+      "raw_model_response": "Thought: 该商品完全匹配用户需求与画像：PS5《使命召唤21 黑色行动6》、现货即发、支持全程联网、价格区间220-300元贴合300元左右预算，且规格同时提供“简体中文”和“全新未拆【港区中文】需港服账号和加速器”，精准对应用户最近14天的三条搜索词。由于系统不会自动选中单值规格，先显式选择语种分类“简体中文”。\nAction: click[简体中文]",
+      "raw_extracted_action": "click[简体中文]",
+      "normalized_action": "click[简体中文]",
+      "executed_action": "click[简体中文]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 需要一款价格在300元左右的PS5游戏，有现货能立即发货的。 [SEP] Back to Search [SEP] < Prev [SEP] 语种分类 [SEP] 简体中文 [SEP] 游戏版本 [SEP] 二手带盒【需港服账号和加速器】 [SEP] 全新未拆【港区中文】需港服账号和加速器 [SEP] 索尼PS5游戏 使命召唤21 黑色行动6 中文二手 现货即发 全程联网 [SEP] 价格: 300 [SEP] 店铺: 清安电玩 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"简体中文\", \"二手带盒【需港服账号和加速器】\", \"全新未拆【港区中文】需港服账号和加速器\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 需要一款价格在300元左右的PS5游戏，有现货能立即发货的。 [SEP] Back to Search [SEP] < Prev [SEP] 语种分类 [SEP] 简体中文 [SEP] 游戏版本 [SEP] 二手带盒【需港服账号和加速器】 [SEP] 全新未拆【港区中文】需港服账号和加速器 [SEP] 索尼PS5游戏 使命召唤21 黑色行动6 中文二手 现货即发 全程联网 [SEP] 价格: 300 [SEP] 店铺: 清安电玩 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"语种分类\": \"简体中文\"} | 未选规格组: [\"游戏版本(未选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n[价格参考] 当前显示单项标价: 300（进页时商品区间价: 220.0 to 300.0；页面仅展示单个规格组的参考标价，并非叠加总价或最终结算价，请结合商品区间价与自身需求综合判断）\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"简体中文\", \"二手带盒【需港服账号和加速器】\", \"全新未拆【港区中文】需港服账号和加速器\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "简体中文",
+          "二手带盒【需港服账号和加速器】",
+          "全新未拆【港区中文】需港服账号和加速器"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item",
+        "current_item_asin": "851114812142",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {
+          "语种分类": "简体中文"
+        },
+        "option_insertion_order": [
+          "语种分类"
+        ],
+        "group_revisit_counts": {},
+        "unselected_groups": [
+          "游戏版本"
+        ],
+        "single_valid_groups": {
+          "语种分类": "简体中文"
+        },
+        "initial_price_range": {
+          "low": 220.0,
+          "high": 300.0,
+          "is_range": true,
+          "raw_text": "220.0 to 300.0"
+        },
+        "displayed_price": {
+          "low": 300.0,
+          "high": 300.0,
+          "is_range": false,
+          "raw_text": "300"
+        },
+        "price_driver_group": "语种分类",
+        "price_jump_detected": true,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "1ef32a2b16efec1496fb6837c53f21a4c519fd4c0919a0fb8585f42af952385d",
+      "latency_s": 0.0077
+    },
+    {
+      "turn_1based": 7,
+      "actor": "teacher_sub_delta",
+      "policy_observation_raw": "Instruction: [SEP] 需要一款价格在300元左右的PS5游戏，有现货能立即发货的。 [SEP] Back to Search [SEP] < Prev [SEP] 语种分类 [SEP] 简体中文 [SEP] 游戏版本 [SEP] 二手带盒【需港服账号和加速器】 [SEP] 全新未拆【港区中文】需港服账号和加速器 [SEP] 索尼PS5游戏 使命召唤21 黑色行动6 中文二手 现货即发 全程联网 [SEP] 价格: 300 [SEP] 店铺: 清安电玩 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"简体中文\", \"二手带盒【需港服账号和加速器】\", \"全新未拆【港区中文】需港服账号和加速器\"]",
+      "policy_observation_sent": "Instruction: [SEP] 需要一款价格在300元左右的PS5游戏，有现货能立即发货的。 [SEP] Back to Search [SEP] < Prev [SEP] 语种分类 [SEP] 简体中文 [SEP] 游戏版本 [SEP] 二手带盒【需港服账号和加速器】 [SEP] 全新未拆【港区中文】需港服账号和加速器 [SEP] 索尼PS5游戏 使命召唤21 黑色行动6 中文二手 现货即发 全程联网 [SEP] 价格: 300 [SEP] 店铺: 清安电玩 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"语种分类\": \"简体中文\"} | 未选规格组: [\"游戏版本(未选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n[价格参考] 当前显示单项标价: 300（进页时商品区间价: 220.0 to 300.0；页面仅展示单个规格组的参考标价，并非叠加总价或最终结算价，请结合商品区间价与自身需求综合判断）\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"简体中文\", \"二手带盒【需港服账号和加速器】\", \"全新未拆【港区中文】需港服账号和加速器\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "简体中文",
+          "二手带盒【需港服账号和加速器】",
+          "全新未拆【港区中文】需港服账号和加速器"
+        ]
+      },
+      "raw_model_response": "Thought: 已成功选中语种分类“简体中文”，当前还剩游戏版本未选择。根据用户画像最近14天搜索的“全新未拆支持全程联网游戏”和“配港服账号和加速器的游戏”，在两个版本中应排除“二手带盒”，选择“全新未拆【港区中文】需港服账号和加速器”。\nAction: click[全新未拆【港区中文】需港服账号和加速器]",
+      "raw_extracted_action": "click[全新未拆【港区中文】需港服账号和加速器]",
+      "normalized_action": "click[全新未拆【港区中文】需港服账号和加速器]",
+      "executed_action": "click[全新未拆【港区中文】需港服账号和加速器]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 需要一款价格在300元左右的PS5游戏，有现货能立即发货的。 [SEP] Back to Search [SEP] < Prev [SEP] 语种分类 [SEP] 简体中文 [SEP] 游戏版本 [SEP] 二手带盒【需港服账号和加速器】 [SEP] 全新未拆【港区中文】需港服账号和加速器 [SEP] 索尼PS5游戏 使命召唤21 黑色行动6 中文二手 现货即发 全程联网 [SEP] 价格: 300 [SEP] 店铺: 清安电玩 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"简体中文\", \"二手带盒【需港服账号和加速器】\", \"全新未拆【港区中文】需港服账号和加速器\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 需要一款价格在300元左右的PS5游戏，有现货能立即发货的。 [SEP] Back to Search [SEP] < Prev [SEP] 语种分类 [SEP] 简体中文 [SEP] 游戏版本 [SEP] 二手带盒【需港服账号和加速器】 [SEP] 全新未拆【港区中文】需港服账号和加速器 [SEP] 索尼PS5游戏 使命召唤21 黑色行动6 中文二手 现货即发 全程联网 [SEP] 价格: 300 [SEP] 店铺: 清安电玩 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"语种分类\": \"简体中文\", \"游戏版本\": \"全新未拆【港区中文】需港服账号和加速器\"} | 未选规格组: []\n[价格参考] 当前显示单项标价: 300（进页时商品区间价: 220.0 to 300.0；页面仅展示单个规格组的参考标价，并非叠加总价或最终结算价，请结合商品区间价与自身需求综合判断）\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"简体中文\", \"二手带盒【需港服账号和加速器】\", \"全新未拆【港区中文】需港服账号和加速器\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "简体中文",
+          "二手带盒【需港服账号和加速器】",
+          "全新未拆【港区中文】需港服账号和加速器"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item",
+        "current_item_asin": "851114812142",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {
+          "语种分类": "简体中文",
+          "游戏版本": "全新未拆【港区中文】需港服账号和加速器"
+        },
+        "option_insertion_order": [
+          "语种分类",
+          "游戏版本"
+        ],
+        "group_revisit_counts": {},
+        "unselected_groups": [],
+        "single_valid_groups": {
+          "语种分类": "简体中文"
+        },
+        "initial_price_range": {
+          "low": 220.0,
+          "high": 300.0,
+          "is_range": true,
+          "raw_text": "220.0 to 300.0"
+        },
+        "displayed_price": {
+          "low": 300.0,
+          "high": 300.0,
+          "is_range": false,
+          "raw_text": "300"
+        },
+        "price_driver_group": "游戏版本",
+        "price_jump_detected": true,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "d358d582e093fe691540f5a2484880aab6f21afe77eed4dbe270be3c215c763f",
+      "latency_s": 0.0083
+    },
+    {
+      "turn_1based": 8,
+      "actor": "teacher_sub_delta",
+      "policy_observation_raw": "Instruction: [SEP] 需要一款价格在300元左右的PS5游戏，有现货能立即发货的。 [SEP] Back to Search [SEP] < Prev [SEP] 语种分类 [SEP] 简体中文 [SEP] 游戏版本 [SEP] 二手带盒【需港服账号和加速器】 [SEP] 全新未拆【港区中文】需港服账号和加速器 [SEP] 索尼PS5游戏 使命召唤21 黑色行动6 中文二手 现货即发 全程联网 [SEP] 价格: 300 [SEP] 店铺: 清安电玩 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"简体中文\", \"二手带盒【需港服账号和加速器】\", \"全新未拆【港区中文】需港服账号和加速器\"]",
+      "policy_observation_sent": "Instruction: [SEP] 需要一款价格在300元左右的PS5游戏，有现货能立即发货的。 [SEP] Back to Search [SEP] < Prev [SEP] 语种分类 [SEP] 简体中文 [SEP] 游戏版本 [SEP] 二手带盒【需港服账号和加速器】 [SEP] 全新未拆【港区中文】需港服账号和加速器 [SEP] 索尼PS5游戏 使命召唤21 黑色行动6 中文二手 现货即发 全程联网 [SEP] 价格: 300 [SEP] 店铺: 清安电玩 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"语种分类\": \"简体中文\", \"游戏版本\": \"全新未拆【港区中文】需港服账号和加速器\"} | 未选规格组: []\n[价格参考] 当前显示单项标价: 300（进页时商品区间价: 220.0 to 300.0；页面仅展示单个规格组的参考标价，并非叠加总价或最终结算价，请结合商品区间价与自身需求综合判断）\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"简体中文\", \"二手带盒【需港服账号和加速器】\", \"全新未拆【港区中文】需港服账号和加速器\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "简体中文",
+          "二手带盒【需港服账号和加速器】",
+          "全新未拆【港区中文】需港服账号和加速器"
+        ]
+      },
+      "raw_model_response": "Thought: 已选规格为“语种分类: 简体中文”和“游戏版本: 全新未拆【港区中文】需港服账号和加速器”，未选规格组为空。该商品为索尼PS5《使命召唤21 黑色行动6》，支持全程联网、现货即发，当前标价300元（区间价220-300元），完全满足用户需求与画像偏好，信息已充分确认，可直接下单购买。\nAction: click[buy now]",
+      "raw_extracted_action": "click[buy now]",
+      "normalized_action": "click[buy now]",
+      "executed_action": "click[buy now]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Thank you for shopping with us! [SEP] 需要一款价格在300元左右的PS5游戏，有现货能立即发货的。 [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] 851114812142 [SEP] options [SEP] {\"\\u6e38\\u620f\\u7248\\u672c\": \"\\u5168\\u65b0\\u672a\\u62c6\\u3010\\u6e2f\\u533a\\u4e2d\\u6587\\u3011\\u9700\\u6e2f\\u670d\\u8d26\\u53f7\\u548c\\u52a0\\u901f\\u5668\", \"\\u8bed\\u79cd\\u5206\\u7c7b\": \"\\u7b80\\u4f53\\u4e2d\\u6587\"} [SEP] attrs [SEP] None [SEP] category [SEP] None [SEP] query [SEP] None [SEP] product category [SEP] None [SEP] Target [SEP] asin [SEP] options [SEP] attrs [SEP] price upper [SEP] instuction text [SEP] category [SEP] product category [SEP] query [SEP] Goal [SEP] None [SEP] Reward [SEP] Your score (min 0.0, max 1.0) [SEP] 1.0 [SEP] Reward Details [SEP] None\n\n搜索功能是否可用: False\n\n可点击的按钮: []",
+      "post_step_observation_sent": "Thank you for shopping with us! [SEP] 需要一款价格在300元左右的PS5游戏，有现货能立即发货的。 [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] 851114812142 [SEP] options [SEP] {\"\\u6e38\\u620f\\u7248\\u672c\": \"\\u5168\\u65b0\\u672a\\u62c6\\u3010\\u6e2f\\u533a\\u4e2d\\u6587\\u3011\\u9700\\u6e2f\\u670d\\u8d26\\u53f7\\u548c\\u52a0\\u901f\\u5668\", \"\\u8bed\\u79cd\\u5206\\u7c7b\": \"\\u7b80\\u4f53\\u4e2d\\u6587\"} [SEP] attrs [SEP] None [SEP] category [SEP] None [SEP] query [SEP] None [SEP] product category [SEP] None [SEP] Target [SEP] asin [SEP] options [SEP] attrs [SEP] price upper [SEP] instuction text [SEP] category [SEP] product category [SEP] query [SEP] Goal [SEP] None [SEP] Reward [SEP] Your score (min 0.0, max 1.0) [SEP] 1.0 [SEP] Reward Details [SEP] None\n\n搜索功能是否可用: False\n\n可点击的按钮: []",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": []
+      },
+      "step_done": true,
+      "terminated_by": "terminal_done",
+      "tracker_state_snapshot": {
+        "page_type": "done",
+        "current_item_asin": "851114812142",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {
+          "语种分类": "简体中文",
+          "游戏版本": "全新未拆【港区中文】需港服账号和加速器"
+        },
+        "option_insertion_order": [
+          "语种分类",
+          "游戏版本"
+        ],
+        "group_revisit_counts": {},
+        "unselected_groups": [],
+        "single_valid_groups": {
+          "语种分类": "简体中文"
+        },
+        "initial_price_range": {
+          "low": 220.0,
+          "high": 300.0,
+          "is_range": true,
+          "raw_text": "220.0 to 300.0"
+        },
+        "displayed_price": {
+          "low": 300.0,
+          "high": 300.0,
+          "is_range": false,
+          "raw_text": "300"
+        },
+        "price_driver_group": "游戏版本",
+        "price_jump_detected": true,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "53826a2ecadccc139690f4082843cc8432fd7104aa7adfe461d6f57317f70e2b",
+      "latency_s": 0.0104
+    }
+  ],
+  "terminal_metrics": {
+    "r_loose": 1.0,
+    "r_strict": 1.0,
+    "r_succ": 1.0,
+    "r_finish": 1.0,
+    "r_category": 1.0,
+    "r_attribute": 1.0,
+    "r_option": 1.0,
+    "r_price": 1.0,
+    "r_alpha": 1.0
+  },
+  "terminal_purchase": {
+    "asin": "851114812142",
+    "attributes": [
+      "PS5",
+      "使命召唤21 黑色行动6",
+      "现货即发",
+      "全程联网"
+    ],
+    "category": "电玩/配件/游戏/攻略›游戏软件›PS游戏软件",
+    "instruction_text": "我需要一款全新原封的PS5游戏《使命召唤21：黑色行动6》，游戏需支持全程联网，适配港服账号且可搭配加速器使用，语种为简体中文，价格在300元左右，同时需有现货，拍下后能马上发货。",
+    "name": "索尼PS5游戏 使命召唤21 黑色行动6 中文二手 现货即发 全程联网",
+    "options": {
+      "游戏版本": "全新未拆【港区中文】需港服账号和加速器",
+      "语种分类": "简体中文"
+    },
+    "price": 280.8206764087272,
+    "product_category": "",
+    "query": null
+  },
+  "duplicate_or_rejected_submissions": []
+}

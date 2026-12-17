@@ -1,5 +1,7 @@
 # Phase II Stage A：`SFT-V2` 数据与训练工程合同草案（WP-A1-3）
 
+> **历史草案说明**：本文件为 Stage A1 期间产出的工程合同草案（只读保留以维持研究可追溯性）。在 Stage A2 完成代码落地、真机 Qwen3 Tokenizer / CPU 集成测试及试点预检后，**最新权威工程合同请以 [`SFT_V2_ENGINEERING_CONTRACT.md`](SFT_V2_ENGINEERING_CONTRACT.md) 为准**（亦已修正三端模板一致性表述与名义有效 Token 权重口径）。
+>
 > **文档状态**：草案（Stage A1 源码核查与最小合成验证产出，不代表 A2 正式代码已实现）。  
 > **保护红线**：Phase I 冻结训练入口 [`scripts/train_sft.py`](../../scripts/train_sft.py)、[`src/training/sft_runtime_contract.py`](../../src/training/sft_runtime_contract.py) 与 [`src/training/sft_formal_gate.py`](../../src/training/sft_formal_gate.py) **保持原样只读冻结**；`SFT-V2` 必须在独立模块/入口（如 `scripts/phase2/train_sft_v2.py`、`src/training/sft_v2_data.py`）中实现。  
 > **验证依据**：本合同所有技术结论均由固定远程依赖源码（`torch 2.8.0`、`transformers 4.57.6`、`trl 1.12.0`、`peft 0.19.1`）逐行核查及可复现验证脚本 [`scripts/phase2/stage_a1_wp3_contract_verification.py`](../../scripts/phase2/stage_a1_wp3_contract_verification.py)（产出 [`wp3_contract_verification.json`](../../experiments/phase2/stage_a1/wp3_sft_v2_contract/wp3_contract_verification.json)）实证确认。

@@ -1479,3 +1479,91 @@ def build_governance_state(
         "hard_slice_excluded": hard_slice_excluded,
         "isolation": isolation,
     }
+
+
+DEFAULT_GOVERNANCE_REGISTRY_PATH = Path("experiments/phase2/governance/task_governance_registry.csv.gz")
+
+
+class GovernanceLeakageViolation(ValueError):
+    """Raised when a protected or unauthorized task_id attempts to enter SFT-V2."""
+
+
+def load_governance_registry_index(
+    registry_path: Path | str = DEFAULT_GOVERNANCE_REGISTRY_PATH,
+) -> tuple[dict[str, dict[str, str]], str]:
+    """Load the frozen Phase II governance registry CSV.GZ and return `(index_by_task_id, sha256)`."""
+    path = Path(registry_path)
+    raw_bytes = path.read_bytes()
+    reg_sha = hashlib.sha256(raw_bytes).hexdigest()
+    index: dict[str, dict[str, str]] = {}
+    with gzip.open(path, "rt", encoding="utf-8") as fh:
+        for row in csv.DictReader(fh):
+            index[str(row["task_id"])] = dict(row)
+    return index, reg_sha
+
+
+def assert_sft_v2_task_ids_allowed(
+    task_ids: Sequence[str],
+    *,
+    registry_path: Path | str = DEFAULT_GOVERNANCE_REGISTRY_PATH,
+    allow_converted_single: bool = False,
+    forbid_version_a_touched: bool = True,
+) -> dict[str, Any]:
+    """Strict read-only Phase II governance gate for SFT-V2 candidates and training views.
+
+    Rules:
+      - Every task_id must exist in the frozen Phase II governance registry.
+      - Any task_id in EVAL_PROTECTED_ROLES (Dev, Hard-Slice + quarantined siblings, Pilot,
+        Fresh Holdout, Milestone-TEST-1343, Rem-TEST-single) raises GovernanceLeakageViolation.
+      - By default (`allow_converted_single=False`), ONLY `train_pool_v2_official_sp` is
+        permitted as `single_persona` supervision (unallocated `TRAIN-single` cannot be
+        directly admitted without formal Spec V2 conversion & review).
+      - Even when `allow_converted_single=True`, `available_unallocated_single_dev_rejected`
+        is always rejected.
+    """
+    index, reg_sha = load_governance_registry_index(registry_path)
+    allowed_roles = {"train_pool_v2_official_sp"}
+    if allow_converted_single:
+        allowed_roles.add("train_pool_v2_single_unallocated")
+
+    violations: list[dict[str, Any]] = []
+    role_counts: Counter[str] = Counter()
+
+    for raw_tid in task_ids:
+        tid = str(raw_tid).strip()
+        row = index.get(tid)
+        if row is None:
+            violations.append({"task_id": tid, "reason": "unknown_task_id_not_in_governance_registry"})
+            continue
+        role = str(row.get("governance_role") or "")
+        status = str(row.get("role_status") or "")
+        if role in EVAL_PROTECTED_ROLES:
+            violations.append({"task_id": tid, "governance_role": role, "role_status": status, "reason": "protected_eval_or_holdout_role"})
+            continue
+        if role not in allowed_roles:
+            violations.append({"task_id": tid, "governance_role": role, "role_status": status, "reason": "unauthorized_pool_for_single_persona_sft_v2"})
+            continue
+        if status == "available_unallocated_single_dev_rejected":
+            violations.append({"task_id": tid, "governance_role": role, "role_status": status, "reason": "dev_rejected_single_forbidden"})
+            continue
+        if forbid_version_a_touched and "version_a" in str(row.get("role_notes") or "").lower():
+            violations.append({"task_id": tid, "governance_role": role, "role_status": status, "reason": "version_a_touched_forbidden"})
+            continue
+        role_counts[role] += 1
+
+    if violations:
+        sample = violations[:5]
+        raise GovernanceLeakageViolation(
+            f"GOVERNANCE_LEAKAGE_VIOLATION: {len(violations)} disallowed task_id(s) detected; sample={sample}"
+        )
+
+    return {
+        "status": "passed",
+        "violation_count": 0,
+        "checked_count": len(task_ids),
+        "unique_task_count": len(set(str(t).strip() for t in task_ids)),
+        "governance_registry_path": str(registry_path),
+        "governance_registry_sha256": reg_sha,
+        "allow_converted_single": bool(allow_converted_single),
+        "role_counts": dict(role_counts),
+    }

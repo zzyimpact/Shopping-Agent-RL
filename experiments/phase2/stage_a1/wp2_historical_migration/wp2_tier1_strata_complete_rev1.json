@@ -1,0 +1,126 @@
+{
+  "schema_version": "wp2-tier1-strata-complete-rev1",
+  "generated_at": "2026-12-17",
+  "source_replay_artifact": "experiments/phase2/stage_a1/wp2_historical_migration/wp2_frozen_sp_2659_replay.json",
+  "revision_note": "Closes the 101-trajectory gap between mechanical Tier 1 total (2,613) and the 5 mutually exclusive audit strata reported in Stage A1 rev0 (sum=2,512). Root cause: stage_a1_wp2_historical_v22_replay.py lacked an else branch after tier1_clean_straight, plus 1 trajectory (854891665219) had a trailing newline in raw actions ('click[854891665219]\\n') that broke endswith(']').",
+  "distinction_notice": {
+    "behavior_tags": "Non-mutually-exclusive descriptive flags (e.g., multi_product=66, multi_search=138, has_subpage=148, 4step_straight=1878 across all 2,659 frozen SP trajectories).",
+    "mutually_exclusive_tier1_strata": "Strict partition of the 2,613 mechanical Tier 1 trajectories (sum = 2,613, 0 uncovered).",
+    "mechanical_compatibility": "Deterministic V2.2 CPU replay (train_seed=1, v2.2-v2_default) passed with r_succ=1.0 and 0 M1/M4 interventions.",
+    "semantic_spot_audit": "Stratified manual/agent semantic check on 34/2,613 (1.30%: original 25/25 + supplemental 9/9). Passing 34/34 does NOT certify all 2,613 trajectories as semantically defect-free.",
+    "formal_training_admission": "Requires explicit A3 admission rules (e.g., length/redundant-click caps and downsampling of 4-step straight trajectories)."
+  },
+  "mechanical_tier_totals_frozen_2659": {
+    "Tier1_direct_reproject_candidate": 2613,
+    "Tier2_m1_normalized_action_needs_check": 20,
+    "Tier2_needs_thought_review_or_refresh": 15,
+    "Tier4_exec_or_incomplete": 11,
+    "total": 2659
+  },
+  "mutually_exclusive_tier1_partition": {
+    "tier1_multi_product_backtrack": 61,
+    "tier1_subpage": 124,
+    "tier1_multi_opt": 448,
+    "tier1_single_val_note": 325,
+    "tier1_price_drifted_no_contra": 0,
+    "tier1_clean_straight": 1554,
+    "tier1_other_total": 101,
+    "tier1_other_breakdown": {
+      "tier1_same_group_option_switch_or_multi_click": 48,
+      "tier1_multi_search_single_product": 37,
+      "tier1_pagination_next_single_product": 15,
+      "tier1_trailing_newline_action_4step_straight": 1
+    },
+    "partition_sum": 2613
+  },
+  "supplemental_light_semantic_audit_of_101": {
+    "sampling_method": "Stratified random sample (seed=20261217): 3 same_group_option_switch, 3 multi_search_single_product, 2 pagination_next_single_product, 1 trailing_newline_misc (total n=9 / 101 = 8.91%).",
+    "pass_count": 9,
+    "sample_count": 9,
+    "combined_tier1_spot_audit_pass": "34 / 34 (1.30% of 2,613 mechanical Tier 1)",
+    "outlier_caution_noted": "Full mechanical scan of the 101 uncovered trajectories shows occasional long trial-and-error episodes (e.g., 670211670178 with 8 option clicks; 856440247265 with 9 consecutive next > pages; 943555780048 with 8 next > pages followed by identical re-search). A3 formal admission should filter excessive pagination/option-trial outliers rather than admitting all mechanical Tier 1 blindly.",
+    "audited_cases": [
+      {
+        "stratum": "tier1_same_group_option_switch_or_multi_click",
+        "task_id": "802135289990",
+        "accepted_id": "1dd46897e24c46e89f1efcbb47082007",
+        "teacher_model": "gpt-6-astra",
+        "steps": 6,
+        "verdict": "pass",
+        "note": "Budget-driven option switching: ¥11299 -> ¥9288 -> ¥4397 (within ~¥4400 budget), coherent evidence-based reasoning."
+      },
+      {
+        "stratum": "tier1_same_group_option_switch_or_multi_click",
+        "task_id": "909851609537",
+        "accepted_id": "a5e97be12efd4a3ab3b0d2a053c75780",
+        "teacher_model": "gpt-5.6-sol",
+        "steps": 6,
+        "verdict": "pass",
+        "note": "Price-target option verification across 3 Armani-grey styles (¥298 -> ¥338 -> ¥460 matching ~¥450/m² and persona diamond-shape interest)."
+      },
+      {
+        "stratum": "tier1_same_group_option_switch_or_multi_click",
+        "task_id": "793065413326",
+        "accepted_id": "6cb72962bad24a508eb42b76afa73586",
+        "teacher_model": "gpt-5.6-sol",
+        "steps": 5,
+        "verdict": "pass",
+        "note": "Switched between two 40*40-6.0 variants to hit ~¥100 budget."
+      },
+      {
+        "stratum": "tier1_multi_search_single_product",
+        "task_id": "819479120669",
+        "accepted_id": "af4f09214deb49fb9aa5499119099d18",
+        "teacher_model": "gpt-5.6-sol",
+        "steps": 6,
+        "verdict": "pass",
+        "note": "Clean 2-query refinement focusing on 兔子形状 + 奶白色 -> selected 819479120669 -> 奶油白+兔子 -> buy now."
+      },
+      {
+        "stratum": "tier1_multi_search_single_product",
+        "task_id": "836978804944",
+        "accepted_id": "20171acadce749b4a8d2b399b7619d92",
+        "teacher_model": "gpt-5.6-sol",
+        "steps": 8,
+        "verdict": "pass",
+        "note": "Clean 3-step progressive query narrowing (头孢 动物疫苗 80元 -> 兽用头孢疫苗 -> 头孢) with evidence-grounded reasoning."
+      },
+      {
+        "stratum": "tier1_multi_search_single_product",
+        "task_id": "776414861901",
+        "accepted_id": "76697467125b462f9c658720745eb197",
+        "teacher_model": "gpt-5.6-sol",
+        "steps": 7,
+        "verdict": "pass",
+        "note": "Dropped over-constraining brand+price (Panasonic 750元) after Page 2 miss -> searched 日本直邮 银色 脱毛仪 -> succeeded."
+      },
+      {
+        "stratum": "tier1_pagination_next_single_product",
+        "task_id": "740334759315",
+        "accepted_id": "6bf2263fe1904927a9a1b7f4524cbec1",
+        "teacher_model": "gpt-5.6-sol",
+        "steps": 6,
+        "verdict": "pass",
+        "note": "Clean 2-page pagination to find ¥5 pink cartoon tote bag; note T2 Thought '搜索不可用，只能继续浏览结果页' slightly omits back to search option but action is reasonable."
+      },
+      {
+        "stratum": "tier1_pagination_next_single_product",
+        "task_id": "908477391634",
+        "accepted_id": "56824fddfff94d5490fb1434a298a696",
+        "teacher_model": "gpt-5.6-sol",
+        "steps": 5,
+        "verdict": "pass",
+        "note": "Clean 1-page pagination after Page 1 showed maternity sets -> found ¥598-602 gift set on Page 2."
+      },
+      {
+        "stratum": "tier1_trailing_newline_action_4step_straight",
+        "task_id": "854891665219",
+        "accepted_id": "e6d153147d2e4e17a573b1ce6b5bead0",
+        "teacher_model": "gpt-5.6-sol",
+        "steps": 4,
+        "verdict": "pass",
+        "note": "Clean 4-step straight trajectory; only fell out of tier1_clean_straight due to trailing '\\n' in raw actions metadata."
+      }
+    ]
+  }
+}

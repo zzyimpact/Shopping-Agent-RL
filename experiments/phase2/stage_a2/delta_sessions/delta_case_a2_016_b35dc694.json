@@ -1,0 +1,486 @@
+{
+  "schema_version": "sft-v2-delta-session-v1",
+  "session_id": "delta_case_a2_016_b35dc694",
+  "anon_case_id": "case_a2_016",
+  "source_candidate_id": "a1_err_prefix_020",
+  "task_id": "681925143919",
+  "scenario": "single_persona",
+  "config_type": "teacher_delta_gamma",
+  "isolation_level": "restricted_context_procedural",
+  "teacher_actor": "teacher_sub_delta",
+  "harness_version": "v2.2-v2_default",
+  "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+  "env_seed": 1,
+  "branch_turn_1based": 3,
+  "max_teacher_steps": 10,
+  "created_at": "2026-12-17 16:17:48 CST",
+  "updated_at": "2026-12-17 16:18:19 CST",
+  "status": "completed_env",
+  "stop_status": "terminal_done",
+  "stop_note": null,
+  "env_done": true,
+  "prefix_replay_s": 0.037,
+  "env_step_total_s": 0.389,
+  "prefix_raw_responses": [
+    "Thought: 用户明确要求一款酒红色的助听器，价格在8万元左右，且具有较高的品牌偏好和医疗健康类目偏好。因此，我将直接搜索符合这些特征的商品。\nAction: search[酒红色 助听器 80000 飞利浦]",
+    "Thought: 从搜索结果来看，大部分商品价格远低于用户预算，且没有直接匹配“酒红色”和“8万元”价位的助听器。因此，我将返回搜索页面，尝试更精确地筛选出符合用户需求的商品。\nAction: click[back to search]"
+  ],
+  "prefix_messages": [
+    {
+      "role": "system",
+      "content": "你正在进行一次网上购物模拟，目标是从商品库中选购最符合需求的商品。\n我会提供他们的目标商品以及个人文档。请注意，商品库中存在大量同类商品，你必须通过合理操作，综合分析用户需求和当前页面信息，最终购买到最符合用户要求的商品。\n购物流程采用多轮对话形式，每一轮我会提供当前页面的观察结果，以及你可执行的操作列表。你需要根据当前状态和可选操作，选择并执行最合适的一步。\n\n操作分为两类：\n1. 搜索操作\n    格式：search[关键词]\n    你可以根据当前需求，自主决定搜索关键词。\n    只有在搜索功能可用时，才能使用该操作。\n2. 点击操作\n    格式：click[值]\n    你只能点击当前可用操作列表中的按钮或选项，值必须严格对应操作列表中的内容。\n\n规则说明：\n1. 在点击【购买】前，必须至少选择一个商品规格（如颜色、尺码等）。\n2. 你的目标是综合所有已知信息，通过搜索、筛选和选择，最终购买到“最符合需求的”商品，而非随意购买任意商品。\n3. 如果你给出的操作在当前环境中不可执行，则页面不会有任何变化。\n4. 提示：当你点击某一个商品规格时，页面其他信息不会发生变化，但该规格会被选中。请据此判断后续操作。\n\n输出格式\n在每一步，你必须按照下面格式输出：\nThought: 简要说明你在当前状态下的思考过程和操作依据。\nAction: 用规定格式输出你选择的操作。\n\n用户的个人文档是：{\"交易特征\": {\"优惠券使用率\": 0.2, \"复购率\": 0.85, \"平均客单价\": 3500, \"支付方式偏好\": \"信用卡\", \"是否促销敏感\": false, \"近30天消费金额\": 28500, \"近90天订单数\": 18}, \"人口属性\": {\"会员等级\": \"钻石会员\", \"年龄段\": \"45-54, \", \"性别\": \"女\", \"消费等级\": \"高\"}, \"兴趣偏好\": {\"品牌偏好\": [{\"偏好程度\": \"高\", \"品牌名称\": \"飞利浦\"}, {\"偏好程度\": \"高\", \"品牌名称\": \"西门子\"}, {\"偏好程度\": \"高\", \"品牌名称\": \"峰力\"}], \"商品属性偏好\": {\"价格区间\": {\"最大值\": 90000, \"最小值\": 1000}, \"功能\": [\"智能降噪\", \"无线充电\", \"防水\"], \"尺码偏好\": {\"上衣\": \", \", \"内衣\": \", \", \"裙装\": \", \", \"裤子\": \", \", \"鞋码\": \", \"}, \"材质\": [\"金属\", \"硅胶\"], \"颜色\": [\"酒红色\", \"黑色\", \"金色\"], \"风格\": [\"简约\", \"商务\"]}, \"类目偏好\": {\"医疗健康\": \"高\", \"家居生活\": \"高\", \"服饰鞋包\": \"中\", \"电子产品\": \"中\"}}, \"地区信息\": {\"区县\": \"朝阳区\", \"城市\": \"北京市\", \"时区\": \"UTC+8, \", \"省份\": \"北京市\"}, \"最后更新时间\": \"2023-11-05T09:15:00Z\", \"注册时间\": \"2022-08-15T14:22:00Z\", \"注册渠道\": \"App\", \"用户标签\": [\"高净值家庭\", \"医疗设备关注者\", \"品质生活追求者\", \"高端电子产品爱好者\"], \"行为特征\": {\"常用设备\": \"iOS手机\", \"日均浏览时长\": 1800, \"最近14天关注店铺\": [], \"最近14天加购商品\": [], \"最近14天搜索关键词\": [\"老年人耳聋专用正品助听器\"], \"最近14天收藏商品\": [], \"活跃时间段\": [10, 14, 20], \"近7天访问次数\": 12}}"
+    },
+    {
+      "role": "user",
+      "content": "求安利一款酒红色的助听器，价格在8万元上下。\n\n搜索功能是否可用: True\n\n可点击的按钮: []"
+    },
+    {
+      "role": "assistant",
+      "content": "Thought: 用户明确要求一款酒红色的助听器，价格在8万元左右，且具有较高的品牌偏好和医疗健康类目偏好。因此，我将直接搜索符合这些特征的商品。\nAction: search[酒红色 助听器 80000 飞利浦]"
+    },
+    {
+      "role": "user",
+      "content": "Instruction: [SEP] 求安利一款酒红色的助听器，价格在8万元上下。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 616563615448 [SEP] 【上门服务】飞利浦助听器旗舰店验配师上门测听验配老人耳聋耳背 [SEP] 99.0 to 199.0 [SEP] 812276952536 [SEP] 飞利浦助听器2030 3030 5030老人专用正品耳聋耳背重度年轻旗舰店 [SEP] 7380.0 to 17980.0 [SEP] 622526323735 [SEP] 【声望听力】飞利浦助听器旗舰店老人专用正品重度耳聋耳背奥迪康 [SEP] 7380.0 to 10580.0 [SEP] 632070204575 [SEP] 飞利浦助听器老人专用正品耳背隐形年轻人飞米MI3/5CP旗舰活力1/2 [SEP] 500.0 to 4980.0 [SEP] 823406647925 [SEP] 适用飞利浦脱毛仪SC2007/2008/2009/04/06充电器 1995/1997/94/99 [SEP] 85.0 to 195.0 [SEP] 938002469311 [SEP] 适配飞利浦电动牙刷头替换通用声波扫振清洁专用护龈护齿小羽刷 [SEP] 59.0 [SEP] 626699255920 [SEP] 赤兔老人助听器耳聋耳背专用年轻人有线盒式老年人耳机高级助听器 [SEP] 628.0 to 838.0 [SEP] 861052787928 [SEP] 飞利浦揉腹仪砭石腹部按摩器红光热敷揉捏促进肠胃蠕动男女生礼物 [SEP] 2999.0 [SEP] 943181533026 [SEP] 科大讯飞助听器鸿语版老年人耳聋耳背专用助听器无线隐形充电款 [SEP] 2599.0 to 3599.0 [SEP] 642909646549 [SEP] 洁牙头牙垢祛除器头9340/HX3226/6920/8331适用飞利浦小/米联/想 [SEP] 28.0 [SEP] 652430282159 [SEP] 助听器专用电池a10a13a312a675瑞声达峰力德国进口纽扣电子听工场 [SEP] 38.0 to 139.0 [SEP] 756908389324 [SEP] 德国原装进口听工场助听器电池A10A13A312A675西门子峰力专用电子 [SEP] 15.0 to 97.0 [SEP] 620518163468 [SEP] 助听器电子护理宝 AT-101Z智能定时防潮自动断电保养干燥盒干燥器 [SEP] 100.0 to 800.0 [SEP] 640676224995 [SEP] PHILIPS/飞利浦脱毛仪HP6341剃毛器刮毛器女士全身干湿电动脱毛器 [SEP] 125.0 [SEP] 624018756076 [SEP] 助听器干燥盒干燥饼剂罐装防潮除湿电子人工耳蜗专用配件听工场 [SEP] 5.0 to 594.0 [SEP] 695866228745 [SEP] 飞利浦充电式电动脱毛器BRL130女士脱毛器腋毛腿毛全身剃毛样机 [SEP] 98.0 [SEP] 915939232115 [SEP] 蚂蚁雄狮led投光灯超亮宽压110V渔船低压电瓶200W400W射灯探照灯 [SEP] 41.0 to 461.0 [SEP] 612523142865 [SEP] 德国原装进口西门子助听器电池e13e312e10a675峰力瑞声达专用电子 [SEP] 180.0 to 200.0 [SEP] 714285939760 [SEP] 飞利浦颈椎按摩器肩颈部按摩仪办公室护颈旅行U型枕脖子午睡神器 [SEP] 1599.0 to 2000.0 [SEP] 592624731151 [SEP] 原装 飞利浦剃毛器 BG1022 卡尺 1025 1026 105 梳子 塑料梳 [SEP] 55.0 to 75.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"616563615448\", \"812276952536\", \"622526323735\", \"632070204575\", \"823406647925\", \"938002469311\", \"626699255920\", \"861052787928\", \"943181533026\", \"642909646549\", \"652430282159\", \"756908389324\", \"620518163468\", \"640676224995\", \"624018756076\", \"695866228745\", \"915939232115\", \"612523142865\", \"714285939760\", \"592624731151\"]"
+    },
+    {
+      "role": "assistant",
+      "content": "Thought: 从搜索结果来看，大部分商品价格远低于用户预算，且没有直接匹配“酒红色”和“8万元”价位的助听器。因此，我将返回搜索页面，尝试更精确地筛选出符合用户需求的商品。\nAction: click[back to search]"
+    },
+    {
+      "role": "user",
+      "content": "WebShop [SEP] 求安利一款酒红色的助听器，价格在8万元上下。 [SEP] 求安利一款酒红色的助听器，价格在8万元上下。 [SEP] Search\n\n搜索功能是否可用: True\n\n可点击的按钮: []"
+    }
+  ],
+  "current_observation_sent": "Thank you for shopping with us! [SEP] 求安利一款酒红色的助听器，价格在8万元上下。 [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] 681925143919 [SEP] options [SEP] {\"\\u989c\\u8272\\u5206\\u7c7b\": \"\\u9152\\u7ea2\\u8272\"} [SEP] attrs [SEP] None [SEP] category [SEP] None [SEP] query [SEP] None [SEP] product category [SEP] None [SEP] Target [SEP] asin [SEP] options [SEP] attrs [SEP] price upper [SEP] instuction text [SEP] category [SEP] product category [SEP] query [SEP] Goal [SEP] None [SEP] Reward [SEP] Your score (min 0.0, max 1.0) [SEP] 1.0 [SEP] Reward Details [SEP] None\n\n搜索功能是否可用: False\n\n可点击的按钮: []",
+  "current_available_actions": {
+    "has_search_bar": false,
+    "clickables": []
+  },
+  "teacher_turns": [
+    {
+      "turn_1based": 3,
+      "actor": "teacher_sub_delta",
+      "policy_observation_raw": "WebShop [SEP] 求安利一款酒红色的助听器，价格在8万元上下。 [SEP] 求安利一款酒红色的助听器，价格在8万元上下。 [SEP] Search\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+      "policy_observation_sent": "WebShop [SEP] 求安利一款酒红色的助听器，价格在8万元上下。 [SEP] 求安利一款酒红色的助听器，价格在8万元上下。 [SEP] Search\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+      "available_actions": {
+        "has_search_bar": true,
+        "clickables": [
+          "search"
+        ]
+      },
+      "raw_model_response": "Thought: 之前搜索包含“飞利浦”“80000”“酒红色”未能找到8万元价位的高端助听器，价格和颜色往往不在标题中，且飞利浦款最高仅约1.8万元。结合用户画像中的高偏好品牌“峰力”以及最近14天搜索词“老年人耳聋专用正品助听器”，改用品牌加核心品类词检索，以过滤配件并精准定位高端助听器。\nAction: search[峰力 老年人耳聋专用正品助听器]",
+      "raw_extracted_action": "search[峰力 老年人耳聋专用正品助听器]",
+      "normalized_action": "search[峰力 老年人耳聋专用正品助听器]",
+      "executed_action": "search[峰力 老年人耳聋专用正品助听器]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 求安利一款酒红色的助听器，价格在8万元上下。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 941211385558 [SEP] 峰力助听器正品耳聋耳背隐形耳机式老人专用正品年轻高端数字机 [SEP] 32900.0 [SEP] 668150092648 [SEP] 瑞士峰力助听器旗舰店耳聋耳背老年人专用无线隐形正品大功率时光 [SEP] 4990.0 to 10250.0 [SEP] 818673301113 [SEP] 邦力健助听器老人耳聋耳背专用正品隐形年轻人重度耳聋耳机医用级 [SEP] 278.0 to 998.0 [SEP] 916565658602 [SEP] 子卿助听器老人专用正品老年人耳聋耳背老年隐形式年轻人高端耳机 [SEP] 198.0 to 309.0 [SEP] 681925143919 [SEP] 峰力助听器旗舰店美人鱼天朗NaidaP30/50/70/90-UP老年人耳聋专用 [SEP] 19999.0 to 99999.0 [SEP] 939287607207 [SEP] 老年助听器老人专用高端正品年轻人耳聋耳背人工耳蜗无线隐形耳机 [SEP] 101.0 to 424.0 [SEP] 735439527562 [SEP] JBL助听器老人专用正品老年耳聋耳背式蓝牙耳机年轻隐形人工耳蜗 [SEP] 399.0 to 699.0 [SEP] 911104637680 [SEP] 可孚助听器耳聋耳背老人专用正品年轻老年人隐形医用级官方旗舰店 [SEP] 819.0 to 1999.0 [SEP] 673954097224 [SEP] 联想助听器老人专用正品耳聋耳背年轻人老年人隐形旗舰耳机大功率 [SEP] 20.0 to 288.0 [SEP] 700668449898 [SEP] 【支持国补】挚听助听器老人专用正品老年人助听器老人耳聋耳背 [SEP] 5195.0 to 9595.0 [SEP] 912072440909 [SEP] 助听器老年人专用正品耳聋耳背隐形年轻人官方旗舰店医用级进口 [SEP] 288.0 to 576.0 [SEP] 817238607816 [SEP] 德国品牌寻度助听器老人专用正品重度耳聋耳背无线隐形降噪老年人 [SEP] 899.0 to 1199.0 [SEP] 630847497020 [SEP] 左点光大夫助听器老人专用正品16通道中重度耳聋耳背老年人旗舰店 [SEP] 1099.0 to 1999.0 [SEP] 44425365706 [SEP] 大功率助听器老人专用耳聋耳背新型年轻老年人正品重度放大器耳机 [SEP] 130.0 to 8000.0 [SEP] 740945893903 [SEP] 可孚耳内式隐形助听器老年人年轻专用正品无线重度耳聋背声音放大 [SEP] 699.0 [SEP] 564322846502 [SEP] 源自西门子助听器老人耳聋耳背专用正品隐形老年轻人新型重度充电 [SEP] 500.0 to 1500.0 [SEP] 651873305715 [SEP] 助听器老人耳聋耳背重度无线隐形年轻老年人专用正品大功率耳机 [SEP] 60.0 to 3000.0 [SEP] 805680284477 [SEP] 奥迪康Jet老年人专用正品年轻无线隐形蓝牙耳背耳聋耳内式助听器 [SEP] 3080.0 to 11330.0 [SEP] 905206645913 [SEP] 奥迪康助听器正品耳聋耳背隐形耳机式老人专用正品年轻高端数字机 [SEP] 10580.0 to 51240.0 [SEP] 716738278562 [SEP] 西嘉西万拓助听器源西门子年轻人老人专用正品旗舰店重度耳聋耳背 [SEP] 3790.0 to 8080.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"941211385558\", \"668150092648\", \"818673301113\", \"916565658602\", \"681925143919\", \"939287607207\", \"735439527562\", \"911104637680\", \"673954097224\", \"700668449898\", \"912072440909\", \"817238607816\", \"630847497020\", \"44425365706\", \"740945893903\", \"564322846502\", \"651873305715\", \"805680284477\", \"905206645913\", \"716738278562\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 求安利一款酒红色的助听器，价格在8万元上下。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 941211385558 [SEP] 峰力助听器正品耳聋耳背隐形耳机式老人专用正品年轻高端数字机 [SEP] 32900.0 [SEP] 668150092648 [SEP] 瑞士峰力助听器旗舰店耳聋耳背老年人专用无线隐形正品大功率时光 [SEP] 4990.0 to 10250.0 [SEP] 818673301113 [SEP] 邦力健助听器老人耳聋耳背专用正品隐形年轻人重度耳聋耳机医用级 [SEP] 278.0 to 998.0 [SEP] 916565658602 [SEP] 子卿助听器老人专用正品老年人耳聋耳背老年隐形式年轻人高端耳机 [SEP] 198.0 to 309.0 [SEP] 681925143919 [SEP] 峰力助听器旗舰店美人鱼天朗NaidaP30/50/70/90-UP老年人耳聋专用 [SEP] 19999.0 to 99999.0 [SEP] 939287607207 [SEP] 老年助听器老人专用高端正品年轻人耳聋耳背人工耳蜗无线隐形耳机 [SEP] 101.0 to 424.0 [SEP] 735439527562 [SEP] JBL助听器老人专用正品老年耳聋耳背式蓝牙耳机年轻隐形人工耳蜗 [SEP] 399.0 to 699.0 [SEP] 911104637680 [SEP] 可孚助听器耳聋耳背老人专用正品年轻老年人隐形医用级官方旗舰店 [SEP] 819.0 to 1999.0 [SEP] 673954097224 [SEP] 联想助听器老人专用正品耳聋耳背年轻人老年人隐形旗舰耳机大功率 [SEP] 20.0 to 288.0 [SEP] 700668449898 [SEP] 【支持国补】挚听助听器老人专用正品老年人助听器老人耳聋耳背 [SEP] 5195.0 to 9595.0 [SEP] 912072440909 [SEP] 助听器老年人专用正品耳聋耳背隐形年轻人官方旗舰店医用级进口 [SEP] 288.0 to 576.0 [SEP] 817238607816 [SEP] 德国品牌寻度助听器老人专用正品重度耳聋耳背无线隐形降噪老年人 [SEP] 899.0 to 1199.0 [SEP] 630847497020 [SEP] 左点光大夫助听器老人专用正品16通道中重度耳聋耳背老年人旗舰店 [SEP] 1099.0 to 1999.0 [SEP] 44425365706 [SEP] 大功率助听器老人专用耳聋耳背新型年轻老年人正品重度放大器耳机 [SEP] 130.0 to 8000.0 [SEP] 740945893903 [SEP] 可孚耳内式隐形助听器老年人年轻专用正品无线重度耳聋背声音放大 [SEP] 699.0 [SEP] 564322846502 [SEP] 源自西门子助听器老人耳聋耳背专用正品隐形老年轻人新型重度充电 [SEP] 500.0 to 1500.0 [SEP] 651873305715 [SEP] 助听器老人耳聋耳背重度无线隐形年轻老年人专用正品大功率耳机 [SEP] 60.0 to 3000.0 [SEP] 805680284477 [SEP] 奥迪康Jet老年人专用正品年轻无线隐形蓝牙耳背耳聋耳内式助听器 [SEP] 3080.0 to 11330.0 [SEP] 905206645913 [SEP] 奥迪康助听器正品耳聋耳背隐形耳机式老人专用正品年轻高端数字机 [SEP] 10580.0 to 51240.0 [SEP] 716738278562 [SEP] 西嘉西万拓助听器源西门子年轻人老人专用正品旗舰店重度耳聋耳背 [SEP] 3790.0 to 8080.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"941211385558\", \"668150092648\", \"818673301113\", \"916565658602\", \"681925143919\", \"939287607207\", \"735439527562\", \"911104637680\", \"673954097224\", \"700668449898\", \"912072440909\", \"817238607816\", \"630847497020\", \"44425365706\", \"740945893903\", \"564322846502\", \"651873305715\", \"805680284477\", \"905206645913\", \"716738278562\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "next >",
+          "941211385558",
+          "668150092648",
+          "818673301113",
+          "916565658602",
+          "681925143919",
+          "939287607207",
+          "735439527562",
+          "911104637680",
+          "673954097224",
+          "700668449898",
+          "912072440909",
+          "817238607816",
+          "630847497020",
+          "44425365706",
+          "740945893903",
+          "564322846502",
+          "651873305715",
+          "805680284477",
+          "905206645913",
+          "716738278562"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "results",
+        "current_item_asin": null,
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {},
+        "option_insertion_order": [],
+        "group_revisit_counts": {},
+        "unselected_groups": [],
+        "single_valid_groups": {},
+        "initial_price_range": null,
+        "displayed_price": null,
+        "price_driver_group": null,
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": "峰力 老年人耳聋专用正品助听器",
+        "no_progress_search_streak": 1,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "e6349cba12fad5d153dc4ea7eecb1dc04f5343f8cc55b585d6d15ef6367cf8ab",
+      "latency_s": 0.0191
+    },
+    {
+      "turn_1based": 4,
+      "actor": "teacher_sub_delta",
+      "policy_observation_raw": "Instruction: [SEP] 求安利一款酒红色的助听器，价格在8万元上下。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 941211385558 [SEP] 峰力助听器正品耳聋耳背隐形耳机式老人专用正品年轻高端数字机 [SEP] 32900.0 [SEP] 668150092648 [SEP] 瑞士峰力助听器旗舰店耳聋耳背老年人专用无线隐形正品大功率时光 [SEP] 4990.0 to 10250.0 [SEP] 818673301113 [SEP] 邦力健助听器老人耳聋耳背专用正品隐形年轻人重度耳聋耳机医用级 [SEP] 278.0 to 998.0 [SEP] 916565658602 [SEP] 子卿助听器老人专用正品老年人耳聋耳背老年隐形式年轻人高端耳机 [SEP] 198.0 to 309.0 [SEP] 681925143919 [SEP] 峰力助听器旗舰店美人鱼天朗NaidaP30/50/70/90-UP老年人耳聋专用 [SEP] 19999.0 to 99999.0 [SEP] 939287607207 [SEP] 老年助听器老人专用高端正品年轻人耳聋耳背人工耳蜗无线隐形耳机 [SEP] 101.0 to 424.0 [SEP] 735439527562 [SEP] JBL助听器老人专用正品老年耳聋耳背式蓝牙耳机年轻隐形人工耳蜗 [SEP] 399.0 to 699.0 [SEP] 911104637680 [SEP] 可孚助听器耳聋耳背老人专用正品年轻老年人隐形医用级官方旗舰店 [SEP] 819.0 to 1999.0 [SEP] 673954097224 [SEP] 联想助听器老人专用正品耳聋耳背年轻人老年人隐形旗舰耳机大功率 [SEP] 20.0 to 288.0 [SEP] 700668449898 [SEP] 【支持国补】挚听助听器老人专用正品老年人助听器老人耳聋耳背 [SEP] 5195.0 to 9595.0 [SEP] 912072440909 [SEP] 助听器老年人专用正品耳聋耳背隐形年轻人官方旗舰店医用级进口 [SEP] 288.0 to 576.0 [SEP] 817238607816 [SEP] 德国品牌寻度助听器老人专用正品重度耳聋耳背无线隐形降噪老年人 [SEP] 899.0 to 1199.0 [SEP] 630847497020 [SEP] 左点光大夫助听器老人专用正品16通道中重度耳聋耳背老年人旗舰店 [SEP] 1099.0 to 1999.0 [SEP] 44425365706 [SEP] 大功率助听器老人专用耳聋耳背新型年轻老年人正品重度放大器耳机 [SEP] 130.0 to 8000.0 [SEP] 740945893903 [SEP] 可孚耳内式隐形助听器老年人年轻专用正品无线重度耳聋背声音放大 [SEP] 699.0 [SEP] 564322846502 [SEP] 源自西门子助听器老人耳聋耳背专用正品隐形老年轻人新型重度充电 [SEP] 500.0 to 1500.0 [SEP] 651873305715 [SEP] 助听器老人耳聋耳背重度无线隐形年轻老年人专用正品大功率耳机 [SEP] 60.0 to 3000.0 [SEP] 805680284477 [SEP] 奥迪康Jet老年人专用正品年轻无线隐形蓝牙耳背耳聋耳内式助听器 [SEP] 3080.0 to 11330.0 [SEP] 905206645913 [SEP] 奥迪康助听器正品耳聋耳背隐形耳机式老人专用正品年轻高端数字机 [SEP] 10580.0 to 51240.0 [SEP] 716738278562 [SEP] 西嘉西万拓助听器源西门子年轻人老人专用正品旗舰店重度耳聋耳背 [SEP] 3790.0 to 8080.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"941211385558\", \"668150092648\", \"818673301113\", \"916565658602\", \"681925143919\", \"939287607207\", \"735439527562\", \"911104637680\", \"673954097224\", \"700668449898\", \"912072440909\", \"817238607816\", \"630847497020\", \"44425365706\", \"740945893903\", \"564322846502\", \"651873305715\", \"805680284477\", \"905206645913\", \"716738278562\"]",
+      "policy_observation_sent": "Instruction: [SEP] 求安利一款酒红色的助听器，价格在8万元上下。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 941211385558 [SEP] 峰力助听器正品耳聋耳背隐形耳机式老人专用正品年轻高端数字机 [SEP] 32900.0 [SEP] 668150092648 [SEP] 瑞士峰力助听器旗舰店耳聋耳背老年人专用无线隐形正品大功率时光 [SEP] 4990.0 to 10250.0 [SEP] 818673301113 [SEP] 邦力健助听器老人耳聋耳背专用正品隐形年轻人重度耳聋耳机医用级 [SEP] 278.0 to 998.0 [SEP] 916565658602 [SEP] 子卿助听器老人专用正品老年人耳聋耳背老年隐形式年轻人高端耳机 [SEP] 198.0 to 309.0 [SEP] 681925143919 [SEP] 峰力助听器旗舰店美人鱼天朗NaidaP30/50/70/90-UP老年人耳聋专用 [SEP] 19999.0 to 99999.0 [SEP] 939287607207 [SEP] 老年助听器老人专用高端正品年轻人耳聋耳背人工耳蜗无线隐形耳机 [SEP] 101.0 to 424.0 [SEP] 735439527562 [SEP] JBL助听器老人专用正品老年耳聋耳背式蓝牙耳机年轻隐形人工耳蜗 [SEP] 399.0 to 699.0 [SEP] 911104637680 [SEP] 可孚助听器耳聋耳背老人专用正品年轻老年人隐形医用级官方旗舰店 [SEP] 819.0 to 1999.0 [SEP] 673954097224 [SEP] 联想助听器老人专用正品耳聋耳背年轻人老年人隐形旗舰耳机大功率 [SEP] 20.0 to 288.0 [SEP] 700668449898 [SEP] 【支持国补】挚听助听器老人专用正品老年人助听器老人耳聋耳背 [SEP] 5195.0 to 9595.0 [SEP] 912072440909 [SEP] 助听器老年人专用正品耳聋耳背隐形年轻人官方旗舰店医用级进口 [SEP] 288.0 to 576.0 [SEP] 817238607816 [SEP] 德国品牌寻度助听器老人专用正品重度耳聋耳背无线隐形降噪老年人 [SEP] 899.0 to 1199.0 [SEP] 630847497020 [SEP] 左点光大夫助听器老人专用正品16通道中重度耳聋耳背老年人旗舰店 [SEP] 1099.0 to 1999.0 [SEP] 44425365706 [SEP] 大功率助听器老人专用耳聋耳背新型年轻老年人正品重度放大器耳机 [SEP] 130.0 to 8000.0 [SEP] 740945893903 [SEP] 可孚耳内式隐形助听器老年人年轻专用正品无线重度耳聋背声音放大 [SEP] 699.0 [SEP] 564322846502 [SEP] 源自西门子助听器老人耳聋耳背专用正品隐形老年轻人新型重度充电 [SEP] 500.0 to 1500.0 [SEP] 651873305715 [SEP] 助听器老人耳聋耳背重度无线隐形年轻老年人专用正品大功率耳机 [SEP] 60.0 to 3000.0 [SEP] 805680284477 [SEP] 奥迪康Jet老年人专用正品年轻无线隐形蓝牙耳背耳聋耳内式助听器 [SEP] 3080.0 to 11330.0 [SEP] 905206645913 [SEP] 奥迪康助听器正品耳聋耳背隐形耳机式老人专用正品年轻高端数字机 [SEP] 10580.0 to 51240.0 [SEP] 716738278562 [SEP] 西嘉西万拓助听器源西门子年轻人老人专用正品旗舰店重度耳聋耳背 [SEP] 3790.0 to 8080.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"941211385558\", \"668150092648\", \"818673301113\", \"916565658602\", \"681925143919\", \"939287607207\", \"735439527562\", \"911104637680\", \"673954097224\", \"700668449898\", \"912072440909\", \"817238607816\", \"630847497020\", \"44425365706\", \"740945893903\", \"564322846502\", \"651873305715\", \"805680284477\", \"905206645913\", \"716738278562\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "next >",
+          "941211385558",
+          "668150092648",
+          "818673301113",
+          "916565658602",
+          "681925143919",
+          "939287607207",
+          "735439527562",
+          "911104637680",
+          "673954097224",
+          "700668449898",
+          "912072440909",
+          "817238607816",
+          "630847497020",
+          "44425365706",
+          "740945893903",
+          "564322846502",
+          "651873305715",
+          "805680284477",
+          "905206645913",
+          "716738278562"
+        ]
+      },
+      "raw_model_response": "Thought: 搜索结果中商品 681925143919“峰力助听器旗舰店美人鱼天朗NaidaP30/50/70/90-UP老年人耳聋专用”价格区间为19999.0至99999.0元，完美覆盖8万元上下预算，且属于用户高度偏好的峰力品牌。点击该商品查看具体规格、颜色（是否有酒红色）及对应价格。\nAction: click[681925143919]",
+      "raw_extracted_action": "click[681925143919]",
+      "normalized_action": "click[681925143919]",
+      "executed_action": "click[681925143919]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 求安利一款酒红色的助听器，价格在8万元上下。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 透明 [SEP] 深灰色 [SEP] 深卡其布色 [SEP] 花色 [SEP] 浅黄色 [SEP] 褐色 [SEP] 黄色 [SEP] 军绿色 [SEP] 黑色 [SEP] 桔色 [SEP] 浅绿色 [SEP] 巧克力色 [SEP] 天蓝色 [SEP] 酒红色 [SEP] 蓝色 [SEP] 峰力助听器旗舰店美人鱼天朗NaidaP30/50/70/90-UP老年人耳聋专用 [SEP] 价格: 19999.0 to 99999.0 [SEP] 店铺: PHONAK峰力旗舰店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"透明\", \"深灰色\", \"深卡其布色\", \"花色\", \"浅黄色\", \"褐色\", \"黄色\", \"军绿色\", \"黑色\", \"桔色\", \"浅绿色\", \"巧克力色\", \"天蓝色\", \"酒红色\", \"蓝色\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 求安利一款酒红色的助听器，价格在8万元上下。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 透明 [SEP] 深灰色 [SEP] 深卡其布色 [SEP] 花色 [SEP] 浅黄色 [SEP] 褐色 [SEP] 黄色 [SEP] 军绿色 [SEP] 黑色 [SEP] 桔色 [SEP] 浅绿色 [SEP] 巧克力色 [SEP] 天蓝色 [SEP] 酒红色 [SEP] 蓝色 [SEP] 峰力助听器旗舰店美人鱼天朗NaidaP30/50/70/90-UP老年人耳聋专用 [SEP] 价格: 19999.0 to 99999.0 [SEP] 店铺: PHONAK峰力旗舰店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"颜色分类(未选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"透明\", \"深灰色\", \"深卡其布色\", \"花色\", \"浅黄色\", \"褐色\", \"黄色\", \"军绿色\", \"黑色\", \"桔色\", \"浅绿色\", \"巧克力色\", \"天蓝色\", \"酒红色\", \"蓝色\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "透明",
+          "深灰色",
+          "深卡其布色",
+          "花色",
+          "浅黄色",
+          "褐色",
+          "黄色",
+          "军绿色",
+          "黑色",
+          "桔色",
+          "浅绿色",
+          "巧克力色",
+          "天蓝色",
+          "酒红色",
+          "蓝色"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item",
+        "current_item_asin": "681925143919",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {},
+        "option_insertion_order": [],
+        "group_revisit_counts": {},
+        "unselected_groups": [
+          "颜色分类"
+        ],
+        "single_valid_groups": {},
+        "initial_price_range": {
+          "low": 19999.0,
+          "high": 99999.0,
+          "is_range": true,
+          "raw_text": "19999.0 to 99999.0"
+        },
+        "displayed_price": {
+          "low": 19999.0,
+          "high": 99999.0,
+          "is_range": true,
+          "raw_text": "19999.0 to 99999.0"
+        },
+        "price_driver_group": null,
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "6bb0efc9f43d28fc161ae4816ebc5a7c5d622a579b3c5614a150e60adfdcce9e",
+      "latency_s": 0.0151
+    },
+    {
+      "turn_1based": 5,
+      "actor": "teacher_sub_delta",
+      "policy_observation_raw": "Instruction: [SEP] 求安利一款酒红色的助听器，价格在8万元上下。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 透明 [SEP] 深灰色 [SEP] 深卡其布色 [SEP] 花色 [SEP] 浅黄色 [SEP] 褐色 [SEP] 黄色 [SEP] 军绿色 [SEP] 黑色 [SEP] 桔色 [SEP] 浅绿色 [SEP] 巧克力色 [SEP] 天蓝色 [SEP] 酒红色 [SEP] 蓝色 [SEP] 峰力助听器旗舰店美人鱼天朗NaidaP30/50/70/90-UP老年人耳聋专用 [SEP] 价格: 19999.0 to 99999.0 [SEP] 店铺: PHONAK峰力旗舰店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"透明\", \"深灰色\", \"深卡其布色\", \"花色\", \"浅黄色\", \"褐色\", \"黄色\", \"军绿色\", \"黑色\", \"桔色\", \"浅绿色\", \"巧克力色\", \"天蓝色\", \"酒红色\", \"蓝色\"]",
+      "policy_observation_sent": "Instruction: [SEP] 求安利一款酒红色的助听器，价格在8万元上下。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 透明 [SEP] 深灰色 [SEP] 深卡其布色 [SEP] 花色 [SEP] 浅黄色 [SEP] 褐色 [SEP] 黄色 [SEP] 军绿色 [SEP] 黑色 [SEP] 桔色 [SEP] 浅绿色 [SEP] 巧克力色 [SEP] 天蓝色 [SEP] 酒红色 [SEP] 蓝色 [SEP] 峰力助听器旗舰店美人鱼天朗NaidaP30/50/70/90-UP老年人耳聋专用 [SEP] 价格: 19999.0 to 99999.0 [SEP] 店铺: PHONAK峰力旗舰店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"颜色分类(未选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"透明\", \"深灰色\", \"深卡其布色\", \"花色\", \"浅黄色\", \"褐色\", \"黄色\", \"军绿色\", \"黑色\", \"桔色\", \"浅绿色\", \"巧克力色\", \"天蓝色\", \"酒红色\", \"蓝色\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "透明",
+          "深灰色",
+          "深卡其布色",
+          "花色",
+          "浅黄色",
+          "褐色",
+          "黄色",
+          "军绿色",
+          "黑色",
+          "桔色",
+          "浅绿色",
+          "巧克力色",
+          "天蓝色",
+          "酒红色",
+          "蓝色"
+        ]
+      },
+      "raw_model_response": "Thought: 商品 681925143919 为 PHONAK 峰力官方旗舰店的美人鱼天朗系列助听器，价格区间 19999.0 至 99999.0 元，颜色分类中包含用户明确要求的“酒红色”。先显式点击选择“酒红色”规格，查看是否更新对应价格及确认规格状态。\nAction: click[酒红色]",
+      "raw_extracted_action": "click[酒红色]",
+      "normalized_action": "click[酒红色]",
+      "executed_action": "click[酒红色]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 求安利一款酒红色的助听器，价格在8万元上下。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 透明 [SEP] 深灰色 [SEP] 深卡其布色 [SEP] 花色 [SEP] 浅黄色 [SEP] 褐色 [SEP] 黄色 [SEP] 军绿色 [SEP] 黑色 [SEP] 桔色 [SEP] 浅绿色 [SEP] 巧克力色 [SEP] 天蓝色 [SEP] 酒红色 [SEP] 蓝色 [SEP] 峰力助听器旗舰店美人鱼天朗NaidaP30/50/70/90-UP老年人耳聋专用 [SEP] 价格: 79999 [SEP] 店铺: PHONAK峰力旗舰店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"透明\", \"深灰色\", \"深卡其布色\", \"花色\", \"浅黄色\", \"褐色\", \"黄色\", \"军绿色\", \"黑色\", \"桔色\", \"浅绿色\", \"巧克力色\", \"天蓝色\", \"酒红色\", \"蓝色\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 求安利一款酒红色的助听器，价格在8万元上下。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 透明 [SEP] 深灰色 [SEP] 深卡其布色 [SEP] 花色 [SEP] 浅黄色 [SEP] 褐色 [SEP] 黄色 [SEP] 军绿色 [SEP] 黑色 [SEP] 桔色 [SEP] 浅绿色 [SEP] 巧克力色 [SEP] 天蓝色 [SEP] 酒红色 [SEP] 蓝色 [SEP] 峰力助听器旗舰店美人鱼天朗NaidaP30/50/70/90-UP老年人耳聋专用 [SEP] 价格: 79999 [SEP] 店铺: PHONAK峰力旗舰店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"颜色分类\": \"酒红色\"} | 未选规格组: []\n[价格参考] 当前显示单项标价: 79999（进页时商品区间价: 19999.0 to 99999.0；页面仅展示单个规格组的参考标价，并非叠加总价或最终结算价，请结合商品区间价与自身需求综合判断）\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"透明\", \"深灰色\", \"深卡其布色\", \"花色\", \"浅黄色\", \"褐色\", \"黄色\", \"军绿色\", \"黑色\", \"桔色\", \"浅绿色\", \"巧克力色\", \"天蓝色\", \"酒红色\", \"蓝色\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "透明",
+          "深灰色",
+          "深卡其布色",
+          "花色",
+          "浅黄色",
+          "褐色",
+          "黄色",
+          "军绿色",
+          "黑色",
+          "桔色",
+          "浅绿色",
+          "巧克力色",
+          "天蓝色",
+          "酒红色",
+          "蓝色"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item",
+        "current_item_asin": "681925143919",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {
+          "颜色分类": "酒红色"
+        },
+        "option_insertion_order": [
+          "颜色分类"
+        ],
+        "group_revisit_counts": {},
+        "unselected_groups": [],
+        "single_valid_groups": {},
+        "initial_price_range": {
+          "low": 19999.0,
+          "high": 99999.0,
+          "is_range": true,
+          "raw_text": "19999.0 to 99999.0"
+        },
+        "displayed_price": {
+          "low": 79999.0,
+          "high": 79999.0,
+          "is_range": false,
+          "raw_text": "79999"
+        },
+        "price_driver_group": "颜色分类",
+        "price_jump_detected": true,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "775142e9060d9c5af917c7cda6e87bddc7688a8d0c97c8b6570504f4feaed475",
+      "latency_s": 0.0109
+    },
+    {
+      "turn_1based": 6,
+      "actor": "teacher_sub_delta",
+      "policy_observation_raw": "Instruction: [SEP] 求安利一款酒红色的助听器，价格在8万元上下。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 透明 [SEP] 深灰色 [SEP] 深卡其布色 [SEP] 花色 [SEP] 浅黄色 [SEP] 褐色 [SEP] 黄色 [SEP] 军绿色 [SEP] 黑色 [SEP] 桔色 [SEP] 浅绿色 [SEP] 巧克力色 [SEP] 天蓝色 [SEP] 酒红色 [SEP] 蓝色 [SEP] 峰力助听器旗舰店美人鱼天朗NaidaP30/50/70/90-UP老年人耳聋专用 [SEP] 价格: 79999 [SEP] 店铺: PHONAK峰力旗舰店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"透明\", \"深灰色\", \"深卡其布色\", \"花色\", \"浅黄色\", \"褐色\", \"黄色\", \"军绿色\", \"黑色\", \"桔色\", \"浅绿色\", \"巧克力色\", \"天蓝色\", \"酒红色\", \"蓝色\"]",
+      "policy_observation_sent": "Instruction: [SEP] 求安利一款酒红色的助听器，价格在8万元上下。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 透明 [SEP] 深灰色 [SEP] 深卡其布色 [SEP] 花色 [SEP] 浅黄色 [SEP] 褐色 [SEP] 黄色 [SEP] 军绿色 [SEP] 黑色 [SEP] 桔色 [SEP] 浅绿色 [SEP] 巧克力色 [SEP] 天蓝色 [SEP] 酒红色 [SEP] 蓝色 [SEP] 峰力助听器旗舰店美人鱼天朗NaidaP30/50/70/90-UP老年人耳聋专用 [SEP] 价格: 79999 [SEP] 店铺: PHONAK峰力旗舰店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"颜色分类\": \"酒红色\"} | 未选规格组: []\n[价格参考] 当前显示单项标价: 79999（进页时商品区间价: 19999.0 to 99999.0；页面仅展示单个规格组的参考标价，并非叠加总价或最终结算价，请结合商品区间价与自身需求综合判断）\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"透明\", \"深灰色\", \"深卡其布色\", \"花色\", \"浅黄色\", \"褐色\", \"黄色\", \"军绿色\", \"黑色\", \"桔色\", \"浅绿色\", \"巧克力色\", \"天蓝色\", \"酒红色\", \"蓝色\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "透明",
+          "深灰色",
+          "深卡其布色",
+          "花色",
+          "浅黄色",
+          "褐色",
+          "黄色",
+          "军绿色",
+          "黑色",
+          "桔色",
+          "浅绿色",
+          "巧克力色",
+          "天蓝色",
+          "酒红色",
+          "蓝色"
+        ]
+      },
+      "raw_model_response": "Thought: 选中“酒红色”后，当前标价为 79999 元，精准契合用户“酒红色助听器、价格8万元上下”的核心需求，同时商品为 PHONAK 峰力官方旗舰店的老年人耳聋专用助听器，契合用户高偏好品牌、高消费水平及近期搜索记录。所有规格组已选择完毕，直接点击购买完成下单。\nAction: click[buy now]",
+      "raw_extracted_action": "click[buy now]",
+      "normalized_action": "click[buy now]",
+      "executed_action": "click[buy now]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Thank you for shopping with us! [SEP] 求安利一款酒红色的助听器，价格在8万元上下。 [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] 681925143919 [SEP] options [SEP] {\"\\u989c\\u8272\\u5206\\u7c7b\": \"\\u9152\\u7ea2\\u8272\"} [SEP] attrs [SEP] None [SEP] category [SEP] None [SEP] query [SEP] None [SEP] product category [SEP] None [SEP] Target [SEP] asin [SEP] options [SEP] attrs [SEP] price upper [SEP] instuction text [SEP] category [SEP] product category [SEP] query [SEP] Goal [SEP] None [SEP] Reward [SEP] Your score (min 0.0, max 1.0) [SEP] 1.0 [SEP] Reward Details [SEP] None\n\n搜索功能是否可用: False\n\n可点击的按钮: []",
+      "post_step_observation_sent": "Thank you for shopping with us! [SEP] 求安利一款酒红色的助听器，价格在8万元上下。 [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] 681925143919 [SEP] options [SEP] {\"\\u989c\\u8272\\u5206\\u7c7b\": \"\\u9152\\u7ea2\\u8272\"} [SEP] attrs [SEP] None [SEP] category [SEP] None [SEP] query [SEP] None [SEP] product category [SEP] None [SEP] Target [SEP] asin [SEP] options [SEP] attrs [SEP] price upper [SEP] instuction text [SEP] category [SEP] product category [SEP] query [SEP] Goal [SEP] None [SEP] Reward [SEP] Your score (min 0.0, max 1.0) [SEP] 1.0 [SEP] Reward Details [SEP] None\n\n搜索功能是否可用: False\n\n可点击的按钮: []",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": []
+      },
+      "step_done": true,
+      "terminated_by": "terminal_done",
+      "tracker_state_snapshot": {
+        "page_type": "done",
+        "current_item_asin": "681925143919",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {
+          "颜色分类": "酒红色"
+        },
+        "option_insertion_order": [
+          "颜色分类"
+        ],
+        "group_revisit_counts": {},
+        "unselected_groups": [],
+        "single_valid_groups": {},
+        "initial_price_range": {
+          "low": 19999.0,
+          "high": 99999.0,
+          "is_range": true,
+          "raw_text": "19999.0 to 99999.0"
+        },
+        "displayed_price": {
+          "low": 79999.0,
+          "high": 79999.0,
+          "is_range": false,
+          "raw_text": "79999"
+        },
+        "price_driver_group": "颜色分类",
+        "price_jump_detected": true,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "80a802a1ed21449e5726b3e0b38555b3c5144e19ae34f5ceb0a4dff057aa7227",
+      "latency_s": 0.0152
+    }
+  ],
+  "terminal_metrics": {
+    "r_loose": 1.0,
+    "r_strict": 1.0,
+    "r_succ": 1.0,
+    "r_finish": 1.0,
+    "r_category": 1.0,
+    "r_attribute": 1.0,
+    "r_option": 1.0,
+    "r_price": 1.0,
+    "r_alpha": 1.0
+  },
+  "terminal_purchase": {
+    "asin": "681925143919",
+    "attributes": [
+      "旗舰店",
+      "老年人",
+      "耳聋专用"
+    ],
+    "category": "医疗器械›助听器",
+    "instruction_text": "家里老人耳朵听不见了，想买一款红色的助听器，必须是官方店铺的，价格在8万元上下。",
+    "name": "峰力助听器旗舰店美人鱼天朗NaidaP30/50/70/90-UP老年人耳聋专用",
+    "options": {
+      "颜色分类": "酒红色"
+    },
+    "price": 56570.00374428071,
+    "product_category": "",
+    "query": null
+  },
+  "duplicate_or_rejected_submissions": []
+}

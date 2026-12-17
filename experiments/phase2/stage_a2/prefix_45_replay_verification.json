@@ -1,0 +1,5015 @@
+{
+  "total_prefixes": 45,
+  "raw_responses_exact_count": 45,
+  "executed_actions_only_exact_count": 0,
+  "diverged_under_executed_actions_only": [
+    {
+      "candidate_id": "a1_err_prefix_001",
+      "task_id": "801190962445",
+      "raw_prefix_turns": 3,
+      "exec_only_turns": 3,
+      "prefix_local_iv": 0,
+      "exec_diffs": 3,
+      "same_tracker_snap": false,
+      "raw_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 0,
+        "total_buy_reminds": 0
+      },
+      "exec_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 3,
+        "total_buy_reminds": 0
+      },
+      "branch_obs_match": true
+    },
+    {
+      "candidate_id": "a1_err_prefix_002",
+      "task_id": "940128431496",
+      "raw_prefix_turns": 2,
+      "exec_only_turns": 2,
+      "prefix_local_iv": 0,
+      "exec_diffs": 2,
+      "same_tracker_snap": false,
+      "raw_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 0,
+        "total_buy_reminds": 0
+      },
+      "exec_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 2,
+        "total_buy_reminds": 0
+      },
+      "branch_obs_match": true
+    },
+    {
+      "candidate_id": "a1_err_prefix_003",
+      "task_id": "932034596167",
+      "raw_prefix_turns": 2,
+      "exec_only_turns": 2,
+      "prefix_local_iv": 0,
+      "exec_diffs": 2,
+      "same_tracker_snap": false,
+      "raw_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 0,
+        "total_buy_reminds": 0
+      },
+      "exec_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 2,
+        "total_buy_reminds": 0
+      },
+      "branch_obs_match": true
+    },
+    {
+      "candidate_id": "a1_err_prefix_004",
+      "task_id": "638731282826",
+      "raw_prefix_turns": 2,
+      "exec_only_turns": 2,
+      "prefix_local_iv": 0,
+      "exec_diffs": 2,
+      "same_tracker_snap": false,
+      "raw_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 0,
+        "total_buy_reminds": 0
+      },
+      "exec_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 2,
+        "total_buy_reminds": 0
+      },
+      "branch_obs_match": true
+    },
+    {
+      "candidate_id": "a1_err_prefix_005",
+      "task_id": "840128894466",
+      "raw_prefix_turns": 2,
+      "exec_only_turns": 2,
+      "prefix_local_iv": 0,
+      "exec_diffs": 2,
+      "same_tracker_snap": false,
+      "raw_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 0,
+        "total_buy_reminds": 0
+      },
+      "exec_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 2,
+        "total_buy_reminds": 0
+      },
+      "branch_obs_match": true
+    },
+    {
+      "candidate_id": "a1_err_prefix_006",
+      "task_id": "750274380787",
+      "raw_prefix_turns": 3,
+      "exec_only_turns": 3,
+      "prefix_local_iv": 0,
+      "exec_diffs": 3,
+      "same_tracker_snap": false,
+      "raw_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 0,
+        "total_buy_reminds": 0
+      },
+      "exec_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 3,
+        "total_buy_reminds": 0
+      },
+      "branch_obs_match": true
+    },
+    {
+      "candidate_id": "a1_err_prefix_007",
+      "task_id": "906610116335",
+      "raw_prefix_turns": 2,
+      "exec_only_turns": 2,
+      "prefix_local_iv": 0,
+      "exec_diffs": 2,
+      "same_tracker_snap": false,
+      "raw_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 0,
+        "total_buy_reminds": 0
+      },
+      "exec_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 2,
+        "total_buy_reminds": 0
+      },
+      "branch_obs_match": true
+    },
+    {
+      "candidate_id": "a1_err_prefix_008",
+      "task_id": "684362433648",
+      "raw_prefix_turns": 2,
+      "exec_only_turns": 2,
+      "prefix_local_iv": 0,
+      "exec_diffs": 2,
+      "same_tracker_snap": false,
+      "raw_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 0,
+        "total_buy_reminds": 0
+      },
+      "exec_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 2,
+        "total_buy_reminds": 0
+      },
+      "branch_obs_match": true
+    },
+    {
+      "candidate_id": "a1_err_prefix_009",
+      "task_id": "781685061831",
+      "raw_prefix_turns": 2,
+      "exec_only_turns": 2,
+      "prefix_local_iv": 0,
+      "exec_diffs": 2,
+      "same_tracker_snap": false,
+      "raw_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 0,
+        "total_buy_reminds": 0
+      },
+      "exec_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 2,
+        "total_buy_reminds": 0
+      },
+      "branch_obs_match": true
+    },
+    {
+      "candidate_id": "a1_err_prefix_010",
+      "task_id": "921086072684",
+      "raw_prefix_turns": 2,
+      "exec_only_turns": 2,
+      "prefix_local_iv": 0,
+      "exec_diffs": 2,
+      "same_tracker_snap": false,
+      "raw_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 0,
+        "total_buy_reminds": 0
+      },
+      "exec_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 2,
+        "total_buy_reminds": 0
+      },
+      "branch_obs_match": true
+    },
+    {
+      "candidate_id": "a1_err_prefix_011",
+      "task_id": "852400162977",
+      "raw_prefix_turns": 2,
+      "exec_only_turns": 2,
+      "prefix_local_iv": 0,
+      "exec_diffs": 2,
+      "same_tracker_snap": false,
+      "raw_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 0,
+        "total_buy_reminds": 0
+      },
+      "exec_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 2,
+        "total_buy_reminds": 0
+      },
+      "branch_obs_match": true
+    },
+    {
+      "candidate_id": "a1_err_prefix_012",
+      "task_id": "748868546863",
+      "raw_prefix_turns": 3,
+      "exec_only_turns": 3,
+      "prefix_local_iv": 0,
+      "exec_diffs": 3,
+      "same_tracker_snap": false,
+      "raw_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 0,
+        "total_buy_reminds": 0
+      },
+      "exec_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 3,
+        "total_buy_reminds": 0
+      },
+      "branch_obs_match": true
+    },
+    {
+      "candidate_id": "a1_err_prefix_013",
+      "task_id": "45735876340",
+      "raw_prefix_turns": 2,
+      "exec_only_turns": 2,
+      "prefix_local_iv": 0,
+      "exec_diffs": 2,
+      "same_tracker_snap": false,
+      "raw_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 0,
+        "total_buy_reminds": 0
+      },
+      "exec_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 2,
+        "total_buy_reminds": 0
+      },
+      "branch_obs_match": true
+    },
+    {
+      "candidate_id": "a1_err_prefix_014",
+      "task_id": "821273429806",
+      "raw_prefix_turns": 2,
+      "exec_only_turns": 2,
+      "prefix_local_iv": 0,
+      "exec_diffs": 2,
+      "same_tracker_snap": false,
+      "raw_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 0,
+        "total_buy_reminds": 0
+      },
+      "exec_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 2,
+        "total_buy_reminds": 0
+      },
+      "branch_obs_match": true
+    },
+    {
+      "candidate_id": "a1_err_prefix_015",
+      "task_id": "925667600591",
+      "raw_prefix_turns": 2,
+      "exec_only_turns": 2,
+      "prefix_local_iv": 0,
+      "exec_diffs": 2,
+      "same_tracker_snap": false,
+      "raw_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 0,
+        "total_buy_reminds": 0
+      },
+      "exec_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 2,
+        "total_buy_reminds": 0
+      },
+      "branch_obs_match": true
+    },
+    {
+      "candidate_id": "a1_err_prefix_016",
+      "task_id": "788148420805",
+      "raw_prefix_turns": 2,
+      "exec_only_turns": 2,
+      "prefix_local_iv": 0,
+      "exec_diffs": 2,
+      "same_tracker_snap": false,
+      "raw_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 0,
+        "total_buy_reminds": 0
+      },
+      "exec_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 2,
+        "total_buy_reminds": 0
+      },
+      "branch_obs_match": true
+    },
+    {
+      "candidate_id": "a1_err_prefix_017",
+      "task_id": "929896341196",
+      "raw_prefix_turns": 2,
+      "exec_only_turns": 2,
+      "prefix_local_iv": 0,
+      "exec_diffs": 2,
+      "same_tracker_snap": false,
+      "raw_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 0,
+        "total_buy_reminds": 0
+      },
+      "exec_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 2,
+        "total_buy_reminds": 0
+      },
+      "branch_obs_match": true
+    },
+    {
+      "candidate_id": "a1_err_prefix_018",
+      "task_id": "851114812142",
+      "raw_prefix_turns": 2,
+      "exec_only_turns": 2,
+      "prefix_local_iv": 0,
+      "exec_diffs": 2,
+      "same_tracker_snap": false,
+      "raw_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 0,
+        "total_buy_reminds": 0
+      },
+      "exec_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 2,
+        "total_buy_reminds": 0
+      },
+      "branch_obs_match": true
+    },
+    {
+      "candidate_id": "a1_err_prefix_019",
+      "task_id": "829821221354",
+      "raw_prefix_turns": 2,
+      "exec_only_turns": 2,
+      "prefix_local_iv": 0,
+      "exec_diffs": 2,
+      "same_tracker_snap": false,
+      "raw_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 0,
+        "total_buy_reminds": 0
+      },
+      "exec_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 2,
+        "total_buy_reminds": 0
+      },
+      "branch_obs_match": true
+    },
+    {
+      "candidate_id": "a1_err_prefix_020",
+      "task_id": "681925143919",
+      "raw_prefix_turns": 1,
+      "exec_only_turns": 1,
+      "prefix_local_iv": 0,
+      "exec_diffs": 1,
+      "same_tracker_snap": false,
+      "raw_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 0,
+        "total_buy_reminds": 0
+      },
+      "exec_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 1,
+        "total_buy_reminds": 0
+      },
+      "branch_obs_match": true
+    },
+    {
+      "candidate_id": "a1_err_prefix_021",
+      "task_id": "749253634247",
+      "raw_prefix_turns": 2,
+      "exec_only_turns": 1,
+      "prefix_local_iv": 1,
+      "exec_diffs": 2,
+      "same_tracker_snap": false,
+      "raw_budget": {
+        "consecutive_blocking_interventions": 1,
+        "total_blocking_interventions": 1,
+        "total_normalizations": 0,
+        "total_buy_reminds": 0
+      },
+      "exec_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 1,
+        "total_buy_reminds": 0
+      },
+      "branch_obs_match": false
+    },
+    {
+      "candidate_id": "a1_err_prefix_022",
+      "task_id": "735545097378",
+      "raw_prefix_turns": 2,
+      "exec_only_turns": 2,
+      "prefix_local_iv": 0,
+      "exec_diffs": 2,
+      "same_tracker_snap": false,
+      "raw_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 0,
+        "total_buy_reminds": 0
+      },
+      "exec_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 2,
+        "total_buy_reminds": 0
+      },
+      "branch_obs_match": true
+    },
+    {
+      "candidate_id": "a1_err_prefix_023",
+      "task_id": "850355797348",
+      "raw_prefix_turns": 2,
+      "exec_only_turns": 2,
+      "prefix_local_iv": 0,
+      "exec_diffs": 2,
+      "same_tracker_snap": false,
+      "raw_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 0,
+        "total_buy_reminds": 0
+      },
+      "exec_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 2,
+        "total_buy_reminds": 0
+      },
+      "branch_obs_match": true
+    },
+    {
+      "candidate_id": "a1_err_prefix_024",
+      "task_id": "920488894783",
+      "raw_prefix_turns": 9,
+      "exec_only_turns": 8,
+      "prefix_local_iv": 1,
+      "exec_diffs": 19,
+      "same_tracker_snap": false,
+      "raw_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 1,
+        "total_normalizations": 0,
+        "total_buy_reminds": 0
+      },
+      "exec_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 8,
+        "total_buy_reminds": 0
+      },
+      "branch_obs_match": true
+    },
+    {
+      "candidate_id": "a1_err_prefix_025",
+      "task_id": "884699670716",
+      "raw_prefix_turns": 2,
+      "exec_only_turns": 2,
+      "prefix_local_iv": 0,
+      "exec_diffs": 2,
+      "same_tracker_snap": false,
+      "raw_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 0,
+        "total_buy_reminds": 0
+      },
+      "exec_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 2,
+        "total_buy_reminds": 0
+      },
+      "branch_obs_match": true
+    },
+    {
+      "candidate_id": "a1_err_prefix_026",
+      "task_id": "793487318269",
+      "raw_prefix_turns": 4,
+      "exec_only_turns": 4,
+      "prefix_local_iv": 0,
+      "exec_diffs": 4,
+      "same_tracker_snap": false,
+      "raw_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 0,
+        "total_buy_reminds": 0
+      },
+      "exec_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 4,
+        "total_buy_reminds": 0
+      },
+      "branch_obs_match": true
+    },
+    {
+      "candidate_id": "a1_err_prefix_027",
+      "task_id": "871813989306",
+      "raw_prefix_turns": 8,
+      "exec_only_turns": 8,
+      "prefix_local_iv": 0,
+      "exec_diffs": 8,
+      "same_tracker_snap": false,
+      "raw_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 0,
+        "total_buy_reminds": 0
+      },
+      "exec_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 8,
+        "total_buy_reminds": 0
+      },
+      "branch_obs_match": true
+    },
+    {
+      "candidate_id": "a1_err_prefix_028",
+      "task_id": "931199221793",
+      "raw_prefix_turns": 6,
+      "exec_only_turns": 6,
+      "prefix_local_iv": 0,
+      "exec_diffs": 6,
+      "same_tracker_snap": false,
+      "raw_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 0,
+        "total_buy_reminds": 0
+      },
+      "exec_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 6,
+        "total_buy_reminds": 0
+      },
+      "branch_obs_match": true
+    },
+    {
+      "candidate_id": "a1_err_prefix_029",
+      "task_id": "923177525576",
+      "raw_prefix_turns": 3,
+      "exec_only_turns": 3,
+      "prefix_local_iv": 0,
+      "exec_diffs": 3,
+      "same_tracker_snap": false,
+      "raw_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 0,
+        "total_buy_reminds": 0
+      },
+      "exec_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 3,
+        "total_buy_reminds": 0
+      },
+      "branch_obs_match": true
+    },
+    {
+      "candidate_id": "a1_err_prefix_030",
+      "task_id": "908372116354",
+      "raw_prefix_turns": 2,
+      "exec_only_turns": 2,
+      "prefix_local_iv": 0,
+      "exec_diffs": 2,
+      "same_tracker_snap": false,
+      "raw_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 0,
+        "total_buy_reminds": 0
+      },
+      "exec_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 2,
+        "total_buy_reminds": 0
+      },
+      "branch_obs_match": true
+    },
+    {
+      "candidate_id": "a1_err_prefix_031",
+      "task_id": "713755553585",
+      "raw_prefix_turns": 2,
+      "exec_only_turns": 2,
+      "prefix_local_iv": 0,
+      "exec_diffs": 2,
+      "same_tracker_snap": false,
+      "raw_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 0,
+        "total_buy_reminds": 0
+      },
+      "exec_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 2,
+        "total_buy_reminds": 0
+      },
+      "branch_obs_match": true
+    },
+    {
+      "candidate_id": "a1_err_prefix_032",
+      "task_id": "866529789973",
+      "raw_prefix_turns": 2,
+      "exec_only_turns": 2,
+      "prefix_local_iv": 0,
+      "exec_diffs": 2,
+      "same_tracker_snap": false,
+      "raw_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 0,
+        "total_buy_reminds": 0
+      },
+      "exec_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 2,
+        "total_buy_reminds": 0
+      },
+      "branch_obs_match": true
+    },
+    {
+      "candidate_id": "a1_err_prefix_033",
+      "task_id": "682413253916",
+      "raw_prefix_turns": 2,
+      "exec_only_turns": 2,
+      "prefix_local_iv": 0,
+      "exec_diffs": 2,
+      "same_tracker_snap": false,
+      "raw_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 0,
+        "total_buy_reminds": 0
+      },
+      "exec_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 2,
+        "total_buy_reminds": 0
+      },
+      "branch_obs_match": true
+    },
+    {
+      "candidate_id": "a1_err_prefix_034",
+      "task_id": "903032084390",
+      "raw_prefix_turns": 2,
+      "exec_only_turns": 2,
+      "prefix_local_iv": 0,
+      "exec_diffs": 2,
+      "same_tracker_snap": false,
+      "raw_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 0,
+        "total_buy_reminds": 0
+      },
+      "exec_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 2,
+        "total_buy_reminds": 0
+      },
+      "branch_obs_match": true
+    },
+    {
+      "candidate_id": "a1_err_prefix_035",
+      "task_id": "936926496007",
+      "raw_prefix_turns": 3,
+      "exec_only_turns": 3,
+      "prefix_local_iv": 0,
+      "exec_diffs": 3,
+      "same_tracker_snap": false,
+      "raw_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 0,
+        "total_buy_reminds": 0
+      },
+      "exec_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 3,
+        "total_buy_reminds": 0
+      },
+      "branch_obs_match": true
+    },
+    {
+      "candidate_id": "a1_err_prefix_036",
+      "task_id": "750274380787",
+      "raw_prefix_turns": 3,
+      "exec_only_turns": 3,
+      "prefix_local_iv": 0,
+      "exec_diffs": 3,
+      "same_tracker_snap": false,
+      "raw_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 0,
+        "total_buy_reminds": 0
+      },
+      "exec_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 3,
+        "total_buy_reminds": 0
+      },
+      "branch_obs_match": true
+    },
+    {
+      "candidate_id": "a1_err_prefix_037",
+      "task_id": "906610116335",
+      "raw_prefix_turns": 2,
+      "exec_only_turns": 2,
+      "prefix_local_iv": 0,
+      "exec_diffs": 2,
+      "same_tracker_snap": false,
+      "raw_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 0,
+        "total_buy_reminds": 0
+      },
+      "exec_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 2,
+        "total_buy_reminds": 0
+      },
+      "branch_obs_match": true
+    },
+    {
+      "candidate_id": "a1_err_prefix_038",
+      "task_id": "684362433648",
+      "raw_prefix_turns": 2,
+      "exec_only_turns": 2,
+      "prefix_local_iv": 0,
+      "exec_diffs": 2,
+      "same_tracker_snap": false,
+      "raw_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 0,
+        "total_buy_reminds": 0
+      },
+      "exec_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 2,
+        "total_buy_reminds": 0
+      },
+      "branch_obs_match": true
+    },
+    {
+      "candidate_id": "a1_err_prefix_039",
+      "task_id": "781685061831",
+      "raw_prefix_turns": 2,
+      "exec_only_turns": 2,
+      "prefix_local_iv": 0,
+      "exec_diffs": 2,
+      "same_tracker_snap": false,
+      "raw_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 0,
+        "total_buy_reminds": 0
+      },
+      "exec_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 2,
+        "total_buy_reminds": 0
+      },
+      "branch_obs_match": true
+    },
+    {
+      "candidate_id": "a1_err_prefix_040",
+      "task_id": "921086072684",
+      "raw_prefix_turns": 2,
+      "exec_only_turns": 2,
+      "prefix_local_iv": 0,
+      "exec_diffs": 2,
+      "same_tracker_snap": false,
+      "raw_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 0,
+        "total_buy_reminds": 0
+      },
+      "exec_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 2,
+        "total_buy_reminds": 0
+      },
+      "branch_obs_match": true
+    },
+    {
+      "candidate_id": "a1_err_prefix_041",
+      "task_id": "852400162977",
+      "raw_prefix_turns": 3,
+      "exec_only_turns": 3,
+      "prefix_local_iv": 0,
+      "exec_diffs": 3,
+      "same_tracker_snap": false,
+      "raw_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 0,
+        "total_buy_reminds": 0
+      },
+      "exec_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 3,
+        "total_buy_reminds": 0
+      },
+      "branch_obs_match": true
+    },
+    {
+      "candidate_id": "a1_err_prefix_042",
+      "task_id": "682413253916",
+      "raw_prefix_turns": 2,
+      "exec_only_turns": 2,
+      "prefix_local_iv": 0,
+      "exec_diffs": 2,
+      "same_tracker_snap": false,
+      "raw_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 0,
+        "total_buy_reminds": 0
+      },
+      "exec_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 2,
+        "total_buy_reminds": 0
+      },
+      "branch_obs_match": true
+    },
+    {
+      "candidate_id": "a1_err_prefix_043",
+      "task_id": "748868546863",
+      "raw_prefix_turns": 2,
+      "exec_only_turns": 2,
+      "prefix_local_iv": 0,
+      "exec_diffs": 2,
+      "same_tracker_snap": false,
+      "raw_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 0,
+        "total_buy_reminds": 0
+      },
+      "exec_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 2,
+        "total_buy_reminds": 0
+      },
+      "branch_obs_match": true
+    },
+    {
+      "candidate_id": "a1_err_prefix_044",
+      "task_id": "45735876340",
+      "raw_prefix_turns": 2,
+      "exec_only_turns": 2,
+      "prefix_local_iv": 0,
+      "exec_diffs": 2,
+      "same_tracker_snap": false,
+      "raw_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 0,
+        "total_buy_reminds": 0
+      },
+      "exec_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 2,
+        "total_buy_reminds": 0
+      },
+      "branch_obs_match": true
+    },
+    {
+      "candidate_id": "a1_err_prefix_045",
+      "task_id": "821273429806",
+      "raw_prefix_turns": 20,
+      "exec_only_turns": 20,
+      "prefix_local_iv": 0,
+      "exec_diffs": 20,
+      "same_tracker_snap": false,
+      "raw_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 0,
+        "total_buy_reminds": 0
+      },
+      "exec_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 20,
+        "total_buy_reminds": 0
+      },
+      "branch_obs_match": true
+    }
+  ],
+  "per_prefix": [
+    {
+      "candidate_id": "a1_err_prefix_001",
+      "task_id": "801190962445",
+      "prefix_model": "E1",
+      "sample_k": 1,
+      "branch_turn_1based": 4,
+      "raw_replay_verified_exact": true,
+      "raw_replay_summary": {
+        "task_id": "801190962445",
+        "scenario": "single_persona",
+        "branch_turn_1based": 4,
+        "replay_mode": "raw_responses",
+        "verified_exact": true,
+        "harness_version": "v2.2-v2_default",
+        "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+        "env_protocol_version": "v2",
+        "env_seed": 1,
+        "n_prefix_turns_replayed": 3,
+        "prefix_local_interventions": 0,
+        "prefix_norm_interventions": 0,
+        "diff_count": 0,
+        "diffs": [],
+        "error": null,
+        "branch_observation_sent_sha256": "72558138755dd3badaa1a6d774f63f9d4afe749308c378b25f5cd0a0cf31e4a8",
+        "branch_available_actions": {
+          "has_search_bar": false,
+          "clickables": [
+            "back to search",
+            "< prev",
+            "description",
+            "features",
+            "reviews",
+            "buy now",
+            "500ml",
+            "桂林漓江珍品20洞藏52度【6盒配3个礼袋】实惠",
+            "桂林漓江珍品20洞藏52度【2盒配1个礼袋】推荐"
+          ]
+        },
+        "branch_tracker_snapshot": {
+          "page_type": "item",
+          "current_item_asin": "801190962445",
+          "tracking_degraded": false,
+          "degraded_reason": null,
+          "selected_by_group": {
+            "规格描述": "桂林漓江珍品20洞藏52度【2盒配1个礼袋】推荐"
+          },
+          "option_insertion_order": [
+            "规格描述"
+          ],
+          "group_revisit_counts": {},
+          "unselected_groups": [
+            "总净含量"
+          ],
+          "single_valid_groups": {
+            "总净含量": "500ml"
+          },
+          "initial_price_range": {
+            "low": 89.0,
+            "high": 246.0,
+            "is_range": true,
+            "raw_text": "89.0 to 246.0"
+          },
+          "displayed_price": {
+            "low": 89.0,
+            "high": 89.0,
+            "is_range": false,
+            "raw_text": "89"
+          },
+          "price_driver_group": "规格描述",
+          "price_jump_detected": false,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "no_progress_search_query": null,
+          "no_progress_search_streak": 0,
+          "search_bounced_via_back_to_search": false,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 0,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      "exec_only_exact_parity": false
+    },
+    {
+      "candidate_id": "a1_err_prefix_002",
+      "task_id": "940128431496",
+      "prefix_model": "E1",
+      "sample_k": 1,
+      "branch_turn_1based": 3,
+      "raw_replay_verified_exact": true,
+      "raw_replay_summary": {
+        "task_id": "940128431496",
+        "scenario": "single_persona",
+        "branch_turn_1based": 3,
+        "replay_mode": "raw_responses",
+        "verified_exact": true,
+        "harness_version": "v2.2-v2_default",
+        "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+        "env_protocol_version": "v2",
+        "env_seed": 1,
+        "n_prefix_turns_replayed": 2,
+        "prefix_local_interventions": 0,
+        "prefix_norm_interventions": 0,
+        "diff_count": 0,
+        "diffs": [],
+        "error": null,
+        "branch_observation_sent_sha256": "ef433cf50cb879956190657e4f56f4aa52e06a1dcdf06502bb7e42437c027dc4",
+        "branch_available_actions": {
+          "has_search_bar": false,
+          "clickables": [
+            "back to search",
+            "< prev",
+            "description",
+            "features",
+            "reviews",
+            "buy now",
+            "狼牙枕60x37x11 | 13cm带内套+白色枕套[天然乳胶90%±2]",
+            "狼牙枕60x37x11 | 13cm带内套+灰色枕套[天然乳胶90%±2]",
+            "狼牙枕60x37x11 | 13cm带内套+白色枕套[乳胶80%±3]",
+            "狼牙枕60x37x11 | 13cm带内套+灰色枕套[乳胶80%±3]"
+          ]
+        },
+        "branch_tracker_snapshot": {
+          "page_type": "item",
+          "current_item_asin": "742713937306",
+          "tracking_degraded": false,
+          "degraded_reason": null,
+          "selected_by_group": {},
+          "option_insertion_order": [],
+          "group_revisit_counts": {},
+          "unselected_groups": [
+            "颜色分类"
+          ],
+          "single_valid_groups": {},
+          "initial_price_range": {
+            "low": 73.0,
+            "high": 94.0,
+            "is_range": true,
+            "raw_text": "73.0 to 94.0"
+          },
+          "displayed_price": {
+            "low": 73.0,
+            "high": 94.0,
+            "is_range": true,
+            "raw_text": "73.0 to 94.0"
+          },
+          "price_driver_group": null,
+          "price_jump_detected": false,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "no_progress_search_query": null,
+          "no_progress_search_streak": 0,
+          "search_bounced_via_back_to_search": false,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 0,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      "exec_only_exact_parity": false
+    },
+    {
+      "candidate_id": "a1_err_prefix_003",
+      "task_id": "932034596167",
+      "prefix_model": "E1",
+      "sample_k": 1,
+      "branch_turn_1based": 3,
+      "raw_replay_verified_exact": true,
+      "raw_replay_summary": {
+        "task_id": "932034596167",
+        "scenario": "single_persona",
+        "branch_turn_1based": 3,
+        "replay_mode": "raw_responses",
+        "verified_exact": true,
+        "harness_version": "v2.2-v2_default",
+        "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+        "env_protocol_version": "v2",
+        "env_seed": 1,
+        "n_prefix_turns_replayed": 2,
+        "prefix_local_interventions": 0,
+        "prefix_norm_interventions": 0,
+        "diff_count": 0,
+        "diffs": [],
+        "error": null,
+        "branch_observation_sent_sha256": "b02086a285a41a96df07dd465d91aabe69cf1e33b9cf15d55ae16cd03f00109b",
+        "branch_available_actions": {
+          "has_search_bar": false,
+          "clickables": [
+            "back to search",
+            "< prev",
+            "description",
+            "features",
+            "reviews",
+            "buy now",
+            "3500w-11000wh-纯正弦波 【11度电】",
+            "3500w-7000wh-纯正弦波 【7.0度电】 大功率设备使用",
+            "5500w-15000wh-纯正弦波 【15度电】",
+            "5500w-12000wh-纯正弦波 【12度电】",
+            "1500w-2900wh-纯正弦波 【2.9度电】 办公旅行户外",
+            "5500w-11000wh-纯正弦波 【11度电】",
+            "3500w-6000wh-纯正弦波 【6.0度电】 大功率设备使用",
+            "3500w-8000wh-纯正弦波 【8.0度电】 大功率设备使用",
+            "2000w-3500wh-纯正弦波 【3.5度电】 户外烧水冰箱",
+            "3500w-9000wh-纯正弦波 【9.0度电】",
+            "1500w-2500wh-纯正弦波 【2.5度电】 办公旅行户外",
+            "5500w-10000wh-纯正弦波 【10度电】",
+            "2000w-4000wh-纯正弦波 【4.0度电】 户外烧水冰箱",
+            "800w-200wh-纯正弦波  【0.2度电】 摆摊照明",
+            "3500w-10000wh-纯正弦波 【10度电】",
+            "1000000mah"
+          ]
+        },
+        "branch_tracker_snapshot": {
+          "page_type": "item",
+          "current_item_asin": "908482259285",
+          "tracking_degraded": false,
+          "degraded_reason": null,
+          "selected_by_group": {},
+          "option_insertion_order": [],
+          "group_revisit_counts": {},
+          "unselected_groups": [
+            "颜色分类",
+            "电池容量"
+          ],
+          "single_valid_groups": {
+            "电池容量": "1000000mah"
+          },
+          "initial_price_range": {
+            "low": 1214.0,
+            "high": 10966.0,
+            "is_range": true,
+            "raw_text": "1214.0 to 10966.0"
+          },
+          "displayed_price": {
+            "low": 1214.0,
+            "high": 10966.0,
+            "is_range": true,
+            "raw_text": "1214.0 to 10966.0"
+          },
+          "price_driver_group": null,
+          "price_jump_detected": false,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "no_progress_search_query": null,
+          "no_progress_search_streak": 0,
+          "search_bounced_via_back_to_search": false,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 0,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      "exec_only_exact_parity": false
+    },
+    {
+      "candidate_id": "a1_err_prefix_004",
+      "task_id": "638731282826",
+      "prefix_model": "E1",
+      "sample_k": 1,
+      "branch_turn_1based": 3,
+      "raw_replay_verified_exact": true,
+      "raw_replay_summary": {
+        "task_id": "638731282826",
+        "scenario": "single_persona",
+        "branch_turn_1based": 3,
+        "replay_mode": "raw_responses",
+        "verified_exact": true,
+        "harness_version": "v2.2-v2_default",
+        "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+        "env_protocol_version": "v2",
+        "env_seed": 1,
+        "n_prefix_turns_replayed": 2,
+        "prefix_local_interventions": 0,
+        "prefix_norm_interventions": 0,
+        "diff_count": 0,
+        "diffs": [],
+        "error": null,
+        "branch_observation_sent_sha256": "941e71eb817ccea57470897cec771b21333153aebaadb99ce91cd761feeecdee",
+        "branch_available_actions": {
+          "has_search_bar": false,
+          "clickables": [
+            "back to search",
+            "< prev",
+            "description",
+            "features",
+            "reviews",
+            "buy now",
+            "破包或开封3.5kg（带防伪）",
+            "完好瑕疵包3kg（带防伪）",
+            "破包或开封3kg（带防伪）",
+            "完好瑕疵包3.5kg（带防伪）",
+            "散装500克*6袋（无原厂包装）",
+            "0g"
+          ]
+        },
+        "branch_tracker_snapshot": {
+          "page_type": "item",
+          "current_item_asin": "545824522483",
+          "tracking_degraded": false,
+          "degraded_reason": null,
+          "selected_by_group": {},
+          "option_insertion_order": [],
+          "group_revisit_counts": {},
+          "unselected_groups": [
+            "食品口味",
+            "净含量"
+          ],
+          "single_valid_groups": {
+            "净含量": "0g"
+          },
+          "initial_price_range": {
+            "low": 60.0,
+            "high": 85.0,
+            "is_range": true,
+            "raw_text": "60.0 to 85.0"
+          },
+          "displayed_price": {
+            "low": 60.0,
+            "high": 85.0,
+            "is_range": true,
+            "raw_text": "60.0 to 85.0"
+          },
+          "price_driver_group": null,
+          "price_jump_detected": false,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "no_progress_search_query": null,
+          "no_progress_search_streak": 0,
+          "search_bounced_via_back_to_search": false,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 0,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      "exec_only_exact_parity": false
+    },
+    {
+      "candidate_id": "a1_err_prefix_005",
+      "task_id": "840128894466",
+      "prefix_model": "E1",
+      "sample_k": 1,
+      "branch_turn_1based": 3,
+      "raw_replay_verified_exact": true,
+      "raw_replay_summary": {
+        "task_id": "840128894466",
+        "scenario": "single_persona",
+        "branch_turn_1based": 3,
+        "replay_mode": "raw_responses",
+        "verified_exact": true,
+        "harness_version": "v2.2-v2_default",
+        "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+        "env_protocol_version": "v2",
+        "env_seed": 1,
+        "n_prefix_turns_replayed": 2,
+        "prefix_local_interventions": 0,
+        "prefix_norm_interventions": 0,
+        "diff_count": 0,
+        "diffs": [],
+        "error": null,
+        "branch_observation_sent_sha256": "3a849107309ea279b03fc5475e34e63eabae042d151f846420a341ba109da22c",
+        "branch_available_actions": {
+          "has_search_bar": false,
+          "clickables": [
+            "back to search",
+            "< prev",
+            "description",
+            "features",
+            "reviews",
+            "buy now",
+            "黑色-单里",
+            "参数-勿拍",
+            "黑色-绒里",
+            "棕色-单里",
+            "34",
+            "36",
+            "38",
+            "39",
+            "37",
+            "35",
+            "40"
+          ]
+        },
+        "branch_tracker_snapshot": {
+          "page_type": "item",
+          "current_item_asin": "741615478809",
+          "tracking_degraded": false,
+          "degraded_reason": null,
+          "selected_by_group": {},
+          "option_insertion_order": [],
+          "group_revisit_counts": {},
+          "unselected_groups": [
+            "颜色分类",
+            "尺码"
+          ],
+          "single_valid_groups": {},
+          "initial_price_range": {
+            "low": 1099.0,
+            "high": 1099.0,
+            "is_range": false,
+            "raw_text": "1099.0"
+          },
+          "displayed_price": {
+            "low": 1099.0,
+            "high": 1099.0,
+            "is_range": false,
+            "raw_text": "1099.0"
+          },
+          "price_driver_group": null,
+          "price_jump_detected": false,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "no_progress_search_query": null,
+          "no_progress_search_streak": 0,
+          "search_bounced_via_back_to_search": false,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 0,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      "exec_only_exact_parity": false
+    },
+    {
+      "candidate_id": "a1_err_prefix_006",
+      "task_id": "750274380787",
+      "prefix_model": "E1",
+      "sample_k": 1,
+      "branch_turn_1based": 4,
+      "raw_replay_verified_exact": true,
+      "raw_replay_summary": {
+        "task_id": "750274380787",
+        "scenario": "single_persona",
+        "branch_turn_1based": 4,
+        "replay_mode": "raw_responses",
+        "verified_exact": true,
+        "harness_version": "v2.2-v2_default",
+        "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+        "env_protocol_version": "v2",
+        "env_seed": 1,
+        "n_prefix_turns_replayed": 3,
+        "prefix_local_interventions": 0,
+        "prefix_norm_interventions": 0,
+        "diff_count": 0,
+        "diffs": [],
+        "error": null,
+        "branch_observation_sent_sha256": "7b36fef760ce09d46fa36fc66ffe2e498e9098d009f436d1dccaa3cd3d68fdcf",
+        "branch_available_actions": {
+          "has_search_bar": false,
+          "clickables": [
+            "back to search",
+            "< prev",
+            "description",
+            "features",
+            "reviews",
+            "buy now",
+            "300ml",
+            "3合1速溶生酮奶咖25g*14条(二盒）",
+            "意式浓缩30ml*10条（一盒）",
+            "意式浓缩30ml*30条（三盒）",
+            "3合1速溶生酮奶咖25g*7条(一盒）",
+            "意式浓缩15ml*30条（三盒）",
+            "白芸豆黑咖啡2g*20条（二盒）",
+            "白芸豆黑咖啡2g*40条（四盒）",
+            "意式浓缩30ml*20条（两盒）",
+            "意式浓缩15ml*20条（两盒）",
+            "意式浓缩15ml*10条（一盒）",
+            "白芸豆黑咖啡2g*10条（一盒）"
+          ]
+        },
+        "branch_tracker_snapshot": {
+          "page_type": "item",
+          "current_item_asin": "750274380787",
+          "tracking_degraded": false,
+          "degraded_reason": null,
+          "selected_by_group": {
+            "口味": "白芸豆黑咖啡2g*40条（四盒）"
+          },
+          "option_insertion_order": [
+            "口味"
+          ],
+          "group_revisit_counts": {},
+          "unselected_groups": [
+            "总净含量"
+          ],
+          "single_valid_groups": {
+            "总净含量": "300ml"
+          },
+          "initial_price_range": {
+            "low": 53.0,
+            "high": 85.0,
+            "is_range": true,
+            "raw_text": "53.0 to 85.0"
+          },
+          "displayed_price": {
+            "low": 79.0,
+            "high": 79.0,
+            "is_range": false,
+            "raw_text": "79"
+          },
+          "price_driver_group": "口味",
+          "price_jump_detected": true,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "no_progress_search_query": null,
+          "no_progress_search_streak": 0,
+          "search_bounced_via_back_to_search": false,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 0,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      "exec_only_exact_parity": false
+    },
+    {
+      "candidate_id": "a1_err_prefix_007",
+      "task_id": "906610116335",
+      "prefix_model": "E1",
+      "sample_k": 1,
+      "branch_turn_1based": 3,
+      "raw_replay_verified_exact": true,
+      "raw_replay_summary": {
+        "task_id": "906610116335",
+        "scenario": "single_persona",
+        "branch_turn_1based": 3,
+        "replay_mode": "raw_responses",
+        "verified_exact": true,
+        "harness_version": "v2.2-v2_default",
+        "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+        "env_protocol_version": "v2",
+        "env_seed": 1,
+        "n_prefix_turns_replayed": 2,
+        "prefix_local_interventions": 0,
+        "prefix_norm_interventions": 0,
+        "diff_count": 0,
+        "diffs": [],
+        "error": null,
+        "branch_observation_sent_sha256": "10b61742d4fec4513b4d34269a3874eca160be34ca975de6996ca948bb22d94f",
+        "branch_available_actions": {
+          "has_search_bar": false,
+          "clickables": [
+            "back to search",
+            "< prev",
+            "description",
+            "features",
+            "reviews",
+            "buy now",
+            "rema 白红花溯溪鞋",
+            "rema 深蓝溯溪鞋",
+            "rema 浅黄橘花溯溪鞋",
+            "rema 浅兰黄花溯溪鞋",
+            "rema 黑色溯溪鞋",
+            "28",
+            "26",
+            "34",
+            "29",
+            "25",
+            "33",
+            "36",
+            "38",
+            "27",
+            "30",
+            "37",
+            "35",
+            "32",
+            "31"
+          ]
+        },
+        "branch_tracker_snapshot": {
+          "page_type": "item",
+          "current_item_asin": "910632608047",
+          "tracking_degraded": false,
+          "degraded_reason": null,
+          "selected_by_group": {},
+          "option_insertion_order": [],
+          "group_revisit_counts": {},
+          "unselected_groups": [
+            "颜色分类",
+            "尺码"
+          ],
+          "single_valid_groups": {},
+          "initial_price_range": {
+            "low": 69.0,
+            "high": 69.0,
+            "is_range": false,
+            "raw_text": "69.0"
+          },
+          "displayed_price": {
+            "low": 69.0,
+            "high": 69.0,
+            "is_range": false,
+            "raw_text": "69.0"
+          },
+          "price_driver_group": null,
+          "price_jump_detected": false,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "no_progress_search_query": null,
+          "no_progress_search_streak": 0,
+          "search_bounced_via_back_to_search": false,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 0,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      "exec_only_exact_parity": false
+    },
+    {
+      "candidate_id": "a1_err_prefix_008",
+      "task_id": "684362433648",
+      "prefix_model": "E1",
+      "sample_k": 1,
+      "branch_turn_1based": 3,
+      "raw_replay_verified_exact": true,
+      "raw_replay_summary": {
+        "task_id": "684362433648",
+        "scenario": "single_persona",
+        "branch_turn_1based": 3,
+        "replay_mode": "raw_responses",
+        "verified_exact": true,
+        "harness_version": "v2.2-v2_default",
+        "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+        "env_protocol_version": "v2",
+        "env_seed": 1,
+        "n_prefix_turns_replayed": 2,
+        "prefix_local_interventions": 0,
+        "prefix_norm_interventions": 0,
+        "diff_count": 0,
+        "diffs": [],
+        "error": null,
+        "branch_observation_sent_sha256": "9f4153bd10963f3671519bb616e096f01c9fcac20a09d25f34ddfe7527464287",
+        "branch_available_actions": {
+          "has_search_bar": false,
+          "clickables": [
+            "back to search",
+            "< prev",
+            "description",
+            "features",
+            "reviews",
+            "buy now",
+            "雀巢鹰唛炼乳350g*5罐",
+            "雀巢鹰唛炼乳350g*12罐",
+            "雀巢鹰唛炼乳350g*24罐",
+            "雀巢鹰唛炼乳350g*2罐",
+            "雀巢鹰唛炼乳350g*48罐",
+            "雀巢鹰唛炼乳350g*1罐"
+          ]
+        },
+        "branch_tracker_snapshot": {
+          "page_type": "item",
+          "current_item_asin": "814258151113",
+          "tracking_degraded": false,
+          "degraded_reason": null,
+          "selected_by_group": {},
+          "option_insertion_order": [],
+          "group_revisit_counts": {},
+          "unselected_groups": [
+            "规格描述"
+          ],
+          "single_valid_groups": {},
+          "initial_price_range": {
+            "low": 16.0,
+            "high": 598.0,
+            "is_range": true,
+            "raw_text": "16.0 to 598.0"
+          },
+          "displayed_price": {
+            "low": 16.0,
+            "high": 598.0,
+            "is_range": true,
+            "raw_text": "16.0 to 598.0"
+          },
+          "price_driver_group": null,
+          "price_jump_detected": false,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "no_progress_search_query": null,
+          "no_progress_search_streak": 0,
+          "search_bounced_via_back_to_search": false,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 0,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      "exec_only_exact_parity": false
+    },
+    {
+      "candidate_id": "a1_err_prefix_009",
+      "task_id": "781685061831",
+      "prefix_model": "E1",
+      "sample_k": 1,
+      "branch_turn_1based": 3,
+      "raw_replay_verified_exact": true,
+      "raw_replay_summary": {
+        "task_id": "781685061831",
+        "scenario": "single_persona",
+        "branch_turn_1based": 3,
+        "replay_mode": "raw_responses",
+        "verified_exact": true,
+        "harness_version": "v2.2-v2_default",
+        "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+        "env_protocol_version": "v2",
+        "env_seed": 1,
+        "n_prefix_turns_replayed": 2,
+        "prefix_local_interventions": 0,
+        "prefix_norm_interventions": 0,
+        "diff_count": 0,
+        "diffs": [],
+        "error": null,
+        "branch_observation_sent_sha256": "9672dc3fdb50dec7541107a038bd4345e0cb3c72270353b8ea8fb3cdcfd2c38c",
+        "branch_available_actions": {
+          "has_search_bar": false,
+          "clickables": [
+            "back to search",
+            "< prev",
+            "description",
+            "features",
+            "reviews",
+            "buy now",
+            "刀锋max标准白 | 赤焰红 | 亮彩蓝",
+            "刀锋max【鸳鸯鞋】梦幻蓝 | 赤焰红",
+            "43",
+            "35.5",
+            "42",
+            "44",
+            "41.5",
+            "36",
+            "37.5",
+            "38",
+            "39",
+            "39.5",
+            "43.5",
+            "37",
+            "41",
+            "40"
+          ]
+        },
+        "branch_tracker_snapshot": {
+          "page_type": "item",
+          "current_item_asin": "819103713935",
+          "tracking_degraded": false,
+          "degraded_reason": null,
+          "selected_by_group": {},
+          "option_insertion_order": [],
+          "group_revisit_counts": {},
+          "unselected_groups": [
+            "颜色分类",
+            "鞋码"
+          ],
+          "single_valid_groups": {},
+          "initial_price_range": {
+            "low": 1199.0,
+            "high": 1199.0,
+            "is_range": false,
+            "raw_text": "1199.0"
+          },
+          "displayed_price": {
+            "low": 1199.0,
+            "high": 1199.0,
+            "is_range": false,
+            "raw_text": "1199.0"
+          },
+          "price_driver_group": null,
+          "price_jump_detected": false,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "no_progress_search_query": null,
+          "no_progress_search_streak": 0,
+          "search_bounced_via_back_to_search": false,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 0,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      "exec_only_exact_parity": false
+    },
+    {
+      "candidate_id": "a1_err_prefix_010",
+      "task_id": "921086072684",
+      "prefix_model": "E1",
+      "sample_k": 1,
+      "branch_turn_1based": 3,
+      "raw_replay_verified_exact": true,
+      "raw_replay_summary": {
+        "task_id": "921086072684",
+        "scenario": "single_persona",
+        "branch_turn_1based": 3,
+        "replay_mode": "raw_responses",
+        "verified_exact": true,
+        "harness_version": "v2.2-v2_default",
+        "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+        "env_protocol_version": "v2",
+        "env_seed": 1,
+        "n_prefix_turns_replayed": 2,
+        "prefix_local_interventions": 0,
+        "prefix_norm_interventions": 0,
+        "diff_count": 0,
+        "diffs": [],
+        "error": null,
+        "branch_observation_sent_sha256": "501c21be52869a836d4db9f08c2b61e0784b0630694a25972aa1f346a305fc2b",
+        "branch_available_actions": {
+          "has_search_bar": false,
+          "clickables": [
+            "back to search",
+            "< prev",
+            "description",
+            "features",
+            "reviews",
+            "buy now",
+            "浅梨木纹",
+            "闪银灰",
+            "棕色",
+            "橘栓木",
+            "支持设计定制",
+            "深红橡木",
+            "拼木",
+            "深花梨",
+            "黑胡桃",
+            "闪金色",
+            "棕橡木",
+            "亚紫色",
+            "红铜拉丝",
+            "橡木",
+            "亚灰色",
+            "柚木纹",
+            "红松木",
+            "草绿色",
+            "亚光白",
+            "亚光黑",
+            "大红色",
+            "苏瑞丽",
+            "黄花梨",
+            "竹木纹",
+            "白水曲柳"
+          ]
+        },
+        "branch_tracker_snapshot": {
+          "page_type": "item",
+          "current_item_asin": "623235373981",
+          "tracking_degraded": false,
+          "degraded_reason": null,
+          "selected_by_group": {},
+          "option_insertion_order": [],
+          "group_revisit_counts": {},
+          "unselected_groups": [
+            "颜色分类"
+          ],
+          "single_valid_groups": {},
+          "initial_price_range": {
+            "low": 20.0,
+            "high": 20.0,
+            "is_range": false,
+            "raw_text": "20.0"
+          },
+          "displayed_price": {
+            "low": 20.0,
+            "high": 20.0,
+            "is_range": false,
+            "raw_text": "20.0"
+          },
+          "price_driver_group": null,
+          "price_jump_detected": false,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "no_progress_search_query": null,
+          "no_progress_search_streak": 0,
+          "search_bounced_via_back_to_search": false,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 0,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      "exec_only_exact_parity": false
+    },
+    {
+      "candidate_id": "a1_err_prefix_011",
+      "task_id": "852400162977",
+      "prefix_model": "E1",
+      "sample_k": 1,
+      "branch_turn_1based": 3,
+      "raw_replay_verified_exact": true,
+      "raw_replay_summary": {
+        "task_id": "852400162977",
+        "scenario": "single_persona",
+        "branch_turn_1based": 3,
+        "replay_mode": "raw_responses",
+        "verified_exact": true,
+        "harness_version": "v2.2-v2_default",
+        "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+        "env_protocol_version": "v2",
+        "env_seed": 1,
+        "n_prefix_turns_replayed": 2,
+        "prefix_local_interventions": 0,
+        "prefix_norm_interventions": 0,
+        "diff_count": 0,
+        "diffs": [],
+        "error": null,
+        "branch_observation_sent_sha256": "607ae7939b3d7f75f7de8056301a1aa093e5d533bb0e76175d5fefe354d86aa1",
+        "branch_available_actions": {
+          "has_search_bar": false,
+          "clickables": [
+            "back to search",
+            "< prev",
+            "description",
+            "features",
+            "reviews",
+            "buy now",
+            "【营养升级 冻干鲜肉】冻干五拼犬粮",
+            "【豪华套餐 鲜肉果蔬】冻干十拼犬粮（营养美味 不挑嘴)",
+            "【均衡配比 高肉含量】鲜肉犬粮",
+            "5kg",
+            "2.5kg",
+            "10kg"
+          ]
+        },
+        "branch_tracker_snapshot": {
+          "page_type": "item",
+          "current_item_asin": "910796090110",
+          "tracking_degraded": false,
+          "degraded_reason": null,
+          "selected_by_group": {},
+          "option_insertion_order": [],
+          "group_revisit_counts": {},
+          "unselected_groups": [
+            "食品口味",
+            "净含量"
+          ],
+          "single_valid_groups": {},
+          "initial_price_range": {
+            "low": 33.0,
+            "high": 140.0,
+            "is_range": true,
+            "raw_text": "33.0 to 140.0"
+          },
+          "displayed_price": {
+            "low": 33.0,
+            "high": 140.0,
+            "is_range": true,
+            "raw_text": "33.0 to 140.0"
+          },
+          "price_driver_group": null,
+          "price_jump_detected": false,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "no_progress_search_query": null,
+          "no_progress_search_streak": 0,
+          "search_bounced_via_back_to_search": false,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 0,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      "exec_only_exact_parity": false
+    },
+    {
+      "candidate_id": "a1_err_prefix_012",
+      "task_id": "748868546863",
+      "prefix_model": "E1",
+      "sample_k": 1,
+      "branch_turn_1based": 4,
+      "raw_replay_verified_exact": true,
+      "raw_replay_summary": {
+        "task_id": "748868546863",
+        "scenario": "single_persona",
+        "branch_turn_1based": 4,
+        "replay_mode": "raw_responses",
+        "verified_exact": true,
+        "harness_version": "v2.2-v2_default",
+        "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+        "env_protocol_version": "v2",
+        "env_seed": 1,
+        "n_prefix_turns_replayed": 3,
+        "prefix_local_interventions": 0,
+        "prefix_norm_interventions": 0,
+        "diff_count": 0,
+        "diffs": [],
+        "error": null,
+        "branch_observation_sent_sha256": "78a0d8a7da1ce1ab5f1243b62d551c6d68daee76cdb43fc6902b5ad4e3fb3f4c",
+        "branch_available_actions": {
+          "has_search_bar": false,
+          "clickables": [
+            "back to search",
+            "< prev"
+          ]
+        },
+        "branch_tracker_snapshot": {
+          "page_type": "item_sub",
+          "current_item_asin": "838393670876",
+          "tracking_degraded": false,
+          "degraded_reason": null,
+          "selected_by_group": {},
+          "option_insertion_order": [],
+          "group_revisit_counts": {},
+          "unselected_groups": [
+            "颜色分类"
+          ],
+          "single_valid_groups": {},
+          "initial_price_range": {
+            "low": 10.0,
+            "high": 45.0,
+            "is_range": true,
+            "raw_text": "10.0 to 45.0"
+          },
+          "displayed_price": {
+            "low": 10.0,
+            "high": 45.0,
+            "is_range": true,
+            "raw_text": "10.0 to 45.0"
+          },
+          "price_driver_group": null,
+          "price_jump_detected": false,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "no_progress_search_query": null,
+          "no_progress_search_streak": 0,
+          "search_bounced_via_back_to_search": false,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 0,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      "exec_only_exact_parity": false
+    },
+    {
+      "candidate_id": "a1_err_prefix_013",
+      "task_id": "45735876340",
+      "prefix_model": "E1",
+      "sample_k": 1,
+      "branch_turn_1based": 3,
+      "raw_replay_verified_exact": true,
+      "raw_replay_summary": {
+        "task_id": "45735876340",
+        "scenario": "single_persona",
+        "branch_turn_1based": 3,
+        "replay_mode": "raw_responses",
+        "verified_exact": true,
+        "harness_version": "v2.2-v2_default",
+        "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+        "env_protocol_version": "v2",
+        "env_seed": 1,
+        "n_prefix_turns_replayed": 2,
+        "prefix_local_interventions": 0,
+        "prefix_norm_interventions": 0,
+        "diff_count": 0,
+        "diffs": [],
+        "error": null,
+        "branch_observation_sent_sha256": "ef4e64510642b5ad6c918250eb1ff7fe62605b4cf26627740d47283dfcd82d13",
+        "branch_available_actions": {
+          "has_search_bar": false,
+          "clickables": [
+            "back to search",
+            "< prev",
+            "description",
+            "features",
+            "reviews",
+            "buy now",
+            "十字麻蓝",
+            "亚麻条",
+            "银缕",
+            "多彩亚麻",
+            "鱼骨",
+            "块条白纱",
+            "粗粗亚麻",
+            "粉黛(玫粉）",
+            "金丝",
+            "十字麻橘红",
+            "黑格子",
+            "色织麻条",
+            "十字麻白色",
+            "竖条纹",
+            "粉三角",
+            "十字麻酒红",
+            "条细亚麻",
+            "网球拍米黄",
+            "蓝三角",
+            "柏雪",
+            "下单前请咨询客服",
+            "定制：每米布料（挂钩加工）",
+            "定制：每米布料（不加工）",
+            "定制：每米布料（打孔加工）",
+            "定制：每米布料（韩褶加工）"
+          ]
+        },
+        "branch_tracker_snapshot": {
+          "page_type": "item",
+          "current_item_asin": "589305938274",
+          "tracking_degraded": false,
+          "degraded_reason": null,
+          "selected_by_group": {},
+          "option_insertion_order": [],
+          "group_revisit_counts": {},
+          "unselected_groups": [
+            "颜色分类",
+            "尺寸"
+          ],
+          "single_valid_groups": {},
+          "initial_price_range": {
+            "low": 19.0,
+            "high": 59.0,
+            "is_range": true,
+            "raw_text": "19.0 to 59.0"
+          },
+          "displayed_price": {
+            "low": 19.0,
+            "high": 59.0,
+            "is_range": true,
+            "raw_text": "19.0 to 59.0"
+          },
+          "price_driver_group": null,
+          "price_jump_detected": false,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "no_progress_search_query": null,
+          "no_progress_search_streak": 0,
+          "search_bounced_via_back_to_search": false,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 0,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      "exec_only_exact_parity": false
+    },
+    {
+      "candidate_id": "a1_err_prefix_014",
+      "task_id": "821273429806",
+      "prefix_model": "E1",
+      "sample_k": 1,
+      "branch_turn_1based": 3,
+      "raw_replay_verified_exact": true,
+      "raw_replay_summary": {
+        "task_id": "821273429806",
+        "scenario": "single_persona",
+        "branch_turn_1based": 3,
+        "replay_mode": "raw_responses",
+        "verified_exact": true,
+        "harness_version": "v2.2-v2_default",
+        "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+        "env_protocol_version": "v2",
+        "env_seed": 1,
+        "n_prefix_turns_replayed": 2,
+        "prefix_local_interventions": 0,
+        "prefix_norm_interventions": 0,
+        "diff_count": 0,
+        "diffs": [],
+        "error": null,
+        "branch_observation_sent_sha256": "a88cbd4063da369b2638f75872ce67065828bd2e896492a138ea17749941e7a0",
+        "branch_available_actions": {
+          "has_search_bar": false,
+          "clickables": [
+            "back to search",
+            "< prev",
+            "description",
+            "features",
+            "reviews",
+            "buy now",
+            "白色"
+          ]
+        },
+        "branch_tracker_snapshot": {
+          "page_type": "item",
+          "current_item_asin": "672913716457",
+          "tracking_degraded": false,
+          "degraded_reason": null,
+          "selected_by_group": {},
+          "option_insertion_order": [],
+          "group_revisit_counts": {},
+          "unselected_groups": [
+            "颜色分类"
+          ],
+          "single_valid_groups": {
+            "颜色分类": "白色"
+          },
+          "initial_price_range": {
+            "low": 2599.0,
+            "high": 2599.0,
+            "is_range": false,
+            "raw_text": "2599.0"
+          },
+          "displayed_price": {
+            "low": 2599.0,
+            "high": 2599.0,
+            "is_range": false,
+            "raw_text": "2599.0"
+          },
+          "price_driver_group": null,
+          "price_jump_detected": false,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "no_progress_search_query": null,
+          "no_progress_search_streak": 0,
+          "search_bounced_via_back_to_search": false,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 0,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      "exec_only_exact_parity": false
+    },
+    {
+      "candidate_id": "a1_err_prefix_015",
+      "task_id": "925667600591",
+      "prefix_model": "E1",
+      "sample_k": 1,
+      "branch_turn_1based": 3,
+      "raw_replay_verified_exact": true,
+      "raw_replay_summary": {
+        "task_id": "925667600591",
+        "scenario": "single_persona",
+        "branch_turn_1based": 3,
+        "replay_mode": "raw_responses",
+        "verified_exact": true,
+        "harness_version": "v2.2-v2_default",
+        "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+        "env_protocol_version": "v2",
+        "env_seed": 1,
+        "n_prefix_turns_replayed": 2,
+        "prefix_local_interventions": 0,
+        "prefix_norm_interventions": 0,
+        "diff_count": 0,
+        "diffs": [],
+        "error": null,
+        "branch_observation_sent_sha256": "9d5eff369a591e6f9c5ac13ef9976b6106d8bec2a64850e534c20b8a6e7e17ef",
+        "branch_available_actions": {
+          "has_search_bar": false,
+          "clickables": [
+            "back to search",
+            "< prev",
+            "description",
+            "features",
+            "reviews",
+            "buy now",
+            "牛肉味 220g | 罐",
+            "鸭肉原生牛皮卷100g",
+            "牛奶味 220g | 罐",
+            "磨牙纯牛皮100g",
+            "混合口味 220g | 罐",
+            "鸭肉绕雪梨100g",
+            "鸡肉绕奶酪【150g | 包】",
+            "鸭肉牛皮夹心卷 150g",
+            "⭐正品保证⭐",
+            "纯鸭肉牛皮卷100g",
+            "鸡肉原生牛皮卷100g",
+            "鸡肉牛皮夹心卷 150g",
+            "牙刷洁齿骨 220g | 包",
+            "鸡肉绕奶骨【150g | 包】",
+            "纯鸡肉牛皮卷100g",
+            "双效洁齿骨 220g | 包",
+            "3罐",
+            "1罐"
+          ]
+        },
+        "branch_tracker_snapshot": {
+          "page_type": "item",
+          "current_item_asin": "824772963051",
+          "tracking_degraded": false,
+          "degraded_reason": null,
+          "selected_by_group": {},
+          "option_insertion_order": [],
+          "group_revisit_counts": {},
+          "unselected_groups": [
+            "食品口味",
+            "净含量"
+          ],
+          "single_valid_groups": {},
+          "initial_price_range": {
+            "low": 5.0,
+            "high": 48.0,
+            "is_range": true,
+            "raw_text": "5.0 to 48.0"
+          },
+          "displayed_price": {
+            "low": 5.0,
+            "high": 48.0,
+            "is_range": true,
+            "raw_text": "5.0 to 48.0"
+          },
+          "price_driver_group": null,
+          "price_jump_detected": false,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "no_progress_search_query": null,
+          "no_progress_search_streak": 0,
+          "search_bounced_via_back_to_search": false,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 0,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      "exec_only_exact_parity": false
+    },
+    {
+      "candidate_id": "a1_err_prefix_016",
+      "task_id": "788148420805",
+      "prefix_model": "E1",
+      "sample_k": 1,
+      "branch_turn_1based": 3,
+      "raw_replay_verified_exact": true,
+      "raw_replay_summary": {
+        "task_id": "788148420805",
+        "scenario": "single_persona",
+        "branch_turn_1based": 3,
+        "replay_mode": "raw_responses",
+        "verified_exact": true,
+        "harness_version": "v2.2-v2_default",
+        "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+        "env_protocol_version": "v2",
+        "env_seed": 1,
+        "n_prefix_turns_replayed": 2,
+        "prefix_local_interventions": 0,
+        "prefix_norm_interventions": 0,
+        "diff_count": 0,
+        "diffs": [],
+        "error": null,
+        "branch_observation_sent_sha256": "2b098cdc363c226fbb364484b5c6d3d538ca9b1403c22c794ef161566e6bbb17",
+        "branch_available_actions": {
+          "has_search_bar": false,
+          "clickables": [
+            "back to search",
+            "< prev",
+            "description",
+            "features",
+            "reviews",
+            "buy now",
+            "企业打样 | 个人刻字【50个以下】",
+            "企业批量定制【300+个起订】",
+            "企业批量定制【100+个起订】",
+            "skg按摩仪k5-2【尊贵款 | 未拆封】"
+          ]
+        },
+        "branch_tracker_snapshot": {
+          "page_type": "item",
+          "current_item_asin": "844350592611",
+          "tracking_degraded": false,
+          "degraded_reason": null,
+          "selected_by_group": {},
+          "option_insertion_order": [],
+          "group_revisit_counts": {},
+          "unselected_groups": [
+            "颜色分类"
+          ],
+          "single_valid_groups": {},
+          "initial_price_range": {
+            "low": 499.0,
+            "high": 525.0,
+            "is_range": true,
+            "raw_text": "499.0 to 525.0"
+          },
+          "displayed_price": {
+            "low": 499.0,
+            "high": 525.0,
+            "is_range": true,
+            "raw_text": "499.0 to 525.0"
+          },
+          "price_driver_group": null,
+          "price_jump_detected": false,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "no_progress_search_query": null,
+          "no_progress_search_streak": 0,
+          "search_bounced_via_back_to_search": false,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 0,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      "exec_only_exact_parity": false
+    },
+    {
+      "candidate_id": "a1_err_prefix_017",
+      "task_id": "929896341196",
+      "prefix_model": "E1",
+      "sample_k": 1,
+      "branch_turn_1based": 3,
+      "raw_replay_verified_exact": true,
+      "raw_replay_summary": {
+        "task_id": "929896341196",
+        "scenario": "single_persona",
+        "branch_turn_1based": 3,
+        "replay_mode": "raw_responses",
+        "verified_exact": true,
+        "harness_version": "v2.2-v2_default",
+        "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+        "env_protocol_version": "v2",
+        "env_seed": 1,
+        "n_prefix_turns_replayed": 2,
+        "prefix_local_interventions": 0,
+        "prefix_norm_interventions": 0,
+        "diff_count": 0,
+        "diffs": [],
+        "error": null,
+        "branch_observation_sent_sha256": "85bdae4de4257eb88ca1e9188841ae3c424e45c15794b961fee78cdcd6b35890",
+        "branch_available_actions": {
+          "has_search_bar": false,
+          "clickables": [
+            "back to search",
+            "< prev",
+            "description",
+            "features",
+            "reviews",
+            "buy now",
+            "feile火星灰",
+            "feile火星棕",
+            "feile火星黑",
+            "43",
+            "42",
+            "44",
+            "36",
+            "38",
+            "39",
+            "37",
+            "41",
+            "40"
+          ]
+        },
+        "branch_tracker_snapshot": {
+          "page_type": "item",
+          "current_item_asin": "737417644160",
+          "tracking_degraded": false,
+          "degraded_reason": null,
+          "selected_by_group": {},
+          "option_insertion_order": [],
+          "group_revisit_counts": {},
+          "unselected_groups": [
+            "颜色分类",
+            "鞋码"
+          ],
+          "single_valid_groups": {},
+          "initial_price_range": {
+            "low": 689.0,
+            "high": 689.0,
+            "is_range": false,
+            "raw_text": "689.0"
+          },
+          "displayed_price": {
+            "low": 689.0,
+            "high": 689.0,
+            "is_range": false,
+            "raw_text": "689.0"
+          },
+          "price_driver_group": null,
+          "price_jump_detected": false,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "no_progress_search_query": null,
+          "no_progress_search_streak": 0,
+          "search_bounced_via_back_to_search": false,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 0,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      "exec_only_exact_parity": false
+    },
+    {
+      "candidate_id": "a1_err_prefix_018",
+      "task_id": "851114812142",
+      "prefix_model": "E1",
+      "sample_k": 1,
+      "branch_turn_1based": 3,
+      "raw_replay_verified_exact": true,
+      "raw_replay_summary": {
+        "task_id": "851114812142",
+        "scenario": "single_persona",
+        "branch_turn_1based": 3,
+        "replay_mode": "raw_responses",
+        "verified_exact": true,
+        "harness_version": "v2.2-v2_default",
+        "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+        "env_protocol_version": "v2",
+        "env_seed": 1,
+        "n_prefix_turns_replayed": 2,
+        "prefix_local_interventions": 0,
+        "prefix_norm_interventions": 0,
+        "diff_count": 0,
+        "diffs": [],
+        "error": null,
+        "branch_observation_sent_sha256": "472db415ae562b2f257cc34d45e0818a10505fdc6125ee9ade93e84858809ad1",
+        "branch_available_actions": {
+          "has_search_bar": false,
+          "clickables": [
+            "back to search",
+            "< prev",
+            "description",
+            "features",
+            "reviews",
+            "buy now",
+            "繁体中文",
+            "标准版（盒装）"
+          ]
+        },
+        "branch_tracker_snapshot": {
+          "page_type": "item",
+          "current_item_asin": "710401701827",
+          "tracking_degraded": false,
+          "degraded_reason": null,
+          "selected_by_group": {},
+          "option_insertion_order": [],
+          "group_revisit_counts": {},
+          "unselected_groups": [
+            "语种分类",
+            "游戏版本"
+          ],
+          "single_valid_groups": {
+            "语种分类": "繁体中文",
+            "游戏版本": "标准版（盒装）"
+          },
+          "initial_price_range": {
+            "low": 299.0,
+            "high": 299.0,
+            "is_range": false,
+            "raw_text": "299.0"
+          },
+          "displayed_price": {
+            "low": 299.0,
+            "high": 299.0,
+            "is_range": false,
+            "raw_text": "299.0"
+          },
+          "price_driver_group": null,
+          "price_jump_detected": false,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "no_progress_search_query": null,
+          "no_progress_search_streak": 0,
+          "search_bounced_via_back_to_search": false,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 0,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      "exec_only_exact_parity": false
+    },
+    {
+      "candidate_id": "a1_err_prefix_019",
+      "task_id": "829821221354",
+      "prefix_model": "E1",
+      "sample_k": 1,
+      "branch_turn_1based": 3,
+      "raw_replay_verified_exact": true,
+      "raw_replay_summary": {
+        "task_id": "829821221354",
+        "scenario": "single_persona",
+        "branch_turn_1based": 3,
+        "replay_mode": "raw_responses",
+        "verified_exact": true,
+        "harness_version": "v2.2-v2_default",
+        "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+        "env_protocol_version": "v2",
+        "env_seed": 1,
+        "n_prefix_turns_replayed": 2,
+        "prefix_local_interventions": 0,
+        "prefix_norm_interventions": 0,
+        "diff_count": 0,
+        "diffs": [],
+        "error": null,
+        "branch_observation_sent_sha256": "bc8ae4cb7df018527c6d468e59fe3413dc6ea0d239612212a06623b0a8573ba2",
+        "branch_available_actions": {
+          "has_search_bar": false,
+          "clickables": [
+            "back to search",
+            "< prev",
+            "description",
+            "features",
+            "reviews",
+            "buy now",
+            "爱普生lq-730k打印5联",
+            "映美fp-620k+630k+",
+            "爱普生lq-635k 打印5联",
+            "爱普生lq-730kii 高速",
+            "爱普生lq-630k 打印5联",
+            "爱普生lq-630k 打印6联",
+            "爱普生20k   证件卡片打印机",
+            "爱普生lq-630kii 打印6联",
+            "爱普生lq-635k 打印6联",
+            "爱普生lq-730k 打印6联",
+            "官方标配"
+          ]
+        },
+        "branch_tracker_snapshot": {
+          "page_type": "item",
+          "current_item_asin": "917120798341",
+          "tracking_degraded": false,
+          "degraded_reason": null,
+          "selected_by_group": {},
+          "option_insertion_order": [],
+          "group_revisit_counts": {},
+          "unselected_groups": [
+            "颜色分类",
+            "套餐"
+          ],
+          "single_valid_groups": {
+            "套餐": "官方标配"
+          },
+          "initial_price_range": {
+            "low": 226.0,
+            "high": 388.0,
+            "is_range": true,
+            "raw_text": "226.0 to 388.0"
+          },
+          "displayed_price": {
+            "low": 226.0,
+            "high": 388.0,
+            "is_range": true,
+            "raw_text": "226.0 to 388.0"
+          },
+          "price_driver_group": null,
+          "price_jump_detected": false,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "no_progress_search_query": null,
+          "no_progress_search_streak": 0,
+          "search_bounced_via_back_to_search": false,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 0,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      "exec_only_exact_parity": false
+    },
+    {
+      "candidate_id": "a1_err_prefix_020",
+      "task_id": "681925143919",
+      "prefix_model": "E1",
+      "sample_k": 1,
+      "branch_turn_1based": 2,
+      "raw_replay_verified_exact": true,
+      "raw_replay_summary": {
+        "task_id": "681925143919",
+        "scenario": "single_persona",
+        "branch_turn_1based": 2,
+        "replay_mode": "raw_responses",
+        "verified_exact": true,
+        "harness_version": "v2.2-v2_default",
+        "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+        "env_protocol_version": "v2",
+        "env_seed": 1,
+        "n_prefix_turns_replayed": 1,
+        "prefix_local_interventions": 0,
+        "prefix_norm_interventions": 0,
+        "diff_count": 0,
+        "diffs": [],
+        "error": null,
+        "branch_observation_sent_sha256": "efe79a9cb294f1542939fc8432e52c4c4b47b8ec23c80cb5f49ea2f6275f3976",
+        "branch_available_actions": {
+          "has_search_bar": false,
+          "clickables": [
+            "back to search",
+            "next >",
+            "616563615448",
+            "812276952536",
+            "622526323735",
+            "632070204575",
+            "823406647925",
+            "938002469311",
+            "626699255920",
+            "861052787928",
+            "943181533026",
+            "642909646549",
+            "652430282159",
+            "756908389324",
+            "620518163468",
+            "640676224995",
+            "624018756076",
+            "695866228745",
+            "915939232115",
+            "612523142865",
+            "714285939760",
+            "592624731151"
+          ]
+        },
+        "branch_tracker_snapshot": {
+          "page_type": "results",
+          "current_item_asin": null,
+          "tracking_degraded": false,
+          "degraded_reason": null,
+          "selected_by_group": {},
+          "option_insertion_order": [],
+          "group_revisit_counts": {},
+          "unselected_groups": [],
+          "single_valid_groups": {},
+          "initial_price_range": null,
+          "displayed_price": null,
+          "price_driver_group": null,
+          "price_jump_detected": false,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "no_progress_search_query": "酒红色 助听器 80000 飞利浦",
+          "no_progress_search_streak": 1,
+          "search_bounced_via_back_to_search": false,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 0,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      "exec_only_exact_parity": false
+    },
+    {
+      "candidate_id": "a1_err_prefix_021",
+      "task_id": "749253634247",
+      "prefix_model": "E1",
+      "sample_k": 1,
+      "branch_turn_1based": 3,
+      "raw_replay_verified_exact": true,
+      "raw_replay_summary": {
+        "task_id": "749253634247",
+        "scenario": "single_persona",
+        "branch_turn_1based": 3,
+        "replay_mode": "raw_responses",
+        "verified_exact": true,
+        "harness_version": "v2.2-v2_default",
+        "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+        "env_protocol_version": "v2",
+        "env_seed": 1,
+        "n_prefix_turns_replayed": 2,
+        "prefix_local_interventions": 1,
+        "prefix_norm_interventions": 0,
+        "diff_count": 0,
+        "diffs": [],
+        "error": null,
+        "branch_observation_sent_sha256": "a84466f5fc8f0edfcdd0bb48981669c11d5a1e3792bfeed364295a26e4c37791",
+        "branch_available_actions": {
+          "has_search_bar": false,
+          "clickables": [
+            "back to search",
+            "next >",
+            "749253634247",
+            "762080636768",
+            "910039131048",
+            "619874234840",
+            "808384136220",
+            "763253474026",
+            "712398556539",
+            "817019504705",
+            "617280155512",
+            "863304332403",
+            "869440597484",
+            "941492034857",
+            "865179349047",
+            "665525823935",
+            "833036774522",
+            "852101677981",
+            "930590525067",
+            "835282641881",
+            "690082667180",
+            "780717995135"
+          ]
+        },
+        "branch_tracker_snapshot": {
+          "page_type": "results",
+          "current_item_asin": null,
+          "tracking_degraded": false,
+          "degraded_reason": null,
+          "selected_by_group": {},
+          "option_insertion_order": [],
+          "group_revisit_counts": {},
+          "unselected_groups": [],
+          "single_valid_groups": {},
+          "initial_price_range": null,
+          "displayed_price": null,
+          "price_driver_group": null,
+          "price_jump_detected": false,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "no_progress_search_query": "4瓶装 陈酿 上海老窖 300元",
+          "no_progress_search_streak": 1,
+          "search_bounced_via_back_to_search": false,
+          "budget": {
+            "consecutive_blocking_interventions": 1,
+            "total_blocking_interventions": 1,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      "exec_only_exact_parity": false
+    },
+    {
+      "candidate_id": "a1_err_prefix_022",
+      "task_id": "735545097378",
+      "prefix_model": "E1",
+      "sample_k": 1,
+      "branch_turn_1based": 3,
+      "raw_replay_verified_exact": true,
+      "raw_replay_summary": {
+        "task_id": "735545097378",
+        "scenario": "single_persona",
+        "branch_turn_1based": 3,
+        "replay_mode": "raw_responses",
+        "verified_exact": true,
+        "harness_version": "v2.2-v2_default",
+        "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+        "env_protocol_version": "v2",
+        "env_seed": 1,
+        "n_prefix_turns_replayed": 2,
+        "prefix_local_interventions": 0,
+        "prefix_norm_interventions": 0,
+        "diff_count": 0,
+        "diffs": [],
+        "error": null,
+        "branch_observation_sent_sha256": "1071b6ae527f2f437417a0efae0d31232948a5dd741d8964030375a6a14ff540",
+        "branch_available_actions": {
+          "has_search_bar": false,
+          "clickables": [
+            "back to search",
+            "< prev",
+            "description",
+            "features",
+            "reviews",
+            "buy now",
+            "500g",
+            "100g",
+            "1000g"
+          ]
+        },
+        "branch_tracker_snapshot": {
+          "page_type": "item",
+          "current_item_asin": "814120804546",
+          "tracking_degraded": false,
+          "degraded_reason": null,
+          "selected_by_group": {},
+          "option_insertion_order": [],
+          "group_revisit_counts": {},
+          "unselected_groups": [
+            "净含量"
+          ],
+          "single_valid_groups": {},
+          "initial_price_range": {
+            "low": 22.0,
+            "high": 188.0,
+            "is_range": true,
+            "raw_text": "22.0 to 188.0"
+          },
+          "displayed_price": {
+            "low": 22.0,
+            "high": 188.0,
+            "is_range": true,
+            "raw_text": "22.0 to 188.0"
+          },
+          "price_driver_group": null,
+          "price_jump_detected": false,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "no_progress_search_query": null,
+          "no_progress_search_streak": 0,
+          "search_bounced_via_back_to_search": false,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 0,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      "exec_only_exact_parity": false
+    },
+    {
+      "candidate_id": "a1_err_prefix_023",
+      "task_id": "850355797348",
+      "prefix_model": "E1",
+      "sample_k": 1,
+      "branch_turn_1based": 3,
+      "raw_replay_verified_exact": true,
+      "raw_replay_summary": {
+        "task_id": "850355797348",
+        "scenario": "single_persona",
+        "branch_turn_1based": 3,
+        "replay_mode": "raw_responses",
+        "verified_exact": true,
+        "harness_version": "v2.2-v2_default",
+        "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+        "env_protocol_version": "v2",
+        "env_seed": 1,
+        "n_prefix_turns_replayed": 2,
+        "prefix_local_interventions": 0,
+        "prefix_norm_interventions": 0,
+        "diff_count": 0,
+        "diffs": [],
+        "error": null,
+        "branch_observation_sent_sha256": "92dbf1868f32f0fa4099b55d7f770270a49600f13c3814b776af694160e8cbca",
+        "branch_available_actions": {
+          "has_search_bar": false,
+          "clickables": [
+            "back to search",
+            "< prev",
+            "description",
+            "features",
+            "reviews",
+            "buy now",
+            "折叠款+扶手+支撑+双围栏",
+            "折叠款单座+扶手",
+            "折叠款单座",
+            "黑红坐垫+扶手+支撑+全围栏",
+            "黑麻面单座",
+            "黑麻面单座+扶手",
+            "折叠款单座+扶手+支撑"
+          ]
+        },
+        "branch_tracker_snapshot": {
+          "page_type": "item",
+          "current_item_asin": "938825852113",
+          "tracking_degraded": false,
+          "degraded_reason": null,
+          "selected_by_group": {},
+          "option_insertion_order": [],
+          "group_revisit_counts": {},
+          "unselected_groups": [
+            "颜色分类"
+          ],
+          "single_valid_groups": {},
+          "initial_price_range": {
+            "low": 43.0,
+            "high": 92.0,
+            "is_range": true,
+            "raw_text": "43.0 to 92.0"
+          },
+          "displayed_price": {
+            "low": 43.0,
+            "high": 92.0,
+            "is_range": true,
+            "raw_text": "43.0 to 92.0"
+          },
+          "price_driver_group": null,
+          "price_jump_detected": false,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "no_progress_search_query": null,
+          "no_progress_search_streak": 0,
+          "search_bounced_via_back_to_search": false,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 0,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      "exec_only_exact_parity": false
+    },
+    {
+      "candidate_id": "a1_err_prefix_024",
+      "task_id": "920488894783",
+      "prefix_model": "E1",
+      "sample_k": 1,
+      "branch_turn_1based": 10,
+      "raw_replay_verified_exact": true,
+      "raw_replay_summary": {
+        "task_id": "920488894783",
+        "scenario": "single_persona",
+        "branch_turn_1based": 10,
+        "replay_mode": "raw_responses",
+        "verified_exact": true,
+        "harness_version": "v2.2-v2_default",
+        "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+        "env_protocol_version": "v2",
+        "env_seed": 1,
+        "n_prefix_turns_replayed": 9,
+        "prefix_local_interventions": 1,
+        "prefix_norm_interventions": 0,
+        "diff_count": 0,
+        "diffs": [],
+        "error": null,
+        "branch_observation_sent_sha256": "a6f30ae7c4e7dc2a912d596b5708cf82e29016be28d0590f5ffd0873e9a9fff3",
+        "branch_available_actions": {
+          "has_search_bar": false,
+          "clickables": [
+            "back to search",
+            "< prev",
+            "description",
+            "features",
+            "reviews",
+            "buy now",
+            "月光白【赠全套洁牙工具】",
+            "流光银 【赠全套洁牙工具】"
+          ]
+        },
+        "branch_tracker_snapshot": {
+          "page_type": "item",
+          "current_item_asin": "872344280284",
+          "tracking_degraded": false,
+          "degraded_reason": null,
+          "selected_by_group": {},
+          "option_insertion_order": [],
+          "group_revisit_counts": {},
+          "unselected_groups": [
+            "颜色分类"
+          ],
+          "single_valid_groups": {},
+          "initial_price_range": {
+            "low": 429.0,
+            "high": 459.0,
+            "is_range": true,
+            "raw_text": "429.0 to 459.0"
+          },
+          "displayed_price": {
+            "low": 429.0,
+            "high": 459.0,
+            "is_range": true,
+            "raw_text": "429.0 to 459.0"
+          },
+          "price_driver_group": null,
+          "price_jump_detected": false,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "no_progress_search_query": null,
+          "no_progress_search_streak": 0,
+          "search_bounced_via_back_to_search": false,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 1,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      "exec_only_exact_parity": false
+    },
+    {
+      "candidate_id": "a1_err_prefix_025",
+      "task_id": "884699670716",
+      "prefix_model": "E1",
+      "sample_k": 1,
+      "branch_turn_1based": 3,
+      "raw_replay_verified_exact": true,
+      "raw_replay_summary": {
+        "task_id": "884699670716",
+        "scenario": "single_persona",
+        "branch_turn_1based": 3,
+        "replay_mode": "raw_responses",
+        "verified_exact": true,
+        "harness_version": "v2.2-v2_default",
+        "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+        "env_protocol_version": "v2",
+        "env_seed": 1,
+        "n_prefix_turns_replayed": 2,
+        "prefix_local_interventions": 0,
+        "prefix_norm_interventions": 0,
+        "diff_count": 0,
+        "diffs": [],
+        "error": null,
+        "branch_observation_sent_sha256": "7987c0695ce1aef05d963713ef1af452c469f6df89a0917d1376b08df33aaeb6",
+        "branch_available_actions": {
+          "has_search_bar": false,
+          "clickables": [
+            "back to search",
+            "< prev",
+            "description",
+            "features",
+            "reviews",
+            "buy now",
+            "vis横拍",
+            "vis直拍"
+          ]
+        },
+        "branch_tracker_snapshot": {
+          "page_type": "item",
+          "current_item_asin": "936655781608",
+          "tracking_degraded": false,
+          "degraded_reason": null,
+          "selected_by_group": {},
+          "option_insertion_order": [],
+          "group_revisit_counts": {},
+          "unselected_groups": [
+            "颜色分类"
+          ],
+          "single_valid_groups": {},
+          "initial_price_range": {
+            "low": 1099.0,
+            "high": 1099.0,
+            "is_range": false,
+            "raw_text": "1099.0"
+          },
+          "displayed_price": {
+            "low": 1099.0,
+            "high": 1099.0,
+            "is_range": false,
+            "raw_text": "1099.0"
+          },
+          "price_driver_group": null,
+          "price_jump_detected": false,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "no_progress_search_query": null,
+          "no_progress_search_streak": 0,
+          "search_bounced_via_back_to_search": false,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 0,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      "exec_only_exact_parity": false
+    },
+    {
+      "candidate_id": "a1_err_prefix_026",
+      "task_id": "793487318269",
+      "prefix_model": "E1",
+      "sample_k": 1,
+      "branch_turn_1based": 5,
+      "raw_replay_verified_exact": true,
+      "raw_replay_summary": {
+        "task_id": "793487318269",
+        "scenario": "single_persona",
+        "branch_turn_1based": 5,
+        "replay_mode": "raw_responses",
+        "verified_exact": true,
+        "harness_version": "v2.2-v2_default",
+        "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+        "env_protocol_version": "v2",
+        "env_seed": 1,
+        "n_prefix_turns_replayed": 4,
+        "prefix_local_interventions": 0,
+        "prefix_norm_interventions": 0,
+        "diff_count": 0,
+        "diffs": [],
+        "error": null,
+        "branch_observation_sent_sha256": "5bb89c057a8dc416ab9bb08baa92040729b8be38566b724fc92943962bf8fb55",
+        "branch_available_actions": {
+          "has_search_bar": false,
+          "clickables": [
+            "back to search",
+            "< prev",
+            "description",
+            "features",
+            "reviews",
+            "buy now",
+            "银色",
+            "粉色平底带钻",
+            "杏色平底带钻",
+            "彩虹色带跟",
+            "黑色",
+            "粉色",
+            "金色",
+            "银色带跟",
+            "白色",
+            "34（鞋内长21cm）",
+            "23（鞋内长15.5cm）",
+            "40（鞋内长24cm）",
+            "29（鞋内长18.5cm）",
+            "37（鞋内长22.5cm）",
+            "24（鞋内长16cm）",
+            "38（鞋内长23cm）",
+            "25（鞋内长16.5cm）",
+            "28（鞋内长18cm）",
+            "35（鞋内长21.5cm）",
+            "31（鞋内长19.5cm）",
+            "30（鞋内长19cm）",
+            "27（鞋内长17.5cm）",
+            "39（鞋内长23.5cm）",
+            "22（鞋内长15cm）",
+            "32（鞋内长20cm）",
+            "33（鞋内长20.5cm）",
+            "26（鞋内长17cm）",
+            "36（鞋内长22cm）",
+            "41（鞋内长24.5cm）"
+          ]
+        },
+        "branch_tracker_snapshot": {
+          "page_type": "item",
+          "current_item_asin": "793487318269",
+          "tracking_degraded": false,
+          "degraded_reason": null,
+          "selected_by_group": {
+            "颜色分类": "粉色",
+            "尺码": "23（鞋内长15.5cm）"
+          },
+          "option_insertion_order": [
+            "颜色分类",
+            "尺码"
+          ],
+          "group_revisit_counts": {},
+          "unselected_groups": [],
+          "single_valid_groups": {},
+          "initial_price_range": {
+            "low": 46.0,
+            "high": 68.0,
+            "is_range": true,
+            "raw_text": "46.0 to 68.0"
+          },
+          "displayed_price": {
+            "low": 65.0,
+            "high": 65.0,
+            "is_range": false,
+            "raw_text": "65"
+          },
+          "price_driver_group": "尺码",
+          "price_jump_detected": true,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "no_progress_search_query": null,
+          "no_progress_search_streak": 0,
+          "search_bounced_via_back_to_search": false,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 0,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      "exec_only_exact_parity": false
+    },
+    {
+      "candidate_id": "a1_err_prefix_027",
+      "task_id": "871813989306",
+      "prefix_model": "E1",
+      "sample_k": 1,
+      "branch_turn_1based": 9,
+      "raw_replay_verified_exact": true,
+      "raw_replay_summary": {
+        "task_id": "871813989306",
+        "scenario": "single_persona",
+        "branch_turn_1based": 9,
+        "replay_mode": "raw_responses",
+        "verified_exact": true,
+        "harness_version": "v2.2-v2_default",
+        "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+        "env_protocol_version": "v2",
+        "env_seed": 1,
+        "n_prefix_turns_replayed": 8,
+        "prefix_local_interventions": 0,
+        "prefix_norm_interventions": 0,
+        "diff_count": 0,
+        "diffs": [],
+        "error": null,
+        "branch_observation_sent_sha256": "145f4ce22c3c1082f25386b5c0e3e29d3168b13edeca62e840c55114bc2fd439",
+        "branch_available_actions": {
+          "has_search_bar": false,
+          "clickables": [
+            "back to search",
+            "< prev",
+            "description",
+            "features",
+            "reviews",
+            "buy now",
+            "小仔手柄【限定马克03】+指套1对",
+            "小仔手柄【限定马克03】+指套5对+2个猫爪",
+            "【下单须知】手柄到手后有专业售后指导使用",
+            "小仔手柄【限定马克03】+散热器+指套"
+          ]
+        },
+        "branch_tracker_snapshot": {
+          "page_type": "item",
+          "current_item_asin": "871813989306",
+          "tracking_degraded": false,
+          "degraded_reason": null,
+          "selected_by_group": {
+            "颜色分类": "小仔手柄【限定马克03】+指套1对"
+          },
+          "option_insertion_order": [
+            "颜色分类"
+          ],
+          "group_revisit_counts": {},
+          "unselected_groups": [],
+          "single_valid_groups": {},
+          "initial_price_range": {
+            "low": 299.0,
+            "high": 299.0,
+            "is_range": false,
+            "raw_text": "299.0"
+          },
+          "displayed_price": {
+            "low": 299.0,
+            "high": 299.0,
+            "is_range": false,
+            "raw_text": "299"
+          },
+          "price_driver_group": "颜色分类",
+          "price_jump_detected": false,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "no_progress_search_query": null,
+          "no_progress_search_streak": 0,
+          "search_bounced_via_back_to_search": false,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 0,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      "exec_only_exact_parity": false
+    },
+    {
+      "candidate_id": "a1_err_prefix_028",
+      "task_id": "931199221793",
+      "prefix_model": "E1",
+      "sample_k": 2,
+      "branch_turn_1based": 7,
+      "raw_replay_verified_exact": true,
+      "raw_replay_summary": {
+        "task_id": "931199221793",
+        "scenario": "single_persona",
+        "branch_turn_1based": 7,
+        "replay_mode": "raw_responses",
+        "verified_exact": true,
+        "harness_version": "v2.2-v2_default",
+        "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+        "env_protocol_version": "v2",
+        "env_seed": 1,
+        "n_prefix_turns_replayed": 6,
+        "prefix_local_interventions": 0,
+        "prefix_norm_interventions": 0,
+        "diff_count": 0,
+        "diffs": [],
+        "error": null,
+        "branch_observation_sent_sha256": "56cdfa728dfa69422b3f4a2cd51b1f3d3687b35d859b9920917729836c0d50e6",
+        "branch_available_actions": {
+          "has_search_bar": false,
+          "clickables": [
+            "back to search",
+            "< prev",
+            "description",
+            "features",
+            "reviews",
+            "buy now",
+            "34",
+            "36",
+            "38",
+            "39",
+            "37",
+            "35",
+            "蓝色",
+            "黑色"
+          ]
+        },
+        "branch_tracker_snapshot": {
+          "page_type": "item",
+          "current_item_asin": "917516826899",
+          "tracking_degraded": false,
+          "degraded_reason": null,
+          "selected_by_group": {},
+          "option_insertion_order": [],
+          "group_revisit_counts": {},
+          "unselected_groups": [
+            "鞋码",
+            "颜色分类"
+          ],
+          "single_valid_groups": {},
+          "initial_price_range": {
+            "low": 1699.0,
+            "high": 1699.0,
+            "is_range": false,
+            "raw_text": "1699.0"
+          },
+          "displayed_price": {
+            "low": 1699.0,
+            "high": 1699.0,
+            "is_range": false,
+            "raw_text": "1699.0"
+          },
+          "price_driver_group": null,
+          "price_jump_detected": false,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "no_progress_search_query": null,
+          "no_progress_search_streak": 0,
+          "search_bounced_via_back_to_search": false,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 0,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      "exec_only_exact_parity": false
+    },
+    {
+      "candidate_id": "a1_err_prefix_029",
+      "task_id": "923177525576",
+      "prefix_model": "E1",
+      "sample_k": 2,
+      "branch_turn_1based": 4,
+      "raw_replay_verified_exact": true,
+      "raw_replay_summary": {
+        "task_id": "923177525576",
+        "scenario": "single_persona",
+        "branch_turn_1based": 4,
+        "replay_mode": "raw_responses",
+        "verified_exact": true,
+        "harness_version": "v2.2-v2_default",
+        "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+        "env_protocol_version": "v2",
+        "env_seed": 1,
+        "n_prefix_turns_replayed": 3,
+        "prefix_local_interventions": 0,
+        "prefix_norm_interventions": 0,
+        "diff_count": 0,
+        "diffs": [],
+        "error": null,
+        "branch_observation_sent_sha256": "58f8ccd3c0a3a1e08f83527e7ce1e748ca6a94b8e559e8aec1dbfc664d909454",
+        "branch_available_actions": {
+          "has_search_bar": false,
+          "clickables": [
+            "back to search",
+            "< prev",
+            "description",
+            "features",
+            "reviews",
+            "buy now",
+            "【松沙香嫩】包粽子专用咸蛋黄200颗",
+            "【旗舰品质】包粽子专用咸蛋黄150颗",
+            "【起沙流油】真空装1包咸蛋黄25颗",
+            "【超大颗粒】包粽子专用咸蛋黄75颗",
+            "【流油咸香】包粽子专用咸蛋黄50颗",
+            "【无防腐剂】包粽子专用咸蛋黄100颗"
+          ]
+        },
+        "branch_tracker_snapshot": {
+          "page_type": "item",
+          "current_item_asin": "923177525576",
+          "tracking_degraded": false,
+          "degraded_reason": null,
+          "selected_by_group": {
+            "颜色分类": "【流油咸香】包粽子专用咸蛋黄50颗"
+          },
+          "option_insertion_order": [
+            "颜色分类"
+          ],
+          "group_revisit_counts": {},
+          "unselected_groups": [],
+          "single_valid_groups": {},
+          "initial_price_range": {
+            "low": 24.0,
+            "high": 122.0,
+            "is_range": true,
+            "raw_text": "24.0 to 122.0"
+          },
+          "displayed_price": {
+            "low": 37.0,
+            "high": 37.0,
+            "is_range": false,
+            "raw_text": "37"
+          },
+          "price_driver_group": "颜色分类",
+          "price_jump_detected": true,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "no_progress_search_query": null,
+          "no_progress_search_streak": 0,
+          "search_bounced_via_back_to_search": false,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 0,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      "exec_only_exact_parity": false
+    },
+    {
+      "candidate_id": "a1_err_prefix_030",
+      "task_id": "908372116354",
+      "prefix_model": "E1",
+      "sample_k": 2,
+      "branch_turn_1based": 3,
+      "raw_replay_verified_exact": true,
+      "raw_replay_summary": {
+        "task_id": "908372116354",
+        "scenario": "single_persona",
+        "branch_turn_1based": 3,
+        "replay_mode": "raw_responses",
+        "verified_exact": true,
+        "harness_version": "v2.2-v2_default",
+        "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+        "env_protocol_version": "v2",
+        "env_seed": 1,
+        "n_prefix_turns_replayed": 2,
+        "prefix_local_interventions": 0,
+        "prefix_norm_interventions": 0,
+        "diff_count": 0,
+        "diffs": [],
+        "error": null,
+        "branch_observation_sent_sha256": "6171a72cf9e88a22b6772b91b8e8210ea1aa71a728c007197d8bcc3e1ed8fe34",
+        "branch_available_actions": {
+          "has_search_bar": false,
+          "clickables": [
+            "back to search",
+            "< prev",
+            "description",
+            "features",
+            "reviews",
+            "buy now",
+            "理想车载床垫定制",
+            "本田车载床垫定制",
+            "极氪车载床垫定制",
+            "特斯拉车载床垫定制",
+            "小米车载床垫定制",
+            "丰田车载床垫定制",
+            "吉利车载床垫定制",
+            "长安车载床垫定制",
+            "领克车载床垫定制",
+            "比亚迪车载床垫定制",
+            "问界车载床垫定制",
+            "日产车载床垫定制",
+            "五菱车载床垫定制",
+            "蔚来车载床垫定制",
+            "宝马车载床垫定制",
+            "北京车载床垫定制",
+            "红旗车载床垫定制",
+            "支持所有车型【提供草图及尺寸】",
+            "奔驰车载床垫定制",
+            "长城车载床垫定制",
+            "奇瑞车载床垫定制",
+            "大众车载床垫定制",
+            "小鹏车载床垫定制",
+            "奥迪车载床垫定制",
+            "浅蓝色"
+          ]
+        },
+        "branch_tracker_snapshot": {
+          "page_type": "item",
+          "current_item_asin": "900086954068",
+          "tracking_degraded": false,
+          "degraded_reason": null,
+          "selected_by_group": {},
+          "option_insertion_order": [],
+          "group_revisit_counts": {},
+          "unselected_groups": [
+            "床垫尺寸",
+            "颜色分类"
+          ],
+          "single_valid_groups": {
+            "颜色分类": "浅蓝色"
+          },
+          "initial_price_range": {
+            "low": 168.0,
+            "high": 350.0,
+            "is_range": true,
+            "raw_text": "168.0 to 350.0"
+          },
+          "displayed_price": {
+            "low": 168.0,
+            "high": 350.0,
+            "is_range": true,
+            "raw_text": "168.0 to 350.0"
+          },
+          "price_driver_group": null,
+          "price_jump_detected": false,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "no_progress_search_query": null,
+          "no_progress_search_streak": 0,
+          "search_bounced_via_back_to_search": false,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 0,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      "exec_only_exact_parity": false
+    },
+    {
+      "candidate_id": "a1_err_prefix_031",
+      "task_id": "713755553585",
+      "prefix_model": "E1",
+      "sample_k": 2,
+      "branch_turn_1based": 3,
+      "raw_replay_verified_exact": true,
+      "raw_replay_summary": {
+        "task_id": "713755553585",
+        "scenario": "single_persona",
+        "branch_turn_1based": 3,
+        "replay_mode": "raw_responses",
+        "verified_exact": true,
+        "harness_version": "v2.2-v2_default",
+        "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+        "env_protocol_version": "v2",
+        "env_seed": 1,
+        "n_prefix_turns_replayed": 2,
+        "prefix_local_interventions": 0,
+        "prefix_norm_interventions": 0,
+        "diff_count": 0,
+        "diffs": [],
+        "error": null,
+        "branch_observation_sent_sha256": "72fca94b07b4d7a5141ea8d575c8a8ffdb710660d039cc99c8c17b033e85f8f8",
+        "branch_available_actions": {
+          "has_search_bar": false,
+          "clickables": [
+            "back to search",
+            "< prev",
+            "description",
+            "features",
+            "reviews",
+            "buy now",
+            "60宽*190高*3扇（实木新西兰松木）",
+            "50宽*190高*4扇（实木新西兰松木）",
+            "边框颜色可挑选，联系客服",
+            "45宽*180高*2扇（实木新西兰松木）",
+            "45宽*180高*3扇（实木新西兰松木）",
+            "45宽*180高*4扇（实木新西兰松木）",
+            "50宽*190高*3扇（实木新西兰松木）",
+            "60宽*190高*5扇（实木新西兰松木）",
+            "如需添加底座联系客服",
+            "60宽*190高*2扇（实木新西兰松木）",
+            "定制尺寸和图案联系客服",
+            "如需开票联系客服",
+            "50宽*190高*5扇（实木新西兰松木）",
+            "60宽*190高*4扇（实木新西兰松木）",
+            "45宽*180高*5扇（实木新西兰松木）",
+            "50宽*190高*2扇（实木新西兰松木）"
+          ]
+        },
+        "branch_tracker_snapshot": {
+          "page_type": "item",
+          "current_item_asin": "916723385173",
+          "tracking_degraded": false,
+          "degraded_reason": null,
+          "selected_by_group": {},
+          "option_insertion_order": [],
+          "group_revisit_counts": {},
+          "unselected_groups": [
+            "颜色分类"
+          ],
+          "single_valid_groups": {},
+          "initial_price_range": {
+            "low": 396.0,
+            "high": 1730.0,
+            "is_range": true,
+            "raw_text": "396.0 to 1730.0"
+          },
+          "displayed_price": {
+            "low": 396.0,
+            "high": 1730.0,
+            "is_range": true,
+            "raw_text": "396.0 to 1730.0"
+          },
+          "price_driver_group": null,
+          "price_jump_detected": false,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "no_progress_search_query": null,
+          "no_progress_search_streak": 0,
+          "search_bounced_via_back_to_search": false,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 0,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      "exec_only_exact_parity": false
+    },
+    {
+      "candidate_id": "a1_err_prefix_032",
+      "task_id": "866529789973",
+      "prefix_model": "E1",
+      "sample_k": 3,
+      "branch_turn_1based": 3,
+      "raw_replay_verified_exact": true,
+      "raw_replay_summary": {
+        "task_id": "866529789973",
+        "scenario": "single_persona",
+        "branch_turn_1based": 3,
+        "replay_mode": "raw_responses",
+        "verified_exact": true,
+        "harness_version": "v2.2-v2_default",
+        "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+        "env_protocol_version": "v2",
+        "env_seed": 1,
+        "n_prefix_turns_replayed": 2,
+        "prefix_local_interventions": 0,
+        "prefix_norm_interventions": 0,
+        "diff_count": 0,
+        "diffs": [],
+        "error": null,
+        "branch_observation_sent_sha256": "d4d59c87da0dcdf11c1186bdc9f5502dc6f6461f2620e4072470feb9e9ec17a4",
+        "branch_available_actions": {
+          "has_search_bar": true,
+          "clickables": [
+            "search"
+          ]
+        },
+        "branch_tracker_snapshot": {
+          "page_type": "search",
+          "current_item_asin": null,
+          "tracking_degraded": false,
+          "degraded_reason": null,
+          "selected_by_group": {},
+          "option_insertion_order": [],
+          "group_revisit_counts": {},
+          "unselected_groups": [],
+          "single_valid_groups": {},
+          "initial_price_range": null,
+          "displayed_price": null,
+          "price_driver_group": null,
+          "price_jump_detected": false,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "no_progress_search_query": "黑蓝色 羊毛 牛仔 外衣 500元以内",
+          "no_progress_search_streak": 1,
+          "search_bounced_via_back_to_search": true,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 0,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      "exec_only_exact_parity": false
+    },
+    {
+      "candidate_id": "a1_err_prefix_033",
+      "task_id": "682413253916",
+      "prefix_model": "E1",
+      "sample_k": 4,
+      "branch_turn_1based": 3,
+      "raw_replay_verified_exact": true,
+      "raw_replay_summary": {
+        "task_id": "682413253916",
+        "scenario": "single_persona",
+        "branch_turn_1based": 3,
+        "replay_mode": "raw_responses",
+        "verified_exact": true,
+        "harness_version": "v2.2-v2_default",
+        "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+        "env_protocol_version": "v2",
+        "env_seed": 1,
+        "n_prefix_turns_replayed": 2,
+        "prefix_local_interventions": 0,
+        "prefix_norm_interventions": 0,
+        "diff_count": 0,
+        "diffs": [],
+        "error": null,
+        "branch_observation_sent_sha256": "cd8fb1d7f8adbc092d356b40411d88a9260ab3645cde935f4ce7af3f955caa05",
+        "branch_available_actions": {
+          "has_search_bar": false,
+          "clickables": [
+            "back to search",
+            "< prev",
+            "description",
+            "features",
+            "reviews",
+            "buy now",
+            "8mm单颗【0.93克左右】",
+            "6mm单颗【0.52克左右】",
+            "5mm单颗【0.35克左右】",
+            "4mm一对【0.42克左右】",
+            "7mm单颗【0.7克左右】"
+          ]
+        },
+        "branch_tracker_snapshot": {
+          "page_type": "item",
+          "current_item_asin": "677796205635",
+          "tracking_degraded": false,
+          "degraded_reason": null,
+          "selected_by_group": {},
+          "option_insertion_order": [],
+          "group_revisit_counts": {},
+          "unselected_groups": [
+            "款式"
+          ],
+          "single_valid_groups": {},
+          "initial_price_range": {
+            "low": 294.0,
+            "high": 775.0,
+            "is_range": true,
+            "raw_text": "294.0 to 775.0"
+          },
+          "displayed_price": {
+            "low": 294.0,
+            "high": 775.0,
+            "is_range": true,
+            "raw_text": "294.0 to 775.0"
+          },
+          "price_driver_group": null,
+          "price_jump_detected": false,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "no_progress_search_query": null,
+          "no_progress_search_streak": 0,
+          "search_bounced_via_back_to_search": false,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 0,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      "exec_only_exact_parity": false
+    },
+    {
+      "candidate_id": "a1_err_prefix_034",
+      "task_id": "903032084390",
+      "prefix_model": "E0",
+      "sample_k": 1,
+      "branch_turn_1based": 3,
+      "raw_replay_verified_exact": true,
+      "raw_replay_summary": {
+        "task_id": "903032084390",
+        "scenario": "single_persona",
+        "branch_turn_1based": 3,
+        "replay_mode": "raw_responses",
+        "verified_exact": true,
+        "harness_version": "v2.2-v2_default",
+        "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+        "env_protocol_version": "v2",
+        "env_seed": 1,
+        "n_prefix_turns_replayed": 2,
+        "prefix_local_interventions": 0,
+        "prefix_norm_interventions": 0,
+        "diff_count": 0,
+        "diffs": [],
+        "error": null,
+        "branch_observation_sent_sha256": "a2411cf12ea668f781a844ffeec3e060253cf8bcc44c43dbb9c99187c068bc85",
+        "branch_available_actions": {
+          "has_search_bar": false,
+          "clickables": [
+            "back to search",
+            "< prev",
+            "description",
+            "features",
+            "reviews",
+            "buy now",
+            "【新品首发】魅力黑丨送618元私",
+            "搭配体脂秤丨典雅白丨送618元私",
+            "【新品首发】典雅白丨送618元私"
+          ]
+        },
+        "branch_tracker_snapshot": {
+          "page_type": "item",
+          "current_item_asin": "680622338381",
+          "tracking_degraded": false,
+          "degraded_reason": null,
+          "selected_by_group": {},
+          "option_insertion_order": [],
+          "group_revisit_counts": {},
+          "unselected_groups": [
+            "颜色分类"
+          ],
+          "single_valid_groups": {},
+          "initial_price_range": {
+            "low": 2599.0,
+            "high": 2866.0,
+            "is_range": true,
+            "raw_text": "2599.0 to 2866.0"
+          },
+          "displayed_price": {
+            "low": 2599.0,
+            "high": 2866.0,
+            "is_range": true,
+            "raw_text": "2599.0 to 2866.0"
+          },
+          "price_driver_group": null,
+          "price_jump_detected": false,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "no_progress_search_query": null,
+          "no_progress_search_streak": 0,
+          "search_bounced_via_back_to_search": false,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 0,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      "exec_only_exact_parity": false
+    },
+    {
+      "candidate_id": "a1_err_prefix_035",
+      "task_id": "936926496007",
+      "prefix_model": "E0",
+      "sample_k": 1,
+      "branch_turn_1based": 4,
+      "raw_replay_verified_exact": true,
+      "raw_replay_summary": {
+        "task_id": "936926496007",
+        "scenario": "single_persona",
+        "branch_turn_1based": 4,
+        "replay_mode": "raw_responses",
+        "verified_exact": true,
+        "harness_version": "v2.2-v2_default",
+        "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+        "env_protocol_version": "v2",
+        "env_seed": 1,
+        "n_prefix_turns_replayed": 3,
+        "prefix_local_interventions": 0,
+        "prefix_norm_interventions": 0,
+        "diff_count": 0,
+        "diffs": [],
+        "error": null,
+        "branch_observation_sent_sha256": "20dc52f8b74b56fe5729b4016db6cc38d51948343175f4e6ce42c550849140b7",
+        "branch_available_actions": {
+          "has_search_bar": false,
+          "clickables": [
+            "back to search",
+            "< prev",
+            "description",
+            "features",
+            "reviews",
+            "buy now",
+            "自发电+ai速燃环"
+          ]
+        },
+        "branch_tracker_snapshot": {
+          "page_type": "item",
+          "current_item_asin": "936926496007",
+          "tracking_degraded": false,
+          "degraded_reason": null,
+          "selected_by_group": {
+            "颜色分类": "自发电+ai速燃环"
+          },
+          "option_insertion_order": [
+            "颜色分类"
+          ],
+          "group_revisit_counts": {},
+          "unselected_groups": [],
+          "single_valid_groups": {
+            "颜色分类": "自发电+ai速燃环"
+          },
+          "initial_price_range": {
+            "low": 1203.0,
+            "high": 1203.0,
+            "is_range": false,
+            "raw_text": "1203.0"
+          },
+          "displayed_price": {
+            "low": 1203.0,
+            "high": 1203.0,
+            "is_range": false,
+            "raw_text": "1203"
+          },
+          "price_driver_group": "颜色分类",
+          "price_jump_detected": false,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "no_progress_search_query": null,
+          "no_progress_search_streak": 0,
+          "search_bounced_via_back_to_search": false,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 0,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      "exec_only_exact_parity": false
+    },
+    {
+      "candidate_id": "a1_err_prefix_036",
+      "task_id": "750274380787",
+      "prefix_model": "E0",
+      "sample_k": 1,
+      "branch_turn_1based": 4,
+      "raw_replay_verified_exact": true,
+      "raw_replay_summary": {
+        "task_id": "750274380787",
+        "scenario": "single_persona",
+        "branch_turn_1based": 4,
+        "replay_mode": "raw_responses",
+        "verified_exact": true,
+        "harness_version": "v2.2-v2_default",
+        "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+        "env_protocol_version": "v2",
+        "env_seed": 1,
+        "n_prefix_turns_replayed": 3,
+        "prefix_local_interventions": 0,
+        "prefix_norm_interventions": 0,
+        "diff_count": 0,
+        "diffs": [],
+        "error": null,
+        "branch_observation_sent_sha256": "7b36fef760ce09d46fa36fc66ffe2e498e9098d009f436d1dccaa3cd3d68fdcf",
+        "branch_available_actions": {
+          "has_search_bar": false,
+          "clickables": [
+            "back to search",
+            "< prev",
+            "description",
+            "features",
+            "reviews",
+            "buy now",
+            "300ml",
+            "3合1速溶生酮奶咖25g*14条(二盒）",
+            "意式浓缩30ml*10条（一盒）",
+            "意式浓缩30ml*30条（三盒）",
+            "3合1速溶生酮奶咖25g*7条(一盒）",
+            "意式浓缩15ml*30条（三盒）",
+            "白芸豆黑咖啡2g*20条（二盒）",
+            "白芸豆黑咖啡2g*40条（四盒）",
+            "意式浓缩30ml*20条（两盒）",
+            "意式浓缩15ml*20条（两盒）",
+            "意式浓缩15ml*10条（一盒）",
+            "白芸豆黑咖啡2g*10条（一盒）"
+          ]
+        },
+        "branch_tracker_snapshot": {
+          "page_type": "item",
+          "current_item_asin": "750274380787",
+          "tracking_degraded": false,
+          "degraded_reason": null,
+          "selected_by_group": {
+            "口味": "白芸豆黑咖啡2g*40条（四盒）"
+          },
+          "option_insertion_order": [
+            "口味"
+          ],
+          "group_revisit_counts": {},
+          "unselected_groups": [
+            "总净含量"
+          ],
+          "single_valid_groups": {
+            "总净含量": "300ml"
+          },
+          "initial_price_range": {
+            "low": 53.0,
+            "high": 85.0,
+            "is_range": true,
+            "raw_text": "53.0 to 85.0"
+          },
+          "displayed_price": {
+            "low": 79.0,
+            "high": 79.0,
+            "is_range": false,
+            "raw_text": "79"
+          },
+          "price_driver_group": "口味",
+          "price_jump_detected": true,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "no_progress_search_query": null,
+          "no_progress_search_streak": 0,
+          "search_bounced_via_back_to_search": false,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 0,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      "exec_only_exact_parity": false
+    },
+    {
+      "candidate_id": "a1_err_prefix_037",
+      "task_id": "906610116335",
+      "prefix_model": "E0",
+      "sample_k": 1,
+      "branch_turn_1based": 3,
+      "raw_replay_verified_exact": true,
+      "raw_replay_summary": {
+        "task_id": "906610116335",
+        "scenario": "single_persona",
+        "branch_turn_1based": 3,
+        "replay_mode": "raw_responses",
+        "verified_exact": true,
+        "harness_version": "v2.2-v2_default",
+        "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+        "env_protocol_version": "v2",
+        "env_seed": 1,
+        "n_prefix_turns_replayed": 2,
+        "prefix_local_interventions": 0,
+        "prefix_norm_interventions": 0,
+        "diff_count": 0,
+        "diffs": [],
+        "error": null,
+        "branch_observation_sent_sha256": "10b61742d4fec4513b4d34269a3874eca160be34ca975de6996ca948bb22d94f",
+        "branch_available_actions": {
+          "has_search_bar": false,
+          "clickables": [
+            "back to search",
+            "< prev",
+            "description",
+            "features",
+            "reviews",
+            "buy now",
+            "rema 白红花溯溪鞋",
+            "rema 深蓝溯溪鞋",
+            "rema 浅黄橘花溯溪鞋",
+            "rema 浅兰黄花溯溪鞋",
+            "rema 黑色溯溪鞋",
+            "28",
+            "26",
+            "34",
+            "29",
+            "25",
+            "33",
+            "36",
+            "38",
+            "27",
+            "30",
+            "37",
+            "35",
+            "32",
+            "31"
+          ]
+        },
+        "branch_tracker_snapshot": {
+          "page_type": "item",
+          "current_item_asin": "910632608047",
+          "tracking_degraded": false,
+          "degraded_reason": null,
+          "selected_by_group": {},
+          "option_insertion_order": [],
+          "group_revisit_counts": {},
+          "unselected_groups": [
+            "颜色分类",
+            "尺码"
+          ],
+          "single_valid_groups": {},
+          "initial_price_range": {
+            "low": 69.0,
+            "high": 69.0,
+            "is_range": false,
+            "raw_text": "69.0"
+          },
+          "displayed_price": {
+            "low": 69.0,
+            "high": 69.0,
+            "is_range": false,
+            "raw_text": "69.0"
+          },
+          "price_driver_group": null,
+          "price_jump_detected": false,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "no_progress_search_query": null,
+          "no_progress_search_streak": 0,
+          "search_bounced_via_back_to_search": false,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 0,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      "exec_only_exact_parity": false
+    },
+    {
+      "candidate_id": "a1_err_prefix_038",
+      "task_id": "684362433648",
+      "prefix_model": "E0",
+      "sample_k": 1,
+      "branch_turn_1based": 3,
+      "raw_replay_verified_exact": true,
+      "raw_replay_summary": {
+        "task_id": "684362433648",
+        "scenario": "single_persona",
+        "branch_turn_1based": 3,
+        "replay_mode": "raw_responses",
+        "verified_exact": true,
+        "harness_version": "v2.2-v2_default",
+        "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+        "env_protocol_version": "v2",
+        "env_seed": 1,
+        "n_prefix_turns_replayed": 2,
+        "prefix_local_interventions": 0,
+        "prefix_norm_interventions": 0,
+        "diff_count": 0,
+        "diffs": [],
+        "error": null,
+        "branch_observation_sent_sha256": "510501f1ef366cea0382dcb2b8d9190843e73ac3183ce17f7dc4941b84ffff26",
+        "branch_available_actions": {
+          "has_search_bar": false,
+          "clickables": [
+            "back to search",
+            "< prev",
+            "description",
+            "features",
+            "reviews",
+            "buy now",
+            "熊猫炼乳12g10包",
+            "熊猫炼乳12g50包",
+            "熊猫炼乳12g 2包",
+            "熊猫炼乳12g30包",
+            "熊猫炼乳12g100包",
+            "熊猫炼乳12g20包"
+          ]
+        },
+        "branch_tracker_snapshot": {
+          "page_type": "item",
+          "current_item_asin": "753374003051",
+          "tracking_degraded": false,
+          "degraded_reason": null,
+          "selected_by_group": {},
+          "option_insertion_order": [],
+          "group_revisit_counts": {},
+          "unselected_groups": [
+            "颜色分类"
+          ],
+          "single_valid_groups": {},
+          "initial_price_range": {
+            "low": 4.0,
+            "high": 44.0,
+            "is_range": true,
+            "raw_text": "4.0 to 44.0"
+          },
+          "displayed_price": {
+            "low": 4.0,
+            "high": 44.0,
+            "is_range": true,
+            "raw_text": "4.0 to 44.0"
+          },
+          "price_driver_group": null,
+          "price_jump_detected": false,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "no_progress_search_query": null,
+          "no_progress_search_streak": 0,
+          "search_bounced_via_back_to_search": false,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 0,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      "exec_only_exact_parity": false
+    },
+    {
+      "candidate_id": "a1_err_prefix_039",
+      "task_id": "781685061831",
+      "prefix_model": "E0",
+      "sample_k": 1,
+      "branch_turn_1based": 3,
+      "raw_replay_verified_exact": true,
+      "raw_replay_summary": {
+        "task_id": "781685061831",
+        "scenario": "single_persona",
+        "branch_turn_1based": 3,
+        "replay_mode": "raw_responses",
+        "verified_exact": true,
+        "harness_version": "v2.2-v2_default",
+        "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+        "env_protocol_version": "v2",
+        "env_seed": 1,
+        "n_prefix_turns_replayed": 2,
+        "prefix_local_interventions": 0,
+        "prefix_norm_interventions": 0,
+        "diff_count": 0,
+        "diffs": [],
+        "error": null,
+        "branch_observation_sent_sha256": "10fb22b3de1388c8e725c33b6de374d309d7c04957ced39b40f01510bede2cc0",
+        "branch_available_actions": {
+          "has_search_bar": false,
+          "clickables": [
+            "back to search",
+            "< prev",
+            "description",
+            "features",
+            "reviews",
+            "buy now",
+            "shb101cr米粉色(315)",
+            "shb-101cr白金",
+            "shb101cr淡蓝色(429)",
+            "shb101cr白紫色(115)",
+            "shb101cr白薄荷(551)",
+            "shb-101cr白蓝",
+            "shb-101cr粉红蓝",
+            "shb-101cr蓝绿",
+            "shb101cr藏青黄色(761)",
+            "shb101cr薰衣草(022)",
+            "43",
+            "42",
+            "44",
+            "36",
+            "37.5",
+            "38",
+            "39",
+            "37",
+            "41",
+            "40",
+            "45"
+          ]
+        },
+        "branch_tracker_snapshot": {
+          "page_type": "item",
+          "current_item_asin": "552970024909",
+          "tracking_degraded": false,
+          "degraded_reason": null,
+          "selected_by_group": {},
+          "option_insertion_order": [],
+          "group_revisit_counts": {},
+          "unselected_groups": [
+            "颜色分类",
+            "鞋码"
+          ],
+          "single_valid_groups": {},
+          "initial_price_range": {
+            "low": 328.0,
+            "high": 328.0,
+            "is_range": false,
+            "raw_text": "328.0"
+          },
+          "displayed_price": {
+            "low": 328.0,
+            "high": 328.0,
+            "is_range": false,
+            "raw_text": "328.0"
+          },
+          "price_driver_group": null,
+          "price_jump_detected": false,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "no_progress_search_query": null,
+          "no_progress_search_streak": 0,
+          "search_bounced_via_back_to_search": false,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 0,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      "exec_only_exact_parity": false
+    },
+    {
+      "candidate_id": "a1_err_prefix_040",
+      "task_id": "921086072684",
+      "prefix_model": "E0",
+      "sample_k": 1,
+      "branch_turn_1based": 3,
+      "raw_replay_verified_exact": true,
+      "raw_replay_summary": {
+        "task_id": "921086072684",
+        "scenario": "single_persona",
+        "branch_turn_1based": 3,
+        "replay_mode": "raw_responses",
+        "verified_exact": true,
+        "harness_version": "v2.2-v2_default",
+        "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+        "env_protocol_version": "v2",
+        "env_seed": 1,
+        "n_prefix_turns_replayed": 2,
+        "prefix_local_interventions": 0,
+        "prefix_norm_interventions": 0,
+        "diff_count": 0,
+        "diffs": [],
+        "error": null,
+        "branch_observation_sent_sha256": "501c21be52869a836d4db9f08c2b61e0784b0630694a25972aa1f346a305fc2b",
+        "branch_available_actions": {
+          "has_search_bar": false,
+          "clickables": [
+            "back to search",
+            "< prev",
+            "description",
+            "features",
+            "reviews",
+            "buy now",
+            "浅梨木纹",
+            "闪银灰",
+            "棕色",
+            "橘栓木",
+            "支持设计定制",
+            "深红橡木",
+            "拼木",
+            "深花梨",
+            "黑胡桃",
+            "闪金色",
+            "棕橡木",
+            "亚紫色",
+            "红铜拉丝",
+            "橡木",
+            "亚灰色",
+            "柚木纹",
+            "红松木",
+            "草绿色",
+            "亚光白",
+            "亚光黑",
+            "大红色",
+            "苏瑞丽",
+            "黄花梨",
+            "竹木纹",
+            "白水曲柳"
+          ]
+        },
+        "branch_tracker_snapshot": {
+          "page_type": "item",
+          "current_item_asin": "623235373981",
+          "tracking_degraded": false,
+          "degraded_reason": null,
+          "selected_by_group": {},
+          "option_insertion_order": [],
+          "group_revisit_counts": {},
+          "unselected_groups": [
+            "颜色分类"
+          ],
+          "single_valid_groups": {},
+          "initial_price_range": {
+            "low": 20.0,
+            "high": 20.0,
+            "is_range": false,
+            "raw_text": "20.0"
+          },
+          "displayed_price": {
+            "low": 20.0,
+            "high": 20.0,
+            "is_range": false,
+            "raw_text": "20.0"
+          },
+          "price_driver_group": null,
+          "price_jump_detected": false,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "no_progress_search_query": null,
+          "no_progress_search_streak": 0,
+          "search_bounced_via_back_to_search": false,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 0,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      "exec_only_exact_parity": false
+    },
+    {
+      "candidate_id": "a1_err_prefix_041",
+      "task_id": "852400162977",
+      "prefix_model": "E0",
+      "sample_k": 1,
+      "branch_turn_1based": 4,
+      "raw_replay_verified_exact": true,
+      "raw_replay_summary": {
+        "task_id": "852400162977",
+        "scenario": "single_persona",
+        "branch_turn_1based": 4,
+        "replay_mode": "raw_responses",
+        "verified_exact": true,
+        "harness_version": "v2.2-v2_default",
+        "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+        "env_protocol_version": "v2",
+        "env_seed": 1,
+        "n_prefix_turns_replayed": 3,
+        "prefix_local_interventions": 0,
+        "prefix_norm_interventions": 0,
+        "diff_count": 0,
+        "diffs": [],
+        "error": null,
+        "branch_observation_sent_sha256": "04cca25116295c1e8ba14f80d7e119dff8fbd332f349e9bde73a2e3055969b3f",
+        "branch_available_actions": {
+          "has_search_bar": false,
+          "clickables": [
+            "back to search",
+            "< prev",
+            "description",
+            "features",
+            "reviews",
+            "buy now",
+            "牛肉&山药",
+            "1.5kg",
+            "100g"
+          ]
+        },
+        "branch_tracker_snapshot": {
+          "page_type": "item",
+          "current_item_asin": "852400162977",
+          "tracking_degraded": false,
+          "degraded_reason": null,
+          "selected_by_group": {
+            "净含量": "1.5kg"
+          },
+          "option_insertion_order": [
+            "净含量"
+          ],
+          "group_revisit_counts": {},
+          "unselected_groups": [
+            "食品口味"
+          ],
+          "single_valid_groups": {
+            "食品口味": "牛肉&山药"
+          },
+          "initial_price_range": {
+            "low": 15.0,
+            "high": 99.0,
+            "is_range": true,
+            "raw_text": "15.0 to 99.0"
+          },
+          "displayed_price": {
+            "low": 99.0,
+            "high": 99.0,
+            "is_range": false,
+            "raw_text": "99"
+          },
+          "price_driver_group": "净含量",
+          "price_jump_detected": true,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "no_progress_search_query": null,
+          "no_progress_search_streak": 0,
+          "search_bounced_via_back_to_search": false,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 0,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      "exec_only_exact_parity": false
+    },
+    {
+      "candidate_id": "a1_err_prefix_042",
+      "task_id": "682413253916",
+      "prefix_model": "E0",
+      "sample_k": 1,
+      "branch_turn_1based": 3,
+      "raw_replay_verified_exact": true,
+      "raw_replay_summary": {
+        "task_id": "682413253916",
+        "scenario": "single_persona",
+        "branch_turn_1based": 3,
+        "replay_mode": "raw_responses",
+        "verified_exact": true,
+        "harness_version": "v2.2-v2_default",
+        "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+        "env_protocol_version": "v2",
+        "env_seed": 1,
+        "n_prefix_turns_replayed": 2,
+        "prefix_local_interventions": 0,
+        "prefix_norm_interventions": 0,
+        "diff_count": 0,
+        "diffs": [],
+        "error": null,
+        "branch_observation_sent_sha256": "cd8fb1d7f8adbc092d356b40411d88a9260ab3645cde935f4ce7af3f955caa05",
+        "branch_available_actions": {
+          "has_search_bar": false,
+          "clickables": [
+            "back to search",
+            "< prev",
+            "description",
+            "features",
+            "reviews",
+            "buy now",
+            "8mm单颗【0.93克左右】",
+            "6mm单颗【0.52克左右】",
+            "5mm单颗【0.35克左右】",
+            "4mm一对【0.42克左右】",
+            "7mm单颗【0.7克左右】"
+          ]
+        },
+        "branch_tracker_snapshot": {
+          "page_type": "item",
+          "current_item_asin": "677796205635",
+          "tracking_degraded": false,
+          "degraded_reason": null,
+          "selected_by_group": {},
+          "option_insertion_order": [],
+          "group_revisit_counts": {},
+          "unselected_groups": [
+            "款式"
+          ],
+          "single_valid_groups": {},
+          "initial_price_range": {
+            "low": 294.0,
+            "high": 775.0,
+            "is_range": true,
+            "raw_text": "294.0 to 775.0"
+          },
+          "displayed_price": {
+            "low": 294.0,
+            "high": 775.0,
+            "is_range": true,
+            "raw_text": "294.0 to 775.0"
+          },
+          "price_driver_group": null,
+          "price_jump_detected": false,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "no_progress_search_query": null,
+          "no_progress_search_streak": 0,
+          "search_bounced_via_back_to_search": false,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 0,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      "exec_only_exact_parity": false
+    },
+    {
+      "candidate_id": "a1_err_prefix_043",
+      "task_id": "748868546863",
+      "prefix_model": "E0",
+      "sample_k": 1,
+      "branch_turn_1based": 3,
+      "raw_replay_verified_exact": true,
+      "raw_replay_summary": {
+        "task_id": "748868546863",
+        "scenario": "single_persona",
+        "branch_turn_1based": 3,
+        "replay_mode": "raw_responses",
+        "verified_exact": true,
+        "harness_version": "v2.2-v2_default",
+        "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+        "env_protocol_version": "v2",
+        "env_seed": 1,
+        "n_prefix_turns_replayed": 2,
+        "prefix_local_interventions": 0,
+        "prefix_norm_interventions": 0,
+        "diff_count": 0,
+        "diffs": [],
+        "error": null,
+        "branch_observation_sent_sha256": "8fbb3933ba089a6a3dc604d92679917fe083da0a15847ff150ca087e20ef4927",
+        "branch_available_actions": {
+          "has_search_bar": false,
+          "clickables": [
+            "back to search",
+            "< prev",
+            "description",
+            "features",
+            "reviews",
+            "buy now",
+            "黑色-测试",
+            "紫红色-企业版"
+          ]
+        },
+        "branch_tracker_snapshot": {
+          "page_type": "item",
+          "current_item_asin": "826506104931",
+          "tracking_degraded": false,
+          "degraded_reason": null,
+          "selected_by_group": {},
+          "option_insertion_order": [],
+          "group_revisit_counts": {},
+          "unselected_groups": [
+            "颜色分类"
+          ],
+          "single_valid_groups": {
+            "颜色分类": "紫红色-企业版"
+          },
+          "initial_price_range": {
+            "low": 98.0,
+            "high": 189.0,
+            "is_range": true,
+            "raw_text": "98.0 to 189.0"
+          },
+          "displayed_price": {
+            "low": 98.0,
+            "high": 189.0,
+            "is_range": true,
+            "raw_text": "98.0 to 189.0"
+          },
+          "price_driver_group": null,
+          "price_jump_detected": false,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "no_progress_search_query": null,
+          "no_progress_search_streak": 0,
+          "search_bounced_via_back_to_search": false,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 0,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      "exec_only_exact_parity": false
+    },
+    {
+      "candidate_id": "a1_err_prefix_044",
+      "task_id": "45735876340",
+      "prefix_model": "E0",
+      "sample_k": 1,
+      "branch_turn_1based": 3,
+      "raw_replay_verified_exact": true,
+      "raw_replay_summary": {
+        "task_id": "45735876340",
+        "scenario": "single_persona",
+        "branch_turn_1based": 3,
+        "replay_mode": "raw_responses",
+        "verified_exact": true,
+        "harness_version": "v2.2-v2_default",
+        "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+        "env_protocol_version": "v2",
+        "env_seed": 1,
+        "n_prefix_turns_replayed": 2,
+        "prefix_local_interventions": 0,
+        "prefix_norm_interventions": 0,
+        "diff_count": 0,
+        "diffs": [],
+        "error": null,
+        "branch_observation_sent_sha256": "52be8a76ce1349159150f3ac81e52735ebcc02dadde0399b768df13e810c1388",
+        "branch_available_actions": {
+          "has_search_bar": false,
+          "clickables": [
+            "back to search",
+            "< prev",
+            "description",
+            "features",
+            "reviews",
+            "buy now",
+            "春风化雨纱",
+            "城市之星-白色",
+            "繁花似锦纱",
+            "冰兰纱-白色",
+            "春见纱-白色",
+            "浮萍纱",
+            "金风玉露纱",
+            "花容玉貌纱",
+            "格调花纱-深灰色",
+            "冰兰纱-蓝色",
+            "莲花纱-绿色",
+            "格桑花纱-粉色",
+            "雏菊纱",
+            "浮生如梦纱",
+            "格桑花纱-蓝色",
+            "花嫁纱",
+            "透光不透人乱麻纱-白色",
+            "初雪纱",
+            "格调花纱-白色",
+            "宽2.0m*高2.0m【挂钩款一片】",
+            "宽1.5m*高2.0m【挂钩款一片】",
+            "宽3.5m*高2.7m【挂钩款一片】",
+            "宽1.5m*高2.5m【挂钩款一片】",
+            "宽1.5m*高2.7m【打孔款一片】",
+            "宽3.0m*高2.7m【打孔款一片】",
+            "宽1.3米高1.8挂钩款【买一送一】",
+            "宽1米高1.3挂钩款【买一送一】",
+            "宽2.5m*高2.7m【打孔款一片】",
+            "宽2.0m*高2.7m【挂钩款一片】",
+            "宽2.5m*高2.7m【挂钩款一片】",
+            "宽3.5m*高2.7m【打孔款一片】",
+            "宽2.0m*高2.5m【挂钩款一片】",
+            "宽3.0m*高2.7m【挂钩款一片】",
+            "宽1.5m*高2.7m【挂钩款一片】",
+            "宽2.0m*高2.7m【打孔款一片】"
+          ]
+        },
+        "branch_tracker_snapshot": {
+          "page_type": "item",
+          "current_item_asin": "652207045616",
+          "tracking_degraded": false,
+          "degraded_reason": null,
+          "selected_by_group": {},
+          "option_insertion_order": [],
+          "group_revisit_counts": {},
+          "unselected_groups": [
+            "颜色分类",
+            "尺寸"
+          ],
+          "single_valid_groups": {},
+          "initial_price_range": {
+            "low": 19.0,
+            "high": 140.0,
+            "is_range": true,
+            "raw_text": "19.0 to 140.0"
+          },
+          "displayed_price": {
+            "low": 19.0,
+            "high": 140.0,
+            "is_range": true,
+            "raw_text": "19.0 to 140.0"
+          },
+          "price_driver_group": null,
+          "price_jump_detected": false,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "no_progress_search_query": null,
+          "no_progress_search_streak": 0,
+          "search_bounced_via_back_to_search": false,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 0,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      "exec_only_exact_parity": false
+    },
+    {
+      "candidate_id": "a1_err_prefix_045",
+      "task_id": "821273429806",
+      "prefix_model": "E0",
+      "sample_k": 1,
+      "branch_turn_1based": 21,
+      "raw_replay_verified_exact": true,
+      "raw_replay_summary": {
+        "task_id": "821273429806",
+        "scenario": "single_persona",
+        "branch_turn_1based": 21,
+        "replay_mode": "raw_responses",
+        "verified_exact": true,
+        "harness_version": "v2.2-v2_default",
+        "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+        "env_protocol_version": "v2",
+        "env_seed": 1,
+        "n_prefix_turns_replayed": 20,
+        "prefix_local_interventions": 0,
+        "prefix_norm_interventions": 0,
+        "diff_count": 0,
+        "diffs": [],
+        "error": null,
+        "branch_observation_sent_sha256": "e34c7c8a08b310e6f093fd6a4bd95afbaef534bd8baf185d8bb4d1309027c1d1",
+        "branch_available_actions": {
+          "has_search_bar": false,
+          "clickables": [
+            "back to search",
+            "< prev",
+            "description",
+            "features",
+            "reviews",
+            "buy now",
+            "白色"
+          ]
+        },
+        "branch_tracker_snapshot": {
+          "page_type": "item",
+          "current_item_asin": "672913716457",
+          "tracking_degraded": false,
+          "degraded_reason": null,
+          "selected_by_group": {
+            "颜色分类": "白色"
+          },
+          "option_insertion_order": [
+            "颜色分类"
+          ],
+          "group_revisit_counts": {},
+          "unselected_groups": [],
+          "single_valid_groups": {
+            "颜色分类": "白色"
+          },
+          "initial_price_range": {
+            "low": 2599.0,
+            "high": 2599.0,
+            "is_range": false,
+            "raw_text": "2599.0"
+          },
+          "displayed_price": {
+            "low": 2599.0,
+            "high": 2599.0,
+            "is_range": false,
+            "raw_text": "2599"
+          },
+          "price_driver_group": "颜色分类",
+          "price_jump_detected": false,
+          "buy_warned_for_current_item": false,
+          "subpage_return_count": 0,
+          "no_progress_search_query": null,
+          "no_progress_search_streak": 0,
+          "search_bounced_via_back_to_search": false,
+          "budget": {
+            "consecutive_blocking_interventions": 0,
+            "total_blocking_interventions": 0,
+            "total_normalizations": 0,
+            "total_buy_reminds": 0
+          }
+        }
+      },
+      "exec_only_exact_parity": false
+    }
+  ],
+  "canonical_executed_actions_only_exact_count": 43,
+  "diverged_under_canonical_executed_actions_only": [
+    {
+      "candidate_id": "a1_err_prefix_021",
+      "task_id": "749253634247",
+      "raw_turns": 2,
+      "exec_turns": 1,
+      "raw_local_iv": 1,
+      "raw_budget": {
+        "consecutive_blocking_interventions": 1,
+        "total_blocking_interventions": 1,
+        "total_normalizations": 0,
+        "total_buy_reminds": 0
+      },
+      "exec_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 0,
+        "total_buy_reminds": 0
+      },
+      "branch_obs_match": false,
+      "same_tracker_snap": false,
+      "diffs": [
+        [
+          2,
+          "branch_policy_observation_sent"
+        ]
+      ]
+    },
+    {
+      "candidate_id": "a1_err_prefix_024",
+      "task_id": "920488894783",
+      "raw_turns": 9,
+      "exec_turns": 8,
+      "raw_local_iv": 1,
+      "raw_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 1,
+        "total_normalizations": 0,
+        "total_buy_reminds": 0
+      },
+      "exec_budget": {
+        "consecutive_blocking_interventions": 0,
+        "total_blocking_interventions": 0,
+        "total_normalizations": 0,
+        "total_buy_reminds": 0
+      },
+      "branch_obs_match": true,
+      "same_tracker_snap": false,
+      "diffs": [
+        [
+          5,
+          "sent_to_env"
+        ],
+        [
+          5,
+          "executed_action"
+        ],
+        [
+          5,
+          "harness_intervention"
+        ],
+        [
+          6,
+          "policy_observation_sent"
+        ],
+        [
+          6,
+          "available_actions"
+        ],
+        [
+          6,
+          "executed_action"
+        ],
+        [
+          7,
+          "policy_observation_sent"
+        ],
+        [
+          7,
+          "available_actions"
+        ],
+        [
+          7,
+          "executed_action"
+        ],
+        [
+          8,
+          "policy_observation_sent"
+        ],
+        [
+          8,
+          "available_actions"
+        ],
+        [
+          8,
+          "executed_action"
+        ]
+      ]
+    }
+  ]
+}

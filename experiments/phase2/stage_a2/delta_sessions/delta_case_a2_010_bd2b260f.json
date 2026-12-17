@@ -1,0 +1,504 @@
+{
+  "schema_version": "sft-v2-delta-session-v1",
+  "session_id": "delta_case_a2_010_bd2b260f",
+  "anon_case_id": "case_a2_010",
+  "source_candidate_id": "a1_err_prefix_025",
+  "task_id": "884699670716",
+  "scenario": "single_persona",
+  "config_type": "teacher_delta",
+  "isolation_level": "restricted_context_procedural",
+  "teacher_actor": "teacher_sub_delta",
+  "harness_version": "v2.2-v2_default",
+  "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+  "env_seed": 1,
+  "branch_turn_1based": 3,
+  "max_teacher_steps": 8,
+  "created_at": "2026-12-17 16:17:19 CST",
+  "updated_at": "2026-12-17 16:18:14 CST",
+  "status": "completed_env",
+  "stop_status": "terminal_done",
+  "stop_note": null,
+  "env_done": true,
+  "prefix_replay_s": 0.041,
+  "env_step_total_s": 0.376,
+  "prefix_raw_responses": [
+    "Thought: 用户明确表示要查找一款德国进口的乒乓球拍，价格在1000元左右。根据用户兴趣偏好和品牌偏好，我应优先搜索含有“德国进口”、“长胶专用”、“异质”等关键词的商品，同时结合预算进行筛选。\n\nAction: search[德国进口 长胶专用 乒乓球拍 1000元]",
+    "Thought: 当前页面有多个商品，但用户明确要求德国进口的乒乓球拍，且价格在1000元左右。商品“936655781608”是蝴蝶王vis底板，价格为1099元，符合德国进口和预算要求，优先点击该商品。\n\nAction: click[936655781608]"
+  ],
+  "prefix_messages": [
+    {
+      "role": "system",
+      "content": "你正在进行一次网上购物模拟，目标是从商品库中选购最符合需求的商品。\n我会提供他们的目标商品以及个人文档。请注意，商品库中存在大量同类商品，你必须通过合理操作，综合分析用户需求和当前页面信息，最终购买到最符合用户要求的商品。\n购物流程采用多轮对话形式，每一轮我会提供当前页面的观察结果，以及你可执行的操作列表。你需要根据当前状态和可选操作，选择并执行最合适的一步。\n\n操作分为两类：\n1. 搜索操作\n    格式：search[关键词]\n    你可以根据当前需求，自主决定搜索关键词。\n    只有在搜索功能可用时，才能使用该操作。\n2. 点击操作\n    格式：click[值]\n    你只能点击当前可用操作列表中的按钮或选项，值必须严格对应操作列表中的内容。\n\n规则说明：\n1. 在点击【购买】前，必须至少选择一个商品规格（如颜色、尺码等）。\n2. 你的目标是综合所有已知信息，通过搜索、筛选和选择，最终购买到“最符合需求的”商品，而非随意购买任意商品。\n3. 如果你给出的操作在当前环境中不可执行，则页面不会有任何变化。\n4. 提示：当你点击某一个商品规格时，页面其他信息不会发生变化，但该规格会被选中。请据此判断后续操作。\n\n输出格式\n在每一步，你必须按照下面格式输出：\nThought: 简要说明你在当前状态下的思考过程和操作依据。\nAction: 用规定格式输出你选择的操作。\n\n用户的个人文档是：{\"交易特征\": {\"优惠券使用率\": 0.2, \"复购率\": 0.85, \"平均客单价\": 1200, \"支付方式偏好\": \"微信支付\", \"是否促销敏感\": false, \"近30天消费金额\": 5800, \"近90天订单数\": 15}, \"人口属性\": {\"会员等级\": \"钻石会员\", \"年龄段\": \"35+\", \"性别\": \"男\", \"消费等级\": \"高\"}, \"兴趣偏好\": {\"品牌偏好\": [{\"偏好程度\": \"高\", \"品牌名称\": \"Butterfly\"}, {\"偏好程度\": \"高\", \"品牌名称\": \"Donic\"}, {\"偏好程度\": \"中\", \"品牌名称\": \"Stiga\"}], \"商品属性偏好\": {\"价格区间\": {\"最大值\": 3000, \"最小值\": 800}, \"功能\": [\"进攻型\", \"防守型\", \"控制型\"], \"尺码偏好\": {\"上衣\": \", \", \"内衣\": \", \", \"裙装\": \", \", \"裤子\": \", \", \"鞋码\": \", \"}, \"材质\": [\"碳纤维\", \"芳碳\", \"纯木\"], \"颜色\": [\"黑色\", \"红色\", \"蓝色\"], \"风格\": [\"专业\"]}, \"类目偏好\": {\"家居生活\": \"低\", \"电子数码\": \"中\", \"运动户外\": \"高\"}}, \"地区信息\": {\"区县\": \"南山区\", \"城市\": \"深圳市\", \"时区\": \"UTC+8, \", \"省份\": \"广东省\"}, \"最后更新时间\": \"2024-04-20T09:15:00Z\", \"注册时间\": \"2022-03-15T14:22:00Z\", \"注册渠道\": \"App\", \"用户标签\": [\"高价值用户\", \"乒乓球爱好者\", \"进口装备偏好\", \"长胶打法\"], \"行为特征\": {\"常用设备\": \"iOS手机\", \"日均浏览时长\": 1800, \"最近14天关注店铺\": [], \"最近14天加购商品\": [], \"最近14天搜索关键词\": [\"横拍FL乒乓球拍\", \"长胶专用乒乓球拍\", \"升级版异质乒乓球拍\"], \"最近14天收藏商品\": [], \"活跃时间段\": [20, 21, 22], \"近7天访问次数\": 12}}"
+    },
+    {
+      "role": "user",
+      "content": "查找一款德国进口的乒乓球拍，价格在1000元左右。\n\n搜索功能是否可用: True\n\n可点击的按钮: []"
+    },
+    {
+      "role": "assistant",
+      "content": "Thought: 用户明确表示要查找一款德国进口的乒乓球拍，价格在1000元左右。根据用户兴趣偏好和品牌偏好，我应优先搜索含有“德国进口”、“长胶专用”、“异质”等关键词的商品，同时结合预算进行筛选。\n\nAction: search[德国进口 长胶专用 乒乓球拍 1000元]"
+    },
+    {
+      "role": "user",
+      "content": "Instruction: [SEP] 查找一款德国进口的乒乓球拍，价格在1000元左右。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 884699670716 [SEP] 德国超皇007升级版异质乒乓球拍底板幽灵乾坤007长胶专用球拍全面 [SEP] 920.0 [SEP] 897480389218 [SEP] Sword世奥得新款进攻防守型乒乓球拍底板长胶王长胶专用底板横拍 [SEP] 900.0 [SEP] 691282616301 [SEP] 红双喜乒乓球拍劲极7进攻型乒乓球底板劲极15专业级碳素乒乓球板 [SEP] 199.0 to 699.0 [SEP] 786259570158 [SEP] 正品银河U2-S乒乓球拍7层纯木底板专业级手工粘胶皮乒乓拍套餐 [SEP] 130.0 to 320.0 [SEP] 747408845269 [SEP] 【乒乓网星耀】专业乒乓球底板纯木横拍直拍弧圈进攻兵乓球训练拍 [SEP] 176.0 to 236.0 [SEP] 18828845893 [SEP] 友谊729 X-2弧圈快攻型训练用七7层纯木乒乓球底板斯蒂卡CLCR球拍 [SEP] 178.0 to 465.0 [SEP] 610812137566 [SEP] TIBHAR德国挺拔萨姆索诺夫佛迪诺FORTINO乒乓球拍底板碳纤维底板 [SEP] 1599.0 to 3088.0 [SEP] 920708555962 [SEP] LOKI雷神麒麟K1 K3乒乓底板碳素7层青少年初学者新手乒乓组合球拍 [SEP] 18.0 to 98.0 [SEP] 4879893179 [SEP] 莹恋 Palio拍里奥 TCT新TNT-1专业乒乓球底板球拍9层钛碳素进攻型 [SEP] 87.0 to 293.0 [SEP] 555177541980 [SEP] 银河乒乓球拍底板紫龙505波兰国手 王增羿玫瑰木乒乓球底板纯木 [SEP] 266.0 to 480.0 [SEP] 722532452116 [SEP] 王楚钦同款红双喜狂飚王乒乓球拍底板 专业内置乒乓球拍芳碳底板 [SEP] 1055.0 to 2098.0 [SEP] 835447381106 [SEP] 博乒 雷神W81特注外置乒乓球底板横直拍专业级内置底板碳素进攻型 [SEP] 500.0 to 800.0 [SEP] 936655781608 [SEP] 蝴蝶王vis底板正品维斯卡利vis乒乓球拍国行可查码保真可粘胶皮 [SEP] 1099.0 [SEP] 937247787026 [SEP] 红双喜劲极7七层纯木乒乓球底板劲极七横板专业级DIY定制球拍套餐 [SEP] 103.0 to 355.0 [SEP] 942436693719 [SEP] 【初心】红双喜968新版狂飚龙5X五2狂飙龙3三马龙用乒乓球底板球 [SEP] 915.0 to 1788.0 [SEP] 759804131181 [SEP] 蝴蝶王SK CARBON进攻型乒乓底板日本原装碳素乒乓球拍Tamca5000 [SEP] 450.0 to 500.0 [SEP] 641826569629 [SEP] 【乒乓网】斯蒂卡红黑碳王7.6CRWRB斯帝卡专业碳纤维乒乓球拍底板 [SEP] 820.0 to 1350.0 [SEP] 21803447781 [SEP] 红双喜乒乓球底板球拍新狂飙龙5X轻量版五代5A狂飚龙3三马龙专用 [SEP] 1131.0 to 1375.0 [SEP] 932547028756 [SEP] 蝴蝶Butterfly新款蝴蝶掌纹 HADRAW 5国行纯木进攻型乒乓球底板 [SEP] 425.0 to 440.0 [SEP] 584437102816 [SEP] STIGA斯蒂卡蓝标许昕金标/碳素王朝乒乓球底板国家队乒乓球拍底板 [SEP] 1058.0 to 3680.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"884699670716\", \"897480389218\", \"691282616301\", \"786259570158\", \"747408845269\", \"18828845893\", \"610812137566\", \"920708555962\", \"4879893179\", \"555177541980\", \"722532452116\", \"835447381106\", \"936655781608\", \"937247787026\", \"942436693719\", \"759804131181\", \"641826569629\", \"21803447781\", \"932547028756\", \"584437102816\"]"
+    },
+    {
+      "role": "assistant",
+      "content": "Thought: 当前页面有多个商品，但用户明确要求德国进口的乒乓球拍，且价格在1000元左右。商品“936655781608”是蝴蝶王vis底板，价格为1099元，符合德国进口和预算要求，优先点击该商品。\n\nAction: click[936655781608]"
+    },
+    {
+      "role": "user",
+      "content": "Instruction: [SEP] 查找一款德国进口的乒乓球拍，价格在1000元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] vis横拍 [SEP] vis直拍 [SEP] 蝴蝶王vis底板正品维斯卡利vis乒乓球拍国行可查码保真可粘胶皮 [SEP] 价格: 1099.0 [SEP] 店铺: 乒乓小屋 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"颜色分类(未选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"vis横拍\", \"vis直拍\"]"
+    }
+  ],
+  "current_observation_sent": "Thank you for shopping with us! [SEP] 查找一款德国进口的乒乓球拍，价格在1000元左右。 [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] 884699670716 [SEP] options [SEP] {\"\\u989c\\u8272\\u5206\\u7c7b\": \"\\u4e7e\\u5764007 \\u6a2a\\u62cdfl\"} [SEP] attrs [SEP] None [SEP] category [SEP] None [SEP] query [SEP] None [SEP] product category [SEP] None [SEP] Target [SEP] asin [SEP] options [SEP] attrs [SEP] price upper [SEP] instuction text [SEP] category [SEP] product category [SEP] query [SEP] Goal [SEP] None [SEP] Reward [SEP] Your score (min 0.0, max 1.0) [SEP] 1.0 [SEP] Reward Details [SEP] None\n\n搜索功能是否可用: False\n\n可点击的按钮: []",
+  "current_available_actions": {
+    "has_search_bar": false,
+    "clickables": []
+  },
+  "teacher_turns": [
+    {
+      "turn_1based": 3,
+      "actor": "teacher_sub_delta",
+      "policy_observation_raw": "Instruction: [SEP] 查找一款德国进口的乒乓球拍，价格在1000元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] vis横拍 [SEP] vis直拍 [SEP] 蝴蝶王vis底板正品维斯卡利vis乒乓球拍国行可查码保真可粘胶皮 [SEP] 价格: 1099.0 [SEP] 店铺: 乒乓小屋 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"vis横拍\", \"vis直拍\"]",
+      "policy_observation_sent": "Instruction: [SEP] 查找一款德国进口的乒乓球拍，价格在1000元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] vis横拍 [SEP] vis直拍 [SEP] 蝴蝶王vis底板正品维斯卡利vis乒乓球拍国行可查码保真可粘胶皮 [SEP] 价格: 1099.0 [SEP] 店铺: 乒乓小屋 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"颜色分类(未选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"vis横拍\", \"vis直拍\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "vis横拍",
+          "vis直拍"
+        ]
+      },
+      "raw_model_response": "Thought: 当前商品是蝴蝶王vis底板，蝴蝶（Butterfly）为日本品牌且商品标题未体现德国进口，也不符合用户画像中的“长胶打法”及近14天搜索词“长胶专用乒乓球拍”“升级版异质乒乓球拍”等特征。前一轮搜索词带有“1000元”导致召回偏杂，需要先返回搜索页，结合“德国进口”“异质”“长胶”等核心区分词重新检索。\nAction: click[back to search]",
+      "raw_extracted_action": "click[back to search]",
+      "normalized_action": "click[back to search]",
+      "executed_action": "click[back to search]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "WebShop [SEP] 查找一款德国进口的乒乓球拍，价格在1000元左右。 [SEP] 查找一款德国进口的乒乓球拍，价格在1000元左右。 [SEP] Search\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+      "post_step_observation_sent": "WebShop [SEP] 查找一款德国进口的乒乓球拍，价格在1000元左右。 [SEP] 查找一款德国进口的乒乓球拍，价格在1000元左右。 [SEP] Search\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+      "post_step_available_actions": {
+        "has_search_bar": true,
+        "clickables": [
+          "search"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "search",
+        "current_item_asin": null,
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {},
+        "option_insertion_order": [],
+        "group_revisit_counts": {},
+        "unselected_groups": [],
+        "single_valid_groups": {},
+        "initial_price_range": null,
+        "displayed_price": null,
+        "price_driver_group": null,
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "7987c0695ce1aef05d963713ef1af452c469f6df89a0917d1376b08df33aaeb6",
+      "latency_s": 0.0041
+    },
+    {
+      "turn_1based": 4,
+      "actor": "teacher_sub_delta",
+      "policy_observation_raw": "WebShop [SEP] 查找一款德国进口的乒乓球拍，价格在1000元左右。 [SEP] 查找一款德国进口的乒乓球拍，价格在1000元左右。 [SEP] Search\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+      "policy_observation_sent": "WebShop [SEP] 查找一款德国进口的乒乓球拍，价格在1000元左右。 [SEP] 查找一款德国进口的乒乓球拍，价格在1000元左右。 [SEP] Search\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+      "available_actions": {
+        "has_search_bar": true,
+        "clickables": [
+          "search"
+        ]
+      },
+      "raw_model_response": "Thought: 用户明确需求是德国进口、价格在1000元左右的乒乓球拍，画像标签包含“进口装备偏好”“长胶打法”，且近14天搜索过“横拍FL乒乓球拍”“长胶专用乒乓球拍”“升级版异质乒乓球拍”。去掉此前容易干扰召回的价格数字，使用“德国进口 异质 长胶 升级版 乒乓球拍”进行精准检索。\nAction: search[德国进口 异质 长胶 升级版 乒乓球拍]",
+      "raw_extracted_action": "search[德国进口 异质 长胶 升级版 乒乓球拍]",
+      "normalized_action": "search[德国进口 异质 长胶 升级版 乒乓球拍]",
+      "executed_action": "search[德国进口 异质 长胶 升级版 乒乓球拍]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 查找一款德国进口的乒乓球拍，价格在1000元左右。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 884699670716 [SEP] 德国超皇007升级版异质乒乓球拍底板幽灵乾坤007长胶专用球拍全面 [SEP] 920.0 [SEP] 897480389218 [SEP] Sword世奥得新款进攻防守型乒乓球拍底板长胶王长胶专用底板横拍 [SEP] 900.0 [SEP] 691282616301 [SEP] 红双喜乒乓球拍劲极7进攻型乒乓球底板劲极15专业级碳素乒乓球板 [SEP] 199.0 to 699.0 [SEP] 743926698113 [SEP] 1857 三维新75.1升级版外置红芳碳VIS结构底板弧圈快攻乒乓球拍 [SEP] 265.0 to 455.0 [SEP] 634685579644 [SEP] 初心乒乓原装正品超级水谷隼SUPERZLC高弹性碳素乒乓球拍横直底板 [SEP] 1480.0 to 4549.0 [SEP] 786259570158 [SEP] 正品银河U2-S乒乓球拍7层纯木底板专业级手工粘胶皮乒乓拍套餐 [SEP] 130.0 to 320.0 [SEP] 835838304986 [SEP] 搏力乒乓球底板六边形球拍五层纯木型异形弧圈快攻训练横板长柄 [SEP] 30.0 to 116.0 [SEP] 759804131181 [SEP] 蝴蝶王SK CARBON进攻型乒乓底板日本原装碳素乒乓球拍Tamca5000 [SEP] 450.0 to 500.0 [SEP] 610812137566 [SEP] TIBHAR德国挺拔萨姆索诺夫佛迪诺FORTINO乒乓球拍底板碳纤维底板 [SEP] 1599.0 to 3088.0 [SEP] 18828845893 [SEP] 友谊729 X-2弧圈快攻型训练用七7层纯木乒乓球底板斯蒂卡CLCR球拍 [SEP] 178.0 to 465.0 [SEP] 920708555962 [SEP] LOKI雷神麒麟K1 K3乒乓底板碳素7层青少年初学者新手乒乓组合球拍 [SEP] 18.0 to 98.0 [SEP] 555177541980 [SEP] 银河乒乓球拍底板紫龙505波兰国手 王增羿玫瑰木乒乓球底板纯木 [SEP] 266.0 to 480.0 [SEP] 835447381106 [SEP] 博乒 雷神W81特注外置乒乓球底板横直拍专业级内置底板碳素进攻型 [SEP] 500.0 to 800.0 [SEP] 942436693719 [SEP] 【初心】红双喜968新版狂飚龙5X五2狂飙龙3三马龙用乒乓球底板球 [SEP] 915.0 to 1788.0 [SEP] 903397017239 [SEP] Butterfly蝴蝶正品 樊振东ALC ZLC超级SALC SZLC乒乓球拍国行日版 [SEP] 929.0 to 2029.0 [SEP] 703737026876 [SEP] 张本智和ZLC乒乓球拍进攻型底板日版蝴蝶横拍37034 37031 37032 [SEP] 1087.0 to 1287.0 [SEP] 747408845269 [SEP] 【乒乓网星耀】专业乒乓球底板纯木横拍直拍弧圈进攻兵乓球训练拍 [SEP] 176.0 to 236.0 [SEP] 936655781608 [SEP] 蝴蝶王vis底板正品维斯卡利vis乒乓球拍国行可查码保真可粘胶皮 [SEP] 1099.0 [SEP] 937247787026 [SEP] 红双喜劲极7七层纯木乒乓球底板劲极七横板专业级DIY定制球拍套餐 [SEP] 103.0 to 355.0 [SEP] 657048352782 [SEP] 国家队数字版特制w968乒乓球拍马龙同款黄黑芳碳纤维直板 [SEP] 1499.0 to 4500.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"884699670716\", \"897480389218\", \"691282616301\", \"743926698113\", \"634685579644\", \"786259570158\", \"835838304986\", \"759804131181\", \"610812137566\", \"18828845893\", \"920708555962\", \"555177541980\", \"835447381106\", \"942436693719\", \"903397017239\", \"703737026876\", \"747408845269\", \"936655781608\", \"937247787026\", \"657048352782\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 查找一款德国进口的乒乓球拍，价格在1000元左右。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 884699670716 [SEP] 德国超皇007升级版异质乒乓球拍底板幽灵乾坤007长胶专用球拍全面 [SEP] 920.0 [SEP] 897480389218 [SEP] Sword世奥得新款进攻防守型乒乓球拍底板长胶王长胶专用底板横拍 [SEP] 900.0 [SEP] 691282616301 [SEP] 红双喜乒乓球拍劲极7进攻型乒乓球底板劲极15专业级碳素乒乓球板 [SEP] 199.0 to 699.0 [SEP] 743926698113 [SEP] 1857 三维新75.1升级版外置红芳碳VIS结构底板弧圈快攻乒乓球拍 [SEP] 265.0 to 455.0 [SEP] 634685579644 [SEP] 初心乒乓原装正品超级水谷隼SUPERZLC高弹性碳素乒乓球拍横直底板 [SEP] 1480.0 to 4549.0 [SEP] 786259570158 [SEP] 正品银河U2-S乒乓球拍7层纯木底板专业级手工粘胶皮乒乓拍套餐 [SEP] 130.0 to 320.0 [SEP] 835838304986 [SEP] 搏力乒乓球底板六边形球拍五层纯木型异形弧圈快攻训练横板长柄 [SEP] 30.0 to 116.0 [SEP] 759804131181 [SEP] 蝴蝶王SK CARBON进攻型乒乓底板日本原装碳素乒乓球拍Tamca5000 [SEP] 450.0 to 500.0 [SEP] 610812137566 [SEP] TIBHAR德国挺拔萨姆索诺夫佛迪诺FORTINO乒乓球拍底板碳纤维底板 [SEP] 1599.0 to 3088.0 [SEP] 18828845893 [SEP] 友谊729 X-2弧圈快攻型训练用七7层纯木乒乓球底板斯蒂卡CLCR球拍 [SEP] 178.0 to 465.0 [SEP] 920708555962 [SEP] LOKI雷神麒麟K1 K3乒乓底板碳素7层青少年初学者新手乒乓组合球拍 [SEP] 18.0 to 98.0 [SEP] 555177541980 [SEP] 银河乒乓球拍底板紫龙505波兰国手 王增羿玫瑰木乒乓球底板纯木 [SEP] 266.0 to 480.0 [SEP] 835447381106 [SEP] 博乒 雷神W81特注外置乒乓球底板横直拍专业级内置底板碳素进攻型 [SEP] 500.0 to 800.0 [SEP] 942436693719 [SEP] 【初心】红双喜968新版狂飚龙5X五2狂飙龙3三马龙用乒乓球底板球 [SEP] 915.0 to 1788.0 [SEP] 903397017239 [SEP] Butterfly蝴蝶正品 樊振东ALC ZLC超级SALC SZLC乒乓球拍国行日版 [SEP] 929.0 to 2029.0 [SEP] 703737026876 [SEP] 张本智和ZLC乒乓球拍进攻型底板日版蝴蝶横拍37034 37031 37032 [SEP] 1087.0 to 1287.0 [SEP] 747408845269 [SEP] 【乒乓网星耀】专业乒乓球底板纯木横拍直拍弧圈进攻兵乓球训练拍 [SEP] 176.0 to 236.0 [SEP] 936655781608 [SEP] 蝴蝶王vis底板正品维斯卡利vis乒乓球拍国行可查码保真可粘胶皮 [SEP] 1099.0 [SEP] 937247787026 [SEP] 红双喜劲极7七层纯木乒乓球底板劲极七横板专业级DIY定制球拍套餐 [SEP] 103.0 to 355.0 [SEP] 657048352782 [SEP] 国家队数字版特制w968乒乓球拍马龙同款黄黑芳碳纤维直板 [SEP] 1499.0 to 4500.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"884699670716\", \"897480389218\", \"691282616301\", \"743926698113\", \"634685579644\", \"786259570158\", \"835838304986\", \"759804131181\", \"610812137566\", \"18828845893\", \"920708555962\", \"555177541980\", \"835447381106\", \"942436693719\", \"903397017239\", \"703737026876\", \"747408845269\", \"936655781608\", \"937247787026\", \"657048352782\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "next >",
+          "884699670716",
+          "897480389218",
+          "691282616301",
+          "743926698113",
+          "634685579644",
+          "786259570158",
+          "835838304986",
+          "759804131181",
+          "610812137566",
+          "18828845893",
+          "920708555962",
+          "555177541980",
+          "835447381106",
+          "942436693719",
+          "903397017239",
+          "703737026876",
+          "747408845269",
+          "936655781608",
+          "937247787026",
+          "657048352782"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "results",
+        "current_item_asin": null,
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {},
+        "option_insertion_order": [],
+        "group_revisit_counts": {},
+        "unselected_groups": [],
+        "single_valid_groups": {},
+        "initial_price_range": null,
+        "displayed_price": null,
+        "price_driver_group": null,
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": "德国进口 异质 长胶 升级版 乒乓球拍",
+        "no_progress_search_streak": 1,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "65b69484ed8cba4ab760363a05d98b826e93ca0da379381a95230cc771846aa6",
+      "latency_s": 0.0252
+    },
+    {
+      "turn_1based": 5,
+      "actor": "teacher_sub_delta",
+      "policy_observation_raw": "Instruction: [SEP] 查找一款德国进口的乒乓球拍，价格在1000元左右。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 884699670716 [SEP] 德国超皇007升级版异质乒乓球拍底板幽灵乾坤007长胶专用球拍全面 [SEP] 920.0 [SEP] 897480389218 [SEP] Sword世奥得新款进攻防守型乒乓球拍底板长胶王长胶专用底板横拍 [SEP] 900.0 [SEP] 691282616301 [SEP] 红双喜乒乓球拍劲极7进攻型乒乓球底板劲极15专业级碳素乒乓球板 [SEP] 199.0 to 699.0 [SEP] 743926698113 [SEP] 1857 三维新75.1升级版外置红芳碳VIS结构底板弧圈快攻乒乓球拍 [SEP] 265.0 to 455.0 [SEP] 634685579644 [SEP] 初心乒乓原装正品超级水谷隼SUPERZLC高弹性碳素乒乓球拍横直底板 [SEP] 1480.0 to 4549.0 [SEP] 786259570158 [SEP] 正品银河U2-S乒乓球拍7层纯木底板专业级手工粘胶皮乒乓拍套餐 [SEP] 130.0 to 320.0 [SEP] 835838304986 [SEP] 搏力乒乓球底板六边形球拍五层纯木型异形弧圈快攻训练横板长柄 [SEP] 30.0 to 116.0 [SEP] 759804131181 [SEP] 蝴蝶王SK CARBON进攻型乒乓底板日本原装碳素乒乓球拍Tamca5000 [SEP] 450.0 to 500.0 [SEP] 610812137566 [SEP] TIBHAR德国挺拔萨姆索诺夫佛迪诺FORTINO乒乓球拍底板碳纤维底板 [SEP] 1599.0 to 3088.0 [SEP] 18828845893 [SEP] 友谊729 X-2弧圈快攻型训练用七7层纯木乒乓球底板斯蒂卡CLCR球拍 [SEP] 178.0 to 465.0 [SEP] 920708555962 [SEP] LOKI雷神麒麟K1 K3乒乓底板碳素7层青少年初学者新手乒乓组合球拍 [SEP] 18.0 to 98.0 [SEP] 555177541980 [SEP] 银河乒乓球拍底板紫龙505波兰国手 王增羿玫瑰木乒乓球底板纯木 [SEP] 266.0 to 480.0 [SEP] 835447381106 [SEP] 博乒 雷神W81特注外置乒乓球底板横直拍专业级内置底板碳素进攻型 [SEP] 500.0 to 800.0 [SEP] 942436693719 [SEP] 【初心】红双喜968新版狂飚龙5X五2狂飙龙3三马龙用乒乓球底板球 [SEP] 915.0 to 1788.0 [SEP] 903397017239 [SEP] Butterfly蝴蝶正品 樊振东ALC ZLC超级SALC SZLC乒乓球拍国行日版 [SEP] 929.0 to 2029.0 [SEP] 703737026876 [SEP] 张本智和ZLC乒乓球拍进攻型底板日版蝴蝶横拍37034 37031 37032 [SEP] 1087.0 to 1287.0 [SEP] 747408845269 [SEP] 【乒乓网星耀】专业乒乓球底板纯木横拍直拍弧圈进攻兵乓球训练拍 [SEP] 176.0 to 236.0 [SEP] 936655781608 [SEP] 蝴蝶王vis底板正品维斯卡利vis乒乓球拍国行可查码保真可粘胶皮 [SEP] 1099.0 [SEP] 937247787026 [SEP] 红双喜劲极7七层纯木乒乓球底板劲极七横板专业级DIY定制球拍套餐 [SEP] 103.0 to 355.0 [SEP] 657048352782 [SEP] 国家队数字版特制w968乒乓球拍马龙同款黄黑芳碳纤维直板 [SEP] 1499.0 to 4500.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"884699670716\", \"897480389218\", \"691282616301\", \"743926698113\", \"634685579644\", \"786259570158\", \"835838304986\", \"759804131181\", \"610812137566\", \"18828845893\", \"920708555962\", \"555177541980\", \"835447381106\", \"942436693719\", \"903397017239\", \"703737026876\", \"747408845269\", \"936655781608\", \"937247787026\", \"657048352782\"]",
+      "policy_observation_sent": "Instruction: [SEP] 查找一款德国进口的乒乓球拍，价格在1000元左右。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 884699670716 [SEP] 德国超皇007升级版异质乒乓球拍底板幽灵乾坤007长胶专用球拍全面 [SEP] 920.0 [SEP] 897480389218 [SEP] Sword世奥得新款进攻防守型乒乓球拍底板长胶王长胶专用底板横拍 [SEP] 900.0 [SEP] 691282616301 [SEP] 红双喜乒乓球拍劲极7进攻型乒乓球底板劲极15专业级碳素乒乓球板 [SEP] 199.0 to 699.0 [SEP] 743926698113 [SEP] 1857 三维新75.1升级版外置红芳碳VIS结构底板弧圈快攻乒乓球拍 [SEP] 265.0 to 455.0 [SEP] 634685579644 [SEP] 初心乒乓原装正品超级水谷隼SUPERZLC高弹性碳素乒乓球拍横直底板 [SEP] 1480.0 to 4549.0 [SEP] 786259570158 [SEP] 正品银河U2-S乒乓球拍7层纯木底板专业级手工粘胶皮乒乓拍套餐 [SEP] 130.0 to 320.0 [SEP] 835838304986 [SEP] 搏力乒乓球底板六边形球拍五层纯木型异形弧圈快攻训练横板长柄 [SEP] 30.0 to 116.0 [SEP] 759804131181 [SEP] 蝴蝶王SK CARBON进攻型乒乓底板日本原装碳素乒乓球拍Tamca5000 [SEP] 450.0 to 500.0 [SEP] 610812137566 [SEP] TIBHAR德国挺拔萨姆索诺夫佛迪诺FORTINO乒乓球拍底板碳纤维底板 [SEP] 1599.0 to 3088.0 [SEP] 18828845893 [SEP] 友谊729 X-2弧圈快攻型训练用七7层纯木乒乓球底板斯蒂卡CLCR球拍 [SEP] 178.0 to 465.0 [SEP] 920708555962 [SEP] LOKI雷神麒麟K1 K3乒乓底板碳素7层青少年初学者新手乒乓组合球拍 [SEP] 18.0 to 98.0 [SEP] 555177541980 [SEP] 银河乒乓球拍底板紫龙505波兰国手 王增羿玫瑰木乒乓球底板纯木 [SEP] 266.0 to 480.0 [SEP] 835447381106 [SEP] 博乒 雷神W81特注外置乒乓球底板横直拍专业级内置底板碳素进攻型 [SEP] 500.0 to 800.0 [SEP] 942436693719 [SEP] 【初心】红双喜968新版狂飚龙5X五2狂飙龙3三马龙用乒乓球底板球 [SEP] 915.0 to 1788.0 [SEP] 903397017239 [SEP] Butterfly蝴蝶正品 樊振东ALC ZLC超级SALC SZLC乒乓球拍国行日版 [SEP] 929.0 to 2029.0 [SEP] 703737026876 [SEP] 张本智和ZLC乒乓球拍进攻型底板日版蝴蝶横拍37034 37031 37032 [SEP] 1087.0 to 1287.0 [SEP] 747408845269 [SEP] 【乒乓网星耀】专业乒乓球底板纯木横拍直拍弧圈进攻兵乓球训练拍 [SEP] 176.0 to 236.0 [SEP] 936655781608 [SEP] 蝴蝶王vis底板正品维斯卡利vis乒乓球拍国行可查码保真可粘胶皮 [SEP] 1099.0 [SEP] 937247787026 [SEP] 红双喜劲极7七层纯木乒乓球底板劲极七横板专业级DIY定制球拍套餐 [SEP] 103.0 to 355.0 [SEP] 657048352782 [SEP] 国家队数字版特制w968乒乓球拍马龙同款黄黑芳碳纤维直板 [SEP] 1499.0 to 4500.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"884699670716\", \"897480389218\", \"691282616301\", \"743926698113\", \"634685579644\", \"786259570158\", \"835838304986\", \"759804131181\", \"610812137566\", \"18828845893\", \"920708555962\", \"555177541980\", \"835447381106\", \"942436693719\", \"903397017239\", \"703737026876\", \"747408845269\", \"936655781608\", \"937247787026\", \"657048352782\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "next >",
+          "884699670716",
+          "897480389218",
+          "691282616301",
+          "743926698113",
+          "634685579644",
+          "786259570158",
+          "835838304986",
+          "759804131181",
+          "610812137566",
+          "18828845893",
+          "920708555962",
+          "555177541980",
+          "835447381106",
+          "942436693719",
+          "903397017239",
+          "703737026876",
+          "747408845269",
+          "936655781608",
+          "937247787026",
+          "657048352782"
+        ]
+      },
+      "raw_model_response": "Thought: 搜索结果中第一项 884699670716 为“德国超皇007升级版异质乒乓球拍底板幽灵乾坤007长胶专用球拍全面”，价格920.0元，完美契合“德国进口”“1000元左右”的显式需求以及用户近14天搜索的“升级版异质乒乓球拍”“长胶专用乒乓球拍”和“长胶打法”标签。而第二项世奥得为国产品牌、挺拔价格1599元起偏高。先点击 884699670716 查看详情与具体规格。\nAction: click[884699670716]",
+      "raw_extracted_action": "click[884699670716]",
+      "normalized_action": "click[884699670716]",
+      "executed_action": "click[884699670716]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 查找一款德国进口的乒乓球拍，价格在1000元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 乾坤007 直拍cs [SEP] 乾坤007 横拍fl [SEP] 乾坤007 中直细柄 [SEP] 德国超皇007升级版异质乒乓球拍底板幽灵乾坤007长胶专用球拍全面 [SEP] 价格: 920.0 [SEP] 店铺: 荣耀乒乓专业器材 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"乾坤007 直拍cs\", \"乾坤007 横拍fl\", \"乾坤007 中直细柄\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 查找一款德国进口的乒乓球拍，价格在1000元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 乾坤007 直拍cs [SEP] 乾坤007 横拍fl [SEP] 乾坤007 中直细柄 [SEP] 德国超皇007升级版异质乒乓球拍底板幽灵乾坤007长胶专用球拍全面 [SEP] 价格: 920.0 [SEP] 店铺: 荣耀乒乓专业器材 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"颜色分类(未选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"乾坤007 直拍cs\", \"乾坤007 横拍fl\", \"乾坤007 中直细柄\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "乾坤007 直拍cs",
+          "乾坤007 横拍fl",
+          "乾坤007 中直细柄"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item",
+        "current_item_asin": "884699670716",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {},
+        "option_insertion_order": [],
+        "group_revisit_counts": {},
+        "unselected_groups": [
+          "颜色分类"
+        ],
+        "single_valid_groups": {},
+        "initial_price_range": {
+          "low": 920.0,
+          "high": 920.0,
+          "is_range": false,
+          "raw_text": "920.0"
+        },
+        "displayed_price": {
+          "low": 920.0,
+          "high": 920.0,
+          "is_range": false,
+          "raw_text": "920.0"
+        },
+        "price_driver_group": null,
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "1d11480f5818a8e0174f4934b93eb912f7820acc57511ae94ba18af555654173",
+      "latency_s": 0.0139
+    },
+    {
+      "turn_1based": 6,
+      "actor": "teacher_sub_delta",
+      "policy_observation_raw": "Instruction: [SEP] 查找一款德国进口的乒乓球拍，价格在1000元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 乾坤007 直拍cs [SEP] 乾坤007 横拍fl [SEP] 乾坤007 中直细柄 [SEP] 德国超皇007升级版异质乒乓球拍底板幽灵乾坤007长胶专用球拍全面 [SEP] 价格: 920.0 [SEP] 店铺: 荣耀乒乓专业器材 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"乾坤007 直拍cs\", \"乾坤007 横拍fl\", \"乾坤007 中直细柄\"]",
+      "policy_observation_sent": "Instruction: [SEP] 查找一款德国进口的乒乓球拍，价格在1000元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 乾坤007 直拍cs [SEP] 乾坤007 横拍fl [SEP] 乾坤007 中直细柄 [SEP] 德国超皇007升级版异质乒乓球拍底板幽灵乾坤007长胶专用球拍全面 [SEP] 价格: 920.0 [SEP] 店铺: 荣耀乒乓专业器材 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"颜色分类(未选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"乾坤007 直拍cs\", \"乾坤007 横拍fl\", \"乾坤007 中直细柄\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "乾坤007 直拍cs",
+          "乾坤007 横拍fl",
+          "乾坤007 中直细柄"
+        ]
+      },
+      "raw_model_response": "Thought: 该商品为“德国超皇007升级版异质乒乓球拍底板幽灵乾坤007长胶专用球拍全面”，价格920.0元，与用户“德国进口、1000元左右”的核心需求以及“升级版异质”“长胶专用”的画像偏好高度一致。颜色分类提供“乾坤007 直拍cs”“乾坤007 横拍fl”“乾坤007 中直细柄”，结合用户近14天搜索记录“横拍FL乒乓球拍”，应显式选择“乾坤007 横拍fl”。\nAction: click[乾坤007 横拍fl]",
+      "raw_extracted_action": "click[乾坤007 横拍fl]",
+      "normalized_action": "click[乾坤007 横拍fl]",
+      "executed_action": "click[乾坤007 横拍fl]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 查找一款德国进口的乒乓球拍，价格在1000元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 乾坤007 直拍cs [SEP] 乾坤007 横拍fl [SEP] 乾坤007 中直细柄 [SEP] 德国超皇007升级版异质乒乓球拍底板幽灵乾坤007长胶专用球拍全面 [SEP] 价格: 920 [SEP] 店铺: 荣耀乒乓专业器材 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"乾坤007 直拍cs\", \"乾坤007 横拍fl\", \"乾坤007 中直细柄\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 查找一款德国进口的乒乓球拍，价格在1000元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 乾坤007 直拍cs [SEP] 乾坤007 横拍fl [SEP] 乾坤007 中直细柄 [SEP] 德国超皇007升级版异质乒乓球拍底板幽灵乾坤007长胶专用球拍全面 [SEP] 价格: 920 [SEP] 店铺: 荣耀乒乓专业器材 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"颜色分类\": \"乾坤007 横拍fl\"} | 未选规格组: []\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"乾坤007 直拍cs\", \"乾坤007 横拍fl\", \"乾坤007 中直细柄\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "乾坤007 直拍cs",
+          "乾坤007 横拍fl",
+          "乾坤007 中直细柄"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item",
+        "current_item_asin": "884699670716",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {
+          "颜色分类": "乾坤007 横拍fl"
+        },
+        "option_insertion_order": [
+          "颜色分类"
+        ],
+        "group_revisit_counts": {},
+        "unselected_groups": [],
+        "single_valid_groups": {},
+        "initial_price_range": {
+          "low": 920.0,
+          "high": 920.0,
+          "is_range": false,
+          "raw_text": "920.0"
+        },
+        "displayed_price": {
+          "low": 920.0,
+          "high": 920.0,
+          "is_range": false,
+          "raw_text": "920"
+        },
+        "price_driver_group": "颜色分类",
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "cebc5772a2b01ee467495ef969d57447e6978b8340ea2496fbb7080e9985969a",
+      "latency_s": 0.0076
+    },
+    {
+      "turn_1based": 7,
+      "actor": "teacher_sub_delta",
+      "policy_observation_raw": "Instruction: [SEP] 查找一款德国进口的乒乓球拍，价格在1000元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 乾坤007 直拍cs [SEP] 乾坤007 横拍fl [SEP] 乾坤007 中直细柄 [SEP] 德国超皇007升级版异质乒乓球拍底板幽灵乾坤007长胶专用球拍全面 [SEP] 价格: 920 [SEP] 店铺: 荣耀乒乓专业器材 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"乾坤007 直拍cs\", \"乾坤007 横拍fl\", \"乾坤007 中直细柄\"]",
+      "policy_observation_sent": "Instruction: [SEP] 查找一款德国进口的乒乓球拍，价格在1000元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 乾坤007 直拍cs [SEP] 乾坤007 横拍fl [SEP] 乾坤007 中直细柄 [SEP] 德国超皇007升级版异质乒乓球拍底板幽灵乾坤007长胶专用球拍全面 [SEP] 价格: 920 [SEP] 店铺: 荣耀乒乓专业器材 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"颜色分类\": \"乾坤007 横拍fl\"} | 未选规格组: []\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"乾坤007 直拍cs\", \"乾坤007 横拍fl\", \"乾坤007 中直细柄\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "乾坤007 直拍cs",
+          "乾坤007 横拍fl",
+          "乾坤007 中直细柄"
+        ]
+      },
+      "raw_model_response": "Thought: 已选中规格“颜色分类: 乾坤007 横拍fl”，且未选规格组为空。当前商品“德国超皇007升级版异质乒乓球拍底板幽灵乾坤007长胶专用球拍全面”售价920元，全面满足德国进口、1000元左右预算以及长胶专用、升级版异质、横拍FL等核心需求与画像偏好，信息已充分确认，直接点击购买完成下单。\nAction: click[buy now]",
+      "raw_extracted_action": "click[buy now]",
+      "normalized_action": "click[buy now]",
+      "executed_action": "click[buy now]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Thank you for shopping with us! [SEP] 查找一款德国进口的乒乓球拍，价格在1000元左右。 [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] 884699670716 [SEP] options [SEP] {\"\\u989c\\u8272\\u5206\\u7c7b\": \"\\u4e7e\\u5764007 \\u6a2a\\u62cdfl\"} [SEP] attrs [SEP] None [SEP] category [SEP] None [SEP] query [SEP] None [SEP] product category [SEP] None [SEP] Target [SEP] asin [SEP] options [SEP] attrs [SEP] price upper [SEP] instuction text [SEP] category [SEP] product category [SEP] query [SEP] Goal [SEP] None [SEP] Reward [SEP] Your score (min 0.0, max 1.0) [SEP] 1.0 [SEP] Reward Details [SEP] None\n\n搜索功能是否可用: False\n\n可点击的按钮: []",
+      "post_step_observation_sent": "Thank you for shopping with us! [SEP] 查找一款德国进口的乒乓球拍，价格在1000元左右。 [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] 884699670716 [SEP] options [SEP] {\"\\u989c\\u8272\\u5206\\u7c7b\": \"\\u4e7e\\u5764007 \\u6a2a\\u62cdfl\"} [SEP] attrs [SEP] None [SEP] category [SEP] None [SEP] query [SEP] None [SEP] product category [SEP] None [SEP] Target [SEP] asin [SEP] options [SEP] attrs [SEP] price upper [SEP] instuction text [SEP] category [SEP] product category [SEP] query [SEP] Goal [SEP] None [SEP] Reward [SEP] Your score (min 0.0, max 1.0) [SEP] 1.0 [SEP] Reward Details [SEP] None\n\n搜索功能是否可用: False\n\n可点击的按钮: []",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": []
+      },
+      "step_done": true,
+      "terminated_by": "terminal_done",
+      "tracker_state_snapshot": {
+        "page_type": "done",
+        "current_item_asin": "884699670716",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {
+          "颜色分类": "乾坤007 横拍fl"
+        },
+        "option_insertion_order": [
+          "颜色分类"
+        ],
+        "group_revisit_counts": {},
+        "unselected_groups": [],
+        "single_valid_groups": {},
+        "initial_price_range": {
+          "low": 920.0,
+          "high": 920.0,
+          "is_range": false,
+          "raw_text": "920.0"
+        },
+        "displayed_price": {
+          "low": 920.0,
+          "high": 920.0,
+          "is_range": false,
+          "raw_text": "920"
+        },
+        "price_driver_group": "颜色分类",
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "bb07894e8c90e7c4a8b08ee7605dcfb82533fa3ad6786989a4b7cc985805fa42",
+      "latency_s": 0.0097
+    }
+  ],
+  "terminal_metrics": {
+    "r_loose": 1.0,
+    "r_strict": 1.0,
+    "r_succ": 1.0,
+    "r_finish": 1.0,
+    "r_category": 1.0,
+    "r_attribute": 1.0,
+    "r_option": 1.0,
+    "r_price": 1.0,
+    "r_alpha": 1.0
+  },
+  "terminal_purchase": {
+    "asin": "884699670716",
+    "attributes": [
+      "德国",
+      "异质底板",
+      "长胶专用球拍"
+    ],
+    "category": "运动/瑜伽/健身/球迷用品›乒乓球›乒乓底板",
+    "instruction_text": "我想买一款德国制造的乒乓球拍，底板设计独特，是长胶专用球拍，我擅长用横拍打法，有价格在1000元左右的推荐吗？",
+    "name": "德国超皇007升级版异质乒乓球拍底板幽灵乾坤007长胶专用球拍全面",
+    "options": {
+      "颜色分类": "乾坤007 横拍fl"
+    },
+    "price": 920.0,
+    "product_category": "",
+    "query": null
+  },
+  "duplicate_or_rejected_submissions": []
+}

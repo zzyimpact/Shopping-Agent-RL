@@ -1,0 +1,197 @@
+{
+  "schema_version": "stage-a2-production-efficiency-v1",
+  "generated_at": "2026-12-17",
+  "subscription_agent_billing_observability": {
+    "provider_internal_token_usage": "UNOBSERVABLE (subscription agent backend does not expose billed token counts or quota percentages)",
+    "usd_cost": "UNOBSERVABLE / $0 marginal API fee under existing subscription",
+    "human_manual_interventions_during_pilot": 0,
+    "orchestrator_session_wall_clock_note": "Measured end-to-end wall clock across parallel independent subagent waves: Smoke batch (3 alpha + 2 delta + 1 CLI bug fix & rerun): ~2.5 min; Main parallel wave (15 alpha + 10 delta across independent subagents): ~1.5 min; Total pilot Teacher generation wall time (all 31 subagent runs): ~4.0 min wall clock; Independent blind audit (2 subagents covering all 30 formal cases): ~1.5 min wall clock."
+  },
+  "config_alpha": {
+    "attempted_cases": 18,
+    "completed_env_valid_cases": 18,
+    "failed_or_retried_cases": 0,
+    "total_env_interactions": 18,
+    "local_env_and_replay_total_s": 1.114,
+    "local_env_mean_s_per_case": 0.062,
+    "approved_partial_supervision_cases": 17,
+    "diagnostic_only_cases": 1,
+    "approved_supervised_turns": 17,
+    "approved_supervised_tokens_qwen3": 2769,
+    "mean_thought_tokens_per_turn": 149.3,
+    "mean_action_tokens_per_turn": 12.1,
+    "mean_supervised_tokens_per_approved_case": 162.9,
+    "human_manual_ops_count": 0
+  },
+  "config_delta_including_gamma": {
+    "attempted_runs_total": 13,
+    "aborted_cli_smoke_bug_runs": 1,
+    "formal_completed_cases": 12,
+    "gamma_rewrite_subset_cases": 4,
+    "terminal_r_succ_1_cases": 12,
+    "total_env_interactions_formal": 56,
+    "mean_teacher_steps_per_case": 4.67,
+    "local_env_and_replay_total_s": 6.478,
+    "local_env_mean_s_per_case": 0.54,
+    "full_supervision_candidate_cases": 9,
+    "partial_supervision_candidate_cases": 2,
+    "needs_repair_cases": 1,
+    "approved_supervised_turns": 45,
+    "approved_supervised_tokens_qwen3": 5712,
+    "mean_thought_tokens_per_turn": 111.4,
+    "mean_action_tokens_per_turn": 12.5,
+    "mean_supervised_tokens_per_approved_case": 519.3,
+    "human_manual_ops_count": 0
+  },
+  "pilot_selection_view_preflight_summary": {
+    "assistant_prefix_mode": "empty_think_all_turns",
+    "max_length": 32768,
+    "unique_tasks": 23,
+    "unique_native_lineages": 24,
+    "actual_training_samples": 24,
+    "rejected_over_length_count": 0,
+    "rejected_over_length_samples": [],
+    "total_supervised_turns": 76,
+    "total_supervised_tokens": 9037,
+    "total_input_tokens": 128177,
+    "thought_tokens": 8048,
+    "action_tokens": 913,
+    "eos_tokens": 76,
+    "thought_token_pct": 89.06,
+    "action_token_pct": 10.1,
+    "eos_token_pct": 0.84,
+    "nominal_weight_disclaimer": "nominal_supervised_token_share_pct reflects direct per-token Loss coefficient share under TRL global-token-mean normalization, NOT measured parameter gradient norm contribution.",
+    "by_sample_type": {
+      "multi_step_recovery": {
+        "samples": 11,
+        "supervised_turns": 45,
+        "supervised_tokens": 5712,
+        "sample_share_pct": 45.83,
+        "nominal_supervised_token_share_pct": 63.21
+      },
+      "single_step_patch": {
+        "samples": 9,
+        "supervised_turns": 9,
+        "supervised_tokens": 1495,
+        "sample_share_pct": 37.5,
+        "nominal_supervised_token_share_pct": 16.54
+      },
+      "student_self_partial_recovery": {
+        "samples": 3,
+        "supervised_turns": 13,
+        "supervised_tokens": 1199,
+        "sample_share_pct": 12.5,
+        "nominal_supervised_token_share_pct": 13.27
+      },
+      "student_self_full": {
+        "samples": 1,
+        "supervised_turns": 9,
+        "supervised_tokens": 631,
+        "sample_share_pct": 4.17,
+        "nominal_supervised_token_share_pct": 6.98
+      }
+    },
+    "by_data_origin": {
+      "teacher_delta": {
+        "samples": 7,
+        "supervised_turns": 26,
+        "supervised_tokens": 3434,
+        "sample_share_pct": 29.17,
+        "nominal_supervised_token_share_pct": 38.0
+      },
+      "teacher_delta_gamma": {
+        "samples": 4,
+        "supervised_turns": 19,
+        "supervised_tokens": 2278,
+        "sample_share_pct": 16.67,
+        "nominal_supervised_token_share_pct": 25.21
+      },
+      "teacher_alpha": {
+        "samples": 9,
+        "supervised_turns": 9,
+        "supervised_tokens": 1495,
+        "sample_share_pct": 37.5,
+        "nominal_supervised_token_share_pct": 16.54
+      },
+      "student_e0_self": {
+        "samples": 3,
+        "supervised_turns": 13,
+        "supervised_tokens": 1199,
+        "sample_share_pct": 12.5,
+        "nominal_supervised_token_share_pct": 13.27
+      },
+      "student_e1_self": {
+        "samples": 1,
+        "supervised_turns": 9,
+        "supervised_tokens": 631,
+        "sample_share_pct": 4.17,
+        "nominal_supervised_token_share_pct": 6.98
+      }
+    },
+    "by_capability_tag": {
+      "A_list_selection": {
+        "samples": 4,
+        "supervised_turns": 9,
+        "supervised_tokens": 1244,
+        "sample_share_pct": 16.67,
+        "nominal_supervised_token_share_pct": 13.77
+      },
+      "teacher_delta_multi_turn": {
+        "samples": 11,
+        "supervised_turns": 45,
+        "supervised_tokens": 5712,
+        "sample_share_pct": 45.83,
+        "nominal_supervised_token_share_pct": 63.21
+      },
+      "B_item_verification_recovery": {
+        "samples": 9,
+        "supervised_turns": 26,
+        "supervised_tokens": 3494,
+        "sample_share_pct": 37.5,
+        "nominal_supervised_token_share_pct": 38.66
+      },
+      "C_pre_purchase_decision": {
+        "samples": 4,
+        "supervised_turns": 6,
+        "supervised_tokens": 921,
+        "sample_share_pct": 16.67,
+        "nominal_supervised_token_share_pct": 10.19
+      },
+      "G_query_rewrite": {
+        "samples": 3,
+        "supervised_turns": 13,
+        "supervised_tokens": 1548,
+        "sample_share_pct": 12.5,
+        "nominal_supervised_token_share_pct": 17.13
+      },
+      "teacher_gamma_query_rewrite": {
+        "samples": 4,
+        "supervised_turns": 19,
+        "supervised_tokens": 2278,
+        "sample_share_pct": 16.67,
+        "nominal_supervised_token_share_pct": 25.21
+      },
+      "teacher_alpha_single_step": {
+        "samples": 9,
+        "supervised_turns": 9,
+        "supervised_tokens": 1495,
+        "sample_share_pct": 37.5,
+        "nominal_supervised_token_share_pct": 16.54
+      },
+      "student_self_recovery": {
+        "samples": 3,
+        "supervised_turns": 13,
+        "supervised_tokens": 1199,
+        "sample_share_pct": 12.5,
+        "nominal_supervised_token_share_pct": 13.27
+      },
+      "student_self_query_rewrite": {
+        "samples": 1,
+        "supervised_turns": 9,
+        "supervised_tokens": 631,
+        "sample_share_pct": 4.17,
+        "nominal_supervised_token_share_pct": 6.98
+      }
+    }
+  }
+}

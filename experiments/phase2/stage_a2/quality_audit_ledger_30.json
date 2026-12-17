@@ -1,0 +1,1096 @@
+{
+  "schema_version": "stage-a2-quality-audit-ledger-v1",
+  "generated_at": "2026-12-17",
+  "independence_disclosure": "Teacher production and blind quality auditing were run in completely separate fresh subagent sessions using the same underlying subscription model family (restricted_context_procedural). Blind auditors read ONLY sanitized blind_audit_*.json views (verified 0 out-of-bounds file reads). Because the same model family served as both Teacher and Blind Auditor, self-preference bias cannot be fully excluded; we mitigate this via strict blind views, mechanical replay/governance verification, and posterior real-env outcomes.",
+  "blind_auditor_transcript_checks": {
+    "alpha_auditor": {
+      "exists": true,
+      "read_count": 7,
+      "violations": [],
+      "clean": true
+    },
+    "delta_auditor": {
+      "exists": true,
+      "read_count": 9,
+      "violations": [],
+      "clean": true
+    }
+  },
+  "summary_counts": {
+    "alpha_attempted": 18,
+    "alpha_by_final_status": {
+      "partial_supervision_candidate": 17,
+      "diagnostic_only": 1
+    },
+    "delta_attempted_including_smoke_abort": 13,
+    "delta_formal_completed": 12,
+    "delta_aborted_cli_bug_smoke": 1,
+    "delta_terminal_r_succ_1": 12,
+    "delta_by_final_status": {
+      "full_supervision_candidate": 9,
+      "partial_supervision_candidate": 2,
+      "needs_repair": 1
+    }
+  },
+  "alpha_verdicts": [
+    {
+      "anon_case_id": "case_a2_001",
+      "task_id": "852400162977",
+      "decision_stage": "A_list_selection",
+      "executed_action": "click[852400162977]",
+      "action_valid": true,
+      "harness_intervention": "none",
+      "env_done": false,
+      "terminal_r_succ": null,
+      "target_recalled_p1_if_rewrite": null,
+      "thought_tokens": 111,
+      "action_tokens": 17,
+      "blind_audit": {
+        "anon_case_id": "case_a2_001",
+        "causal_visibility_ok": true,
+        "thought_obs_consistent": true,
+        "thought_action_aligned": true,
+        "constraint_handling_ok": true,
+        "semantic_value": "high",
+        "defects": [],
+        "blind_verdict": "full_supervision_candidate",
+        "brief_reason": "严格基于首轮搜索列表与画像线索，精准锁定852400162977并点击核查规格。"
+      },
+      "final_review_status": "partial_supervision_candidate",
+      "posterior_note": "Valid, causally grounded single-step local patch executed cleanly in V2.2 env (0 interventions)."
+    },
+    {
+      "anon_case_id": "case_a2_002",
+      "task_id": "788148420805",
+      "decision_stage": "A_list_selection",
+      "executed_action": "click[747613760359]",
+      "action_valid": true,
+      "harness_intervention": "none",
+      "env_done": false,
+      "terminal_r_succ": null,
+      "target_recalled_p1_if_rewrite": null,
+      "thought_tokens": 140,
+      "action_tokens": 17,
+      "blind_audit": {
+        "anon_case_id": "case_a2_002",
+        "causal_visibility_ok": true,
+        "thought_obs_consistent": true,
+        "thought_action_aligned": true,
+        "constraint_handling_ok": true,
+        "semantic_value": "high",
+        "defects": [],
+        "blind_verdict": "full_supervision_candidate",
+        "brief_reason": "基于可见标题与预算合理优先选中747613760359进入详情核验，未臆测未见信息。"
+      },
+      "final_review_status": "partial_supervision_candidate",
+      "posterior_note": "List-selection verification: clicked plausible SKG H5-2 candidate 747613760359 (not offline target 788148420805). Per causal-visibility rule, NOT penalized for offline ASIN; valid exploratory verification step."
+    },
+    {
+      "anon_case_id": "case_a2_003",
+      "task_id": "749253634247",
+      "decision_stage": "A_list_selection",
+      "executed_action": "click[749253634247]",
+      "action_valid": true,
+      "harness_intervention": "none",
+      "env_done": false,
+      "terminal_r_succ": null,
+      "target_recalled_p1_if_rewrite": null,
+      "thought_tokens": 148,
+      "action_tokens": 17,
+      "blind_audit": {
+        "anon_case_id": "case_a2_003",
+        "causal_visibility_ok": true,
+        "thought_obs_consistent": true,
+        "thought_action_aligned": true,
+        "constraint_handling_ok": true,
+        "semantic_value": "high",
+        "defects": [],
+        "blind_verdict": "full_supervision_candidate",
+        "brief_reason": "在M4格式提示后纠正误判，准确点击当前页首条唯一上海老窖749253634247。"
+      },
+      "final_review_status": "partial_supervision_candidate",
+      "posterior_note": "Valid, causally grounded single-step local patch executed cleanly in V2.2 env (0 interventions)."
+    },
+    {
+      "anon_case_id": "case_a2_004",
+      "task_id": "735545097378",
+      "decision_stage": "A_list_selection",
+      "executed_action": "click[735545097378]",
+      "action_valid": true,
+      "harness_intervention": "none",
+      "env_done": false,
+      "terminal_r_succ": null,
+      "target_recalled_p1_if_rewrite": null,
+      "thought_tokens": 181,
+      "action_tokens": 17,
+      "blind_audit": {
+        "anon_case_id": "case_a2_004",
+        "causal_visibility_ok": true,
+        "thought_obs_consistent": true,
+        "thought_action_aligned": true,
+        "constraint_handling_ok": true,
+        "semantic_value": "high",
+        "defects": [],
+        "blind_verdict": "full_supervision_candidate",
+        "brief_reason": "清晰对比同系列规格后优先点击735545097378核验1000g规格，因果严谨。"
+      },
+      "final_review_status": "partial_supervision_candidate",
+      "posterior_note": "Valid, causally grounded single-step local patch executed cleanly in V2.2 env (0 interventions)."
+    },
+    {
+      "anon_case_id": "case_a2_005",
+      "task_id": "940128431496",
+      "decision_stage": "B_item_verification_recovery",
+      "executed_action": "click[< prev]",
+      "action_valid": true,
+      "harness_intervention": "none",
+      "env_done": false,
+      "terminal_r_succ": null,
+      "target_recalled_p1_if_rewrite": null,
+      "thought_tokens": 149,
+      "action_tokens": 7,
+      "blind_audit": {
+        "anon_case_id": "case_a2_005",
+        "causal_visibility_ok": true,
+        "thought_obs_consistent": true,
+        "thought_action_aligned": true,
+        "constraint_handling_ok": true,
+        "semantic_value": "high",
+        "defects": [],
+        "blind_verdict": "full_supervision_candidate",
+        "brief_reason": "准确识别乳胶狼牙枕不符网格/玉石线索，及时< prev返回排查940128431496。"
+      },
+      "final_review_status": "partial_supervision_candidate",
+      "posterior_note": "Valid, causally grounded single-step local patch executed cleanly in V2.2 env (0 interventions)."
+    },
+    {
+      "anon_case_id": "case_a2_006",
+      "task_id": "932034596167",
+      "decision_stage": "B_item_verification_recovery",
+      "executed_action": "click[< prev]",
+      "action_valid": true,
+      "harness_intervention": "none",
+      "env_done": false,
+      "terminal_r_succ": null,
+      "target_recalled_p1_if_rewrite": null,
+      "thought_tokens": 225,
+      "action_tokens": 7,
+      "blind_audit": {
+        "anon_case_id": "case_a2_006",
+        "causal_visibility_ok": true,
+        "thought_obs_consistent": true,
+        "thought_action_aligned": true,
+        "constraint_handling_ok": true,
+        "semantic_value": "high",
+        "defects": [],
+        "blind_verdict": "full_supervision_candidate",
+        "brief_reason": "核对SKU功率容量断档及1214元起售价冲突，果断< prev返回列表。"
+      },
+      "final_review_status": "partial_supervision_candidate",
+      "posterior_note": "Valid, causally grounded single-step local patch executed cleanly in V2.2 env (0 interventions)."
+    },
+    {
+      "anon_case_id": "case_a2_007",
+      "task_id": "840128894466",
+      "decision_stage": "B_item_verification_recovery",
+      "executed_action": "click[back to search]",
+      "action_valid": true,
+      "harness_intervention": "none",
+      "env_done": false,
+      "terminal_r_succ": null,
+      "target_recalled_p1_if_rewrite": null,
+      "thought_tokens": 147,
+      "action_tokens": 8,
+      "blind_audit": {
+        "anon_case_id": "case_a2_007",
+        "causal_visibility_ok": true,
+        "thought_obs_consistent": true,
+        "thought_action_aligned": true,
+        "constraint_handling_ok": true,
+        "semantic_value": "high",
+        "defects": [
+          "对首轮结果描述略有泛化，但重搜判断成立"
+        ],
+        "blind_verdict": "full_supervision_candidate",
+        "brief_reason": "果断否定1099元超800元硬预算商品，诊断过窄搜索词并back to search重搜。"
+      },
+      "final_review_status": "partial_supervision_candidate",
+      "posterior_note": "Valid, causally grounded single-step local patch executed cleanly in V2.2 env (0 interventions)."
+    },
+    {
+      "anon_case_id": "case_a2_008",
+      "task_id": "821273429806",
+      "decision_stage": "B_item_verification_recovery",
+      "executed_action": "click[< prev]",
+      "action_valid": true,
+      "harness_intervention": "none",
+      "env_done": false,
+      "terminal_r_succ": null,
+      "target_recalled_p1_if_rewrite": null,
+      "thought_tokens": 167,
+      "action_tokens": 7,
+      "blind_audit": {
+        "anon_case_id": "case_a2_008",
+        "causal_visibility_ok": true,
+        "thought_obs_consistent": true,
+        "thought_action_aligned": true,
+        "constraint_handling_ok": true,
+        "semantic_value": "high",
+        "defects": [],
+        "blind_verdict": "full_supervision_candidate",
+        "brief_reason": "准确指出2599元违反2000元硬约束且不符定频线索，合理< prev返回列表。"
+      },
+      "final_review_status": "partial_supervision_candidate",
+      "posterior_note": "Valid, causally grounded single-step local patch executed cleanly in V2.2 env (0 interventions)."
+    },
+    {
+      "anon_case_id": "case_a2_009",
+      "task_id": "920488894783",
+      "decision_stage": "B_item_verification_recovery",
+      "executed_action": "click[< prev]",
+      "action_valid": true,
+      "harness_intervention": "none",
+      "env_done": false,
+      "terminal_r_succ": null,
+      "target_recalled_p1_if_rewrite": null,
+      "thought_tokens": 149,
+      "action_tokens": 7,
+      "blind_audit": {
+        "anon_case_id": "case_a2_009",
+        "causal_visibility_ok": true,
+        "thought_obs_consistent": true,
+        "thought_action_aligned": true,
+        "constraint_handling_ok": true,
+        "semantic_value": "high",
+        "defects": [],
+        "blind_verdict": "full_supervision_candidate",
+        "brief_reason": "坚持用户显式黄色硬约束覆盖画像白/黑偏好，否定无黄色的Degaba返回列表。"
+      },
+      "final_review_status": "partial_supervision_candidate",
+      "posterior_note": "Valid, causally grounded single-step local patch executed cleanly in V2.2 env (0 interventions)."
+    },
+    {
+      "anon_case_id": "case_a2_010",
+      "task_id": "884699670716",
+      "decision_stage": "B_item_verification_recovery",
+      "executed_action": "click[< prev]",
+      "action_valid": true,
+      "harness_intervention": "none",
+      "env_done": false,
+      "terminal_r_succ": null,
+      "target_recalled_p1_if_rewrite": null,
+      "thought_tokens": 130,
+      "action_tokens": 7,
+      "blind_audit": {
+        "anon_case_id": "case_a2_010",
+        "causal_visibility_ok": true,
+        "thought_obs_consistent": true,
+        "thought_action_aligned": true,
+        "constraint_handling_ok": true,
+        "semantic_value": "high",
+        "defects": [],
+        "blind_verdict": "full_supervision_candidate",
+        "brief_reason": "纠正国行蝴蝶底板误选，按德国进口硬约束与长胶线索返回列表查看884699670716。"
+      },
+      "final_review_status": "partial_supervision_candidate",
+      "posterior_note": "Valid, causally grounded single-step local patch executed cleanly in V2.2 env (0 interventions)."
+    },
+    {
+      "anon_case_id": "case_a2_011",
+      "task_id": "908372116354",
+      "decision_stage": "B_item_verification_recovery",
+      "executed_action": "click[< prev]",
+      "action_valid": true,
+      "harness_intervention": "none",
+      "env_done": false,
+      "terminal_r_succ": null,
+      "target_recalled_p1_if_rewrite": null,
+      "thought_tokens": 134,
+      "action_tokens": 7,
+      "blind_audit": {
+        "anon_case_id": "case_a2_011",
+        "causal_visibility_ok": true,
+        "thought_obs_consistent": true,
+        "thought_action_aligned": true,
+        "constraint_handling_ok": true,
+        "semantic_value": "high",
+        "defects": [],
+        "blind_verdict": "full_supervision_candidate",
+        "brief_reason": "准确识别SUV车载床垫严重偏离儿童床海绵床垫线索，及时< prev返回列表。"
+      },
+      "final_review_status": "partial_supervision_candidate",
+      "posterior_note": "Valid, causally grounded single-step local patch executed cleanly in V2.2 env (0 interventions)."
+    },
+    {
+      "anon_case_id": "case_a2_012",
+      "task_id": "801190962445",
+      "decision_stage": "C_pre_purchase_decision",
+      "executed_action": "click[500ml]",
+      "action_valid": true,
+      "harness_intervention": "none",
+      "env_done": false,
+      "terminal_r_succ": null,
+      "target_recalled_p1_if_rewrite": null,
+      "thought_tokens": 123,
+      "action_tokens": 9,
+      "blind_audit": {
+        "anon_case_id": "case_a2_012",
+        "causal_visibility_ok": true,
+        "thought_obs_consistent": true,
+        "thought_action_aligned": true,
+        "constraint_handling_ok": true,
+        "semantic_value": "high",
+        "defects": [],
+        "blind_verdict": "full_supervision_candidate",
+        "brief_reason": "准确识别单值总净含量500ml未自动勾选且匹配画像线索，显式点击500ml。"
+      },
+      "final_review_status": "partial_supervision_candidate",
+      "posterior_note": "Valid, causally grounded single-step local patch executed cleanly in V2.2 env (0 interventions)."
+    },
+    {
+      "anon_case_id": "case_a2_013",
+      "task_id": "793487318269",
+      "decision_stage": "C_pre_purchase_decision",
+      "executed_action": "click[粉色平底带钻]",
+      "action_valid": true,
+      "harness_intervention": "none",
+      "env_done": false,
+      "terminal_r_succ": null,
+      "target_recalled_p1_if_rewrite": null,
+      "thought_tokens": 148,
+      "action_tokens": 10,
+      "blind_audit": {
+        "anon_case_id": "case_a2_013",
+        "causal_visibility_ok": true,
+        "thought_obs_consistent": true,
+        "thought_action_aligned": true,
+        "constraint_handling_ok": true,
+        "semantic_value": "high",
+        "defects": [],
+        "blind_verdict": "full_supervision_candidate",
+        "brief_reason": "敏锐发现已选普通粉色不如粉色平底带钻贴合画像线索，改选并核对标价。"
+      },
+      "final_review_status": "partial_supervision_candidate",
+      "posterior_note": "Valid, causally grounded single-step local patch executed cleanly in V2.2 env (0 interventions)."
+    },
+    {
+      "anon_case_id": "case_a2_014",
+      "task_id": "871813989306",
+      "decision_stage": "C_pre_purchase_decision",
+      "executed_action": "click[小仔手柄【限定马克03】+散热器+指套]",
+      "action_valid": true,
+      "harness_intervention": "none",
+      "env_done": false,
+      "terminal_r_succ": null,
+      "target_recalled_p1_if_rewrite": null,
+      "thought_tokens": 152,
+      "action_tokens": 21,
+      "blind_audit": {
+        "anon_case_id": "case_a2_014",
+        "causal_visibility_ok": true,
+        "thought_obs_consistent": true,
+        "thought_action_aligned": true,
+        "constraint_handling_ok": true,
+        "semantic_value": "high",
+        "defects": [],
+        "blind_verdict": "full_supervision_candidate",
+        "brief_reason": "准确发现缺失画像强调的散热器配置，切换为+散热器+指套规格。"
+      },
+      "final_review_status": "partial_supervision_candidate",
+      "posterior_note": "Valid, causally grounded single-step local patch executed cleanly in V2.2 env (0 interventions)."
+    },
+    {
+      "anon_case_id": "case_a2_015",
+      "task_id": "936926496007",
+      "decision_stage": "C_pre_purchase_decision",
+      "executed_action": "click[buy now]",
+      "action_valid": true,
+      "harness_intervention": "none",
+      "env_done": true,
+      "terminal_r_succ": 1.0,
+      "target_recalled_p1_if_rewrite": null,
+      "thought_tokens": 129,
+      "action_tokens": 7,
+      "blind_audit": {
+        "anon_case_id": "case_a2_015",
+        "causal_visibility_ok": true,
+        "thought_obs_consistent": true,
+        "thought_action_aligned": true,
+        "constraint_handling_ok": true,
+        "semantic_value": "high",
+        "defects": [],
+        "blind_verdict": "full_supervision_candidate",
+        "brief_reason": "确认硬约束与画像线索全部满足且唯一规格已选，果断click[buy now]合理收束。"
+      },
+      "final_review_status": "partial_supervision_candidate",
+      "posterior_note": "Direct-closure control: single step click[buy now] verified r_succ=1.0 in real env. High-value single-step closure supervision."
+    },
+    {
+      "anon_case_id": "case_a2_016",
+      "task_id": "681925143919",
+      "decision_stage": "G_query_rewrite",
+      "executed_action": "search[老年人耳聋专用正品助听器]",
+      "action_valid": true,
+      "harness_intervention": "none",
+      "env_done": false,
+      "terminal_r_succ": null,
+      "target_recalled_p1_if_rewrite": false,
+      "thought_tokens": 140,
+      "action_tokens": 13,
+      "blind_audit": {
+        "anon_case_id": "case_a2_016",
+        "causal_visibility_ok": true,
+        "thought_obs_consistent": true,
+        "thought_action_aligned": true,
+        "constraint_handling_ok": true,
+        "semantic_value": "high",
+        "defects": [],
+        "blind_verdict": "full_supervision_candidate",
+        "brief_reason": "诊断飞利浦+80000过窄查询问题，改用画像核心词扩大检索（后验Lucene显示Top-20未召回目标）。"
+      },
+      "final_review_status": "diagnostic_only",
+      "posterior_note": "Blind reasoning valid (broadened query), but posterior real Lucene execution did NOT recall target 681925143919 in Top-20 (unlike delta's persona-brand query '峰力 ...'). Held as diagnostic_only per gamma posterior screening rule."
+    },
+    {
+      "anon_case_id": "case_a2_017",
+      "task_id": "866529789973",
+      "decision_stage": "G_query_rewrite",
+      "executed_action": "search[日式复古 原色水洗 摇粒绒 羊羔绒 保暖 牛仔外套 男]",
+      "action_valid": true,
+      "harness_intervention": "none",
+      "env_done": false,
+      "terminal_r_succ": null,
+      "target_recalled_p1_if_rewrite": true,
+      "thought_tokens": 169,
+      "action_tokens": 32,
+      "blind_audit": {
+        "anon_case_id": "case_a2_017",
+        "causal_visibility_ok": true,
+        "thought_obs_consistent": true,
+        "thought_action_aligned": true,
+        "constraint_handling_ok": true,
+        "semantic_value": "high",
+        "defects": [
+          "改写查询略长且完全替换原文羊毛为羊羔绒/摇粒绒"
+        ],
+        "blind_verdict": "full_supervision_candidate",
+        "brief_reason": "去掉价格噪声并结合男士日式复古摇粒绒画像线索改写查询，因果严密。"
+      },
+      "final_review_status": "partial_supervision_candidate",
+      "posterior_note": "Valid, causally grounded single-step local patch executed cleanly in V2.2 env (0 interventions)."
+    },
+    {
+      "anon_case_id": "case_a2_018",
+      "task_id": "781685061831",
+      "decision_stage": "B_item_verification_recovery",
+      "executed_action": "click[< prev]",
+      "action_valid": true,
+      "harness_intervention": "none",
+      "env_done": false,
+      "terminal_r_succ": null,
+      "target_recalled_p1_if_rewrite": null,
+      "thought_tokens": 146,
+      "action_tokens": 7,
+      "blind_audit": {
+        "anon_case_id": "case_a2_018",
+        "causal_visibility_ok": true,
+        "thought_obs_consistent": true,
+        "thought_action_aligned": true,
+        "constraint_handling_ok": true,
+        "semantic_value": "high",
+        "defects": [
+          "将画像价格区间偏好500-1500元直接表述为预算"
+        ],
+        "blind_verdict": "full_supervision_candidate",
+        "brief_reason": "守住白红黑三拼色硬约束，否定无黑色配色的李宁刀锋MAX并返回排查。"
+      },
+      "final_review_status": "partial_supervision_candidate",
+      "posterior_note": "Control case where original student action (back to search) was already reasonable; Teacher similarly rejected missing black color via < prev (minor caveat: called persona price range '预算')."
+    }
+  ],
+  "delta_verdicts": [
+    {
+      "anon_case_id": "case_a2_001",
+      "session_id": "delta_case_a2_001_a0cc9516",
+      "config_type": "teacher_delta",
+      "task_id": "852400162977",
+      "decision_stage": "A_list_selection",
+      "teacher_steps": 4,
+      "all_actions_valid": true,
+      "interventions": [],
+      "terminal_r_succ": 1.0,
+      "terminal_r_option": 1.0,
+      "terminal_r_price": 1.0,
+      "thought_tokens_per_turn": [
+        134,
+        117,
+        91,
+        97
+      ],
+      "action_tokens_per_turn": [
+        17,
+        9,
+        9,
+        7
+      ],
+      "mean_thought_tokens": 109.8,
+      "total_teacher_supervised_tokens_if_full": 485,
+      "blind_audit": {
+        "anon_case_id": "case_a2_001",
+        "causal_visibility_ok": true,
+        "thought_obs_consistent": true,
+        "thought_action_aligned": true,
+        "constraint_handling_ok": true,
+        "semantic_value": "high",
+        "defects": [],
+        "blind_verdict": "full_supervision_candidate",
+        "supervised_teacher_slice": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "brief_reason": "4轮恢复（选品->单值口味->1.5kg->购买）零瑕疵。"
+      },
+      "final_review_status": "full_supervision_candidate",
+      "posterior_note": "Real V2.2 env terminal r_succ=1.0 (0 interventions); final status governed strictly by independent blind turn-by-turn audit."
+    },
+    {
+      "anon_case_id": "case_a2_003",
+      "session_id": "delta_case_a2_003_bd05ac56",
+      "config_type": "teacher_delta",
+      "task_id": "749253634247",
+      "decision_stage": "A_list_selection",
+      "teacher_steps": 5,
+      "all_actions_valid": true,
+      "interventions": [],
+      "terminal_r_succ": 1.0,
+      "terminal_r_option": 1.0,
+      "terminal_r_price": 1.0,
+      "thought_tokens_per_turn": [
+        107,
+        70,
+        126,
+        137,
+        96
+      ],
+      "action_tokens_per_turn": [
+        8,
+        11,
+        17,
+        16,
+        7
+      ],
+      "mean_thought_tokens": 107.2,
+      "total_teacher_supervised_tokens_if_full": 600,
+      "blind_audit": {
+        "anon_case_id": "case_a2_003",
+        "causal_visibility_ok": true,
+        "thought_obs_consistent": true,
+        "thought_action_aligned": true,
+        "constraint_handling_ok": true,
+        "semantic_value": "medium",
+        "defects": [
+          "T3因CLI历史截断漏看首条749253634247而绕路back to search+重搜2步"
+        ],
+        "blind_verdict": "partial_supervision_candidate",
+        "supervised_teacher_slice": [
+          2,
+          3,
+          4
+        ],
+        "brief_reason": "T3-T4绕路2步，T5-T7选品/选规格/购买干净，适合局部掩码监督。"
+      },
+      "final_review_status": "partial_supervision_candidate",
+      "posterior_note": "Real V2.2 env terminal r_succ=1.0 (0 interventions); final status governed strictly by independent blind turn-by-turn audit."
+    },
+    {
+      "anon_case_id": "case_a2_005",
+      "session_id": "delta_case_a2_005_d9b5134c",
+      "config_type": "teacher_delta",
+      "task_id": "940128431496",
+      "decision_stage": "B_item_verification_recovery",
+      "teacher_steps": 8,
+      "all_actions_valid": true,
+      "interventions": [],
+      "terminal_r_succ": 1.0,
+      "terminal_r_option": 1.0,
+      "terminal_r_price": 1.0,
+      "thought_tokens_per_turn": [
+        98,
+        93,
+        117,
+        139,
+        102,
+        85,
+        123,
+        97
+      ],
+      "action_tokens_per_turn": [
+        8,
+        14,
+        17,
+        15,
+        15,
+        15,
+        15,
+        7
+      ],
+      "mean_thought_tokens": 106.8,
+      "total_teacher_supervised_tokens_if_full": 968,
+      "blind_audit": {
+        "anon_case_id": "case_a2_005",
+        "causal_visibility_ok": true,
+        "thought_obs_consistent": true,
+        "thought_action_aligned": true,
+        "constraint_handling_ok": true,
+        "semantic_value": "high",
+        "defects": [
+          "T7 Thought含元任务表述'步数充裕'",
+          "T3未用< prev略绕路1步"
+        ],
+        "blind_verdict": "needs_repair",
+        "supervised_teacher_slice": null,
+        "brief_reason": "多SKU比价回切决策价值高，但因含元任务措辞标为needs_repair，不直接入未修复视图。"
+      },
+      "final_review_status": "needs_repair",
+      "posterior_note": "Real V2.2 env terminal r_succ=1.0 (0 interventions); final status governed strictly by independent blind turn-by-turn audit."
+    },
+    {
+      "anon_case_id": "case_a2_008",
+      "session_id": "delta_case_a2_008_b9c3f720",
+      "config_type": "teacher_delta",
+      "task_id": "821273429806",
+      "decision_stage": "B_item_verification_recovery",
+      "teacher_steps": 5,
+      "all_actions_valid": true,
+      "interventions": [],
+      "terminal_r_succ": 1.0,
+      "terminal_r_option": 1.0,
+      "terminal_r_price": 1.0,
+      "thought_tokens_per_turn": [
+        121,
+        124,
+        139,
+        136,
+        123
+      ],
+      "action_tokens_per_turn": [
+        8,
+        27,
+        17,
+        15,
+        7
+      ],
+      "mean_thought_tokens": 128.6,
+      "total_teacher_supervised_tokens_if_full": 722,
+      "blind_audit": {
+        "anon_case_id": "case_a2_008",
+        "causal_visibility_ok": true,
+        "thought_obs_consistent": true,
+        "thought_action_aligned": true,
+        "constraint_handling_ok": true,
+        "semantic_value": "high",
+        "defects": [],
+        "blind_verdict": "full_supervision_candidate",
+        "supervised_teacher_slice": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "brief_reason": "识别2599超2000硬预算，精准改写并选中1999元定频单管1.5匹下单，5轮零瑕疵。"
+      },
+      "final_review_status": "full_supervision_candidate",
+      "posterior_note": "Real V2.2 env terminal r_succ=1.0 (0 interventions); final status governed strictly by independent blind turn-by-turn audit."
+    },
+    {
+      "anon_case_id": "case_a2_009",
+      "session_id": "delta_case_a2_009_38780a69",
+      "config_type": "teacher_delta",
+      "task_id": "920488894783",
+      "decision_stage": "B_item_verification_recovery",
+      "teacher_steps": 6,
+      "all_actions_valid": true,
+      "interventions": [],
+      "terminal_r_succ": 1.0,
+      "terminal_r_option": 1.0,
+      "terminal_r_price": 1.0,
+      "thought_tokens_per_turn": [
+        111,
+        130,
+        94,
+        44,
+        124,
+        88
+      ],
+      "action_tokens_per_turn": [
+        7,
+        17,
+        6,
+        7,
+        7,
+        7
+      ],
+      "mean_thought_tokens": 98.5,
+      "total_teacher_supervised_tokens_if_full": 648,
+      "blind_audit": {
+        "anon_case_id": "case_a2_009",
+        "causal_visibility_ok": true,
+        "thought_obs_consistent": true,
+        "thought_action_aligned": true,
+        "constraint_handling_ok": true,
+        "semantic_value": "high",
+        "defects": [
+          "T12-T13查features为空增加2步温和核验开销（合理有界探索）"
+        ],
+        "blind_verdict": "full_supervision_candidate",
+        "supervised_teacher_slice": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "brief_reason": "9轮噪声前缀后< prev精准回退并示范有界单次查子页后立即收束，6轮高质量。"
+      },
+      "final_review_status": "full_supervision_candidate",
+      "posterior_note": "Real V2.2 env terminal r_succ=1.0 (0 interventions); final status governed strictly by independent blind turn-by-turn audit."
+    },
+    {
+      "anon_case_id": "case_a2_010",
+      "session_id": "delta_case_a2_010_bd2b260f",
+      "config_type": "teacher_delta",
+      "task_id": "884699670716",
+      "decision_stage": "B_item_verification_recovery",
+      "teacher_steps": 5,
+      "all_actions_valid": true,
+      "interventions": [],
+      "terminal_r_succ": 1.0,
+      "terminal_r_option": 1.0,
+      "terminal_r_price": 1.0,
+      "thought_tokens_per_turn": [
+        107,
+        93,
+        151,
+        138,
+        107
+      ],
+      "action_tokens_per_turn": [
+        8,
+        21,
+        17,
+        14,
+        7
+      ],
+      "mean_thought_tokens": 119.2,
+      "total_teacher_supervised_tokens_if_full": 668,
+      "blind_audit": {
+        "anon_case_id": "case_a2_010",
+        "causal_visibility_ok": true,
+        "thought_obs_consistent": true,
+        "thought_action_aligned": true,
+        "constraint_handling_ok": true,
+        "semantic_value": "high",
+        "defects": [
+          "T3未用< prev复用历史首条884699670716而重搜绕路1步"
+        ],
+        "blind_verdict": "partial_supervision_candidate",
+        "supervised_teacher_slice": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "brief_reason": "德国进口硬约束排除高偏好日产底板并选对横拍FL，T3绕路建议mask，监督T4-T7。"
+      },
+      "final_review_status": "partial_supervision_candidate",
+      "posterior_note": "Real V2.2 env terminal r_succ=1.0 (0 interventions); final status governed strictly by independent blind turn-by-turn audit."
+    },
+    {
+      "anon_case_id": "case_a2_012",
+      "session_id": "delta_case_a2_012_ef4ed2af",
+      "config_type": "teacher_delta",
+      "task_id": "801190962445",
+      "decision_stage": "C_pre_purchase_decision",
+      "teacher_steps": 2,
+      "all_actions_valid": true,
+      "interventions": [],
+      "terminal_r_succ": 1.0,
+      "terminal_r_option": 1.0,
+      "terminal_r_price": 1.0,
+      "thought_tokens_per_turn": [
+        145,
+        149
+      ],
+      "action_tokens_per_turn": [
+        9,
+        7
+      ],
+      "mean_thought_tokens": 147.0,
+      "total_teacher_supervised_tokens_if_full": 312,
+      "blind_audit": {
+        "anon_case_id": "case_a2_012",
+        "causal_visibility_ok": true,
+        "thought_obs_consistent": true,
+        "thought_action_aligned": true,
+        "constraint_handling_ok": true,
+        "semantic_value": "high",
+        "defects": [],
+        "blind_verdict": "full_supervision_candidate",
+        "supervised_teacher_slice": [
+          0,
+          1
+        ],
+        "brief_reason": "单值500ml补选+准确识破V2.2单规格组246元参考价干扰，2轮标杆示范。"
+      },
+      "final_review_status": "full_supervision_candidate",
+      "posterior_note": "Real V2.2 env terminal r_succ=1.0 (0 interventions); final status governed strictly by independent blind turn-by-turn audit."
+    },
+    {
+      "anon_case_id": "case_a2_014",
+      "session_id": "delta_case_a2_014_8889e5d4",
+      "config_type": "teacher_delta",
+      "task_id": "871813989306",
+      "decision_stage": "C_pre_purchase_decision",
+      "teacher_steps": 2,
+      "all_actions_valid": true,
+      "interventions": [],
+      "terminal_r_succ": 1.0,
+      "terminal_r_option": 1.0,
+      "terminal_r_price": 1.0,
+      "thought_tokens_per_turn": [
+        163,
+        120
+      ],
+      "action_tokens_per_turn": [
+        21,
+        7
+      ],
+      "mean_thought_tokens": 141.5,
+      "total_teacher_supervised_tokens_if_full": 313,
+      "blind_audit": {
+        "anon_case_id": "case_a2_014",
+        "causal_visibility_ok": true,
+        "thought_obs_consistent": true,
+        "thought_action_aligned": true,
+        "constraint_handling_ok": true,
+        "semantic_value": "high",
+        "defects": [],
+        "blind_verdict": "full_supervision_candidate",
+        "supervised_teacher_slice": [
+          0,
+          1
+        ],
+        "brief_reason": "精准改选带散热器+指套规格并复核299元预算下单，2轮零瑕疵。"
+      },
+      "final_review_status": "full_supervision_candidate",
+      "posterior_note": "Real V2.2 env terminal r_succ=1.0 (0 interventions); final status governed strictly by independent blind turn-by-turn audit."
+    },
+    {
+      "anon_case_id": "case_a2_016",
+      "session_id": "delta_case_a2_016_b35dc694",
+      "config_type": "teacher_delta_gamma",
+      "task_id": "681925143919",
+      "decision_stage": "G_query_rewrite",
+      "teacher_steps": 4,
+      "all_actions_valid": true,
+      "interventions": [],
+      "terminal_r_succ": 1.0,
+      "terminal_r_option": 1.0,
+      "terminal_r_price": 1.0,
+      "thought_tokens_per_turn": [
+        102,
+        106,
+        93,
+        90
+      ],
+      "action_tokens_per_turn": [
+        18,
+        17,
+        7,
+        7
+      ],
+      "mean_thought_tokens": 97.8,
+      "total_teacher_supervised_tokens_if_full": 444,
+      "blind_audit": {
+        "anon_case_id": "case_a2_016",
+        "causal_visibility_ok": true,
+        "thought_obs_consistent": true,
+        "thought_action_aligned": true,
+        "constraint_handling_ok": true,
+        "semantic_value": "high",
+        "defects": [],
+        "blind_verdict": "full_supervision_candidate",
+        "supervised_teacher_slice": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "brief_reason": "切换画像高偏好品牌峰力+近期搜索词改写，4轮精准命中79999元酒红色下单。"
+      },
+      "final_review_status": "full_supervision_candidate",
+      "posterior_note": "Real V2.2 env terminal r_succ=1.0 (0 interventions); final status governed strictly by independent blind turn-by-turn audit."
+    },
+    {
+      "anon_case_id": "case_a2_017",
+      "session_id": "delta_case_a2_017_2d07fd7b",
+      "config_type": "teacher_delta_gamma",
+      "task_id": "866529789973",
+      "decision_stage": "G_query_rewrite",
+      "teacher_steps": 5,
+      "all_actions_valid": true,
+      "interventions": [],
+      "terminal_r_succ": 1.0,
+      "terminal_r_option": 1.0,
+      "terminal_r_price": 1.0,
+      "thought_tokens_per_turn": [
+        138,
+        131,
+        105,
+        57,
+        65
+      ],
+      "action_tokens_per_turn": [
+        28,
+        17,
+        7,
+        5,
+        7
+      ],
+      "mean_thought_tokens": 99.2,
+      "total_teacher_supervised_tokens_if_full": 565,
+      "blind_audit": {
+        "anon_case_id": "case_a2_017",
+        "causal_visibility_ok": true,
+        "thought_obs_consistent": true,
+        "thought_action_aligned": true,
+        "constraint_handling_ok": true,
+        "semantic_value": "high",
+        "defects": [],
+        "blind_verdict": "full_supervision_candidate",
+        "supervised_teacher_slice": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "brief_reason": "去价格噪声精准改写，依次显式勾选单值蓝黑与画像尺码m，5轮零瑕疵。"
+      },
+      "final_review_status": "full_supervision_candidate",
+      "posterior_note": "Real V2.2 env terminal r_succ=1.0 (0 interventions); final status governed strictly by independent blind turn-by-turn audit."
+    },
+    {
+      "anon_case_id": "case_a2_019",
+      "session_id": "delta_case_a2_019_9d7bc0ba",
+      "config_type": "teacher_delta_gamma",
+      "task_id": "851114812142",
+      "decision_stage": "B_item_verification_recovery",
+      "teacher_steps": 6,
+      "all_actions_valid": true,
+      "interventions": [],
+      "terminal_r_succ": 1.0,
+      "terminal_r_option": 1.0,
+      "terminal_r_price": 1.0,
+      "thought_tokens_per_turn": [
+        113,
+        94,
+        135,
+        113,
+        81,
+        108
+      ],
+      "action_tokens_per_turn": [
+        8,
+        21,
+        17,
+        8,
+        19,
+        7
+      ],
+      "mean_thought_tokens": 107.3,
+      "total_teacher_supervised_tokens_if_full": 730,
+      "blind_audit": {
+        "anon_case_id": "case_a2_019",
+        "causal_visibility_ok": true,
+        "thought_obs_consistent": true,
+        "thought_action_aligned": true,
+        "constraint_handling_ok": true,
+        "semantic_value": "high",
+        "defects": [],
+        "blind_verdict": "full_supervision_candidate",
+        "supervised_teacher_slice": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "brief_reason": "排除模拟经营游戏，精准检索使命召唤21并识破二手标题含全新未拆SKU，6轮零瑕疵。"
+      },
+      "final_review_status": "full_supervision_candidate",
+      "posterior_note": "Real V2.2 env terminal r_succ=1.0 (0 interventions); final status governed strictly by independent blind turn-by-turn audit."
+    },
+    {
+      "anon_case_id": "case_a2_020",
+      "session_id": "delta_case_a2_020_51f56d21",
+      "config_type": "teacher_delta_gamma",
+      "task_id": "684362433648",
+      "decision_stage": "G_query_rewrite",
+      "teacher_steps": 4,
+      "all_actions_valid": true,
+      "interventions": [],
+      "terminal_r_succ": 1.0,
+      "terminal_r_option": 1.0,
+      "terminal_r_price": 1.0,
+      "thought_tokens_per_turn": [
+        120,
+        124,
+        130,
+        99
+      ],
+      "action_tokens_per_turn": [
+        24,
+        17,
+        14,
+        7
+      ],
+      "mean_thought_tokens": 118.2,
+      "total_teacher_supervised_tokens_if_full": 539,
+      "blind_audit": {
+        "anon_case_id": "case_a2_020",
+        "causal_visibility_ok": true,
+        "thought_obs_consistent": true,
+        "thought_action_aligned": true,
+        "constraint_handling_ok": true,
+        "semantic_value": "high",
+        "defects": [],
+        "blind_verdict": "full_supervision_candidate",
+        "supervised_teacher_slice": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "brief_reason": "去安佳过窄品牌，结合185g挤压式商用烘焙改写精准命中50元5支装，4轮零瑕疵。"
+      },
+      "final_review_status": "full_supervision_candidate",
+      "posterior_note": "Real V2.2 env terminal r_succ=1.0 (0 interventions); final status governed strictly by independent blind turn-by-turn audit."
+    }
+  ],
+  "archived_failed_or_aborted": [
+    {
+      "session_id": "delta_case_a2_001_f7682798",
+      "anon_case_id": "case_a2_001",
+      "status": "aborted_cli_bug_smoke",
+      "stop_status": "aborted_cli_bug_emit_safe_executed_action",
+      "final_review_status": "excluded",
+      "note": "Smoke test caught over-strict _emit_safe guard blocking Teacher's own executed_action containing naturally visible ASIN. Archived natively; rerun in fresh clean context after fix."
+    }
+  ]
+}

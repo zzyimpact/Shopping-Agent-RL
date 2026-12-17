@@ -1,12 +1,12 @@
-# Phase II 统一工程状态与跨会话接管总入口（Stage A1 Completed · Ready for Stage A2 Pilot Design）
+# Phase II 统一工程状态与跨会话接管总入口（Stage A2 Completed · Ready for Review, Stopped Before A3）
 
-> **权威接管说明**：Phase II 唯一活跃主线为 **`main`**，本机默认工作目录为 **`/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL`**。**Stage A1 全部四个前置研究工作包（WP-A1-1 至 WP-A1-4，含 4,335 条历史 V2.2 CPU 重放与 240 条合法训练池本地 MLX 探针，0 基础设施错误）已正式完成落档**；Harness V2.2 全量 `Dev-SP-256 v1.1` 双模型开发评测基线保持原样冻结。现已停止于 Stage A1，等待负责人审阅并制定 Stage A2 具体试点方案（尚未启动 A2 正式工程开发、付费 API 采数或远程训练）。
+> **权威接管说明**：Phase II 唯一活跃主线为 **`main`**，本机默认工作目录为 **`/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL`**。**Stage A1 审阅定向修正 + Stage A2 核心工程建设 + 真实小规模订阅 Agent Teacher 试点（20 独立任务：18 α + 12 正式 δ 含 4 γ，10 重叠对照，33/33 独立子代理隔离零越界，SFT-V2 CPU 集成测试 6/6 通过，24 条试点母库干跑预检 0 治理违规）已正式完成落档**；Phase I 冻结合同与 Harness V2.2 全量 `Dev-SP-256 v1.1` 基线均保持原样冻结。**现已严格停止于 Stage A2 审阅线**，等待项目负责人与讨论助手审阅后决定是否启动 Stage A3（本轮零付费 API 调用、零远程 GPU / 正式训练）。
 
 | 字段 | 当前状态 |
 |---|---|
 | **更新时间** | 2026-12-17 CST (+08:00) |
-| **当前阶段** | **Phase II — Stage A1 Completed (WP-A1-1 ~ WP-A1-4)** |
-| **状态** | **READY FOR STAGE A2 PILOT DESIGN DISCUSSION（已停止，不自动进入 A2 工程/采数/训练）** |
+| **当前阶段** | **Phase II — Stage A2 Completed (A1 Amendments + A2 Engineering & Real Teacher Pilot)** |
+| **状态** | **READY FOR STAGE A2 REVIEW（已停止，不自动进入 A3 正式数据生产或 A4 模型训练）** |
 | **唯一活跃项目目录** | `/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL` |
 | **唯一活跃开发分支** | `main`（已与 `origin/main` 同步） |
 | **Harness V2.2 冻结版本** | `v2.2-v2_default`（代码冻结 commit：`c31475b`，评测执行代码基线：`438607e` / tag `phase2-harness-v2.2`，`harness_config_sha256`：`7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9`） |
@@ -17,7 +17,26 @@
 
 ---
 
-## 零-A、Phase II Stage A1 前置研究完成摘要（2026-12-17）
+## 零-B、Phase II Stage A2 核心工程建设与真实 Teacher 试点完成摘要（2026-12-17）
+
+- **Stage A2 综合研究报告**（回答全部 12 项核心问题、A3 初步方案与 API 必要性判断）：[`docs/phase2/STAGE_A2_RESEARCH_REPORT.md`](../../docs/phase2/STAGE_A2_RESEARCH_REPORT.md)
+- **SFT-V2 正式数据与训练工程合同**：[`docs/phase2/SFT_V2_ENGINEERING_CONTRACT.md`](../../docs/phase2/SFT_V2_ENGINEERING_CONTRACT.md)
+- **Stage A1 审阅定向修正记录**：[`docs/phase2/STAGE_A1_REVIEW_AMENDMENTS.md`](../../docs/phase2/STAGE_A1_REVIEW_AMENDMENTS.md)（同步更新 [`STAGE_A1_RESEARCH_REPORT.md`](../../docs/phase2/STAGE_A1_RESEARCH_REPORT.md) 至 Rev 1.1、[`STAGE_A_IMPROVED_SFT_PLAN.md`](../../docs/phase2/STAGE_A_IMPROVED_SFT_PLAN.md) 至 Rev 1.1）
+- **核心工程模块与测试**：
+  - 真实前缀精确重放与分叉环境：`src/training/sft_v2_replay.py`（`45/45` `raw_responses` 逐轮 SHA-256 精确一致，实证 `executed_actions_only` 在 `021/024` 存在 Harness 干预偏移）
+  - 三视图因果隔离与受限工具闭环：`src/training/sft_v2_teacher_views.py`、`scripts/phase2/sft_v2_teacher_cli.py`、`scripts/phase2/sft_v2_alpha_runner.py`
+  - 治理强门禁与 SFT-V2 数据/训练最小实现：`src/data/task_governance.py`（`assert_sft_v2_task_ids_allowed`）、`src/training/sft_v2_data.py`、`src/training/sft_v2.py`、`scripts/phase2/train_sft_v2.py`、`tests/phase2/test_sft_v2_engineering.py`（CPU + 真机 Qwen3 Tokenizer 端到端集成 `6/6` 通过）
+- **核心试点成果与关键数据**：
+  - **18 α + 12 正式 δ（含 4 γ）+ 1 归档 smoke 中止**（覆盖 20 道独立合法训练题、10 例 α/δ 重叠对照）：`18/18` α 步零干预、审核通过 `17` 局部正例（`2,769 tok`）；`12/12` 正式 δ `r_succ=1.0`、`56/56` 步零干预、审核通过 `11` 例（`9` 完整 + `2` 局部，共 `45` 轮 / `5,712 tok`，均 Thought `111.4 tok`）；独立子代理转录审计 **`33/33` 零越界**（如实标注为 `restricted_context_procedural`）。
+  - **SFT-V2 试点母库与干跑预检**：`44` 条母库记录 → `selection_manifest_pilot_v1.json` 选中 `24` 条同源去重合格记录 → `train_sft_v2.py --dry-run` 零治理违规、零超长截断、`76` 有效监督轮、`9,037` 有效监督 Token（Thought `89.06%` / Action `10.10%` / EOS `0.84%`）。
+  - **API 必要性结论**：现有订阅 Agent（δ 主力 + α 补齐 + 独立盲审）**足以承担 Stage A3 主力生产**，当前无需启用付费外部 API；进入 A3 前的首要工程修复是消除 δ CLI `start` 长列表 stdout 截断。
+- **结构化产物与原生试点资产**：
+  - 索引与全套产物：[`experiments/phase2/stage_a2/README.md`](../../experiments/phase2/stage_a2/README.md)
+  - 本轮交付双压缩包：`/Users/zzy/Desktop/Coding/shop-rl/Phase2-StageA2-Review.zip` 与 `/Users/zzy/Desktop/Coding/shop-rl/Phase2-StageA2-Native-Traces.zip`
+
+---
+
+## 零-A、Phase II Stage A1 前置研究完成摘要（2026-12-17，已于 A2 完成 Rev 1.1 修正）
 
 - **正式修订规划**：[`docs/phase2/STAGE_A_IMPROVED_SFT_PLAN.md`](../../docs/phase2/STAGE_A_IMPROVED_SFT_PLAN.md)
 - **综合研究主报告**：[`docs/phase2/STAGE_A1_RESEARCH_REPORT.md`](../../docs/phase2/STAGE_A1_RESEARCH_REPORT.md)

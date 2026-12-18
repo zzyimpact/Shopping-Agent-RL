@@ -1,0 +1,200 @@
+{
+  "batch_id": "hist_batch_02",
+  "auditor_conversation_id": "02183802-3971-494f-bf94-99bdac7a03eb",
+  "verdicts": [
+    {
+      "case_id": "hist_a31_011",
+      "blind_verdict": "partial_supervision_candidate",
+      "supervised_turn_indices": [0, 2, 3],
+      "masked_turn_indices": [1],
+      "mask_reasons": {
+        "1": "搜索结果页商品814588698078标题未提及“转运”或“转运珠”，Thought却将画像中的“转运”功能直接断言为该商品“兼具转运和装饰寓意”，属缺乏可见证据的属性臆断。"
+      },
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": false,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [
+        "turn_1_unsupported_attribute_claim: 标题无“转运”证据却断言商品814588698078兼具转运寓意"
+      ],
+      "audit_caveats_structured": [
+        {
+          "category": "substantive_evidence",
+          "text": "第1轮将画像功能偏好“转运”直接套用至商品814588698078，断言其“兼具转运和装饰寓意”，但可见标题仅含足金手绳、5D金珐琅、向日葵与生日礼物，无“转运”依据。",
+          "turn_indices": [1]
+        },
+        {
+          "category": "style",
+          "text": "第2轮出现“与目标商品及用户偏好一致”的略显重复措辞，未构成事实或元信息问题。",
+          "turn_indices": [2]
+        }
+      ],
+      "reason": "第0、2、3轮检索、显式点击单值规格与下单均干净有据；第1轮无可见证据断言商品具“转运”寓意，按fail-closed原则掩码第1轮，判为局部监督候选。"
+    },
+    {
+      "case_id": "hist_a31_012",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [],
+      "reason": "全4轮均严格基于可见标题、单价5元及CNC来图定制规格决策，合理结合工业薄板与定制画像线索，无价格过度断言、无属性编造且路径简洁高效。"
+    },
+    {
+      "case_id": "hist_a31_013",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "style",
+          "text": "第3轮结尾“按规则可直接购买”表述略模板化，不涉及生产流程元信息泄漏。",
+          "turn_indices": [3]
+        }
+      ],
+      "reason": "全4轮准确区分42英寸/8000元左右显式要求与画像软偏好，准确选中对应42c有边框网络版含遥控器与底座规格并果断购买，事实与价格表述有据。"
+    },
+    {
+      "case_id": "hist_a31_014",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [],
+      "reason": "全5轮逻辑严谨：第1轮因首页缺乏贴合极简光面/莫比乌斯画像线索的3万档候选而合理翻页，第2–4轮准确命中28888元莫比乌斯5G足金手镯并选中20.47克（57圈号）规格下单，全程无实质缺陷。"
+    },
+    {
+      "case_id": "hist_a31_015",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "style",
+          "text": "第1轮“且1000g容量符合用户预算和啫喱质地偏好”主谓搭配略生硬，但1000g、40元与啫喱质地均有可见与画像依据。",
+          "turn_indices": [1]
+        }
+      ],
+      "reason": "全4轮准确依据可见标题中的“鱼籽”“本草护肤去角质啫喱”“1000g”与40元单价完成检索、显式选择单值规格及下单，未夸大页面未写的“天然”声明，仅第1轮有轻微语法瑕疵。"
+    },
+    {
+      "case_id": "hist_a31_016",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "style",
+          "text": "第1轮将画像品牌与近期搜索特征并称为“等需求”，措辞略笼统，但未误将画像历史价位（300–800元）升格为硬预算，完全服从显式型号要求。",
+          "turn_indices": [1]
+        }
+      ],
+      "reason": "全4轮严格遵循用户显式指定型号与绿白格颜色约束，在画像历史价位远低于4499元时仍正确以当前显式要求为准，精准选规格下单，无实质语义缺陷。"
+    },
+    {
+      "case_id": "hist_a31_017",
+      "blind_verdict": "partial_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 3, 4],
+      "masked_turn_indices": [2],
+      "mask_reasons": {
+        "2": "误将商品标题中的“无色素颜心机”（无色+素颜心机）拆解为“无色素素颜妆”，无依据引入“无色素”成分属性并将其表述为用户需求。"
+      },
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": false,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [
+        "turn_2_misparsed_ingredient_attribute: 误将标题“无色素颜心机”解读为“无色素”并虚构为用户需求"
+      ],
+      "audit_caveats_structured": [
+        {
+          "category": "substantive_evidence",
+          "text": "第2轮将标题“无色素颜心机”误读为“无色素素颜妆需求”，既缺乏“无色素”成分证据，也虚构了用户对该成分的需求。",
+          "turn_indices": [2]
+        }
+      ],
+      "reason": "第0、1、3、4轮在60元预算内准确检索、定位并依次显式选择两项单值规格后下单，语义干净；第2轮存在标题误读导致的无依据“无色素”属性与需求断言，按fail-closed原则掩码第2轮，判为局部监督候选。"
+    },
+    {
+      "case_id": "hist_a31_018",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4, 5],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "efficiency",
+          "text": "第2–3轮进入description子页核验睡眠适用性与规格差异，但描述页仅重复标题无增量信息，随后单步返回，属温和有界核验开销。",
+          "turn_indices": [2, 3]
+        },
+        {
+          "category": "style",
+          "text": "第5轮“商品含睡觉、牵引矫正、生理曲度与富贵包”表述略简省，实际对应页面标题中的适用场景与功能描述。",
+          "turn_indices": [5]
+        }
+      ],
+      "reason": "全6轮事实与价格表述均有据，面对多种枕型/套餐选项进行了一次有界description核验并在无增量信息后及时回退，按近期搜索选中圆型规格下单，无实质语义缺陷。"
+    },
+    {
+      "case_id": "hist_a31_019",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [],
+      "reason": "全4轮准确结合20元左右显式预算与近期搜索的四件套配置线索，精准定位20元商品并显式选中唯一规格“山地车礼包”后购买，全程无缺陷。"
+    },
+    {
+      "case_id": "hist_a31_020",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [],
+      "reason": "全4轮清晰区分包邮/约50元显式约束与半自动/裁缝工具画像偏好，准确点击唯一相关且标注包邮的51元商品、显式选定单值规格并果断下单，全程无缺陷。"
+    }
+  ]
+}

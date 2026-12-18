@@ -1,0 +1,38 @@
+{
+  "schema_version": "sft-v2-teacher-obs-v2",
+  "delivery_kind": "step",
+  "session_id": "delta_case_a31_017_30d8a711",
+  "anon_case_id": "case_a31_017",
+  "status": "active",
+  "env_done": false,
+  "episode_ended": false,
+  "teacher_step_executed": 6,
+  "next_teacher_step": 7,
+  "max_teacher_steps": 10,
+  "remaining_teacher_steps": 4,
+  "current_env_turn_1based": 8,
+  "remaining_env_turn_budget": 23,
+  "executed_action": "click[15g]",
+  "sent_to_env": true,
+  "action_valid": true,
+  "harness_intervention": "none",
+  "intervention_reason": null,
+  "observation": "Instruction: [SEP] 有没有价格在一百六十元左右的鱼肝油。 [SEP] Back to Search [SEP] < Prev [SEP] 净含量 [SEP] 15g [SEP] 葆迪乐鳕鱼肝油软胶囊外形DHA学生儿童鱼油含维生素AD [SEP] 价格: 158 [SEP] 店铺: 葆迪乐旗舰店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"净含量\": \"15g\"} | 未选规格组: []\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"15g\"]",
+  "observation_char_len": 369,
+  "observation_utf8_bytes": 535,
+  "observation_sha256": "a121a0a49ee619ac2d660329842db3e3030c77a70ad3416bb8cebb260c450696",
+  "available_actions": {
+    "has_search_bar": false,
+    "clickables": [
+      "back to search",
+      "< prev",
+      "description",
+      "features",
+      "reviews",
+      "buy now",
+      "15g"
+    ]
+  },
+  "available_actions_sha256": "3e3c2aa8c832d279769b95bd241499f70b6c83d848c03b46e528e463abcfd88e",
+  "truncated": false
+}

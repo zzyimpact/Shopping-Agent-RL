@@ -1,0 +1,40 @@
+{
+  "schema_version": "sft-v2-teacher-obs-v2",
+  "delivery_kind": "step",
+  "session_id": "delta_case_a31_018_04bcea8c",
+  "anon_case_id": "case_a31_018",
+  "status": "active",
+  "env_done": false,
+  "episode_ended": false,
+  "teacher_step_executed": 3,
+  "next_teacher_step": 4,
+  "max_teacher_steps": 10,
+  "remaining_teacher_steps": 7,
+  "current_env_turn_1based": 10,
+  "remaining_env_turn_budget": 21,
+  "executed_action": "click[企业定制]",
+  "sent_to_env": true,
+  "action_valid": true,
+  "harness_intervention": "none",
+  "intervention_reason": null,
+  "observation": "Instruction: [SEP] 帮忙搜一款价格在100元左右的企业CRM系统。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 测试版 [SEP] 聚划算 [SEP] 企业定制 [SEP] 外呼系统人工企业管理客服管理软件营销安卓CRM系统 [SEP] 价格: 100 [SEP] 店铺: 电销外呼系统壹号 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"颜色分类\": \"企业定制\"} | 未选规格组: []\n[价格参考] 当前显示单项标价: 100（进页时商品区间价: 20.0 to 500.0；页面仅展示单个规格组的参考标价，并非叠加总价或最终结算价，请结合商品区间价与自身需求综合判断）\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"测试版\", \"聚划算\", \"企业定制\"]",
+  "observation_char_len": 506,
+  "observation_utf8_bytes": 864,
+  "observation_sha256": "8241e3d61ac74bc9d756784134691470ef7f4d43b69b54709da8e9927283ea9c",
+  "available_actions": {
+    "has_search_bar": false,
+    "clickables": [
+      "back to search",
+      "< prev",
+      "description",
+      "features",
+      "reviews",
+      "buy now",
+      "测试版",
+      "聚划算",
+      "企业定制"
+    ]
+  },
+  "available_actions_sha256": "43078df4c4f15d4113f5e2e353e212b24334709554787630fb9d9e70d9197ac2",
+  "truncated": false
+}

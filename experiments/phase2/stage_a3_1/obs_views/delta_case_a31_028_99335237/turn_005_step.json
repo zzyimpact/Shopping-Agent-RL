@@ -1,0 +1,33 @@
+{
+  "schema_version": "sft-v2-teacher-obs-v2",
+  "delivery_kind": "step",
+  "session_id": "delta_case_a31_028_99335237",
+  "anon_case_id": "case_a31_028",
+  "status": "active",
+  "env_done": false,
+  "episode_ended": false,
+  "teacher_step_executed": 5,
+  "next_teacher_step": 6,
+  "max_teacher_steps": 10,
+  "remaining_teacher_steps": 5,
+  "current_env_turn_1based": 8,
+  "remaining_env_turn_budget": 23,
+  "executed_action": "click[description]",
+  "sent_to_env": true,
+  "action_valid": true,
+  "harness_intervention": "none",
+  "intervention_reason": null,
+  "observation": "Instruction: [SEP] 想买一款雅黑色的化妆镜，预算在500元出头。 [SEP] Back to Search [SEP] < Prev [SEP] 德国唯宝浴室壁挂美容镜卧室LED伸缩折叠化妆镜卫生间双面梳妆镜\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+  "observation_char_len": 168,
+  "observation_utf8_bytes": 290,
+  "observation_sha256": "6685011546cb57ea890fba5cbfe7884140b437ef209e067c49ac1dedc5d3d9eb",
+  "available_actions": {
+    "has_search_bar": false,
+    "clickables": [
+      "back to search",
+      "< prev"
+    ]
+  },
+  "available_actions_sha256": "7da70331bee5d88a1537268984b6dea96493e74120a305a4c569dc26d592bd06",
+  "truncated": false
+}

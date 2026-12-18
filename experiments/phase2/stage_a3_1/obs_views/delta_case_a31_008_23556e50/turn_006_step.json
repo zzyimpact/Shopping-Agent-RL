@@ -1,0 +1,33 @@
+{
+  "schema_version": "sft-v2-teacher-obs-v2",
+  "delivery_kind": "step",
+  "session_id": "delta_case_a31_008_23556e50",
+  "anon_case_id": "case_a31_008",
+  "status": "active",
+  "env_done": false,
+  "episode_ended": false,
+  "teacher_step_executed": 6,
+  "next_teacher_step": 7,
+  "max_teacher_steps": 10,
+  "remaining_teacher_steps": 4,
+  "current_env_turn_1based": 8,
+  "remaining_env_turn_budget": 23,
+  "executed_action": "click[features]",
+  "sent_to_env": true,
+  "action_valid": true,
+  "harness_intervention": "none",
+  "intervention_reason": null,
+  "observation": "Instruction: [SEP] 急需要一款官方正品热敷膏药，价格在60元左右。 [SEP] Back to Search [SEP] < Prev [SEP] \n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+  "observation_char_len": 138,
+  "observation_utf8_bytes": 208,
+  "observation_sha256": "c69f3607cad4b506102d7765a8b0ce1d3ef838df9a94bea3eb4c441d318fea99",
+  "available_actions": {
+    "has_search_bar": false,
+    "clickables": [
+      "back to search",
+      "< prev"
+    ]
+  },
+  "available_actions_sha256": "7da70331bee5d88a1537268984b6dea96493e74120a305a4c569dc26d592bd06",
+  "truncated": false
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": "sft-v2-teacher-obs-v2",
+  "delivery_kind": "step",
+  "session_id": "delta_case_a31_025_5d1ed773",
+  "anon_case_id": "case_a31_025",
+  "status": "active",
+  "env_done": false,
+  "episode_ended": false,
+  "teacher_step_executed": 2,
+  "next_teacher_step": 3,
+  "max_teacher_steps": 10,
+  "remaining_teacher_steps": 8,
+  "current_env_turn_1based": 8,
+  "remaining_env_turn_budget": 23,
+  "executed_action": "click[features]",
+  "sent_to_env": true,
+  "action_valid": true,
+  "harness_intervention": "none",
+  "intervention_reason": null,
+  "observation": "Instruction: [SEP] 想要一款黑色的26码女童皮鞋，价格在三十出头的样子。 [SEP] Back to Search [SEP] < Prev [SEP] \n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+  "observation_char_len": 141,
+  "observation_utf8_bytes": 217,
+  "observation_sha256": "7823385338f4d6ed005a015e64f1c31ca42ab1758b9e74242b077e44196cc986",
+  "available_actions": {
+    "has_search_bar": false,
+    "clickables": [
+      "back to search",
+      "< prev"
+    ]
+  },
+  "available_actions_sha256": "7da70331bee5d88a1537268984b6dea96493e74120a305a4c569dc26d592bd06",
+  "truncated": false
+}

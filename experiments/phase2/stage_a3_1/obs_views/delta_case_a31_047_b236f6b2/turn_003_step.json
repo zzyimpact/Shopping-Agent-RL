@@ -1,0 +1,38 @@
+{
+  "schema_version": "sft-v2-teacher-obs-v2",
+  "delivery_kind": "step",
+  "session_id": "delta_case_a31_047_b236f6b2",
+  "anon_case_id": "case_a31_047",
+  "status": "active",
+  "env_done": false,
+  "episode_ended": false,
+  "teacher_step_executed": 3,
+  "next_teacher_step": 4,
+  "max_teacher_steps": 10,
+  "remaining_teacher_steps": 7,
+  "current_env_turn_1based": 5,
+  "remaining_env_turn_budget": 26,
+  "executed_action": "click[908343721593]",
+  "sent_to_env": true,
+  "action_valid": true,
+  "harness_intervention": "none",
+  "intervention_reason": null,
+  "observation": "Instruction: [SEP] 找一款美式黑咖啡浓缩咖啡液，价格在30元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 口味 [SEP] 3盒美式黑咖啡150克【15克*10杯】 [SEP] 3盒 特价 挪瓦NOWWA美式黑咖啡8倍浓缩0糖0脂美式风味浓咖啡150g [SEP] 价格: 33.0 [SEP] 店铺: tb6159489512745 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"口味(未选中；仅1个可选项 '3盒美式黑咖啡150克【15克*10杯】'，不会自动选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"3盒美式黑咖啡150克【15克*10杯】\"]",
+  "observation_char_len": 532,
+  "observation_utf8_bytes": 918,
+  "observation_sha256": "90387b336ec123436ba8f0e110d713bbbd7b3db7587895c056ce27bc48446370",
+  "available_actions": {
+    "has_search_bar": false,
+    "clickables": [
+      "back to search",
+      "< prev",
+      "description",
+      "features",
+      "reviews",
+      "buy now",
+      "3盒美式黑咖啡150克【15克*10杯】"
+    ]
+  },
+  "available_actions_sha256": "c63bdd77267e6b956441ae6e3fddd321061046285576b4ab747dd4c4049a744d",
+  "truncated": false
+}

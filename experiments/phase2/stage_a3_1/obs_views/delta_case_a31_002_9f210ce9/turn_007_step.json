@@ -1,0 +1,39 @@
+{
+  "schema_version": "sft-v2-teacher-obs-v2",
+  "delivery_kind": "step",
+  "session_id": "delta_case_a31_002_9f210ce9",
+  "anon_case_id": "case_a31_002",
+  "status": "active",
+  "env_done": false,
+  "episode_ended": false,
+  "teacher_step_executed": 7,
+  "next_teacher_step": 8,
+  "max_teacher_steps": 10,
+  "remaining_teacher_steps": 3,
+  "current_env_turn_1based": 10,
+  "remaining_env_turn_budget": 21,
+  "executed_action": "click[< prev]",
+  "sent_to_env": true,
+  "action_valid": true,
+  "harness_intervention": "none",
+  "intervention_reason": null,
+  "observation": "Instruction: [SEP] 求购一款价格300以内的白色颈椎按摩器。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] k1 pro 珍珠白已接入米家app [SEP] k1 珍珠白ems脉冲 [SEP] 颈椎按摩器接入米家APP颈部按摩仪护颈仪肩颈疏通神器送男友好物 [SEP] 价格: 110.0 to 149.0 [SEP] 店铺: 京东国际店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"颜色分类(未选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"k1 pro 珍珠白已接入米家app\", \"k1 珍珠白ems脉冲\"]",
+  "observation_char_len": 519,
+  "observation_utf8_bytes": 887,
+  "observation_sha256": "9c2cc2724b0ebf21bbc69086f418ea446d066922e34ebd457014b14e4aae851a",
+  "available_actions": {
+    "has_search_bar": false,
+    "clickables": [
+      "back to search",
+      "< prev",
+      "description",
+      "features",
+      "reviews",
+      "buy now",
+      "k1 pro 珍珠白已接入米家app",
+      "k1 珍珠白ems脉冲"
+    ]
+  },
+  "available_actions_sha256": "e1057ebc7d963eb61a93e8206266820baaf6378a7407d909d27a7fd20dc3e544",
+  "truncated": false
+}

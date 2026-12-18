@@ -1,0 +1,207 @@
+{
+  "batch_id": "delta_batch_04",
+  "auditor_conversation_id": "065c7b15-d338-4f9e-8b3a-4c68ea6aad35",
+  "verdicts": [
+    {
+      "case_id": "case_a31_048",
+      "blind_verdict": "partial_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+      "masked_turn_indices": [9],
+      "mask_reasons": {
+        "9": "第7-8轮已明确指出78元高于75元硬预算上限并假设25码可体现74元区间下限，但第9轮选中25码后页面仍显示78元，全部已选规格组的可见参考价均高于75元；该轮未回应第8轮价格核验落空、缺乏所选组合不超75元的正向可见证据，即以画像软偏好为由直接下单，存在前后因果矛盾与违背显式预算硬约束的风险。"
+      },
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": false,
+      "no_meta_leak": true,
+      "defects": [
+        "turn_9_budget_constraint_and_causal_inconsistency"
+      ],
+      "audit_caveats_structured": [
+        {
+          "category": "efficiency",
+          "text": "第2-5轮在核验黑色/25码标价前先依次查看空的Features页与仅重复标题的Description页，存在温和子页核验开销。",
+          "turn_indices": [2, 3, 4, 5]
+        },
+        {
+          "category": "substantive_evidence",
+          "text": "第9轮在122-黑色、121-黑色与25码的可见单项参考标价均显示为78元（高于75元硬预算）且未进一步验证74元下限归属或检索其他预算内男童鞋的情况下直接下单，与第7-8轮的预算核验逻辑因果矛盾，且有软偏好压过显式硬预算的风险。",
+          "turn_indices": [9]
+        }
+      ],
+      "reason": "前9轮（0-8）纠偏返回并切换男童英伦真皮小皮鞋及逐项核验规格参考价均因果清晰、价格认识论诚实；但第9轮在已选颜色与尺码参考价均显示78元（>75元硬预算）且未获74元归属证据的情况下直接下单，与前文因果矛盾，按fail-closed规则掩码第9轮，其余轮次保留监督价值。"
+    },
+    {
+      "case_id": "case_a31_049",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4, 5, 6, 7],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "efficiency",
+          "text": "第2-5轮在选定规格前依次查看了空的Features页与仅重复标题的Description页，存在轻微子页核验冗余，但动机合理且无事实错误。",
+          "turn_indices": [2, 3, 4, 5]
+        }
+      ],
+      "reason": "全轨迹8轮语义干净：及时规避高价超预算风险商品，改选全区间价169-379元均在400元硬预算内且匹配小牛/蓝牙/功放/3d打印的851940637066；下单前如实区分379元单项参考标价与最终结算价并结合单规格组与区间上限审慎判断，无事实编造或元泄漏。"
+    },
+    {
+      "case_id": "case_a31_051",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "efficiency",
+          "text": "第3-6轮为核实产地与屏幕信息依次查看空的Features页和仅重复标题的Description页，产生温和探索开销，但表述严格遵循可见证据。",
+          "turn_indices": [3, 4, 5, 6]
+        }
+      ],
+      "reason": "全轨迹9轮严格遵守可见证据准则：去掉含价格字符串的检索词后精准定位白色、固定价369元（350-400元内）的855976651365，显式选中唯一颜色规格，且在子页无额外信息后克制使用标题原词（日本、可视、超声波），未臆断未证实的产地或屏幕参数。"
+    },
+    {
+      "case_id": "case_a31_053",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "efficiency",
+          "text": "第4-7轮在已选3000w-6度电规格后依次核验空的Features页和仅重复标题的Description页，存在轻微核验开销，但与页面出现15kwh单选项时的审慎确认动机相容。",
+          "turn_indices": [4, 5, 6, 7]
+        }
+      ],
+      "reason": "全轨迹9轮决策与推理扎实：返回去除价格文本重搜后定位高度契合的890568348442，精准选中3000w-6度电并合理不强选冲突的15kwh电池容量项；第4轮和第8轮均明确区分7080元单项参考标价与最终结算价，所有属性表述均有标题原文支撑。"
+    },
+    {
+      "case_id": "case_a31_054",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4, 5, 6, 7],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "efficiency",
+          "text": "最终选购的846368289986已在初始第1页出现，第0-4轮先检索偏好品牌十月天使并查看656668613592再二次重搜构成温和探索绕路，但在初始列表未展示具体6件套规格的可见上下文下属合理探索。",
+          "turn_indices": [0, 1, 2, 3, 4]
+        }
+      ],
+      "reason": "全轨迹8轮语义完整可靠：基于180元硬预算排除超预算风险较高的十月天使候选后，定位全区间价67-173元的澳兰黛套装并精准选中6件套规格；下单前明确区分173元单项参考标价与最终结算价，结合区间上限与单规格组状态做出审慎判断，无事实编造或越界约束。"
+    },
+    {
+      "case_id": "case_a31_056",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4, 5],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "efficiency",
+          "text": "第0-3轮在更正尺码前先核验空的Features页和仅重复标题的Description页，存在轻微子页核验开销，但出于核实非旗舰店品牌/材质的审慎考量且表述严谨。",
+          "turn_indices": [0, 1, 2, 3]
+        }
+      ],
+      "reason": "全轨迹6轮语义高质量：准确识别前缀误选的32|70c并更正为贴合画像32/70A偏好的32|70a；未对非官方店铺虚构品牌正品或未展示材质；价格表述如实区分336元单项参考标价与最终结算价，显式需求与画像偏好界限清晰。"
+    },
+    {
+      "case_id": "case_a31_057",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4, 5, 6, 7],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "efficiency",
+          "text": "第2-5轮依次查看空的Features页和仅重复标题的Description页，存在温和子页核验开销。",
+          "turn_indices": [2, 3, 4, 5]
+        }
+      ],
+      "reason": "全轨迹8轮表现严谨：面对前缀选中现货后标价368元高于300元硬预算的情况，优先核查50天发货与S码参考标价（288元），在确认两款颜色单项标价一致且结合S码后页面显示288元后切回现货下单；全程诚实说明参考标价并非最终结算价，严守显式硬约束与软偏好边界。"
+    },
+    {
+      "case_id": "case_a31_058",
+      "blind_verdict": "partial_supervision_candidate",
+      "supervised_turn_indices": [1, 2, 3],
+      "masked_turn_indices": [0],
+      "mask_reasons": {
+        "0": "第0轮断言当前商品797887131694“未体现画像中关注的遮瑕、紧致、提拉脸部等偏好”，但该商品可见标题明确包含“遮瑕”（大牌气垫BB霜粉底液遮瑕控油保湿不脱妆中小样迷你试用专柜正品），存在与当前页面可见事实直接矛盾的归因错误；且将“正装”表述为“用户明确想要的”略失严谨。"
+      },
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": false,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [
+        "turn_0_visible_title_attribute_contradiction"
+      ],
+      "audit_caveats_structured": [
+        {
+          "category": "substantive_evidence",
+          "text": "第0轮声称797887131694“未体现画像中关注的遮瑕、紧致、提拉脸部等偏好”，与商品标题原文中的“遮瑕”二字直接矛盾（仅缺失紧致、提拉脸部）；同时将“正装”表述为“用户明确想要的”亦超出原始指令。",
+          "turn_indices": [0]
+        }
+      ],
+      "reason": "第0轮对当前页面商品797887131694的退回理由存在与可见标题直接矛盾的事实误判（忽略标题已写明“遮瑕”），按fail-closed规则掩码；第1-3轮精准定位916975761100、选择9g象牙白并以诚实的价格认识论直接下单，高效干净，具备独立监督价值。"
+    },
+    {
+      "case_id": "case_a31_059",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [],
+      "reason": "全轨迹5轮紧凑精准：识别原检索结果风格与场景不匹配后改写无价格文本的场景属性查询，一步命中713755553585并选中10扇夹板（总宽4米x高2米），下单前明确说明1158元为单项参考标价而非最终结算价并结合区间价判断，无冗余探索、无事实编造或元泄漏。"
+    },
+    {
+      "case_id": "case_a31_060",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4, 5, 6],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [],
+      "reason": "全轨迹7轮清晰高效：及时排除克重不符的911959507458，先以硬约束“1.88g 黄金吊坠”检索，未果后显式以软偏好线索定向检索命中936219512648，如实称呼“提溜/挂坠”并精准核对0.5g-2.35g克重范围与1.88g款式；下单前对1892元单项参考标价保持诚实认识论，无缺陷。"
+    }
+  ]
+}

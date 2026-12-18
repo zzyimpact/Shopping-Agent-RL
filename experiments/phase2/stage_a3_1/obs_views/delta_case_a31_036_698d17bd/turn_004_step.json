@@ -1,0 +1,32 @@
+{
+  "schema_version": "sft-v2-teacher-obs-v2",
+  "delivery_kind": "step",
+  "session_id": "delta_case_a31_036_698d17bd",
+  "anon_case_id": "case_a31_036",
+  "status": "active",
+  "env_done": false,
+  "episode_ended": false,
+  "teacher_step_executed": 4,
+  "next_teacher_step": 5,
+  "max_teacher_steps": 10,
+  "remaining_teacher_steps": 6,
+  "current_env_turn_1based": 9,
+  "remaining_env_turn_budget": 22,
+  "executed_action": "click[back to search]",
+  "sent_to_env": true,
+  "action_valid": true,
+  "harness_intervention": "none",
+  "intervention_reason": null,
+  "observation": "WebShop [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] Search\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+  "observation_char_len": 112,
+  "observation_utf8_bytes": 232,
+  "observation_sha256": "f392ad337d334913fad423c56a92da8d9b7e72d4b75d00024406e9fb66b21051",
+  "available_actions": {
+    "has_search_bar": true,
+    "clickables": [
+      "search"
+    ]
+  },
+  "available_actions_sha256": "e6398a35d6641cb51fe81c4c8b3590ddc75704235854a3894b95eee3ef5abc77",
+  "truncated": false
+}

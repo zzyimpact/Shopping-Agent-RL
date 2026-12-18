@@ -1,0 +1,975 @@
+{
+  "schema_version": "sft-v2-delta-session-v2",
+  "session_id": "delta_case_a31_019_62eb4e72",
+  "anon_case_id": "case_a31_019",
+  "source_candidate_id": "a31_896951160013_t2_d",
+  "task_id": "896951160013",
+  "scenario": "single_persona",
+  "config_type": "teacher_delta",
+  "isolation_level": "restricted_context_procedural",
+  "teacher_actor": "teacher_sub_delta_a31",
+  "harness_version": "v2.2-v2_default",
+  "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+  "env_seed": 1,
+  "max_turns": 30,
+  "branch_turn_1based": 2,
+  "max_teacher_steps": 10,
+  "start_replay_verification_status": "verified_exact",
+  "start_replay_verified_fields": [
+    "branch.available_actions",
+    "branch.env_seed",
+    "branch.policy_observation_sent",
+    "branch.tracker_state_snapshot",
+    "branch.turn_1based",
+    "config.env_seed",
+    "config.harness_config_sha256",
+    "turn.action_valid",
+    "turn.available_actions",
+    "turn.executed_action",
+    "turn.harness_intervention",
+    "turn.intervention_category",
+    "turn.intervention_reason",
+    "turn.normalized_action",
+    "turn.policy_observation_raw",
+    "turn.policy_observation_sent",
+    "turn.post_step_available_actions",
+    "turn.post_step_observation_sent",
+    "turn.raw_extracted_action",
+    "turn.raw_model_response",
+    "turn.sent_to_env",
+    "turn.tracker_state_snapshot"
+  ],
+  "start_replay_unverifiable_fields": [
+    "branch.policy_observation_raw"
+  ],
+  "created_at": "2026-12-18 16:54:13 CST",
+  "updated_at": "2026-12-18 16:55:43 CST",
+  "status": "completed_env",
+  "stop_status": "terminal_done",
+  "stop_note": null,
+  "env_done": true,
+  "prefix_replay_s": 0.022,
+  "env_step_total_s": 0.466,
+  "prefix_raw_responses": [
+    "Thought: 用户正在寻找120元左右的咖啡液，结合其偏好品牌、口味和价格区间，首先需要进行精确搜索以找到符合条件的商品。\nAction: search[120元 咖啡液]"
+  ],
+  "prefix_messages": [
+    {
+      "role": "system",
+      "content": "你正在进行一次网上购物模拟，目标是从商品库中选购最符合需求的商品。\n我会提供他们的目标商品以及个人文档。请注意，商品库中存在大量同类商品，你必须通过合理操作，综合分析用户需求和当前页面信息，最终购买到最符合用户要求的商品。\n购物流程采用多轮对话形式，每一轮我会提供当前页面的观察结果，以及你可执行的操作列表。你需要根据当前状态和可选操作，选择并执行最合适的一步。\n\n操作分为两类：\n1. 搜索操作\n    格式：search[关键词]\n    你可以根据当前需求，自主决定搜索关键词。\n    只有在搜索功能可用时，才能使用该操作。\n2. 点击操作\n    格式：click[值]\n    你只能点击当前可用操作列表中的按钮或选项，值必须严格对应操作列表中的内容。\n\n规则说明：\n1. 在点击【购买】前，必须至少选择一个商品规格（如颜色、尺码等）。\n2. 你的目标是综合所有已知信息，通过搜索、筛选和选择，最终购买到“最符合需求的”商品，而非随意购买任意商品。\n3. 如果你给出的操作在当前环境中不可执行，则页面不会有任何变化。\n4. 提示：当你点击某一个商品规格时，页面其他信息不会发生变化，但该规格会被选中。请据此判断后续操作。\n\n输出格式\n在每一步，你必须按照下面格式输出：\nThought: 简要说明你在当前状态下的思考过程和操作依据。\nAction: 用规定格式输出你选择的操作。\n\n用户的个人文档是：{\"交易特征\": {\"优惠券使用率\": 0.3, \"复购率\": 0.65, \"平均客单价\": 100, \"支付方式偏好\": \"支付宝\", \"是否促销敏感\": false, \"近30天消费金额\": 1500, \"近90天订单数\": 15}, \"人口属性\": {\"会员等级\": \"黄金会员\", \"年龄段\": \"25-34, \", \"性别\": \"女\", \"消费等级\": \"中\"}, \"兴趣偏好\": {\"品牌偏好\": [{\"偏好程度\": \"高\", \"品牌名称\": \"三顿半\"}, {\"偏好程度\": \"中\", \"品牌名称\": \"永璞\"}, {\"偏好程度\": \"低\", \"品牌名称\": \"隅田川\"}], \"商品属性偏好\": {\"价格区间\": {\"最大值\": 200, \"最小值\": 50}, \"功能\": [\"提神\", \"风味多样\"], \"尺码偏好\": {\"上衣\": \", \", \"内衣\": \", \", \"裙装\": \", \", \"裤子\": \", \", \"鞋码\": \", \"}, \"材质\": [\", \"], \"颜色\": [\"粉色\", \"橙色\", \"紫色\"], \"风格\": [\"清新\", \"时尚\"]}, \"类目偏好\": {\"家居生活\": \"低\", \"美妆护肤\": \"中\", \"食品饮料\": \"高\"}}, \"地区信息\": {\"区县\": \"南山区\", \"城市\": \"深圳市\", \"时区\": \"UTC+8, \", \"省份\": \"广东省\"}, \"最后更新时间\": \"2023-10-25T09:15:00Z\", \"注册时间\": \"2022-03-15T14:25:00Z\", \"注册渠道\": \"App\", \"用户标签\": [\"咖啡爱好者\", \"水果风味偏好\", \"办公室白领\", \"健康生活追求者\"], \"行为特征\": {\"常用设备\": \"iOS手机\", \"日均浏览时长\": 1200, \"最近14天关注店铺\": [], \"最近14天加购商品\": [], \"最近14天搜索关键词\": [\"包含水蜜桃、橙子和葡萄三种口味的鲜萃咖啡液\", \"30杯装的鲜萃咖啡液\"], \"最近14天收藏商品\": [], \"活跃时间段\": [12, 18, 21], \"近7天访问次数\": 9}}"
+    },
+    {
+      "role": "user",
+      "content": "有没有120元左右的咖啡液？\n\n搜索功能是否可用: True\n\n可点击的按钮: []"
+    },
+    {
+      "role": "assistant",
+      "content": "Thought: 用户正在寻找120元左右的咖啡液，结合其偏好品牌、口味和价格区间，首先需要进行精确搜索以找到符合条件的商品。\nAction: search[120元 咖啡液]"
+    },
+    {
+      "role": "user",
+      "content": "Instruction: [SEP] 有没有120元左右的咖啡液？ [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 930059867330 [SEP] 瑞幸咖啡冷萃咖啡液0脂速溶浓缩冰美式黑咖啡生椰拿铁榛果 [SEP] 22.0 to 74.0 [SEP] 680303286035 [SEP] 隅田川意式速溶锁鲜小红条速溶美式冷萃咖啡萃取液浓缩液偶田川 [SEP] 199.0 [SEP] 731470812995 [SEP] 百利鲜冷萃咖啡液商用美式超浓缩黑咖啡生椰拿铁冰咖啡浓缩液鲜萃 [SEP] 14.0 to 300.0 [SEP] 944495680345 [SEP] 正天宗浓缩咖啡液便携式咖啡液口味咖啡中烘焙咖啡液健身熬夜防困 [SEP] 4.0 to 30.0 [SEP] 892924173638 [SEP] 瑞幸咖啡冷萃咖啡液加浓美式生椰速溶咖啡黑咖啡浓缩意式咖啡 [SEP] 9.0 to 29.0 [SEP] 621966468591 [SEP] 定制厨房阳台推拉门移门客厅卫生间中空双层钢化玻璃隔断钛镁合金 [SEP] 289.0 to 668.0 [SEP] 848941372614 [SEP] 咖啡浓缩液鲜萃黑咖啡浓缩液冰美式官方旗舰店正品冷萃液体咖啡 [SEP] 29.0 to 99.0 [SEP] 911714890600 [SEP] 咖啡浓缩液1L酷迪冰美式商用液体黑咖啡生椰拿铁专用纯冷萃咖啡液 [SEP] 17.0 to 61.0 [SEP] 902362914676 [SEP] 瑞幸咖啡冷萃咖啡液0糖0脂速溶浓缩美式黑咖啡生椰拿铁25ML*36杯 [SEP] 9.0 to 29.0 [SEP] 660843033409 [SEP] 金猫浓缩咖啡液商用意式咖啡液美式生椰拿铁奶茶店专用原料1L盒装 [SEP] 26.0 to 98.0 [SEP] 729217440955 [SEP] 美式咖啡浓缩液云南意式黑咖啡速溶咖啡胶囊提神0脂0糖冷萃咖啡液 [SEP] 29.0 [SEP] 729626756951 [SEP] 隅田川锁鲜小红条意式速溶咖啡浓缩液冰美式拿铁黑咖啡萃取液条装 [SEP] 99.0 to 199.0 [SEP] 687918168949 [SEP] 优知尚冷萃浓缩咖啡液0蔗糖 生椰拿铁鲜萃冰美式咖啡原液商用1L [SEP] 70.0 to 732.0 [SEP] 908430899614 [SEP] 鲜萃浓缩咖啡原液咖啡液生椰拿铁美式拿铁提神黑咖啡液速溶冲泡 [SEP] 9.0 to 53.0 [SEP] 825376451333 [SEP] 云南鲜萃浓缩液体黑咖啡0脂健身提神美式拿铁云南小粒咖啡 [SEP] 4.0 to 20.0 [SEP] 890807694290 [SEP] 冷萃隅浓缩咖啡液袋装原液冰美式拿铁提神黑咖啡速溶冲泡0脂减燃 [SEP] 10.0 to 29.0 [SEP] 924239422365 [SEP] 意式浓缩咖啡液生椰拿铁黑咖啡冷萃咖啡液果咖奶茶店专用商用原料 [SEP] 42.0 to 508.0 [SEP] 897593886644 [SEP] 【U先试用】Seesaw斑马浓缩咖啡液0脂0蔗糖意式拼配斑马挂耳咖啡 [SEP] 59.0 [SEP] 719991247576 [SEP] 魔饮moins醇妙浓缩冷萃咖啡液100%阿拉比卡原液体黑咖啡冰美式1L [SEP] 38.0 to 65.0 [SEP] 845329408351 [SEP] 连咖啡冰川火山滴滤咖啡冷萃咖啡液美式黑咖啡浓缩液4颗 [SEP] 29.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"930059867330\", \"680303286035\", \"731470812995\", \"944495680345\", \"892924173638\", \"621966468591\", \"848941372614\", \"911714890600\", \"902362914676\", \"660843033409\", \"729217440955\", \"729626756951\", \"687918168949\", \"908430899614\", \"825376451333\", \"890807694290\", \"924239422365\", \"897593886644\", \"719991247576\", \"845329408351\"]"
+    }
+  ],
+  "prefix_turns_verified": [
+    {
+      "turn_1based": 1,
+      "actor": "student",
+      "policy_observation_raw": "有没有120元左右的咖啡液？\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+      "policy_observation_sent": "有没有120元左右的咖啡液？\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+      "available_actions": {
+        "has_search_bar": true,
+        "clickables": [
+          "search"
+        ]
+      },
+      "raw_model_response": "Thought: 用户正在寻找120元左右的咖啡液，结合其偏好品牌、口味和价格区间，首先需要进行精确搜索以找到符合条件的商品。\nAction: search[120元 咖啡液]",
+      "raw_extracted_action": "search[120元 咖啡液]",
+      "normalized_action": "search[120元 咖啡液]",
+      "executed_action": "search[120元 咖啡液]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 有没有120元左右的咖啡液？ [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 930059867330 [SEP] 瑞幸咖啡冷萃咖啡液0脂速溶浓缩冰美式黑咖啡生椰拿铁榛果 [SEP] 22.0 to 74.0 [SEP] 680303286035 [SEP] 隅田川意式速溶锁鲜小红条速溶美式冷萃咖啡萃取液浓缩液偶田川 [SEP] 199.0 [SEP] 731470812995 [SEP] 百利鲜冷萃咖啡液商用美式超浓缩黑咖啡生椰拿铁冰咖啡浓缩液鲜萃 [SEP] 14.0 to 300.0 [SEP] 944495680345 [SEP] 正天宗浓缩咖啡液便携式咖啡液口味咖啡中烘焙咖啡液健身熬夜防困 [SEP] 4.0 to 30.0 [SEP] 892924173638 [SEP] 瑞幸咖啡冷萃咖啡液加浓美式生椰速溶咖啡黑咖啡浓缩意式咖啡 [SEP] 9.0 to 29.0 [SEP] 621966468591 [SEP] 定制厨房阳台推拉门移门客厅卫生间中空双层钢化玻璃隔断钛镁合金 [SEP] 289.0 to 668.0 [SEP] 848941372614 [SEP] 咖啡浓缩液鲜萃黑咖啡浓缩液冰美式官方旗舰店正品冷萃液体咖啡 [SEP] 29.0 to 99.0 [SEP] 911714890600 [SEP] 咖啡浓缩液1L酷迪冰美式商用液体黑咖啡生椰拿铁专用纯冷萃咖啡液 [SEP] 17.0 to 61.0 [SEP] 902362914676 [SEP] 瑞幸咖啡冷萃咖啡液0糖0脂速溶浓缩美式黑咖啡生椰拿铁25ML*36杯 [SEP] 9.0 to 29.0 [SEP] 660843033409 [SEP] 金猫浓缩咖啡液商用意式咖啡液美式生椰拿铁奶茶店专用原料1L盒装 [SEP] 26.0 to 98.0 [SEP] 729217440955 [SEP] 美式咖啡浓缩液云南意式黑咖啡速溶咖啡胶囊提神0脂0糖冷萃咖啡液 [SEP] 29.0 [SEP] 729626756951 [SEP] 隅田川锁鲜小红条意式速溶咖啡浓缩液冰美式拿铁黑咖啡萃取液条装 [SEP] 99.0 to 199.0 [SEP] 687918168949 [SEP] 优知尚冷萃浓缩咖啡液0蔗糖 生椰拿铁鲜萃冰美式咖啡原液商用1L [SEP] 70.0 to 732.0 [SEP] 908430899614 [SEP] 鲜萃浓缩咖啡原液咖啡液生椰拿铁美式拿铁提神黑咖啡液速溶冲泡 [SEP] 9.0 to 53.0 [SEP] 825376451333 [SEP] 云南鲜萃浓缩液体黑咖啡0脂健身提神美式拿铁云南小粒咖啡 [SEP] 4.0 to 20.0 [SEP] 890807694290 [SEP] 冷萃隅浓缩咖啡液袋装原液冰美式拿铁提神黑咖啡速溶冲泡0脂减燃 [SEP] 10.0 to 29.0 [SEP] 924239422365 [SEP] 意式浓缩咖啡液生椰拿铁黑咖啡冷萃咖啡液果咖奶茶店专用商用原料 [SEP] 42.0 to 508.0 [SEP] 897593886644 [SEP] 【U先试用】Seesaw斑马浓缩咖啡液0脂0蔗糖意式拼配斑马挂耳咖啡 [SEP] 59.0 [SEP] 719991247576 [SEP] 魔饮moins醇妙浓缩冷萃咖啡液100%阿拉比卡原液体黑咖啡冰美式1L [SEP] 38.0 to 65.0 [SEP] 845329408351 [SEP] 连咖啡冰川火山滴滤咖啡冷萃咖啡液美式黑咖啡浓缩液4颗 [SEP] 29.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"930059867330\", \"680303286035\", \"731470812995\", \"944495680345\", \"892924173638\", \"621966468591\", \"848941372614\", \"911714890600\", \"902362914676\", \"660843033409\", \"729217440955\", \"729626756951\", \"687918168949\", \"908430899614\", \"825376451333\", \"890807694290\", \"924239422365\", \"897593886644\", \"719991247576\", \"845329408351\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 有没有120元左右的咖啡液？ [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 930059867330 [SEP] 瑞幸咖啡冷萃咖啡液0脂速溶浓缩冰美式黑咖啡生椰拿铁榛果 [SEP] 22.0 to 74.0 [SEP] 680303286035 [SEP] 隅田川意式速溶锁鲜小红条速溶美式冷萃咖啡萃取液浓缩液偶田川 [SEP] 199.0 [SEP] 731470812995 [SEP] 百利鲜冷萃咖啡液商用美式超浓缩黑咖啡生椰拿铁冰咖啡浓缩液鲜萃 [SEP] 14.0 to 300.0 [SEP] 944495680345 [SEP] 正天宗浓缩咖啡液便携式咖啡液口味咖啡中烘焙咖啡液健身熬夜防困 [SEP] 4.0 to 30.0 [SEP] 892924173638 [SEP] 瑞幸咖啡冷萃咖啡液加浓美式生椰速溶咖啡黑咖啡浓缩意式咖啡 [SEP] 9.0 to 29.0 [SEP] 621966468591 [SEP] 定制厨房阳台推拉门移门客厅卫生间中空双层钢化玻璃隔断钛镁合金 [SEP] 289.0 to 668.0 [SEP] 848941372614 [SEP] 咖啡浓缩液鲜萃黑咖啡浓缩液冰美式官方旗舰店正品冷萃液体咖啡 [SEP] 29.0 to 99.0 [SEP] 911714890600 [SEP] 咖啡浓缩液1L酷迪冰美式商用液体黑咖啡生椰拿铁专用纯冷萃咖啡液 [SEP] 17.0 to 61.0 [SEP] 902362914676 [SEP] 瑞幸咖啡冷萃咖啡液0糖0脂速溶浓缩美式黑咖啡生椰拿铁25ML*36杯 [SEP] 9.0 to 29.0 [SEP] 660843033409 [SEP] 金猫浓缩咖啡液商用意式咖啡液美式生椰拿铁奶茶店专用原料1L盒装 [SEP] 26.0 to 98.0 [SEP] 729217440955 [SEP] 美式咖啡浓缩液云南意式黑咖啡速溶咖啡胶囊提神0脂0糖冷萃咖啡液 [SEP] 29.0 [SEP] 729626756951 [SEP] 隅田川锁鲜小红条意式速溶咖啡浓缩液冰美式拿铁黑咖啡萃取液条装 [SEP] 99.0 to 199.0 [SEP] 687918168949 [SEP] 优知尚冷萃浓缩咖啡液0蔗糖 生椰拿铁鲜萃冰美式咖啡原液商用1L [SEP] 70.0 to 732.0 [SEP] 908430899614 [SEP] 鲜萃浓缩咖啡原液咖啡液生椰拿铁美式拿铁提神黑咖啡液速溶冲泡 [SEP] 9.0 to 53.0 [SEP] 825376451333 [SEP] 云南鲜萃浓缩液体黑咖啡0脂健身提神美式拿铁云南小粒咖啡 [SEP] 4.0 to 20.0 [SEP] 890807694290 [SEP] 冷萃隅浓缩咖啡液袋装原液冰美式拿铁提神黑咖啡速溶冲泡0脂减燃 [SEP] 10.0 to 29.0 [SEP] 924239422365 [SEP] 意式浓缩咖啡液生椰拿铁黑咖啡冷萃咖啡液果咖奶茶店专用商用原料 [SEP] 42.0 to 508.0 [SEP] 897593886644 [SEP] 【U先试用】Seesaw斑马浓缩咖啡液0脂0蔗糖意式拼配斑马挂耳咖啡 [SEP] 59.0 [SEP] 719991247576 [SEP] 魔饮moins醇妙浓缩冷萃咖啡液100%阿拉比卡原液体黑咖啡冰美式1L [SEP] 38.0 to 65.0 [SEP] 845329408351 [SEP] 连咖啡冰川火山滴滤咖啡冷萃咖啡液美式黑咖啡浓缩液4颗 [SEP] 29.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"930059867330\", \"680303286035\", \"731470812995\", \"944495680345\", \"892924173638\", \"621966468591\", \"848941372614\", \"911714890600\", \"902362914676\", \"660843033409\", \"729217440955\", \"729626756951\", \"687918168949\", \"908430899614\", \"825376451333\", \"890807694290\", \"924239422365\", \"897593886644\", \"719991247576\", \"845329408351\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "next >",
+          "930059867330",
+          "680303286035",
+          "731470812995",
+          "944495680345",
+          "892924173638",
+          "621966468591",
+          "848941372614",
+          "911714890600",
+          "902362914676",
+          "660843033409",
+          "729217440955",
+          "729626756951",
+          "687918168949",
+          "908430899614",
+          "825376451333",
+          "890807694290",
+          "924239422365",
+          "897593886644",
+          "719991247576",
+          "845329408351"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "results",
+        "current_item_asin": null,
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {},
+        "option_insertion_order": [],
+        "group_revisit_counts": {},
+        "unselected_groups": [],
+        "single_valid_groups": {},
+        "initial_price_range": null,
+        "displayed_price": null,
+        "price_driver_group": null,
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": "120元 咖啡液",
+        "no_progress_search_streak": 1,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "7bdd7fa5b857625ea291ed8897b3c5f84ca5770ee7eb61d2a2f840dac236bec8",
+      "latency_s": 0.0174
+    }
+  ],
+  "current_observation_sent": "[会话已结束：动作已触发环境终局]",
+  "current_observation_sha256": "896d4d3623dedd2601b5ea08fe3df1d1513a96dfc61d97bb279d6412dc337b3c",
+  "current_observation_char_len": 17,
+  "current_observation_utf8_bytes": 47,
+  "current_observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_019_62eb4e72/turn_006_step.json",
+  "current_observation_file_sha256": "1ea76167e3a913e3a4c51a1999f99a62601e55cb03fea5dbd5dff60d8a3ec363",
+  "current_observation_file_utf8_bytes": 933,
+  "current_available_actions_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "current_messages_sha256": null,
+  "current_delivery_kind": "step",
+  "current_delivery_step": 7,
+  "start_observation_delivery": {
+    "session_id": "delta_case_a31_019_62eb4e72",
+    "teacher_step_before": 1,
+    "delivery_kind": "start",
+    "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_019_62eb4e72/turn_000_start.json",
+    "observation_char_len": 1948,
+    "observation_utf8_bytes": 3116,
+    "observation_sha256": "8e832c037f8fb0794dab8a2599cea959de84585ddb157c42724fbb8de42509eb",
+    "available_actions_sha256": "b992276a4f7a26a6f1d42fd30c8f821db7c3e1102e522c565a5129a9e0cb5e0d",
+    "messages_sha256": "66b848a9466865cfbbdb201cdfeb4a5ec7c5e92212a7476352252aecf8e25103",
+    "file_utf8_bytes": 12243,
+    "file_sha256": "9dd62c2e62b632ec9a6a86ed41d5db5b0984a61415413234f4822e6140122bcd"
+  },
+  "current_available_actions": null,
+  "current_tracker_snapshot": {
+    "page_type": "done",
+    "current_item_asin": "896951160013",
+    "tracking_degraded": false,
+    "degraded_reason": null,
+    "selected_by_group": {
+      "总净含量": "30杯",
+      "口味": "水蜜桃 | 甜橙 | 葡萄 3口味混合装"
+    },
+    "option_insertion_order": [
+      "总净含量",
+      "口味"
+    ],
+    "group_revisit_counts": {},
+    "unselected_groups": [],
+    "single_valid_groups": {
+      "总净含量": "30杯",
+      "口味": "水蜜桃 | 甜橙 | 葡萄 3口味混合装"
+    },
+    "initial_price_range": {
+      "low": 120.0,
+      "high": 120.0,
+      "is_range": false,
+      "raw_text": "120.0"
+    },
+    "displayed_price": {
+      "low": 120.0,
+      "high": 120.0,
+      "is_range": false,
+      "raw_text": "120"
+    },
+    "price_driver_group": "口味",
+    "price_jump_detected": false,
+    "buy_warned_for_current_item": false,
+    "subpage_return_count": 0,
+    "no_progress_search_query": null,
+    "no_progress_search_streak": 0,
+    "search_bounced_via_back_to_search": false,
+    "budget": {
+      "consecutive_blocking_interventions": 0,
+      "total_blocking_interventions": 0,
+      "total_normalizations": 0,
+      "total_buy_reminds": 0
+    }
+  },
+  "observation_deliveries": [
+    {
+      "session_id": "delta_case_a31_019_62eb4e72",
+      "teacher_step_before": 1,
+      "delivery_kind": "start",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_019_62eb4e72/turn_000_start.json",
+      "observation_char_len": 1948,
+      "observation_utf8_bytes": 3116,
+      "observation_sha256": "8e832c037f8fb0794dab8a2599cea959de84585ddb157c42724fbb8de42509eb",
+      "available_actions_sha256": "b992276a4f7a26a6f1d42fd30c8f821db7c3e1102e522c565a5129a9e0cb5e0d",
+      "messages_sha256": "66b848a9466865cfbbdb201cdfeb4a5ec7c5e92212a7476352252aecf8e25103",
+      "file_utf8_bytes": 12243,
+      "file_sha256": "9dd62c2e62b632ec9a6a86ed41d5db5b0984a61415413234f4822e6140122bcd"
+    },
+    {
+      "session_id": "delta_case_a31_019_62eb4e72",
+      "after_teacher_step": 1,
+      "teacher_step_before": 2,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_019_62eb4e72/turn_001_step.json",
+      "observation_char_len": 90,
+      "observation_utf8_bytes": 162,
+      "observation_sha256": "a60ca360b84ef3e12714cd5968de62f175ef8eab57aecbd8b0390814fe5fd705",
+      "available_actions_sha256": "e6398a35d6641cb51fe81c4c8b3590ddc75704235854a3894b95eee3ef5abc77",
+      "messages_sha256": null,
+      "file_utf8_bytes": 1125,
+      "file_sha256": "3efaa1b9756bfd6c760c6fef4aa19db64fc4a0b03842bd3bf5fdfdb58851d6c9"
+    },
+    {
+      "session_id": "delta_case_a31_019_62eb4e72",
+      "after_teacher_step": 2,
+      "teacher_step_before": 3,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_019_62eb4e72/turn_002_step.json",
+      "observation_char_len": 1939,
+      "observation_utf8_bytes": 3085,
+      "observation_sha256": "0ae7b5c051a2fba5778a4dcf42a0479d25e3944d33f58e1f3ebdea168b4bb046",
+      "available_actions_sha256": "6420ec5da566a1e268385a94c302847bc992f492c97cb0e7d4947fe45c437583",
+      "messages_sha256": null,
+      "file_utf8_bytes": 4586,
+      "file_sha256": "9efef716a30741f45d8418d690e829110d7c5551fedf3a110d559c8fc7696f9e"
+    },
+    {
+      "session_id": "delta_case_a31_019_62eb4e72",
+      "after_teacher_step": 3,
+      "teacher_step_before": 4,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_019_62eb4e72/turn_003_step.json",
+      "observation_char_len": 574,
+      "observation_utf8_bytes": 1022,
+      "observation_sha256": "75b294fbc99a64632228197c8c1210203dd86376163e2d71d3c00bb6e9eb7ebc",
+      "available_actions_sha256": "2de53f12f804b32ea94516ed892a7fd8c807ebe3ff0221d8ba061dccfdf5dac1",
+      "messages_sha256": null,
+      "file_utf8_bytes": 2175,
+      "file_sha256": "94d814ca13e0b95de106240a5f22554918d8a66efa5caeae7efd3dad94861d13"
+    },
+    {
+      "session_id": "delta_case_a31_019_62eb4e72",
+      "after_teacher_step": 4,
+      "teacher_step_before": 5,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_019_62eb4e72/turn_004_step.json",
+      "observation_char_len": 552,
+      "observation_utf8_bytes": 968,
+      "observation_sha256": "eeb8dc7a87c2e3c694fc8534bbe3bdaebcbd69d1183162a246f49fbf0f28dbac",
+      "available_actions_sha256": "2de53f12f804b32ea94516ed892a7fd8c807ebe3ff0221d8ba061dccfdf5dac1",
+      "messages_sha256": null,
+      "file_utf8_bytes": 2115,
+      "file_sha256": "f708b0434996758356ca0e228aa0ded8449b0cb4e9d6173de6f45a2640a4ce5d"
+    },
+    {
+      "session_id": "delta_case_a31_019_62eb4e72",
+      "after_teacher_step": 5,
+      "teacher_step_before": 6,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_019_62eb4e72/turn_005_step.json",
+      "observation_char_len": 465,
+      "observation_utf8_bytes": 717,
+      "observation_sha256": "2ca2b39988bc0529c97db1885683dc9900e6c60f640a09ae2ba1440850ff6716",
+      "available_actions_sha256": "2de53f12f804b32ea94516ed892a7fd8c807ebe3ff0221d8ba061dccfdf5dac1",
+      "messages_sha256": null,
+      "file_utf8_bytes": 1904,
+      "file_sha256": "d3f7886ec0276df3a5b220847e4d78990b1bedd5c46db308f715f0d4686a8469"
+    },
+    {
+      "session_id": "delta_case_a31_019_62eb4e72",
+      "after_teacher_step": 6,
+      "teacher_step_before": 7,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_019_62eb4e72/turn_006_step.json",
+      "observation_char_len": 17,
+      "observation_utf8_bytes": 47,
+      "observation_sha256": "896d4d3623dedd2601b5ea08fe3df1d1513a96dfc61d97bb279d6412dc337b3c",
+      "available_actions_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "messages_sha256": null,
+      "file_utf8_bytes": 933,
+      "file_sha256": "1ea76167e3a913e3a4c51a1999f99a62601e55cb03fea5dbd5dff60d8a3ec363"
+    }
+  ],
+  "teacher_turns": [
+    {
+      "turn_1based": 2,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 有没有120元左右的咖啡液？ [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 930059867330 [SEP] 瑞幸咖啡冷萃咖啡液0脂速溶浓缩冰美式黑咖啡生椰拿铁榛果 [SEP] 22.0 to 74.0 [SEP] 680303286035 [SEP] 隅田川意式速溶锁鲜小红条速溶美式冷萃咖啡萃取液浓缩液偶田川 [SEP] 199.0 [SEP] 731470812995 [SEP] 百利鲜冷萃咖啡液商用美式超浓缩黑咖啡生椰拿铁冰咖啡浓缩液鲜萃 [SEP] 14.0 to 300.0 [SEP] 944495680345 [SEP] 正天宗浓缩咖啡液便携式咖啡液口味咖啡中烘焙咖啡液健身熬夜防困 [SEP] 4.0 to 30.0 [SEP] 892924173638 [SEP] 瑞幸咖啡冷萃咖啡液加浓美式生椰速溶咖啡黑咖啡浓缩意式咖啡 [SEP] 9.0 to 29.0 [SEP] 621966468591 [SEP] 定制厨房阳台推拉门移门客厅卫生间中空双层钢化玻璃隔断钛镁合金 [SEP] 289.0 to 668.0 [SEP] 848941372614 [SEP] 咖啡浓缩液鲜萃黑咖啡浓缩液冰美式官方旗舰店正品冷萃液体咖啡 [SEP] 29.0 to 99.0 [SEP] 911714890600 [SEP] 咖啡浓缩液1L酷迪冰美式商用液体黑咖啡生椰拿铁专用纯冷萃咖啡液 [SEP] 17.0 to 61.0 [SEP] 902362914676 [SEP] 瑞幸咖啡冷萃咖啡液0糖0脂速溶浓缩美式黑咖啡生椰拿铁25ML*36杯 [SEP] 9.0 to 29.0 [SEP] 660843033409 [SEP] 金猫浓缩咖啡液商用意式咖啡液美式生椰拿铁奶茶店专用原料1L盒装 [SEP] 26.0 to 98.0 [SEP] 729217440955 [SEP] 美式咖啡浓缩液云南意式黑咖啡速溶咖啡胶囊提神0脂0糖冷萃咖啡液 [SEP] 29.0 [SEP] 729626756951 [SEP] 隅田川锁鲜小红条意式速溶咖啡浓缩液冰美式拿铁黑咖啡萃取液条装 [SEP] 99.0 to 199.0 [SEP] 687918168949 [SEP] 优知尚冷萃浓缩咖啡液0蔗糖 生椰拿铁鲜萃冰美式咖啡原液商用1L [SEP] 70.0 to 732.0 [SEP] 908430899614 [SEP] 鲜萃浓缩咖啡原液咖啡液生椰拿铁美式拿铁提神黑咖啡液速溶冲泡 [SEP] 9.0 to 53.0 [SEP] 825376451333 [SEP] 云南鲜萃浓缩液体黑咖啡0脂健身提神美式拿铁云南小粒咖啡 [SEP] 4.0 to 20.0 [SEP] 890807694290 [SEP] 冷萃隅浓缩咖啡液袋装原液冰美式拿铁提神黑咖啡速溶冲泡0脂减燃 [SEP] 10.0 to 29.0 [SEP] 924239422365 [SEP] 意式浓缩咖啡液生椰拿铁黑咖啡冷萃咖啡液果咖奶茶店专用商用原料 [SEP] 42.0 to 508.0 [SEP] 897593886644 [SEP] 【U先试用】Seesaw斑马浓缩咖啡液0脂0蔗糖意式拼配斑马挂耳咖啡 [SEP] 59.0 [SEP] 719991247576 [SEP] 魔饮moins醇妙浓缩冷萃咖啡液100%阿拉比卡原液体黑咖啡冰美式1L [SEP] 38.0 to 65.0 [SEP] 845329408351 [SEP] 连咖啡冰川火山滴滤咖啡冷萃咖啡液美式黑咖啡浓缩液4颗 [SEP] 29.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"930059867330\", \"680303286035\", \"731470812995\", \"944495680345\", \"892924173638\", \"621966468591\", \"848941372614\", \"911714890600\", \"902362914676\", \"660843033409\", \"729217440955\", \"729626756951\", \"687918168949\", \"908430899614\", \"825376451333\", \"890807694290\", \"924239422365\", \"897593886644\", \"719991247576\", \"845329408351\"]",
+      "policy_observation_sent": "Instruction: [SEP] 有没有120元左右的咖啡液？ [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 930059867330 [SEP] 瑞幸咖啡冷萃咖啡液0脂速溶浓缩冰美式黑咖啡生椰拿铁榛果 [SEP] 22.0 to 74.0 [SEP] 680303286035 [SEP] 隅田川意式速溶锁鲜小红条速溶美式冷萃咖啡萃取液浓缩液偶田川 [SEP] 199.0 [SEP] 731470812995 [SEP] 百利鲜冷萃咖啡液商用美式超浓缩黑咖啡生椰拿铁冰咖啡浓缩液鲜萃 [SEP] 14.0 to 300.0 [SEP] 944495680345 [SEP] 正天宗浓缩咖啡液便携式咖啡液口味咖啡中烘焙咖啡液健身熬夜防困 [SEP] 4.0 to 30.0 [SEP] 892924173638 [SEP] 瑞幸咖啡冷萃咖啡液加浓美式生椰速溶咖啡黑咖啡浓缩意式咖啡 [SEP] 9.0 to 29.0 [SEP] 621966468591 [SEP] 定制厨房阳台推拉门移门客厅卫生间中空双层钢化玻璃隔断钛镁合金 [SEP] 289.0 to 668.0 [SEP] 848941372614 [SEP] 咖啡浓缩液鲜萃黑咖啡浓缩液冰美式官方旗舰店正品冷萃液体咖啡 [SEP] 29.0 to 99.0 [SEP] 911714890600 [SEP] 咖啡浓缩液1L酷迪冰美式商用液体黑咖啡生椰拿铁专用纯冷萃咖啡液 [SEP] 17.0 to 61.0 [SEP] 902362914676 [SEP] 瑞幸咖啡冷萃咖啡液0糖0脂速溶浓缩美式黑咖啡生椰拿铁25ML*36杯 [SEP] 9.0 to 29.0 [SEP] 660843033409 [SEP] 金猫浓缩咖啡液商用意式咖啡液美式生椰拿铁奶茶店专用原料1L盒装 [SEP] 26.0 to 98.0 [SEP] 729217440955 [SEP] 美式咖啡浓缩液云南意式黑咖啡速溶咖啡胶囊提神0脂0糖冷萃咖啡液 [SEP] 29.0 [SEP] 729626756951 [SEP] 隅田川锁鲜小红条意式速溶咖啡浓缩液冰美式拿铁黑咖啡萃取液条装 [SEP] 99.0 to 199.0 [SEP] 687918168949 [SEP] 优知尚冷萃浓缩咖啡液0蔗糖 生椰拿铁鲜萃冰美式咖啡原液商用1L [SEP] 70.0 to 732.0 [SEP] 908430899614 [SEP] 鲜萃浓缩咖啡原液咖啡液生椰拿铁美式拿铁提神黑咖啡液速溶冲泡 [SEP] 9.0 to 53.0 [SEP] 825376451333 [SEP] 云南鲜萃浓缩液体黑咖啡0脂健身提神美式拿铁云南小粒咖啡 [SEP] 4.0 to 20.0 [SEP] 890807694290 [SEP] 冷萃隅浓缩咖啡液袋装原液冰美式拿铁提神黑咖啡速溶冲泡0脂减燃 [SEP] 10.0 to 29.0 [SEP] 924239422365 [SEP] 意式浓缩咖啡液生椰拿铁黑咖啡冷萃咖啡液果咖奶茶店专用商用原料 [SEP] 42.0 to 508.0 [SEP] 897593886644 [SEP] 【U先试用】Seesaw斑马浓缩咖啡液0脂0蔗糖意式拼配斑马挂耳咖啡 [SEP] 59.0 [SEP] 719991247576 [SEP] 魔饮moins醇妙浓缩冷萃咖啡液100%阿拉比卡原液体黑咖啡冰美式1L [SEP] 38.0 to 65.0 [SEP] 845329408351 [SEP] 连咖啡冰川火山滴滤咖啡冷萃咖啡液美式黑咖啡浓缩液4颗 [SEP] 29.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"930059867330\", \"680303286035\", \"731470812995\", \"944495680345\", \"892924173638\", \"621966468591\", \"848941372614\", \"911714890600\", \"902362914676\", \"660843033409\", \"729217440955\", \"729626756951\", \"687918168949\", \"908430899614\", \"825376451333\", \"890807694290\", \"924239422365\", \"897593886644\", \"719991247576\", \"845329408351\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "next >",
+          "930059867330",
+          "680303286035",
+          "731470812995",
+          "944495680345",
+          "892924173638",
+          "621966468591",
+          "848941372614",
+          "911714890600",
+          "902362914676",
+          "660843033409",
+          "729217440955",
+          "729626756951",
+          "687918168949",
+          "908430899614",
+          "825376451333",
+          "890807694290",
+          "924239422365",
+          "897593886644",
+          "719991247576",
+          "845329408351"
+        ]
+      },
+      "raw_model_response": "Thought: 当前搜索词包含“120元”价格字符串，导致返回结果较杂且多为商用或非目标风味商品。用户显式需求是120元左右的咖啡液，画像及近期搜索显示其偏好水果风味（如水蜜桃、橙子、葡萄）及30杯装鲜萃咖啡液，先返回搜索页去掉价格噪声并按核心品类与风味属性重新检索。\nAction: click[back to search]",
+      "raw_extracted_action": "click[back to search]",
+      "normalized_action": "click[back to search]",
+      "executed_action": "click[back to search]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "WebShop [SEP] 有没有120元左右的咖啡液？ [SEP] 有没有120元左右的咖啡液？ [SEP] Search\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+      "post_step_observation_sent": "WebShop [SEP] 有没有120元左右的咖啡液？ [SEP] 有没有120元左右的咖啡液？ [SEP] Search\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+      "post_step_available_actions": {
+        "has_search_bar": true,
+        "clickables": [
+          "search"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "search",
+        "current_item_asin": null,
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {},
+        "option_insertion_order": [],
+        "group_revisit_counts": {},
+        "unselected_groups": [],
+        "single_valid_groups": {},
+        "initial_price_range": null,
+        "displayed_price": null,
+        "price_driver_group": null,
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": "120元 咖啡液",
+        "no_progress_search_streak": 1,
+        "search_bounced_via_back_to_search": true,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "8e832c037f8fb0794dab8a2599cea959de84585ddb157c42724fbb8de42509eb",
+      "latency_s": 0.0088,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_019_62eb4e72/turn_000_start.json",
+      "obs_file_sha256": "9dd62c2e62b632ec9a6a86ed41d5db5b0984a61415413234f4822e6140122bcd",
+      "obs_file_utf8_bytes": 12243,
+      "obs_char_len": 1948,
+      "obs_utf8_bytes": 3116,
+      "obs_sha256": "8e832c037f8fb0794dab8a2599cea959de84585ddb157c42724fbb8de42509eb",
+      "obs_available_actions_sha256": "b992276a4f7a26a6f1d42fd30c8f821db7c3e1102e522c565a5129a9e0cb5e0d",
+      "obs_messages_sha256": "66b848a9466865cfbbdb201cdfeb4a5ec7c5e92212a7476352252aecf8e25103",
+      "teacher_ack_obs_file_sha256": "9dd62c2e62b632ec",
+      "teacher_ack_obs_sha256": "9dd62c2e62b632ec",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 1
+    },
+    {
+      "turn_1based": 3,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "WebShop [SEP] 有没有120元左右的咖啡液？ [SEP] 有没有120元左右的咖啡液？ [SEP] Search\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+      "policy_observation_sent": "WebShop [SEP] 有没有120元左右的咖啡液？ [SEP] 有没有120元左右的咖啡液？ [SEP] Search\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+      "available_actions": {
+        "has_search_bar": true,
+        "clickables": [
+          "search"
+        ]
+      },
+      "raw_model_response": "Thought: 已回到搜索页。用户的显式需求是120元左右的咖啡液，结合其近期搜索过包含水蜜桃、橙子、葡萄口味及30杯装的鲜萃咖啡液的偏好线索，先去掉价格词、不强行限定品牌，使用核心品类与水果风味关键词进行检索。\nAction: search[鲜萃咖啡液 水蜜桃 橙子 葡萄]",
+      "raw_extracted_action": "search[鲜萃咖啡液 水蜜桃 橙子 葡萄]",
+      "normalized_action": "search[鲜萃咖啡液 水蜜桃 橙子 葡萄]",
+      "executed_action": "search[鲜萃咖啡液 水蜜桃 橙子 葡萄]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 有没有120元左右的咖啡液？ [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 896951160013 [SEP] F5风味鲜萃咖啡液山姆艾弗五浓缩蜜桃甜橙葡萄三风味混合13g*30颗 [SEP] 120.0 [SEP] 638794206068 [SEP] @once吉饮意式鲜萃浓缩咖啡液美式拿铁冷泡便携即溶提神黑咖啡 [SEP] 39.0 to 98.0 [SEP] 932093068568 [SEP] 瑞幸同款冷冻西瓜汁橙c美式浓缩液原浆速冻柠檬葡萄汁冷萃咖啡液 [SEP] 7.0 to 71.0 [SEP] 820629250147 [SEP] 国内现货日本LUPICIA黑加仑白桃葡萄菠萝水果花草茶不含咖啡因 [SEP] 84.0 to 105.0 [SEP] 754552038971 [SEP] 润唇膏儿童滚珠式唇油保湿滋润春秋冬天口油学生儿童水果蜂蜜草莓 [SEP] 6.0 to 13.0 [SEP] 713615415301 [SEP] 奥迪双钻果宝特攻3果元天尊果宝战神小果 菠萝香橙战宝魔霸天王 [SEP] 18.0 to 299.0 [SEP] 884979816909 [SEP] 韩妃花萃香水蜡染植物留香盖白发色泽炫彩自然黑栗棕染发剂膏同款 [SEP] 20.0 to 29.0 [SEP] 676142268075 [SEP] 工业级油溶性色素 蜡烛柴油检漏油液压油染色剂 荧光黄染料100克 [SEP] 25.0 to 80.0 [SEP] 848941372614 [SEP] 咖啡浓缩液鲜萃黑咖啡浓缩液冰美式官方旗舰店正品冷萃液体咖啡 [SEP] 29.0 to 99.0 [SEP] 825376451333 [SEP] 云南鲜萃浓缩液体黑咖啡0脂健身提神美式拿铁云南小粒咖啡 [SEP] 4.0 to 20.0 [SEP] 731470812995 [SEP] 百利鲜冷萃咖啡液商用美式超浓缩黑咖啡生椰拿铁冰咖啡浓缩液鲜萃 [SEP] 14.0 to 300.0 [SEP] 680303286035 [SEP] 隅田川意式速溶锁鲜小红条速溶美式冷萃咖啡萃取液浓缩液偶田川 [SEP] 199.0 [SEP] 898078432912 [SEP] @once吉饮意式鲜萃浓缩咖啡液便携小青管氮气咖啡茉莉风味黑咖啡 [SEP] 34.0 to 44.0 [SEP] 687918168949 [SEP] 优知尚冷萃浓缩咖啡液0蔗糖 生椰拿铁鲜萃冰美式咖啡原液商用1L [SEP] 70.0 to 732.0 [SEP] 908430899614 [SEP] 鲜萃浓缩咖啡原液咖啡液生椰拿铁美式拿铁提神黑咖啡液速溶冲泡 [SEP] 9.0 to 53.0 [SEP] 704003756028 [SEP] 纯粹计划鲜萃咖啡液浓缩黑咖啡双倍醇厚美式拿铁尝鲜4条装 [SEP] 34.0 [SEP] 930059867330 [SEP] 瑞幸咖啡冷萃咖啡液0脂速溶浓缩冰美式黑咖啡生椰拿铁榛果 [SEP] 22.0 to 74.0 [SEP] 918346915093 [SEP] 盒马代购鲜萃意式咖啡液15g*20速溶咖啡液冷热冲泡饮品0糖0脂顺滑 [SEP] 32.0 [SEP] 916606190107 [SEP] 【淘金币专属】新升级鲜萃咖啡液15ml*10袋咖啡浓缩液0蔗糖0脂 [SEP] 108.0 [SEP] 914154516389 [SEP] 远方的梦想金猫现磨鲜萃浓缩咖啡液20倍浓缩阿拉比卡咖啡豆0脂肪 [SEP] 39.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"896951160013\", \"638794206068\", \"932093068568\", \"820629250147\", \"754552038971\", \"713615415301\", \"884979816909\", \"676142268075\", \"848941372614\", \"825376451333\", \"731470812995\", \"680303286035\", \"898078432912\", \"687918168949\", \"908430899614\", \"704003756028\", \"930059867330\", \"918346915093\", \"916606190107\", \"914154516389\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 有没有120元左右的咖啡液？ [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 896951160013 [SEP] F5风味鲜萃咖啡液山姆艾弗五浓缩蜜桃甜橙葡萄三风味混合13g*30颗 [SEP] 120.0 [SEP] 638794206068 [SEP] @once吉饮意式鲜萃浓缩咖啡液美式拿铁冷泡便携即溶提神黑咖啡 [SEP] 39.0 to 98.0 [SEP] 932093068568 [SEP] 瑞幸同款冷冻西瓜汁橙c美式浓缩液原浆速冻柠檬葡萄汁冷萃咖啡液 [SEP] 7.0 to 71.0 [SEP] 820629250147 [SEP] 国内现货日本LUPICIA黑加仑白桃葡萄菠萝水果花草茶不含咖啡因 [SEP] 84.0 to 105.0 [SEP] 754552038971 [SEP] 润唇膏儿童滚珠式唇油保湿滋润春秋冬天口油学生儿童水果蜂蜜草莓 [SEP] 6.0 to 13.0 [SEP] 713615415301 [SEP] 奥迪双钻果宝特攻3果元天尊果宝战神小果 菠萝香橙战宝魔霸天王 [SEP] 18.0 to 299.0 [SEP] 884979816909 [SEP] 韩妃花萃香水蜡染植物留香盖白发色泽炫彩自然黑栗棕染发剂膏同款 [SEP] 20.0 to 29.0 [SEP] 676142268075 [SEP] 工业级油溶性色素 蜡烛柴油检漏油液压油染色剂 荧光黄染料100克 [SEP] 25.0 to 80.0 [SEP] 848941372614 [SEP] 咖啡浓缩液鲜萃黑咖啡浓缩液冰美式官方旗舰店正品冷萃液体咖啡 [SEP] 29.0 to 99.0 [SEP] 825376451333 [SEP] 云南鲜萃浓缩液体黑咖啡0脂健身提神美式拿铁云南小粒咖啡 [SEP] 4.0 to 20.0 [SEP] 731470812995 [SEP] 百利鲜冷萃咖啡液商用美式超浓缩黑咖啡生椰拿铁冰咖啡浓缩液鲜萃 [SEP] 14.0 to 300.0 [SEP] 680303286035 [SEP] 隅田川意式速溶锁鲜小红条速溶美式冷萃咖啡萃取液浓缩液偶田川 [SEP] 199.0 [SEP] 898078432912 [SEP] @once吉饮意式鲜萃浓缩咖啡液便携小青管氮气咖啡茉莉风味黑咖啡 [SEP] 34.0 to 44.0 [SEP] 687918168949 [SEP] 优知尚冷萃浓缩咖啡液0蔗糖 生椰拿铁鲜萃冰美式咖啡原液商用1L [SEP] 70.0 to 732.0 [SEP] 908430899614 [SEP] 鲜萃浓缩咖啡原液咖啡液生椰拿铁美式拿铁提神黑咖啡液速溶冲泡 [SEP] 9.0 to 53.0 [SEP] 704003756028 [SEP] 纯粹计划鲜萃咖啡液浓缩黑咖啡双倍醇厚美式拿铁尝鲜4条装 [SEP] 34.0 [SEP] 930059867330 [SEP] 瑞幸咖啡冷萃咖啡液0脂速溶浓缩冰美式黑咖啡生椰拿铁榛果 [SEP] 22.0 to 74.0 [SEP] 918346915093 [SEP] 盒马代购鲜萃意式咖啡液15g*20速溶咖啡液冷热冲泡饮品0糖0脂顺滑 [SEP] 32.0 [SEP] 916606190107 [SEP] 【淘金币专属】新升级鲜萃咖啡液15ml*10袋咖啡浓缩液0蔗糖0脂 [SEP] 108.0 [SEP] 914154516389 [SEP] 远方的梦想金猫现磨鲜萃浓缩咖啡液20倍浓缩阿拉比卡咖啡豆0脂肪 [SEP] 39.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"896951160013\", \"638794206068\", \"932093068568\", \"820629250147\", \"754552038971\", \"713615415301\", \"884979816909\", \"676142268075\", \"848941372614\", \"825376451333\", \"731470812995\", \"680303286035\", \"898078432912\", \"687918168949\", \"908430899614\", \"704003756028\", \"930059867330\", \"918346915093\", \"916606190107\", \"914154516389\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "next >",
+          "896951160013",
+          "638794206068",
+          "932093068568",
+          "820629250147",
+          "754552038971",
+          "713615415301",
+          "884979816909",
+          "676142268075",
+          "848941372614",
+          "825376451333",
+          "731470812995",
+          "680303286035",
+          "898078432912",
+          "687918168949",
+          "908430899614",
+          "704003756028",
+          "930059867330",
+          "918346915093",
+          "916606190107",
+          "914154516389"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "results",
+        "current_item_asin": null,
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {},
+        "option_insertion_order": [],
+        "group_revisit_counts": {},
+        "unselected_groups": [],
+        "single_valid_groups": {},
+        "initial_price_range": null,
+        "displayed_price": null,
+        "price_driver_group": null,
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": "鲜萃咖啡液 水蜜桃 橙子 葡萄",
+        "no_progress_search_streak": 1,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "a60ca360b84ef3e12714cd5968de62f175ef8eab57aecbd8b0390814fe5fd705",
+      "latency_s": 0.0372,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_019_62eb4e72/turn_001_step.json",
+      "obs_file_sha256": "3efaa1b9756bfd6c760c6fef4aa19db64fc4a0b03842bd3bf5fdfdb58851d6c9",
+      "obs_file_utf8_bytes": 1125,
+      "obs_char_len": 90,
+      "obs_utf8_bytes": 162,
+      "obs_sha256": "a60ca360b84ef3e12714cd5968de62f175ef8eab57aecbd8b0390814fe5fd705",
+      "obs_available_actions_sha256": "e6398a35d6641cb51fe81c4c8b3590ddc75704235854a3894b95eee3ef5abc77",
+      "obs_messages_sha256": null,
+      "teacher_ack_obs_file_sha256": "3efaa1b9756bfd6c",
+      "teacher_ack_obs_sha256": "3efaa1b9756bfd6c",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 2
+    },
+    {
+      "turn_1based": 4,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 有没有120元左右的咖啡液？ [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 896951160013 [SEP] F5风味鲜萃咖啡液山姆艾弗五浓缩蜜桃甜橙葡萄三风味混合13g*30颗 [SEP] 120.0 [SEP] 638794206068 [SEP] @once吉饮意式鲜萃浓缩咖啡液美式拿铁冷泡便携即溶提神黑咖啡 [SEP] 39.0 to 98.0 [SEP] 932093068568 [SEP] 瑞幸同款冷冻西瓜汁橙c美式浓缩液原浆速冻柠檬葡萄汁冷萃咖啡液 [SEP] 7.0 to 71.0 [SEP] 820629250147 [SEP] 国内现货日本LUPICIA黑加仑白桃葡萄菠萝水果花草茶不含咖啡因 [SEP] 84.0 to 105.0 [SEP] 754552038971 [SEP] 润唇膏儿童滚珠式唇油保湿滋润春秋冬天口油学生儿童水果蜂蜜草莓 [SEP] 6.0 to 13.0 [SEP] 713615415301 [SEP] 奥迪双钻果宝特攻3果元天尊果宝战神小果 菠萝香橙战宝魔霸天王 [SEP] 18.0 to 299.0 [SEP] 884979816909 [SEP] 韩妃花萃香水蜡染植物留香盖白发色泽炫彩自然黑栗棕染发剂膏同款 [SEP] 20.0 to 29.0 [SEP] 676142268075 [SEP] 工业级油溶性色素 蜡烛柴油检漏油液压油染色剂 荧光黄染料100克 [SEP] 25.0 to 80.0 [SEP] 848941372614 [SEP] 咖啡浓缩液鲜萃黑咖啡浓缩液冰美式官方旗舰店正品冷萃液体咖啡 [SEP] 29.0 to 99.0 [SEP] 825376451333 [SEP] 云南鲜萃浓缩液体黑咖啡0脂健身提神美式拿铁云南小粒咖啡 [SEP] 4.0 to 20.0 [SEP] 731470812995 [SEP] 百利鲜冷萃咖啡液商用美式超浓缩黑咖啡生椰拿铁冰咖啡浓缩液鲜萃 [SEP] 14.0 to 300.0 [SEP] 680303286035 [SEP] 隅田川意式速溶锁鲜小红条速溶美式冷萃咖啡萃取液浓缩液偶田川 [SEP] 199.0 [SEP] 898078432912 [SEP] @once吉饮意式鲜萃浓缩咖啡液便携小青管氮气咖啡茉莉风味黑咖啡 [SEP] 34.0 to 44.0 [SEP] 687918168949 [SEP] 优知尚冷萃浓缩咖啡液0蔗糖 生椰拿铁鲜萃冰美式咖啡原液商用1L [SEP] 70.0 to 732.0 [SEP] 908430899614 [SEP] 鲜萃浓缩咖啡原液咖啡液生椰拿铁美式拿铁提神黑咖啡液速溶冲泡 [SEP] 9.0 to 53.0 [SEP] 704003756028 [SEP] 纯粹计划鲜萃咖啡液浓缩黑咖啡双倍醇厚美式拿铁尝鲜4条装 [SEP] 34.0 [SEP] 930059867330 [SEP] 瑞幸咖啡冷萃咖啡液0脂速溶浓缩冰美式黑咖啡生椰拿铁榛果 [SEP] 22.0 to 74.0 [SEP] 918346915093 [SEP] 盒马代购鲜萃意式咖啡液15g*20速溶咖啡液冷热冲泡饮品0糖0脂顺滑 [SEP] 32.0 [SEP] 916606190107 [SEP] 【淘金币专属】新升级鲜萃咖啡液15ml*10袋咖啡浓缩液0蔗糖0脂 [SEP] 108.0 [SEP] 914154516389 [SEP] 远方的梦想金猫现磨鲜萃浓缩咖啡液20倍浓缩阿拉比卡咖啡豆0脂肪 [SEP] 39.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"896951160013\", \"638794206068\", \"932093068568\", \"820629250147\", \"754552038971\", \"713615415301\", \"884979816909\", \"676142268075\", \"848941372614\", \"825376451333\", \"731470812995\", \"680303286035\", \"898078432912\", \"687918168949\", \"908430899614\", \"704003756028\", \"930059867330\", \"918346915093\", \"916606190107\", \"914154516389\"]",
+      "policy_observation_sent": "Instruction: [SEP] 有没有120元左右的咖啡液？ [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 896951160013 [SEP] F5风味鲜萃咖啡液山姆艾弗五浓缩蜜桃甜橙葡萄三风味混合13g*30颗 [SEP] 120.0 [SEP] 638794206068 [SEP] @once吉饮意式鲜萃浓缩咖啡液美式拿铁冷泡便携即溶提神黑咖啡 [SEP] 39.0 to 98.0 [SEP] 932093068568 [SEP] 瑞幸同款冷冻西瓜汁橙c美式浓缩液原浆速冻柠檬葡萄汁冷萃咖啡液 [SEP] 7.0 to 71.0 [SEP] 820629250147 [SEP] 国内现货日本LUPICIA黑加仑白桃葡萄菠萝水果花草茶不含咖啡因 [SEP] 84.0 to 105.0 [SEP] 754552038971 [SEP] 润唇膏儿童滚珠式唇油保湿滋润春秋冬天口油学生儿童水果蜂蜜草莓 [SEP] 6.0 to 13.0 [SEP] 713615415301 [SEP] 奥迪双钻果宝特攻3果元天尊果宝战神小果 菠萝香橙战宝魔霸天王 [SEP] 18.0 to 299.0 [SEP] 884979816909 [SEP] 韩妃花萃香水蜡染植物留香盖白发色泽炫彩自然黑栗棕染发剂膏同款 [SEP] 20.0 to 29.0 [SEP] 676142268075 [SEP] 工业级油溶性色素 蜡烛柴油检漏油液压油染色剂 荧光黄染料100克 [SEP] 25.0 to 80.0 [SEP] 848941372614 [SEP] 咖啡浓缩液鲜萃黑咖啡浓缩液冰美式官方旗舰店正品冷萃液体咖啡 [SEP] 29.0 to 99.0 [SEP] 825376451333 [SEP] 云南鲜萃浓缩液体黑咖啡0脂健身提神美式拿铁云南小粒咖啡 [SEP] 4.0 to 20.0 [SEP] 731470812995 [SEP] 百利鲜冷萃咖啡液商用美式超浓缩黑咖啡生椰拿铁冰咖啡浓缩液鲜萃 [SEP] 14.0 to 300.0 [SEP] 680303286035 [SEP] 隅田川意式速溶锁鲜小红条速溶美式冷萃咖啡萃取液浓缩液偶田川 [SEP] 199.0 [SEP] 898078432912 [SEP] @once吉饮意式鲜萃浓缩咖啡液便携小青管氮气咖啡茉莉风味黑咖啡 [SEP] 34.0 to 44.0 [SEP] 687918168949 [SEP] 优知尚冷萃浓缩咖啡液0蔗糖 生椰拿铁鲜萃冰美式咖啡原液商用1L [SEP] 70.0 to 732.0 [SEP] 908430899614 [SEP] 鲜萃浓缩咖啡原液咖啡液生椰拿铁美式拿铁提神黑咖啡液速溶冲泡 [SEP] 9.0 to 53.0 [SEP] 704003756028 [SEP] 纯粹计划鲜萃咖啡液浓缩黑咖啡双倍醇厚美式拿铁尝鲜4条装 [SEP] 34.0 [SEP] 930059867330 [SEP] 瑞幸咖啡冷萃咖啡液0脂速溶浓缩冰美式黑咖啡生椰拿铁榛果 [SEP] 22.0 to 74.0 [SEP] 918346915093 [SEP] 盒马代购鲜萃意式咖啡液15g*20速溶咖啡液冷热冲泡饮品0糖0脂顺滑 [SEP] 32.0 [SEP] 916606190107 [SEP] 【淘金币专属】新升级鲜萃咖啡液15ml*10袋咖啡浓缩液0蔗糖0脂 [SEP] 108.0 [SEP] 914154516389 [SEP] 远方的梦想金猫现磨鲜萃浓缩咖啡液20倍浓缩阿拉比卡咖啡豆0脂肪 [SEP] 39.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"896951160013\", \"638794206068\", \"932093068568\", \"820629250147\", \"754552038971\", \"713615415301\", \"884979816909\", \"676142268075\", \"848941372614\", \"825376451333\", \"731470812995\", \"680303286035\", \"898078432912\", \"687918168949\", \"908430899614\", \"704003756028\", \"930059867330\", \"918346915093\", \"916606190107\", \"914154516389\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "next >",
+          "896951160013",
+          "638794206068",
+          "932093068568",
+          "820629250147",
+          "754552038971",
+          "713615415301",
+          "884979816909",
+          "676142268075",
+          "848941372614",
+          "825376451333",
+          "731470812995",
+          "680303286035",
+          "898078432912",
+          "687918168949",
+          "908430899614",
+          "704003756028",
+          "930059867330",
+          "918346915093",
+          "916606190107",
+          "914154516389"
+        ]
+      },
+      "raw_model_response": "Thought: 搜索结果第一条商品896951160013“F5风味鲜萃咖啡液山姆艾弗五浓缩蜜桃甜橙葡萄三风味混合13g*30颗”标价120.0元，既符合用户“120元左右的咖啡液”显式需求，也契合其近期搜索的水果三风味及30杯装鲜萃咖啡液偏好，先点击进入详情页核验规格与具体信息。\nAction: click[896951160013]",
+      "raw_extracted_action": "click[896951160013]",
+      "normalized_action": "click[896951160013]",
+      "executed_action": "click[896951160013]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 有没有120元左右的咖啡液？ [SEP] Back to Search [SEP] < Prev [SEP] 总净含量 [SEP] 30杯 [SEP] 口味 [SEP] 水蜜桃 | 甜橙 | 葡萄 3口味混合装 [SEP] F5风味鲜萃咖啡液山姆艾弗五浓缩蜜桃甜橙葡萄三风味混合13g*30颗 [SEP] 价格: 120.0 [SEP] 店铺: 猫沃休闲食品店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"30杯\", \"水蜜桃 | 甜橙 | 葡萄 3口味混合装\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 有没有120元左右的咖啡液？ [SEP] Back to Search [SEP] < Prev [SEP] 总净含量 [SEP] 30杯 [SEP] 口味 [SEP] 水蜜桃 | 甜橙 | 葡萄 3口味混合装 [SEP] F5风味鲜萃咖啡液山姆艾弗五浓缩蜜桃甜橙葡萄三风味混合13g*30颗 [SEP] 价格: 120.0 [SEP] 店铺: 猫沃休闲食品店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"总净含量(未选中；仅1个可选项 '30杯'，不会自动选中)\", \"口味(未选中；仅1个可选项 '水蜜桃 | 甜橙 | 葡萄 3口味混合装'，不会自动选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"30杯\", \"水蜜桃 | 甜橙 | 葡萄 3口味混合装\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "30杯",
+          "水蜜桃 | 甜橙 | 葡萄 3口味混合装"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item",
+        "current_item_asin": "896951160013",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {},
+        "option_insertion_order": [],
+        "group_revisit_counts": {},
+        "unselected_groups": [
+          "总净含量",
+          "口味"
+        ],
+        "single_valid_groups": {
+          "总净含量": "30杯",
+          "口味": "水蜜桃 | 甜橙 | 葡萄 3口味混合装"
+        },
+        "initial_price_range": {
+          "low": 120.0,
+          "high": 120.0,
+          "is_range": false,
+          "raw_text": "120.0"
+        },
+        "displayed_price": {
+          "low": 120.0,
+          "high": 120.0,
+          "is_range": false,
+          "raw_text": "120.0"
+        },
+        "price_driver_group": null,
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "0ae7b5c051a2fba5778a4dcf42a0479d25e3944d33f58e1f3ebdea168b4bb046",
+      "latency_s": 0.0178,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_019_62eb4e72/turn_002_step.json",
+      "obs_file_sha256": "9efef716a30741f45d8418d690e829110d7c5551fedf3a110d559c8fc7696f9e",
+      "obs_file_utf8_bytes": 4586,
+      "obs_char_len": 1939,
+      "obs_utf8_bytes": 3085,
+      "obs_sha256": "0ae7b5c051a2fba5778a4dcf42a0479d25e3944d33f58e1f3ebdea168b4bb046",
+      "obs_available_actions_sha256": "6420ec5da566a1e268385a94c302847bc992f492c97cb0e7d4947fe45c437583",
+      "obs_messages_sha256": null,
+      "teacher_ack_obs_file_sha256": "9efef716a30741f4",
+      "teacher_ack_obs_sha256": "9efef716a30741f4",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 3
+    },
+    {
+      "turn_1based": 5,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 有没有120元左右的咖啡液？ [SEP] Back to Search [SEP] < Prev [SEP] 总净含量 [SEP] 30杯 [SEP] 口味 [SEP] 水蜜桃 | 甜橙 | 葡萄 3口味混合装 [SEP] F5风味鲜萃咖啡液山姆艾弗五浓缩蜜桃甜橙葡萄三风味混合13g*30颗 [SEP] 价格: 120.0 [SEP] 店铺: 猫沃休闲食品店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"30杯\", \"水蜜桃 | 甜橙 | 葡萄 3口味混合装\"]",
+      "policy_observation_sent": "Instruction: [SEP] 有没有120元左右的咖啡液？ [SEP] Back to Search [SEP] < Prev [SEP] 总净含量 [SEP] 30杯 [SEP] 口味 [SEP] 水蜜桃 | 甜橙 | 葡萄 3口味混合装 [SEP] F5风味鲜萃咖啡液山姆艾弗五浓缩蜜桃甜橙葡萄三风味混合13g*30颗 [SEP] 价格: 120.0 [SEP] 店铺: 猫沃休闲食品店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"总净含量(未选中；仅1个可选项 '30杯'，不会自动选中)\", \"口味(未选中；仅1个可选项 '水蜜桃 | 甜橙 | 葡萄 3口味混合装'，不会自动选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"30杯\", \"水蜜桃 | 甜橙 | 葡萄 3口味混合装\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "30杯",
+          "水蜜桃 | 甜橙 | 葡萄 3口味混合装"
+        ]
+      },
+      "raw_model_response": "Thought: 商品896951160013为“F5风味鲜萃咖啡液山姆艾弗五浓缩蜜桃甜橙葡萄三风味混合13g*30颗”，页面标价120.0元且两个规格组各仅有一项，符合用户“120元左右的咖啡液”显式需求，同时其总净含量“30杯”与口味“水蜜桃 | 甜橙 | 葡萄 3口味混合装”均贴合用户画像与近期搜索偏好。先显式选中总净含量规格“30杯”。\nAction: click[30杯]",
+      "raw_extracted_action": "click[30杯]",
+      "normalized_action": "click[30杯]",
+      "executed_action": "click[30杯]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 有没有120元左右的咖啡液？ [SEP] Back to Search [SEP] < Prev [SEP] 总净含量 [SEP] 30杯 [SEP] 口味 [SEP] 水蜜桃 | 甜橙 | 葡萄 3口味混合装 [SEP] F5风味鲜萃咖啡液山姆艾弗五浓缩蜜桃甜橙葡萄三风味混合13g*30颗 [SEP] 价格: 120 [SEP] 店铺: 猫沃休闲食品店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"30杯\", \"水蜜桃 | 甜橙 | 葡萄 3口味混合装\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 有没有120元左右的咖啡液？ [SEP] Back to Search [SEP] < Prev [SEP] 总净含量 [SEP] 30杯 [SEP] 口味 [SEP] 水蜜桃 | 甜橙 | 葡萄 3口味混合装 [SEP] F5风味鲜萃咖啡液山姆艾弗五浓缩蜜桃甜橙葡萄三风味混合13g*30颗 [SEP] 价格: 120 [SEP] 店铺: 猫沃休闲食品店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"总净含量\": \"30杯\"} | 未选规格组: [\"口味(未选中；仅1个可选项 '水蜜桃 | 甜橙 | 葡萄 3口味混合装'，不会自动选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"30杯\", \"水蜜桃 | 甜橙 | 葡萄 3口味混合装\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "30杯",
+          "水蜜桃 | 甜橙 | 葡萄 3口味混合装"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item",
+        "current_item_asin": "896951160013",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {
+          "总净含量": "30杯"
+        },
+        "option_insertion_order": [
+          "总净含量"
+        ],
+        "group_revisit_counts": {},
+        "unselected_groups": [
+          "口味"
+        ],
+        "single_valid_groups": {
+          "总净含量": "30杯",
+          "口味": "水蜜桃 | 甜橙 | 葡萄 3口味混合装"
+        },
+        "initial_price_range": {
+          "low": 120.0,
+          "high": 120.0,
+          "is_range": false,
+          "raw_text": "120.0"
+        },
+        "displayed_price": {
+          "low": 120.0,
+          "high": 120.0,
+          "is_range": false,
+          "raw_text": "120"
+        },
+        "price_driver_group": "总净含量",
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "75b294fbc99a64632228197c8c1210203dd86376163e2d71d3c00bb6e9eb7ebc",
+      "latency_s": 0.0074,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_019_62eb4e72/turn_003_step.json",
+      "obs_file_sha256": "94d814ca13e0b95de106240a5f22554918d8a66efa5caeae7efd3dad94861d13",
+      "obs_file_utf8_bytes": 2175,
+      "obs_char_len": 574,
+      "obs_utf8_bytes": 1022,
+      "obs_sha256": "75b294fbc99a64632228197c8c1210203dd86376163e2d71d3c00bb6e9eb7ebc",
+      "obs_available_actions_sha256": "2de53f12f804b32ea94516ed892a7fd8c807ebe3ff0221d8ba061dccfdf5dac1",
+      "obs_messages_sha256": null,
+      "teacher_ack_obs_file_sha256": "94d814ca13e0b95d",
+      "teacher_ack_obs_sha256": "94d814ca13e0b95d",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 4
+    },
+    {
+      "turn_1based": 6,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 有没有120元左右的咖啡液？ [SEP] Back to Search [SEP] < Prev [SEP] 总净含量 [SEP] 30杯 [SEP] 口味 [SEP] 水蜜桃 | 甜橙 | 葡萄 3口味混合装 [SEP] F5风味鲜萃咖啡液山姆艾弗五浓缩蜜桃甜橙葡萄三风味混合13g*30颗 [SEP] 价格: 120 [SEP] 店铺: 猫沃休闲食品店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"30杯\", \"水蜜桃 | 甜橙 | 葡萄 3口味混合装\"]",
+      "policy_observation_sent": "Instruction: [SEP] 有没有120元左右的咖啡液？ [SEP] Back to Search [SEP] < Prev [SEP] 总净含量 [SEP] 30杯 [SEP] 口味 [SEP] 水蜜桃 | 甜橙 | 葡萄 3口味混合装 [SEP] F5风味鲜萃咖啡液山姆艾弗五浓缩蜜桃甜橙葡萄三风味混合13g*30颗 [SEP] 价格: 120 [SEP] 店铺: 猫沃休闲食品店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"总净含量\": \"30杯\"} | 未选规格组: [\"口味(未选中；仅1个可选项 '水蜜桃 | 甜橙 | 葡萄 3口味混合装'，不会自动选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"30杯\", \"水蜜桃 | 甜橙 | 葡萄 3口味混合装\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "30杯",
+          "水蜜桃 | 甜橙 | 葡萄 3口味混合装"
+        ]
+      },
+      "raw_model_response": "Thought: 已成功选中总净含量规格“30杯”，当前口味规格组尚未选中。该组选项“水蜜桃 | 甜橙 | 葡萄 3口味混合装”符合用户的水果风味偏好与近期搜索记录，接下来显式点击选中该口味规格。\nAction: click[水蜜桃 | 甜橙 | 葡萄 3口味混合装]",
+      "raw_extracted_action": "click[水蜜桃 | 甜橙 | 葡萄 3口味混合装]",
+      "normalized_action": "click[水蜜桃 | 甜橙 | 葡萄 3口味混合装]",
+      "executed_action": "click[水蜜桃 | 甜橙 | 葡萄 3口味混合装]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 有没有120元左右的咖啡液？ [SEP] Back to Search [SEP] < Prev [SEP] 总净含量 [SEP] 30杯 [SEP] 口味 [SEP] 水蜜桃 | 甜橙 | 葡萄 3口味混合装 [SEP] F5风味鲜萃咖啡液山姆艾弗五浓缩蜜桃甜橙葡萄三风味混合13g*30颗 [SEP] 价格: 120 [SEP] 店铺: 猫沃休闲食品店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"30杯\", \"水蜜桃 | 甜橙 | 葡萄 3口味混合装\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 有没有120元左右的咖啡液？ [SEP] Back to Search [SEP] < Prev [SEP] 总净含量 [SEP] 30杯 [SEP] 口味 [SEP] 水蜜桃 | 甜橙 | 葡萄 3口味混合装 [SEP] F5风味鲜萃咖啡液山姆艾弗五浓缩蜜桃甜橙葡萄三风味混合13g*30颗 [SEP] 价格: 120 [SEP] 店铺: 猫沃休闲食品店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"总净含量\": \"30杯\", \"口味\": \"水蜜桃 | 甜橙 | 葡萄 3口味混合装\"} | 未选规格组: []\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"30杯\", \"水蜜桃 | 甜橙 | 葡萄 3口味混合装\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "30杯",
+          "水蜜桃 | 甜橙 | 葡萄 3口味混合装"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item",
+        "current_item_asin": "896951160013",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {
+          "总净含量": "30杯",
+          "口味": "水蜜桃 | 甜橙 | 葡萄 3口味混合装"
+        },
+        "option_insertion_order": [
+          "总净含量",
+          "口味"
+        ],
+        "group_revisit_counts": {},
+        "unselected_groups": [],
+        "single_valid_groups": {
+          "总净含量": "30杯",
+          "口味": "水蜜桃 | 甜橙 | 葡萄 3口味混合装"
+        },
+        "initial_price_range": {
+          "low": 120.0,
+          "high": 120.0,
+          "is_range": false,
+          "raw_text": "120.0"
+        },
+        "displayed_price": {
+          "low": 120.0,
+          "high": 120.0,
+          "is_range": false,
+          "raw_text": "120"
+        },
+        "price_driver_group": "口味",
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "eeb8dc7a87c2e3c694fc8534bbe3bdaebcbd69d1183162a246f49fbf0f28dbac",
+      "latency_s": 0.0074,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_019_62eb4e72/turn_004_step.json",
+      "obs_file_sha256": "f708b0434996758356ca0e228aa0ded8449b0cb4e9d6173de6f45a2640a4ce5d",
+      "obs_file_utf8_bytes": 2115,
+      "obs_char_len": 552,
+      "obs_utf8_bytes": 968,
+      "obs_sha256": "eeb8dc7a87c2e3c694fc8534bbe3bdaebcbd69d1183162a246f49fbf0f28dbac",
+      "obs_available_actions_sha256": "2de53f12f804b32ea94516ed892a7fd8c807ebe3ff0221d8ba061dccfdf5dac1",
+      "obs_messages_sha256": null,
+      "teacher_ack_obs_file_sha256": "f708b04349967583",
+      "teacher_ack_obs_sha256": "f708b04349967583",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 5
+    },
+    {
+      "turn_1based": 7,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 有没有120元左右的咖啡液？ [SEP] Back to Search [SEP] < Prev [SEP] 总净含量 [SEP] 30杯 [SEP] 口味 [SEP] 水蜜桃 | 甜橙 | 葡萄 3口味混合装 [SEP] F5风味鲜萃咖啡液山姆艾弗五浓缩蜜桃甜橙葡萄三风味混合13g*30颗 [SEP] 价格: 120 [SEP] 店铺: 猫沃休闲食品店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"30杯\", \"水蜜桃 | 甜橙 | 葡萄 3口味混合装\"]",
+      "policy_observation_sent": "Instruction: [SEP] 有没有120元左右的咖啡液？ [SEP] Back to Search [SEP] < Prev [SEP] 总净含量 [SEP] 30杯 [SEP] 口味 [SEP] 水蜜桃 | 甜橙 | 葡萄 3口味混合装 [SEP] F5风味鲜萃咖啡液山姆艾弗五浓缩蜜桃甜橙葡萄三风味混合13g*30颗 [SEP] 价格: 120 [SEP] 店铺: 猫沃休闲食品店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"总净含量\": \"30杯\", \"口味\": \"水蜜桃 | 甜橙 | 葡萄 3口味混合装\"} | 未选规格组: []\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"30杯\", \"水蜜桃 | 甜橙 | 葡萄 3口味混合装\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "30杯",
+          "水蜜桃 | 甜橙 | 葡萄 3口味混合装"
+        ]
+      },
+      "raw_model_response": "Thought: 商品896951160013“F5风味鲜萃咖啡液山姆艾弗五浓缩蜜桃甜橙葡萄三风味混合13g*30颗”已选齐全部规格（总净含量“30杯”、口味“水蜜桃 | 甜橙 | 葡萄 3口味混合装”）。该商品为单价单组合规格，列表价与详情页当前标价均为120元（未展示最终结算价），符合用户“120元左右的咖啡液”显式需求，同时高度契合用户水果风味及30杯装鲜萃咖啡液的近期偏好，直接下单购买。\nAction: click[buy now]",
+      "raw_extracted_action": "click[buy now]",
+      "normalized_action": "click[buy now]",
+      "executed_action": "click[buy now]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Thank you for shopping with us! [SEP] 有没有120元左右的咖啡液？ [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] 896951160013 [SEP] options [SEP] {\"\\u53e3\\u5473\": \"\\u6c34\\u871c\\u6843 | \\u751c\\u6a59 | \\u8461\\u8404 3\\u53e3\\u5473\\u6df7\\u5408\\u88c5\", \"\\u603b\\u51c0\\u542b\\u91cf\": \"30\\u676f\"} [SEP] attrs [SEP] None [SEP] category [SEP] None [SEP] query [SEP] None [SEP] product category [SEP] None [SEP] Target [SEP] asin [SEP] options [SEP] attrs [SEP] price upper [SEP] instuction text [SEP] category [SEP] product category [SEP] query [SEP] Goal [SEP] None [SEP] Reward [SEP] Your score (min 0.0, max 1.0) [SEP] 1.0 [SEP] Reward Details [SEP] None\n\n搜索功能是否可用: False\n\n可点击的按钮: []",
+      "post_step_observation_sent": "Thank you for shopping with us! [SEP] 有没有120元左右的咖啡液？ [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] 896951160013 [SEP] options [SEP] {\"\\u53e3\\u5473\": \"\\u6c34\\u871c\\u6843 | \\u751c\\u6a59 | \\u8461\\u8404 3\\u53e3\\u5473\\u6df7\\u5408\\u88c5\", \"\\u603b\\u51c0\\u542b\\u91cf\": \"30\\u676f\"} [SEP] attrs [SEP] None [SEP] category [SEP] None [SEP] query [SEP] None [SEP] product category [SEP] None [SEP] Target [SEP] asin [SEP] options [SEP] attrs [SEP] price upper [SEP] instuction text [SEP] category [SEP] product category [SEP] query [SEP] Goal [SEP] None [SEP] Reward [SEP] Your score (min 0.0, max 1.0) [SEP] 1.0 [SEP] Reward Details [SEP] None\n\n搜索功能是否可用: False\n\n可点击的按钮: []",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": []
+      },
+      "step_done": true,
+      "terminated_by": "terminal_done",
+      "tracker_state_snapshot": {
+        "page_type": "done",
+        "current_item_asin": "896951160013",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {
+          "总净含量": "30杯",
+          "口味": "水蜜桃 | 甜橙 | 葡萄 3口味混合装"
+        },
+        "option_insertion_order": [
+          "总净含量",
+          "口味"
+        ],
+        "group_revisit_counts": {},
+        "unselected_groups": [],
+        "single_valid_groups": {
+          "总净含量": "30杯",
+          "口味": "水蜜桃 | 甜橙 | 葡萄 3口味混合装"
+        },
+        "initial_price_range": {
+          "low": 120.0,
+          "high": 120.0,
+          "is_range": false,
+          "raw_text": "120.0"
+        },
+        "displayed_price": {
+          "low": 120.0,
+          "high": 120.0,
+          "is_range": false,
+          "raw_text": "120"
+        },
+        "price_driver_group": "口味",
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "2ca2b39988bc0529c97db1885683dc9900e6c60f640a09ae2ba1440850ff6716",
+      "latency_s": 0.0087,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_019_62eb4e72/turn_005_step.json",
+      "obs_file_sha256": "d3f7886ec0276df3a5b220847e4d78990b1bedd5c46db308f715f0d4686a8469",
+      "obs_file_utf8_bytes": 1904,
+      "obs_char_len": 465,
+      "obs_utf8_bytes": 717,
+      "obs_sha256": "2ca2b39988bc0529c97db1885683dc9900e6c60f640a09ae2ba1440850ff6716",
+      "obs_available_actions_sha256": "2de53f12f804b32ea94516ed892a7fd8c807ebe3ff0221d8ba061dccfdf5dac1",
+      "obs_messages_sha256": null,
+      "teacher_ack_obs_file_sha256": "d3f7886ec0276df3",
+      "teacher_ack_obs_sha256": "d3f7886ec0276df3",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 6
+    }
+  ],
+  "terminal_metrics": {
+    "r_loose": 1.0,
+    "r_strict": 1.0,
+    "r_succ": 1.0,
+    "r_finish": 1.0,
+    "r_category": 1.0,
+    "r_attribute": 1.0,
+    "r_option": 1.0,
+    "r_price": 1.0,
+    "r_alpha": 1.0
+  },
+  "terminal_purchase": {
+    "asin": "896951160013",
+    "attributes": [
+      "鲜萃"
+    ],
+    "category": "咖啡/麦片/冲饮›速溶咖啡/咖啡豆/粉›咖啡液",
+    "instruction_text": "推荐一款水蜜桃、橙子和葡萄三种口味混合的鲜萃咖啡液，我需要30杯装，预算价格在120左右。",
+    "name": "F5风味鲜萃咖啡液山姆艾弗五浓缩蜜桃甜橙葡萄三风味混合13g*30颗",
+    "options": {
+      "口味": "水蜜桃 | 甜橙 | 葡萄 3口味混合装",
+      "总净含量": "30杯"
+    },
+    "price": 120.0,
+    "product_category": "",
+    "query": null
+  },
+  "duplicate_or_rejected_submissions": []
+}

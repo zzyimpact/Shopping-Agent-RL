@@ -1,0 +1,1307 @@
+{
+  "schema_version": "sft-v2-delta-session-v2",
+  "session_id": "delta_case_a31_006_8eadb8f4",
+  "anon_case_id": "case_a31_006",
+  "source_candidate_id": "a31_544471594666_t2_d",
+  "task_id": "544471594666",
+  "scenario": "single_persona",
+  "config_type": "teacher_delta",
+  "isolation_level": "restricted_context_procedural",
+  "teacher_actor": "teacher_sub_delta_a31",
+  "harness_version": "v2.2-v2_default",
+  "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+  "env_seed": 1,
+  "max_turns": 30,
+  "branch_turn_1based": 2,
+  "max_teacher_steps": 10,
+  "start_replay_verification_status": "verified_exact",
+  "start_replay_verified_fields": [
+    "branch.available_actions",
+    "branch.env_seed",
+    "branch.policy_observation_sent",
+    "branch.tracker_state_snapshot",
+    "branch.turn_1based",
+    "config.env_seed",
+    "config.harness_config_sha256",
+    "turn.action_valid",
+    "turn.available_actions",
+    "turn.executed_action",
+    "turn.harness_intervention",
+    "turn.intervention_category",
+    "turn.intervention_reason",
+    "turn.normalized_action",
+    "turn.policy_observation_raw",
+    "turn.policy_observation_sent",
+    "turn.post_step_available_actions",
+    "turn.post_step_observation_sent",
+    "turn.raw_extracted_action",
+    "turn.raw_model_response",
+    "turn.sent_to_env",
+    "turn.tracker_state_snapshot"
+  ],
+  "start_replay_unverifiable_fields": [
+    "branch.policy_observation_raw"
+  ],
+  "created_at": "2026-12-18 16:46:41 CST",
+  "updated_at": "2026-12-18 16:48:27 CST",
+  "status": "completed_env",
+  "stop_status": "terminal_done",
+  "stop_note": null,
+  "env_done": true,
+  "prefix_replay_s": 0.024,
+  "env_step_total_s": 0.536,
+  "prefix_raw_responses": [
+    "Thought: 用户明确需要260码的棒球鞋，现货发货且价格不超过190元。当前搜索功能可用，因此先搜索“260码棒球鞋”以找到相关商品，方便后续筛选和选择。  \nAction: search[260码棒球鞋]"
+  ],
+  "prefix_messages": [
+    {
+      "role": "system",
+      "content": "你正在进行一次网上购物模拟，目标是从商品库中选购最符合需求的商品。\n我会提供他们的目标商品以及个人文档。请注意，商品库中存在大量同类商品，你必须通过合理操作，综合分析用户需求和当前页面信息，最终购买到最符合用户要求的商品。\n购物流程采用多轮对话形式，每一轮我会提供当前页面的观察结果，以及你可执行的操作列表。你需要根据当前状态和可选操作，选择并执行最合适的一步。\n\n操作分为两类：\n1. 搜索操作\n    格式：search[关键词]\n    你可以根据当前需求，自主决定搜索关键词。\n    只有在搜索功能可用时，才能使用该操作。\n2. 点击操作\n    格式：click[值]\n    你只能点击当前可用操作列表中的按钮或选项，值必须严格对应操作列表中的内容。\n\n规则说明：\n1. 在点击【购买】前，必须至少选择一个商品规格（如颜色、尺码等）。\n2. 你的目标是综合所有已知信息，通过搜索、筛选和选择，最终购买到“最符合需求的”商品，而非随意购买任意商品。\n3. 如果你给出的操作在当前环境中不可执行，则页面不会有任何变化。\n4. 提示：当你点击某一个商品规格时，页面其他信息不会发生变化，但该规格会被选中。请据此判断后续操作。\n\n输出格式\n在每一步，你必须按照下面格式输出：\nThought: 简要说明你在当前状态下的思考过程和操作依据。\nAction: 用规定格式输出你选择的操作。\n\n用户的个人文档是：{\"交易特征\": {\"优惠券使用率\": 0.4, \"复购率\": 0.65, \"平均客单价\": 233, \"支付方式偏好\": \"支付宝\", \"是否促销敏感\": true, \"近30天消费金额\": 2800, \"近90天订单数\": 12}, \"人口属性\": {\"会员等级\": \"黄金会员\", \"年龄段\": \"35-44, \", \"性别\": \"女\", \"消费等级\": \"中\"}, \"兴趣偏好\": {\"品牌偏好\": [{\"偏好程度\": \"高\", \"品牌名称\": \"Mizuno\"}, {\"偏好程度\": \"中\", \"品牌名称\": \"ASICS\"}, {\"偏好程度\": \"低\", \"品牌名称\": \"New Balance\"}], \"商品属性偏好\": {\"价格区间\": {\"最大值\": 300, \"最小值\": 100}, \"功能\": [\"防滑\", \"快速穿脱\", \"保护脚踝\"], \"尺码偏好\": {\"上衣\": \", \", \"内衣\": \", \", \"裙装\": \", \", \"裤子\": \", \", \"鞋码\": \", \"}, \"材质\": [\"网布\"], \"颜色\": [\"黑色\", \"蓝色\", \"红色\"], \"风格\": [\"实用\", \"简约\"]}, \"类目偏好\": {\"家居生活\": \"中\", \"服饰鞋包\": \"低\", \"母婴儿童\": \"中\", \"运动户外\": \"高\"}}, \"地区信息\": {\"区县\": \"鼓楼区\", \"城市\": \"南京市\", \"时区\": \"UTC+8, \", \"省份\": \"江苏省\"}, \"最后更新时间\": \"2023-07-20T09:15:00Z\", \"注册时间\": \"2021-03-15T14:22:00Z\", \"注册渠道\": \"App\", \"用户标签\": [\"青少年运动装备采购\", \"实用功能导向\", \"现货偏好\"], \"行为特征\": {\"常用设备\": \"安卓手机\", \"日均浏览时长\": 1200, \"最近14天关注店铺\": [], \"最近14天加购商品\": [], \"最近14天搜索关键词\": [\"胶钉底魔术贴垒球比赛棒球鞋\"], \"最近14天收藏商品\": [], \"活跃时间段\": [19, 20, 21], \"近7天访问次数\": 5}}"
+    },
+    {
+      "role": "user",
+      "content": "想找一款260码的棒球鞋，要求现货发货，价格不超过190元。\n\n搜索功能是否可用: True\n\n可点击的按钮: []"
+    },
+    {
+      "role": "assistant",
+      "content": "Thought: 用户明确需要260码的棒球鞋，现货发货且价格不超过190元。当前搜索功能可用，因此先搜索“260码棒球鞋”以找到相关商品，方便后续筛选和选择。  \nAction: search[260码棒球鞋]"
+    },
+    {
+      "role": "user",
+      "content": "Instruction: [SEP] 想找一款260码的棒球鞋，要求现货发货，价格不超过190元。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 645417157623 [SEP] 透气网布 棒球鞋碎钉 垒球训练鞋 童棒训练鞋 棒球教练鞋 [SEP] 170.0 [SEP] 602430967295 [SEP] 现货！中帮 纯白色棒球硬胶钉鞋  场地比赛鞋  棒球鞋比赛鞋 [SEP] 185.0 [SEP] 544471594666 [SEP] 现货 棒球鞋 垒球鞋 胶钉 专业场地比赛用鞋 魔术贴低帮工厂直销 [SEP] 185.0 [SEP] 747515857801 [SEP] 日本MIZUNO美津浓棒垒球鞋训练鞋比赛鞋碎钉防滑鞋底送棒球袜包邮 [SEP] 408.0 [SEP] 710123050591 [SEP] 现货  中帮硬胶钉棒球场地鞋  胶钉垒球鞋 [SEP] 185.0 [SEP] 775012516161 [SEP] 外贸专业棒球鞋男女鞋碎钉垒球鞋青少年休闲运动鞋胶钉比赛训练鞋 [SEP] 179.0 [SEP] 771175071014 [SEP] 外贸单棒球鞋场地鞋碎钉成人青少年垒球鞋透气轻便胶钉训练比赛鞋 [SEP] 179.0 [SEP] 919719455001 [SEP] 全黑低帮网布面棒球训练鞋，简易裁判鞋 [SEP] 165.0 [SEP] 936568135407 [SEP] 透气网布棒球硬胶钉鞋 [SEP] 175.0 [SEP] 724165080821 [SEP] 外贸出口单 成人棒球鞋碎钉场地训练鞋 轻量耐用防滑透气教练鞋 [SEP] 149.0 to 179.0 [SEP] 684657442878 [SEP] 日本Asics亚瑟士儿童棒垒球场地训练鞋男女青少年成人碎钉魔术贴 [SEP] 412.0 to 598.0 [SEP] 867878699200 [SEP] MIZUNO美津浓棒球训练鞋Up鞋魔术贴皮带3E当量11GT2221 [SEP] 494.0 [SEP] 565125664932 [SEP] 棒球鞋专业打棒球鞋儿童棒球运动少年练习棒球学习棒球专业垒球鞋 [SEP] 90.0 [SEP] 854763733549 [SEP] 棒球鞋专业打棒球鞋儿童棒球运动少年练习棒球学习棒球专业垒球鞋 [SEP] 94.0 [SEP] 724387692292 [SEP] 外贸出口大牌棒球鞋场地鞋碎钉垒球鞋胶钉训练比赛透气运动休闲鞋 [SEP] 285.0 [SEP] 775110197701 [SEP] 美国棒球联盟精品专业打棒球鞋男童儿童学习垒球鞋子女比赛专用鞋 [SEP] 103.0 [SEP] 545346041854 [SEP] 橡胶底少年软式垒球鞋 透气棒球鞋 儿童棒球鞋 [SEP] 160.0 [SEP] 908404417428 [SEP] 新款棒球鞋男专业士美式运动棒垒球网球鞋橄榄球防滑钉训练比赛鞋 [SEP] 168.0 [SEP] 921640395172 [SEP] 新款棒球鞋男专业士美式运动棒垒球网球橄榄球防滑钉鞋训练比赛鞋 [SEP] 158.0 [SEP] 598216446589 [SEP] 棒球鞋专业橡胶碎钉男女棒球垒球训练鞋青少年儿童球队教练比赛鞋 [SEP] 140.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"645417157623\", \"602430967295\", \"544471594666\", \"747515857801\", \"710123050591\", \"775012516161\", \"771175071014\", \"919719455001\", \"936568135407\", \"724165080821\", \"684657442878\", \"867878699200\", \"565125664932\", \"854763733549\", \"724387692292\", \"775110197701\", \"545346041854\", \"908404417428\", \"921640395172\", \"598216446589\"]"
+    }
+  ],
+  "prefix_turns_verified": [
+    {
+      "turn_1based": 1,
+      "actor": "student",
+      "policy_observation_raw": "想找一款260码的棒球鞋，要求现货发货，价格不超过190元。\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+      "policy_observation_sent": "想找一款260码的棒球鞋，要求现货发货，价格不超过190元。\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+      "available_actions": {
+        "has_search_bar": true,
+        "clickables": [
+          "search"
+        ]
+      },
+      "raw_model_response": "Thought: 用户明确需要260码的棒球鞋，现货发货且价格不超过190元。当前搜索功能可用，因此先搜索“260码棒球鞋”以找到相关商品，方便后续筛选和选择。  \nAction: search[260码棒球鞋]",
+      "raw_extracted_action": "search[260码棒球鞋]",
+      "normalized_action": "search[260码棒球鞋]",
+      "executed_action": "search[260码棒球鞋]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 想找一款260码的棒球鞋，要求现货发货，价格不超过190元。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 645417157623 [SEP] 透气网布 棒球鞋碎钉 垒球训练鞋 童棒训练鞋 棒球教练鞋 [SEP] 170.0 [SEP] 602430967295 [SEP] 现货！中帮 纯白色棒球硬胶钉鞋  场地比赛鞋  棒球鞋比赛鞋 [SEP] 185.0 [SEP] 544471594666 [SEP] 现货 棒球鞋 垒球鞋 胶钉 专业场地比赛用鞋 魔术贴低帮工厂直销 [SEP] 185.0 [SEP] 747515857801 [SEP] 日本MIZUNO美津浓棒垒球鞋训练鞋比赛鞋碎钉防滑鞋底送棒球袜包邮 [SEP] 408.0 [SEP] 710123050591 [SEP] 现货  中帮硬胶钉棒球场地鞋  胶钉垒球鞋 [SEP] 185.0 [SEP] 775012516161 [SEP] 外贸专业棒球鞋男女鞋碎钉垒球鞋青少年休闲运动鞋胶钉比赛训练鞋 [SEP] 179.0 [SEP] 771175071014 [SEP] 外贸单棒球鞋场地鞋碎钉成人青少年垒球鞋透气轻便胶钉训练比赛鞋 [SEP] 179.0 [SEP] 919719455001 [SEP] 全黑低帮网布面棒球训练鞋，简易裁判鞋 [SEP] 165.0 [SEP] 936568135407 [SEP] 透气网布棒球硬胶钉鞋 [SEP] 175.0 [SEP] 724165080821 [SEP] 外贸出口单 成人棒球鞋碎钉场地训练鞋 轻量耐用防滑透气教练鞋 [SEP] 149.0 to 179.0 [SEP] 684657442878 [SEP] 日本Asics亚瑟士儿童棒垒球场地训练鞋男女青少年成人碎钉魔术贴 [SEP] 412.0 to 598.0 [SEP] 867878699200 [SEP] MIZUNO美津浓棒球训练鞋Up鞋魔术贴皮带3E当量11GT2221 [SEP] 494.0 [SEP] 565125664932 [SEP] 棒球鞋专业打棒球鞋儿童棒球运动少年练习棒球学习棒球专业垒球鞋 [SEP] 90.0 [SEP] 854763733549 [SEP] 棒球鞋专业打棒球鞋儿童棒球运动少年练习棒球学习棒球专业垒球鞋 [SEP] 94.0 [SEP] 724387692292 [SEP] 外贸出口大牌棒球鞋场地鞋碎钉垒球鞋胶钉训练比赛透气运动休闲鞋 [SEP] 285.0 [SEP] 775110197701 [SEP] 美国棒球联盟精品专业打棒球鞋男童儿童学习垒球鞋子女比赛专用鞋 [SEP] 103.0 [SEP] 545346041854 [SEP] 橡胶底少年软式垒球鞋 透气棒球鞋 儿童棒球鞋 [SEP] 160.0 [SEP] 908404417428 [SEP] 新款棒球鞋男专业士美式运动棒垒球网球鞋橄榄球防滑钉训练比赛鞋 [SEP] 168.0 [SEP] 921640395172 [SEP] 新款棒球鞋男专业士美式运动棒垒球网球橄榄球防滑钉鞋训练比赛鞋 [SEP] 158.0 [SEP] 598216446589 [SEP] 棒球鞋专业橡胶碎钉男女棒球垒球训练鞋青少年儿童球队教练比赛鞋 [SEP] 140.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"645417157623\", \"602430967295\", \"544471594666\", \"747515857801\", \"710123050591\", \"775012516161\", \"771175071014\", \"919719455001\", \"936568135407\", \"724165080821\", \"684657442878\", \"867878699200\", \"565125664932\", \"854763733549\", \"724387692292\", \"775110197701\", \"545346041854\", \"908404417428\", \"921640395172\", \"598216446589\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 想找一款260码的棒球鞋，要求现货发货，价格不超过190元。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 645417157623 [SEP] 透气网布 棒球鞋碎钉 垒球训练鞋 童棒训练鞋 棒球教练鞋 [SEP] 170.0 [SEP] 602430967295 [SEP] 现货！中帮 纯白色棒球硬胶钉鞋  场地比赛鞋  棒球鞋比赛鞋 [SEP] 185.0 [SEP] 544471594666 [SEP] 现货 棒球鞋 垒球鞋 胶钉 专业场地比赛用鞋 魔术贴低帮工厂直销 [SEP] 185.0 [SEP] 747515857801 [SEP] 日本MIZUNO美津浓棒垒球鞋训练鞋比赛鞋碎钉防滑鞋底送棒球袜包邮 [SEP] 408.0 [SEP] 710123050591 [SEP] 现货  中帮硬胶钉棒球场地鞋  胶钉垒球鞋 [SEP] 185.0 [SEP] 775012516161 [SEP] 外贸专业棒球鞋男女鞋碎钉垒球鞋青少年休闲运动鞋胶钉比赛训练鞋 [SEP] 179.0 [SEP] 771175071014 [SEP] 外贸单棒球鞋场地鞋碎钉成人青少年垒球鞋透气轻便胶钉训练比赛鞋 [SEP] 179.0 [SEP] 919719455001 [SEP] 全黑低帮网布面棒球训练鞋，简易裁判鞋 [SEP] 165.0 [SEP] 936568135407 [SEP] 透气网布棒球硬胶钉鞋 [SEP] 175.0 [SEP] 724165080821 [SEP] 外贸出口单 成人棒球鞋碎钉场地训练鞋 轻量耐用防滑透气教练鞋 [SEP] 149.0 to 179.0 [SEP] 684657442878 [SEP] 日本Asics亚瑟士儿童棒垒球场地训练鞋男女青少年成人碎钉魔术贴 [SEP] 412.0 to 598.0 [SEP] 867878699200 [SEP] MIZUNO美津浓棒球训练鞋Up鞋魔术贴皮带3E当量11GT2221 [SEP] 494.0 [SEP] 565125664932 [SEP] 棒球鞋专业打棒球鞋儿童棒球运动少年练习棒球学习棒球专业垒球鞋 [SEP] 90.0 [SEP] 854763733549 [SEP] 棒球鞋专业打棒球鞋儿童棒球运动少年练习棒球学习棒球专业垒球鞋 [SEP] 94.0 [SEP] 724387692292 [SEP] 外贸出口大牌棒球鞋场地鞋碎钉垒球鞋胶钉训练比赛透气运动休闲鞋 [SEP] 285.0 [SEP] 775110197701 [SEP] 美国棒球联盟精品专业打棒球鞋男童儿童学习垒球鞋子女比赛专用鞋 [SEP] 103.0 [SEP] 545346041854 [SEP] 橡胶底少年软式垒球鞋 透气棒球鞋 儿童棒球鞋 [SEP] 160.0 [SEP] 908404417428 [SEP] 新款棒球鞋男专业士美式运动棒垒球网球鞋橄榄球防滑钉训练比赛鞋 [SEP] 168.0 [SEP] 921640395172 [SEP] 新款棒球鞋男专业士美式运动棒垒球网球橄榄球防滑钉鞋训练比赛鞋 [SEP] 158.0 [SEP] 598216446589 [SEP] 棒球鞋专业橡胶碎钉男女棒球垒球训练鞋青少年儿童球队教练比赛鞋 [SEP] 140.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"645417157623\", \"602430967295\", \"544471594666\", \"747515857801\", \"710123050591\", \"775012516161\", \"771175071014\", \"919719455001\", \"936568135407\", \"724165080821\", \"684657442878\", \"867878699200\", \"565125664932\", \"854763733549\", \"724387692292\", \"775110197701\", \"545346041854\", \"908404417428\", \"921640395172\", \"598216446589\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "next >",
+          "645417157623",
+          "602430967295",
+          "544471594666",
+          "747515857801",
+          "710123050591",
+          "775012516161",
+          "771175071014",
+          "919719455001",
+          "936568135407",
+          "724165080821",
+          "684657442878",
+          "867878699200",
+          "565125664932",
+          "854763733549",
+          "724387692292",
+          "775110197701",
+          "545346041854",
+          "908404417428",
+          "921640395172",
+          "598216446589"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "results",
+        "current_item_asin": null,
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {},
+        "option_insertion_order": [],
+        "group_revisit_counts": {},
+        "unselected_groups": [],
+        "single_valid_groups": {},
+        "initial_price_range": null,
+        "displayed_price": null,
+        "price_driver_group": null,
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": "260码棒球鞋",
+        "no_progress_search_streak": 1,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "28026f1a0933e185136951deaf8c4ce118885ec4c9a0161417733fd1111ca019",
+      "latency_s": 0.0192
+    }
+  ],
+  "current_observation_sent": "[会话已结束：动作已触发环境终局]",
+  "current_observation_sha256": "896d4d3623dedd2601b5ea08fe3df1d1513a96dfc61d97bb279d6412dc337b3c",
+  "current_observation_char_len": 17,
+  "current_observation_utf8_bytes": 47,
+  "current_observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_006_8eadb8f4/turn_008_step.json",
+  "current_observation_file_sha256": "c89e4e01b079a23f7c2583c25263e9c5c5ae25f3988975ff5a7298ca7cdaa0ff",
+  "current_observation_file_utf8_bytes": 934,
+  "current_available_actions_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "current_messages_sha256": null,
+  "current_delivery_kind": "step",
+  "current_delivery_step": 9,
+  "start_observation_delivery": {
+    "session_id": "delta_case_a31_006_8eadb8f4",
+    "teacher_step_before": 1,
+    "delivery_kind": "start",
+    "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_006_8eadb8f4/turn_000_start.json",
+    "observation_char_len": 1828,
+    "observation_utf8_bytes": 2922,
+    "observation_sha256": "4c67c4f72e9b80c6c5c9daa9108697c370dbb6223fd81891d64d12574fae6a1e",
+    "available_actions_sha256": "73d4af88755e2ffdf295d129b9b3f3a55c82574f1823266a161f123598efb5d1",
+    "messages_sha256": "34a536b1bfb8c3c3cbeedfc3311f5a8db3c3cc4416a093901cd5496f80db30a4",
+    "file_utf8_bytes": 11913,
+    "file_sha256": "7976601947c20760d09b0de44d0b9f86a31711d45f27e437160cb5cdcfb12058"
+  },
+  "current_available_actions": null,
+  "current_tracker_snapshot": {
+    "page_type": "done",
+    "current_item_asin": "544471594666",
+    "tracking_degraded": false,
+    "degraded_reason": null,
+    "selected_by_group": {
+      "颜色分类": "胶钉 棒垒球比赛场地鞋",
+      "鞋码": "260"
+    },
+    "option_insertion_order": [
+      "颜色分类",
+      "鞋码"
+    ],
+    "group_revisit_counts": {},
+    "unselected_groups": [],
+    "single_valid_groups": {
+      "颜色分类": "胶钉 棒垒球比赛场地鞋"
+    },
+    "initial_price_range": {
+      "low": 185.0,
+      "high": 185.0,
+      "is_range": false,
+      "raw_text": "185.0"
+    },
+    "displayed_price": {
+      "low": 185.0,
+      "high": 185.0,
+      "is_range": false,
+      "raw_text": "185"
+    },
+    "price_driver_group": "鞋码",
+    "price_jump_detected": false,
+    "buy_warned_for_current_item": false,
+    "subpage_return_count": 0,
+    "no_progress_search_query": null,
+    "no_progress_search_streak": 0,
+    "search_bounced_via_back_to_search": false,
+    "budget": {
+      "consecutive_blocking_interventions": 0,
+      "total_blocking_interventions": 0,
+      "total_normalizations": 0,
+      "total_buy_reminds": 0
+    }
+  },
+  "observation_deliveries": [
+    {
+      "session_id": "delta_case_a31_006_8eadb8f4",
+      "teacher_step_before": 1,
+      "delivery_kind": "start",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_006_8eadb8f4/turn_000_start.json",
+      "observation_char_len": 1828,
+      "observation_utf8_bytes": 2922,
+      "observation_sha256": "4c67c4f72e9b80c6c5c9daa9108697c370dbb6223fd81891d64d12574fae6a1e",
+      "available_actions_sha256": "73d4af88755e2ffdf295d129b9b3f3a55c82574f1823266a161f123598efb5d1",
+      "messages_sha256": "34a536b1bfb8c3c3cbeedfc3311f5a8db3c3cc4416a093901cd5496f80db30a4",
+      "file_utf8_bytes": 11913,
+      "file_sha256": "7976601947c20760d09b0de44d0b9f86a31711d45f27e437160cb5cdcfb12058"
+    },
+    {
+      "session_id": "delta_case_a31_006_8eadb8f4",
+      "after_teacher_step": 1,
+      "teacher_step_before": 2,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_006_8eadb8f4/turn_001_step.json",
+      "observation_char_len": 731,
+      "observation_utf8_bytes": 1169,
+      "observation_sha256": "a52a87d21933534e146959463b710664716d7514a93b239f6a576fe770c04f3a",
+      "available_actions_sha256": "314abc740e7f6ceefebad4d7c84b2ba00ae4b41feac6634c79cda1c60512e18d",
+      "messages_sha256": null,
+      "file_utf8_bytes": 2472,
+      "file_sha256": "e65797f1ced2c79940cb58024247846e9402f792f50b1037987b2a31a62908dd"
+    },
+    {
+      "session_id": "delta_case_a31_006_8eadb8f4",
+      "after_teacher_step": 2,
+      "teacher_step_before": 3,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_006_8eadb8f4/turn_002_step.json",
+      "observation_char_len": 145,
+      "observation_utf8_bytes": 221,
+      "observation_sha256": "c74a3f63a2aa23689ce7b6f5e62c6000b96931ebc70f7170bd4eca0241c051f9",
+      "available_actions_sha256": "7da70331bee5d88a1537268984b6dea96493e74120a305a4c569dc26d592bd06",
+      "messages_sha256": null,
+      "file_utf8_bytes": 1208,
+      "file_sha256": "5ebc75934386071d989d4fb06c8000d9426b12d2bb2595afe3b09c442b1701f6"
+    },
+    {
+      "session_id": "delta_case_a31_006_8eadb8f4",
+      "after_teacher_step": 3,
+      "teacher_step_before": 4,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_006_8eadb8f4/turn_003_step.json",
+      "observation_char_len": 731,
+      "observation_utf8_bytes": 1169,
+      "observation_sha256": "a52a87d21933534e146959463b710664716d7514a93b239f6a576fe770c04f3a",
+      "available_actions_sha256": "314abc740e7f6ceefebad4d7c84b2ba00ae4b41feac6634c79cda1c60512e18d",
+      "messages_sha256": null,
+      "file_utf8_bytes": 2466,
+      "file_sha256": "81350957686402ebadc722834f884fb35bb9a872893394d67ad6b43e247f880e"
+    },
+    {
+      "session_id": "delta_case_a31_006_8eadb8f4",
+      "after_teacher_step": 4,
+      "teacher_step_before": 5,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_006_8eadb8f4/turn_004_step.json",
+      "observation_char_len": 177,
+      "observation_utf8_bytes": 307,
+      "observation_sha256": "d8698f91816945f479ef217638e1748d948214be4a85bee21440534ed33a28dc",
+      "available_actions_sha256": "7da70331bee5d88a1537268984b6dea96493e74120a305a4c569dc26d592bd06",
+      "messages_sha256": null,
+      "file_utf8_bytes": 1297,
+      "file_sha256": "6e2e52dbee201cfd2fdc0c2c9d7242ddb9a5519519cd1bd2c74ab9e9fc7daad4"
+    },
+    {
+      "session_id": "delta_case_a31_006_8eadb8f4",
+      "after_teacher_step": 5,
+      "teacher_step_before": 6,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_006_8eadb8f4/turn_005_step.json",
+      "observation_char_len": 731,
+      "observation_utf8_bytes": 1169,
+      "observation_sha256": "a52a87d21933534e146959463b710664716d7514a93b239f6a576fe770c04f3a",
+      "available_actions_sha256": "314abc740e7f6ceefebad4d7c84b2ba00ae4b41feac6634c79cda1c60512e18d",
+      "messages_sha256": null,
+      "file_utf8_bytes": 2466,
+      "file_sha256": "9940f1fe37753b43b297599828a76d3bf5c3834f0e2b708bee4981e11319efb4"
+    },
+    {
+      "session_id": "delta_case_a31_006_8eadb8f4",
+      "after_teacher_step": 6,
+      "teacher_step_before": 7,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_006_8eadb8f4/turn_006_step.json",
+      "observation_char_len": 709,
+      "observation_utf8_bytes": 1115,
+      "observation_sha256": "ab07dc6a1686b8c694cb4bf8ec3cf9bc07d67d121699c941a2f5af860a23f4b1",
+      "available_actions_sha256": "314abc740e7f6ceefebad4d7c84b2ba00ae4b41feac6634c79cda1c60512e18d",
+      "messages_sha256": null,
+      "file_utf8_bytes": 2439,
+      "file_sha256": "8a67f4f63f604098e5d770751be1e1101d797a0d03ac809557cf9f8f4c1813f7"
+    },
+    {
+      "session_id": "delta_case_a31_006_8eadb8f4",
+      "after_teacher_step": 7,
+      "teacher_step_before": 8,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_006_8eadb8f4/turn_007_step.json",
+      "observation_char_len": 642,
+      "observation_utf8_bytes": 910,
+      "observation_sha256": "02564970551acaae4b866d1093507e28ae74e8ff085527cd0c2c223f511c3deb",
+      "available_actions_sha256": "314abc740e7f6ceefebad4d7c84b2ba00ae4b41feac6634c79cda1c60512e18d",
+      "messages_sha256": null,
+      "file_utf8_bytes": 2206,
+      "file_sha256": "c2097043a5efb646d74879e0ebd5f2393f40dd4dd821c9cc1380b73ba307ef3c"
+    },
+    {
+      "session_id": "delta_case_a31_006_8eadb8f4",
+      "after_teacher_step": 8,
+      "teacher_step_before": 9,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_006_8eadb8f4/turn_008_step.json",
+      "observation_char_len": 17,
+      "observation_utf8_bytes": 47,
+      "observation_sha256": "896d4d3623dedd2601b5ea08fe3df1d1513a96dfc61d97bb279d6412dc337b3c",
+      "available_actions_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "messages_sha256": null,
+      "file_utf8_bytes": 934,
+      "file_sha256": "c89e4e01b079a23f7c2583c25263e9c5c5ae25f3988975ff5a7298ca7cdaa0ff"
+    }
+  ],
+  "teacher_turns": [
+    {
+      "turn_1based": 2,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 想找一款260码的棒球鞋，要求现货发货，价格不超过190元。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 645417157623 [SEP] 透气网布 棒球鞋碎钉 垒球训练鞋 童棒训练鞋 棒球教练鞋 [SEP] 170.0 [SEP] 602430967295 [SEP] 现货！中帮 纯白色棒球硬胶钉鞋  场地比赛鞋  棒球鞋比赛鞋 [SEP] 185.0 [SEP] 544471594666 [SEP] 现货 棒球鞋 垒球鞋 胶钉 专业场地比赛用鞋 魔术贴低帮工厂直销 [SEP] 185.0 [SEP] 747515857801 [SEP] 日本MIZUNO美津浓棒垒球鞋训练鞋比赛鞋碎钉防滑鞋底送棒球袜包邮 [SEP] 408.0 [SEP] 710123050591 [SEP] 现货  中帮硬胶钉棒球场地鞋  胶钉垒球鞋 [SEP] 185.0 [SEP] 775012516161 [SEP] 外贸专业棒球鞋男女鞋碎钉垒球鞋青少年休闲运动鞋胶钉比赛训练鞋 [SEP] 179.0 [SEP] 771175071014 [SEP] 外贸单棒球鞋场地鞋碎钉成人青少年垒球鞋透气轻便胶钉训练比赛鞋 [SEP] 179.0 [SEP] 919719455001 [SEP] 全黑低帮网布面棒球训练鞋，简易裁判鞋 [SEP] 165.0 [SEP] 936568135407 [SEP] 透气网布棒球硬胶钉鞋 [SEP] 175.0 [SEP] 724165080821 [SEP] 外贸出口单 成人棒球鞋碎钉场地训练鞋 轻量耐用防滑透气教练鞋 [SEP] 149.0 to 179.0 [SEP] 684657442878 [SEP] 日本Asics亚瑟士儿童棒垒球场地训练鞋男女青少年成人碎钉魔术贴 [SEP] 412.0 to 598.0 [SEP] 867878699200 [SEP] MIZUNO美津浓棒球训练鞋Up鞋魔术贴皮带3E当量11GT2221 [SEP] 494.0 [SEP] 565125664932 [SEP] 棒球鞋专业打棒球鞋儿童棒球运动少年练习棒球学习棒球专业垒球鞋 [SEP] 90.0 [SEP] 854763733549 [SEP] 棒球鞋专业打棒球鞋儿童棒球运动少年练习棒球学习棒球专业垒球鞋 [SEP] 94.0 [SEP] 724387692292 [SEP] 外贸出口大牌棒球鞋场地鞋碎钉垒球鞋胶钉训练比赛透气运动休闲鞋 [SEP] 285.0 [SEP] 775110197701 [SEP] 美国棒球联盟精品专业打棒球鞋男童儿童学习垒球鞋子女比赛专用鞋 [SEP] 103.0 [SEP] 545346041854 [SEP] 橡胶底少年软式垒球鞋 透气棒球鞋 儿童棒球鞋 [SEP] 160.0 [SEP] 908404417428 [SEP] 新款棒球鞋男专业士美式运动棒垒球网球鞋橄榄球防滑钉训练比赛鞋 [SEP] 168.0 [SEP] 921640395172 [SEP] 新款棒球鞋男专业士美式运动棒垒球网球橄榄球防滑钉鞋训练比赛鞋 [SEP] 158.0 [SEP] 598216446589 [SEP] 棒球鞋专业橡胶碎钉男女棒球垒球训练鞋青少年儿童球队教练比赛鞋 [SEP] 140.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"645417157623\", \"602430967295\", \"544471594666\", \"747515857801\", \"710123050591\", \"775012516161\", \"771175071014\", \"919719455001\", \"936568135407\", \"724165080821\", \"684657442878\", \"867878699200\", \"565125664932\", \"854763733549\", \"724387692292\", \"775110197701\", \"545346041854\", \"908404417428\", \"921640395172\", \"598216446589\"]",
+      "policy_observation_sent": "Instruction: [SEP] 想找一款260码的棒球鞋，要求现货发货，价格不超过190元。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 645417157623 [SEP] 透气网布 棒球鞋碎钉 垒球训练鞋 童棒训练鞋 棒球教练鞋 [SEP] 170.0 [SEP] 602430967295 [SEP] 现货！中帮 纯白色棒球硬胶钉鞋  场地比赛鞋  棒球鞋比赛鞋 [SEP] 185.0 [SEP] 544471594666 [SEP] 现货 棒球鞋 垒球鞋 胶钉 专业场地比赛用鞋 魔术贴低帮工厂直销 [SEP] 185.0 [SEP] 747515857801 [SEP] 日本MIZUNO美津浓棒垒球鞋训练鞋比赛鞋碎钉防滑鞋底送棒球袜包邮 [SEP] 408.0 [SEP] 710123050591 [SEP] 现货  中帮硬胶钉棒球场地鞋  胶钉垒球鞋 [SEP] 185.0 [SEP] 775012516161 [SEP] 外贸专业棒球鞋男女鞋碎钉垒球鞋青少年休闲运动鞋胶钉比赛训练鞋 [SEP] 179.0 [SEP] 771175071014 [SEP] 外贸单棒球鞋场地鞋碎钉成人青少年垒球鞋透气轻便胶钉训练比赛鞋 [SEP] 179.0 [SEP] 919719455001 [SEP] 全黑低帮网布面棒球训练鞋，简易裁判鞋 [SEP] 165.0 [SEP] 936568135407 [SEP] 透气网布棒球硬胶钉鞋 [SEP] 175.0 [SEP] 724165080821 [SEP] 外贸出口单 成人棒球鞋碎钉场地训练鞋 轻量耐用防滑透气教练鞋 [SEP] 149.0 to 179.0 [SEP] 684657442878 [SEP] 日本Asics亚瑟士儿童棒垒球场地训练鞋男女青少年成人碎钉魔术贴 [SEP] 412.0 to 598.0 [SEP] 867878699200 [SEP] MIZUNO美津浓棒球训练鞋Up鞋魔术贴皮带3E当量11GT2221 [SEP] 494.0 [SEP] 565125664932 [SEP] 棒球鞋专业打棒球鞋儿童棒球运动少年练习棒球学习棒球专业垒球鞋 [SEP] 90.0 [SEP] 854763733549 [SEP] 棒球鞋专业打棒球鞋儿童棒球运动少年练习棒球学习棒球专业垒球鞋 [SEP] 94.0 [SEP] 724387692292 [SEP] 外贸出口大牌棒球鞋场地鞋碎钉垒球鞋胶钉训练比赛透气运动休闲鞋 [SEP] 285.0 [SEP] 775110197701 [SEP] 美国棒球联盟精品专业打棒球鞋男童儿童学习垒球鞋子女比赛专用鞋 [SEP] 103.0 [SEP] 545346041854 [SEP] 橡胶底少年软式垒球鞋 透气棒球鞋 儿童棒球鞋 [SEP] 160.0 [SEP] 908404417428 [SEP] 新款棒球鞋男专业士美式运动棒垒球网球鞋橄榄球防滑钉训练比赛鞋 [SEP] 168.0 [SEP] 921640395172 [SEP] 新款棒球鞋男专业士美式运动棒垒球网球橄榄球防滑钉鞋训练比赛鞋 [SEP] 158.0 [SEP] 598216446589 [SEP] 棒球鞋专业橡胶碎钉男女棒球垒球训练鞋青少年儿童球队教练比赛鞋 [SEP] 140.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"645417157623\", \"602430967295\", \"544471594666\", \"747515857801\", \"710123050591\", \"775012516161\", \"771175071014\", \"919719455001\", \"936568135407\", \"724165080821\", \"684657442878\", \"867878699200\", \"565125664932\", \"854763733549\", \"724387692292\", \"775110197701\", \"545346041854\", \"908404417428\", \"921640395172\", \"598216446589\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "next >",
+          "645417157623",
+          "602430967295",
+          "544471594666",
+          "747515857801",
+          "710123050591",
+          "775012516161",
+          "771175071014",
+          "919719455001",
+          "936568135407",
+          "724165080821",
+          "684657442878",
+          "867878699200",
+          "565125664932",
+          "854763733549",
+          "724387692292",
+          "775110197701",
+          "545346041854",
+          "908404417428",
+          "921640395172",
+          "598216446589"
+        ]
+      },
+      "raw_model_response": "Thought: 用户当前显式要求为260码棒球鞋、现货发货且价格不超过190元。当前列表中 544471594666 标题明确标示“现货 棒球鞋 垒球鞋 胶钉 专业场地比赛用鞋 魔术贴低帮工厂直销”，标价185.0元在190元以内，且“胶钉”“魔术贴”“垒球”“比赛”与用户近14天搜索记录及快速穿脱等偏好较契合。先点进该商品详情页核验是否有260码、现货发货说明及具体规格价格。\nAction: click[544471594666]",
+      "raw_extracted_action": "click[544471594666]",
+      "normalized_action": "click[544471594666]",
+      "executed_action": "click[544471594666]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 想找一款260码的棒球鞋，要求现货发货，价格不超过190元。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 胶钉 棒垒球比赛场地鞋 [SEP] 鞋码 [SEP] 255 [SEP] 280 [SEP] 245 [SEP] 250 [SEP] 275 [SEP] 260 [SEP] 285 [SEP] 290 [SEP] 235 [SEP] 265 [SEP] 240 [SEP] 270 [SEP] 现货 棒球鞋 垒球鞋 胶钉 专业场地比赛用鞋 魔术贴低帮工厂直销 [SEP] 价格: 185.0 [SEP] 店铺: 成美棒球鞋定制工厂店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"胶钉 棒垒球比赛场地鞋\", \"255\", \"280\", \"245\", \"250\", \"275\", \"260\", \"285\", \"290\", \"235\", \"265\", \"240\", \"270\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 想找一款260码的棒球鞋，要求现货发货，价格不超过190元。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 胶钉 棒垒球比赛场地鞋 [SEP] 鞋码 [SEP] 255 [SEP] 280 [SEP] 245 [SEP] 250 [SEP] 275 [SEP] 260 [SEP] 285 [SEP] 290 [SEP] 235 [SEP] 265 [SEP] 240 [SEP] 270 [SEP] 现货 棒球鞋 垒球鞋 胶钉 专业场地比赛用鞋 魔术贴低帮工厂直销 [SEP] 价格: 185.0 [SEP] 店铺: 成美棒球鞋定制工厂店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"颜色分类(未选中；仅1个可选项 '胶钉 棒垒球比赛场地鞋'，不会自动选中)\", \"鞋码(未选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"胶钉 棒垒球比赛场地鞋\", \"255\", \"280\", \"245\", \"250\", \"275\", \"260\", \"285\", \"290\", \"235\", \"265\", \"240\", \"270\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "胶钉 棒垒球比赛场地鞋",
+          "255",
+          "280",
+          "245",
+          "250",
+          "275",
+          "260",
+          "285",
+          "290",
+          "235",
+          "265",
+          "240",
+          "270"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item",
+        "current_item_asin": "544471594666",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {},
+        "option_insertion_order": [],
+        "group_revisit_counts": {},
+        "unselected_groups": [
+          "颜色分类",
+          "鞋码"
+        ],
+        "single_valid_groups": {
+          "颜色分类": "胶钉 棒垒球比赛场地鞋"
+        },
+        "initial_price_range": {
+          "low": 185.0,
+          "high": 185.0,
+          "is_range": false,
+          "raw_text": "185.0"
+        },
+        "displayed_price": {
+          "low": 185.0,
+          "high": 185.0,
+          "is_range": false,
+          "raw_text": "185.0"
+        },
+        "price_driver_group": null,
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "4c67c4f72e9b80c6c5c9daa9108697c370dbb6223fd81891d64d12574fae6a1e",
+      "latency_s": 0.0144,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_006_8eadb8f4/turn_000_start.json",
+      "obs_file_sha256": "7976601947c20760d09b0de44d0b9f86a31711d45f27e437160cb5cdcfb12058",
+      "obs_file_utf8_bytes": 11913,
+      "obs_char_len": 1828,
+      "obs_utf8_bytes": 2922,
+      "obs_sha256": "4c67c4f72e9b80c6c5c9daa9108697c370dbb6223fd81891d64d12574fae6a1e",
+      "obs_available_actions_sha256": "73d4af88755e2ffdf295d129b9b3f3a55c82574f1823266a161f123598efb5d1",
+      "obs_messages_sha256": "34a536b1bfb8c3c3cbeedfc3311f5a8db3c3cc4416a093901cd5496f80db30a4",
+      "teacher_ack_obs_file_sha256": "7976601947c20760",
+      "teacher_ack_obs_sha256": "7976601947c20760",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 1
+    },
+    {
+      "turn_1based": 3,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 想找一款260码的棒球鞋，要求现货发货，价格不超过190元。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 胶钉 棒垒球比赛场地鞋 [SEP] 鞋码 [SEP] 255 [SEP] 280 [SEP] 245 [SEP] 250 [SEP] 275 [SEP] 260 [SEP] 285 [SEP] 290 [SEP] 235 [SEP] 265 [SEP] 240 [SEP] 270 [SEP] 现货 棒球鞋 垒球鞋 胶钉 专业场地比赛用鞋 魔术贴低帮工厂直销 [SEP] 价格: 185.0 [SEP] 店铺: 成美棒球鞋定制工厂店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"胶钉 棒垒球比赛场地鞋\", \"255\", \"280\", \"245\", \"250\", \"275\", \"260\", \"285\", \"290\", \"235\", \"265\", \"240\", \"270\"]",
+      "policy_observation_sent": "Instruction: [SEP] 想找一款260码的棒球鞋，要求现货发货，价格不超过190元。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 胶钉 棒垒球比赛场地鞋 [SEP] 鞋码 [SEP] 255 [SEP] 280 [SEP] 245 [SEP] 250 [SEP] 275 [SEP] 260 [SEP] 285 [SEP] 290 [SEP] 235 [SEP] 265 [SEP] 240 [SEP] 270 [SEP] 现货 棒球鞋 垒球鞋 胶钉 专业场地比赛用鞋 魔术贴低帮工厂直销 [SEP] 价格: 185.0 [SEP] 店铺: 成美棒球鞋定制工厂店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"颜色分类(未选中；仅1个可选项 '胶钉 棒垒球比赛场地鞋'，不会自动选中)\", \"鞋码(未选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"胶钉 棒垒球比赛场地鞋\", \"255\", \"280\", \"245\", \"250\", \"275\", \"260\", \"285\", \"290\", \"235\", \"265\", \"240\", \"270\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "胶钉 棒垒球比赛场地鞋",
+          "255",
+          "280",
+          "245",
+          "250",
+          "275",
+          "260",
+          "285",
+          "290",
+          "235",
+          "265",
+          "240",
+          "270"
+        ]
+      },
+      "raw_model_response": "Thought: 544471594666 标题包含“现货”“棒球鞋”“垒球鞋”“胶钉”“专业场地比赛用鞋”“魔术贴”，页面参考标价185.0元，且鞋码选项包含260，颜色分类仅有“胶钉 棒垒球比赛场地鞋”一项。由于店铺名称含“定制工厂店”，先查看 Features 核实材质、功能、款式及是否有更多规格属性信息。\nAction: click[features]",
+      "raw_extracted_action": "click[features]",
+      "normalized_action": "click[features]",
+      "executed_action": "click[features]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 想找一款260码的棒球鞋，要求现货发货，价格不超过190元。 [SEP] Back to Search [SEP] < Prev [SEP] \n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 想找一款260码的棒球鞋，要求现货发货，价格不超过190元。 [SEP] Back to Search [SEP] < Prev [SEP] \n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item_sub",
+        "current_item_asin": "544471594666",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {},
+        "option_insertion_order": [],
+        "group_revisit_counts": {},
+        "unselected_groups": [
+          "颜色分类",
+          "鞋码"
+        ],
+        "single_valid_groups": {
+          "颜色分类": "胶钉 棒垒球比赛场地鞋"
+        },
+        "initial_price_range": {
+          "low": 185.0,
+          "high": 185.0,
+          "is_range": false,
+          "raw_text": "185.0"
+        },
+        "displayed_price": {
+          "low": 185.0,
+          "high": 185.0,
+          "is_range": false,
+          "raw_text": "185.0"
+        },
+        "price_driver_group": null,
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "a52a87d21933534e146959463b710664716d7514a93b239f6a576fe770c04f3a",
+      "latency_s": 0.0063,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_006_8eadb8f4/turn_001_step.json",
+      "obs_file_sha256": "e65797f1ced2c79940cb58024247846e9402f792f50b1037987b2a31a62908dd",
+      "obs_file_utf8_bytes": 2472,
+      "obs_char_len": 731,
+      "obs_utf8_bytes": 1169,
+      "obs_sha256": "a52a87d21933534e146959463b710664716d7514a93b239f6a576fe770c04f3a",
+      "obs_available_actions_sha256": "314abc740e7f6ceefebad4d7c84b2ba00ae4b41feac6634c79cda1c60512e18d",
+      "obs_messages_sha256": null,
+      "teacher_ack_obs_file_sha256": "e65797f1ced2c799",
+      "teacher_ack_obs_sha256": "e65797f1ced2c799",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 2
+    },
+    {
+      "turn_1based": 4,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 想找一款260码的棒球鞋，要求现货发货，价格不超过190元。 [SEP] Back to Search [SEP] < Prev [SEP] \n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+      "policy_observation_sent": "Instruction: [SEP] 想找一款260码的棒球鞋，要求现货发货，价格不超过190元。 [SEP] Back to Search [SEP] < Prev [SEP] \n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev"
+        ]
+      },
+      "raw_model_response": "Thought: Features页面为空，未显示额外参数信息，先返回商品详情页，再查看Description确认现货发货及鞋款详情。\nAction: click[< prev]",
+      "raw_extracted_action": "click[< prev]",
+      "normalized_action": "click[< prev]",
+      "executed_action": "click[< prev]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 想找一款260码的棒球鞋，要求现货发货，价格不超过190元。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 胶钉 棒垒球比赛场地鞋 [SEP] 鞋码 [SEP] 255 [SEP] 280 [SEP] 245 [SEP] 250 [SEP] 275 [SEP] 260 [SEP] 285 [SEP] 290 [SEP] 235 [SEP] 265 [SEP] 240 [SEP] 270 [SEP] 现货 棒球鞋 垒球鞋 胶钉 专业场地比赛用鞋 魔术贴低帮工厂直销 [SEP] 价格: 185.0 [SEP] 店铺: 成美棒球鞋定制工厂店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"胶钉 棒垒球比赛场地鞋\", \"255\", \"280\", \"245\", \"250\", \"275\", \"260\", \"285\", \"290\", \"235\", \"265\", \"240\", \"270\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 想找一款260码的棒球鞋，要求现货发货，价格不超过190元。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 胶钉 棒垒球比赛场地鞋 [SEP] 鞋码 [SEP] 255 [SEP] 280 [SEP] 245 [SEP] 250 [SEP] 275 [SEP] 260 [SEP] 285 [SEP] 290 [SEP] 235 [SEP] 265 [SEP] 240 [SEP] 270 [SEP] 现货 棒球鞋 垒球鞋 胶钉 专业场地比赛用鞋 魔术贴低帮工厂直销 [SEP] 价格: 185.0 [SEP] 店铺: 成美棒球鞋定制工厂店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"颜色分类(未选中；仅1个可选项 '胶钉 棒垒球比赛场地鞋'，不会自动选中)\", \"鞋码(未选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"胶钉 棒垒球比赛场地鞋\", \"255\", \"280\", \"245\", \"250\", \"275\", \"260\", \"285\", \"290\", \"235\", \"265\", \"240\", \"270\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "胶钉 棒垒球比赛场地鞋",
+          "255",
+          "280",
+          "245",
+          "250",
+          "275",
+          "260",
+          "285",
+          "290",
+          "235",
+          "265",
+          "240",
+          "270"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item",
+        "current_item_asin": "544471594666",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {},
+        "option_insertion_order": [],
+        "group_revisit_counts": {},
+        "unselected_groups": [
+          "颜色分类",
+          "鞋码"
+        ],
+        "single_valid_groups": {
+          "颜色分类": "胶钉 棒垒球比赛场地鞋"
+        },
+        "initial_price_range": {
+          "low": 185.0,
+          "high": 185.0,
+          "is_range": false,
+          "raw_text": "185.0"
+        },
+        "displayed_price": {
+          "low": 185.0,
+          "high": 185.0,
+          "is_range": false,
+          "raw_text": "185.0"
+        },
+        "price_driver_group": null,
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "c74a3f63a2aa23689ce7b6f5e62c6000b96931ebc70f7170bd4eca0241c051f9",
+      "latency_s": 0.0114,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_006_8eadb8f4/turn_002_step.json",
+      "obs_file_sha256": "5ebc75934386071d989d4fb06c8000d9426b12d2bb2595afe3b09c442b1701f6",
+      "obs_file_utf8_bytes": 1208,
+      "obs_char_len": 145,
+      "obs_utf8_bytes": 221,
+      "obs_sha256": "c74a3f63a2aa23689ce7b6f5e62c6000b96931ebc70f7170bd4eca0241c051f9",
+      "obs_available_actions_sha256": "7da70331bee5d88a1537268984b6dea96493e74120a305a4c569dc26d592bd06",
+      "obs_messages_sha256": null,
+      "teacher_ack_obs_file_sha256": "5ebc75934386071d",
+      "teacher_ack_obs_sha256": "5ebc75934386071d",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 3
+    },
+    {
+      "turn_1based": 5,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 想找一款260码的棒球鞋，要求现货发货，价格不超过190元。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 胶钉 棒垒球比赛场地鞋 [SEP] 鞋码 [SEP] 255 [SEP] 280 [SEP] 245 [SEP] 250 [SEP] 275 [SEP] 260 [SEP] 285 [SEP] 290 [SEP] 235 [SEP] 265 [SEP] 240 [SEP] 270 [SEP] 现货 棒球鞋 垒球鞋 胶钉 专业场地比赛用鞋 魔术贴低帮工厂直销 [SEP] 价格: 185.0 [SEP] 店铺: 成美棒球鞋定制工厂店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"胶钉 棒垒球比赛场地鞋\", \"255\", \"280\", \"245\", \"250\", \"275\", \"260\", \"285\", \"290\", \"235\", \"265\", \"240\", \"270\"]",
+      "policy_observation_sent": "Instruction: [SEP] 想找一款260码的棒球鞋，要求现货发货，价格不超过190元。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 胶钉 棒垒球比赛场地鞋 [SEP] 鞋码 [SEP] 255 [SEP] 280 [SEP] 245 [SEP] 250 [SEP] 275 [SEP] 260 [SEP] 285 [SEP] 290 [SEP] 235 [SEP] 265 [SEP] 240 [SEP] 270 [SEP] 现货 棒球鞋 垒球鞋 胶钉 专业场地比赛用鞋 魔术贴低帮工厂直销 [SEP] 价格: 185.0 [SEP] 店铺: 成美棒球鞋定制工厂店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"颜色分类(未选中；仅1个可选项 '胶钉 棒垒球比赛场地鞋'，不会自动选中)\", \"鞋码(未选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"胶钉 棒垒球比赛场地鞋\", \"255\", \"280\", \"245\", \"250\", \"275\", \"260\", \"285\", \"290\", \"235\", \"265\", \"240\", \"270\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "胶钉 棒垒球比赛场地鞋",
+          "255",
+          "280",
+          "245",
+          "250",
+          "275",
+          "260",
+          "285",
+          "290",
+          "235",
+          "265",
+          "240",
+          "270"
+        ]
+      },
+      "raw_model_response": "Thought: 查看该商品的Description页面，确认现货发货、鞋底胶钉、魔术贴及材质等具体信息。\nAction: click[description]",
+      "raw_extracted_action": "click[description]",
+      "normalized_action": "click[description]",
+      "executed_action": "click[description]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 想找一款260码的棒球鞋，要求现货发货，价格不超过190元。 [SEP] Back to Search [SEP] < Prev [SEP] 现货 棒球鞋 垒球鞋 胶钉 专业场地比赛用鞋 魔术贴低帮工厂直销\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 想找一款260码的棒球鞋，要求现货发货，价格不超过190元。 [SEP] Back to Search [SEP] < Prev [SEP] 现货 棒球鞋 垒球鞋 胶钉 专业场地比赛用鞋 魔术贴低帮工厂直销\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item_sub",
+        "current_item_asin": "544471594666",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {},
+        "option_insertion_order": [],
+        "group_revisit_counts": {},
+        "unselected_groups": [
+          "颜色分类",
+          "鞋码"
+        ],
+        "single_valid_groups": {
+          "颜色分类": "胶钉 棒垒球比赛场地鞋"
+        },
+        "initial_price_range": {
+          "low": 185.0,
+          "high": 185.0,
+          "is_range": false,
+          "raw_text": "185.0"
+        },
+        "displayed_price": {
+          "low": 185.0,
+          "high": 185.0,
+          "is_range": false,
+          "raw_text": "185.0"
+        },
+        "price_driver_group": null,
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "a52a87d21933534e146959463b710664716d7514a93b239f6a576fe770c04f3a",
+      "latency_s": 0.0051,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_006_8eadb8f4/turn_003_step.json",
+      "obs_file_sha256": "81350957686402ebadc722834f884fb35bb9a872893394d67ad6b43e247f880e",
+      "obs_file_utf8_bytes": 2466,
+      "obs_char_len": 731,
+      "obs_utf8_bytes": 1169,
+      "obs_sha256": "a52a87d21933534e146959463b710664716d7514a93b239f6a576fe770c04f3a",
+      "obs_available_actions_sha256": "314abc740e7f6ceefebad4d7c84b2ba00ae4b41feac6634c79cda1c60512e18d",
+      "obs_messages_sha256": null,
+      "teacher_ack_obs_file_sha256": "81350957686402eb",
+      "teacher_ack_obs_sha256": "81350957686402eb",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 4
+    },
+    {
+      "turn_1based": 6,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 想找一款260码的棒球鞋，要求现货发货，价格不超过190元。 [SEP] Back to Search [SEP] < Prev [SEP] 现货 棒球鞋 垒球鞋 胶钉 专业场地比赛用鞋 魔术贴低帮工厂直销\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+      "policy_observation_sent": "Instruction: [SEP] 想找一款260码的棒球鞋，要求现货发货，价格不超过190元。 [SEP] Back to Search [SEP] < Prev [SEP] 现货 棒球鞋 垒球鞋 胶钉 专业场地比赛用鞋 魔术贴低帮工厂直销\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev"
+        ]
+      },
+      "raw_model_response": "Thought: Description页面信息与商品标题一致，明确为现货、棒球鞋/垒球鞋、胶钉、专业场地比赛用鞋、魔术贴低帮。该商品页面参考标价185.0元（无额外区间价显示），兼具260码可选与现货标识，并契合用户近期“胶钉底魔术贴垒球比赛棒球鞋”搜索偏好。现返回商品详情页显式选择所需规格。\nAction: click[< prev]",
+      "raw_extracted_action": "click[< prev]",
+      "normalized_action": "click[< prev]",
+      "executed_action": "click[< prev]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 想找一款260码的棒球鞋，要求现货发货，价格不超过190元。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 胶钉 棒垒球比赛场地鞋 [SEP] 鞋码 [SEP] 255 [SEP] 280 [SEP] 245 [SEP] 250 [SEP] 275 [SEP] 260 [SEP] 285 [SEP] 290 [SEP] 235 [SEP] 265 [SEP] 240 [SEP] 270 [SEP] 现货 棒球鞋 垒球鞋 胶钉 专业场地比赛用鞋 魔术贴低帮工厂直销 [SEP] 价格: 185.0 [SEP] 店铺: 成美棒球鞋定制工厂店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"胶钉 棒垒球比赛场地鞋\", \"255\", \"280\", \"245\", \"250\", \"275\", \"260\", \"285\", \"290\", \"235\", \"265\", \"240\", \"270\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 想找一款260码的棒球鞋，要求现货发货，价格不超过190元。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 胶钉 棒垒球比赛场地鞋 [SEP] 鞋码 [SEP] 255 [SEP] 280 [SEP] 245 [SEP] 250 [SEP] 275 [SEP] 260 [SEP] 285 [SEP] 290 [SEP] 235 [SEP] 265 [SEP] 240 [SEP] 270 [SEP] 现货 棒球鞋 垒球鞋 胶钉 专业场地比赛用鞋 魔术贴低帮工厂直销 [SEP] 价格: 185.0 [SEP] 店铺: 成美棒球鞋定制工厂店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"颜色分类(未选中；仅1个可选项 '胶钉 棒垒球比赛场地鞋'，不会自动选中)\", \"鞋码(未选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"胶钉 棒垒球比赛场地鞋\", \"255\", \"280\", \"245\", \"250\", \"275\", \"260\", \"285\", \"290\", \"235\", \"265\", \"240\", \"270\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "胶钉 棒垒球比赛场地鞋",
+          "255",
+          "280",
+          "245",
+          "250",
+          "275",
+          "260",
+          "285",
+          "290",
+          "235",
+          "265",
+          "240",
+          "270"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item",
+        "current_item_asin": "544471594666",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {},
+        "option_insertion_order": [],
+        "group_revisit_counts": {},
+        "unselected_groups": [
+          "颜色分类",
+          "鞋码"
+        ],
+        "single_valid_groups": {
+          "颜色分类": "胶钉 棒垒球比赛场地鞋"
+        },
+        "initial_price_range": {
+          "low": 185.0,
+          "high": 185.0,
+          "is_range": false,
+          "raw_text": "185.0"
+        },
+        "displayed_price": {
+          "low": 185.0,
+          "high": 185.0,
+          "is_range": false,
+          "raw_text": "185.0"
+        },
+        "price_driver_group": null,
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "d8698f91816945f479ef217638e1748d948214be4a85bee21440534ed33a28dc",
+      "latency_s": 0.0076,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_006_8eadb8f4/turn_004_step.json",
+      "obs_file_sha256": "6e2e52dbee201cfd2fdc0c2c9d7242ddb9a5519519cd1bd2c74ab9e9fc7daad4",
+      "obs_file_utf8_bytes": 1297,
+      "obs_char_len": 177,
+      "obs_utf8_bytes": 307,
+      "obs_sha256": "d8698f91816945f479ef217638e1748d948214be4a85bee21440534ed33a28dc",
+      "obs_available_actions_sha256": "7da70331bee5d88a1537268984b6dea96493e74120a305a4c569dc26d592bd06",
+      "obs_messages_sha256": null,
+      "teacher_ack_obs_file_sha256": "6e2e52dbee201cfd",
+      "teacher_ack_obs_sha256": "6e2e52dbee201cfd",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 5
+    },
+    {
+      "turn_1based": 7,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 想找一款260码的棒球鞋，要求现货发货，价格不超过190元。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 胶钉 棒垒球比赛场地鞋 [SEP] 鞋码 [SEP] 255 [SEP] 280 [SEP] 245 [SEP] 250 [SEP] 275 [SEP] 260 [SEP] 285 [SEP] 290 [SEP] 235 [SEP] 265 [SEP] 240 [SEP] 270 [SEP] 现货 棒球鞋 垒球鞋 胶钉 专业场地比赛用鞋 魔术贴低帮工厂直销 [SEP] 价格: 185.0 [SEP] 店铺: 成美棒球鞋定制工厂店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"胶钉 棒垒球比赛场地鞋\", \"255\", \"280\", \"245\", \"250\", \"275\", \"260\", \"285\", \"290\", \"235\", \"265\", \"240\", \"270\"]",
+      "policy_observation_sent": "Instruction: [SEP] 想找一款260码的棒球鞋，要求现货发货，价格不超过190元。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 胶钉 棒垒球比赛场地鞋 [SEP] 鞋码 [SEP] 255 [SEP] 280 [SEP] 245 [SEP] 250 [SEP] 275 [SEP] 260 [SEP] 285 [SEP] 290 [SEP] 235 [SEP] 265 [SEP] 240 [SEP] 270 [SEP] 现货 棒球鞋 垒球鞋 胶钉 专业场地比赛用鞋 魔术贴低帮工厂直销 [SEP] 价格: 185.0 [SEP] 店铺: 成美棒球鞋定制工厂店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"颜色分类(未选中；仅1个可选项 '胶钉 棒垒球比赛场地鞋'，不会自动选中)\", \"鞋码(未选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"胶钉 棒垒球比赛场地鞋\", \"255\", \"280\", \"245\", \"250\", \"275\", \"260\", \"285\", \"290\", \"235\", \"265\", \"240\", \"270\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "胶钉 棒垒球比赛场地鞋",
+          "255",
+          "280",
+          "245",
+          "250",
+          "275",
+          "260",
+          "285",
+          "290",
+          "235",
+          "265",
+          "240",
+          "270"
+        ]
+      },
+      "raw_model_response": "Thought: 当前已返回544471594666商品详情页，颜色分类仅有“胶钉 棒垒球比赛场地鞋”一项且系统不会自动选中。先显式点击选择该颜色分类，随后再选择用户要求的260码。\nAction: click[胶钉 棒垒球比赛场地鞋]",
+      "raw_extracted_action": "click[胶钉 棒垒球比赛场地鞋]",
+      "normalized_action": "click[胶钉 棒垒球比赛场地鞋]",
+      "executed_action": "click[胶钉 棒垒球比赛场地鞋]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 想找一款260码的棒球鞋，要求现货发货，价格不超过190元。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 胶钉 棒垒球比赛场地鞋 [SEP] 鞋码 [SEP] 255 [SEP] 280 [SEP] 245 [SEP] 250 [SEP] 275 [SEP] 260 [SEP] 285 [SEP] 290 [SEP] 235 [SEP] 265 [SEP] 240 [SEP] 270 [SEP] 现货 棒球鞋 垒球鞋 胶钉 专业场地比赛用鞋 魔术贴低帮工厂直销 [SEP] 价格: 185 [SEP] 店铺: 成美棒球鞋定制工厂店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"胶钉 棒垒球比赛场地鞋\", \"255\", \"280\", \"245\", \"250\", \"275\", \"260\", \"285\", \"290\", \"235\", \"265\", \"240\", \"270\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 想找一款260码的棒球鞋，要求现货发货，价格不超过190元。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 胶钉 棒垒球比赛场地鞋 [SEP] 鞋码 [SEP] 255 [SEP] 280 [SEP] 245 [SEP] 250 [SEP] 275 [SEP] 260 [SEP] 285 [SEP] 290 [SEP] 235 [SEP] 265 [SEP] 240 [SEP] 270 [SEP] 现货 棒球鞋 垒球鞋 胶钉 专业场地比赛用鞋 魔术贴低帮工厂直销 [SEP] 价格: 185 [SEP] 店铺: 成美棒球鞋定制工厂店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"颜色分类\": \"胶钉 棒垒球比赛场地鞋\"} | 未选规格组: [\"鞋码(未选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"胶钉 棒垒球比赛场地鞋\", \"255\", \"280\", \"245\", \"250\", \"275\", \"260\", \"285\", \"290\", \"235\", \"265\", \"240\", \"270\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "胶钉 棒垒球比赛场地鞋",
+          "255",
+          "280",
+          "245",
+          "250",
+          "275",
+          "260",
+          "285",
+          "290",
+          "235",
+          "265",
+          "240",
+          "270"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item",
+        "current_item_asin": "544471594666",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {
+          "颜色分类": "胶钉 棒垒球比赛场地鞋"
+        },
+        "option_insertion_order": [
+          "颜色分类"
+        ],
+        "group_revisit_counts": {},
+        "unselected_groups": [
+          "鞋码"
+        ],
+        "single_valid_groups": {
+          "颜色分类": "胶钉 棒垒球比赛场地鞋"
+        },
+        "initial_price_range": {
+          "low": 185.0,
+          "high": 185.0,
+          "is_range": false,
+          "raw_text": "185.0"
+        },
+        "displayed_price": {
+          "low": 185.0,
+          "high": 185.0,
+          "is_range": false,
+          "raw_text": "185"
+        },
+        "price_driver_group": "颜色分类",
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "a52a87d21933534e146959463b710664716d7514a93b239f6a576fe770c04f3a",
+      "latency_s": 0.009,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_006_8eadb8f4/turn_005_step.json",
+      "obs_file_sha256": "9940f1fe37753b43b297599828a76d3bf5c3834f0e2b708bee4981e11319efb4",
+      "obs_file_utf8_bytes": 2466,
+      "obs_char_len": 731,
+      "obs_utf8_bytes": 1169,
+      "obs_sha256": "a52a87d21933534e146959463b710664716d7514a93b239f6a576fe770c04f3a",
+      "obs_available_actions_sha256": "314abc740e7f6ceefebad4d7c84b2ba00ae4b41feac6634c79cda1c60512e18d",
+      "obs_messages_sha256": null,
+      "teacher_ack_obs_file_sha256": "9940f1fe37753b43",
+      "teacher_ack_obs_sha256": "9940f1fe37753b43",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 6
+    },
+    {
+      "turn_1based": 8,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 想找一款260码的棒球鞋，要求现货发货，价格不超过190元。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 胶钉 棒垒球比赛场地鞋 [SEP] 鞋码 [SEP] 255 [SEP] 280 [SEP] 245 [SEP] 250 [SEP] 275 [SEP] 260 [SEP] 285 [SEP] 290 [SEP] 235 [SEP] 265 [SEP] 240 [SEP] 270 [SEP] 现货 棒球鞋 垒球鞋 胶钉 专业场地比赛用鞋 魔术贴低帮工厂直销 [SEP] 价格: 185 [SEP] 店铺: 成美棒球鞋定制工厂店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"胶钉 棒垒球比赛场地鞋\", \"255\", \"280\", \"245\", \"250\", \"275\", \"260\", \"285\", \"290\", \"235\", \"265\", \"240\", \"270\"]",
+      "policy_observation_sent": "Instruction: [SEP] 想找一款260码的棒球鞋，要求现货发货，价格不超过190元。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 胶钉 棒垒球比赛场地鞋 [SEP] 鞋码 [SEP] 255 [SEP] 280 [SEP] 245 [SEP] 250 [SEP] 275 [SEP] 260 [SEP] 285 [SEP] 290 [SEP] 235 [SEP] 265 [SEP] 240 [SEP] 270 [SEP] 现货 棒球鞋 垒球鞋 胶钉 专业场地比赛用鞋 魔术贴低帮工厂直销 [SEP] 价格: 185 [SEP] 店铺: 成美棒球鞋定制工厂店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"颜色分类\": \"胶钉 棒垒球比赛场地鞋\"} | 未选规格组: [\"鞋码(未选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"胶钉 棒垒球比赛场地鞋\", \"255\", \"280\", \"245\", \"250\", \"275\", \"260\", \"285\", \"290\", \"235\", \"265\", \"240\", \"270\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "胶钉 棒垒球比赛场地鞋",
+          "255",
+          "280",
+          "245",
+          "250",
+          "275",
+          "260",
+          "285",
+          "290",
+          "235",
+          "265",
+          "240",
+          "270"
+        ]
+      },
+      "raw_model_response": "Thought: 已选中颜色分类“胶钉 棒垒球比赛场地鞋”，当前参考标价显示为185元，尚未选中鞋码。接下来显式点击用户明确要求的260码。\nAction: click[260]",
+      "raw_extracted_action": "click[260]",
+      "normalized_action": "click[260]",
+      "executed_action": "click[260]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 想找一款260码的棒球鞋，要求现货发货，价格不超过190元。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 胶钉 棒垒球比赛场地鞋 [SEP] 鞋码 [SEP] 255 [SEP] 280 [SEP] 245 [SEP] 250 [SEP] 275 [SEP] 260 [SEP] 285 [SEP] 290 [SEP] 235 [SEP] 265 [SEP] 240 [SEP] 270 [SEP] 现货 棒球鞋 垒球鞋 胶钉 专业场地比赛用鞋 魔术贴低帮工厂直销 [SEP] 价格: 185 [SEP] 店铺: 成美棒球鞋定制工厂店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"胶钉 棒垒球比赛场地鞋\", \"255\", \"280\", \"245\", \"250\", \"275\", \"260\", \"285\", \"290\", \"235\", \"265\", \"240\", \"270\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 想找一款260码的棒球鞋，要求现货发货，价格不超过190元。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 胶钉 棒垒球比赛场地鞋 [SEP] 鞋码 [SEP] 255 [SEP] 280 [SEP] 245 [SEP] 250 [SEP] 275 [SEP] 260 [SEP] 285 [SEP] 290 [SEP] 235 [SEP] 265 [SEP] 240 [SEP] 270 [SEP] 现货 棒球鞋 垒球鞋 胶钉 专业场地比赛用鞋 魔术贴低帮工厂直销 [SEP] 价格: 185 [SEP] 店铺: 成美棒球鞋定制工厂店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"颜色分类\": \"胶钉 棒垒球比赛场地鞋\", \"鞋码\": \"260\"} | 未选规格组: []\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"胶钉 棒垒球比赛场地鞋\", \"255\", \"280\", \"245\", \"250\", \"275\", \"260\", \"285\", \"290\", \"235\", \"265\", \"240\", \"270\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "胶钉 棒垒球比赛场地鞋",
+          "255",
+          "280",
+          "245",
+          "250",
+          "275",
+          "260",
+          "285",
+          "290",
+          "235",
+          "265",
+          "240",
+          "270"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item",
+        "current_item_asin": "544471594666",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {
+          "颜色分类": "胶钉 棒垒球比赛场地鞋",
+          "鞋码": "260"
+        },
+        "option_insertion_order": [
+          "颜色分类",
+          "鞋码"
+        ],
+        "group_revisit_counts": {},
+        "unselected_groups": [],
+        "single_valid_groups": {
+          "颜色分类": "胶钉 棒垒球比赛场地鞋"
+        },
+        "initial_price_range": {
+          "low": 185.0,
+          "high": 185.0,
+          "is_range": false,
+          "raw_text": "185.0"
+        },
+        "displayed_price": {
+          "low": 185.0,
+          "high": 185.0,
+          "is_range": false,
+          "raw_text": "185"
+        },
+        "price_driver_group": "鞋码",
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "ab07dc6a1686b8c694cb4bf8ec3cf9bc07d67d121699c941a2f5af860a23f4b1",
+      "latency_s": 0.011,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_006_8eadb8f4/turn_006_step.json",
+      "obs_file_sha256": "8a67f4f63f604098e5d770751be1e1101d797a0d03ac809557cf9f8f4c1813f7",
+      "obs_file_utf8_bytes": 2439,
+      "obs_char_len": 709,
+      "obs_utf8_bytes": 1115,
+      "obs_sha256": "ab07dc6a1686b8c694cb4bf8ec3cf9bc07d67d121699c941a2f5af860a23f4b1",
+      "obs_available_actions_sha256": "314abc740e7f6ceefebad4d7c84b2ba00ae4b41feac6634c79cda1c60512e18d",
+      "obs_messages_sha256": null,
+      "teacher_ack_obs_file_sha256": "8a67f4f63f604098",
+      "teacher_ack_obs_sha256": "8a67f4f63f604098",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 7
+    },
+    {
+      "turn_1based": 9,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 想找一款260码的棒球鞋，要求现货发货，价格不超过190元。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 胶钉 棒垒球比赛场地鞋 [SEP] 鞋码 [SEP] 255 [SEP] 280 [SEP] 245 [SEP] 250 [SEP] 275 [SEP] 260 [SEP] 285 [SEP] 290 [SEP] 235 [SEP] 265 [SEP] 240 [SEP] 270 [SEP] 现货 棒球鞋 垒球鞋 胶钉 专业场地比赛用鞋 魔术贴低帮工厂直销 [SEP] 价格: 185 [SEP] 店铺: 成美棒球鞋定制工厂店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"胶钉 棒垒球比赛场地鞋\", \"255\", \"280\", \"245\", \"250\", \"275\", \"260\", \"285\", \"290\", \"235\", \"265\", \"240\", \"270\"]",
+      "policy_observation_sent": "Instruction: [SEP] 想找一款260码的棒球鞋，要求现货发货，价格不超过190元。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 胶钉 棒垒球比赛场地鞋 [SEP] 鞋码 [SEP] 255 [SEP] 280 [SEP] 245 [SEP] 250 [SEP] 275 [SEP] 260 [SEP] 285 [SEP] 290 [SEP] 235 [SEP] 265 [SEP] 240 [SEP] 270 [SEP] 现货 棒球鞋 垒球鞋 胶钉 专业场地比赛用鞋 魔术贴低帮工厂直销 [SEP] 价格: 185 [SEP] 店铺: 成美棒球鞋定制工厂店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"颜色分类\": \"胶钉 棒垒球比赛场地鞋\", \"鞋码\": \"260\"} | 未选规格组: []\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"胶钉 棒垒球比赛场地鞋\", \"255\", \"280\", \"245\", \"250\", \"275\", \"260\", \"285\", \"290\", \"235\", \"265\", \"240\", \"270\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "胶钉 棒垒球比赛场地鞋",
+          "255",
+          "280",
+          "245",
+          "250",
+          "275",
+          "260",
+          "285",
+          "290",
+          "235",
+          "265",
+          "240",
+          "270"
+        ]
+      },
+      "raw_model_response": "Thought: 544471594666 已选齐“颜色分类：胶钉 棒垒球比赛场地鞋”和“鞋码：260”，商品标题与描述明确标注“现货 棒球鞋 垒球鞋 胶钉 专业场地比赛用鞋 魔术贴低帮工厂直销”，满足棒球鞋、260码及现货发货等显式要求，同时契合用户近期“胶钉底魔术贴垒球比赛棒球鞋”及快速穿脱偏好；列表页与已选齐规格后的详情页标价均为185元（无区间价显示，虽未见最终结算页实付价，结合当前单一标价185元在190元以内）。可见证据充分，直接点击购买下单。\nAction: click[buy now]",
+      "raw_extracted_action": "click[buy now]",
+      "normalized_action": "click[buy now]",
+      "executed_action": "click[buy now]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Thank you for shopping with us! [SEP] 想找一款260码的棒球鞋，要求现货发货，价格不超过190元。 [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] 544471594666 [SEP] options [SEP] {\"\\u978b\\u7801\": \"260\", \"\\u989c\\u8272\\u5206\\u7c7b\": \"\\u80f6\\u9489 \\u68d2\\u5792\\u7403\\u6bd4\\u8d5b\\u573a\\u5730\\u978b\"} [SEP] attrs [SEP] None [SEP] category [SEP] None [SEP] query [SEP] None [SEP] product category [SEP] None [SEP] Target [SEP] asin [SEP] options [SEP] attrs [SEP] price upper [SEP] instuction text [SEP] category [SEP] product category [SEP] query [SEP] Goal [SEP] None [SEP] Reward [SEP] Your score (min 0.0, max 1.0) [SEP] 1.0 [SEP] Reward Details [SEP] None\n\n搜索功能是否可用: False\n\n可点击的按钮: []",
+      "post_step_observation_sent": "Thank you for shopping with us! [SEP] 想找一款260码的棒球鞋，要求现货发货，价格不超过190元。 [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] 544471594666 [SEP] options [SEP] {\"\\u978b\\u7801\": \"260\", \"\\u989c\\u8272\\u5206\\u7c7b\": \"\\u80f6\\u9489 \\u68d2\\u5792\\u7403\\u6bd4\\u8d5b\\u573a\\u5730\\u978b\"} [SEP] attrs [SEP] None [SEP] category [SEP] None [SEP] query [SEP] None [SEP] product category [SEP] None [SEP] Target [SEP] asin [SEP] options [SEP] attrs [SEP] price upper [SEP] instuction text [SEP] category [SEP] product category [SEP] query [SEP] Goal [SEP] None [SEP] Reward [SEP] Your score (min 0.0, max 1.0) [SEP] 1.0 [SEP] Reward Details [SEP] None\n\n搜索功能是否可用: False\n\n可点击的按钮: []",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": []
+      },
+      "step_done": true,
+      "terminated_by": "terminal_done",
+      "tracker_state_snapshot": {
+        "page_type": "done",
+        "current_item_asin": "544471594666",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {
+          "颜色分类": "胶钉 棒垒球比赛场地鞋",
+          "鞋码": "260"
+        },
+        "option_insertion_order": [
+          "颜色分类",
+          "鞋码"
+        ],
+        "group_revisit_counts": {},
+        "unselected_groups": [],
+        "single_valid_groups": {
+          "颜色分类": "胶钉 棒垒球比赛场地鞋"
+        },
+        "initial_price_range": {
+          "low": 185.0,
+          "high": 185.0,
+          "is_range": false,
+          "raw_text": "185.0"
+        },
+        "displayed_price": {
+          "low": 185.0,
+          "high": 185.0,
+          "is_range": false,
+          "raw_text": "185"
+        },
+        "price_driver_group": "鞋码",
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "02564970551acaae4b866d1093507e28ae74e8ff085527cd0c2c223f511c3deb",
+      "latency_s": 0.0141,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_006_8eadb8f4/turn_007_step.json",
+      "obs_file_sha256": "c2097043a5efb646d74879e0ebd5f2393f40dd4dd821c9cc1380b73ba307ef3c",
+      "obs_file_utf8_bytes": 2206,
+      "obs_char_len": 642,
+      "obs_utf8_bytes": 910,
+      "obs_sha256": "02564970551acaae4b866d1093507e28ae74e8ff085527cd0c2c223f511c3deb",
+      "obs_available_actions_sha256": "314abc740e7f6ceefebad4d7c84b2ba00ae4b41feac6634c79cda1c60512e18d",
+      "obs_messages_sha256": null,
+      "teacher_ack_obs_file_sha256": "c2097043a5efb646",
+      "teacher_ack_obs_sha256": "c2097043a5efb646",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 8
+    }
+  ],
+  "terminal_metrics": {
+    "r_loose": 1.0,
+    "r_strict": 1.0,
+    "r_succ": 1.0,
+    "r_finish": 1.0,
+    "r_category": 1.0,
+    "r_attribute": 1.0,
+    "r_option": 1.0,
+    "r_price": 1.0,
+    "r_alpha": 1.0
+  },
+  "terminal_purchase": {
+    "asin": "544471594666",
+    "attributes": [
+      "魔术贴",
+      "现货"
+    ],
+    "category": "运动鞋new›棒球鞋",
+    "instruction_text": "劳驾找一款适合垒球比赛穿的棒球鞋 ，鞋底要带有胶钉的，可以增大抓地力，要魔术粘贴扣的，不用系鞋带，要260鞋码的，价格不超过190元，不要预售款，我着急下周穿。",
+    "name": "现货 棒球鞋 垒球鞋 胶钉 专业场地比赛用鞋 魔术贴低帮工厂直销",
+    "options": {
+      "鞋码": "260",
+      "颜色分类": "胶钉 棒垒球比赛场地鞋"
+    },
+    "price": 185.0,
+    "product_category": "",
+    "query": null
+  },
+  "duplicate_or_rejected_submissions": []
+}

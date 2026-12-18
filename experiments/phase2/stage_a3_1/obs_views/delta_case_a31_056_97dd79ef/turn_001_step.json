@@ -1,0 +1,33 @@
+{
+  "schema_version": "sft-v2-teacher-obs-v2",
+  "delivery_kind": "step",
+  "session_id": "delta_case_a31_056_97dd79ef",
+  "anon_case_id": "case_a31_056",
+  "status": "active",
+  "env_done": false,
+  "episode_ended": false,
+  "teacher_step_executed": 1,
+  "next_teacher_step": 2,
+  "max_teacher_steps": 10,
+  "remaining_teacher_steps": 9,
+  "current_env_turn_1based": 6,
+  "remaining_env_turn_budget": 25,
+  "executed_action": "click[features]",
+  "sent_to_env": true,
+  "action_valid": true,
+  "harness_intervention": "none",
+  "intervention_reason": null,
+  "observation": "Instruction: [SEP] 想入手一款价格在340元左右的米白色文胸套装。 [SEP] Back to Search [SEP] < Prev [SEP] \n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+  "observation_char_len": 138,
+  "observation_utf8_bytes": 206,
+  "observation_sha256": "3a0f340bdc32e7d506a5fb6c8ff82014b64a450fb94dd337df09586438581716",
+  "available_actions": {
+    "has_search_bar": false,
+    "clickables": [
+      "back to search",
+      "< prev"
+    ]
+  },
+  "available_actions_sha256": "7da70331bee5d88a1537268984b6dea96493e74120a305a4c569dc26d592bd06",
+  "truncated": false
+}

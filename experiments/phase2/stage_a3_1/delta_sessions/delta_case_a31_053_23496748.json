@@ -1,0 +1,1448 @@
+{
+  "schema_version": "sft-v2-delta-session-v2",
+  "session_id": "delta_case_a31_053_23496748",
+  "anon_case_id": "case_a31_053",
+  "source_candidate_id": "a31_890568348442_t3_d",
+  "task_id": "890568348442",
+  "scenario": "single_persona",
+  "config_type": "teacher_delta",
+  "isolation_level": "restricted_context_procedural",
+  "teacher_actor": "teacher_sub_delta_a31",
+  "harness_version": "v2.2-v2_default",
+  "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+  "env_seed": 1,
+  "max_turns": 30,
+  "branch_turn_1based": 3,
+  "max_teacher_steps": 10,
+  "start_replay_verification_status": "verified_exact",
+  "start_replay_verified_fields": [
+    "branch.available_actions",
+    "branch.env_seed",
+    "branch.policy_observation_sent",
+    "branch.tracker_state_snapshot",
+    "branch.turn_1based",
+    "config.env_seed",
+    "config.harness_config_sha256",
+    "turn.action_valid",
+    "turn.available_actions",
+    "turn.executed_action",
+    "turn.harness_intervention",
+    "turn.intervention_category",
+    "turn.intervention_reason",
+    "turn.normalized_action",
+    "turn.policy_observation_raw",
+    "turn.policy_observation_sent",
+    "turn.post_step_available_actions",
+    "turn.post_step_observation_sent",
+    "turn.raw_extracted_action",
+    "turn.raw_model_response",
+    "turn.sent_to_env",
+    "turn.tracker_state_snapshot"
+  ],
+  "start_replay_unverifiable_fields": [
+    "branch.policy_observation_raw"
+  ],
+  "created_at": "2026-12-18 17:00:20 CST",
+  "updated_at": "2026-12-18 17:02:54 CST",
+  "status": "completed_env",
+  "stop_status": "terminal_done",
+  "stop_note": null,
+  "env_done": true,
+  "prefix_replay_s": 0.039,
+  "env_step_total_s": 0.795,
+  "prefix_raw_responses": [
+    "Thought: 根据用户需求，需要一款适合户外夜市摆摊的车载移动电源，价格在7000元左右。结合用户兴趣偏好，偏向“户外装备”和“电子产品”，功能上应包括“快充”、“大功率输出”等，并且品牌偏好中“宁德时代”偏好程度较高。因此，我将搜索关键词与这些需求结合，以找到最合适的产品。\nAction: search[车载移动电源 7000元 宁德时代 快充 大功率输出]",
+    "Thought: 根据用户需求，寻找适合户外夜市摆摊的车载移动电源，价格在7000元左右。在搜索结果中，大疆DJI Power 2000和宁德时代官方移动户外电源等产品符合这一需求。大疆DJI Power 2000价格为7699元，接近7000元，功能符合“大功率输出”、“快充”、“适合户外使用”的要求，是一个合适的选择。我将点击该商品以查看详细信息。\nAction: click[903769264090]"
+  ],
+  "prefix_messages": [
+    {
+      "role": "system",
+      "content": "你正在进行一次网上购物模拟，目标是从商品库中选购最符合需求的商品。\n我会提供他们的目标商品以及个人文档。请注意，商品库中存在大量同类商品，你必须通过合理操作，综合分析用户需求和当前页面信息，最终购买到最符合用户要求的商品。\n购物流程采用多轮对话形式，每一轮我会提供当前页面的观察结果，以及你可执行的操作列表。你需要根据当前状态和可选操作，选择并执行最合适的一步。\n\n操作分为两类：\n1. 搜索操作\n    格式：search[关键词]\n    你可以根据当前需求，自主决定搜索关键词。\n    只有在搜索功能可用时，才能使用该操作。\n2. 点击操作\n    格式：click[值]\n    你只能点击当前可用操作列表中的按钮或选项，值必须严格对应操作列表中的内容。\n\n规则说明：\n1. 在点击【购买】前，必须至少选择一个商品规格（如颜色、尺码等）。\n2. 你的目标是综合所有已知信息，通过搜索、筛选和选择，最终购买到“最符合需求的”商品，而非随意购买任意商品。\n3. 如果你给出的操作在当前环境中不可执行，则页面不会有任何变化。\n4. 提示：当你点击某一个商品规格时，页面其他信息不会发生变化，但该规格会被选中。请据此判断后续操作。\n\n输出格式\n在每一步，你必须按照下面格式输出：\nThought: 简要说明你在当前状态下的思考过程和操作依据。\nAction: 用规定格式输出你选择的操作。\n\n用户的个人文档是：{\"交易特征\": {\"优惠券使用率\": 0.2, \"复购率\": 0.75, \"平均客单价\": 850, \"支付方式偏好\": \"支付宝\", \"是否促销敏感\": false, \"近30天消费金额\": 12500, \"近90天订单数\": 18}, \"人口属性\": {\"会员等级\": \"铂金会员\", \"年龄段\": \"35+\", \"性别\": \"男\", \"消费等级\": \"高\"}, \"兴趣偏好\": {\"品牌偏好\": [{\"偏好程度\": \"高\", \"品牌名称\": \"宁德时代\"}, {\"偏好程度\": \"中\", \"品牌名称\": \"Goal Zero\"}, {\"偏好程度\": \"中\", \"品牌名称\": \"Jackery\"}], \"商品属性偏好\": {\"价格区间\": {\"最大值\": 10000, \"最小值\": 3000}, \"功能\": [\"快充\", \"太阳能充电\", \"大功率输出\"], \"尺码偏好\": {\"上衣\": \", \", \"内衣\": \", \", \"裙装\": \", \", \"裤子\": \", \", \"鞋码\": \", \"}, \"材质\": [\"铝合金\", \"ABS塑料\"], \"颜色\": [\"黑色\", \"军绿色\"], \"风格\": [\"实用\", \"专业\"]}, \"类目偏好\": {\"家居生活\": \"低\", \"户外装备\": \"高\", \"汽车配件\": \"中\", \"电子产品\": \"高\"}}, \"地区信息\": {\"区县\": \"南山区\", \"城市\": \"深圳市\", \"时区\": \"UTC+8, \", \"省份\": \"广东省\"}, \"最后更新时间\": \"2023-05-20T09:15:00Z\", \"注册时间\": \"2021-08-15T14:22:00Z\", \"注册渠道\": \"App\", \"用户标签\": [\"户外爱好者\", \"电子产品发烧友\", \"高消费用户\", \"创业摆摊者\"], \"行为特征\": {\"常用设备\": \"安卓手机\", \"日均浏览时长\": 1800, \"最近14天关注店铺\": [], \"最近14天加购商品\": [], \"最近14天搜索关键词\": [\"功率为3000W且容量为6度电的移动电源\", \"电池材质为磷酸铁锂的应急移动电源\", \"太阳能发电的储能移动电源\", \"适合家里阳台使用的移动电源\", \"支持不间断快充的一体式移动电源\"], \"最近14天收藏商品\": [], \"活跃时间段\": [20, 21, 22], \"近7天访问次数\": 12}}"
+    },
+    {
+      "role": "user",
+      "content": "想入手一款适合户外夜市摆摊的车载移动电源，我能接受的价格在7000元左右。\n\n搜索功能是否可用: True\n\n可点击的按钮: []"
+    },
+    {
+      "role": "assistant",
+      "content": "Thought: 根据用户需求，需要一款适合户外夜市摆摊的车载移动电源，价格在7000元左右。结合用户兴趣偏好，偏向“户外装备”和“电子产品”，功能上应包括“快充”、“大功率输出”等，并且品牌偏好中“宁德时代”偏好程度较高。因此，我将搜索关键词与这些需求结合，以找到最合适的产品。\nAction: search[车载移动电源 7000元 宁德时代 快充 大功率输出]"
+    },
+    {
+      "role": "user",
+      "content": "Instruction: [SEP] 想入手一款适合户外夜市摆摊的车载移动电源，我能接受的价格在7000元左右。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 911753217172 [SEP] 宁德时代官方移动户外电源220V大容量便携直播带插座电瓶自驾游露 [SEP] 430.0 to 9163.0 [SEP] 932135640002 [SEP] 宁德时代户外220V移动电源磷酸铁锂快充足功率摆摊直播露营自驾 [SEP] 438.0 to 3678.0 [SEP] 898852291956 [SEP] 电小二移动户外电源220V便携大容量直播带插座电瓶自驾游露营停电 [SEP] 816.0 to 10276.0 [SEP] 870342758363 [SEP] EcoFlow/正浩 德3-1度电 德3plus快充大功率磷酸铁锂  移动电源 [SEP] 1950.0 to 5650.0 [SEP] 904481256072 [SEP] 宁德时代户外移动电源220V便携大容量自驾露营夜市摆摊家庭应急蓄 [SEP] 829.0 to 9099.0 [SEP] 891878475976 [SEP] EcoFlow正浩德2磷酸铁锂1度电户外移动电源露营应急220v快充功率 [SEP] 199.0 to 5299.0 [SEP] 903769264090 [SEP] 【国补15%】大疆DJI Power 2000大功率2度电220V 3000瓦大容量快充户外移动电源自驾露营车载摆摊储能充电 [SEP] 7699.0 [SEP] 848586920651 [SEP] 【磷酸铁锂】PECRON百克龙户外电源220v大功率E3600LFP储能蓄电池3600W车载摆摊停电应急备用便携式移动电站 [SEP] 11999.0 [SEP] 916040401561 [SEP] 电小二户外移动电源220v便携式大容量自驾露营夜市摆摊应急蓄电池 [SEP] 888.0 to 20998.0 [SEP] 718543799740 [SEP] EcoFlow/正浩 德DELTA2移动户外电源1024wh一度电1800W额定功率 [SEP] 2150.0 to 5450.0 [SEP] 835788256341 [SEP] 宁德时代电芯户外移动电源220v便携式大容量大功率10度电摆摊电瓶 [SEP] 2796.0 to 28999.0 [SEP] 903361605243 [SEP] DJI 大疆 power 2000 大功率快充2度电 3000W大功率稳定输出电源 [SEP] 6999.0 [SEP] 932536384635 [SEP] 星兆蓝户外电源220V多功能移动电池瓶8度电超大容量3000瓦大功率 [SEP] 3740.0 to 11150.0 [SEP] 917935290765 [SEP] 正浩德pro3【4度电】4000w户外电源220V应急露营大功率移动电源 [SEP] 8.0 to 24399.0 [SEP] 851656210638 [SEP] 220V移动电源户外蓄电池大容量时代便携自驾宁德电瓶家用磷酸铁锂 [SEP] 1699.0 to 19900.0 [SEP] 774055788707 [SEP] 12000W能带3P空调220V户外移动电源大功率大容量直播摆摊移动电站 [SEP] 199.0 to 4999.0 [SEP] 908482259285 [SEP] 电小二户外移动电源220V宁德时代大容量直播露营应急备用便携蓄电 [SEP] 1214.0 to 10966.0 [SEP] 936185639882 [SEP] 电小二220v移动电源户外大容量便携家用自驾游直播露营摆摊应急用 [SEP] 463.0 to 8608.0 [SEP] 674247124295 [SEP] BLUETTI/铂陆帝AC200L户外电源2400W大功率2度电容量220V快充便携蓄电池房车自驾游露营家用应急救援移动电源 [SEP] 15999.0 to 36999.0 [SEP] 937502536983 [SEP] 电小二磷酸铁锂户外移动电源220V大功率大容量夜市摆摊直播便携式 [SEP] 1000.0 to 23850.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"911753217172\", \"932135640002\", \"898852291956\", \"870342758363\", \"904481256072\", \"891878475976\", \"903769264090\", \"848586920651\", \"916040401561\", \"718543799740\", \"835788256341\", \"903361605243\", \"932536384635\", \"917935290765\", \"851656210638\", \"774055788707\", \"908482259285\", \"936185639882\", \"674247124295\", \"937502536983\"]"
+    },
+    {
+      "role": "assistant",
+      "content": "Thought: 根据用户需求，寻找适合户外夜市摆摊的车载移动电源，价格在7000元左右。在搜索结果中，大疆DJI Power 2000和宁德时代官方移动户外电源等产品符合这一需求。大疆DJI Power 2000价格为7699元，接近7000元，功能符合“大功率输出”、“快充”、“适合户外使用”的要求，是一个合适的选择。我将点击该商品以查看详细信息。\nAction: click[903769264090]"
+    },
+    {
+      "role": "user",
+      "content": "Instruction: [SEP] 想入手一款适合户外夜市摆摊的车载移动电源，我能接受的价格在7000元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 【 dji power 2000 】 [SEP] 电池容量 [SEP] 2.04kwh [SEP] 【国补15%】大疆DJI Power 2000大功率2度电220V 3000瓦大容量快充户外移动电源自驾露营车载摆摊储能充电 [SEP] 价格: 7699.0 [SEP] 店铺: 朋来客数码专营店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"颜色分类(未选中；仅1个可选项 '【 dji power 2000 】'，不会自动选中)\", \"电池容量(未选中；仅1个可选项 '2.04kwh'，不会自动选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"【 dji power 2000 】\", \"2.04kwh\"]"
+    }
+  ],
+  "prefix_turns_verified": [
+    {
+      "turn_1based": 1,
+      "actor": "student",
+      "policy_observation_raw": "想入手一款适合户外夜市摆摊的车载移动电源，我能接受的价格在7000元左右。\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+      "policy_observation_sent": "想入手一款适合户外夜市摆摊的车载移动电源，我能接受的价格在7000元左右。\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+      "available_actions": {
+        "has_search_bar": true,
+        "clickables": [
+          "search"
+        ]
+      },
+      "raw_model_response": "Thought: 根据用户需求，需要一款适合户外夜市摆摊的车载移动电源，价格在7000元左右。结合用户兴趣偏好，偏向“户外装备”和“电子产品”，功能上应包括“快充”、“大功率输出”等，并且品牌偏好中“宁德时代”偏好程度较高。因此，我将搜索关键词与这些需求结合，以找到最合适的产品。\nAction: search[车载移动电源 7000元 宁德时代 快充 大功率输出]",
+      "raw_extracted_action": "search[车载移动电源 7000元 宁德时代 快充 大功率输出]",
+      "normalized_action": "search[车载移动电源 7000元 宁德时代 快充 大功率输出]",
+      "executed_action": "search[车载移动电源 7000元 宁德时代 快充 大功率输出]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 想入手一款适合户外夜市摆摊的车载移动电源，我能接受的价格在7000元左右。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 911753217172 [SEP] 宁德时代官方移动户外电源220V大容量便携直播带插座电瓶自驾游露 [SEP] 430.0 to 9163.0 [SEP] 932135640002 [SEP] 宁德时代户外220V移动电源磷酸铁锂快充足功率摆摊直播露营自驾 [SEP] 438.0 to 3678.0 [SEP] 898852291956 [SEP] 电小二移动户外电源220V便携大容量直播带插座电瓶自驾游露营停电 [SEP] 816.0 to 10276.0 [SEP] 870342758363 [SEP] EcoFlow/正浩 德3-1度电 德3plus快充大功率磷酸铁锂  移动电源 [SEP] 1950.0 to 5650.0 [SEP] 904481256072 [SEP] 宁德时代户外移动电源220V便携大容量自驾露营夜市摆摊家庭应急蓄 [SEP] 829.0 to 9099.0 [SEP] 891878475976 [SEP] EcoFlow正浩德2磷酸铁锂1度电户外移动电源露营应急220v快充功率 [SEP] 199.0 to 5299.0 [SEP] 903769264090 [SEP] 【国补15%】大疆DJI Power 2000大功率2度电220V 3000瓦大容量快充户外移动电源自驾露营车载摆摊储能充电 [SEP] 7699.0 [SEP] 848586920651 [SEP] 【磷酸铁锂】PECRON百克龙户外电源220v大功率E3600LFP储能蓄电池3600W车载摆摊停电应急备用便携式移动电站 [SEP] 11999.0 [SEP] 916040401561 [SEP] 电小二户外移动电源220v便携式大容量自驾露营夜市摆摊应急蓄电池 [SEP] 888.0 to 20998.0 [SEP] 718543799740 [SEP] EcoFlow/正浩 德DELTA2移动户外电源1024wh一度电1800W额定功率 [SEP] 2150.0 to 5450.0 [SEP] 835788256341 [SEP] 宁德时代电芯户外移动电源220v便携式大容量大功率10度电摆摊电瓶 [SEP] 2796.0 to 28999.0 [SEP] 903361605243 [SEP] DJI 大疆 power 2000 大功率快充2度电 3000W大功率稳定输出电源 [SEP] 6999.0 [SEP] 932536384635 [SEP] 星兆蓝户外电源220V多功能移动电池瓶8度电超大容量3000瓦大功率 [SEP] 3740.0 to 11150.0 [SEP] 917935290765 [SEP] 正浩德pro3【4度电】4000w户外电源220V应急露营大功率移动电源 [SEP] 8.0 to 24399.0 [SEP] 851656210638 [SEP] 220V移动电源户外蓄电池大容量时代便携自驾宁德电瓶家用磷酸铁锂 [SEP] 1699.0 to 19900.0 [SEP] 774055788707 [SEP] 12000W能带3P空调220V户外移动电源大功率大容量直播摆摊移动电站 [SEP] 199.0 to 4999.0 [SEP] 908482259285 [SEP] 电小二户外移动电源220V宁德时代大容量直播露营应急备用便携蓄电 [SEP] 1214.0 to 10966.0 [SEP] 936185639882 [SEP] 电小二220v移动电源户外大容量便携家用自驾游直播露营摆摊应急用 [SEP] 463.0 to 8608.0 [SEP] 674247124295 [SEP] BLUETTI/铂陆帝AC200L户外电源2400W大功率2度电容量220V快充便携蓄电池房车自驾游露营家用应急救援移动电源 [SEP] 15999.0 to 36999.0 [SEP] 937502536983 [SEP] 电小二磷酸铁锂户外移动电源220V大功率大容量夜市摆摊直播便携式 [SEP] 1000.0 to 23850.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"911753217172\", \"932135640002\", \"898852291956\", \"870342758363\", \"904481256072\", \"891878475976\", \"903769264090\", \"848586920651\", \"916040401561\", \"718543799740\", \"835788256341\", \"903361605243\", \"932536384635\", \"917935290765\", \"851656210638\", \"774055788707\", \"908482259285\", \"936185639882\", \"674247124295\", \"937502536983\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 想入手一款适合户外夜市摆摊的车载移动电源，我能接受的价格在7000元左右。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 911753217172 [SEP] 宁德时代官方移动户外电源220V大容量便携直播带插座电瓶自驾游露 [SEP] 430.0 to 9163.0 [SEP] 932135640002 [SEP] 宁德时代户外220V移动电源磷酸铁锂快充足功率摆摊直播露营自驾 [SEP] 438.0 to 3678.0 [SEP] 898852291956 [SEP] 电小二移动户外电源220V便携大容量直播带插座电瓶自驾游露营停电 [SEP] 816.0 to 10276.0 [SEP] 870342758363 [SEP] EcoFlow/正浩 德3-1度电 德3plus快充大功率磷酸铁锂  移动电源 [SEP] 1950.0 to 5650.0 [SEP] 904481256072 [SEP] 宁德时代户外移动电源220V便携大容量自驾露营夜市摆摊家庭应急蓄 [SEP] 829.0 to 9099.0 [SEP] 891878475976 [SEP] EcoFlow正浩德2磷酸铁锂1度电户外移动电源露营应急220v快充功率 [SEP] 199.0 to 5299.0 [SEP] 903769264090 [SEP] 【国补15%】大疆DJI Power 2000大功率2度电220V 3000瓦大容量快充户外移动电源自驾露营车载摆摊储能充电 [SEP] 7699.0 [SEP] 848586920651 [SEP] 【磷酸铁锂】PECRON百克龙户外电源220v大功率E3600LFP储能蓄电池3600W车载摆摊停电应急备用便携式移动电站 [SEP] 11999.0 [SEP] 916040401561 [SEP] 电小二户外移动电源220v便携式大容量自驾露营夜市摆摊应急蓄电池 [SEP] 888.0 to 20998.0 [SEP] 718543799740 [SEP] EcoFlow/正浩 德DELTA2移动户外电源1024wh一度电1800W额定功率 [SEP] 2150.0 to 5450.0 [SEP] 835788256341 [SEP] 宁德时代电芯户外移动电源220v便携式大容量大功率10度电摆摊电瓶 [SEP] 2796.0 to 28999.0 [SEP] 903361605243 [SEP] DJI 大疆 power 2000 大功率快充2度电 3000W大功率稳定输出电源 [SEP] 6999.0 [SEP] 932536384635 [SEP] 星兆蓝户外电源220V多功能移动电池瓶8度电超大容量3000瓦大功率 [SEP] 3740.0 to 11150.0 [SEP] 917935290765 [SEP] 正浩德pro3【4度电】4000w户外电源220V应急露营大功率移动电源 [SEP] 8.0 to 24399.0 [SEP] 851656210638 [SEP] 220V移动电源户外蓄电池大容量时代便携自驾宁德电瓶家用磷酸铁锂 [SEP] 1699.0 to 19900.0 [SEP] 774055788707 [SEP] 12000W能带3P空调220V户外移动电源大功率大容量直播摆摊移动电站 [SEP] 199.0 to 4999.0 [SEP] 908482259285 [SEP] 电小二户外移动电源220V宁德时代大容量直播露营应急备用便携蓄电 [SEP] 1214.0 to 10966.0 [SEP] 936185639882 [SEP] 电小二220v移动电源户外大容量便携家用自驾游直播露营摆摊应急用 [SEP] 463.0 to 8608.0 [SEP] 674247124295 [SEP] BLUETTI/铂陆帝AC200L户外电源2400W大功率2度电容量220V快充便携蓄电池房车自驾游露营家用应急救援移动电源 [SEP] 15999.0 to 36999.0 [SEP] 937502536983 [SEP] 电小二磷酸铁锂户外移动电源220V大功率大容量夜市摆摊直播便携式 [SEP] 1000.0 to 23850.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"911753217172\", \"932135640002\", \"898852291956\", \"870342758363\", \"904481256072\", \"891878475976\", \"903769264090\", \"848586920651\", \"916040401561\", \"718543799740\", \"835788256341\", \"903361605243\", \"932536384635\", \"917935290765\", \"851656210638\", \"774055788707\", \"908482259285\", \"936185639882\", \"674247124295\", \"937502536983\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "next >",
+          "911753217172",
+          "932135640002",
+          "898852291956",
+          "870342758363",
+          "904481256072",
+          "891878475976",
+          "903769264090",
+          "848586920651",
+          "916040401561",
+          "718543799740",
+          "835788256341",
+          "903361605243",
+          "932536384635",
+          "917935290765",
+          "851656210638",
+          "774055788707",
+          "908482259285",
+          "936185639882",
+          "674247124295",
+          "937502536983"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "results",
+        "current_item_asin": null,
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {},
+        "option_insertion_order": [],
+        "group_revisit_counts": {},
+        "unselected_groups": [],
+        "single_valid_groups": {},
+        "initial_price_range": null,
+        "displayed_price": null,
+        "price_driver_group": null,
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": "车载移动电源 7000元 宁德时代 快充 大功率输出",
+        "no_progress_search_streak": 1,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "893da256d89af636ed5be943947ea11629034cac73fe223851a8b398375da0fc",
+      "latency_s": 0.0208
+    },
+    {
+      "turn_1based": 2,
+      "actor": "student",
+      "policy_observation_raw": "Instruction: [SEP] 想入手一款适合户外夜市摆摊的车载移动电源，我能接受的价格在7000元左右。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 911753217172 [SEP] 宁德时代官方移动户外电源220V大容量便携直播带插座电瓶自驾游露 [SEP] 430.0 to 9163.0 [SEP] 932135640002 [SEP] 宁德时代户外220V移动电源磷酸铁锂快充足功率摆摊直播露营自驾 [SEP] 438.0 to 3678.0 [SEP] 898852291956 [SEP] 电小二移动户外电源220V便携大容量直播带插座电瓶自驾游露营停电 [SEP] 816.0 to 10276.0 [SEP] 870342758363 [SEP] EcoFlow/正浩 德3-1度电 德3plus快充大功率磷酸铁锂  移动电源 [SEP] 1950.0 to 5650.0 [SEP] 904481256072 [SEP] 宁德时代户外移动电源220V便携大容量自驾露营夜市摆摊家庭应急蓄 [SEP] 829.0 to 9099.0 [SEP] 891878475976 [SEP] EcoFlow正浩德2磷酸铁锂1度电户外移动电源露营应急220v快充功率 [SEP] 199.0 to 5299.0 [SEP] 903769264090 [SEP] 【国补15%】大疆DJI Power 2000大功率2度电220V 3000瓦大容量快充户外移动电源自驾露营车载摆摊储能充电 [SEP] 7699.0 [SEP] 848586920651 [SEP] 【磷酸铁锂】PECRON百克龙户外电源220v大功率E3600LFP储能蓄电池3600W车载摆摊停电应急备用便携式移动电站 [SEP] 11999.0 [SEP] 916040401561 [SEP] 电小二户外移动电源220v便携式大容量自驾露营夜市摆摊应急蓄电池 [SEP] 888.0 to 20998.0 [SEP] 718543799740 [SEP] EcoFlow/正浩 德DELTA2移动户外电源1024wh一度电1800W额定功率 [SEP] 2150.0 to 5450.0 [SEP] 835788256341 [SEP] 宁德时代电芯户外移动电源220v便携式大容量大功率10度电摆摊电瓶 [SEP] 2796.0 to 28999.0 [SEP] 903361605243 [SEP] DJI 大疆 power 2000 大功率快充2度电 3000W大功率稳定输出电源 [SEP] 6999.0 [SEP] 932536384635 [SEP] 星兆蓝户外电源220V多功能移动电池瓶8度电超大容量3000瓦大功率 [SEP] 3740.0 to 11150.0 [SEP] 917935290765 [SEP] 正浩德pro3【4度电】4000w户外电源220V应急露营大功率移动电源 [SEP] 8.0 to 24399.0 [SEP] 851656210638 [SEP] 220V移动电源户外蓄电池大容量时代便携自驾宁德电瓶家用磷酸铁锂 [SEP] 1699.0 to 19900.0 [SEP] 774055788707 [SEP] 12000W能带3P空调220V户外移动电源大功率大容量直播摆摊移动电站 [SEP] 199.0 to 4999.0 [SEP] 908482259285 [SEP] 电小二户外移动电源220V宁德时代大容量直播露营应急备用便携蓄电 [SEP] 1214.0 to 10966.0 [SEP] 936185639882 [SEP] 电小二220v移动电源户外大容量便携家用自驾游直播露营摆摊应急用 [SEP] 463.0 to 8608.0 [SEP] 674247124295 [SEP] BLUETTI/铂陆帝AC200L户外电源2400W大功率2度电容量220V快充便携蓄电池房车自驾游露营家用应急救援移动电源 [SEP] 15999.0 to 36999.0 [SEP] 937502536983 [SEP] 电小二磷酸铁锂户外移动电源220V大功率大容量夜市摆摊直播便携式 [SEP] 1000.0 to 23850.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"911753217172\", \"932135640002\", \"898852291956\", \"870342758363\", \"904481256072\", \"891878475976\", \"903769264090\", \"848586920651\", \"916040401561\", \"718543799740\", \"835788256341\", \"903361605243\", \"932536384635\", \"917935290765\", \"851656210638\", \"774055788707\", \"908482259285\", \"936185639882\", \"674247124295\", \"937502536983\"]",
+      "policy_observation_sent": "Instruction: [SEP] 想入手一款适合户外夜市摆摊的车载移动电源，我能接受的价格在7000元左右。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 911753217172 [SEP] 宁德时代官方移动户外电源220V大容量便携直播带插座电瓶自驾游露 [SEP] 430.0 to 9163.0 [SEP] 932135640002 [SEP] 宁德时代户外220V移动电源磷酸铁锂快充足功率摆摊直播露营自驾 [SEP] 438.0 to 3678.0 [SEP] 898852291956 [SEP] 电小二移动户外电源220V便携大容量直播带插座电瓶自驾游露营停电 [SEP] 816.0 to 10276.0 [SEP] 870342758363 [SEP] EcoFlow/正浩 德3-1度电 德3plus快充大功率磷酸铁锂  移动电源 [SEP] 1950.0 to 5650.0 [SEP] 904481256072 [SEP] 宁德时代户外移动电源220V便携大容量自驾露营夜市摆摊家庭应急蓄 [SEP] 829.0 to 9099.0 [SEP] 891878475976 [SEP] EcoFlow正浩德2磷酸铁锂1度电户外移动电源露营应急220v快充功率 [SEP] 199.0 to 5299.0 [SEP] 903769264090 [SEP] 【国补15%】大疆DJI Power 2000大功率2度电220V 3000瓦大容量快充户外移动电源自驾露营车载摆摊储能充电 [SEP] 7699.0 [SEP] 848586920651 [SEP] 【磷酸铁锂】PECRON百克龙户外电源220v大功率E3600LFP储能蓄电池3600W车载摆摊停电应急备用便携式移动电站 [SEP] 11999.0 [SEP] 916040401561 [SEP] 电小二户外移动电源220v便携式大容量自驾露营夜市摆摊应急蓄电池 [SEP] 888.0 to 20998.0 [SEP] 718543799740 [SEP] EcoFlow/正浩 德DELTA2移动户外电源1024wh一度电1800W额定功率 [SEP] 2150.0 to 5450.0 [SEP] 835788256341 [SEP] 宁德时代电芯户外移动电源220v便携式大容量大功率10度电摆摊电瓶 [SEP] 2796.0 to 28999.0 [SEP] 903361605243 [SEP] DJI 大疆 power 2000 大功率快充2度电 3000W大功率稳定输出电源 [SEP] 6999.0 [SEP] 932536384635 [SEP] 星兆蓝户外电源220V多功能移动电池瓶8度电超大容量3000瓦大功率 [SEP] 3740.0 to 11150.0 [SEP] 917935290765 [SEP] 正浩德pro3【4度电】4000w户外电源220V应急露营大功率移动电源 [SEP] 8.0 to 24399.0 [SEP] 851656210638 [SEP] 220V移动电源户外蓄电池大容量时代便携自驾宁德电瓶家用磷酸铁锂 [SEP] 1699.0 to 19900.0 [SEP] 774055788707 [SEP] 12000W能带3P空调220V户外移动电源大功率大容量直播摆摊移动电站 [SEP] 199.0 to 4999.0 [SEP] 908482259285 [SEP] 电小二户外移动电源220V宁德时代大容量直播露营应急备用便携蓄电 [SEP] 1214.0 to 10966.0 [SEP] 936185639882 [SEP] 电小二220v移动电源户外大容量便携家用自驾游直播露营摆摊应急用 [SEP] 463.0 to 8608.0 [SEP] 674247124295 [SEP] BLUETTI/铂陆帝AC200L户外电源2400W大功率2度电容量220V快充便携蓄电池房车自驾游露营家用应急救援移动电源 [SEP] 15999.0 to 36999.0 [SEP] 937502536983 [SEP] 电小二磷酸铁锂户外移动电源220V大功率大容量夜市摆摊直播便携式 [SEP] 1000.0 to 23850.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"911753217172\", \"932135640002\", \"898852291956\", \"870342758363\", \"904481256072\", \"891878475976\", \"903769264090\", \"848586920651\", \"916040401561\", \"718543799740\", \"835788256341\", \"903361605243\", \"932536384635\", \"917935290765\", \"851656210638\", \"774055788707\", \"908482259285\", \"936185639882\", \"674247124295\", \"937502536983\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "next >",
+          "911753217172",
+          "932135640002",
+          "898852291956",
+          "870342758363",
+          "904481256072",
+          "891878475976",
+          "903769264090",
+          "848586920651",
+          "916040401561",
+          "718543799740",
+          "835788256341",
+          "903361605243",
+          "932536384635",
+          "917935290765",
+          "851656210638",
+          "774055788707",
+          "908482259285",
+          "936185639882",
+          "674247124295",
+          "937502536983"
+        ]
+      },
+      "raw_model_response": "Thought: 根据用户需求，寻找适合户外夜市摆摊的车载移动电源，价格在7000元左右。在搜索结果中，大疆DJI Power 2000和宁德时代官方移动户外电源等产品符合这一需求。大疆DJI Power 2000价格为7699元，接近7000元，功能符合“大功率输出”、“快充”、“适合户外使用”的要求，是一个合适的选择。我将点击该商品以查看详细信息。\nAction: click[903769264090]",
+      "raw_extracted_action": "click[903769264090]",
+      "normalized_action": "click[903769264090]",
+      "executed_action": "click[903769264090]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 想入手一款适合户外夜市摆摊的车载移动电源，我能接受的价格在7000元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 【 dji power 2000 】 [SEP] 电池容量 [SEP] 2.04kwh [SEP] 【国补15%】大疆DJI Power 2000大功率2度电220V 3000瓦大容量快充户外移动电源自驾露营车载摆摊储能充电 [SEP] 价格: 7699.0 [SEP] 店铺: 朋来客数码专营店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"【 dji power 2000 】\", \"2.04kwh\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 想入手一款适合户外夜市摆摊的车载移动电源，我能接受的价格在7000元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 【 dji power 2000 】 [SEP] 电池容量 [SEP] 2.04kwh [SEP] 【国补15%】大疆DJI Power 2000大功率2度电220V 3000瓦大容量快充户外移动电源自驾露营车载摆摊储能充电 [SEP] 价格: 7699.0 [SEP] 店铺: 朋来客数码专营店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"颜色分类(未选中；仅1个可选项 '【 dji power 2000 】'，不会自动选中)\", \"电池容量(未选中；仅1个可选项 '2.04kwh'，不会自动选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"【 dji power 2000 】\", \"2.04kwh\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "【 dji power 2000 】",
+          "2.04kwh"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item",
+        "current_item_asin": "903769264090",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {},
+        "option_insertion_order": [],
+        "group_revisit_counts": {},
+        "unselected_groups": [
+          "颜色分类",
+          "电池容量"
+        ],
+        "single_valid_groups": {
+          "颜色分类": "【 dji power 2000 】",
+          "电池容量": "2.04kwh"
+        },
+        "initial_price_range": {
+          "low": 7699.0,
+          "high": 7699.0,
+          "is_range": false,
+          "raw_text": "7699.0"
+        },
+        "displayed_price": {
+          "low": 7699.0,
+          "high": 7699.0,
+          "is_range": false,
+          "raw_text": "7699.0"
+        },
+        "price_driver_group": null,
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "85c87842fb2d4591f99b6656be2409df1c0dfd79ab9fd1ea51e102fb76ae8bd2",
+      "latency_s": 0.0132
+    }
+  ],
+  "current_observation_sent": "[会话已结束：动作已触发环境终局]",
+  "current_observation_sha256": "896d4d3623dedd2601b5ea08fe3df1d1513a96dfc61d97bb279d6412dc337b3c",
+  "current_observation_char_len": 17,
+  "current_observation_utf8_bytes": 47,
+  "current_observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_053_23496748/turn_009_step.json",
+  "current_observation_file_sha256": "18babe199151a631734d0716d475313befb5316b6431e32bbcad8b9abcc1b9d4",
+  "current_observation_file_utf8_bytes": 935,
+  "current_available_actions_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "current_messages_sha256": null,
+  "current_delivery_kind": "step",
+  "current_delivery_step": 10,
+  "start_observation_delivery": {
+    "session_id": "delta_case_a31_053_23496748",
+    "teacher_step_before": 1,
+    "delivery_kind": "start",
+    "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_053_23496748/turn_000_start.json",
+    "observation_char_len": 637,
+    "observation_utf8_bytes": 1091,
+    "observation_sha256": "883b0e6db855c2327b15c5bda1f9c97d249c39b997601a77b403ccefc19e6bf0",
+    "available_actions_sha256": "ce446bcd2a2e5c0f114c8eba6a2ab2ef44233a4b02d68ecd3155dbd8fe0887cc",
+    "messages_sha256": "753ab633206b5e4d2483ae723436970d62c02d9eab935720ee779817a03343c7",
+    "file_utf8_bytes": 12398,
+    "file_sha256": "7b419cd7662af1fecc97c905d6032b65de3bee1b7fd9fe340b0c465cb88a3398"
+  },
+  "current_available_actions": null,
+  "current_tracker_snapshot": {
+    "page_type": "done",
+    "current_item_asin": "890568348442",
+    "tracking_degraded": false,
+    "degraded_reason": null,
+    "selected_by_group": {
+      "颜色分类": "3000w-6度电"
+    },
+    "option_insertion_order": [
+      "颜色分类"
+    ],
+    "group_revisit_counts": {},
+    "unselected_groups": [
+      "电池容量"
+    ],
+    "single_valid_groups": {
+      "电池容量": "15kwh"
+    },
+    "initial_price_range": {
+      "low": 5640.0,
+      "high": 19800.0,
+      "is_range": true,
+      "raw_text": "5640.0 to 19800.0"
+    },
+    "displayed_price": {
+      "low": 7080.0,
+      "high": 7080.0,
+      "is_range": false,
+      "raw_text": "7080"
+    },
+    "price_driver_group": "颜色分类",
+    "price_jump_detected": true,
+    "buy_warned_for_current_item": false,
+    "subpage_return_count": 2,
+    "no_progress_search_query": null,
+    "no_progress_search_streak": 0,
+    "search_bounced_via_back_to_search": false,
+    "budget": {
+      "consecutive_blocking_interventions": 0,
+      "total_blocking_interventions": 0,
+      "total_normalizations": 0,
+      "total_buy_reminds": 0
+    }
+  },
+  "observation_deliveries": [
+    {
+      "session_id": "delta_case_a31_053_23496748",
+      "teacher_step_before": 1,
+      "delivery_kind": "start",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_053_23496748/turn_000_start.json",
+      "observation_char_len": 637,
+      "observation_utf8_bytes": 1091,
+      "observation_sha256": "883b0e6db855c2327b15c5bda1f9c97d249c39b997601a77b403ccefc19e6bf0",
+      "available_actions_sha256": "ce446bcd2a2e5c0f114c8eba6a2ab2ef44233a4b02d68ecd3155dbd8fe0887cc",
+      "messages_sha256": "753ab633206b5e4d2483ae723436970d62c02d9eab935720ee779817a03343c7",
+      "file_utf8_bytes": 12398,
+      "file_sha256": "7b419cd7662af1fecc97c905d6032b65de3bee1b7fd9fe340b0c465cb88a3398"
+    },
+    {
+      "session_id": "delta_case_a31_053_23496748",
+      "after_teacher_step": 1,
+      "teacher_step_before": 2,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_053_23496748/turn_001_step.json",
+      "observation_char_len": 136,
+      "observation_utf8_bytes": 296,
+      "observation_sha256": "49a8797368dce3688b1146b667c282d2b3a79052ddd7c775d073d209df974f57",
+      "available_actions_sha256": "e6398a35d6641cb51fe81c4c8b3590ddc75704235854a3894b95eee3ef5abc77",
+      "messages_sha256": null,
+      "file_utf8_bytes": 1260,
+      "file_sha256": "1bcb2f8a48f763b9d7f80f080a1a2157313b354359c3edde1760bcea3e2750d9"
+    },
+    {
+      "session_id": "delta_case_a31_053_23496748",
+      "after_teacher_step": 2,
+      "teacher_step_before": 3,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_053_23496748/turn_002_step.json",
+      "observation_char_len": 2285,
+      "observation_utf8_bytes": 3599,
+      "observation_sha256": "cbb632494af7f3db5b66ff47bf91c3ad43fea38e9582ad203fe86b25c2349386",
+      "available_actions_sha256": "027fc489d966d1baf810f6b1302985fe040d8d8370dbee3b1067b3572dee796e",
+      "messages_sha256": null,
+      "file_utf8_bytes": 5143,
+      "file_sha256": "fc63abe739995131b217eda19ff1549c746ff0f4e7173412bf41bd46ae5f6455"
+    },
+    {
+      "session_id": "delta_case_a31_053_23496748",
+      "after_teacher_step": 3,
+      "teacher_step_before": 4,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_053_23496748/turn_003_step.json",
+      "observation_char_len": 745,
+      "observation_utf8_bytes": 1227,
+      "observation_sha256": "8d523d4b87f482eba39240a36f39929924bc950a68531b52013362ec417a2f92",
+      "available_actions_sha256": "530bc9dc6b8d0e59cbd3230800160d46f8c442deb01b793de818c83ee46465a1",
+      "messages_sha256": null,
+      "file_utf8_bytes": 2484,
+      "file_sha256": "417142fec6cd425eb7822159aecaac91945b3bf9b6775a468c0d76ece069d62d"
+    },
+    {
+      "session_id": "delta_case_a31_053_23496748",
+      "after_teacher_step": 4,
+      "teacher_step_before": 5,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_053_23496748/turn_004_step.json",
+      "observation_char_len": 836,
+      "observation_utf8_bytes": 1454,
+      "observation_sha256": "7b288d679cede8fc66368f2ea569a015cd1e36237f6f68ffcb8a11e1466533eb",
+      "available_actions_sha256": "530bc9dc6b8d0e59cbd3230800160d46f8c442deb01b793de818c83ee46465a1",
+      "messages_sha256": null,
+      "file_utf8_bytes": 2715,
+      "file_sha256": "d3179b6c5048b62e85ae2b6db5333af936363c02eba77a084a33445b2244fdde"
+    },
+    {
+      "session_id": "delta_case_a31_053_23496748",
+      "after_teacher_step": 5,
+      "teacher_step_before": 6,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_053_23496748/turn_005_step.json",
+      "observation_char_len": 152,
+      "observation_utf8_bytes": 246,
+      "observation_sha256": "8a832d06563dd121dfaf43977cec1ecf1b3d05c921033fb5698a192e07ce04c4",
+      "available_actions_sha256": "7da70331bee5d88a1537268984b6dea96493e74120a305a4c569dc26d592bd06",
+      "messages_sha256": null,
+      "file_utf8_bytes": 1233,
+      "file_sha256": "ce5eb41d837a0c87d76c83b42c3e88619b92f42981565328781fef11b3d11a3b"
+    },
+    {
+      "session_id": "delta_case_a31_053_23496748",
+      "after_teacher_step": 6,
+      "teacher_step_before": 7,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_053_23496748/turn_006_step.json",
+      "observation_char_len": 836,
+      "observation_utf8_bytes": 1454,
+      "observation_sha256": "7b288d679cede8fc66368f2ea569a015cd1e36237f6f68ffcb8a11e1466533eb",
+      "available_actions_sha256": "530bc9dc6b8d0e59cbd3230800160d46f8c442deb01b793de818c83ee46465a1",
+      "messages_sha256": null,
+      "file_utf8_bytes": 2708,
+      "file_sha256": "4efde8e5d3aecf9f1e54afd79f977d1a730c19f5386e5c9291691301604ca64c"
+    },
+    {
+      "session_id": "delta_case_a31_053_23496748",
+      "after_teacher_step": 7,
+      "teacher_step_before": 8,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_053_23496748/turn_007_step.json",
+      "observation_char_len": 206,
+      "observation_utf8_bytes": 390,
+      "observation_sha256": "27906094d688f1852d8c107645b13e30581d9c95c2d5ac2f7d33ba7cf57c3943",
+      "available_actions_sha256": "7da70331bee5d88a1537268984b6dea96493e74120a305a4c569dc26d592bd06",
+      "messages_sha256": null,
+      "file_utf8_bytes": 1381,
+      "file_sha256": "41f711e64c818e5ab74130e6a97b6b13f5b9fb516dbf62eb478f1fa2eb8e8a90"
+    },
+    {
+      "session_id": "delta_case_a31_053_23496748",
+      "after_teacher_step": 8,
+      "teacher_step_before": 9,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_053_23496748/turn_008_step.json",
+      "observation_char_len": 836,
+      "observation_utf8_bytes": 1454,
+      "observation_sha256": "7b288d679cede8fc66368f2ea569a015cd1e36237f6f68ffcb8a11e1466533eb",
+      "available_actions_sha256": "530bc9dc6b8d0e59cbd3230800160d46f8c442deb01b793de818c83ee46465a1",
+      "messages_sha256": null,
+      "file_utf8_bytes": 2709,
+      "file_sha256": "dc5f14fe7057ccc6642ae578b16ec0938322a6d4374bfef2522f0659f5a26148"
+    },
+    {
+      "session_id": "delta_case_a31_053_23496748",
+      "after_teacher_step": 9,
+      "teacher_step_before": 10,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_053_23496748/turn_009_step.json",
+      "observation_char_len": 17,
+      "observation_utf8_bytes": 47,
+      "observation_sha256": "896d4d3623dedd2601b5ea08fe3df1d1513a96dfc61d97bb279d6412dc337b3c",
+      "available_actions_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "messages_sha256": null,
+      "file_utf8_bytes": 935,
+      "file_sha256": "18babe199151a631734d0716d475313befb5316b6431e32bbcad8b9abcc1b9d4"
+    }
+  ],
+  "teacher_turns": [
+    {
+      "turn_1based": 3,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 想入手一款适合户外夜市摆摊的车载移动电源，我能接受的价格在7000元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 【 dji power 2000 】 [SEP] 电池容量 [SEP] 2.04kwh [SEP] 【国补15%】大疆DJI Power 2000大功率2度电220V 3000瓦大容量快充户外移动电源自驾露营车载摆摊储能充电 [SEP] 价格: 7699.0 [SEP] 店铺: 朋来客数码专营店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"【 dji power 2000 】\", \"2.04kwh\"]",
+      "policy_observation_sent": "Instruction: [SEP] 想入手一款适合户外夜市摆摊的车载移动电源，我能接受的价格在7000元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 【 dji power 2000 】 [SEP] 电池容量 [SEP] 2.04kwh [SEP] 【国补15%】大疆DJI Power 2000大功率2度电220V 3000瓦大容量快充户外移动电源自驾露营车载摆摊储能充电 [SEP] 价格: 7699.0 [SEP] 店铺: 朋来客数码专营店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"颜色分类(未选中；仅1个可选项 '【 dji power 2000 】'，不会自动选中)\", \"电池容量(未选中；仅1个可选项 '2.04kwh'，不会自动选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"【 dji power 2000 】\", \"2.04kwh\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "【 dji power 2000 】",
+          "2.04kwh"
+        ]
+      },
+      "raw_model_response": "Thought: 当前商品为大疆DJI Power 2000，标价7699元且电池容量为2.04kwh，品牌也不在用户历史偏好中。此前的搜索词包含“7000元”这类价格字样，且未覆盖“夜市摆摊”“磷酸铁锂”“太阳能”“3000W”“6度电”等核心场景与功能词。我先返回搜索页，用更贴合显式需求与历史偏好线索的关键词重新检索。\nAction: click[back to search]",
+      "raw_extracted_action": "click[back to search]",
+      "normalized_action": "click[back to search]",
+      "executed_action": "click[back to search]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "WebShop [SEP] 想入手一款适合户外夜市摆摊的车载移动电源，我能接受的价格在7000元左右。 [SEP] 想入手一款适合户外夜市摆摊的车载移动电源，我能接受的价格在7000元左右。 [SEP] Search\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+      "post_step_observation_sent": "WebShop [SEP] 想入手一款适合户外夜市摆摊的车载移动电源，我能接受的价格在7000元左右。 [SEP] 想入手一款适合户外夜市摆摊的车载移动电源，我能接受的价格在7000元左右。 [SEP] Search\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+      "post_step_available_actions": {
+        "has_search_bar": true,
+        "clickables": [
+          "search"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "search",
+        "current_item_asin": null,
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {},
+        "option_insertion_order": [],
+        "group_revisit_counts": {},
+        "unselected_groups": [],
+        "single_valid_groups": {},
+        "initial_price_range": null,
+        "displayed_price": null,
+        "price_driver_group": null,
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "883b0e6db855c2327b15c5bda1f9c97d249c39b997601a77b403ccefc19e6bf0",
+      "latency_s": 0.0037,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_053_23496748/turn_000_start.json",
+      "obs_file_sha256": "7b419cd7662af1fecc97c905d6032b65de3bee1b7fd9fe340b0c465cb88a3398",
+      "obs_file_utf8_bytes": 12398,
+      "obs_char_len": 637,
+      "obs_utf8_bytes": 1091,
+      "obs_sha256": "883b0e6db855c2327b15c5bda1f9c97d249c39b997601a77b403ccefc19e6bf0",
+      "obs_available_actions_sha256": "ce446bcd2a2e5c0f114c8eba6a2ab2ef44233a4b02d68ecd3155dbd8fe0887cc",
+      "obs_messages_sha256": "753ab633206b5e4d2483ae723436970d62c02d9eab935720ee779817a03343c7",
+      "teacher_ack_obs_file_sha256": "7b419cd7662af1fe",
+      "teacher_ack_obs_sha256": "7b419cd7662af1fe",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 2
+    },
+    {
+      "turn_1based": 4,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "WebShop [SEP] 想入手一款适合户外夜市摆摊的车载移动电源，我能接受的价格在7000元左右。 [SEP] 想入手一款适合户外夜市摆摊的车载移动电源，我能接受的价格在7000元左右。 [SEP] Search\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+      "policy_observation_sent": "WebShop [SEP] 想入手一款适合户外夜市摆摊的车载移动电源，我能接受的价格在7000元左右。 [SEP] 想入手一款适合户外夜市摆摊的车载移动电源，我能接受的价格在7000元左右。 [SEP] Search\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+      "available_actions": {
+        "has_search_bar": true,
+        "clickables": [
+          "search"
+        ]
+      },
+      "raw_model_response": "Thought: 结合用户显式需求（适合户外夜市摆摊的车载移动电源）以及历史偏好与近期搜索线索（磷酸铁锂、3000W、6度电、太阳能、快充），我去除价格字样，使用核心品类、使用场景与关键功能属性词重新搜索。\nAction: search[户外移动电源 夜市摆摊 车载 磷酸铁锂 3000W 6度电 太阳能 快充]",
+      "raw_extracted_action": "search[户外移动电源 夜市摆摊 车载 磷酸铁锂 3000W 6度电 太阳能 快充]",
+      "normalized_action": "search[户外移动电源 夜市摆摊 车载 磷酸铁锂 3000W 6度电 太阳能 快充]",
+      "executed_action": "search[户外移动电源 夜市摆摊 车载 磷酸铁锂 3000W 6度电 太阳能 快充]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 想入手一款适合户外夜市摆摊的车载移动电源，我能接受的价格在7000元左右。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 890568348442 [SEP] 2kW3kW6kW家用户外移动电源太阳能发电系统阳台储能电源一体机不间断快充应急储能车载摆摊夜市磷酸铁锂电池 [SEP] 5640.0 to 19800.0 [SEP] 784731946777 [SEP] 夜市摆摊移动户外电原大容量储能10度电220V备用便携式家用房车露营自驾游蓄电池车载电瓶磷酸铁锂 [SEP] 1999.0 to 22800.0 [SEP] 855838165566 [SEP] 星兆蓝磷酸铁锂220V移动 电源户外大容量自驾游露营应急车载便携 [SEP] 7200.0 to 9350.0 [SEP] 937502536983 [SEP] 电小二磷酸铁锂户外移动电源220V大功率大容量夜市摆摊直播便携式 [SEP] 1000.0 to 23850.0 [SEP] 851656210638 [SEP] 220V移动电源户外蓄电池大容量时代便携自驾宁德电瓶家用磷酸铁锂 [SEP] 1699.0 to 19900.0 [SEP] 891878475976 [SEP] EcoFlow正浩德2磷酸铁锂1度电户外移动电源露营应急220v快充功率 [SEP] 199.0 to 5299.0 [SEP] 848586920651 [SEP] 【磷酸铁锂】PECRON百克龙户外电源220v大功率E3600LFP储能蓄电池3600W车载摆摊停电应急备用便携式移动电站 [SEP] 11999.0 [SEP] 762299925839 [SEP] 松为户外移动电源磷酸铁锂家庭应急备灾救援 220v3000w大功率大容量行车充车载便携电池自驾露营 [SEP] 6788.0 to 20888.0 [SEP] 932536384635 [SEP] 星兆蓝户外电源220V多功能移动电池瓶8度电超大容量3000瓦大功率 [SEP] 3740.0 to 11150.0 [SEP] 840490679875 [SEP] 磷酸铁锂220v户外移动电源大容量便携家用自驾游直播露营摆摊房车蓄电池大功率储能电瓶应急车载停电备用 [SEP] 888.0 to 11630.0 [SEP] 870342758363 [SEP] EcoFlow/正浩 德3-1度电 德3plus快充大功率磷酸铁锂  移动电源 [SEP] 1950.0 to 5650.0 [SEP] 932135640002 [SEP] 宁德时代户外220V移动电源磷酸铁锂快充足功率摆摊直播露营自驾 [SEP] 438.0 to 3678.0 [SEP] 941818998070 [SEP] 3000瓦8度电超大容量户外摆摊冰箱电磁炉咖啡机通用移动电源220V [SEP] 10880.0 to 13230.0 [SEP] 900807253566 [SEP] 220v户外移动电源大容量便携夜市摆摊专用直播房车自驾游露营可煮饭应急电瓶停电备用车载太阳能直播 [SEP] 2238.0 to 10988.0 [SEP] 870921176051 [SEP] 2000瓦3.2度电户外移动电源磷酸铁锂 [SEP] 6150.0 to 8900.0 [SEP] 899545904056 [SEP] 太阳能光伏堆叠式家用储能锂电池51.2V磷酸铁锂25度电离网发电户外移动电源220v [SEP] 4500.0 to 22500.0 [SEP] 756464994982 [SEP] 户外移动电源宁德220v大容量便携家用摆摊自驾游应急蓄电直播露营 [SEP] 98.0 to 10998.0 [SEP] 754337522194 [SEP] 大疆【2600W 大功率】DJI Power 1000 户外移动电源 1 度电 220V 大容量露营户外车载应急储能电池磷酸铁锂 [SEP] 3499.0 to 3699.0 [SEP] 785813889797 [SEP] 宁德220v移动电源户外大容量便携家用自驾游直播露营摆摊备用应急 [SEP] 498.0 to 19800.0 [SEP] 935470437783 [SEP] 铂陆帝AC180P磷酸铁锂户外电源1800W大容量110V应急露营220V快充 [SEP] 150.0 to 6999.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"890568348442\", \"784731946777\", \"855838165566\", \"937502536983\", \"851656210638\", \"891878475976\", \"848586920651\", \"762299925839\", \"932536384635\", \"840490679875\", \"870342758363\", \"932135640002\", \"941818998070\", \"900807253566\", \"870921176051\", \"899545904056\", \"756464994982\", \"754337522194\", \"785813889797\", \"935470437783\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 想入手一款适合户外夜市摆摊的车载移动电源，我能接受的价格在7000元左右。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 890568348442 [SEP] 2kW3kW6kW家用户外移动电源太阳能发电系统阳台储能电源一体机不间断快充应急储能车载摆摊夜市磷酸铁锂电池 [SEP] 5640.0 to 19800.0 [SEP] 784731946777 [SEP] 夜市摆摊移动户外电原大容量储能10度电220V备用便携式家用房车露营自驾游蓄电池车载电瓶磷酸铁锂 [SEP] 1999.0 to 22800.0 [SEP] 855838165566 [SEP] 星兆蓝磷酸铁锂220V移动 电源户外大容量自驾游露营应急车载便携 [SEP] 7200.0 to 9350.0 [SEP] 937502536983 [SEP] 电小二磷酸铁锂户外移动电源220V大功率大容量夜市摆摊直播便携式 [SEP] 1000.0 to 23850.0 [SEP] 851656210638 [SEP] 220V移动电源户外蓄电池大容量时代便携自驾宁德电瓶家用磷酸铁锂 [SEP] 1699.0 to 19900.0 [SEP] 891878475976 [SEP] EcoFlow正浩德2磷酸铁锂1度电户外移动电源露营应急220v快充功率 [SEP] 199.0 to 5299.0 [SEP] 848586920651 [SEP] 【磷酸铁锂】PECRON百克龙户外电源220v大功率E3600LFP储能蓄电池3600W车载摆摊停电应急备用便携式移动电站 [SEP] 11999.0 [SEP] 762299925839 [SEP] 松为户外移动电源磷酸铁锂家庭应急备灾救援 220v3000w大功率大容量行车充车载便携电池自驾露营 [SEP] 6788.0 to 20888.0 [SEP] 932536384635 [SEP] 星兆蓝户外电源220V多功能移动电池瓶8度电超大容量3000瓦大功率 [SEP] 3740.0 to 11150.0 [SEP] 840490679875 [SEP] 磷酸铁锂220v户外移动电源大容量便携家用自驾游直播露营摆摊房车蓄电池大功率储能电瓶应急车载停电备用 [SEP] 888.0 to 11630.0 [SEP] 870342758363 [SEP] EcoFlow/正浩 德3-1度电 德3plus快充大功率磷酸铁锂  移动电源 [SEP] 1950.0 to 5650.0 [SEP] 932135640002 [SEP] 宁德时代户外220V移动电源磷酸铁锂快充足功率摆摊直播露营自驾 [SEP] 438.0 to 3678.0 [SEP] 941818998070 [SEP] 3000瓦8度电超大容量户外摆摊冰箱电磁炉咖啡机通用移动电源220V [SEP] 10880.0 to 13230.0 [SEP] 900807253566 [SEP] 220v户外移动电源大容量便携夜市摆摊专用直播房车自驾游露营可煮饭应急电瓶停电备用车载太阳能直播 [SEP] 2238.0 to 10988.0 [SEP] 870921176051 [SEP] 2000瓦3.2度电户外移动电源磷酸铁锂 [SEP] 6150.0 to 8900.0 [SEP] 899545904056 [SEP] 太阳能光伏堆叠式家用储能锂电池51.2V磷酸铁锂25度电离网发电户外移动电源220v [SEP] 4500.0 to 22500.0 [SEP] 756464994982 [SEP] 户外移动电源宁德220v大容量便携家用摆摊自驾游应急蓄电直播露营 [SEP] 98.0 to 10998.0 [SEP] 754337522194 [SEP] 大疆【2600W 大功率】DJI Power 1000 户外移动电源 1 度电 220V 大容量露营户外车载应急储能电池磷酸铁锂 [SEP] 3499.0 to 3699.0 [SEP] 785813889797 [SEP] 宁德220v移动电源户外大容量便携家用自驾游直播露营摆摊备用应急 [SEP] 498.0 to 19800.0 [SEP] 935470437783 [SEP] 铂陆帝AC180P磷酸铁锂户外电源1800W大容量110V应急露营220V快充 [SEP] 150.0 to 6999.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"890568348442\", \"784731946777\", \"855838165566\", \"937502536983\", \"851656210638\", \"891878475976\", \"848586920651\", \"762299925839\", \"932536384635\", \"840490679875\", \"870342758363\", \"932135640002\", \"941818998070\", \"900807253566\", \"870921176051\", \"899545904056\", \"756464994982\", \"754337522194\", \"785813889797\", \"935470437783\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "next >",
+          "890568348442",
+          "784731946777",
+          "855838165566",
+          "937502536983",
+          "851656210638",
+          "891878475976",
+          "848586920651",
+          "762299925839",
+          "932536384635",
+          "840490679875",
+          "870342758363",
+          "932135640002",
+          "941818998070",
+          "900807253566",
+          "870921176051",
+          "899545904056",
+          "756464994982",
+          "754337522194",
+          "785813889797",
+          "935470437783"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "results",
+        "current_item_asin": null,
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {},
+        "option_insertion_order": [],
+        "group_revisit_counts": {},
+        "unselected_groups": [],
+        "single_valid_groups": {},
+        "initial_price_range": null,
+        "displayed_price": null,
+        "price_driver_group": null,
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": "户外移动电源 夜市摆摊 车载 磷酸铁锂 3000w 6度电 太阳能 快充",
+        "no_progress_search_streak": 1,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "49a8797368dce3688b1146b667c282d2b3a79052ddd7c775d073d209df974f57",
+      "latency_s": 0.0198,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_053_23496748/turn_001_step.json",
+      "obs_file_sha256": "1bcb2f8a48f763b9d7f80f080a1a2157313b354359c3edde1760bcea3e2750d9",
+      "obs_file_utf8_bytes": 1260,
+      "obs_char_len": 136,
+      "obs_utf8_bytes": 296,
+      "obs_sha256": "49a8797368dce3688b1146b667c282d2b3a79052ddd7c775d073d209df974f57",
+      "obs_available_actions_sha256": "e6398a35d6641cb51fe81c4c8b3590ddc75704235854a3894b95eee3ef5abc77",
+      "obs_messages_sha256": null,
+      "teacher_ack_obs_file_sha256": "1bcb2f8a48f763b9",
+      "teacher_ack_obs_sha256": "1bcb2f8a48f763b9",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 3
+    },
+    {
+      "turn_1based": 5,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 想入手一款适合户外夜市摆摊的车载移动电源，我能接受的价格在7000元左右。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 890568348442 [SEP] 2kW3kW6kW家用户外移动电源太阳能发电系统阳台储能电源一体机不间断快充应急储能车载摆摊夜市磷酸铁锂电池 [SEP] 5640.0 to 19800.0 [SEP] 784731946777 [SEP] 夜市摆摊移动户外电原大容量储能10度电220V备用便携式家用房车露营自驾游蓄电池车载电瓶磷酸铁锂 [SEP] 1999.0 to 22800.0 [SEP] 855838165566 [SEP] 星兆蓝磷酸铁锂220V移动 电源户外大容量自驾游露营应急车载便携 [SEP] 7200.0 to 9350.0 [SEP] 937502536983 [SEP] 电小二磷酸铁锂户外移动电源220V大功率大容量夜市摆摊直播便携式 [SEP] 1000.0 to 23850.0 [SEP] 851656210638 [SEP] 220V移动电源户外蓄电池大容量时代便携自驾宁德电瓶家用磷酸铁锂 [SEP] 1699.0 to 19900.0 [SEP] 891878475976 [SEP] EcoFlow正浩德2磷酸铁锂1度电户外移动电源露营应急220v快充功率 [SEP] 199.0 to 5299.0 [SEP] 848586920651 [SEP] 【磷酸铁锂】PECRON百克龙户外电源220v大功率E3600LFP储能蓄电池3600W车载摆摊停电应急备用便携式移动电站 [SEP] 11999.0 [SEP] 762299925839 [SEP] 松为户外移动电源磷酸铁锂家庭应急备灾救援 220v3000w大功率大容量行车充车载便携电池自驾露营 [SEP] 6788.0 to 20888.0 [SEP] 932536384635 [SEP] 星兆蓝户外电源220V多功能移动电池瓶8度电超大容量3000瓦大功率 [SEP] 3740.0 to 11150.0 [SEP] 840490679875 [SEP] 磷酸铁锂220v户外移动电源大容量便携家用自驾游直播露营摆摊房车蓄电池大功率储能电瓶应急车载停电备用 [SEP] 888.0 to 11630.0 [SEP] 870342758363 [SEP] EcoFlow/正浩 德3-1度电 德3plus快充大功率磷酸铁锂  移动电源 [SEP] 1950.0 to 5650.0 [SEP] 932135640002 [SEP] 宁德时代户外220V移动电源磷酸铁锂快充足功率摆摊直播露营自驾 [SEP] 438.0 to 3678.0 [SEP] 941818998070 [SEP] 3000瓦8度电超大容量户外摆摊冰箱电磁炉咖啡机通用移动电源220V [SEP] 10880.0 to 13230.0 [SEP] 900807253566 [SEP] 220v户外移动电源大容量便携夜市摆摊专用直播房车自驾游露营可煮饭应急电瓶停电备用车载太阳能直播 [SEP] 2238.0 to 10988.0 [SEP] 870921176051 [SEP] 2000瓦3.2度电户外移动电源磷酸铁锂 [SEP] 6150.0 to 8900.0 [SEP] 899545904056 [SEP] 太阳能光伏堆叠式家用储能锂电池51.2V磷酸铁锂25度电离网发电户外移动电源220v [SEP] 4500.0 to 22500.0 [SEP] 756464994982 [SEP] 户外移动电源宁德220v大容量便携家用摆摊自驾游应急蓄电直播露营 [SEP] 98.0 to 10998.0 [SEP] 754337522194 [SEP] 大疆【2600W 大功率】DJI Power 1000 户外移动电源 1 度电 220V 大容量露营户外车载应急储能电池磷酸铁锂 [SEP] 3499.0 to 3699.0 [SEP] 785813889797 [SEP] 宁德220v移动电源户外大容量便携家用自驾游直播露营摆摊备用应急 [SEP] 498.0 to 19800.0 [SEP] 935470437783 [SEP] 铂陆帝AC180P磷酸铁锂户外电源1800W大容量110V应急露营220V快充 [SEP] 150.0 to 6999.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"890568348442\", \"784731946777\", \"855838165566\", \"937502536983\", \"851656210638\", \"891878475976\", \"848586920651\", \"762299925839\", \"932536384635\", \"840490679875\", \"870342758363\", \"932135640002\", \"941818998070\", \"900807253566\", \"870921176051\", \"899545904056\", \"756464994982\", \"754337522194\", \"785813889797\", \"935470437783\"]",
+      "policy_observation_sent": "Instruction: [SEP] 想入手一款适合户外夜市摆摊的车载移动电源，我能接受的价格在7000元左右。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 890568348442 [SEP] 2kW3kW6kW家用户外移动电源太阳能发电系统阳台储能电源一体机不间断快充应急储能车载摆摊夜市磷酸铁锂电池 [SEP] 5640.0 to 19800.0 [SEP] 784731946777 [SEP] 夜市摆摊移动户外电原大容量储能10度电220V备用便携式家用房车露营自驾游蓄电池车载电瓶磷酸铁锂 [SEP] 1999.0 to 22800.0 [SEP] 855838165566 [SEP] 星兆蓝磷酸铁锂220V移动 电源户外大容量自驾游露营应急车载便携 [SEP] 7200.0 to 9350.0 [SEP] 937502536983 [SEP] 电小二磷酸铁锂户外移动电源220V大功率大容量夜市摆摊直播便携式 [SEP] 1000.0 to 23850.0 [SEP] 851656210638 [SEP] 220V移动电源户外蓄电池大容量时代便携自驾宁德电瓶家用磷酸铁锂 [SEP] 1699.0 to 19900.0 [SEP] 891878475976 [SEP] EcoFlow正浩德2磷酸铁锂1度电户外移动电源露营应急220v快充功率 [SEP] 199.0 to 5299.0 [SEP] 848586920651 [SEP] 【磷酸铁锂】PECRON百克龙户外电源220v大功率E3600LFP储能蓄电池3600W车载摆摊停电应急备用便携式移动电站 [SEP] 11999.0 [SEP] 762299925839 [SEP] 松为户外移动电源磷酸铁锂家庭应急备灾救援 220v3000w大功率大容量行车充车载便携电池自驾露营 [SEP] 6788.0 to 20888.0 [SEP] 932536384635 [SEP] 星兆蓝户外电源220V多功能移动电池瓶8度电超大容量3000瓦大功率 [SEP] 3740.0 to 11150.0 [SEP] 840490679875 [SEP] 磷酸铁锂220v户外移动电源大容量便携家用自驾游直播露营摆摊房车蓄电池大功率储能电瓶应急车载停电备用 [SEP] 888.0 to 11630.0 [SEP] 870342758363 [SEP] EcoFlow/正浩 德3-1度电 德3plus快充大功率磷酸铁锂  移动电源 [SEP] 1950.0 to 5650.0 [SEP] 932135640002 [SEP] 宁德时代户外220V移动电源磷酸铁锂快充足功率摆摊直播露营自驾 [SEP] 438.0 to 3678.0 [SEP] 941818998070 [SEP] 3000瓦8度电超大容量户外摆摊冰箱电磁炉咖啡机通用移动电源220V [SEP] 10880.0 to 13230.0 [SEP] 900807253566 [SEP] 220v户外移动电源大容量便携夜市摆摊专用直播房车自驾游露营可煮饭应急电瓶停电备用车载太阳能直播 [SEP] 2238.0 to 10988.0 [SEP] 870921176051 [SEP] 2000瓦3.2度电户外移动电源磷酸铁锂 [SEP] 6150.0 to 8900.0 [SEP] 899545904056 [SEP] 太阳能光伏堆叠式家用储能锂电池51.2V磷酸铁锂25度电离网发电户外移动电源220v [SEP] 4500.0 to 22500.0 [SEP] 756464994982 [SEP] 户外移动电源宁德220v大容量便携家用摆摊自驾游应急蓄电直播露营 [SEP] 98.0 to 10998.0 [SEP] 754337522194 [SEP] 大疆【2600W 大功率】DJI Power 1000 户外移动电源 1 度电 220V 大容量露营户外车载应急储能电池磷酸铁锂 [SEP] 3499.0 to 3699.0 [SEP] 785813889797 [SEP] 宁德220v移动电源户外大容量便携家用自驾游直播露营摆摊备用应急 [SEP] 498.0 to 19800.0 [SEP] 935470437783 [SEP] 铂陆帝AC180P磷酸铁锂户外电源1800W大容量110V应急露营220V快充 [SEP] 150.0 to 6999.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"890568348442\", \"784731946777\", \"855838165566\", \"937502536983\", \"851656210638\", \"891878475976\", \"848586920651\", \"762299925839\", \"932536384635\", \"840490679875\", \"870342758363\", \"932135640002\", \"941818998070\", \"900807253566\", \"870921176051\", \"899545904056\", \"756464994982\", \"754337522194\", \"785813889797\", \"935470437783\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "next >",
+          "890568348442",
+          "784731946777",
+          "855838165566",
+          "937502536983",
+          "851656210638",
+          "891878475976",
+          "848586920651",
+          "762299925839",
+          "932536384635",
+          "840490679875",
+          "870342758363",
+          "932135640002",
+          "941818998070",
+          "900807253566",
+          "870921176051",
+          "899545904056",
+          "756464994982",
+          "754337522194",
+          "785813889797",
+          "935470437783"
+        ]
+      },
+      "raw_model_response": "Thought: 搜索结果中商品890568348442标题包含“户外移动电源”“车载摆摊夜市”，同时覆盖用户历史偏好与近期搜索涉及的“太阳能发电系统”“阳台储能电源一体机”“不间断快充”“应急储能”“磷酸铁锂电池”及“3kW”等特征，且区间价5640.0至19800.0元覆盖7000元左右，先点击查看详情与规格。\nAction: click[890568348442]",
+      "raw_extracted_action": "click[890568348442]",
+      "normalized_action": "click[890568348442]",
+      "executed_action": "click[890568348442]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 想入手一款适合户外夜市摆摊的车载移动电源，我能接受的价格在7000元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 3300w-3.3度电 [SEP] 2400w-3.8度电 [SEP] 6200w-6.6度电 [SEP] 11000w-15度电 [SEP] 3000w-6度电 [SEP] 12000w-15度电 [SEP] 电池容量 [SEP] 15kwh [SEP] 2kW3kW6kW家用户外移动电源太阳能发电系统阳台储能电源一体机不间断快充应急储能车载摆摊夜市磷酸铁锂电池 [SEP] 价格: 5640.0 to 19800.0 [SEP] 店铺: 派尔特能旗舰店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"3300w-3.3度电\", \"2400w-3.8度电\", \"6200w-6.6度电\", \"11000w-15度电\", \"3000w-6度电\", \"12000w-15度电\", \"15kwh\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 想入手一款适合户外夜市摆摊的车载移动电源，我能接受的价格在7000元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 3300w-3.3度电 [SEP] 2400w-3.8度电 [SEP] 6200w-6.6度电 [SEP] 11000w-15度电 [SEP] 3000w-6度电 [SEP] 12000w-15度电 [SEP] 电池容量 [SEP] 15kwh [SEP] 2kW3kW6kW家用户外移动电源太阳能发电系统阳台储能电源一体机不间断快充应急储能车载摆摊夜市磷酸铁锂电池 [SEP] 价格: 5640.0 to 19800.0 [SEP] 店铺: 派尔特能旗舰店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"颜色分类(未选中)\", \"电池容量(未选中；仅1个可选项 '15kwh'，不会自动选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"3300w-3.3度电\", \"2400w-3.8度电\", \"6200w-6.6度电\", \"11000w-15度电\", \"3000w-6度电\", \"12000w-15度电\", \"15kwh\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "3300w-3.3度电",
+          "2400w-3.8度电",
+          "6200w-6.6度电",
+          "11000w-15度电",
+          "3000w-6度电",
+          "12000w-15度电",
+          "15kwh"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item",
+        "current_item_asin": "890568348442",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {},
+        "option_insertion_order": [],
+        "group_revisit_counts": {},
+        "unselected_groups": [
+          "颜色分类",
+          "电池容量"
+        ],
+        "single_valid_groups": {
+          "电池容量": "15kwh"
+        },
+        "initial_price_range": {
+          "low": 5640.0,
+          "high": 19800.0,
+          "is_range": true,
+          "raw_text": "5640.0 to 19800.0"
+        },
+        "displayed_price": {
+          "low": 5640.0,
+          "high": 19800.0,
+          "is_range": true,
+          "raw_text": "5640.0 to 19800.0"
+        },
+        "price_driver_group": null,
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "cbb632494af7f3db5b66ff47bf91c3ad43fea38e9582ad203fe86b25c2349386",
+      "latency_s": 0.0134,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_053_23496748/turn_002_step.json",
+      "obs_file_sha256": "fc63abe739995131b217eda19ff1549c746ff0f4e7173412bf41bd46ae5f6455",
+      "obs_file_utf8_bytes": 5143,
+      "obs_char_len": 2285,
+      "obs_utf8_bytes": 3599,
+      "obs_sha256": "cbb632494af7f3db5b66ff47bf91c3ad43fea38e9582ad203fe86b25c2349386",
+      "obs_available_actions_sha256": "027fc489d966d1baf810f6b1302985fe040d8d8370dbee3b1067b3572dee796e",
+      "obs_messages_sha256": null,
+      "teacher_ack_obs_file_sha256": "fc63abe739995131",
+      "teacher_ack_obs_sha256": "fc63abe739995131",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 4
+    },
+    {
+      "turn_1based": 6,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 想入手一款适合户外夜市摆摊的车载移动电源，我能接受的价格在7000元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 3300w-3.3度电 [SEP] 2400w-3.8度电 [SEP] 6200w-6.6度电 [SEP] 11000w-15度电 [SEP] 3000w-6度电 [SEP] 12000w-15度电 [SEP] 电池容量 [SEP] 15kwh [SEP] 2kW3kW6kW家用户外移动电源太阳能发电系统阳台储能电源一体机不间断快充应急储能车载摆摊夜市磷酸铁锂电池 [SEP] 价格: 5640.0 to 19800.0 [SEP] 店铺: 派尔特能旗舰店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"3300w-3.3度电\", \"2400w-3.8度电\", \"6200w-6.6度电\", \"11000w-15度电\", \"3000w-6度电\", \"12000w-15度电\", \"15kwh\"]",
+      "policy_observation_sent": "Instruction: [SEP] 想入手一款适合户外夜市摆摊的车载移动电源，我能接受的价格在7000元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 3300w-3.3度电 [SEP] 2400w-3.8度电 [SEP] 6200w-6.6度电 [SEP] 11000w-15度电 [SEP] 3000w-6度电 [SEP] 12000w-15度电 [SEP] 电池容量 [SEP] 15kwh [SEP] 2kW3kW6kW家用户外移动电源太阳能发电系统阳台储能电源一体机不间断快充应急储能车载摆摊夜市磷酸铁锂电池 [SEP] 价格: 5640.0 to 19800.0 [SEP] 店铺: 派尔特能旗舰店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"颜色分类(未选中)\", \"电池容量(未选中；仅1个可选项 '15kwh'，不会自动选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"3300w-3.3度电\", \"2400w-3.8度电\", \"6200w-6.6度电\", \"11000w-15度电\", \"3000w-6度电\", \"12000w-15度电\", \"15kwh\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "3300w-3.3度电",
+          "2400w-3.8度电",
+          "6200w-6.6度电",
+          "11000w-15度电",
+          "3000w-6度电",
+          "12000w-15度电",
+          "15kwh"
+        ]
+      },
+      "raw_model_response": "Thought: 该商品890568348442的“颜色分类”中直接包含“3000w-6度电”规格，高度契合用户近期搜索中“功率为3000W且容量为6度电”的偏好线索，同时商品标题覆盖户外移动电源、车载摆摊夜市、太阳能发电、阳台储能、一体机不间断快充与磷酸铁锂电池。先选中“3000w-6度电”查看规格选中状态与参考价格信息。\nAction: click[3000w-6度电]",
+      "raw_extracted_action": "click[3000w-6度电]",
+      "normalized_action": "click[3000w-6度电]",
+      "executed_action": "click[3000w-6度电]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 想入手一款适合户外夜市摆摊的车载移动电源，我能接受的价格在7000元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 3300w-3.3度电 [SEP] 2400w-3.8度电 [SEP] 6200w-6.6度电 [SEP] 11000w-15度电 [SEP] 3000w-6度电 [SEP] 12000w-15度电 [SEP] 电池容量 [SEP] 15kwh [SEP] 2kW3kW6kW家用户外移动电源太阳能发电系统阳台储能电源一体机不间断快充应急储能车载摆摊夜市磷酸铁锂电池 [SEP] 价格: 7080 [SEP] 店铺: 派尔特能旗舰店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"3300w-3.3度电\", \"2400w-3.8度电\", \"6200w-6.6度电\", \"11000w-15度电\", \"3000w-6度电\", \"12000w-15度电\", \"15kwh\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 想入手一款适合户外夜市摆摊的车载移动电源，我能接受的价格在7000元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 3300w-3.3度电 [SEP] 2400w-3.8度电 [SEP] 6200w-6.6度电 [SEP] 11000w-15度电 [SEP] 3000w-6度电 [SEP] 12000w-15度电 [SEP] 电池容量 [SEP] 15kwh [SEP] 2kW3kW6kW家用户外移动电源太阳能发电系统阳台储能电源一体机不间断快充应急储能车载摆摊夜市磷酸铁锂电池 [SEP] 价格: 7080 [SEP] 店铺: 派尔特能旗舰店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"颜色分类\": \"3000w-6度电\"} | 未选规格组: [\"电池容量(未选中；仅1个可选项 '15kwh'，不会自动选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n[价格参考] 当前显示单项标价: 7080（进页时商品区间价: 5640.0 to 19800.0；页面仅展示单个规格组的参考标价，并非叠加总价或最终结算价，请结合商品区间价与自身需求综合判断）\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"3300w-3.3度电\", \"2400w-3.8度电\", \"6200w-6.6度电\", \"11000w-15度电\", \"3000w-6度电\", \"12000w-15度电\", \"15kwh\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "3300w-3.3度电",
+          "2400w-3.8度电",
+          "6200w-6.6度电",
+          "11000w-15度电",
+          "3000w-6度电",
+          "12000w-15度电",
+          "15kwh"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item",
+        "current_item_asin": "890568348442",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {
+          "颜色分类": "3000w-6度电"
+        },
+        "option_insertion_order": [
+          "颜色分类"
+        ],
+        "group_revisit_counts": {},
+        "unselected_groups": [
+          "电池容量"
+        ],
+        "single_valid_groups": {
+          "电池容量": "15kwh"
+        },
+        "initial_price_range": {
+          "low": 5640.0,
+          "high": 19800.0,
+          "is_range": true,
+          "raw_text": "5640.0 to 19800.0"
+        },
+        "displayed_price": {
+          "low": 7080.0,
+          "high": 7080.0,
+          "is_range": false,
+          "raw_text": "7080"
+        },
+        "price_driver_group": "颜色分类",
+        "price_jump_detected": true,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "8d523d4b87f482eba39240a36f39929924bc950a68531b52013362ec417a2f92",
+      "latency_s": 0.0085,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_053_23496748/turn_003_step.json",
+      "obs_file_sha256": "417142fec6cd425eb7822159aecaac91945b3bf9b6775a468c0d76ece069d62d",
+      "obs_file_utf8_bytes": 2484,
+      "obs_char_len": 745,
+      "obs_utf8_bytes": 1227,
+      "obs_sha256": "8d523d4b87f482eba39240a36f39929924bc950a68531b52013362ec417a2f92",
+      "obs_available_actions_sha256": "530bc9dc6b8d0e59cbd3230800160d46f8c442deb01b793de818c83ee46465a1",
+      "obs_messages_sha256": null,
+      "teacher_ack_obs_file_sha256": "417142fec6cd425e",
+      "teacher_ack_obs_sha256": "417142fec6cd425e",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 5
+    },
+    {
+      "turn_1based": 7,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 想入手一款适合户外夜市摆摊的车载移动电源，我能接受的价格在7000元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 3300w-3.3度电 [SEP] 2400w-3.8度电 [SEP] 6200w-6.6度电 [SEP] 11000w-15度电 [SEP] 3000w-6度电 [SEP] 12000w-15度电 [SEP] 电池容量 [SEP] 15kwh [SEP] 2kW3kW6kW家用户外移动电源太阳能发电系统阳台储能电源一体机不间断快充应急储能车载摆摊夜市磷酸铁锂电池 [SEP] 价格: 7080 [SEP] 店铺: 派尔特能旗舰店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"3300w-3.3度电\", \"2400w-3.8度电\", \"6200w-6.6度电\", \"11000w-15度电\", \"3000w-6度电\", \"12000w-15度电\", \"15kwh\"]",
+      "policy_observation_sent": "Instruction: [SEP] 想入手一款适合户外夜市摆摊的车载移动电源，我能接受的价格在7000元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 3300w-3.3度电 [SEP] 2400w-3.8度电 [SEP] 6200w-6.6度电 [SEP] 11000w-15度电 [SEP] 3000w-6度电 [SEP] 12000w-15度电 [SEP] 电池容量 [SEP] 15kwh [SEP] 2kW3kW6kW家用户外移动电源太阳能发电系统阳台储能电源一体机不间断快充应急储能车载摆摊夜市磷酸铁锂电池 [SEP] 价格: 7080 [SEP] 店铺: 派尔特能旗舰店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"颜色分类\": \"3000w-6度电\"} | 未选规格组: [\"电池容量(未选中；仅1个可选项 '15kwh'，不会自动选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n[价格参考] 当前显示单项标价: 7080（进页时商品区间价: 5640.0 to 19800.0；页面仅展示单个规格组的参考标价，并非叠加总价或最终结算价，请结合商品区间价与自身需求综合判断）\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"3300w-3.3度电\", \"2400w-3.8度电\", \"6200w-6.6度电\", \"11000w-15度电\", \"3000w-6度电\", \"12000w-15度电\", \"15kwh\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "3300w-3.3度电",
+          "2400w-3.8度电",
+          "6200w-6.6度电",
+          "11000w-15度电",
+          "3000w-6度电",
+          "12000w-15度电",
+          "15kwh"
+        ]
+      },
+      "raw_model_response": "Thought: 选中“颜色分类”中的“3000w-6度电”后，页面显示的单项参考标价为7080元（区间价5640.0至19800.0元，当前仅为单项参考标价，并非最终结算价），与用户7000元左右的价格预期非常接近。页面还有未选中的“电池容量”规格组（仅1个选项“15kwh”），我先点击Features核验商品具体参数与材质说明，确认是否与需求及规格一致。\nAction: click[features]",
+      "raw_extracted_action": "click[features]",
+      "normalized_action": "click[features]",
+      "executed_action": "click[features]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 想入手一款适合户外夜市摆摊的车载移动电源，我能接受的价格在7000元左右。 [SEP] Back to Search [SEP] < Prev [SEP] \n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 想入手一款适合户外夜市摆摊的车载移动电源，我能接受的价格在7000元左右。 [SEP] Back to Search [SEP] < Prev [SEP] \n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item_sub",
+        "current_item_asin": "890568348442",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {
+          "颜色分类": "3000w-6度电"
+        },
+        "option_insertion_order": [
+          "颜色分类"
+        ],
+        "group_revisit_counts": {},
+        "unselected_groups": [
+          "电池容量"
+        ],
+        "single_valid_groups": {
+          "电池容量": "15kwh"
+        },
+        "initial_price_range": {
+          "low": 5640.0,
+          "high": 19800.0,
+          "is_range": true,
+          "raw_text": "5640.0 to 19800.0"
+        },
+        "displayed_price": {
+          "low": 7080.0,
+          "high": 7080.0,
+          "is_range": false,
+          "raw_text": "7080"
+        },
+        "price_driver_group": "颜色分类",
+        "price_jump_detected": true,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "7b288d679cede8fc66368f2ea569a015cd1e36237f6f68ffcb8a11e1466533eb",
+      "latency_s": 0.0046,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_053_23496748/turn_004_step.json",
+      "obs_file_sha256": "d3179b6c5048b62e85ae2b6db5333af936363c02eba77a084a33445b2244fdde",
+      "obs_file_utf8_bytes": 2715,
+      "obs_char_len": 836,
+      "obs_utf8_bytes": 1454,
+      "obs_sha256": "7b288d679cede8fc66368f2ea569a015cd1e36237f6f68ffcb8a11e1466533eb",
+      "obs_available_actions_sha256": "530bc9dc6b8d0e59cbd3230800160d46f8c442deb01b793de818c83ee46465a1",
+      "obs_messages_sha256": null,
+      "teacher_ack_obs_file_sha256": "d3179b6c5048b62e",
+      "teacher_ack_obs_sha256": "d3179b6c5048b62e",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 6
+    },
+    {
+      "turn_1based": 8,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 想入手一款适合户外夜市摆摊的车载移动电源，我能接受的价格在7000元左右。 [SEP] Back to Search [SEP] < Prev [SEP] \n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+      "policy_observation_sent": "Instruction: [SEP] 想入手一款适合户外夜市摆摊的车载移动电源，我能接受的价格在7000元左右。 [SEP] Back to Search [SEP] < Prev [SEP] \n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev"
+        ]
+      },
+      "raw_model_response": "Thought: Features页面暂无额外参数信息，先返回商品详情页继续确认规格与描述。\nAction: click[< prev]",
+      "raw_extracted_action": "click[< prev]",
+      "normalized_action": "click[< prev]",
+      "executed_action": "click[< prev]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 想入手一款适合户外夜市摆摊的车载移动电源，我能接受的价格在7000元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 3300w-3.3度电 [SEP] 2400w-3.8度电 [SEP] 6200w-6.6度电 [SEP] 11000w-15度电 [SEP] 3000w-6度电 [SEP] 12000w-15度电 [SEP] 电池容量 [SEP] 15kwh [SEP] 2kW3kW6kW家用户外移动电源太阳能发电系统阳台储能电源一体机不间断快充应急储能车载摆摊夜市磷酸铁锂电池 [SEP] 价格: 7080 [SEP] 店铺: 派尔特能旗舰店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"3300w-3.3度电\", \"2400w-3.8度电\", \"6200w-6.6度电\", \"11000w-15度电\", \"3000w-6度电\", \"12000w-15度电\", \"15kwh\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 想入手一款适合户外夜市摆摊的车载移动电源，我能接受的价格在7000元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 3300w-3.3度电 [SEP] 2400w-3.8度电 [SEP] 6200w-6.6度电 [SEP] 11000w-15度电 [SEP] 3000w-6度电 [SEP] 12000w-15度电 [SEP] 电池容量 [SEP] 15kwh [SEP] 2kW3kW6kW家用户外移动电源太阳能发电系统阳台储能电源一体机不间断快充应急储能车载摆摊夜市磷酸铁锂电池 [SEP] 价格: 7080 [SEP] 店铺: 派尔特能旗舰店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"颜色分类\": \"3000w-6度电\"} | 未选规格组: [\"电池容量(未选中；仅1个可选项 '15kwh'，不会自动选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n[价格参考] 当前显示单项标价: 7080（进页时商品区间价: 5640.0 to 19800.0；页面仅展示单个规格组的参考标价，并非叠加总价或最终结算价，请结合商品区间价与自身需求综合判断）\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"3300w-3.3度电\", \"2400w-3.8度电\", \"6200w-6.6度电\", \"11000w-15度电\", \"3000w-6度电\", \"12000w-15度电\", \"15kwh\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "3300w-3.3度电",
+          "2400w-3.8度电",
+          "6200w-6.6度电",
+          "11000w-15度电",
+          "3000w-6度电",
+          "12000w-15度电",
+          "15kwh"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item",
+        "current_item_asin": "890568348442",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {
+          "颜色分类": "3000w-6度电"
+        },
+        "option_insertion_order": [
+          "颜色分类"
+        ],
+        "group_revisit_counts": {},
+        "unselected_groups": [
+          "电池容量"
+        ],
+        "single_valid_groups": {
+          "电池容量": "15kwh"
+        },
+        "initial_price_range": {
+          "low": 5640.0,
+          "high": 19800.0,
+          "is_range": true,
+          "raw_text": "5640.0 to 19800.0"
+        },
+        "displayed_price": {
+          "low": 7080.0,
+          "high": 7080.0,
+          "is_range": false,
+          "raw_text": "7080"
+        },
+        "price_driver_group": "颜色分类",
+        "price_jump_detected": true,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 1,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "8a832d06563dd121dfaf43977cec1ecf1b3d05c921033fb5698a192e07ce04c4",
+      "latency_s": 0.0096,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_053_23496748/turn_005_step.json",
+      "obs_file_sha256": "ce5eb41d837a0c87d76c83b42c3e88619b92f42981565328781fef11b3d11a3b",
+      "obs_file_utf8_bytes": 1233,
+      "obs_char_len": 152,
+      "obs_utf8_bytes": 246,
+      "obs_sha256": "8a832d06563dd121dfaf43977cec1ecf1b3d05c921033fb5698a192e07ce04c4",
+      "obs_available_actions_sha256": "7da70331bee5d88a1537268984b6dea96493e74120a305a4c569dc26d592bd06",
+      "obs_messages_sha256": null,
+      "teacher_ack_obs_file_sha256": "ce5eb41d837a0c87",
+      "teacher_ack_obs_sha256": "ce5eb41d837a0c87",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 7
+    },
+    {
+      "turn_1based": 9,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 想入手一款适合户外夜市摆摊的车载移动电源，我能接受的价格在7000元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 3300w-3.3度电 [SEP] 2400w-3.8度电 [SEP] 6200w-6.6度电 [SEP] 11000w-15度电 [SEP] 3000w-6度电 [SEP] 12000w-15度电 [SEP] 电池容量 [SEP] 15kwh [SEP] 2kW3kW6kW家用户外移动电源太阳能发电系统阳台储能电源一体机不间断快充应急储能车载摆摊夜市磷酸铁锂电池 [SEP] 价格: 7080 [SEP] 店铺: 派尔特能旗舰店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"3300w-3.3度电\", \"2400w-3.8度电\", \"6200w-6.6度电\", \"11000w-15度电\", \"3000w-6度电\", \"12000w-15度电\", \"15kwh\"]",
+      "policy_observation_sent": "Instruction: [SEP] 想入手一款适合户外夜市摆摊的车载移动电源，我能接受的价格在7000元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 3300w-3.3度电 [SEP] 2400w-3.8度电 [SEP] 6200w-6.6度电 [SEP] 11000w-15度电 [SEP] 3000w-6度电 [SEP] 12000w-15度电 [SEP] 电池容量 [SEP] 15kwh [SEP] 2kW3kW6kW家用户外移动电源太阳能发电系统阳台储能电源一体机不间断快充应急储能车载摆摊夜市磷酸铁锂电池 [SEP] 价格: 7080 [SEP] 店铺: 派尔特能旗舰店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"颜色分类\": \"3000w-6度电\"} | 未选规格组: [\"电池容量(未选中；仅1个可选项 '15kwh'，不会自动选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n[价格参考] 当前显示单项标价: 7080（进页时商品区间价: 5640.0 to 19800.0；页面仅展示单个规格组的参考标价，并非叠加总价或最终结算价，请结合商品区间价与自身需求综合判断）\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"3300w-3.3度电\", \"2400w-3.8度电\", \"6200w-6.6度电\", \"11000w-15度电\", \"3000w-6度电\", \"12000w-15度电\", \"15kwh\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "3300w-3.3度电",
+          "2400w-3.8度电",
+          "6200w-6.6度电",
+          "11000w-15度电",
+          "3000w-6度电",
+          "12000w-15度电",
+          "15kwh"
+        ]
+      },
+      "raw_model_response": "Thought: 再查看Description以核验该商品的详细规格、电池材质与使用场景说明，确认无误后再决定下单。\nAction: click[description]",
+      "raw_extracted_action": "click[description]",
+      "normalized_action": "click[description]",
+      "executed_action": "click[description]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 想入手一款适合户外夜市摆摊的车载移动电源，我能接受的价格在7000元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 2kW3kW6kW家用户外移动电源太阳能发电系统阳台储能电源一体机不间断快充应急储能车载摆摊夜市磷酸铁锂电池\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 想入手一款适合户外夜市摆摊的车载移动电源，我能接受的价格在7000元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 2kW3kW6kW家用户外移动电源太阳能发电系统阳台储能电源一体机不间断快充应急储能车载摆摊夜市磷酸铁锂电池\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item_sub",
+        "current_item_asin": "890568348442",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {
+          "颜色分类": "3000w-6度电"
+        },
+        "option_insertion_order": [
+          "颜色分类"
+        ],
+        "group_revisit_counts": {},
+        "unselected_groups": [
+          "电池容量"
+        ],
+        "single_valid_groups": {
+          "电池容量": "15kwh"
+        },
+        "initial_price_range": {
+          "low": 5640.0,
+          "high": 19800.0,
+          "is_range": true,
+          "raw_text": "5640.0 to 19800.0"
+        },
+        "displayed_price": {
+          "low": 7080.0,
+          "high": 7080.0,
+          "is_range": false,
+          "raw_text": "7080"
+        },
+        "price_driver_group": "颜色分类",
+        "price_jump_detected": true,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 1,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "7b288d679cede8fc66368f2ea569a015cd1e36237f6f68ffcb8a11e1466533eb",
+      "latency_s": 0.0074,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_053_23496748/turn_006_step.json",
+      "obs_file_sha256": "4efde8e5d3aecf9f1e54afd79f977d1a730c19f5386e5c9291691301604ca64c",
+      "obs_file_utf8_bytes": 2708,
+      "obs_char_len": 836,
+      "obs_utf8_bytes": 1454,
+      "obs_sha256": "7b288d679cede8fc66368f2ea569a015cd1e36237f6f68ffcb8a11e1466533eb",
+      "obs_available_actions_sha256": "530bc9dc6b8d0e59cbd3230800160d46f8c442deb01b793de818c83ee46465a1",
+      "obs_messages_sha256": null,
+      "teacher_ack_obs_file_sha256": "4efde8e5d3aecf9f",
+      "teacher_ack_obs_sha256": "4efde8e5d3aecf9f",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 8
+    },
+    {
+      "turn_1based": 10,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 想入手一款适合户外夜市摆摊的车载移动电源，我能接受的价格在7000元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 2kW3kW6kW家用户外移动电源太阳能发电系统阳台储能电源一体机不间断快充应急储能车载摆摊夜市磷酸铁锂电池\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+      "policy_observation_sent": "Instruction: [SEP] 想入手一款适合户外夜市摆摊的车载移动电源，我能接受的价格在7000元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 2kW3kW6kW家用户外移动电源太阳能发电系统阳台储能电源一体机不间断快充应急储能车载摆摊夜市磷酸铁锂电池\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev"
+        ]
+      },
+      "raw_model_response": "Thought: Description原文与商品标题一致，已确认覆盖户外移动电源、车载摆摊夜市、太阳能发电系统、阳台储能、一体机不间断快充、应急储能与磷酸铁锂电池，先返回商品详情页准备下单。\nAction: click[< prev]",
+      "raw_extracted_action": "click[< prev]",
+      "normalized_action": "click[< prev]",
+      "executed_action": "click[< prev]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 想入手一款适合户外夜市摆摊的车载移动电源，我能接受的价格在7000元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 3300w-3.3度电 [SEP] 2400w-3.8度电 [SEP] 6200w-6.6度电 [SEP] 11000w-15度电 [SEP] 3000w-6度电 [SEP] 12000w-15度电 [SEP] 电池容量 [SEP] 15kwh [SEP] 2kW3kW6kW家用户外移动电源太阳能发电系统阳台储能电源一体机不间断快充应急储能车载摆摊夜市磷酸铁锂电池 [SEP] 价格: 7080 [SEP] 店铺: 派尔特能旗舰店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"3300w-3.3度电\", \"2400w-3.8度电\", \"6200w-6.6度电\", \"11000w-15度电\", \"3000w-6度电\", \"12000w-15度电\", \"15kwh\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 想入手一款适合户外夜市摆摊的车载移动电源，我能接受的价格在7000元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 3300w-3.3度电 [SEP] 2400w-3.8度电 [SEP] 6200w-6.6度电 [SEP] 11000w-15度电 [SEP] 3000w-6度电 [SEP] 12000w-15度电 [SEP] 电池容量 [SEP] 15kwh [SEP] 2kW3kW6kW家用户外移动电源太阳能发电系统阳台储能电源一体机不间断快充应急储能车载摆摊夜市磷酸铁锂电池 [SEP] 价格: 7080 [SEP] 店铺: 派尔特能旗舰店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"颜色分类\": \"3000w-6度电\"} | 未选规格组: [\"电池容量(未选中；仅1个可选项 '15kwh'，不会自动选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n[价格参考] 当前显示单项标价: 7080（进页时商品区间价: 5640.0 to 19800.0；页面仅展示单个规格组的参考标价，并非叠加总价或最终结算价，请结合商品区间价与自身需求综合判断）\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"3300w-3.3度电\", \"2400w-3.8度电\", \"6200w-6.6度电\", \"11000w-15度电\", \"3000w-6度电\", \"12000w-15度电\", \"15kwh\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "3300w-3.3度电",
+          "2400w-3.8度电",
+          "6200w-6.6度电",
+          "11000w-15度电",
+          "3000w-6度电",
+          "12000w-15度电",
+          "15kwh"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item",
+        "current_item_asin": "890568348442",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {
+          "颜色分类": "3000w-6度电"
+        },
+        "option_insertion_order": [
+          "颜色分类"
+        ],
+        "group_revisit_counts": {},
+        "unselected_groups": [
+          "电池容量"
+        ],
+        "single_valid_groups": {
+          "电池容量": "15kwh"
+        },
+        "initial_price_range": {
+          "low": 5640.0,
+          "high": 19800.0,
+          "is_range": true,
+          "raw_text": "5640.0 to 19800.0"
+        },
+        "displayed_price": {
+          "low": 7080.0,
+          "high": 7080.0,
+          "is_range": false,
+          "raw_text": "7080"
+        },
+        "price_driver_group": "颜色分类",
+        "price_jump_detected": true,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 2,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "27906094d688f1852d8c107645b13e30581d9c95c2d5ac2f7d33ba7cf57c3943",
+      "latency_s": 0.0073,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_053_23496748/turn_007_step.json",
+      "obs_file_sha256": "41f711e64c818e5ab74130e6a97b6b13f5b9fb516dbf62eb478f1fa2eb8e8a90",
+      "obs_file_utf8_bytes": 1381,
+      "obs_char_len": 206,
+      "obs_utf8_bytes": 390,
+      "obs_sha256": "27906094d688f1852d8c107645b13e30581d9c95c2d5ac2f7d33ba7cf57c3943",
+      "obs_available_actions_sha256": "7da70331bee5d88a1537268984b6dea96493e74120a305a4c569dc26d592bd06",
+      "obs_messages_sha256": null,
+      "teacher_ack_obs_file_sha256": "41f711e64c818e5a",
+      "teacher_ack_obs_sha256": "41f711e64c818e5a",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 9
+    },
+    {
+      "turn_1based": 11,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 想入手一款适合户外夜市摆摊的车载移动电源，我能接受的价格在7000元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 3300w-3.3度电 [SEP] 2400w-3.8度电 [SEP] 6200w-6.6度电 [SEP] 11000w-15度电 [SEP] 3000w-6度电 [SEP] 12000w-15度电 [SEP] 电池容量 [SEP] 15kwh [SEP] 2kW3kW6kW家用户外移动电源太阳能发电系统阳台储能电源一体机不间断快充应急储能车载摆摊夜市磷酸铁锂电池 [SEP] 价格: 7080 [SEP] 店铺: 派尔特能旗舰店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"3300w-3.3度电\", \"2400w-3.8度电\", \"6200w-6.6度电\", \"11000w-15度电\", \"3000w-6度电\", \"12000w-15度电\", \"15kwh\"]",
+      "policy_observation_sent": "Instruction: [SEP] 想入手一款适合户外夜市摆摊的车载移动电源，我能接受的价格在7000元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 3300w-3.3度电 [SEP] 2400w-3.8度电 [SEP] 6200w-6.6度电 [SEP] 11000w-15度电 [SEP] 3000w-6度电 [SEP] 12000w-15度电 [SEP] 电池容量 [SEP] 15kwh [SEP] 2kW3kW6kW家用户外移动电源太阳能发电系统阳台储能电源一体机不间断快充应急储能车载摆摊夜市磷酸铁锂电池 [SEP] 价格: 7080 [SEP] 店铺: 派尔特能旗舰店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"颜色分类\": \"3000w-6度电\"} | 未选规格组: [\"电池容量(未选中；仅1个可选项 '15kwh'，不会自动选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n[价格参考] 当前显示单项标价: 7080（进页时商品区间价: 5640.0 to 19800.0；页面仅展示单个规格组的参考标价，并非叠加总价或最终结算价，请结合商品区间价与自身需求综合判断）\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"3300w-3.3度电\", \"2400w-3.8度电\", \"6200w-6.6度电\", \"11000w-15度电\", \"3000w-6度电\", \"12000w-15度电\", \"15kwh\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "3300w-3.3度电",
+          "2400w-3.8度电",
+          "6200w-6.6度电",
+          "11000w-15度电",
+          "3000w-6度电",
+          "12000w-15度电",
+          "15kwh"
+        ]
+      },
+      "raw_model_response": "Thought: 商品890568348442（派尔特能旗舰店）标题与描述均明确为家用户外移动电源、车载摆摊夜市适用，并具备太阳能发电系统、阳台储能电源一体机、不间断快充、应急储能与磷酸铁锂电池，完整满足用户当前显式需求并高度契合其历史偏好与近期搜索线索。当前已显式选中“颜色分类”中的“3000w-6度电”，页面显示单项参考标价为7080元（商品区间价5640.0至19800.0元；需注意7080元仅为单组参考标价，并非最终结算价，但结合区间价与档位判断，整体接近用户7000元左右的可接受价格）。未选中的“电池容量”规格组仅有“15kwh”一项，与所需6度电规格不符且用户未要求该项，无需强行选择。相关规格与信息已核验充分，直接点击购买完成下单。\nAction: click[buy now]",
+      "raw_extracted_action": "click[buy now]",
+      "normalized_action": "click[buy now]",
+      "executed_action": "click[buy now]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Thank you for shopping with us! [SEP] 想入手一款适合户外夜市摆摊的车载移动电源，我能接受的价格在7000元左右。 [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] 890568348442 [SEP] options [SEP] {\"\\u989c\\u8272\\u5206\\u7c7b\": \"3000w-6\\u5ea6\\u7535\"} [SEP] attrs [SEP] None [SEP] category [SEP] None [SEP] query [SEP] None [SEP] product category [SEP] None [SEP] Target [SEP] asin [SEP] options [SEP] attrs [SEP] price upper [SEP] instuction text [SEP] category [SEP] product category [SEP] query [SEP] Goal [SEP] None [SEP] Reward [SEP] Your score (min 0.0, max 1.0) [SEP] 0.8888888888888888 [SEP] Reward Details [SEP] None\n\n搜索功能是否可用: False\n\n可点击的按钮: []",
+      "post_step_observation_sent": "Thank you for shopping with us! [SEP] 想入手一款适合户外夜市摆摊的车载移动电源，我能接受的价格在7000元左右。 [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] 890568348442 [SEP] options [SEP] {\"\\u989c\\u8272\\u5206\\u7c7b\": \"3000w-6\\u5ea6\\u7535\"} [SEP] attrs [SEP] None [SEP] category [SEP] None [SEP] query [SEP] None [SEP] product category [SEP] None [SEP] Target [SEP] asin [SEP] options [SEP] attrs [SEP] price upper [SEP] instuction text [SEP] category [SEP] product category [SEP] query [SEP] Goal [SEP] None [SEP] Reward [SEP] Your score (min 0.0, max 1.0) [SEP] 0.8888888888888888 [SEP] Reward Details [SEP] None\n\n搜索功能是否可用: False\n\n可点击的按钮: []",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": []
+      },
+      "step_done": true,
+      "terminated_by": "terminal_done",
+      "tracker_state_snapshot": {
+        "page_type": "done",
+        "current_item_asin": "890568348442",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {
+          "颜色分类": "3000w-6度电"
+        },
+        "option_insertion_order": [
+          "颜色分类"
+        ],
+        "group_revisit_counts": {},
+        "unselected_groups": [
+          "电池容量"
+        ],
+        "single_valid_groups": {
+          "电池容量": "15kwh"
+        },
+        "initial_price_range": {
+          "low": 5640.0,
+          "high": 19800.0,
+          "is_range": true,
+          "raw_text": "5640.0 to 19800.0"
+        },
+        "displayed_price": {
+          "low": 7080.0,
+          "high": 7080.0,
+          "is_range": false,
+          "raw_text": "7080"
+        },
+        "price_driver_group": "颜色分类",
+        "price_jump_detected": true,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 2,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "7b288d679cede8fc66368f2ea569a015cd1e36237f6f68ffcb8a11e1466533eb",
+      "latency_s": 0.0101,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_053_23496748/turn_008_step.json",
+      "obs_file_sha256": "dc5f14fe7057ccc6642ae578b16ec0938322a6d4374bfef2522f0659f5a26148",
+      "obs_file_utf8_bytes": 2709,
+      "obs_char_len": 836,
+      "obs_utf8_bytes": 1454,
+      "obs_sha256": "7b288d679cede8fc66368f2ea569a015cd1e36237f6f68ffcb8a11e1466533eb",
+      "obs_available_actions_sha256": "530bc9dc6b8d0e59cbd3230800160d46f8c442deb01b793de818c83ee46465a1",
+      "obs_messages_sha256": null,
+      "teacher_ack_obs_file_sha256": "dc5f14fe7057ccc6",
+      "teacher_ack_obs_sha256": "dc5f14fe7057ccc6",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 10
+    }
+  ],
+  "terminal_metrics": {
+    "r_loose": 0.8888888888888888,
+    "r_strict": 0.5,
+    "r_succ": 0.0,
+    "r_finish": 1.0,
+    "r_category": 1.0,
+    "r_attribute": 1.0,
+    "r_option": 0.5,
+    "r_price": 1.0,
+    "r_alpha": 0.5
+  },
+  "terminal_purchase": {
+    "asin": "890568348442",
+    "attributes": [
+      "户外",
+      "移动电源",
+      "快充技术",
+      "夜市摆摊",
+      "太阳能发电系统",
+      "车载"
+    ],
+    "category": "3C数码配件›便携电源›户外电源/移动电站",
+    "instruction_text": "想买一款适合户外使用的移动电源，要求功率为3000W，支持快充技术，适用于夜市摆摊，太阳能发电系统优先，需要配备6kWh的电池容量，适合车载使用，价格在7000元左右。",
+    "name": "2kW3kW6kW家用户外移动电源太阳能发电系统阳台储能电源一体机不间断快充应急储能车载摆摊夜市磷酸铁锂电池",
+    "options": {
+      "颜色分类": "3000w-6度电"
+    },
+    "price": 6403.809359757204,
+    "product_category": "",
+    "query": null
+  },
+  "duplicate_or_rejected_submissions": []
+}

@@ -1,0 +1,1675 @@
+{
+  "schema_version": "sft-v2-delta-session-v2",
+  "session_id": "delta_case_a31_036_698d17bd",
+  "anon_case_id": "case_a31_036",
+  "source_candidate_id": "a31_892457462390_t5_d",
+  "task_id": "892457462390",
+  "scenario": "single_persona",
+  "config_type": "teacher_delta",
+  "isolation_level": "restricted_context_procedural",
+  "teacher_actor": "teacher_sub_delta_a31",
+  "harness_version": "v2.2-v2_default",
+  "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+  "env_seed": 1,
+  "max_turns": 30,
+  "branch_turn_1based": 5,
+  "max_teacher_steps": 10,
+  "start_replay_verification_status": "verified_exact",
+  "start_replay_verified_fields": [
+    "branch.available_actions",
+    "branch.env_seed",
+    "branch.policy_observation_sent",
+    "branch.tracker_state_snapshot",
+    "branch.turn_1based",
+    "config.env_seed",
+    "config.harness_config_sha256",
+    "turn.action_valid",
+    "turn.available_actions",
+    "turn.executed_action",
+    "turn.harness_intervention",
+    "turn.intervention_category",
+    "turn.intervention_reason",
+    "turn.normalized_action",
+    "turn.policy_observation_raw",
+    "turn.policy_observation_sent",
+    "turn.post_step_available_actions",
+    "turn.post_step_observation_sent",
+    "turn.raw_extracted_action",
+    "turn.raw_model_response",
+    "turn.sent_to_env",
+    "turn.tracker_state_snapshot"
+  ],
+  "start_replay_unverifiable_fields": [
+    "branch.policy_observation_raw"
+  ],
+  "created_at": "2026-12-18 16:57:15 CST",
+  "updated_at": "2026-12-18 16:59:24 CST",
+  "status": "completed_env",
+  "stop_status": "terminal_done",
+  "stop_note": null,
+  "env_done": true,
+  "prefix_replay_s": 0.059,
+  "env_step_total_s": 0.985,
+  "prefix_raw_responses": [
+    "Thought: 用户明确想要“演绎之星系列”的洛丽塔服装，并且预算为70元。当前商品库中尚未显示任何商品，因此我应直接通过搜索功能，精准查找“演绎之星系列”洛丽塔服装，并尝试匹配预算范围。\nAction: search[演绎之星系列 洛丽塔 70元]",
+    "Thought: 用户的目标是购买一套“演绎之星系列”的洛丽塔服装，且预算为70元左右。目前搜索结果中，商品编号为“892457462390”的“现货第五人格cos服小孩子桃乐丝演绎之星裙装lolita二次元裙套装”最符合要求，价格为74元，接近预算，且明确提及“演绎之星”和“洛丽塔”。因此，我将点击该商品进行进一步查看和选择。\nAction: click[892457462390]",
+    "Thought: 用户明确需要“演绎之星系列”的洛丽塔服装，而当前商品“现货第五人格cos服小孩子桃乐丝演绎之星裙装lolita二次元裙套装”已匹配“演绎之星”和“洛丽塔”关键词，且价格为74元，接近预算。由于该商品的“颜色分类”仅有一个可选项“小女孩桃乐丝”，因此我将选择该颜色，以完成规格选择并准备购买。\nAction: click[小女孩桃乐丝]",
+    "Thought: 用户的目标是购买一套“演绎之星系列”的洛丽塔服装，且预算为70元左右。当前商品“现货第五人格cos服小孩子桃乐丝演绎之星裙装lolita二次元裙套装”已经匹配了“演绎之星”和“洛丽塔”关键词，价格为74元，接近预算，且“颜色分类”已选择“小女孩桃乐丝”。由于用户未明确指定尺码，但商品提供了多个尺码选项，为了确保商品的合身性，我将选择一个常见的尺码，例如“s”，以完成规格选择并准备购买。\nAction: click[s]"
+  ],
+  "prefix_messages": [
+    {
+      "role": "system",
+      "content": "你正在进行一次网上购物模拟，目标是从商品库中选购最符合需求的商品。\n我会提供他们的目标商品以及个人文档。请注意，商品库中存在大量同类商品，你必须通过合理操作，综合分析用户需求和当前页面信息，最终购买到最符合用户要求的商品。\n购物流程采用多轮对话形式，每一轮我会提供当前页面的观察结果，以及你可执行的操作列表。你需要根据当前状态和可选操作，选择并执行最合适的一步。\n\n操作分为两类：\n1. 搜索操作\n    格式：search[关键词]\n    你可以根据当前需求，自主决定搜索关键词。\n    只有在搜索功能可用时，才能使用该操作。\n2. 点击操作\n    格式：click[值]\n    你只能点击当前可用操作列表中的按钮或选项，值必须严格对应操作列表中的内容。\n\n规则说明：\n1. 在点击【购买】前，必须至少选择一个商品规格（如颜色、尺码等）。\n2. 你的目标是综合所有已知信息，通过搜索、筛选和选择，最终购买到“最符合需求的”商品，而非随意购买任意商品。\n3. 如果你给出的操作在当前环境中不可执行，则页面不会有任何变化。\n4. 提示：当你点击某一个商品规格时，页面其他信息不会发生变化，但该规格会被选中。请据此判断后续操作。\n\n输出格式\n在每一步，你必须按照下面格式输出：\nThought: 简要说明你在当前状态下的思考过程和操作依据。\nAction: 用规定格式输出你选择的操作。\n\n用户的个人文档是：{\"人口属性\": {\"会员等级\": \"普通会员\", \"年龄段\": \"15-18, \", \"性别\": \"女\", \"消费等级\": \"中\"}, \"兴趣偏好\": {\"品牌偏好\": [{\"偏好程度\": \"中\", \"品牌名称\": \"漫魂\"}], \"商品属性偏好\": {\"价格区间\": {\"最大值\": 150, \"最小值\": 50}, \"功能\": [\"cosplay\", \"日常穿搭\", \"拍照\"], \"尺码偏好\": {\"上衣\": \", \", \"内衣\": \", \", \"裙装\": \"XS\", \"裤子\": \", \", \"鞋码\": \", \"}, \"材质\": [\"涤纶\", \"棉质\", \"蕾丝\"], \"颜色\": [\"粉色\", \"蓝色\", \"紫色\"], \"风格\": [\"Lolita\", \"二次元\", \"甜美风\"]}, \"类目偏好\": {\"动漫周边\": \"高\", \"数码电子\": \"低\", \"服饰鞋包\": \"高\", \"美妆护肤\": \"中\"}}, \"地区信息\": {\"区县\": \"天河区\", \"城市\": \"广州市\", \"时区\": \"UTC+8, \", \"省份\": \"广东省\"}, \"最后更新时间\": \"2023-11-20T09:15:00Z\", \"注册时间\": \"2022-08-15T14:20:00Z\", \"注册渠道\": \"App\", \"用户标签\": [\"二次元爱好者\", \"Lolita风格偏好\", \"学生党\", \"第五人格玩家\", \"cosplay玩家\", \"预算敏感型\"], \"行为特征\": {\"交易特征\": {\"优惠券使用率\": 0.8, \"复购率\": 0.33, \"平均客单价\": 75, \"支付方式偏好\": \"微信支付\", \"是否促销敏感\": true, \"近30天消费金额\": 450, \"近90天订单数\": 6}, \"常用设备\": \"安卓手机\", \"日均浏览时长\": 1200, \"最近14天关注店铺\": [], \"最近14天加购商品\": [], \"最近14天搜索关键词\": [\"桃乐丝同款洛丽塔服装\"], \"最近14天收藏商品\": [], \"活跃时间段\": [16, 17, 18, 19, 20], \"近7天访问次数\": 8}}"
+    },
+    {
+      "role": "user",
+      "content": "想买一套演绎之星系列的洛丽塔服装，预算70元左右。\n\n搜索功能是否可用: True\n\n可点击的按钮: []"
+    },
+    {
+      "role": "assistant",
+      "content": "Thought: 用户明确想要“演绎之星系列”的洛丽塔服装，并且预算为70元。当前商品库中尚未显示任何商品，因此我应直接通过搜索功能，精准查找“演绎之星系列”洛丽塔服装，并尝试匹配预算范围。\nAction: search[演绎之星系列 洛丽塔 70元]"
+    },
+    {
+      "role": "user",
+      "content": "Instruction: [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 892457462390 [SEP] 现货第五人格cos服小孩子桃乐丝演绎之星裙装lolita二次元裙套装 [SEP] 74.0 [SEP] 882594138826 [SEP] [49包邮]乱象random 果与诗占星诗透明人间光年之外荆棘洛丽塔Mia [SEP] 5.0 to 99.0 [SEP] 921396100572 [SEP] 企鹅现代经典文学系列 Penguin Modern Classics PMC 英文原版 黑塞 加缪 诺贝尔文学奖 米歇尔福柯性史系列 小王子【中商原版】 [SEP] 21.0 to 477.0 [SEP] 786236652350 [SEP] 儿童高跟皮鞋女学生演出蝴蝶结洛丽塔公主鞋新款中大童表演女童鞋 [SEP] 220.0 [SEP] 641771347832 [SEP] 崩三镜面快充2W毫安无线充电宝可定制周边图片数显20000移动电源 [SEP] 166.0 [SEP] 851829436427 [SEP] 企鹅布纹经典系列 单本可选 Penguin Clothbound Classics 英文原版 经典文学名著狄更斯简奥斯汀小王子傲慢与偏见布面 中商原版 [SEP] 75.0 to 3769.0 [SEP] 917652083240 [SEP] 竹编手绘簸箕画装饰挂饰复古怀旧美丽乡村振兴园农村墙壁挂农挂画 [SEP] 20.0 to 3192.0 [SEP] 889386302538 [SEP] 云之羽 朱雀古筝  精品系列 专业考级演奏实木音乐院校 [SEP] 18680.0 [SEP] 940814737516 [SEP] 【焱皇补件】SNNA焱皇补件 苍炎之魂 炎皇补件 皇者系列配件 补件 [SEP] 5.0 to 20.0 [SEP] 837680802602 [SEP] ETUDE伊蒂之屋/爱丽小屋JellyPang系列水光镜面水润啫喱唇彩唇釉 [SEP] 49.0 [SEP] 884803664845 [SEP] 【 组合】潮宏基三丽鸥酷洛米s925银手链黄金吊坠手链串珠礼物 [SEP] 2480.0 to 2680.0 [SEP] 878467051994 [SEP] 25年货 进口百合种球-LA系列四季种植不易消苞耐热耐寒多年生易养 [SEP] 5.0 to 12.0 [SEP] 853849034132 [SEP] 法式小香风床边地毯轻奢高级感地毯卧室女孩2025新款客厅加厚地垫 [SEP] 96.0 to 720.0 [SEP] 738911594057 [SEP] T V W X Y Z 无花果扦插枝条 嫁接枝条 BNR 渴望 258 96米 雨红 [SEP] 2.0 to 88.0 [SEP] 728225523284 [SEP] 护指绷带护甲学生写字防磨手防茧高颜值缠手指绷带手指关节保护套 [SEP] 31.0 to 81.0 [SEP] 921218252884 [SEP] 仓鼠专用小衣服新品20厘米衣服洛丽塔女仆装可爱清新公主裙子 [SEP] 12.0 to 27.0 [SEP] 748889188861 [SEP] 潮宏基 三丽鸥酷洛米黄金珍珠手链足金桃花硬金库洛米生日生日X [SEP] 3380.0 to 3580.0 [SEP] 680636956579 [SEP] 女童鞋儿童小皮鞋2024春秋新款女孩洛丽塔洋气公主鞋韩版软底单鞋 [SEP] 196.0 to 205.0 [SEP] 902411684034 [SEP] 中大童公主鞋小学生粗跟白色可爱甜美洛丽塔高跟鞋蝴蝶结女童凉鞋 [SEP] 88.0 [SEP] 831166046955 [SEP] 潮宏基三丽鸥星座黄金手链足金手绳硬金大耳狗酷洛米生日礼物X6 [SEP] 2980.0 to 3280.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"892457462390\", \"882594138826\", \"921396100572\", \"786236652350\", \"641771347832\", \"851829436427\", \"917652083240\", \"889386302538\", \"940814737516\", \"837680802602\", \"884803664845\", \"878467051994\", \"853849034132\", \"738911594057\", \"728225523284\", \"921218252884\", \"748889188861\", \"680636956579\", \"902411684034\", \"831166046955\"]"
+    },
+    {
+      "role": "assistant",
+      "content": "Thought: 用户的目标是购买一套“演绎之星系列”的洛丽塔服装，且预算为70元左右。目前搜索结果中，商品编号为“892457462390”的“现货第五人格cos服小孩子桃乐丝演绎之星裙装lolita二次元裙套装”最符合要求，价格为74元，接近预算，且明确提及“演绎之星”和“洛丽塔”。因此，我将点击该商品进行进一步查看和选择。\nAction: click[892457462390]"
+    },
+    {
+      "role": "user",
+      "content": "Instruction: [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 大小 [SEP] l [SEP] xxl [SEP] m [SEP] s [SEP] xs [SEP] xl [SEP] 颜色分类 [SEP] 小女孩桃乐丝 [SEP] 现货第五人格cos服小孩子桃乐丝演绎之星裙装lolita二次元裙套装 [SEP] 价格: 74.0 [SEP] 店铺: 光辉精选店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"大小(未选中)\", \"颜色分类(未选中；仅1个可选项 '小女孩桃乐丝'，不会自动选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"l\", \"xxl\", \"m\", \"s\", \"xs\", \"xl\", \"小女孩桃乐丝\"]"
+    },
+    {
+      "role": "assistant",
+      "content": "Thought: 用户明确需要“演绎之星系列”的洛丽塔服装，而当前商品“现货第五人格cos服小孩子桃乐丝演绎之星裙装lolita二次元裙套装”已匹配“演绎之星”和“洛丽塔”关键词，且价格为74元，接近预算。由于该商品的“颜色分类”仅有一个可选项“小女孩桃乐丝”，因此我将选择该颜色，以完成规格选择并准备购买。\nAction: click[小女孩桃乐丝]"
+    },
+    {
+      "role": "user",
+      "content": "Instruction: [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 大小 [SEP] l [SEP] xxl [SEP] m [SEP] s [SEP] xs [SEP] xl [SEP] 颜色分类 [SEP] 小女孩桃乐丝 [SEP] 现货第五人格cos服小孩子桃乐丝演绎之星裙装lolita二次元裙套装 [SEP] 价格: 74 [SEP] 店铺: 光辉精选店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"颜色分类\": \"小女孩桃乐丝\"} | 未选规格组: [\"大小(未选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"l\", \"xxl\", \"m\", \"s\", \"xs\", \"xl\", \"小女孩桃乐丝\"]"
+    },
+    {
+      "role": "assistant",
+      "content": "Thought: 用户的目标是购买一套“演绎之星系列”的洛丽塔服装，且预算为70元左右。当前商品“现货第五人格cos服小孩子桃乐丝演绎之星裙装lolita二次元裙套装”已经匹配了“演绎之星”和“洛丽塔”关键词，价格为74元，接近预算，且“颜色分类”已选择“小女孩桃乐丝”。由于用户未明确指定尺码，但商品提供了多个尺码选项，为了确保商品的合身性，我将选择一个常见的尺码，例如“s”，以完成规格选择并准备购买。\nAction: click[s]"
+    },
+    {
+      "role": "user",
+      "content": "Instruction: [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 大小 [SEP] l [SEP] xxl [SEP] m [SEP] s [SEP] xs [SEP] xl [SEP] 颜色分类 [SEP] 小女孩桃乐丝 [SEP] 现货第五人格cos服小孩子桃乐丝演绎之星裙装lolita二次元裙套装 [SEP] 价格: 74 [SEP] 店铺: 光辉精选店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"颜色分类\": \"小女孩桃乐丝\", \"大小\": \"s\"} | 未选规格组: []\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"l\", \"xxl\", \"m\", \"s\", \"xs\", \"xl\", \"小女孩桃乐丝\"]"
+    }
+  ],
+  "prefix_turns_verified": [
+    {
+      "turn_1based": 1,
+      "actor": "student",
+      "policy_observation_raw": "想买一套演绎之星系列的洛丽塔服装，预算70元左右。\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+      "policy_observation_sent": "想买一套演绎之星系列的洛丽塔服装，预算70元左右。\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+      "available_actions": {
+        "has_search_bar": true,
+        "clickables": [
+          "search"
+        ]
+      },
+      "raw_model_response": "Thought: 用户明确想要“演绎之星系列”的洛丽塔服装，并且预算为70元。当前商品库中尚未显示任何商品，因此我应直接通过搜索功能，精准查找“演绎之星系列”洛丽塔服装，并尝试匹配预算范围。\nAction: search[演绎之星系列 洛丽塔 70元]",
+      "raw_extracted_action": "search[演绎之星系列 洛丽塔 70元]",
+      "normalized_action": "search[演绎之星系列 洛丽塔 70元]",
+      "executed_action": "search[演绎之星系列 洛丽塔 70元]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 892457462390 [SEP] 现货第五人格cos服小孩子桃乐丝演绎之星裙装lolita二次元裙套装 [SEP] 74.0 [SEP] 882594138826 [SEP] [49包邮]乱象random 果与诗占星诗透明人间光年之外荆棘洛丽塔Mia [SEP] 5.0 to 99.0 [SEP] 921396100572 [SEP] 企鹅现代经典文学系列 Penguin Modern Classics PMC 英文原版 黑塞 加缪 诺贝尔文学奖 米歇尔福柯性史系列 小王子【中商原版】 [SEP] 21.0 to 477.0 [SEP] 786236652350 [SEP] 儿童高跟皮鞋女学生演出蝴蝶结洛丽塔公主鞋新款中大童表演女童鞋 [SEP] 220.0 [SEP] 641771347832 [SEP] 崩三镜面快充2W毫安无线充电宝可定制周边图片数显20000移动电源 [SEP] 166.0 [SEP] 851829436427 [SEP] 企鹅布纹经典系列 单本可选 Penguin Clothbound Classics 英文原版 经典文学名著狄更斯简奥斯汀小王子傲慢与偏见布面 中商原版 [SEP] 75.0 to 3769.0 [SEP] 917652083240 [SEP] 竹编手绘簸箕画装饰挂饰复古怀旧美丽乡村振兴园农村墙壁挂农挂画 [SEP] 20.0 to 3192.0 [SEP] 889386302538 [SEP] 云之羽 朱雀古筝  精品系列 专业考级演奏实木音乐院校 [SEP] 18680.0 [SEP] 940814737516 [SEP] 【焱皇补件】SNNA焱皇补件 苍炎之魂 炎皇补件 皇者系列配件 补件 [SEP] 5.0 to 20.0 [SEP] 837680802602 [SEP] ETUDE伊蒂之屋/爱丽小屋JellyPang系列水光镜面水润啫喱唇彩唇釉 [SEP] 49.0 [SEP] 884803664845 [SEP] 【 组合】潮宏基三丽鸥酷洛米s925银手链黄金吊坠手链串珠礼物 [SEP] 2480.0 to 2680.0 [SEP] 878467051994 [SEP] 25年货 进口百合种球-LA系列四季种植不易消苞耐热耐寒多年生易养 [SEP] 5.0 to 12.0 [SEP] 853849034132 [SEP] 法式小香风床边地毯轻奢高级感地毯卧室女孩2025新款客厅加厚地垫 [SEP] 96.0 to 720.0 [SEP] 738911594057 [SEP] T V W X Y Z 无花果扦插枝条 嫁接枝条 BNR 渴望 258 96米 雨红 [SEP] 2.0 to 88.0 [SEP] 728225523284 [SEP] 护指绷带护甲学生写字防磨手防茧高颜值缠手指绷带手指关节保护套 [SEP] 31.0 to 81.0 [SEP] 921218252884 [SEP] 仓鼠专用小衣服新品20厘米衣服洛丽塔女仆装可爱清新公主裙子 [SEP] 12.0 to 27.0 [SEP] 748889188861 [SEP] 潮宏基 三丽鸥酷洛米黄金珍珠手链足金桃花硬金库洛米生日生日X [SEP] 3380.0 to 3580.0 [SEP] 680636956579 [SEP] 女童鞋儿童小皮鞋2024春秋新款女孩洛丽塔洋气公主鞋韩版软底单鞋 [SEP] 196.0 to 205.0 [SEP] 902411684034 [SEP] 中大童公主鞋小学生粗跟白色可爱甜美洛丽塔高跟鞋蝴蝶结女童凉鞋 [SEP] 88.0 [SEP] 831166046955 [SEP] 潮宏基三丽鸥星座黄金手链足金手绳硬金大耳狗酷洛米生日礼物X6 [SEP] 2980.0 to 3280.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"892457462390\", \"882594138826\", \"921396100572\", \"786236652350\", \"641771347832\", \"851829436427\", \"917652083240\", \"889386302538\", \"940814737516\", \"837680802602\", \"884803664845\", \"878467051994\", \"853849034132\", \"738911594057\", \"728225523284\", \"921218252884\", \"748889188861\", \"680636956579\", \"902411684034\", \"831166046955\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 892457462390 [SEP] 现货第五人格cos服小孩子桃乐丝演绎之星裙装lolita二次元裙套装 [SEP] 74.0 [SEP] 882594138826 [SEP] [49包邮]乱象random 果与诗占星诗透明人间光年之外荆棘洛丽塔Mia [SEP] 5.0 to 99.0 [SEP] 921396100572 [SEP] 企鹅现代经典文学系列 Penguin Modern Classics PMC 英文原版 黑塞 加缪 诺贝尔文学奖 米歇尔福柯性史系列 小王子【中商原版】 [SEP] 21.0 to 477.0 [SEP] 786236652350 [SEP] 儿童高跟皮鞋女学生演出蝴蝶结洛丽塔公主鞋新款中大童表演女童鞋 [SEP] 220.0 [SEP] 641771347832 [SEP] 崩三镜面快充2W毫安无线充电宝可定制周边图片数显20000移动电源 [SEP] 166.0 [SEP] 851829436427 [SEP] 企鹅布纹经典系列 单本可选 Penguin Clothbound Classics 英文原版 经典文学名著狄更斯简奥斯汀小王子傲慢与偏见布面 中商原版 [SEP] 75.0 to 3769.0 [SEP] 917652083240 [SEP] 竹编手绘簸箕画装饰挂饰复古怀旧美丽乡村振兴园农村墙壁挂农挂画 [SEP] 20.0 to 3192.0 [SEP] 889386302538 [SEP] 云之羽 朱雀古筝  精品系列 专业考级演奏实木音乐院校 [SEP] 18680.0 [SEP] 940814737516 [SEP] 【焱皇补件】SNNA焱皇补件 苍炎之魂 炎皇补件 皇者系列配件 补件 [SEP] 5.0 to 20.0 [SEP] 837680802602 [SEP] ETUDE伊蒂之屋/爱丽小屋JellyPang系列水光镜面水润啫喱唇彩唇釉 [SEP] 49.0 [SEP] 884803664845 [SEP] 【 组合】潮宏基三丽鸥酷洛米s925银手链黄金吊坠手链串珠礼物 [SEP] 2480.0 to 2680.0 [SEP] 878467051994 [SEP] 25年货 进口百合种球-LA系列四季种植不易消苞耐热耐寒多年生易养 [SEP] 5.0 to 12.0 [SEP] 853849034132 [SEP] 法式小香风床边地毯轻奢高级感地毯卧室女孩2025新款客厅加厚地垫 [SEP] 96.0 to 720.0 [SEP] 738911594057 [SEP] T V W X Y Z 无花果扦插枝条 嫁接枝条 BNR 渴望 258 96米 雨红 [SEP] 2.0 to 88.0 [SEP] 728225523284 [SEP] 护指绷带护甲学生写字防磨手防茧高颜值缠手指绷带手指关节保护套 [SEP] 31.0 to 81.0 [SEP] 921218252884 [SEP] 仓鼠专用小衣服新品20厘米衣服洛丽塔女仆装可爱清新公主裙子 [SEP] 12.0 to 27.0 [SEP] 748889188861 [SEP] 潮宏基 三丽鸥酷洛米黄金珍珠手链足金桃花硬金库洛米生日生日X [SEP] 3380.0 to 3580.0 [SEP] 680636956579 [SEP] 女童鞋儿童小皮鞋2024春秋新款女孩洛丽塔洋气公主鞋韩版软底单鞋 [SEP] 196.0 to 205.0 [SEP] 902411684034 [SEP] 中大童公主鞋小学生粗跟白色可爱甜美洛丽塔高跟鞋蝴蝶结女童凉鞋 [SEP] 88.0 [SEP] 831166046955 [SEP] 潮宏基三丽鸥星座黄金手链足金手绳硬金大耳狗酷洛米生日礼物X6 [SEP] 2980.0 to 3280.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"892457462390\", \"882594138826\", \"921396100572\", \"786236652350\", \"641771347832\", \"851829436427\", \"917652083240\", \"889386302538\", \"940814737516\", \"837680802602\", \"884803664845\", \"878467051994\", \"853849034132\", \"738911594057\", \"728225523284\", \"921218252884\", \"748889188861\", \"680636956579\", \"902411684034\", \"831166046955\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "next >",
+          "892457462390",
+          "882594138826",
+          "921396100572",
+          "786236652350",
+          "641771347832",
+          "851829436427",
+          "917652083240",
+          "889386302538",
+          "940814737516",
+          "837680802602",
+          "884803664845",
+          "878467051994",
+          "853849034132",
+          "738911594057",
+          "728225523284",
+          "921218252884",
+          "748889188861",
+          "680636956579",
+          "902411684034",
+          "831166046955"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "results",
+        "current_item_asin": null,
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {},
+        "option_insertion_order": [],
+        "group_revisit_counts": {},
+        "unselected_groups": [],
+        "single_valid_groups": {},
+        "initial_price_range": null,
+        "displayed_price": null,
+        "price_driver_group": null,
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": "演绎之星系列 洛丽塔 70元",
+        "no_progress_search_streak": 1,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "8f30e51936c66273d162f0024f8ec8c8dc310af0572da8889a5e90bc6c1d238c",
+      "latency_s": 0.0202
+    },
+    {
+      "turn_1based": 2,
+      "actor": "student",
+      "policy_observation_raw": "Instruction: [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 892457462390 [SEP] 现货第五人格cos服小孩子桃乐丝演绎之星裙装lolita二次元裙套装 [SEP] 74.0 [SEP] 882594138826 [SEP] [49包邮]乱象random 果与诗占星诗透明人间光年之外荆棘洛丽塔Mia [SEP] 5.0 to 99.0 [SEP] 921396100572 [SEP] 企鹅现代经典文学系列 Penguin Modern Classics PMC 英文原版 黑塞 加缪 诺贝尔文学奖 米歇尔福柯性史系列 小王子【中商原版】 [SEP] 21.0 to 477.0 [SEP] 786236652350 [SEP] 儿童高跟皮鞋女学生演出蝴蝶结洛丽塔公主鞋新款中大童表演女童鞋 [SEP] 220.0 [SEP] 641771347832 [SEP] 崩三镜面快充2W毫安无线充电宝可定制周边图片数显20000移动电源 [SEP] 166.0 [SEP] 851829436427 [SEP] 企鹅布纹经典系列 单本可选 Penguin Clothbound Classics 英文原版 经典文学名著狄更斯简奥斯汀小王子傲慢与偏见布面 中商原版 [SEP] 75.0 to 3769.0 [SEP] 917652083240 [SEP] 竹编手绘簸箕画装饰挂饰复古怀旧美丽乡村振兴园农村墙壁挂农挂画 [SEP] 20.0 to 3192.0 [SEP] 889386302538 [SEP] 云之羽 朱雀古筝  精品系列 专业考级演奏实木音乐院校 [SEP] 18680.0 [SEP] 940814737516 [SEP] 【焱皇补件】SNNA焱皇补件 苍炎之魂 炎皇补件 皇者系列配件 补件 [SEP] 5.0 to 20.0 [SEP] 837680802602 [SEP] ETUDE伊蒂之屋/爱丽小屋JellyPang系列水光镜面水润啫喱唇彩唇釉 [SEP] 49.0 [SEP] 884803664845 [SEP] 【 组合】潮宏基三丽鸥酷洛米s925银手链黄金吊坠手链串珠礼物 [SEP] 2480.0 to 2680.0 [SEP] 878467051994 [SEP] 25年货 进口百合种球-LA系列四季种植不易消苞耐热耐寒多年生易养 [SEP] 5.0 to 12.0 [SEP] 853849034132 [SEP] 法式小香风床边地毯轻奢高级感地毯卧室女孩2025新款客厅加厚地垫 [SEP] 96.0 to 720.0 [SEP] 738911594057 [SEP] T V W X Y Z 无花果扦插枝条 嫁接枝条 BNR 渴望 258 96米 雨红 [SEP] 2.0 to 88.0 [SEP] 728225523284 [SEP] 护指绷带护甲学生写字防磨手防茧高颜值缠手指绷带手指关节保护套 [SEP] 31.0 to 81.0 [SEP] 921218252884 [SEP] 仓鼠专用小衣服新品20厘米衣服洛丽塔女仆装可爱清新公主裙子 [SEP] 12.0 to 27.0 [SEP] 748889188861 [SEP] 潮宏基 三丽鸥酷洛米黄金珍珠手链足金桃花硬金库洛米生日生日X [SEP] 3380.0 to 3580.0 [SEP] 680636956579 [SEP] 女童鞋儿童小皮鞋2024春秋新款女孩洛丽塔洋气公主鞋韩版软底单鞋 [SEP] 196.0 to 205.0 [SEP] 902411684034 [SEP] 中大童公主鞋小学生粗跟白色可爱甜美洛丽塔高跟鞋蝴蝶结女童凉鞋 [SEP] 88.0 [SEP] 831166046955 [SEP] 潮宏基三丽鸥星座黄金手链足金手绳硬金大耳狗酷洛米生日礼物X6 [SEP] 2980.0 to 3280.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"892457462390\", \"882594138826\", \"921396100572\", \"786236652350\", \"641771347832\", \"851829436427\", \"917652083240\", \"889386302538\", \"940814737516\", \"837680802602\", \"884803664845\", \"878467051994\", \"853849034132\", \"738911594057\", \"728225523284\", \"921218252884\", \"748889188861\", \"680636956579\", \"902411684034\", \"831166046955\"]",
+      "policy_observation_sent": "Instruction: [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 892457462390 [SEP] 现货第五人格cos服小孩子桃乐丝演绎之星裙装lolita二次元裙套装 [SEP] 74.0 [SEP] 882594138826 [SEP] [49包邮]乱象random 果与诗占星诗透明人间光年之外荆棘洛丽塔Mia [SEP] 5.0 to 99.0 [SEP] 921396100572 [SEP] 企鹅现代经典文学系列 Penguin Modern Classics PMC 英文原版 黑塞 加缪 诺贝尔文学奖 米歇尔福柯性史系列 小王子【中商原版】 [SEP] 21.0 to 477.0 [SEP] 786236652350 [SEP] 儿童高跟皮鞋女学生演出蝴蝶结洛丽塔公主鞋新款中大童表演女童鞋 [SEP] 220.0 [SEP] 641771347832 [SEP] 崩三镜面快充2W毫安无线充电宝可定制周边图片数显20000移动电源 [SEP] 166.0 [SEP] 851829436427 [SEP] 企鹅布纹经典系列 单本可选 Penguin Clothbound Classics 英文原版 经典文学名著狄更斯简奥斯汀小王子傲慢与偏见布面 中商原版 [SEP] 75.0 to 3769.0 [SEP] 917652083240 [SEP] 竹编手绘簸箕画装饰挂饰复古怀旧美丽乡村振兴园农村墙壁挂农挂画 [SEP] 20.0 to 3192.0 [SEP] 889386302538 [SEP] 云之羽 朱雀古筝  精品系列 专业考级演奏实木音乐院校 [SEP] 18680.0 [SEP] 940814737516 [SEP] 【焱皇补件】SNNA焱皇补件 苍炎之魂 炎皇补件 皇者系列配件 补件 [SEP] 5.0 to 20.0 [SEP] 837680802602 [SEP] ETUDE伊蒂之屋/爱丽小屋JellyPang系列水光镜面水润啫喱唇彩唇釉 [SEP] 49.0 [SEP] 884803664845 [SEP] 【 组合】潮宏基三丽鸥酷洛米s925银手链黄金吊坠手链串珠礼物 [SEP] 2480.0 to 2680.0 [SEP] 878467051994 [SEP] 25年货 进口百合种球-LA系列四季种植不易消苞耐热耐寒多年生易养 [SEP] 5.0 to 12.0 [SEP] 853849034132 [SEP] 法式小香风床边地毯轻奢高级感地毯卧室女孩2025新款客厅加厚地垫 [SEP] 96.0 to 720.0 [SEP] 738911594057 [SEP] T V W X Y Z 无花果扦插枝条 嫁接枝条 BNR 渴望 258 96米 雨红 [SEP] 2.0 to 88.0 [SEP] 728225523284 [SEP] 护指绷带护甲学生写字防磨手防茧高颜值缠手指绷带手指关节保护套 [SEP] 31.0 to 81.0 [SEP] 921218252884 [SEP] 仓鼠专用小衣服新品20厘米衣服洛丽塔女仆装可爱清新公主裙子 [SEP] 12.0 to 27.0 [SEP] 748889188861 [SEP] 潮宏基 三丽鸥酷洛米黄金珍珠手链足金桃花硬金库洛米生日生日X [SEP] 3380.0 to 3580.0 [SEP] 680636956579 [SEP] 女童鞋儿童小皮鞋2024春秋新款女孩洛丽塔洋气公主鞋韩版软底单鞋 [SEP] 196.0 to 205.0 [SEP] 902411684034 [SEP] 中大童公主鞋小学生粗跟白色可爱甜美洛丽塔高跟鞋蝴蝶结女童凉鞋 [SEP] 88.0 [SEP] 831166046955 [SEP] 潮宏基三丽鸥星座黄金手链足金手绳硬金大耳狗酷洛米生日礼物X6 [SEP] 2980.0 to 3280.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"892457462390\", \"882594138826\", \"921396100572\", \"786236652350\", \"641771347832\", \"851829436427\", \"917652083240\", \"889386302538\", \"940814737516\", \"837680802602\", \"884803664845\", \"878467051994\", \"853849034132\", \"738911594057\", \"728225523284\", \"921218252884\", \"748889188861\", \"680636956579\", \"902411684034\", \"831166046955\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "next >",
+          "892457462390",
+          "882594138826",
+          "921396100572",
+          "786236652350",
+          "641771347832",
+          "851829436427",
+          "917652083240",
+          "889386302538",
+          "940814737516",
+          "837680802602",
+          "884803664845",
+          "878467051994",
+          "853849034132",
+          "738911594057",
+          "728225523284",
+          "921218252884",
+          "748889188861",
+          "680636956579",
+          "902411684034",
+          "831166046955"
+        ]
+      },
+      "raw_model_response": "Thought: 用户的目标是购买一套“演绎之星系列”的洛丽塔服装，且预算为70元左右。目前搜索结果中，商品编号为“892457462390”的“现货第五人格cos服小孩子桃乐丝演绎之星裙装lolita二次元裙套装”最符合要求，价格为74元，接近预算，且明确提及“演绎之星”和“洛丽塔”。因此，我将点击该商品进行进一步查看和选择。\nAction: click[892457462390]",
+      "raw_extracted_action": "click[892457462390]",
+      "normalized_action": "click[892457462390]",
+      "executed_action": "click[892457462390]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 大小 [SEP] l [SEP] xxl [SEP] m [SEP] s [SEP] xs [SEP] xl [SEP] 颜色分类 [SEP] 小女孩桃乐丝 [SEP] 现货第五人格cos服小孩子桃乐丝演绎之星裙装lolita二次元裙套装 [SEP] 价格: 74.0 [SEP] 店铺: 光辉精选店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"l\", \"xxl\", \"m\", \"s\", \"xs\", \"xl\", \"小女孩桃乐丝\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 大小 [SEP] l [SEP] xxl [SEP] m [SEP] s [SEP] xs [SEP] xl [SEP] 颜色分类 [SEP] 小女孩桃乐丝 [SEP] 现货第五人格cos服小孩子桃乐丝演绎之星裙装lolita二次元裙套装 [SEP] 价格: 74.0 [SEP] 店铺: 光辉精选店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"大小(未选中)\", \"颜色分类(未选中；仅1个可选项 '小女孩桃乐丝'，不会自动选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"l\", \"xxl\", \"m\", \"s\", \"xs\", \"xl\", \"小女孩桃乐丝\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "l",
+          "xxl",
+          "m",
+          "s",
+          "xs",
+          "xl",
+          "小女孩桃乐丝"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item",
+        "current_item_asin": "892457462390",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {},
+        "option_insertion_order": [],
+        "group_revisit_counts": {},
+        "unselected_groups": [
+          "大小",
+          "颜色分类"
+        ],
+        "single_valid_groups": {
+          "颜色分类": "小女孩桃乐丝"
+        },
+        "initial_price_range": {
+          "low": 74.0,
+          "high": 74.0,
+          "is_range": false,
+          "raw_text": "74.0"
+        },
+        "displayed_price": {
+          "low": 74.0,
+          "high": 74.0,
+          "is_range": false,
+          "raw_text": "74.0"
+        },
+        "price_driver_group": null,
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "235175e199b891664d9d34a5361cd732a528a390498f0a34f2925f70b3c8569e",
+      "latency_s": 0.0161
+    },
+    {
+      "turn_1based": 3,
+      "actor": "student",
+      "policy_observation_raw": "Instruction: [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 大小 [SEP] l [SEP] xxl [SEP] m [SEP] s [SEP] xs [SEP] xl [SEP] 颜色分类 [SEP] 小女孩桃乐丝 [SEP] 现货第五人格cos服小孩子桃乐丝演绎之星裙装lolita二次元裙套装 [SEP] 价格: 74.0 [SEP] 店铺: 光辉精选店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"l\", \"xxl\", \"m\", \"s\", \"xs\", \"xl\", \"小女孩桃乐丝\"]",
+      "policy_observation_sent": "Instruction: [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 大小 [SEP] l [SEP] xxl [SEP] m [SEP] s [SEP] xs [SEP] xl [SEP] 颜色分类 [SEP] 小女孩桃乐丝 [SEP] 现货第五人格cos服小孩子桃乐丝演绎之星裙装lolita二次元裙套装 [SEP] 价格: 74.0 [SEP] 店铺: 光辉精选店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"大小(未选中)\", \"颜色分类(未选中；仅1个可选项 '小女孩桃乐丝'，不会自动选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"l\", \"xxl\", \"m\", \"s\", \"xs\", \"xl\", \"小女孩桃乐丝\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "l",
+          "xxl",
+          "m",
+          "s",
+          "xs",
+          "xl",
+          "小女孩桃乐丝"
+        ]
+      },
+      "raw_model_response": "Thought: 用户明确需要“演绎之星系列”的洛丽塔服装，而当前商品“现货第五人格cos服小孩子桃乐丝演绎之星裙装lolita二次元裙套装”已匹配“演绎之星”和“洛丽塔”关键词，且价格为74元，接近预算。由于该商品的“颜色分类”仅有一个可选项“小女孩桃乐丝”，因此我将选择该颜色，以完成规格选择并准备购买。\nAction: click[小女孩桃乐丝]",
+      "raw_extracted_action": "click[小女孩桃乐丝]",
+      "normalized_action": "click[小女孩桃乐丝]",
+      "executed_action": "click[小女孩桃乐丝]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 大小 [SEP] l [SEP] xxl [SEP] m [SEP] s [SEP] xs [SEP] xl [SEP] 颜色分类 [SEP] 小女孩桃乐丝 [SEP] 现货第五人格cos服小孩子桃乐丝演绎之星裙装lolita二次元裙套装 [SEP] 价格: 74 [SEP] 店铺: 光辉精选店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"l\", \"xxl\", \"m\", \"s\", \"xs\", \"xl\", \"小女孩桃乐丝\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 大小 [SEP] l [SEP] xxl [SEP] m [SEP] s [SEP] xs [SEP] xl [SEP] 颜色分类 [SEP] 小女孩桃乐丝 [SEP] 现货第五人格cos服小孩子桃乐丝演绎之星裙装lolita二次元裙套装 [SEP] 价格: 74 [SEP] 店铺: 光辉精选店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"颜色分类\": \"小女孩桃乐丝\"} | 未选规格组: [\"大小(未选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"l\", \"xxl\", \"m\", \"s\", \"xs\", \"xl\", \"小女孩桃乐丝\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "l",
+          "xxl",
+          "m",
+          "s",
+          "xs",
+          "xl",
+          "小女孩桃乐丝"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item",
+        "current_item_asin": "892457462390",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {
+          "颜色分类": "小女孩桃乐丝"
+        },
+        "option_insertion_order": [
+          "颜色分类"
+        ],
+        "group_revisit_counts": {},
+        "unselected_groups": [
+          "大小"
+        ],
+        "single_valid_groups": {
+          "颜色分类": "小女孩桃乐丝"
+        },
+        "initial_price_range": {
+          "low": 74.0,
+          "high": 74.0,
+          "is_range": false,
+          "raw_text": "74.0"
+        },
+        "displayed_price": {
+          "low": 74.0,
+          "high": 74.0,
+          "is_range": false,
+          "raw_text": "74"
+        },
+        "price_driver_group": "颜色分类",
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "cf72f07f8f1a52c3494e625c5053440da6ae799c7c2e1aff6a8094302ec5a793",
+      "latency_s": 0.0087
+    },
+    {
+      "turn_1based": 4,
+      "actor": "student",
+      "policy_observation_raw": "Instruction: [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 大小 [SEP] l [SEP] xxl [SEP] m [SEP] s [SEP] xs [SEP] xl [SEP] 颜色分类 [SEP] 小女孩桃乐丝 [SEP] 现货第五人格cos服小孩子桃乐丝演绎之星裙装lolita二次元裙套装 [SEP] 价格: 74 [SEP] 店铺: 光辉精选店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"l\", \"xxl\", \"m\", \"s\", \"xs\", \"xl\", \"小女孩桃乐丝\"]",
+      "policy_observation_sent": "Instruction: [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 大小 [SEP] l [SEP] xxl [SEP] m [SEP] s [SEP] xs [SEP] xl [SEP] 颜色分类 [SEP] 小女孩桃乐丝 [SEP] 现货第五人格cos服小孩子桃乐丝演绎之星裙装lolita二次元裙套装 [SEP] 价格: 74 [SEP] 店铺: 光辉精选店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"颜色分类\": \"小女孩桃乐丝\"} | 未选规格组: [\"大小(未选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"l\", \"xxl\", \"m\", \"s\", \"xs\", \"xl\", \"小女孩桃乐丝\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "l",
+          "xxl",
+          "m",
+          "s",
+          "xs",
+          "xl",
+          "小女孩桃乐丝"
+        ]
+      },
+      "raw_model_response": "Thought: 用户的目标是购买一套“演绎之星系列”的洛丽塔服装，且预算为70元左右。当前商品“现货第五人格cos服小孩子桃乐丝演绎之星裙装lolita二次元裙套装”已经匹配了“演绎之星”和“洛丽塔”关键词，价格为74元，接近预算，且“颜色分类”已选择“小女孩桃乐丝”。由于用户未明确指定尺码，但商品提供了多个尺码选项，为了确保商品的合身性，我将选择一个常见的尺码，例如“s”，以完成规格选择并准备购买。\nAction: click[s]",
+      "raw_extracted_action": "click[s]",
+      "normalized_action": "click[s]",
+      "executed_action": "click[s]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 大小 [SEP] l [SEP] xxl [SEP] m [SEP] s [SEP] xs [SEP] xl [SEP] 颜色分类 [SEP] 小女孩桃乐丝 [SEP] 现货第五人格cos服小孩子桃乐丝演绎之星裙装lolita二次元裙套装 [SEP] 价格: 74 [SEP] 店铺: 光辉精选店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"l\", \"xxl\", \"m\", \"s\", \"xs\", \"xl\", \"小女孩桃乐丝\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 大小 [SEP] l [SEP] xxl [SEP] m [SEP] s [SEP] xs [SEP] xl [SEP] 颜色分类 [SEP] 小女孩桃乐丝 [SEP] 现货第五人格cos服小孩子桃乐丝演绎之星裙装lolita二次元裙套装 [SEP] 价格: 74 [SEP] 店铺: 光辉精选店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"颜色分类\": \"小女孩桃乐丝\", \"大小\": \"s\"} | 未选规格组: []\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"l\", \"xxl\", \"m\", \"s\", \"xs\", \"xl\", \"小女孩桃乐丝\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "l",
+          "xxl",
+          "m",
+          "s",
+          "xs",
+          "xl",
+          "小女孩桃乐丝"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item",
+        "current_item_asin": "892457462390",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {
+          "颜色分类": "小女孩桃乐丝",
+          "大小": "s"
+        },
+        "option_insertion_order": [
+          "颜色分类",
+          "大小"
+        ],
+        "group_revisit_counts": {},
+        "unselected_groups": [],
+        "single_valid_groups": {
+          "颜色分类": "小女孩桃乐丝"
+        },
+        "initial_price_range": {
+          "low": 74.0,
+          "high": 74.0,
+          "is_range": false,
+          "raw_text": "74.0"
+        },
+        "displayed_price": {
+          "low": 74.0,
+          "high": 74.0,
+          "is_range": false,
+          "raw_text": "74"
+        },
+        "price_driver_group": "大小",
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "e0a6f02e51dd9a3a11f72dd85fb72b566a2659f8e50b082dbc020a3e6993a9f7",
+      "latency_s": 0.0086
+    }
+  ],
+  "current_observation_sent": "[会话已结束：动作已触发环境终局]",
+  "current_observation_sha256": "896d4d3623dedd2601b5ea08fe3df1d1513a96dfc61d97bb279d6412dc337b3c",
+  "current_observation_char_len": 17,
+  "current_observation_utf8_bytes": 47,
+  "current_observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_036_698d17bd/turn_009_step.json",
+  "current_observation_file_sha256": "c446409bbbd8dd6fac3ee0dd43e9792a6222a78e42e7d3d824745adb10303f86",
+  "current_observation_file_utf8_bytes": 935,
+  "current_available_actions_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "current_messages_sha256": null,
+  "current_delivery_kind": "step",
+  "current_delivery_step": 10,
+  "start_observation_delivery": {
+    "session_id": "delta_case_a31_036_698d17bd",
+    "teacher_step_before": 1,
+    "delivery_kind": "start",
+    "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_036_698d17bd/turn_000_start.json",
+    "observation_char_len": 498,
+    "observation_utf8_bytes": 726,
+    "observation_sha256": "b7c6fb11170ac673e8389c5306b97532b1c954cb63a44888f915bf7011b8912b",
+    "available_actions_sha256": "cdd9de39dacbfb5f847a7d92d8cde624f108571899b9186aaea77e04374f1a4e",
+    "messages_sha256": "6b8095945cfa0c212b7d6ed29f6bd3326f9f04dbdb3f54798d8d4ecb8f65e4d4",
+    "file_utf8_bytes": 14434,
+    "file_sha256": "f5f6a2ec14420bf834412e21a9a8468c6cdcb19c26f9190adf1c62a7b00619a8"
+  },
+  "current_available_actions": null,
+  "current_tracker_snapshot": {
+    "page_type": "done",
+    "current_item_asin": "892457462390",
+    "tracking_degraded": false,
+    "degraded_reason": null,
+    "selected_by_group": {
+      "颜色分类": "小女孩桃乐丝",
+      "大小": "xs"
+    },
+    "option_insertion_order": [
+      "颜色分类",
+      "大小"
+    ],
+    "group_revisit_counts": {},
+    "unselected_groups": [],
+    "single_valid_groups": {
+      "颜色分类": "小女孩桃乐丝"
+    },
+    "initial_price_range": {
+      "low": 74.0,
+      "high": 74.0,
+      "is_range": false,
+      "raw_text": "74.0"
+    },
+    "displayed_price": {
+      "low": 74.0,
+      "high": 74.0,
+      "is_range": false,
+      "raw_text": "74"
+    },
+    "price_driver_group": "大小",
+    "price_jump_detected": false,
+    "buy_warned_for_current_item": false,
+    "subpage_return_count": 1,
+    "no_progress_search_query": null,
+    "no_progress_search_streak": 0,
+    "search_bounced_via_back_to_search": false,
+    "budget": {
+      "consecutive_blocking_interventions": 0,
+      "total_blocking_interventions": 0,
+      "total_normalizations": 0,
+      "total_buy_reminds": 0
+    }
+  },
+  "observation_deliveries": [
+    {
+      "session_id": "delta_case_a31_036_698d17bd",
+      "teacher_step_before": 1,
+      "delivery_kind": "start",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_036_698d17bd/turn_000_start.json",
+      "observation_char_len": 498,
+      "observation_utf8_bytes": 726,
+      "observation_sha256": "b7c6fb11170ac673e8389c5306b97532b1c954cb63a44888f915bf7011b8912b",
+      "available_actions_sha256": "cdd9de39dacbfb5f847a7d92d8cde624f108571899b9186aaea77e04374f1a4e",
+      "messages_sha256": "6b8095945cfa0c212b7d6ed29f6bd3326f9f04dbdb3f54798d8d4ecb8f65e4d4",
+      "file_utf8_bytes": 14434,
+      "file_sha256": "f5f6a2ec14420bf834412e21a9a8468c6cdcb19c26f9190adf1c62a7b00619a8"
+    },
+    {
+      "session_id": "delta_case_a31_036_698d17bd",
+      "after_teacher_step": 1,
+      "teacher_step_before": 2,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_036_698d17bd/turn_001_step.json",
+      "observation_char_len": 140,
+      "observation_utf8_bytes": 214,
+      "observation_sha256": "fafb53cad54979e44929cdd1a94224d3027a661b101fd0c7167a41949836eae4",
+      "available_actions_sha256": "7da70331bee5d88a1537268984b6dea96493e74120a305a4c569dc26d592bd06",
+      "messages_sha256": null,
+      "file_utf8_bytes": 1201,
+      "file_sha256": "d5903020be79ba1b1a6996fee9ad8c76727403d43c4a1c3ab543a47901c41f3e"
+    },
+    {
+      "session_id": "delta_case_a31_036_698d17bd",
+      "after_teacher_step": 2,
+      "teacher_step_before": 3,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_036_698d17bd/turn_002_step.json",
+      "observation_char_len": 498,
+      "observation_utf8_bytes": 726,
+      "observation_sha256": "b7c6fb11170ac673e8389c5306b97532b1c954cb63a44888f915bf7011b8912b",
+      "available_actions_sha256": "cdd9de39dacbfb5f847a7d92d8cde624f108571899b9186aaea77e04374f1a4e",
+      "messages_sha256": null,
+      "file_utf8_bytes": 1914,
+      "file_sha256": "7354eb514ba89d415e2e857086da5be30e3491850a069b7244809b264ab3dd9f"
+    },
+    {
+      "session_id": "delta_case_a31_036_698d17bd",
+      "after_teacher_step": 3,
+      "teacher_step_before": 4,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_036_698d17bd/turn_003_step.json",
+      "observation_char_len": 174,
+      "observation_utf8_bytes": 298,
+      "observation_sha256": "2f1506bdcafabd2f7f1b6b2ba5e872a1a894f309b8947b001f6185cbc1159240",
+      "available_actions_sha256": "7da70331bee5d88a1537268984b6dea96493e74120a305a4c569dc26d592bd06",
+      "messages_sha256": null,
+      "file_utf8_bytes": 1288,
+      "file_sha256": "0b52a0ba820282bf09dfd425a9f99dd80cd3d97a30b101c05c1c7d77d0747fad"
+    },
+    {
+      "session_id": "delta_case_a31_036_698d17bd",
+      "after_teacher_step": 4,
+      "teacher_step_before": 5,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_036_698d17bd/turn_004_step.json",
+      "observation_char_len": 112,
+      "observation_utf8_bytes": 232,
+      "observation_sha256": "f392ad337d334913fad423c56a92da8d9b7e72d4b75d00024406e9fb66b21051",
+      "available_actions_sha256": "e6398a35d6641cb51fe81c4c8b3590ddc75704235854a3894b95eee3ef5abc77",
+      "messages_sha256": null,
+      "file_utf8_bytes": 1196,
+      "file_sha256": "6335a1227ce3a6daddf4d6a2841c1c943ee71e9d4c44601a0fa36873e6dc9b08"
+    },
+    {
+      "session_id": "delta_case_a31_036_698d17bd",
+      "after_teacher_step": 5,
+      "teacher_step_before": 6,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_036_698d17bd/turn_005_step.json",
+      "observation_char_len": 2046,
+      "observation_utf8_bytes": 3252,
+      "observation_sha256": "a7ea44a27b6b240a5bd67014de8ae01995078e87095092bcf939188c5fb32437",
+      "available_actions_sha256": "f008e815151f750ba1a0bc493a98454b2c238261424ddeed0c910a8654923d02",
+      "messages_sha256": null,
+      "file_utf8_bytes": 4754,
+      "file_sha256": "5370093e92160f4619beb3237a29acccd13e1172f8066b584fa9b9f37f1e523c"
+    },
+    {
+      "session_id": "delta_case_a31_036_698d17bd",
+      "after_teacher_step": 6,
+      "teacher_step_before": 7,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_036_698d17bd/turn_006_step.json",
+      "observation_char_len": 589,
+      "observation_utf8_bytes": 987,
+      "observation_sha256": "cf72f07f8f1a52c3494e625c5053440da6ae799c7c2e1aff6a8094302ec5a793",
+      "available_actions_sha256": "cdd9de39dacbfb5f847a7d92d8cde624f108571899b9186aaea77e04374f1a4e",
+      "messages_sha256": null,
+      "file_utf8_bytes": 2179,
+      "file_sha256": "574e1581fa07adf38e28db0ca5c4e678ae23d209b5f137fb3b8551ec10b0ff35"
+    },
+    {
+      "session_id": "delta_case_a31_036_698d17bd",
+      "after_teacher_step": 7,
+      "teacher_step_before": 8,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_036_698d17bd/turn_007_step.json",
+      "observation_char_len": 567,
+      "observation_utf8_bytes": 933,
+      "observation_sha256": "e0a6f02e51dd9a3a11f72dd85fb72b566a2659f8e50b082dbc020a3e6993a9f7",
+      "available_actions_sha256": "cdd9de39dacbfb5f847a7d92d8cde624f108571899b9186aaea77e04374f1a4e",
+      "messages_sha256": null,
+      "file_utf8_bytes": 2133,
+      "file_sha256": "cf27e3bc7711e451f3f7a24932eef18c3d91dbce5bb5396b1e46b752cb620be7"
+    },
+    {
+      "session_id": "delta_case_a31_036_698d17bd",
+      "after_teacher_step": 8,
+      "teacher_step_before": 9,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_036_698d17bd/turn_008_step.json",
+      "observation_char_len": 499,
+      "observation_utf8_bytes": 727,
+      "observation_sha256": "f2a40dfcf08f8a39ae53bf80837f73baaa68378cb635e490599629030f0da9c5",
+      "available_actions_sha256": "cdd9de39dacbfb5f847a7d92d8cde624f108571899b9186aaea77e04374f1a4e",
+      "messages_sha256": null,
+      "file_utf8_bytes": 1912,
+      "file_sha256": "fad2602e3f2e8b27147e00450886545b72940bc36fb93816e0331230f383c09b"
+    },
+    {
+      "session_id": "delta_case_a31_036_698d17bd",
+      "after_teacher_step": 9,
+      "teacher_step_before": 10,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_036_698d17bd/turn_009_step.json",
+      "observation_char_len": 17,
+      "observation_utf8_bytes": 47,
+      "observation_sha256": "896d4d3623dedd2601b5ea08fe3df1d1513a96dfc61d97bb279d6412dc337b3c",
+      "available_actions_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "messages_sha256": null,
+      "file_utf8_bytes": 935,
+      "file_sha256": "c446409bbbd8dd6fac3ee0dd43e9792a6222a78e42e7d3d824745adb10303f86"
+    }
+  ],
+  "teacher_turns": [
+    {
+      "turn_1based": 5,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 大小 [SEP] l [SEP] xxl [SEP] m [SEP] s [SEP] xs [SEP] xl [SEP] 颜色分类 [SEP] 小女孩桃乐丝 [SEP] 现货第五人格cos服小孩子桃乐丝演绎之星裙装lolita二次元裙套装 [SEP] 价格: 74 [SEP] 店铺: 光辉精选店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"l\", \"xxl\", \"m\", \"s\", \"xs\", \"xl\", \"小女孩桃乐丝\"]",
+      "policy_observation_sent": "Instruction: [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 大小 [SEP] l [SEP] xxl [SEP] m [SEP] s [SEP] xs [SEP] xl [SEP] 颜色分类 [SEP] 小女孩桃乐丝 [SEP] 现货第五人格cos服小孩子桃乐丝演绎之星裙装lolita二次元裙套装 [SEP] 价格: 74 [SEP] 店铺: 光辉精选店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"颜色分类\": \"小女孩桃乐丝\", \"大小\": \"s\"} | 未选规格组: []\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"l\", \"xxl\", \"m\", \"s\", \"xs\", \"xl\", \"小女孩桃乐丝\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "l",
+          "xxl",
+          "m",
+          "s",
+          "xs",
+          "xl",
+          "小女孩桃乐丝"
+        ]
+      },
+      "raw_model_response": "Thought: 当前商品892457462390为“现货第五人格cos服小孩子桃乐丝演绎之星裙装lolita二次元裙套装”，标价74元，符合演绎之星系列、洛丽塔套装与70元左右预算，也契合用户近期搜索“桃乐丝同款洛丽塔服装”及第五人格玩家偏好。不过先前选中了尺码s，而用户个人文档显示裙装尺码偏好为XS；同时目前尚未查看商品属性详情（如品牌、材质等），先点击features核验商品详细信息。\nAction: click[features]",
+      "raw_extracted_action": "click[features]",
+      "normalized_action": "click[features]",
+      "executed_action": "click[features]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] Back to Search [SEP] < Prev [SEP] \n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] Back to Search [SEP] < Prev [SEP] \n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item_sub",
+        "current_item_asin": "892457462390",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {
+          "颜色分类": "小女孩桃乐丝",
+          "大小": "s"
+        },
+        "option_insertion_order": [
+          "颜色分类",
+          "大小"
+        ],
+        "group_revisit_counts": {},
+        "unselected_groups": [],
+        "single_valid_groups": {
+          "颜色分类": "小女孩桃乐丝"
+        },
+        "initial_price_range": {
+          "low": 74.0,
+          "high": 74.0,
+          "is_range": false,
+          "raw_text": "74.0"
+        },
+        "displayed_price": {
+          "low": 74.0,
+          "high": 74.0,
+          "is_range": false,
+          "raw_text": "74"
+        },
+        "price_driver_group": "大小",
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "b7c6fb11170ac673e8389c5306b97532b1c954cb63a44888f915bf7011b8912b",
+      "latency_s": 0.005,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_036_698d17bd/turn_000_start.json",
+      "obs_file_sha256": "f5f6a2ec14420bf834412e21a9a8468c6cdcb19c26f9190adf1c62a7b00619a8",
+      "obs_file_utf8_bytes": 14434,
+      "obs_char_len": 498,
+      "obs_utf8_bytes": 726,
+      "obs_sha256": "b7c6fb11170ac673e8389c5306b97532b1c954cb63a44888f915bf7011b8912b",
+      "obs_available_actions_sha256": "cdd9de39dacbfb5f847a7d92d8cde624f108571899b9186aaea77e04374f1a4e",
+      "obs_messages_sha256": "6b8095945cfa0c212b7d6ed29f6bd3326f9f04dbdb3f54798d8d4ecb8f65e4d4",
+      "teacher_ack_obs_file_sha256": "f5f6a2ec14420bf8",
+      "teacher_ack_obs_sha256": "f5f6a2ec14420bf8",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 4
+    },
+    {
+      "turn_1based": 6,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] Back to Search [SEP] < Prev [SEP] \n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+      "policy_observation_sent": "Instruction: [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] Back to Search [SEP] < Prev [SEP] \n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev"
+        ]
+      },
+      "raw_model_response": "Thought: 该商品的features页面为空，先返回商品详情页查看description信息，确认材质、品牌及款式细节。\nAction: click[< prev]",
+      "raw_extracted_action": "click[< prev]",
+      "normalized_action": "click[< prev]",
+      "executed_action": "click[< prev]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 大小 [SEP] l [SEP] xxl [SEP] m [SEP] s [SEP] xs [SEP] xl [SEP] 颜色分类 [SEP] 小女孩桃乐丝 [SEP] 现货第五人格cos服小孩子桃乐丝演绎之星裙装lolita二次元裙套装 [SEP] 价格: 74 [SEP] 店铺: 光辉精选店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"l\", \"xxl\", \"m\", \"s\", \"xs\", \"xl\", \"小女孩桃乐丝\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 大小 [SEP] l [SEP] xxl [SEP] m [SEP] s [SEP] xs [SEP] xl [SEP] 颜色分类 [SEP] 小女孩桃乐丝 [SEP] 现货第五人格cos服小孩子桃乐丝演绎之星裙装lolita二次元裙套装 [SEP] 价格: 74 [SEP] 店铺: 光辉精选店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"颜色分类\": \"小女孩桃乐丝\", \"大小\": \"s\"} | 未选规格组: []\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"l\", \"xxl\", \"m\", \"s\", \"xs\", \"xl\", \"小女孩桃乐丝\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "l",
+          "xxl",
+          "m",
+          "s",
+          "xs",
+          "xl",
+          "小女孩桃乐丝"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item",
+        "current_item_asin": "892457462390",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {
+          "颜色分类": "小女孩桃乐丝",
+          "大小": "s"
+        },
+        "option_insertion_order": [
+          "颜色分类",
+          "大小"
+        ],
+        "group_revisit_counts": {},
+        "unselected_groups": [],
+        "single_valid_groups": {
+          "颜色分类": "小女孩桃乐丝"
+        },
+        "initial_price_range": {
+          "low": 74.0,
+          "high": 74.0,
+          "is_range": false,
+          "raw_text": "74.0"
+        },
+        "displayed_price": {
+          "low": 74.0,
+          "high": 74.0,
+          "is_range": false,
+          "raw_text": "74"
+        },
+        "price_driver_group": "大小",
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 1,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "fafb53cad54979e44929cdd1a94224d3027a661b101fd0c7167a41949836eae4",
+      "latency_s": 0.0197,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_036_698d17bd/turn_001_step.json",
+      "obs_file_sha256": "d5903020be79ba1b1a6996fee9ad8c76727403d43c4a1c3ab543a47901c41f3e",
+      "obs_file_utf8_bytes": 1201,
+      "obs_char_len": 140,
+      "obs_utf8_bytes": 214,
+      "obs_sha256": "fafb53cad54979e44929cdd1a94224d3027a661b101fd0c7167a41949836eae4",
+      "obs_available_actions_sha256": "7da70331bee5d88a1537268984b6dea96493e74120a305a4c569dc26d592bd06",
+      "obs_messages_sha256": null,
+      "teacher_ack_obs_file_sha256": "d5903020be79ba1b",
+      "teacher_ack_obs_sha256": "d5903020be79ba1b",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 5
+    },
+    {
+      "turn_1based": 7,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 大小 [SEP] l [SEP] xxl [SEP] m [SEP] s [SEP] xs [SEP] xl [SEP] 颜色分类 [SEP] 小女孩桃乐丝 [SEP] 现货第五人格cos服小孩子桃乐丝演绎之星裙装lolita二次元裙套装 [SEP] 价格: 74 [SEP] 店铺: 光辉精选店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"l\", \"xxl\", \"m\", \"s\", \"xs\", \"xl\", \"小女孩桃乐丝\"]",
+      "policy_observation_sent": "Instruction: [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 大小 [SEP] l [SEP] xxl [SEP] m [SEP] s [SEP] xs [SEP] xl [SEP] 颜色分类 [SEP] 小女孩桃乐丝 [SEP] 现货第五人格cos服小孩子桃乐丝演绎之星裙装lolita二次元裙套装 [SEP] 价格: 74 [SEP] 店铺: 光辉精选店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"颜色分类\": \"小女孩桃乐丝\", \"大小\": \"s\"} | 未选规格组: []\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"l\", \"xxl\", \"m\", \"s\", \"xs\", \"xl\", \"小女孩桃乐丝\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "l",
+          "xxl",
+          "m",
+          "s",
+          "xs",
+          "xl",
+          "小女孩桃乐丝"
+        ]
+      },
+      "raw_model_response": "Thought: 查看当前商品892457462390的description详情，核验品牌、款式与材质等信息。\nAction: click[description]",
+      "raw_extracted_action": "click[description]",
+      "normalized_action": "click[description]",
+      "executed_action": "click[description]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 现货第五人格cos服小孩子桃乐丝演绎之星裙装lolita二次元裙套装\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 现货第五人格cos服小孩子桃乐丝演绎之星裙装lolita二次元裙套装\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item_sub",
+        "current_item_asin": "892457462390",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {
+          "颜色分类": "小女孩桃乐丝",
+          "大小": "s"
+        },
+        "option_insertion_order": [
+          "颜色分类",
+          "大小"
+        ],
+        "group_revisit_counts": {},
+        "unselected_groups": [],
+        "single_valid_groups": {
+          "颜色分类": "小女孩桃乐丝"
+        },
+        "initial_price_range": {
+          "low": 74.0,
+          "high": 74.0,
+          "is_range": false,
+          "raw_text": "74.0"
+        },
+        "displayed_price": {
+          "low": 74.0,
+          "high": 74.0,
+          "is_range": false,
+          "raw_text": "74"
+        },
+        "price_driver_group": "大小",
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 1,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "b7c6fb11170ac673e8389c5306b97532b1c954cb63a44888f915bf7011b8912b",
+      "latency_s": 0.0046,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_036_698d17bd/turn_002_step.json",
+      "obs_file_sha256": "7354eb514ba89d415e2e857086da5be30e3491850a069b7244809b264ab3dd9f",
+      "obs_file_utf8_bytes": 1914,
+      "obs_char_len": 498,
+      "obs_utf8_bytes": 726,
+      "obs_sha256": "b7c6fb11170ac673e8389c5306b97532b1c954cb63a44888f915bf7011b8912b",
+      "obs_available_actions_sha256": "cdd9de39dacbfb5f847a7d92d8cde624f108571899b9186aaea77e04374f1a4e",
+      "obs_messages_sha256": null,
+      "teacher_ack_obs_file_sha256": "7354eb514ba89d41",
+      "teacher_ack_obs_sha256": "7354eb514ba89d41",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 6
+    },
+    {
+      "turn_1based": 8,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 现货第五人格cos服小孩子桃乐丝演绎之星裙装lolita二次元裙套装\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+      "policy_observation_sent": "Instruction: [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 现货第五人格cos服小孩子桃乐丝演绎之星裙装lolita二次元裙套装\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev"
+        ]
+      },
+      "raw_model_response": "Thought: description仅重复商品标题，未说明品牌与材质。先前的搜索词包含了“70元”等噪声，可能遗漏了其他演绎之星或漫魂品牌的同款洛丽塔套装。先返回搜索页，用更精准的核心词检索以确认是否有更优选项。\nAction: click[back to search]",
+      "raw_extracted_action": "click[back to search]",
+      "normalized_action": "click[back to search]",
+      "executed_action": "click[back to search]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "WebShop [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] Search\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+      "post_step_observation_sent": "WebShop [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] Search\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+      "post_step_available_actions": {
+        "has_search_bar": true,
+        "clickables": [
+          "search"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "search",
+        "current_item_asin": null,
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {},
+        "option_insertion_order": [],
+        "group_revisit_counts": {},
+        "unselected_groups": [],
+        "single_valid_groups": {},
+        "initial_price_range": null,
+        "displayed_price": null,
+        "price_driver_group": null,
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 1,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "2f1506bdcafabd2f7f1b6b2ba5e872a1a894f309b8947b001f6185cbc1159240",
+      "latency_s": 0.0029,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_036_698d17bd/turn_003_step.json",
+      "obs_file_sha256": "0b52a0ba820282bf09dfd425a9f99dd80cd3d97a30b101c05c1c7d77d0747fad",
+      "obs_file_utf8_bytes": 1288,
+      "obs_char_len": 174,
+      "obs_utf8_bytes": 298,
+      "obs_sha256": "2f1506bdcafabd2f7f1b6b2ba5e872a1a894f309b8947b001f6185cbc1159240",
+      "obs_available_actions_sha256": "7da70331bee5d88a1537268984b6dea96493e74120a305a4c569dc26d592bd06",
+      "obs_messages_sha256": null,
+      "teacher_ack_obs_file_sha256": "0b52a0ba820282bf",
+      "teacher_ack_obs_sha256": "0b52a0ba820282bf",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 7
+    },
+    {
+      "turn_1based": 9,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "WebShop [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] Search\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+      "policy_observation_sent": "WebShop [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] Search\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+      "available_actions": {
+        "has_search_bar": true,
+        "clickables": [
+          "search"
+        ]
+      },
+      "raw_model_response": "Thought: 去掉价格噪声后，结合用户显式需求的“演绎之星”“洛丽塔”以及近期检索偏好“桃乐丝”，用核心属性词重新检索，排查是否有更贴合需求或符合偏好的演绎之星洛丽塔套装。\nAction: search[演绎之星 桃乐丝 洛丽塔 lolita]",
+      "raw_extracted_action": "search[演绎之星 桃乐丝 洛丽塔 lolita]",
+      "normalized_action": "search[演绎之星 桃乐丝 洛丽塔 lolita]",
+      "executed_action": "search[演绎之星 桃乐丝 洛丽塔 lolita]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 892457462390 [SEP] 现货第五人格cos服小孩子桃乐丝演绎之星裙装lolita二次元裙套装 [SEP] 74.0 [SEP] 882594138826 [SEP] [49包邮]乱象random 果与诗占星诗透明人间光年之外荆棘洛丽塔Mia [SEP] 5.0 to 99.0 [SEP] 598025847232 [SEP] 塔莎的花园朱顶红种球进口重瓣花卉植物室内阳台火焰黛丝玫瑰花样 [SEP] 31.0 to 103.0 [SEP] 786236652350 [SEP] 儿童高跟皮鞋女学生演出蝴蝶结洛丽塔公主鞋新款中大童表演女童鞋 [SEP] 220.0 [SEP] 748889188861 [SEP] 潮宏基 三丽鸥酷洛米黄金珍珠手链足金桃花硬金库洛米生日生日X [SEP] 3380.0 to 3580.0 [SEP] 921396100572 [SEP] 企鹅现代经典文学系列 Penguin Modern Classics PMC 英文原版 黑塞 加缪 诺贝尔文学奖 米歇尔福柯性史系列 小王子【中商原版】 [SEP] 21.0 to 477.0 [SEP] 943555780048 [SEP] 美美家彩妆年度清仓捡漏！粉底液唇釉口红眼影气垫腮红唇蜜 [SEP] 100.0 [SEP] 641771347832 [SEP] 崩三镜面快充2W毫安无线充电宝可定制周边图片数显20000移动电源 [SEP] 166.0 [SEP] 831166046955 [SEP] 潮宏基三丽鸥星座黄金手链足金手绳硬金大耳狗酷洛米生日礼物X6 [SEP] 2980.0 to 3280.0 [SEP] 836324879075 [SEP] 【组合】潮宏基三丽鸥足金吊坠黄金串珠手绳手链转运珠硬金礼物 [SEP] 1668.0 to 2208.0 [SEP] 884803664845 [SEP] 【 组合】潮宏基三丽鸥酷洛米s925银手链黄金吊坠手链串珠礼物 [SEP] 2480.0 to 2680.0 [SEP] 682085459397 [SEP] 高级感旺桃花枝仿真花假花艺摆设招桃花运客厅餐桌装饰干花束摆件 [SEP] 29.0 to 299.0 [SEP] 907474562911 [SEP] 潮宏基三丽鸥黄金手链足金手绳手饰5D硬金珐琅美乐蒂酷洛米萌趣X6 [SEP] 2380.0 to 2480.0 [SEP] 758772648913 [SEP] 潮宏基三丽鸥足金手绳黄金5D硬金酷洛米美乐蒂生日礼物X6 [SEP] 2080.0 to 2180.0 [SEP] 921218252884 [SEP] 仓鼠专用小衣服新品20厘米衣服洛丽塔女仆装可爱清新公主裙子 [SEP] 12.0 to 27.0 [SEP] 680636956579 [SEP] 女童鞋儿童小皮鞋2024春秋新款女孩洛丽塔洋气公主鞋韩版软底单鞋 [SEP] 196.0 to 205.0 [SEP] 739242803949 [SEP] 潮宏基三丽鸥招财萌宠黄金手链足金手绳5D硬金美乐蒂酷洛米礼物X6 [SEP] 2480.0 to 2680.0 [SEP] 902411684034 [SEP] 中大童公主鞋小学生粗跟白色可爱甜美洛丽塔高跟鞋蝴蝶结女童凉鞋 [SEP] 88.0 [SEP] 825033134291 [SEP] 【组合】潮宏基三丽鸥s925银手链黄金串珠吊坠硬金手饰生日礼物 [SEP] 2800.0 to 3900.0 [SEP] 858857833588 [SEP] 重瓣大丽花种球根地瓜花庭院阳台盆栽地栽多年生耐寒耐热花卉种子 [SEP] 4.0 to 15.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"892457462390\", \"882594138826\", \"598025847232\", \"786236652350\", \"748889188861\", \"921396100572\", \"943555780048\", \"641771347832\", \"831166046955\", \"836324879075\", \"884803664845\", \"682085459397\", \"907474562911\", \"758772648913\", \"921218252884\", \"680636956579\", \"739242803949\", \"902411684034\", \"825033134291\", \"858857833588\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 892457462390 [SEP] 现货第五人格cos服小孩子桃乐丝演绎之星裙装lolita二次元裙套装 [SEP] 74.0 [SEP] 882594138826 [SEP] [49包邮]乱象random 果与诗占星诗透明人间光年之外荆棘洛丽塔Mia [SEP] 5.0 to 99.0 [SEP] 598025847232 [SEP] 塔莎的花园朱顶红种球进口重瓣花卉植物室内阳台火焰黛丝玫瑰花样 [SEP] 31.0 to 103.0 [SEP] 786236652350 [SEP] 儿童高跟皮鞋女学生演出蝴蝶结洛丽塔公主鞋新款中大童表演女童鞋 [SEP] 220.0 [SEP] 748889188861 [SEP] 潮宏基 三丽鸥酷洛米黄金珍珠手链足金桃花硬金库洛米生日生日X [SEP] 3380.0 to 3580.0 [SEP] 921396100572 [SEP] 企鹅现代经典文学系列 Penguin Modern Classics PMC 英文原版 黑塞 加缪 诺贝尔文学奖 米歇尔福柯性史系列 小王子【中商原版】 [SEP] 21.0 to 477.0 [SEP] 943555780048 [SEP] 美美家彩妆年度清仓捡漏！粉底液唇釉口红眼影气垫腮红唇蜜 [SEP] 100.0 [SEP] 641771347832 [SEP] 崩三镜面快充2W毫安无线充电宝可定制周边图片数显20000移动电源 [SEP] 166.0 [SEP] 831166046955 [SEP] 潮宏基三丽鸥星座黄金手链足金手绳硬金大耳狗酷洛米生日礼物X6 [SEP] 2980.0 to 3280.0 [SEP] 836324879075 [SEP] 【组合】潮宏基三丽鸥足金吊坠黄金串珠手绳手链转运珠硬金礼物 [SEP] 1668.0 to 2208.0 [SEP] 884803664845 [SEP] 【 组合】潮宏基三丽鸥酷洛米s925银手链黄金吊坠手链串珠礼物 [SEP] 2480.0 to 2680.0 [SEP] 682085459397 [SEP] 高级感旺桃花枝仿真花假花艺摆设招桃花运客厅餐桌装饰干花束摆件 [SEP] 29.0 to 299.0 [SEP] 907474562911 [SEP] 潮宏基三丽鸥黄金手链足金手绳手饰5D硬金珐琅美乐蒂酷洛米萌趣X6 [SEP] 2380.0 to 2480.0 [SEP] 758772648913 [SEP] 潮宏基三丽鸥足金手绳黄金5D硬金酷洛米美乐蒂生日礼物X6 [SEP] 2080.0 to 2180.0 [SEP] 921218252884 [SEP] 仓鼠专用小衣服新品20厘米衣服洛丽塔女仆装可爱清新公主裙子 [SEP] 12.0 to 27.0 [SEP] 680636956579 [SEP] 女童鞋儿童小皮鞋2024春秋新款女孩洛丽塔洋气公主鞋韩版软底单鞋 [SEP] 196.0 to 205.0 [SEP] 739242803949 [SEP] 潮宏基三丽鸥招财萌宠黄金手链足金手绳5D硬金美乐蒂酷洛米礼物X6 [SEP] 2480.0 to 2680.0 [SEP] 902411684034 [SEP] 中大童公主鞋小学生粗跟白色可爱甜美洛丽塔高跟鞋蝴蝶结女童凉鞋 [SEP] 88.0 [SEP] 825033134291 [SEP] 【组合】潮宏基三丽鸥s925银手链黄金串珠吊坠硬金手饰生日礼物 [SEP] 2800.0 to 3900.0 [SEP] 858857833588 [SEP] 重瓣大丽花种球根地瓜花庭院阳台盆栽地栽多年生耐寒耐热花卉种子 [SEP] 4.0 to 15.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"892457462390\", \"882594138826\", \"598025847232\", \"786236652350\", \"748889188861\", \"921396100572\", \"943555780048\", \"641771347832\", \"831166046955\", \"836324879075\", \"884803664845\", \"682085459397\", \"907474562911\", \"758772648913\", \"921218252884\", \"680636956579\", \"739242803949\", \"902411684034\", \"825033134291\", \"858857833588\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "next >",
+          "892457462390",
+          "882594138826",
+          "598025847232",
+          "786236652350",
+          "748889188861",
+          "921396100572",
+          "943555780048",
+          "641771347832",
+          "831166046955",
+          "836324879075",
+          "884803664845",
+          "682085459397",
+          "907474562911",
+          "758772648913",
+          "921218252884",
+          "680636956579",
+          "739242803949",
+          "902411684034",
+          "825033134291",
+          "858857833588"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "results",
+        "current_item_asin": null,
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {},
+        "option_insertion_order": [],
+        "group_revisit_counts": {},
+        "unselected_groups": [],
+        "single_valid_groups": {},
+        "initial_price_range": null,
+        "displayed_price": null,
+        "price_driver_group": null,
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 1,
+        "no_progress_search_query": "演绎之星 桃乐丝 洛丽塔 lolita",
+        "no_progress_search_streak": 1,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "f392ad337d334913fad423c56a92da8d9b7e72d4b75d00024406e9fb66b21051",
+      "latency_s": 0.0198,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_036_698d17bd/turn_004_step.json",
+      "obs_file_sha256": "6335a1227ce3a6daddf4d6a2841c1c943ee71e9d4c44601a0fa36873e6dc9b08",
+      "obs_file_utf8_bytes": 1196,
+      "obs_char_len": 112,
+      "obs_utf8_bytes": 232,
+      "obs_sha256": "f392ad337d334913fad423c56a92da8d9b7e72d4b75d00024406e9fb66b21051",
+      "obs_available_actions_sha256": "e6398a35d6641cb51fe81c4c8b3590ddc75704235854a3894b95eee3ef5abc77",
+      "obs_messages_sha256": null,
+      "teacher_ack_obs_file_sha256": "6335a1227ce3a6da",
+      "teacher_ack_obs_sha256": "6335a1227ce3a6da",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 8
+    },
+    {
+      "turn_1based": 10,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 892457462390 [SEP] 现货第五人格cos服小孩子桃乐丝演绎之星裙装lolita二次元裙套装 [SEP] 74.0 [SEP] 882594138826 [SEP] [49包邮]乱象random 果与诗占星诗透明人间光年之外荆棘洛丽塔Mia [SEP] 5.0 to 99.0 [SEP] 598025847232 [SEP] 塔莎的花园朱顶红种球进口重瓣花卉植物室内阳台火焰黛丝玫瑰花样 [SEP] 31.0 to 103.0 [SEP] 786236652350 [SEP] 儿童高跟皮鞋女学生演出蝴蝶结洛丽塔公主鞋新款中大童表演女童鞋 [SEP] 220.0 [SEP] 748889188861 [SEP] 潮宏基 三丽鸥酷洛米黄金珍珠手链足金桃花硬金库洛米生日生日X [SEP] 3380.0 to 3580.0 [SEP] 921396100572 [SEP] 企鹅现代经典文学系列 Penguin Modern Classics PMC 英文原版 黑塞 加缪 诺贝尔文学奖 米歇尔福柯性史系列 小王子【中商原版】 [SEP] 21.0 to 477.0 [SEP] 943555780048 [SEP] 美美家彩妆年度清仓捡漏！粉底液唇釉口红眼影气垫腮红唇蜜 [SEP] 100.0 [SEP] 641771347832 [SEP] 崩三镜面快充2W毫安无线充电宝可定制周边图片数显20000移动电源 [SEP] 166.0 [SEP] 831166046955 [SEP] 潮宏基三丽鸥星座黄金手链足金手绳硬金大耳狗酷洛米生日礼物X6 [SEP] 2980.0 to 3280.0 [SEP] 836324879075 [SEP] 【组合】潮宏基三丽鸥足金吊坠黄金串珠手绳手链转运珠硬金礼物 [SEP] 1668.0 to 2208.0 [SEP] 884803664845 [SEP] 【 组合】潮宏基三丽鸥酷洛米s925银手链黄金吊坠手链串珠礼物 [SEP] 2480.0 to 2680.0 [SEP] 682085459397 [SEP] 高级感旺桃花枝仿真花假花艺摆设招桃花运客厅餐桌装饰干花束摆件 [SEP] 29.0 to 299.0 [SEP] 907474562911 [SEP] 潮宏基三丽鸥黄金手链足金手绳手饰5D硬金珐琅美乐蒂酷洛米萌趣X6 [SEP] 2380.0 to 2480.0 [SEP] 758772648913 [SEP] 潮宏基三丽鸥足金手绳黄金5D硬金酷洛米美乐蒂生日礼物X6 [SEP] 2080.0 to 2180.0 [SEP] 921218252884 [SEP] 仓鼠专用小衣服新品20厘米衣服洛丽塔女仆装可爱清新公主裙子 [SEP] 12.0 to 27.0 [SEP] 680636956579 [SEP] 女童鞋儿童小皮鞋2024春秋新款女孩洛丽塔洋气公主鞋韩版软底单鞋 [SEP] 196.0 to 205.0 [SEP] 739242803949 [SEP] 潮宏基三丽鸥招财萌宠黄金手链足金手绳5D硬金美乐蒂酷洛米礼物X6 [SEP] 2480.0 to 2680.0 [SEP] 902411684034 [SEP] 中大童公主鞋小学生粗跟白色可爱甜美洛丽塔高跟鞋蝴蝶结女童凉鞋 [SEP] 88.0 [SEP] 825033134291 [SEP] 【组合】潮宏基三丽鸥s925银手链黄金串珠吊坠硬金手饰生日礼物 [SEP] 2800.0 to 3900.0 [SEP] 858857833588 [SEP] 重瓣大丽花种球根地瓜花庭院阳台盆栽地栽多年生耐寒耐热花卉种子 [SEP] 4.0 to 15.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"892457462390\", \"882594138826\", \"598025847232\", \"786236652350\", \"748889188861\", \"921396100572\", \"943555780048\", \"641771347832\", \"831166046955\", \"836324879075\", \"884803664845\", \"682085459397\", \"907474562911\", \"758772648913\", \"921218252884\", \"680636956579\", \"739242803949\", \"902411684034\", \"825033134291\", \"858857833588\"]",
+      "policy_observation_sent": "Instruction: [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 892457462390 [SEP] 现货第五人格cos服小孩子桃乐丝演绎之星裙装lolita二次元裙套装 [SEP] 74.0 [SEP] 882594138826 [SEP] [49包邮]乱象random 果与诗占星诗透明人间光年之外荆棘洛丽塔Mia [SEP] 5.0 to 99.0 [SEP] 598025847232 [SEP] 塔莎的花园朱顶红种球进口重瓣花卉植物室内阳台火焰黛丝玫瑰花样 [SEP] 31.0 to 103.0 [SEP] 786236652350 [SEP] 儿童高跟皮鞋女学生演出蝴蝶结洛丽塔公主鞋新款中大童表演女童鞋 [SEP] 220.0 [SEP] 748889188861 [SEP] 潮宏基 三丽鸥酷洛米黄金珍珠手链足金桃花硬金库洛米生日生日X [SEP] 3380.0 to 3580.0 [SEP] 921396100572 [SEP] 企鹅现代经典文学系列 Penguin Modern Classics PMC 英文原版 黑塞 加缪 诺贝尔文学奖 米歇尔福柯性史系列 小王子【中商原版】 [SEP] 21.0 to 477.0 [SEP] 943555780048 [SEP] 美美家彩妆年度清仓捡漏！粉底液唇釉口红眼影气垫腮红唇蜜 [SEP] 100.0 [SEP] 641771347832 [SEP] 崩三镜面快充2W毫安无线充电宝可定制周边图片数显20000移动电源 [SEP] 166.0 [SEP] 831166046955 [SEP] 潮宏基三丽鸥星座黄金手链足金手绳硬金大耳狗酷洛米生日礼物X6 [SEP] 2980.0 to 3280.0 [SEP] 836324879075 [SEP] 【组合】潮宏基三丽鸥足金吊坠黄金串珠手绳手链转运珠硬金礼物 [SEP] 1668.0 to 2208.0 [SEP] 884803664845 [SEP] 【 组合】潮宏基三丽鸥酷洛米s925银手链黄金吊坠手链串珠礼物 [SEP] 2480.0 to 2680.0 [SEP] 682085459397 [SEP] 高级感旺桃花枝仿真花假花艺摆设招桃花运客厅餐桌装饰干花束摆件 [SEP] 29.0 to 299.0 [SEP] 907474562911 [SEP] 潮宏基三丽鸥黄金手链足金手绳手饰5D硬金珐琅美乐蒂酷洛米萌趣X6 [SEP] 2380.0 to 2480.0 [SEP] 758772648913 [SEP] 潮宏基三丽鸥足金手绳黄金5D硬金酷洛米美乐蒂生日礼物X6 [SEP] 2080.0 to 2180.0 [SEP] 921218252884 [SEP] 仓鼠专用小衣服新品20厘米衣服洛丽塔女仆装可爱清新公主裙子 [SEP] 12.0 to 27.0 [SEP] 680636956579 [SEP] 女童鞋儿童小皮鞋2024春秋新款女孩洛丽塔洋气公主鞋韩版软底单鞋 [SEP] 196.0 to 205.0 [SEP] 739242803949 [SEP] 潮宏基三丽鸥招财萌宠黄金手链足金手绳5D硬金美乐蒂酷洛米礼物X6 [SEP] 2480.0 to 2680.0 [SEP] 902411684034 [SEP] 中大童公主鞋小学生粗跟白色可爱甜美洛丽塔高跟鞋蝴蝶结女童凉鞋 [SEP] 88.0 [SEP] 825033134291 [SEP] 【组合】潮宏基三丽鸥s925银手链黄金串珠吊坠硬金手饰生日礼物 [SEP] 2800.0 to 3900.0 [SEP] 858857833588 [SEP] 重瓣大丽花种球根地瓜花庭院阳台盆栽地栽多年生耐寒耐热花卉种子 [SEP] 4.0 to 15.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"892457462390\", \"882594138826\", \"598025847232\", \"786236652350\", \"748889188861\", \"921396100572\", \"943555780048\", \"641771347832\", \"831166046955\", \"836324879075\", \"884803664845\", \"682085459397\", \"907474562911\", \"758772648913\", \"921218252884\", \"680636956579\", \"739242803949\", \"902411684034\", \"825033134291\", \"858857833588\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "next >",
+          "892457462390",
+          "882594138826",
+          "598025847232",
+          "786236652350",
+          "748889188861",
+          "921396100572",
+          "943555780048",
+          "641771347832",
+          "831166046955",
+          "836324879075",
+          "884803664845",
+          "682085459397",
+          "907474562911",
+          "758772648913",
+          "921218252884",
+          "680636956579",
+          "739242803949",
+          "902411684034",
+          "825033134291",
+          "858857833588"
+        ]
+      },
+      "raw_model_response": "Thought: 重新检索后，892457462390“现货第五人格cos服小孩子桃乐丝演绎之星裙装lolita二次元裙套装”仍是结果中唯一匹配“演绎之星”与“洛丽塔/lolita”套装且贴合用户近期搜索“桃乐丝”的商品，列表标价74.0元也符合70元左右预算。点击进入该商品页面，重新准确选择符合用户裙装XS尺码偏好的规格。\nAction: click[892457462390]",
+      "raw_extracted_action": "click[892457462390]",
+      "normalized_action": "click[892457462390]",
+      "executed_action": "click[892457462390]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 大小 [SEP] l [SEP] xxl [SEP] m [SEP] s [SEP] xs [SEP] xl [SEP] 颜色分类 [SEP] 小女孩桃乐丝 [SEP] 现货第五人格cos服小孩子桃乐丝演绎之星裙装lolita二次元裙套装 [SEP] 价格: 74.0 [SEP] 店铺: 光辉精选店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"l\", \"xxl\", \"m\", \"s\", \"xs\", \"xl\", \"小女孩桃乐丝\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 大小 [SEP] l [SEP] xxl [SEP] m [SEP] s [SEP] xs [SEP] xl [SEP] 颜色分类 [SEP] 小女孩桃乐丝 [SEP] 现货第五人格cos服小孩子桃乐丝演绎之星裙装lolita二次元裙套装 [SEP] 价格: 74.0 [SEP] 店铺: 光辉精选店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"大小(未选中)\", \"颜色分类(未选中；仅1个可选项 '小女孩桃乐丝'，不会自动选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"l\", \"xxl\", \"m\", \"s\", \"xs\", \"xl\", \"小女孩桃乐丝\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "l",
+          "xxl",
+          "m",
+          "s",
+          "xs",
+          "xl",
+          "小女孩桃乐丝"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item",
+        "current_item_asin": "892457462390",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {},
+        "option_insertion_order": [],
+        "group_revisit_counts": {},
+        "unselected_groups": [
+          "大小",
+          "颜色分类"
+        ],
+        "single_valid_groups": {
+          "颜色分类": "小女孩桃乐丝"
+        },
+        "initial_price_range": {
+          "low": 74.0,
+          "high": 74.0,
+          "is_range": false,
+          "raw_text": "74.0"
+        },
+        "displayed_price": {
+          "low": 74.0,
+          "high": 74.0,
+          "is_range": false,
+          "raw_text": "74.0"
+        },
+        "price_driver_group": null,
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 1,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "a7ea44a27b6b240a5bd67014de8ae01995078e87095092bcf939188c5fb32437",
+      "latency_s": 0.0154,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_036_698d17bd/turn_005_step.json",
+      "obs_file_sha256": "5370093e92160f4619beb3237a29acccd13e1172f8066b584fa9b9f37f1e523c",
+      "obs_file_utf8_bytes": 4754,
+      "obs_char_len": 2046,
+      "obs_utf8_bytes": 3252,
+      "obs_sha256": "a7ea44a27b6b240a5bd67014de8ae01995078e87095092bcf939188c5fb32437",
+      "obs_available_actions_sha256": "f008e815151f750ba1a0bc493a98454b2c238261424ddeed0c910a8654923d02",
+      "obs_messages_sha256": null,
+      "teacher_ack_obs_file_sha256": "5370093e92160f46",
+      "teacher_ack_obs_sha256": "5370093e92160f46",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 9
+    },
+    {
+      "turn_1based": 11,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 大小 [SEP] l [SEP] xxl [SEP] m [SEP] s [SEP] xs [SEP] xl [SEP] 颜色分类 [SEP] 小女孩桃乐丝 [SEP] 现货第五人格cos服小孩子桃乐丝演绎之星裙装lolita二次元裙套装 [SEP] 价格: 74.0 [SEP] 店铺: 光辉精选店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"l\", \"xxl\", \"m\", \"s\", \"xs\", \"xl\", \"小女孩桃乐丝\"]",
+      "policy_observation_sent": "Instruction: [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 大小 [SEP] l [SEP] xxl [SEP] m [SEP] s [SEP] xs [SEP] xl [SEP] 颜色分类 [SEP] 小女孩桃乐丝 [SEP] 现货第五人格cos服小孩子桃乐丝演绎之星裙装lolita二次元裙套装 [SEP] 价格: 74.0 [SEP] 店铺: 光辉精选店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"大小(未选中)\", \"颜色分类(未选中；仅1个可选项 '小女孩桃乐丝'，不会自动选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"l\", \"xxl\", \"m\", \"s\", \"xs\", \"xl\", \"小女孩桃乐丝\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "l",
+          "xxl",
+          "m",
+          "s",
+          "xs",
+          "xl",
+          "小女孩桃乐丝"
+        ]
+      },
+      "raw_model_response": "Thought: 颜色分类仅有“小女孩桃乐丝”一个选项且不会自动选中，同时契合用户近期搜索“桃乐丝同款洛丽塔服装”的偏好，先显式选择颜色分类“小女孩桃乐丝”。\nAction: click[小女孩桃乐丝]",
+      "raw_extracted_action": "click[小女孩桃乐丝]",
+      "normalized_action": "click[小女孩桃乐丝]",
+      "executed_action": "click[小女孩桃乐丝]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 大小 [SEP] l [SEP] xxl [SEP] m [SEP] s [SEP] xs [SEP] xl [SEP] 颜色分类 [SEP] 小女孩桃乐丝 [SEP] 现货第五人格cos服小孩子桃乐丝演绎之星裙装lolita二次元裙套装 [SEP] 价格: 74 [SEP] 店铺: 光辉精选店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"l\", \"xxl\", \"m\", \"s\", \"xs\", \"xl\", \"小女孩桃乐丝\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 大小 [SEP] l [SEP] xxl [SEP] m [SEP] s [SEP] xs [SEP] xl [SEP] 颜色分类 [SEP] 小女孩桃乐丝 [SEP] 现货第五人格cos服小孩子桃乐丝演绎之星裙装lolita二次元裙套装 [SEP] 价格: 74 [SEP] 店铺: 光辉精选店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"颜色分类\": \"小女孩桃乐丝\"} | 未选规格组: [\"大小(未选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"l\", \"xxl\", \"m\", \"s\", \"xs\", \"xl\", \"小女孩桃乐丝\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "l",
+          "xxl",
+          "m",
+          "s",
+          "xs",
+          "xl",
+          "小女孩桃乐丝"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item",
+        "current_item_asin": "892457462390",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {
+          "颜色分类": "小女孩桃乐丝"
+        },
+        "option_insertion_order": [
+          "颜色分类"
+        ],
+        "group_revisit_counts": {},
+        "unselected_groups": [
+          "大小"
+        ],
+        "single_valid_groups": {
+          "颜色分类": "小女孩桃乐丝"
+        },
+        "initial_price_range": {
+          "low": 74.0,
+          "high": 74.0,
+          "is_range": false,
+          "raw_text": "74.0"
+        },
+        "displayed_price": {
+          "low": 74.0,
+          "high": 74.0,
+          "is_range": false,
+          "raw_text": "74"
+        },
+        "price_driver_group": "颜色分类",
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 1,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "cf72f07f8f1a52c3494e625c5053440da6ae799c7c2e1aff6a8094302ec5a793",
+      "latency_s": 0.0083,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_036_698d17bd/turn_006_step.json",
+      "obs_file_sha256": "574e1581fa07adf38e28db0ca5c4e678ae23d209b5f137fb3b8551ec10b0ff35",
+      "obs_file_utf8_bytes": 2179,
+      "obs_char_len": 589,
+      "obs_utf8_bytes": 987,
+      "obs_sha256": "cf72f07f8f1a52c3494e625c5053440da6ae799c7c2e1aff6a8094302ec5a793",
+      "obs_available_actions_sha256": "cdd9de39dacbfb5f847a7d92d8cde624f108571899b9186aaea77e04374f1a4e",
+      "obs_messages_sha256": null,
+      "teacher_ack_obs_file_sha256": "574e1581fa07adf3",
+      "teacher_ack_obs_sha256": "574e1581fa07adf3",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 10
+    },
+    {
+      "turn_1based": 12,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 大小 [SEP] l [SEP] xxl [SEP] m [SEP] s [SEP] xs [SEP] xl [SEP] 颜色分类 [SEP] 小女孩桃乐丝 [SEP] 现货第五人格cos服小孩子桃乐丝演绎之星裙装lolita二次元裙套装 [SEP] 价格: 74 [SEP] 店铺: 光辉精选店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"l\", \"xxl\", \"m\", \"s\", \"xs\", \"xl\", \"小女孩桃乐丝\"]",
+      "policy_observation_sent": "Instruction: [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 大小 [SEP] l [SEP] xxl [SEP] m [SEP] s [SEP] xs [SEP] xl [SEP] 颜色分类 [SEP] 小女孩桃乐丝 [SEP] 现货第五人格cos服小孩子桃乐丝演绎之星裙装lolita二次元裙套装 [SEP] 价格: 74 [SEP] 店铺: 光辉精选店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"颜色分类\": \"小女孩桃乐丝\"} | 未选规格组: [\"大小(未选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"l\", \"xxl\", \"m\", \"s\", \"xs\", \"xl\", \"小女孩桃乐丝\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "l",
+          "xxl",
+          "m",
+          "s",
+          "xs",
+          "xl",
+          "小女孩桃乐丝"
+        ]
+      },
+      "raw_model_response": "Thought: 颜色分类已选中“小女孩桃乐丝”。用户本次未指定尺码，但个人文档显示裙装尺码偏好为XS，因此选择尺码“xs”。\nAction: click[xs]",
+      "raw_extracted_action": "click[xs]",
+      "normalized_action": "click[xs]",
+      "executed_action": "click[xs]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 大小 [SEP] l [SEP] xxl [SEP] m [SEP] s [SEP] xs [SEP] xl [SEP] 颜色分类 [SEP] 小女孩桃乐丝 [SEP] 现货第五人格cos服小孩子桃乐丝演绎之星裙装lolita二次元裙套装 [SEP] 价格: 74 [SEP] 店铺: 光辉精选店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"l\", \"xxl\", \"m\", \"s\", \"xs\", \"xl\", \"小女孩桃乐丝\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 大小 [SEP] l [SEP] xxl [SEP] m [SEP] s [SEP] xs [SEP] xl [SEP] 颜色分类 [SEP] 小女孩桃乐丝 [SEP] 现货第五人格cos服小孩子桃乐丝演绎之星裙装lolita二次元裙套装 [SEP] 价格: 74 [SEP] 店铺: 光辉精选店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"颜色分类\": \"小女孩桃乐丝\", \"大小\": \"xs\"} | 未选规格组: []\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"l\", \"xxl\", \"m\", \"s\", \"xs\", \"xl\", \"小女孩桃乐丝\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "l",
+          "xxl",
+          "m",
+          "s",
+          "xs",
+          "xl",
+          "小女孩桃乐丝"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item",
+        "current_item_asin": "892457462390",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {
+          "颜色分类": "小女孩桃乐丝",
+          "大小": "xs"
+        },
+        "option_insertion_order": [
+          "颜色分类",
+          "大小"
+        ],
+        "group_revisit_counts": {},
+        "unselected_groups": [],
+        "single_valid_groups": {
+          "颜色分类": "小女孩桃乐丝"
+        },
+        "initial_price_range": {
+          "low": 74.0,
+          "high": 74.0,
+          "is_range": false,
+          "raw_text": "74.0"
+        },
+        "displayed_price": {
+          "low": 74.0,
+          "high": 74.0,
+          "is_range": false,
+          "raw_text": "74"
+        },
+        "price_driver_group": "大小",
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 1,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "e0a6f02e51dd9a3a11f72dd85fb72b566a2659f8e50b082dbc020a3e6993a9f7",
+      "latency_s": 0.0085,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_036_698d17bd/turn_007_step.json",
+      "obs_file_sha256": "cf27e3bc7711e451f3f7a24932eef18c3d91dbce5bb5396b1e46b752cb620be7",
+      "obs_file_utf8_bytes": 2133,
+      "obs_char_len": 567,
+      "obs_utf8_bytes": 933,
+      "obs_sha256": "e0a6f02e51dd9a3a11f72dd85fb72b566a2659f8e50b082dbc020a3e6993a9f7",
+      "obs_available_actions_sha256": "cdd9de39dacbfb5f847a7d92d8cde624f108571899b9186aaea77e04374f1a4e",
+      "obs_messages_sha256": null,
+      "teacher_ack_obs_file_sha256": "cf27e3bc7711e451",
+      "teacher_ack_obs_sha256": "cf27e3bc7711e451",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 11
+    },
+    {
+      "turn_1based": 13,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 大小 [SEP] l [SEP] xxl [SEP] m [SEP] s [SEP] xs [SEP] xl [SEP] 颜色分类 [SEP] 小女孩桃乐丝 [SEP] 现货第五人格cos服小孩子桃乐丝演绎之星裙装lolita二次元裙套装 [SEP] 价格: 74 [SEP] 店铺: 光辉精选店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"l\", \"xxl\", \"m\", \"s\", \"xs\", \"xl\", \"小女孩桃乐丝\"]",
+      "policy_observation_sent": "Instruction: [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 大小 [SEP] l [SEP] xxl [SEP] m [SEP] s [SEP] xs [SEP] xl [SEP] 颜色分类 [SEP] 小女孩桃乐丝 [SEP] 现货第五人格cos服小孩子桃乐丝演绎之星裙装lolita二次元裙套装 [SEP] 价格: 74 [SEP] 店铺: 光辉精选店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"颜色分类\": \"小女孩桃乐丝\", \"大小\": \"xs\"} | 未选规格组: []\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"l\", \"xxl\", \"m\", \"s\", \"xs\", \"xl\", \"小女孩桃乐丝\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "l",
+          "xxl",
+          "m",
+          "s",
+          "xs",
+          "xl",
+          "小女孩桃乐丝"
+        ]
+      },
+      "raw_model_response": "Thought: 已选定商品892457462390“现货第五人格cos服小孩子桃乐丝演绎之星裙装lolita二次元裙套装”，颜色分类已选“小女孩桃乐丝”，尺码已按个人文档裙装偏好选定“xs”。该商品在检索结果中唯一明确匹配演绎之星系列与洛丽塔裙套装，也契合用户近期搜索的桃乐丝同款；当前页面参考标价为74元（非最终结算价），总体贴合70元左右预算，且所有规格均已显式选齐，可直接下单购买。\nAction: click[buy now]",
+      "raw_extracted_action": "click[buy now]",
+      "normalized_action": "click[buy now]",
+      "executed_action": "click[buy now]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Thank you for shopping with us! [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] 892457462390 [SEP] options [SEP] {\"\\u5927\\u5c0f\": \"xs\", \"\\u989c\\u8272\\u5206\\u7c7b\": \"\\u5c0f\\u5973\\u5b69\\u6843\\u4e50\\u4e1d\"} [SEP] attrs [SEP] None [SEP] category [SEP] None [SEP] query [SEP] None [SEP] product category [SEP] None [SEP] Target [SEP] asin [SEP] options [SEP] attrs [SEP] price upper [SEP] instuction text [SEP] category [SEP] product category [SEP] query [SEP] Goal [SEP] None [SEP] Reward [SEP] Your score (min 0.0, max 1.0) [SEP] 1.0 [SEP] Reward Details [SEP] None\n\n搜索功能是否可用: False\n\n可点击的按钮: []",
+      "post_step_observation_sent": "Thank you for shopping with us! [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] 892457462390 [SEP] options [SEP] {\"\\u5927\\u5c0f\": \"xs\", \"\\u989c\\u8272\\u5206\\u7c7b\": \"\\u5c0f\\u5973\\u5b69\\u6843\\u4e50\\u4e1d\"} [SEP] attrs [SEP] None [SEP] category [SEP] None [SEP] query [SEP] None [SEP] product category [SEP] None [SEP] Target [SEP] asin [SEP] options [SEP] attrs [SEP] price upper [SEP] instuction text [SEP] category [SEP] product category [SEP] query [SEP] Goal [SEP] None [SEP] Reward [SEP] Your score (min 0.0, max 1.0) [SEP] 1.0 [SEP] Reward Details [SEP] None\n\n搜索功能是否可用: False\n\n可点击的按钮: []",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": []
+      },
+      "step_done": true,
+      "terminated_by": "terminal_done",
+      "tracker_state_snapshot": {
+        "page_type": "done",
+        "current_item_asin": "892457462390",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {
+          "颜色分类": "小女孩桃乐丝",
+          "大小": "xs"
+        },
+        "option_insertion_order": [
+          "颜色分类",
+          "大小"
+        ],
+        "group_revisit_counts": {},
+        "unselected_groups": [],
+        "single_valid_groups": {
+          "颜色分类": "小女孩桃乐丝"
+        },
+        "initial_price_range": {
+          "low": 74.0,
+          "high": 74.0,
+          "is_range": false,
+          "raw_text": "74.0"
+        },
+        "displayed_price": {
+          "low": 74.0,
+          "high": 74.0,
+          "is_range": false,
+          "raw_text": "74"
+        },
+        "price_driver_group": "大小",
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 1,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "f2a40dfcf08f8a39ae53bf80837f73baaa68378cb635e490599629030f0da9c5",
+      "latency_s": 0.0109,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_036_698d17bd/turn_008_step.json",
+      "obs_file_sha256": "fad2602e3f2e8b27147e00450886545b72940bc36fb93816e0331230f383c09b",
+      "obs_file_utf8_bytes": 1912,
+      "obs_char_len": 499,
+      "obs_utf8_bytes": 727,
+      "obs_sha256": "f2a40dfcf08f8a39ae53bf80837f73baaa68378cb635e490599629030f0da9c5",
+      "obs_available_actions_sha256": "cdd9de39dacbfb5f847a7d92d8cde624f108571899b9186aaea77e04374f1a4e",
+      "obs_messages_sha256": null,
+      "teacher_ack_obs_file_sha256": "fad2602e3f2e8b27",
+      "teacher_ack_obs_sha256": "fad2602e3f2e8b27",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 12
+    }
+  ],
+  "terminal_metrics": {
+    "r_loose": 1.0,
+    "r_strict": 1.0,
+    "r_succ": 1.0,
+    "r_finish": 1.0,
+    "r_category": 1.0,
+    "r_attribute": 1.0,
+    "r_option": 1.0,
+    "r_price": 1.0,
+    "r_alpha": 1.0
+  },
+  "terminal_purchase": {
+    "asin": "892457462390",
+    "attributes": [
+      "第五人格",
+      "演绎之星系列",
+      "Lolita裙装"
+    ],
+    "category": "模玩/动漫/周边/娃圈三坑/桌游›Cosplay服饰/道具/服务›Cosplay男装/cos男装",
+    "instruction_text": "求购一套第五人格里桃乐丝的演绎之星洛丽塔服装，XS码的，售卖约七十多块钱。",
+    "name": "现货第五人格cos服小孩子桃乐丝演绎之星裙装lolita二次元裙套装",
+    "options": {
+      "大小": "xs",
+      "颜色分类": "小女孩桃乐丝"
+    },
+    "price": 74.0,
+    "product_category": "",
+    "query": null
+  },
+  "duplicate_or_rejected_submissions": []
+}

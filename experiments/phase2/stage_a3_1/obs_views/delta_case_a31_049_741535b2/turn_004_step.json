@@ -1,0 +1,39 @@
+{
+  "schema_version": "sft-v2-teacher-obs-v2",
+  "delivery_kind": "step",
+  "session_id": "delta_case_a31_049_741535b2",
+  "anon_case_id": "case_a31_049",
+  "status": "active",
+  "env_done": false,
+  "episode_ended": false,
+  "teacher_step_executed": 4,
+  "next_teacher_step": 5,
+  "max_teacher_steps": 10,
+  "remaining_teacher_steps": 6,
+  "current_env_turn_1based": 7,
+  "remaining_env_turn_budget": 24,
+  "executed_action": "click[< prev]",
+  "sent_to_env": true,
+  "action_valid": true,
+  "harness_intervention": "none",
+  "intervention_reason": null,
+  "observation": "Instruction: [SEP] 想买一款可以装在小牛电动车上的音箱，预算400块以内。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 单音箱 [SEP] 音箱加功放 [SEP] 小牛NXplay玩家动力版车载音箱音响蓝牙升级功放3d打印 [SEP] 价格: 169.0 to 379.0 [SEP] 店铺: 零点车行 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"颜色分类(未选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"单音箱\", \"音箱加功放\"]",
+  "observation_char_len": 481,
+  "observation_utf8_bytes": 827,
+  "observation_sha256": "c5f8d4249554395975e92c11ae3b741a53763d5d421abe062e0be6fb637b0463",
+  "available_actions": {
+    "has_search_bar": false,
+    "clickables": [
+      "back to search",
+      "< prev",
+      "description",
+      "features",
+      "reviews",
+      "buy now",
+      "单音箱",
+      "音箱加功放"
+    ]
+  },
+  "available_actions_sha256": "04b84e67eae4dec683d4d99583a909129ecd05fc014844aaf3429af64c09e52d",
+  "truncated": false
+}

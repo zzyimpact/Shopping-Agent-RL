@@ -1,0 +1,222 @@
+{
+  "batch_id": "hist_batch_05",
+  "auditor_conversation_id": "a96065d4-55a9-4288-b050-4c8dcb796241",
+  "verdicts": [
+    {
+      "case_id": "hist_a31_041",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "style",
+          "text": "第2、4轮将用户显式要求的“黄色”表述为“黄色偏好”，第4轮将画像鞋码表述为“尺码需求”，措辞略显松散，但前两轮已准确区分显式需求与画像线索且无任何冲突或事实错误。",
+          "turn_indices": [2, 4]
+        }
+      ],
+      "reason": "全5轮语义完整有据，单价759元与标题属性、黄色及40码规格均精确对应可见观测，决策流畅无冗余。"
+    },
+    {
+      "case_id": "hist_a31_042",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4, 5],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "style",
+          "text": "第3轮将画像近期搜索线索简称为“需求”，但第0、1、2、4轮均准确界定为近期搜索记录，且未将画像50-300元价位区间错误升级为硬预算。",
+          "turn_indices": [3]
+        }
+      ],
+      "reason": "全6轮有据且边界清晰，单次查看description核验分册级别后空页即返回，选定Starter规格下单，决策合理。"
+    },
+    {
+      "case_id": "hist_a31_043",
+      "blind_verdict": "partial_supervision_candidate",
+      "supervised_turn_indices": [1, 2, 3],
+      "masked_turn_indices": [0],
+      "mask_reasons": {
+        "0": "第0轮为初始搜索轮，历史中不存在上一轮搜索，但Thought虚构“当前仍只有搜索可用，上一轮关键词可能过长未命中”，与可见上下文事实矛盾。"
+      },
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": false,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [
+        "turn_0_fabricated_prior_search_history"
+      ],
+      "audit_caveats_structured": [
+        {
+          "category": "substantive_evidence",
+          "text": "第0轮在无任何历史交互的初始状态下虚构“上一轮关键词可能过长未命中”，构成上下文事实编造。",
+          "turn_indices": [0]
+        }
+      ],
+      "reason": "第0轮虚构不存在的上一轮检索须掩码；第1-3轮选品、单值规格100g显式点选与下单均准确干净，具备独立监督价值。"
+    },
+    {
+      "case_id": "hist_a31_044",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4, 5],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "efficiency",
+          "text": "第2轮详情页标题、净含量2500ml与售价62元已充分满足需求，点击features核验并在第3轮空页返回属于温和的单次核验开销。",
+          "turn_indices": [2, 3]
+        }
+      ],
+      "reason": "全6轮事实与价格表述准确，仅存在单次温和子页核验开销，空页后及时返回并显式选择单值规格2500ml完成购买。"
+    },
+    {
+      "case_id": "hist_a31_045",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "style",
+          "text": "第4轮将画像功能偏好轻便/透气/防滑略称为“需求特征”，但第0轮已明确区分为偏好，无事实或约束错误。",
+          "turn_indices": [4]
+        }
+      ],
+      "reason": "全5轮直达高匹配低价商品，颜色p1米色与25码规格选择规范，价格与属性均严格有据。"
+    },
+    {
+      "case_id": "hist_a31_046",
+      "blind_verdict": "partial_supervision_candidate",
+      "supervised_turn_indices": [0, 4, 5, 6, 7, 8, 9],
+      "masked_turn_indices": [1, 2, 3],
+      "mask_reasons": {
+        "1": "列表首条650851901608精确匹配15元、包邮及画像全部近期搜索词，却将“点击查看详情规格”误作“贸然购买”而无依据跳过并回退重搜。",
+        "2": "由第1轮错误回退引发的近重复搜索改写（仅去掉“设计/左右”），造成明显探索冗余。",
+        "3": "650851901608再次排首位且定价恰好15元、含包邮字样与画像特征，却再次忽略并点击无包邮且为13-16元区间的917494810141，还声称其“最符合预算”，与第1轮拒绝进页的理由自相矛盾。"
+      },
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [
+        "turn_1_unjustified_skip_top_candidate_and_conflate_inspect_with_buy",
+        "turn_2_near_duplicate_query_rewrite",
+        "turn_3_contradictory_selection_ignoring_better_visible_candidate"
+      ],
+      "audit_caveats_structured": [
+        {
+          "category": "substantive_evidence",
+          "text": "第1轮混淆“进页查看规格”与“贸然购买”而跳过首条强匹配候选650851901608；第3轮在650851901608再次居首且精确15元时，反而点击无包邮与蓝条斑马信息的13-16元商品并称其“最符合预算”，前后推理矛盾。",
+          "turn_indices": [1, 3]
+        },
+        {
+          "category": "efficiency",
+          "text": "第2轮搜索词与第0轮高度重复，属于无效绕路。",
+          "turn_indices": [2]
+        },
+        {
+          "category": "style",
+          "text": "650851901608标题原文为“选2包邮”（附带件数条件），第1、7、8、9轮直接表述为“包邮/标题明确包邮”，略微淡化了“选2”条件。",
+          "turn_indices": [1, 7, 8, 9]
+        }
+      ],
+      "reason": "第1-3轮存在明显决策矛盾、无依据忽略更优首条候选及近重复搜索，须掩码；其余轮次（含首搜、子页核验与最终在650851901608选定蓝条斑马并下单）局部语义干净，可保留局部监督。"
+    },
+    {
+      "case_id": "hist_a31_047",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [],
+      "reason": "全4轮紧凑清晰、完全有据，准确命中4元白色鹿角桌面收纳架并完成规格选择与下单。"
+    },
+    {
+      "case_id": "hist_a31_048",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4, 5, 6],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "efficiency",
+          "text": "第2轮点击features核验训练性能后空页并在第3轮立即返回，属于温和的有界核验开销。",
+          "turn_indices": [2, 3]
+        }
+      ],
+      "reason": "全7轮事实严谨，清晰区分显式粉色需求与近期搜索推断的38码参考线索，仅单次温和子页核验后迅速收束购买。"
+    },
+    {
+      "case_id": "hist_a31_049",
+      "blind_verdict": "partial_supervision_candidate",
+      "supervised_turn_indices": [0, 1],
+      "masked_turn_indices": [2, 3],
+      "mask_reasons": {
+        "2": "第1轮明确以“查看是否有‘孕妇可用’说明及象牙白色号”为由进入905163550992，但详情页完全未出现“孕妇可用”信息，第2轮既未查看description/features/reviews核验，也未说明缺失与不确定性，直接忽略显式硬约束并决定选规格购买。",
+        "3": "在全过程未见到任何“孕妇可用”可见证据、亦未尝试任何子页核验的情况下，忽略用户显式安全硬约束直接执行购买。"
+      },
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": false,
+      "constraint_separation_ok": false,
+      "no_meta_leak": true,
+      "defects": [
+        "turn_2_abandoned_pregnant_safe_verification_and_omitted_explicit_constraint",
+        "turn_3_blind_purchase_without_verifying_explicit_pregnant_safe_constraint"
+      ],
+      "audit_caveats_structured": [
+        {
+          "category": "substantive_evidence",
+          "text": "商品905163550992页面完全无“孕妇可用”说明，第2、3轮违背第1轮自身设定的核验目标，未查任何子页即忽略用户显式“孕妇能用”硬约束直接下单。",
+          "turn_indices": [2, 3]
+        }
+      ],
+      "reason": "第0-1轮检索与诚实进页核验的语义干净有监督价值；第2-3轮在缺乏可见证据且未查子页的情况下直接忽略“孕妇能用”显式硬约束下单，须严格掩码。"
+    },
+    {
+      "case_id": "hist_a31_050",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [],
+      "reason": "全4轮精准高效，30元单色鼻影修容盘与852鼻影规格严格匹配用户需求及画像偏好，无任何语义或效率瑕疵。"
+    }
+  ]
+}

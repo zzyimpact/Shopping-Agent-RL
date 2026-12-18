@@ -1,0 +1,33 @@
+{
+  "schema_version": "sft-v2-teacher-obs-v2",
+  "delivery_kind": "step",
+  "session_id": "delta_case_a31_035_8e8e2ac8",
+  "anon_case_id": "case_a31_035",
+  "status": "active",
+  "env_done": false,
+  "episode_ended": false,
+  "teacher_step_executed": 4,
+  "next_teacher_step": 5,
+  "max_teacher_steps": 10,
+  "remaining_teacher_steps": 6,
+  "current_env_turn_1based": 6,
+  "remaining_env_turn_budget": 25,
+  "executed_action": "click[description]",
+  "sent_to_env": true,
+  "action_valid": true,
+  "harness_intervention": "none",
+  "intervention_reason": null,
+  "observation": "Instruction: [SEP] 有凉拌海鲜时使用的调味酱料吗？价格在20元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 商用酸爽现捞汁2.5kg桶装海鲜白灼汁凉拌调料海鲜酸辣调味料家用\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+  "observation_char_len": 171,
+  "observation_utf8_bytes": 297,
+  "observation_sha256": "1134d8b30babe740deb1ae0cbf28efca692bd0f766747a49fda912d0d63b1aad",
+  "available_actions": {
+    "has_search_bar": false,
+    "clickables": [
+      "back to search",
+      "< prev"
+    ]
+  },
+  "available_actions_sha256": "7da70331bee5d88a1537268984b6dea96493e74120a305a4c569dc26d592bd06",
+  "truncated": false
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": "sft-v2-teacher-obs-v2",
+  "delivery_kind": "step",
+  "session_id": "delta_case_a31_051_f226d3b1",
+  "anon_case_id": "case_a31_051",
+  "status": "active",
+  "env_done": false,
+  "episode_ended": false,
+  "teacher_step_executed": 1,
+  "next_teacher_step": 2,
+  "max_teacher_steps": 10,
+  "remaining_teacher_steps": 9,
+  "current_env_turn_1based": 3,
+  "remaining_env_turn_budget": 28,
+  "executed_action": "click[back to search]",
+  "sent_to_env": true,
+  "action_valid": true,
+  "harness_intervention": "none",
+  "intervention_reason": null,
+  "observation": "WebShop [SEP] 能不能找下白色的洁牙仪，价格在350-400元之间。。 [SEP] 能不能找下白色的洁牙仪，价格在350-400元之间。。 [SEP] Search\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+  "observation_char_len": 116,
+  "observation_utf8_bytes": 224,
+  "observation_sha256": "0989fd67bb25bf5b8c5601617cb5db903bf5992abca07beca5da08dd6ac899b3",
+  "available_actions": {
+    "has_search_bar": true,
+    "clickables": [
+      "search"
+    ]
+  },
+  "available_actions_sha256": "e6398a35d6641cb51fe81c4c8b3590ddc75704235854a3894b95eee3ef5abc77",
+  "truncated": false
+}

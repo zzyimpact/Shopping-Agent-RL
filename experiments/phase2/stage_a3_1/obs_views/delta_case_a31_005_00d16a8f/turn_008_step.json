@@ -1,0 +1,40 @@
+{
+  "schema_version": "sft-v2-teacher-obs-v2",
+  "delivery_kind": "step",
+  "session_id": "delta_case_a31_005_00d16a8f",
+  "anon_case_id": "case_a31_005",
+  "status": "active",
+  "env_done": false,
+  "episode_ended": false,
+  "teacher_step_executed": 8,
+  "next_teacher_step": 9,
+  "max_teacher_steps": 10,
+  "remaining_teacher_steps": 2,
+  "current_env_turn_1based": 10,
+  "remaining_env_turn_budget": 21,
+  "executed_action": "click[白色【360°旋转支架】手机平板通用]",
+  "sent_to_env": true,
+  "action_valid": true,
+  "harness_intervention": "none",
+  "intervention_reason": null,
+  "observation": "Instruction: [SEP] 我要买一个白色的手机支架，价格在20元以内。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 黑色【360°旋转支架】手机平板通用 [SEP] 白色【360°旋转支架】手机平板通用 [SEP] 旗舰款紫色【全金属】720°旋转可折叠 [SEP] 无极旋转】手机架支架2025新款桌面直播专用支撑架万能通用懒人架子平板电脑ipad多功能床头看追剧小型2024 [SEP] 价格: 5 [SEP] 店铺: 潘胜旗舰店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"颜色分类\": \"白色【360°旋转支架】手机平板通用\"} | 未选规格组: []\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"黑色【360°旋转支架】手机平板通用\", \"白色【360°旋转支架】手机平板通用\", \"旗舰款紫色【全金属】720°旋转可折叠\"]",
+  "observation_char_len": 541,
+  "observation_utf8_bytes": 962,
+  "observation_sha256": "1c68299288c5437d26c53863a9abab8af1ee840657ec975e137f6145c289056c",
+  "available_actions": {
+    "has_search_bar": false,
+    "clickables": [
+      "back to search",
+      "< prev",
+      "description",
+      "features",
+      "reviews",
+      "buy now",
+      "黑色【360°旋转支架】手机平板通用",
+      "白色【360°旋转支架】手机平板通用",
+      "旗舰款紫色【全金属】720°旋转可折叠"
+    ]
+  },
+  "available_actions_sha256": "cba1639fb4689dd6b41cdf4b4e05898baa1b6228afcee2060ddc19ebc14d0197",
+  "truncated": false
+}

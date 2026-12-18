@@ -1,0 +1,39 @@
+{
+  "schema_version": "sft-v2-teacher-obs-v2",
+  "delivery_kind": "step",
+  "session_id": "delta_case_a31_002_9f210ce9",
+  "anon_case_id": "case_a31_002",
+  "status": "active",
+  "env_done": false,
+  "episode_ended": false,
+  "teacher_step_executed": 8,
+  "next_teacher_step": 9,
+  "max_teacher_steps": 10,
+  "remaining_teacher_steps": 2,
+  "current_env_turn_1based": 11,
+  "remaining_env_turn_budget": 20,
+  "executed_action": "click[k1 pro 珍珠白已接入米家app]",
+  "sent_to_env": true,
+  "action_valid": true,
+  "harness_intervention": "none",
+  "intervention_reason": null,
+  "observation": "Instruction: [SEP] 求购一款价格300以内的白色颈椎按摩器。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] k1 pro 珍珠白已接入米家app [SEP] k1 珍珠白ems脉冲 [SEP] 颈椎按摩器接入米家APP颈部按摩仪护颈仪肩颈疏通神器送男友好物 [SEP] 价格: 149 [SEP] 店铺: 京东国际店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"颜色分类\": \"k1 pro 珍珠白已接入米家app\"} | 未选规格组: []\n[价格参考] 当前显示单项标价: 149（进页时商品区间价: 110.0 to 149.0；页面仅展示单个规格组的参考标价，并非叠加总价或最终结算价，请结合商品区间价与自身需求综合判断）\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"k1 pro 珍珠白已接入米家app\", \"k1 珍珠白ems脉冲\"]",
+  "observation_char_len": 548,
+  "observation_utf8_bytes": 932,
+  "observation_sha256": "c56a7c5e2652f1f098c7f5e9b90fb5c97122c36a716f137741bcfc914613c903",
+  "available_actions": {
+    "has_search_bar": false,
+    "clickables": [
+      "back to search",
+      "< prev",
+      "description",
+      "features",
+      "reviews",
+      "buy now",
+      "k1 pro 珍珠白已接入米家app",
+      "k1 珍珠白ems脉冲"
+    ]
+  },
+  "available_actions_sha256": "e1057ebc7d963eb61a93e8206266820baaf6378a7407d909d27a7fd20dc3e544",
+  "truncated": false
+}

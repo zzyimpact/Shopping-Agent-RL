@@ -1,0 +1,33 @@
+{
+  "schema_version": "sft-v2-teacher-obs-v2",
+  "delivery_kind": "step",
+  "session_id": "delta_case_a31_022_9a12f5c0",
+  "anon_case_id": "case_a31_022",
+  "status": "active",
+  "env_done": false,
+  "episode_ended": false,
+  "teacher_step_executed": 1,
+  "next_teacher_step": 2,
+  "max_teacher_steps": 10,
+  "remaining_teacher_steps": 9,
+  "current_env_turn_1based": 4,
+  "remaining_env_turn_budget": 27,
+  "executed_action": "click[features]",
+  "sent_to_env": true,
+  "action_valid": true,
+  "harness_intervention": "none",
+  "intervention_reason": null,
+  "observation": "Instruction: [SEP] 预算在15元左右，帮忙淘一款老料手串。 [SEP] Back to Search [SEP] < Prev [SEP] \n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+  "observation_char_len": 134,
+  "observation_utf8_bytes": 196,
+  "observation_sha256": "7259d82b8acc5adfbb32fa801ef117c41d8cd75bbe7e0867c9c8780503bcb9e6",
+  "available_actions": {
+    "has_search_bar": false,
+    "clickables": [
+      "back to search",
+      "< prev"
+    ]
+  },
+  "available_actions_sha256": "7da70331bee5d88a1537268984b6dea96493e74120a305a4c569dc26d592bd06",
+  "truncated": false
+}

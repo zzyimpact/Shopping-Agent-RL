@@ -1,0 +1,33 @@
+{
+  "schema_version": "sft-v2-teacher-obs-v2",
+  "delivery_kind": "step",
+  "session_id": "delta_case_a31_036_698d17bd",
+  "anon_case_id": "case_a31_036",
+  "status": "active",
+  "env_done": false,
+  "episode_ended": false,
+  "teacher_step_executed": 3,
+  "next_teacher_step": 4,
+  "max_teacher_steps": 10,
+  "remaining_teacher_steps": 7,
+  "current_env_turn_1based": 8,
+  "remaining_env_turn_budget": 23,
+  "executed_action": "click[description]",
+  "sent_to_env": true,
+  "action_valid": true,
+  "harness_intervention": "none",
+  "intervention_reason": null,
+  "observation": "Instruction: [SEP] 想买一套演绎之星系列的洛丽塔服装，预算70元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 现货第五人格cos服小孩子桃乐丝演绎之星裙装lolita二次元裙套装\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+  "observation_char_len": 174,
+  "observation_utf8_bytes": 298,
+  "observation_sha256": "2f1506bdcafabd2f7f1b6b2ba5e872a1a894f309b8947b001f6185cbc1159240",
+  "available_actions": {
+    "has_search_bar": false,
+    "clickables": [
+      "back to search",
+      "< prev"
+    ]
+  },
+  "available_actions_sha256": "7da70331bee5d88a1537268984b6dea96493e74120a305a4c569dc26d592bd06",
+  "truncated": false
+}

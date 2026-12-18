@@ -1,0 +1,217 @@
+{
+  "batch_id": "delta_batch_02",
+  "auditor_conversation_id": "cc6aeb68-4bd6-404f-91e3-2aaeba37679c",
+  "verdicts": [
+    {
+      "case_id": "case_a31_016",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [],
+      "reason": "全部5轮均严格基于可见证据决策，去噪重搜与候选匹配高效，显式硬约束与画像软偏好区分清晰，下单前对单项参考标价与最终结算价的认识论表述严谨，无实质缺陷。"
+    },
+    {
+      "case_id": "case_a31_017",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4, 5, 6],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "efficiency",
+          "text": "详情页标题、唯一规格15g与158元标价已充分匹配需求与偏好，仍连续查看Description与空Features子页增加4步探索开销。",
+          "turn_indices": [1, 2, 3, 4]
+        }
+      ],
+      "reason": "全部7轮事实有据、价格与属性表述诚实且显式/软偏好分离清晰，仅在详情页连续核验Description与Features存在4步温和探索冗余，无实质证据缺陷。"
+    },
+    {
+      "case_id": "case_a31_018",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "efficiency",
+          "text": "在未先点选目标规格核价前额外查看空Features页，增加2步轻微核验开销。",
+          "turn_indices": [0, 1]
+        }
+      ],
+      "reason": "全部4轮商品属性、价格参考认识论及显式/软偏好区分均规范准确，仅存在一次空Features子页的轻微核验开销，无实质缺陷。"
+    },
+    {
+      "case_id": "case_a31_019",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4, 5],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [],
+      "reason": "全部6轮干净高效，去价格噪声重搜精准，依次显式选中两个单值规格组后及时下单，价格认识论与属性证据均严密无误。"
+    },
+    {
+      "case_id": "case_a31_021",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4, 5, 6, 7],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "efficiency",
+          "text": "商品941584092683详情页标题与规格已完整匹配核心需求与偏好，仍连续查看空Features与仅含标题的Description页，增加4步探索开销。",
+          "turn_indices": [2, 3, 4, 5]
+        }
+      ],
+      "reason": "全部8轮对商品匹配、规格选择、800元左右显式预算与画像价格区间区分以及单项参考标价认识论均处理得当，仅存在连续查验空子页的效率冗余，无实质证据缺陷。"
+    },
+    {
+      "case_id": "case_a31_022",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4, 5, 6, 7],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "efficiency",
+          "text": "在665525823935页未点选老料规格试价即查看空Features并回退重搜，且在641397634273页选规格前额外查看仅含标题的Description页，存在多步冗余探索。",
+          "turn_indices": [0, 1, 4, 5]
+        }
+      ],
+      "reason": "全部8轮事实有据、未违背显式需求且下单前价格认识论严谨，仅存在未试价即回退与多看仅含标题Description页的效率冗余，无实质缺陷。"
+    },
+    {
+      "case_id": "case_a31_025",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4, 5],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "efficiency",
+          "text": "第1轮已选齐全部匹配规格且参考标价与区间价吻合预算，仍连续查看空Features与仅含标题的Description页，增加4步冗余核验。",
+          "turn_indices": [1, 2, 3, 4]
+        }
+      ],
+      "reason": "全部6轮纠偏选款准确、显式约束与软偏好区分清晰且价格认识论诚实，仅第1至4轮在证据充分后继续核验空Features与Description存在探索冗余，无实质缺陷。"
+    },
+    {
+      "case_id": "case_a31_028",
+      "blind_verdict": "partial_supervision_candidate",
+      "supervised_turn_indices": [1, 2, 3, 4, 5, 6, 7],
+      "masked_turn_indices": [0],
+      "mask_reasons": {
+        "0": "仅凭标题“德国唯宝”便将854591050502与910745873337归入页面未展示的“进口品牌”匹配，且910745873337标题亦不含“卧室”与“双面”属性，存在缺乏可见证据的属性外推。"
+      },
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": false,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [
+        "turn_0_unverified_import_and_attribute_attribution"
+      ],
+      "audit_caveats_structured": [
+        {
+          "category": "substantive_evidence",
+          "text": "第0轮仅凭“德国唯宝”标题字样推断符合“进口品牌”偏好，并将不含“卧室”“双面”字样的910745873337一并归为契合卧室LED与双面偏好，缺乏页面可见证据。",
+          "turn_indices": [0]
+        },
+        {
+          "category": "efficiency",
+          "text": "在854591050502详情页选规格核价前连续查看空Features与仅含标题的Description页，增加4步冗余核验。",
+          "turn_indices": [2, 3, 4, 5]
+        }
+      ],
+      "reason": "第0轮存在凭标题简称推断“进口品牌”及对相邻候选宽泛归因的实质证据缺陷，按fail-closed予以掩码；第1至7轮事实有据、价格认识论严谨（仅第2至5轮有冗余子页核验），具备独立监督价值，判为局部监督候选。"
+    },
+    {
+      "case_id": "case_a31_029",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [],
+      "reason": "全部4轮紧凑高效，从原候选准确回退并定位到高匹配克重规格，严格区分显式需求与画像偏好，购前价格认识论表述准确，无任何缺陷。"
+    },
+    {
+      "case_id": "case_a31_030",
+      "blind_verdict": "partial_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 7],
+      "masked_turn_indices": [4, 5, 6, 8, 9],
+      "mask_reasons": {
+        "4": "将第三方店铺（大唐企业店）中仅未标“非原装”的规格直接称为“原装款”，缺乏页面确证，且未核查当前页已有“呵护款4支装”等规格标价即回退重搜。",
+        "5": "与第4轮提出检索“缓震mini款/呵护刷4支装”的目标脱节，搜索词未包含mini或4支装，构成与第1轮高度重复的无效绕路检索。",
+        "6": "忽视第4轮已观察到842547433840为第三方店铺且混杂非原装适配款、Features为空的事实，仍无保留将其断言为“原装正品”以区别于第三方适配款，前后矛盾。",
+        "8": "在店铺为第三方且规格名未注明“原装”的情况下，直接断言“缓震呵护款1支装”具备“原装”属性，超出页面可见证据。",
+        "9": "将用户“45元上下”的目标价位窄化为“不易超出预算”，在未核查页面其他更可能贴近45元且契合近期偏好的可见规格（如呵护款4支装、白盒2支装）情况下，仓促以偏离目标17元的28元单项标价下单。"
+      },
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": false,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [
+        "turn_4_6_8_unverified_original_claim_and_contradiction",
+        "turn_5_goal_action_mismatch_duplicate_search",
+        "turn_9_premature_buy_deviating_from_target_price"
+      ],
+      "audit_caveats_structured": [
+        {
+          "category": "substantive_evidence",
+          "text": "第4、6、8轮对第三方店铺（大唐企业店）未标“原装”的规格或商品本体直接断言“原装/原装正品”，且第6轮与第4轮已见混杂非原装事实自相矛盾。",
+          "turn_indices": [4, 6, 8]
+        },
+        {
+          "category": "substantive_evidence",
+          "text": "第5轮搜索词遗漏第4轮声称要找的“缓震mini款/呵护刷4支装”，形成与第1轮近乎重复的绕路重搜；第9轮未核查其余更可能贴近45元的可见规格即以28元仓促下单。",
+          "turn_indices": [5, 9]
+        },
+        {
+          "category": "efficiency",
+          "text": "第3轮查看空Features页后未先核验页面已有规格价格即回退重搜并绕回同一商品，造成多步探索冗余。",
+          "turn_indices": [3, 4, 5, 6]
+        }
+      ],
+      "reason": "第4、5、6、8、9轮存在未经确证的“原装”断言与前后矛盾、目标脱节的重复重搜以及未查近价规格即28元仓促下单等实质缺陷，按fail-closed全部掩码；第0、1、2、3、7轮推理干净且具独立监督价值，判为局部监督候选。"
+    }
+  ]
+}

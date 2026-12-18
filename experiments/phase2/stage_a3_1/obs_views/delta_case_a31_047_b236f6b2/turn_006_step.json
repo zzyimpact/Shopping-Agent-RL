@@ -1,0 +1,33 @@
+{
+  "schema_version": "sft-v2-teacher-obs-v2",
+  "delivery_kind": "step",
+  "session_id": "delta_case_a31_047_b236f6b2",
+  "anon_case_id": "case_a31_047",
+  "status": "active",
+  "env_done": false,
+  "episode_ended": false,
+  "teacher_step_executed": 6,
+  "next_teacher_step": 7,
+  "max_teacher_steps": 10,
+  "remaining_teacher_steps": 4,
+  "current_env_turn_1based": 8,
+  "remaining_env_turn_budget": 23,
+  "executed_action": "click[description]",
+  "sent_to_env": true,
+  "action_valid": true,
+  "harness_intervention": "none",
+  "intervention_reason": null,
+  "observation": "Instruction: [SEP] 找一款美式黑咖啡浓缩咖啡液，价格在30元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 3盒 特价 挪瓦NOWWA美式黑咖啡8倍浓缩0糖0脂美式风味浓咖啡150g\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+  "observation_char_len": 175,
+  "observation_utf8_bytes": 289,
+  "observation_sha256": "999debc2b70f86439782f114725ddb5106bc775e6746cbcd2e091f585fcc098b",
+  "available_actions": {
+    "has_search_bar": false,
+    "clickables": [
+      "back to search",
+      "< prev"
+    ]
+  },
+  "available_actions_sha256": "7da70331bee5d88a1537268984b6dea96493e74120a305a4c569dc26d592bd06",
+  "truncated": false
+}

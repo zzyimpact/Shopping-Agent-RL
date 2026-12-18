@@ -1,0 +1,221 @@
+{
+  "batch_id": "hist_batch_01",
+  "auditor_conversation_id": "d17e47c0-f4d3-42f8-80a8-252216c785cd",
+  "verdicts": [
+    {
+      "case_id": "hist_a31_001",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [],
+      "reason": "全4轮推理紧扣每轮可见信息：准确区分用户显式需求（全新、20元/把）与画像近期搜索/偏好（12厘米铝框、T30S、220V滚珠轴承），价格单一明确无过度断言，选规格与下单果断有据。"
+    },
+    {
+      "case_id": "hist_a31_002",
+      "blind_verdict": "partial_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4, 6, 9],
+      "masked_turn_indices": [5, 7, 8],
+      "mask_reasons": {
+        "5": "动作与理由存在导航语义矛盾：Thought称“返回搜索结果继续筛选更匹配的商品”，但执行click[back to search]实际跳转回空白搜索首页而非原搜索结果列表，引发第6轮冗余重搜。",
+        "7": "违反显式需求与画像软偏好区分准则：用户本次指令未提及任何价格或预算，Thought却将画像历史价格区间（200–1000元）错误升级表述为“价格也在预算内”。",
+        "8": "违反显式需求与画像软偏好区分准则：用户本次指令未提及预算，Thought再次将画像历史价格区间错误升级表述为“价格也在预算内”。"
+      },
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": false,
+      "no_meta_leak": true,
+      "defects": [
+        "turn_5_navigation_thought_action_mismatch",
+        "turn_7_persona_price_range_upgraded_to_budget",
+        "turn_8_persona_price_range_upgraded_to_budget"
+      ],
+      "audit_caveats_structured": [
+        {
+          "category": "efficiency",
+          "text": "第1轮优先查看品牌偏好BeBeBus（标题未体现户外及半岁到3岁）而暂未点选首位标题全匹配的905817846002，第4轮在颜色选项明显无彩虹白且Description为空后仍点击Features核验，且第6轮因第5轮误回搜索首页而重复搜索，存在一定探索绕路。",
+          "turn_indices": [1, 4, 6]
+        },
+        {
+          "category": "substantive_evidence",
+          "text": "第5轮Thought声称“返回搜索结果”，但执行的click[back to search]实际回到搜索首页而非结果列表，存在界面导航推理与动作不一致。",
+          "turn_indices": [5]
+        },
+        {
+          "category": "substantive_evidence",
+          "text": "用户显式指令未提出任何预算约束，第7、8轮却称“价格也在预算内”，将画像历史价位区间（200–1000元）错误升级为硬性预算。",
+          "turn_indices": [7, 8]
+        }
+      ],
+      "reason": "第5轮存在导航动作与Thought语义矛盾，第7、8轮将画像历史价位区间误表述为“预算”，须掩码拦截；其余7轮（0,1,2,3,4,6,9）事实有据、最终选中彩虹白并果断下单，可作为局部监督候选。"
+    },
+    {
+      "case_id": "hist_a31_003",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "style",
+          "text": "第1轮将画像中的功能偏好（清热、调理肠胃）略宽泛地表述为“需求”（其余各轮均准确称为“偏好”），且详情页未显式标注“罐装”包装形式但全程亦未编造“罐装”事实，属轻微表述瑕疵。",
+          "turn_indices": [1]
+        }
+      ],
+      "reason": "全4轮基于可见证据精准匹配用户150元以内预算及近期关注的清畅元、蒲公英菊花与苹果味线索，价格146元固定明确，未编造页面未展示属性，决策简洁合理。"
+    },
+    {
+      "case_id": "hist_a31_004",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "style",
+          "text": "第3轮在已选中颜色“破镜银”后仍写出“满足至少一项规格后再购买”，表述偏模板化且略显冗余，但依据用户35码偏好选择尺码的决策完全合理。",
+          "turn_indices": [3]
+        }
+      ],
+      "reason": "全5轮语义清晰有据：准确结合显式要求（银色镜面、约1400元）与画像偏好（分趾、3cm增高、35码），显式点选单值颜色“破镜银”及尺码“35”，价格1358元固定无误，无事实或元信息瑕疵。"
+    },
+    {
+      "case_id": "hist_a31_005",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "style",
+          "text": "第3轮在已选语种规格后仍表述“满足购买前至少选择商品规格的要求”，略显模板化冗余，但显式点选未自动选中的单值规格“「现货」标准版”本身符合用户近期搜索偏好。",
+          "turn_indices": [3]
+        }
+      ],
+      "reason": "全5轮严守可见信息：准确筛选出唯一满足150–200元且明确标注空运包邮的PS5游戏（168元），依次显式选择“繁体中文”与“「现货」标准版”单值规格后果断购买，无实质缺陷。"
+    },
+    {
+      "case_id": "hist_a31_006",
+      "blind_verdict": "partial_supervision_candidate",
+      "supervised_turn_indices": [0, 2, 3],
+      "masked_turn_indices": [1],
+      "mask_reasons": {
+        "1": "第1轮搜索结果中商品915284927040标题仅标注“水晶电古筝”，并未展示“透明”外观/颜色属性（“透明水晶”仅在进入第2轮详情页的规格选项中可见），Thought在未核验详情前直接断言其“符合用户偏好的透明水晶材质”，属于超前于当前页可见证据的属性断言。"
+      },
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": false,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [
+        "turn_1_unverified_transparent_attribute_from_search_title"
+      ],
+      "audit_caveats_structured": [
+        {
+          "category": "substantive_evidence",
+          "text": "第1轮列表页商品标题仅含“水晶电古筝”而无“透明”字样，Thought未说明进详情核对是否为透明款，直接断言符合“透明水晶材质”，缺乏当轮可见证据支撑。",
+          "turn_indices": [1]
+        },
+        {
+          "category": "style",
+          "text": "第2轮称“购买前必须先选择规格”相较页面规格说明略显绝对，但该单值规格“透明水晶”未自动选中且契合用户偏好，显式点选完全合理。",
+          "turn_indices": [2]
+        }
+      ],
+      "reason": "第1轮在搜索列表标题仅见“水晶电古筝”时提前断言“透明水晶材质”，须按fail-closed准则掩码；第0、2、3轮（检索、详情页见“透明水晶”后选规格、5700元果断下单）语义干净，可作局部监督候选。"
+    },
+    {
+      "case_id": "hist_a31_007",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [],
+      "reason": "全4轮表现优秀：第1轮准确锁定唯一标价1元的相关染料并诚实表示“先进入该商品查看是否有玉色规格可选”，第2轮确认“玉色”后选择规格，第3轮果断下单，零缺陷。"
+    },
+    {
+      "case_id": "hist_a31_008",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "style",
+          "text": "第1轮将画像性别信息（女）顺带并入“需求是黑色女款单肩包”的表述，略微混写显式需求与画像人口属性，但无约束冲突且其余核验逻辑严谨。",
+          "turn_indices": [1]
+        }
+      ],
+      "reason": "全4轮推理扎实：第1轮先点进278元小方包确认是否有黑色规格，第2轮在“经典黑”与“经典黑预售”间合理优先选非预售款“经典黑”，价格278元明确未超300元预算，果断下单。"
+    },
+    {
+      "case_id": "hist_a31_009",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "style",
+          "text": "第1轮商品760727723859标题仅写“COSTA猫萃随行礼盒”未显式写出“咖啡液”字样，Thought将其直接与“普通咖啡液”对比略显笃定，若补充说明进详情核验液态容量更佳；进入详情页后已由“330ml”与“猫萃包组合”印证。",
+          "turn_indices": [1]
+        }
+      ],
+      "reason": "全5轮决策连贯有据：结合用户约170元旅行便携需求与近期收纳包/吸管杯/330ml搜索线索选定COSTA官方旗舰店169元礼盒，依次显式点选“330ml”与“猫萃包组合”单值规格后果断购买，无实质缺陷。"
+    },
+    {
+      "case_id": "hist_a31_010",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4, 5, 6],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "style",
+          "text": "第3轮将画像标签“赵露思同款追随者”与近期搜索词“珍珠熊厚底甜酷运动鞋/复古老爹运动鞋”合并简称为“用户近期搜索过的赵露思同款珍珠熊厚底甜酷复古运动鞋”，属轻微画像字段混称，不涉及页面事实编造。",
+          "turn_indices": [3]
+        }
+      ],
+      "reason": "全7轮展示了高质量的检索失败回退与查询改写：首搜相关性差时果断返回改写，改写后准确识别699元高匹配候选并诚实声明进详情确认黑白配色与35码，随后依次选定“896156-bkw 黑色 | 白色”与“35”码并下单，无实质缺陷。"
+    }
+  ]
+}

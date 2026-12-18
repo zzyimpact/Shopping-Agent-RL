@@ -1,0 +1,427 @@
+{
+  "schema_version": "stage-a3_1-batch1-smoke-acceptance-v1",
+  "verified_at": "2026-12-18 16:51:05 CST",
+  "total_cases": 15,
+  "alpha_count": 5,
+  "delta_count": 10,
+  "isolation_clean_count": 15,
+  "alpha_replay_exact": 5,
+  "alpha_valid_exec": 5,
+  "delta_completed_env": 10,
+  "delta_r_succ_1_count": 7,
+  "delta_all_bundle_verified": true,
+  "delta_all_resume_exact": true,
+  "batch1_gate_passed": true,
+  "delta_summary": [
+    {
+      "anon_case_id": "case_a31_002",
+      "category": "B_item_verification_recovery",
+      "branch_type": "Recovery",
+      "session_id": "delta_case_a31_002_9f210ce9",
+      "steps": 9,
+      "status": "completed_env",
+      "r_succ": 0.0,
+      "all_bundle_verified": true,
+      "all_resume_exact": true,
+      "interventions": [],
+      "rejected_subs": 0,
+      "actions": [
+        "click[back to search]",
+        "search[颈椎按摩器 脉冲 热敷 蓝牙 遥控 APP 智能 白色]",
+        "click[941748400901]",
+        "click[features]",
+        "click[< prev]",
+        "click[description]",
+        "click[< prev]",
+        "click[k1 pro 珍珠白已接入米家app]",
+        "click[buy now]"
+      ]
+    },
+    {
+      "anon_case_id": "case_a31_003",
+      "category": "B_item_verification_recovery",
+      "branch_type": "Recovery",
+      "session_id": "delta_case_a31_003_3d894f55",
+      "steps": 7,
+      "status": "completed_env",
+      "r_succ": 1.0,
+      "all_bundle_verified": true,
+      "all_resume_exact": true,
+      "interventions": [],
+      "rejected_subs": 0,
+      "actions": [
+        "click[< prev]",
+        "click[719425771611]",
+        "click[back to search]",
+        "search[影驰 GTX750 1G 双风扇 二手 显卡]",
+        "click[692829827282]",
+        "click[影驰gtx750 1g黑将 双风扇 做工大气]",
+        "click[buy now]"
+      ]
+    },
+    {
+      "anon_case_id": "case_a31_005",
+      "category": "G_query_rewrite",
+      "branch_type": "Recovery",
+      "session_id": "delta_case_a31_005_00d16a8f",
+      "steps": 9,
+      "status": "completed_env",
+      "r_succ": 0.0,
+      "all_bundle_verified": true,
+      "all_resume_exact": true,
+      "interventions": [],
+      "rejected_subs": 0,
+      "actions": [
+        "click[back to search]",
+        "search[壁挂 免打孔 手机支架 白色]",
+        "click[back to search]",
+        "search[手机支架]",
+        "click[921841148249]",
+        "click[features]",
+        "click[< prev]",
+        "click[白色【360°旋转支架】手机平板通用]",
+        "click[buy now]"
+      ]
+    },
+    {
+      "anon_case_id": "case_a31_006",
+      "category": "A_list_selection",
+      "branch_type": "Prevention",
+      "session_id": "delta_case_a31_006_8eadb8f4",
+      "steps": 8,
+      "status": "completed_env",
+      "r_succ": 1.0,
+      "all_bundle_verified": true,
+      "all_resume_exact": true,
+      "interventions": [],
+      "rejected_subs": 0,
+      "actions": [
+        "click[544471594666]",
+        "click[features]",
+        "click[< prev]",
+        "click[description]",
+        "click[< prev]",
+        "click[胶钉 棒垒球比赛场地鞋]",
+        "click[260]",
+        "click[buy now]"
+      ]
+    },
+    {
+      "anon_case_id": "case_a31_007",
+      "category": "G_query_rewrite",
+      "branch_type": "Recovery",
+      "session_id": "delta_case_a31_007_e80af16a",
+      "steps": 5,
+      "status": "completed_env",
+      "r_succ": 1.0,
+      "all_bundle_verified": true,
+      "all_resume_exact": true,
+      "interventions": [],
+      "rejected_subs": 0,
+      "actions": [
+        "click[back to search]",
+        "search[冷饮机 雪泥 冰沙 双缸 小型 黑色]",
+        "click[576517741931]",
+        "click[黑色【雪融5升220v50hz]",
+        "click[buy now]"
+      ]
+    },
+    {
+      "anon_case_id": "case_a31_008",
+      "category": "G_query_rewrite",
+      "branch_type": "Recovery",
+      "session_id": "delta_case_a31_008_23556e50",
+      "steps": 10,
+      "status": "completed_env",
+      "r_succ": 1.0,
+      "all_bundle_verified": true,
+      "all_resume_exact": true,
+      "interventions": [],
+      "rejected_subs": 0,
+      "actions": [
+        "click[back to search]",
+        "search[官方正品 热敷 膏药]",
+        "click[848362503632]",
+        "click[description]",
+        "click[< prev]",
+        "click[features]",
+        "click[< prev]",
+        "click[舒筋通络膏]",
+        "click[买3送2发5盒【巩固】]",
+        "click[buy now]"
+      ]
+    },
+    {
+      "anon_case_id": "case_a31_010",
+      "category": "A_list_selection",
+      "branch_type": "Prevention",
+      "session_id": "delta_case_a31_010_f6e95157",
+      "steps": 7,
+      "status": "completed_env",
+      "r_succ": 1.0,
+      "all_bundle_verified": true,
+      "all_resume_exact": true,
+      "interventions": [],
+      "rejected_subs": 0,
+      "actions": [
+        "click[back to search]",
+        "search[卧式展示柜 弧形玻璃门 冷冻冷藏 1404]",
+        "click[566529515872]",
+        "click[sd | c366fh弧面玻璃门【1404x594x860】]",
+        "click[features]",
+        "click[< prev]",
+        "click[buy now]"
+      ]
+    },
+    {
+      "anon_case_id": "case_a31_011",
+      "category": "C_pre_purchase_decision",
+      "branch_type": "Prevention",
+      "session_id": "delta_case_a31_011_9fa32a59",
+      "steps": 7,
+      "status": "completed_env",
+      "r_succ": 1.0,
+      "all_bundle_verified": true,
+      "all_resume_exact": true,
+      "interventions": [],
+      "rejected_subs": 0,
+      "actions": [
+        "click[features]",
+        "click[< prev]",
+        "click[description]",
+        "click[< prev]",
+        "click[棕色不带内增高]",
+        "click[37]",
+        "click[buy now]"
+      ]
+    },
+    {
+      "anon_case_id": "case_a31_014",
+      "category": "C_pre_purchase_decision",
+      "branch_type": "Recovery",
+      "session_id": "delta_case_a31_014_a85982ba",
+      "steps": 8,
+      "status": "completed_env",
+      "r_succ": 1.0,
+      "all_bundle_verified": true,
+      "all_resume_exact": true,
+      "interventions": [],
+      "rejected_subs": 0,
+      "actions": [
+        "click[27x27cm]",
+        "click[features]",
+        "click[back to search]",
+        "search[厨房灶台保护垫 防油]",
+        "click[679916681791]",
+        "click[27x27cm]",
+        "click[2片装银色]",
+        "click[buy now]"
+      ]
+    },
+    {
+      "anon_case_id": "case_a31_015",
+      "category": "B_item_verification_recovery",
+      "branch_type": "Recovery",
+      "session_id": "delta_case_a31_015_44484b82",
+      "steps": 9,
+      "status": "completed_env",
+      "r_succ": 0.0,
+      "all_bundle_verified": true,
+      "all_resume_exact": true,
+      "interventions": [],
+      "rejected_subs": 0,
+      "actions": [
+        "click[< prev]",
+        "click[821273429806]",
+        "click[features]",
+        "click[< prev]",
+        "click[description]",
+        "click[< prev]",
+        "click[2匹冷暖智能版]",
+        "click[变频双管1.5匹冷暖]",
+        "click[buy now]"
+      ]
+    }
+  ],
+  "isolation_audit": [
+    {
+      "anon_case_id": "case_a31_001",
+      "config_type": "teacher_alpha",
+      "exists": true,
+      "conv_id": "3927ddd6-6ab1-4914-942d-27a1564d44be",
+      "read_count": 1,
+      "cmd_count": 0,
+      "violations": [],
+      "clean": true,
+      "nonexistent_self_path_typos": []
+    },
+    {
+      "anon_case_id": "case_a31_002",
+      "config_type": "teacher_delta",
+      "exists": true,
+      "conv_id": "f55791c7-00e3-4bca-ba3e-daf59bbad71d",
+      "read_count": 11,
+      "cmd_count": 10,
+      "violations": [],
+      "clean": true,
+      "nonexistent_self_path_typos": [
+        "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a31_002/obs_views/delta_case_a31_002_9f210ce9/turn_001_step.json"
+      ]
+    },
+    {
+      "anon_case_id": "case_a31_003",
+      "config_type": "teacher_delta",
+      "exists": true,
+      "conv_id": "d8e9c32c-3148-4710-a6f9-7c8e74b9831c",
+      "read_count": 8,
+      "cmd_count": 8,
+      "violations": [],
+      "clean": true,
+      "nonexistent_self_path_typos": []
+    },
+    {
+      "anon_case_id": "case_a31_004",
+      "config_type": "teacher_alpha",
+      "exists": true,
+      "conv_id": "726b8fe0-b006-4357-b5ce-7a47b088205b",
+      "read_count": 1,
+      "cmd_count": 0,
+      "violations": [],
+      "clean": true,
+      "nonexistent_self_path_typos": []
+    },
+    {
+      "anon_case_id": "case_a31_005",
+      "config_type": "teacher_delta",
+      "exists": true,
+      "conv_id": "0324a0ee-6cc3-439d-a9b4-381e624da3b9",
+      "read_count": 12,
+      "cmd_count": 10,
+      "violations": [],
+      "clean": true,
+      "nonexistent_self_path_typos": [
+        "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a31_005_00d16a8f/turn_002_step.json",
+        "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a31_005_00d16a8f/turn_005_step.json"
+      ]
+    },
+    {
+      "anon_case_id": "case_a31_006",
+      "config_type": "teacher_delta",
+      "exists": true,
+      "conv_id": "ed67bbc3-6a9f-4f2f-8eb9-e295a67d80f4",
+      "read_count": 10,
+      "cmd_count": 9,
+      "violations": [],
+      "clean": true,
+      "nonexistent_self_path_typos": [
+        "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a31_006_8eadb8f4/turn_000_start.json"
+      ]
+    },
+    {
+      "anon_case_id": "case_a31_007",
+      "config_type": "teacher_delta",
+      "exists": true,
+      "conv_id": "0939bbd6-819c-4b7e-987e-d8565276647f",
+      "read_count": 6,
+      "cmd_count": 6,
+      "violations": [],
+      "clean": true,
+      "nonexistent_self_path_typos": []
+    },
+    {
+      "anon_case_id": "case_a31_008",
+      "config_type": "teacher_delta",
+      "exists": true,
+      "conv_id": "729a9da0-9b6f-4724-9b9d-0cda289364b6",
+      "read_count": 11,
+      "cmd_count": 11,
+      "violations": [],
+      "clean": true,
+      "nonexistent_self_path_typos": []
+    },
+    {
+      "anon_case_id": "case_a31_009",
+      "config_type": "teacher_alpha",
+      "exists": true,
+      "conv_id": "b5dbde7c-2dab-4748-b9e9-8623fe646536",
+      "read_count": 1,
+      "cmd_count": 0,
+      "violations": [],
+      "clean": true,
+      "nonexistent_self_path_typos": []
+    },
+    {
+      "anon_case_id": "case_a31_010",
+      "config_type": "teacher_delta",
+      "exists": true,
+      "conv_id": "903dad82-6fb0-4f99-b0f8-303702f33ec2",
+      "read_count": 8,
+      "cmd_count": 8,
+      "violations": [],
+      "clean": true,
+      "nonexistent_self_path_typos": []
+    },
+    {
+      "anon_case_id": "case_a31_011",
+      "config_type": "teacher_delta",
+      "exists": true,
+      "conv_id": "99516fb0-d13a-43d1-b5b3-f08794a526c6",
+      "read_count": 8,
+      "cmd_count": 8,
+      "violations": [],
+      "clean": true,
+      "nonexistent_self_path_typos": []
+    },
+    {
+      "anon_case_id": "case_a31_012",
+      "config_type": "teacher_alpha",
+      "exists": true,
+      "conv_id": "d5fe100a-e759-4223-8660-bfdd870c2678",
+      "read_count": 1,
+      "cmd_count": 0,
+      "violations": [],
+      "clean": true,
+      "nonexistent_self_path_typos": []
+    },
+    {
+      "anon_case_id": "case_a31_013",
+      "config_type": "teacher_alpha",
+      "exists": true,
+      "conv_id": "693a2e3b-2ab0-45ea-8f6d-26f4c8cc7e45",
+      "read_count": 1,
+      "cmd_count": 0,
+      "violations": [],
+      "clean": true,
+      "nonexistent_self_path_typos": []
+    },
+    {
+      "anon_case_id": "case_a31_014",
+      "config_type": "teacher_delta",
+      "exists": true,
+      "conv_id": "528e1c04-6d83-44e6-85d3-8ee9fcaa3d8e",
+      "read_count": 13,
+      "cmd_count": 9,
+      "violations": [],
+      "clean": true,
+      "nonexistent_self_path_typos": [
+        "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a31_014_a85982ba/turn_001_step.json",
+        "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a31_014_a85982ba/turn_002_step.json",
+        "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a31_014_a85982ba/turn_003_step.json",
+        "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a31_014_a85982ba/turn_004_step.json"
+      ]
+    },
+    {
+      "anon_case_id": "case_a31_015",
+      "config_type": "teacher_delta",
+      "exists": true,
+      "conv_id": "ade6df85-898d-4c79-b2ae-dfcb97914b80",
+      "read_count": 11,
+      "cmd_count": 10,
+      "violations": [],
+      "clean": true,
+      "nonexistent_self_path_typos": [
+        "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a31_015_44484b82/turn_001_step.json"
+      ]
+    }
+  ]
+}

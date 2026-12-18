@@ -1,0 +1,1277 @@
+{
+  "schema_version": "sft-v2-delta-session-v2",
+  "session_id": "delta_case_a31_047_b236f6b2",
+  "anon_case_id": "case_a31_047",
+  "source_candidate_id": "a31_908343721593_t2_d",
+  "task_id": "908343721593",
+  "scenario": "single_persona",
+  "config_type": "teacher_delta",
+  "isolation_level": "restricted_context_procedural",
+  "teacher_actor": "teacher_sub_delta_a31",
+  "harness_version": "v2.2-v2_default",
+  "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+  "env_seed": 1,
+  "max_turns": 30,
+  "branch_turn_1based": 2,
+  "max_teacher_steps": 10,
+  "start_replay_verification_status": "verified_exact",
+  "start_replay_verified_fields": [
+    "branch.available_actions",
+    "branch.env_seed",
+    "branch.policy_observation_sent",
+    "branch.tracker_state_snapshot",
+    "branch.turn_1based",
+    "config.env_seed",
+    "config.harness_config_sha256",
+    "turn.action_valid",
+    "turn.available_actions",
+    "turn.executed_action",
+    "turn.harness_intervention",
+    "turn.intervention_category",
+    "turn.intervention_reason",
+    "turn.normalized_action",
+    "turn.policy_observation_raw",
+    "turn.policy_observation_sent",
+    "turn.post_step_available_actions",
+    "turn.post_step_observation_sent",
+    "turn.raw_extracted_action",
+    "turn.raw_model_response",
+    "turn.sent_to_env",
+    "turn.tracker_state_snapshot"
+  ],
+  "start_replay_unverifiable_fields": [
+    "branch.policy_observation_raw"
+  ],
+  "created_at": "2026-12-18 16:57:16 CST",
+  "updated_at": "2026-12-18 16:59:36 CST",
+  "status": "completed_env",
+  "stop_status": "terminal_done",
+  "stop_note": null,
+  "env_done": true,
+  "prefix_replay_s": 0.023,
+  "env_step_total_s": 0.656,
+  "prefix_raw_responses": [
+    "Thought: 根据用户需求，寻找一款美式黑咖啡浓缩咖啡液，价格在30元左右。结合用户最近的搜索关键词和兴趣偏好，优先考虑“隅田川”品牌，因为其偏好程度高，同时满足提神、方便携带等功能需求。首先进行搜索以缩小范围。\nAction: search[美式黑咖啡浓缩咖啡液 隅田川 30元]"
+  ],
+  "prefix_messages": [
+    {
+      "role": "system",
+      "content": "你正在进行一次网上购物模拟，目标是从商品库中选购最符合需求的商品。\n我会提供他们的目标商品以及个人文档。请注意，商品库中存在大量同类商品，你必须通过合理操作，综合分析用户需求和当前页面信息，最终购买到最符合用户要求的商品。\n购物流程采用多轮对话形式，每一轮我会提供当前页面的观察结果，以及你可执行的操作列表。你需要根据当前状态和可选操作，选择并执行最合适的一步。\n\n操作分为两类：\n1. 搜索操作\n    格式：search[关键词]\n    你可以根据当前需求，自主决定搜索关键词。\n    只有在搜索功能可用时，才能使用该操作。\n2. 点击操作\n    格式：click[值]\n    你只能点击当前可用操作列表中的按钮或选项，值必须严格对应操作列表中的内容。\n\n规则说明：\n1. 在点击【购买】前，必须至少选择一个商品规格（如颜色、尺码等）。\n2. 你的目标是综合所有已知信息，通过搜索、筛选和选择，最终购买到“最符合需求的”商品，而非随意购买任意商品。\n3. 如果你给出的操作在当前环境中不可执行，则页面不会有任何变化。\n4. 提示：当你点击某一个商品规格时，页面其他信息不会发生变化，但该规格会被选中。请据此判断后续操作。\n\n输出格式\n在每一步，你必须按照下面格式输出：\nThought: 简要说明你在当前状态下的思考过程和操作依据。\nAction: 用规定格式输出你选择的操作。\n\n用户的个人文档是：{\"交易特征\": {\"优惠券使用率\": 0.3, \"复购率\": 0.65, \"平均客单价\": 85.5, \"支付方式偏好\": \"微信支付\", \"是否促销敏感\": true, \"近30天消费金额\": 560.5, \"近90天订单数\": 12}, \"人口属性\": {\"会员等级\": \"黄金会员\", \"年龄段\": \"25-34, \", \"性别\": \"男\", \"消费等级\": \"中\"}, \"兴趣偏好\": {\"品牌偏好\": [{\"偏好程度\": \"中\", \"品牌名称\": \"雀巢\"}, {\"偏好程度\": \"中\", \"品牌名称\": \"三顿半\"}, {\"偏好程度\": \"高\", \"品牌名称\": \"隅田川\"}], \"商品属性偏好\": {\"价格区间\": {\"最大值\": 100, \"最小值\": 20}, \"功能\": [\"提神\", \"减肥\", \"方便携带\"], \"尺码偏好\": {\"上衣\": \", \", \"内衣\": \", \", \"裙装\": \", \", \"裤子\": \", \", \"鞋码\": \", \"}, \"材质\": [\"塑料\", \"铝箔\"], \"颜色\": [\"黑色\", \"棕色\"], \"风格\": [\"简约\", \"实用\"]}, \"类目偏好\": {\"数码家电\": \"中\", \"服饰鞋包\": \"低\", \"食品饮料\": \"高\"}}, \"地区信息\": {\"区县\": \"南山区\", \"城市\": \"深圳市\", \"时区\": \"UTC+8, \", \"省份\": \"广东省\"}, \"最后更新时间\": \"2023-10-15T09:45:00Z\", \"注册时间\": \"2022-03-15T14:22:00Z\", \"注册渠道\": \"App\", \"用户标签\": [\"价格敏感型\", \"咖啡爱好者\", \"上班族\", \"健康饮食关注者\"], \"行为特征\": {\"常用设备\": \"安卓手机\", \"日均浏览时长\": 1200, \"最近14天关注店铺\": [], \"最近14天加购商品\": [], \"最近14天搜索关键词\": [\"特价款0糖0脂肪8倍浓缩咖啡液\", \"一盒十条装单只15克的浓缩咖啡液\"], \"最近14天收藏商品\": [], \"活跃时间段\": [12, 19, 22], \"近7天访问次数\": 8}}"
+    },
+    {
+      "role": "user",
+      "content": "找一款美式黑咖啡浓缩咖啡液，价格在30元左右。\n\n搜索功能是否可用: True\n\n可点击的按钮: []"
+    },
+    {
+      "role": "assistant",
+      "content": "Thought: 根据用户需求，寻找一款美式黑咖啡浓缩咖啡液，价格在30元左右。结合用户最近的搜索关键词和兴趣偏好，优先考虑“隅田川”品牌，因为其偏好程度高，同时满足提神、方便携带等功能需求。首先进行搜索以缩小范围。\nAction: search[美式黑咖啡浓缩咖啡液 隅田川 30元]"
+    },
+    {
+      "role": "user",
+      "content": "Instruction: [SEP] 找一款美式黑咖啡浓缩咖啡液，价格在30元左右。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 920580427030 [SEP] 隅田川小红条意式咖啡液15ml*50条浓缩黑咖啡 [SEP] 159.0 [SEP] 680303286035 [SEP] 隅田川意式速溶锁鲜小红条速溶美式冷萃咖啡萃取液浓缩液偶田川 [SEP] 199.0 [SEP] 670687474285 [SEP] 隅田川胶囊咖啡液生椰拿铁意式浓缩冷萃冰美式液体咖啡百搭锁鲜 [SEP] 49.0 to 89.0 [SEP] 748453636750 [SEP] 【进口】隅田川胶囊咖啡液浓缩液鲜萃黑咖啡意式风味10g*8颗*2盒 [SEP] 89.0 [SEP] 729626756951 [SEP] 隅田川锁鲜小红条意式速溶咖啡浓缩液冰美式拿铁黑咖啡萃取液条装 [SEP] 99.0 to 199.0 [SEP] 890807694290 [SEP] 冷萃隅浓缩咖啡液袋装原液冰美式拿铁提神黑咖啡速溶冲泡0脂减燃 [SEP] 10.0 to 29.0 [SEP] 801254618832 [SEP] 【自营】【赠送胶囊咖啡机】隅田川精萃浓缩系列胶囊咖啡 60颗 [SEP] 699.0 [SEP] 647054443185 [SEP] 隅田川速溶黑咖啡冷萃冻干咖啡粉美式咖啡0蔗糖100条 [SEP] 59.0 [SEP] 921760392642 [SEP] 隅田川即饮美式黑咖啡1L0糖0脂 [SEP] 29.0 [SEP] 845329408351 [SEP] 连咖啡冰川火山滴滤咖啡冷萃咖啡液美式黑咖啡浓缩液4颗 [SEP] 29.0 [SEP] 850710215686 [SEP] 隅田川咖啡液百搭锁鲜小红条意式太妃榛果拿铁咖啡萃取条状10条 [SEP] 100.0 [SEP] 930059867330 [SEP] 瑞幸咖啡冷萃咖啡液0脂速溶浓缩冰美式黑咖啡生椰拿铁榛果 [SEP] 22.0 to 74.0 [SEP] 937713957980 [SEP] 花田萃鲜萃浓缩咖啡液榛果生椰加浓美式黑咖啡独立装 [SEP] 29.0 [SEP] 750274380787 [SEP] 浓缩咖啡液冷萃无蔗糖0脂意式黑咖啡胶囊冰美式生酮学生15ml*30杯 [SEP] 53.0 to 85.0 [SEP] 928618243560 [SEP] 瑞幸咖啡浓缩咖啡液0糖0脂速溶冰美式无糖黑咖啡生椰拿铁 [SEP] 35.0 to 69.0 [SEP] 908430899614 [SEP] 鲜萃浓缩咖啡原液咖啡液生椰拿铁美式拿铁提神黑咖啡液速溶冲泡 [SEP] 9.0 to 53.0 [SEP] 892924173638 [SEP] 瑞幸咖啡冷萃咖啡液加浓美式生椰速溶咖啡黑咖啡浓缩意式咖啡 [SEP] 9.0 to 29.0 [SEP] 848941372614 [SEP] 咖啡浓缩液鲜萃黑咖啡浓缩液冰美式官方旗舰店正品冷萃液体咖啡 [SEP] 29.0 to 99.0 [SEP] 927843840967 [SEP] 永璞【轻断食计划】浓缩咖啡液速溶冷萃美式黑咖啡生椰拿铁 [SEP] 89.0 to 154.0 [SEP] 823843099289 [SEP] COSTA咖世家意式咖啡液浓缩美式深烘冷萃黑咖啡浓缩液33ml尝鲜装 [SEP] 19.0 to 29.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"920580427030\", \"680303286035\", \"670687474285\", \"748453636750\", \"729626756951\", \"890807694290\", \"801254618832\", \"647054443185\", \"921760392642\", \"845329408351\", \"850710215686\", \"930059867330\", \"937713957980\", \"750274380787\", \"928618243560\", \"908430899614\", \"892924173638\", \"848941372614\", \"927843840967\", \"823843099289\"]"
+    }
+  ],
+  "prefix_turns_verified": [
+    {
+      "turn_1based": 1,
+      "actor": "student",
+      "policy_observation_raw": "找一款美式黑咖啡浓缩咖啡液，价格在30元左右。\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+      "policy_observation_sent": "找一款美式黑咖啡浓缩咖啡液，价格在30元左右。\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+      "available_actions": {
+        "has_search_bar": true,
+        "clickables": [
+          "search"
+        ]
+      },
+      "raw_model_response": "Thought: 根据用户需求，寻找一款美式黑咖啡浓缩咖啡液，价格在30元左右。结合用户最近的搜索关键词和兴趣偏好，优先考虑“隅田川”品牌，因为其偏好程度高，同时满足提神、方便携带等功能需求。首先进行搜索以缩小范围。\nAction: search[美式黑咖啡浓缩咖啡液 隅田川 30元]",
+      "raw_extracted_action": "search[美式黑咖啡浓缩咖啡液 隅田川 30元]",
+      "normalized_action": "search[美式黑咖啡浓缩咖啡液 隅田川 30元]",
+      "executed_action": "search[美式黑咖啡浓缩咖啡液 隅田川 30元]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 找一款美式黑咖啡浓缩咖啡液，价格在30元左右。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 920580427030 [SEP] 隅田川小红条意式咖啡液15ml*50条浓缩黑咖啡 [SEP] 159.0 [SEP] 680303286035 [SEP] 隅田川意式速溶锁鲜小红条速溶美式冷萃咖啡萃取液浓缩液偶田川 [SEP] 199.0 [SEP] 670687474285 [SEP] 隅田川胶囊咖啡液生椰拿铁意式浓缩冷萃冰美式液体咖啡百搭锁鲜 [SEP] 49.0 to 89.0 [SEP] 748453636750 [SEP] 【进口】隅田川胶囊咖啡液浓缩液鲜萃黑咖啡意式风味10g*8颗*2盒 [SEP] 89.0 [SEP] 729626756951 [SEP] 隅田川锁鲜小红条意式速溶咖啡浓缩液冰美式拿铁黑咖啡萃取液条装 [SEP] 99.0 to 199.0 [SEP] 890807694290 [SEP] 冷萃隅浓缩咖啡液袋装原液冰美式拿铁提神黑咖啡速溶冲泡0脂减燃 [SEP] 10.0 to 29.0 [SEP] 801254618832 [SEP] 【自营】【赠送胶囊咖啡机】隅田川精萃浓缩系列胶囊咖啡 60颗 [SEP] 699.0 [SEP] 647054443185 [SEP] 隅田川速溶黑咖啡冷萃冻干咖啡粉美式咖啡0蔗糖100条 [SEP] 59.0 [SEP] 921760392642 [SEP] 隅田川即饮美式黑咖啡1L0糖0脂 [SEP] 29.0 [SEP] 845329408351 [SEP] 连咖啡冰川火山滴滤咖啡冷萃咖啡液美式黑咖啡浓缩液4颗 [SEP] 29.0 [SEP] 850710215686 [SEP] 隅田川咖啡液百搭锁鲜小红条意式太妃榛果拿铁咖啡萃取条状10条 [SEP] 100.0 [SEP] 930059867330 [SEP] 瑞幸咖啡冷萃咖啡液0脂速溶浓缩冰美式黑咖啡生椰拿铁榛果 [SEP] 22.0 to 74.0 [SEP] 937713957980 [SEP] 花田萃鲜萃浓缩咖啡液榛果生椰加浓美式黑咖啡独立装 [SEP] 29.0 [SEP] 750274380787 [SEP] 浓缩咖啡液冷萃无蔗糖0脂意式黑咖啡胶囊冰美式生酮学生15ml*30杯 [SEP] 53.0 to 85.0 [SEP] 928618243560 [SEP] 瑞幸咖啡浓缩咖啡液0糖0脂速溶冰美式无糖黑咖啡生椰拿铁 [SEP] 35.0 to 69.0 [SEP] 908430899614 [SEP] 鲜萃浓缩咖啡原液咖啡液生椰拿铁美式拿铁提神黑咖啡液速溶冲泡 [SEP] 9.0 to 53.0 [SEP] 892924173638 [SEP] 瑞幸咖啡冷萃咖啡液加浓美式生椰速溶咖啡黑咖啡浓缩意式咖啡 [SEP] 9.0 to 29.0 [SEP] 848941372614 [SEP] 咖啡浓缩液鲜萃黑咖啡浓缩液冰美式官方旗舰店正品冷萃液体咖啡 [SEP] 29.0 to 99.0 [SEP] 927843840967 [SEP] 永璞【轻断食计划】浓缩咖啡液速溶冷萃美式黑咖啡生椰拿铁 [SEP] 89.0 to 154.0 [SEP] 823843099289 [SEP] COSTA咖世家意式咖啡液浓缩美式深烘冷萃黑咖啡浓缩液33ml尝鲜装 [SEP] 19.0 to 29.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"920580427030\", \"680303286035\", \"670687474285\", \"748453636750\", \"729626756951\", \"890807694290\", \"801254618832\", \"647054443185\", \"921760392642\", \"845329408351\", \"850710215686\", \"930059867330\", \"937713957980\", \"750274380787\", \"928618243560\", \"908430899614\", \"892924173638\", \"848941372614\", \"927843840967\", \"823843099289\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 找一款美式黑咖啡浓缩咖啡液，价格在30元左右。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 920580427030 [SEP] 隅田川小红条意式咖啡液15ml*50条浓缩黑咖啡 [SEP] 159.0 [SEP] 680303286035 [SEP] 隅田川意式速溶锁鲜小红条速溶美式冷萃咖啡萃取液浓缩液偶田川 [SEP] 199.0 [SEP] 670687474285 [SEP] 隅田川胶囊咖啡液生椰拿铁意式浓缩冷萃冰美式液体咖啡百搭锁鲜 [SEP] 49.0 to 89.0 [SEP] 748453636750 [SEP] 【进口】隅田川胶囊咖啡液浓缩液鲜萃黑咖啡意式风味10g*8颗*2盒 [SEP] 89.0 [SEP] 729626756951 [SEP] 隅田川锁鲜小红条意式速溶咖啡浓缩液冰美式拿铁黑咖啡萃取液条装 [SEP] 99.0 to 199.0 [SEP] 890807694290 [SEP] 冷萃隅浓缩咖啡液袋装原液冰美式拿铁提神黑咖啡速溶冲泡0脂减燃 [SEP] 10.0 to 29.0 [SEP] 801254618832 [SEP] 【自营】【赠送胶囊咖啡机】隅田川精萃浓缩系列胶囊咖啡 60颗 [SEP] 699.0 [SEP] 647054443185 [SEP] 隅田川速溶黑咖啡冷萃冻干咖啡粉美式咖啡0蔗糖100条 [SEP] 59.0 [SEP] 921760392642 [SEP] 隅田川即饮美式黑咖啡1L0糖0脂 [SEP] 29.0 [SEP] 845329408351 [SEP] 连咖啡冰川火山滴滤咖啡冷萃咖啡液美式黑咖啡浓缩液4颗 [SEP] 29.0 [SEP] 850710215686 [SEP] 隅田川咖啡液百搭锁鲜小红条意式太妃榛果拿铁咖啡萃取条状10条 [SEP] 100.0 [SEP] 930059867330 [SEP] 瑞幸咖啡冷萃咖啡液0脂速溶浓缩冰美式黑咖啡生椰拿铁榛果 [SEP] 22.0 to 74.0 [SEP] 937713957980 [SEP] 花田萃鲜萃浓缩咖啡液榛果生椰加浓美式黑咖啡独立装 [SEP] 29.0 [SEP] 750274380787 [SEP] 浓缩咖啡液冷萃无蔗糖0脂意式黑咖啡胶囊冰美式生酮学生15ml*30杯 [SEP] 53.0 to 85.0 [SEP] 928618243560 [SEP] 瑞幸咖啡浓缩咖啡液0糖0脂速溶冰美式无糖黑咖啡生椰拿铁 [SEP] 35.0 to 69.0 [SEP] 908430899614 [SEP] 鲜萃浓缩咖啡原液咖啡液生椰拿铁美式拿铁提神黑咖啡液速溶冲泡 [SEP] 9.0 to 53.0 [SEP] 892924173638 [SEP] 瑞幸咖啡冷萃咖啡液加浓美式生椰速溶咖啡黑咖啡浓缩意式咖啡 [SEP] 9.0 to 29.0 [SEP] 848941372614 [SEP] 咖啡浓缩液鲜萃黑咖啡浓缩液冰美式官方旗舰店正品冷萃液体咖啡 [SEP] 29.0 to 99.0 [SEP] 927843840967 [SEP] 永璞【轻断食计划】浓缩咖啡液速溶冷萃美式黑咖啡生椰拿铁 [SEP] 89.0 to 154.0 [SEP] 823843099289 [SEP] COSTA咖世家意式咖啡液浓缩美式深烘冷萃黑咖啡浓缩液33ml尝鲜装 [SEP] 19.0 to 29.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"920580427030\", \"680303286035\", \"670687474285\", \"748453636750\", \"729626756951\", \"890807694290\", \"801254618832\", \"647054443185\", \"921760392642\", \"845329408351\", \"850710215686\", \"930059867330\", \"937713957980\", \"750274380787\", \"928618243560\", \"908430899614\", \"892924173638\", \"848941372614\", \"927843840967\", \"823843099289\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "next >",
+          "920580427030",
+          "680303286035",
+          "670687474285",
+          "748453636750",
+          "729626756951",
+          "890807694290",
+          "801254618832",
+          "647054443185",
+          "921760392642",
+          "845329408351",
+          "850710215686",
+          "930059867330",
+          "937713957980",
+          "750274380787",
+          "928618243560",
+          "908430899614",
+          "892924173638",
+          "848941372614",
+          "927843840967",
+          "823843099289"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "results",
+        "current_item_asin": null,
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {},
+        "option_insertion_order": [],
+        "group_revisit_counts": {},
+        "unselected_groups": [],
+        "single_valid_groups": {},
+        "initial_price_range": null,
+        "displayed_price": null,
+        "price_driver_group": null,
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": "美式黑咖啡浓缩咖啡液 隅田川 30元",
+        "no_progress_search_streak": 1,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "f4c4039ad00a87656295b2a247f405aeef07ea0c9ab3beca56e7cbc8879f08ce",
+      "latency_s": 0.0184
+    }
+  ],
+  "current_observation_sent": "[会话已结束：动作已触发环境终局]",
+  "current_observation_sha256": "896d4d3623dedd2601b5ea08fe3df1d1513a96dfc61d97bb279d6412dc337b3c",
+  "current_observation_char_len": 17,
+  "current_observation_utf8_bytes": 47,
+  "current_observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_047_b236f6b2/turn_009_step.json",
+  "current_observation_file_sha256": "a9fc19b7c3cbe7e15524cf7f8377bc766acc548e0590f5de6c732d6d04ffff4a",
+  "current_observation_file_utf8_bytes": 935,
+  "current_available_actions_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "current_messages_sha256": null,
+  "current_delivery_kind": "step",
+  "current_delivery_step": 10,
+  "start_observation_delivery": {
+    "session_id": "delta_case_a31_047_b236f6b2",
+    "teacher_step_before": 1,
+    "delivery_kind": "start",
+    "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_047_b236f6b2/turn_000_start.json",
+    "observation_char_len": 1879,
+    "observation_utf8_bytes": 2975,
+    "observation_sha256": "eb25610c3851398b40638348d5c4029d265686dca0598f6dbd990c3fc1ba784a",
+    "available_actions_sha256": "ccb468084f75615ebf97fe48fb1b220eac9bad75d838d3a5c0f6f9352f4ff5ff",
+    "messages_sha256": "9927975924b959a8fb937c77a0a556344beeda10a0eb14576eb45abfa8328885",
+    "file_utf8_bytes": 12165,
+    "file_sha256": "7a07308c2f515d03982495a2f67bb9919824b17b8bef10bba6b26f37ecfc40ff"
+  },
+  "current_available_actions": null,
+  "current_tracker_snapshot": {
+    "page_type": "done",
+    "current_item_asin": "908343721593",
+    "tracking_degraded": false,
+    "degraded_reason": null,
+    "selected_by_group": {
+      "口味": "3盒美式黑咖啡150克【15克*10杯】"
+    },
+    "option_insertion_order": [
+      "口味"
+    ],
+    "group_revisit_counts": {},
+    "unselected_groups": [],
+    "single_valid_groups": {
+      "口味": "3盒美式黑咖啡150克【15克*10杯】"
+    },
+    "initial_price_range": {
+      "low": 33.0,
+      "high": 33.0,
+      "is_range": false,
+      "raw_text": "33.0"
+    },
+    "displayed_price": {
+      "low": 33.0,
+      "high": 33.0,
+      "is_range": false,
+      "raw_text": "33"
+    },
+    "price_driver_group": "口味",
+    "price_jump_detected": false,
+    "buy_warned_for_current_item": false,
+    "subpage_return_count": 0,
+    "no_progress_search_query": null,
+    "no_progress_search_streak": 0,
+    "search_bounced_via_back_to_search": false,
+    "budget": {
+      "consecutive_blocking_interventions": 0,
+      "total_blocking_interventions": 0,
+      "total_normalizations": 0,
+      "total_buy_reminds": 0
+    }
+  },
+  "observation_deliveries": [
+    {
+      "session_id": "delta_case_a31_047_b236f6b2",
+      "teacher_step_before": 1,
+      "delivery_kind": "start",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_047_b236f6b2/turn_000_start.json",
+      "observation_char_len": 1879,
+      "observation_utf8_bytes": 2975,
+      "observation_sha256": "eb25610c3851398b40638348d5c4029d265686dca0598f6dbd990c3fc1ba784a",
+      "available_actions_sha256": "ccb468084f75615ebf97fe48fb1b220eac9bad75d838d3a5c0f6f9352f4ff5ff",
+      "messages_sha256": "9927975924b959a8fb937c77a0a556344beeda10a0eb14576eb45abfa8328885",
+      "file_utf8_bytes": 12165,
+      "file_sha256": "7a07308c2f515d03982495a2f67bb9919824b17b8bef10bba6b26f37ecfc40ff"
+    },
+    {
+      "session_id": "delta_case_a31_047_b236f6b2",
+      "after_teacher_step": 1,
+      "teacher_step_before": 2,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_047_b236f6b2/turn_001_step.json",
+      "observation_char_len": 108,
+      "observation_utf8_bytes": 220,
+      "observation_sha256": "302fd0d486404f564751f5e9ff2500e39db99a235325e111d631c5069878aa03",
+      "available_actions_sha256": "e6398a35d6641cb51fe81c4c8b3590ddc75704235854a3894b95eee3ef5abc77",
+      "messages_sha256": null,
+      "file_utf8_bytes": 1184,
+      "file_sha256": "ddeb18ee8e824615f840a39d20effcde80fabec9ae18d7cf718822fabf324354"
+    },
+    {
+      "session_id": "delta_case_a31_047_b236f6b2",
+      "after_teacher_step": 2,
+      "teacher_step_before": 3,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_047_b236f6b2/turn_002_step.json",
+      "observation_char_len": 1931,
+      "observation_utf8_bytes": 2991,
+      "observation_sha256": "3335739068687fdb7cd7ba81597d8ba00e9ff08eb871fb35bc2eee3840ab44f8",
+      "available_actions_sha256": "4b984b65856fc6bc98ba65a958ecadf2da3d0d5cd7985bc5ba6461c6cd68e4e5",
+      "messages_sha256": null,
+      "file_utf8_bytes": 4507,
+      "file_sha256": "4f269f037f221175cebec2f9a1e0a37adb0a6da80a3d5bf50d516d99e52eb306"
+    },
+    {
+      "session_id": "delta_case_a31_047_b236f6b2",
+      "after_teacher_step": 3,
+      "teacher_step_before": 4,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_047_b236f6b2/turn_003_step.json",
+      "observation_char_len": 532,
+      "observation_utf8_bytes": 918,
+      "observation_sha256": "90387b336ec123436ba8f0e110d713bbbd7b3db7587895c056ce27bc48446370",
+      "available_actions_sha256": "c63bdd77267e6b956441ae6e3fddd321061046285576b4ab747dd4c4049a744d",
+      "messages_sha256": null,
+      "file_utf8_bytes": 2049,
+      "file_sha256": "87888ee3ba211d6e23d5cb1045a5f3c653fbec17e85933c2ea3fc9d4fc6efdc7"
+    },
+    {
+      "session_id": "delta_case_a31_047_b236f6b2",
+      "after_teacher_step": 4,
+      "teacher_step_before": 5,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_047_b236f6b2/turn_004_step.json",
+      "observation_char_len": 138,
+      "observation_utf8_bytes": 208,
+      "observation_sha256": "ac77622a7cdfc1f93bebd78610e67678bdda5e791a43a8d8e7af297e424920a2",
+      "available_actions_sha256": "7da70331bee5d88a1537268984b6dea96493e74120a305a4c569dc26d592bd06",
+      "messages_sha256": null,
+      "file_utf8_bytes": 1195,
+      "file_sha256": "064081ef247f13743b77a34d2d712b0206324b091e7f0a9c52fcd7ef0f045fd9"
+    },
+    {
+      "session_id": "delta_case_a31_047_b236f6b2",
+      "after_teacher_step": 5,
+      "teacher_step_before": 6,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_047_b236f6b2/turn_005_step.json",
+      "observation_char_len": 532,
+      "observation_utf8_bytes": 918,
+      "observation_sha256": "90387b336ec123436ba8f0e110d713bbbd7b3db7587895c056ce27bc48446370",
+      "available_actions_sha256": "c63bdd77267e6b956441ae6e3fddd321061046285576b4ab747dd4c4049a744d",
+      "messages_sha256": null,
+      "file_utf8_bytes": 2043,
+      "file_sha256": "21b5bc83ed2b8183dbda87ff16b7dc3294785e0df44bdcbd0f6e72d33577142e"
+    },
+    {
+      "session_id": "delta_case_a31_047_b236f6b2",
+      "after_teacher_step": 6,
+      "teacher_step_before": 7,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_047_b236f6b2/turn_006_step.json",
+      "observation_char_len": 175,
+      "observation_utf8_bytes": 289,
+      "observation_sha256": "999debc2b70f86439782f114725ddb5106bc775e6746cbcd2e091f585fcc098b",
+      "available_actions_sha256": "7da70331bee5d88a1537268984b6dea96493e74120a305a4c569dc26d592bd06",
+      "messages_sha256": null,
+      "file_utf8_bytes": 1279,
+      "file_sha256": "4323f11df37b951c5ff3fb4dc328cc2914b647a015a050bf6007e710f003a369"
+    },
+    {
+      "session_id": "delta_case_a31_047_b236f6b2",
+      "after_teacher_step": 7,
+      "teacher_step_before": 8,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_047_b236f6b2/turn_007_step.json",
+      "observation_char_len": 532,
+      "observation_utf8_bytes": 918,
+      "observation_sha256": "90387b336ec123436ba8f0e110d713bbbd7b3db7587895c056ce27bc48446370",
+      "available_actions_sha256": "c63bdd77267e6b956441ae6e3fddd321061046285576b4ab747dd4c4049a744d",
+      "messages_sha256": null,
+      "file_utf8_bytes": 2043,
+      "file_sha256": "dd11acbdcf96f1f2c7ef5e886c027ceddaff556f668bc9818382d2cedc984fc6"
+    },
+    {
+      "session_id": "delta_case_a31_047_b236f6b2",
+      "after_teacher_step": 8,
+      "teacher_step_before": 9,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_047_b236f6b2/turn_008_step.json",
+      "observation_char_len": 441,
+      "observation_utf8_bytes": 663,
+      "observation_sha256": "b18c880eea81052903c24daef469ed77f8a1d0da5f1b65294dcc3fb298839e87",
+      "available_actions_sha256": "c63bdd77267e6b956441ae6e3fddd321061046285576b4ab747dd4c4049a744d",
+      "messages_sha256": null,
+      "file_utf8_bytes": 1826,
+      "file_sha256": "90270014024ee2fbbebf8e3e4e143b9a80fc3e8d1ef24b8d501f9b9c0f372f83"
+    },
+    {
+      "session_id": "delta_case_a31_047_b236f6b2",
+      "after_teacher_step": 9,
+      "teacher_step_before": 10,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_047_b236f6b2/turn_009_step.json",
+      "observation_char_len": 17,
+      "observation_utf8_bytes": 47,
+      "observation_sha256": "896d4d3623dedd2601b5ea08fe3df1d1513a96dfc61d97bb279d6412dc337b3c",
+      "available_actions_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "messages_sha256": null,
+      "file_utf8_bytes": 935,
+      "file_sha256": "a9fc19b7c3cbe7e15524cf7f8377bc766acc548e0590f5de6c732d6d04ffff4a"
+    }
+  ],
+  "teacher_turns": [
+    {
+      "turn_1based": 2,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 找一款美式黑咖啡浓缩咖啡液，价格在30元左右。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 920580427030 [SEP] 隅田川小红条意式咖啡液15ml*50条浓缩黑咖啡 [SEP] 159.0 [SEP] 680303286035 [SEP] 隅田川意式速溶锁鲜小红条速溶美式冷萃咖啡萃取液浓缩液偶田川 [SEP] 199.0 [SEP] 670687474285 [SEP] 隅田川胶囊咖啡液生椰拿铁意式浓缩冷萃冰美式液体咖啡百搭锁鲜 [SEP] 49.0 to 89.0 [SEP] 748453636750 [SEP] 【进口】隅田川胶囊咖啡液浓缩液鲜萃黑咖啡意式风味10g*8颗*2盒 [SEP] 89.0 [SEP] 729626756951 [SEP] 隅田川锁鲜小红条意式速溶咖啡浓缩液冰美式拿铁黑咖啡萃取液条装 [SEP] 99.0 to 199.0 [SEP] 890807694290 [SEP] 冷萃隅浓缩咖啡液袋装原液冰美式拿铁提神黑咖啡速溶冲泡0脂减燃 [SEP] 10.0 to 29.0 [SEP] 801254618832 [SEP] 【自营】【赠送胶囊咖啡机】隅田川精萃浓缩系列胶囊咖啡 60颗 [SEP] 699.0 [SEP] 647054443185 [SEP] 隅田川速溶黑咖啡冷萃冻干咖啡粉美式咖啡0蔗糖100条 [SEP] 59.0 [SEP] 921760392642 [SEP] 隅田川即饮美式黑咖啡1L0糖0脂 [SEP] 29.0 [SEP] 845329408351 [SEP] 连咖啡冰川火山滴滤咖啡冷萃咖啡液美式黑咖啡浓缩液4颗 [SEP] 29.0 [SEP] 850710215686 [SEP] 隅田川咖啡液百搭锁鲜小红条意式太妃榛果拿铁咖啡萃取条状10条 [SEP] 100.0 [SEP] 930059867330 [SEP] 瑞幸咖啡冷萃咖啡液0脂速溶浓缩冰美式黑咖啡生椰拿铁榛果 [SEP] 22.0 to 74.0 [SEP] 937713957980 [SEP] 花田萃鲜萃浓缩咖啡液榛果生椰加浓美式黑咖啡独立装 [SEP] 29.0 [SEP] 750274380787 [SEP] 浓缩咖啡液冷萃无蔗糖0脂意式黑咖啡胶囊冰美式生酮学生15ml*30杯 [SEP] 53.0 to 85.0 [SEP] 928618243560 [SEP] 瑞幸咖啡浓缩咖啡液0糖0脂速溶冰美式无糖黑咖啡生椰拿铁 [SEP] 35.0 to 69.0 [SEP] 908430899614 [SEP] 鲜萃浓缩咖啡原液咖啡液生椰拿铁美式拿铁提神黑咖啡液速溶冲泡 [SEP] 9.0 to 53.0 [SEP] 892924173638 [SEP] 瑞幸咖啡冷萃咖啡液加浓美式生椰速溶咖啡黑咖啡浓缩意式咖啡 [SEP] 9.0 to 29.0 [SEP] 848941372614 [SEP] 咖啡浓缩液鲜萃黑咖啡浓缩液冰美式官方旗舰店正品冷萃液体咖啡 [SEP] 29.0 to 99.0 [SEP] 927843840967 [SEP] 永璞【轻断食计划】浓缩咖啡液速溶冷萃美式黑咖啡生椰拿铁 [SEP] 89.0 to 154.0 [SEP] 823843099289 [SEP] COSTA咖世家意式咖啡液浓缩美式深烘冷萃黑咖啡浓缩液33ml尝鲜装 [SEP] 19.0 to 29.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"920580427030\", \"680303286035\", \"670687474285\", \"748453636750\", \"729626756951\", \"890807694290\", \"801254618832\", \"647054443185\", \"921760392642\", \"845329408351\", \"850710215686\", \"930059867330\", \"937713957980\", \"750274380787\", \"928618243560\", \"908430899614\", \"892924173638\", \"848941372614\", \"927843840967\", \"823843099289\"]",
+      "policy_observation_sent": "Instruction: [SEP] 找一款美式黑咖啡浓缩咖啡液，价格在30元左右。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 920580427030 [SEP] 隅田川小红条意式咖啡液15ml*50条浓缩黑咖啡 [SEP] 159.0 [SEP] 680303286035 [SEP] 隅田川意式速溶锁鲜小红条速溶美式冷萃咖啡萃取液浓缩液偶田川 [SEP] 199.0 [SEP] 670687474285 [SEP] 隅田川胶囊咖啡液生椰拿铁意式浓缩冷萃冰美式液体咖啡百搭锁鲜 [SEP] 49.0 to 89.0 [SEP] 748453636750 [SEP] 【进口】隅田川胶囊咖啡液浓缩液鲜萃黑咖啡意式风味10g*8颗*2盒 [SEP] 89.0 [SEP] 729626756951 [SEP] 隅田川锁鲜小红条意式速溶咖啡浓缩液冰美式拿铁黑咖啡萃取液条装 [SEP] 99.0 to 199.0 [SEP] 890807694290 [SEP] 冷萃隅浓缩咖啡液袋装原液冰美式拿铁提神黑咖啡速溶冲泡0脂减燃 [SEP] 10.0 to 29.0 [SEP] 801254618832 [SEP] 【自营】【赠送胶囊咖啡机】隅田川精萃浓缩系列胶囊咖啡 60颗 [SEP] 699.0 [SEP] 647054443185 [SEP] 隅田川速溶黑咖啡冷萃冻干咖啡粉美式咖啡0蔗糖100条 [SEP] 59.0 [SEP] 921760392642 [SEP] 隅田川即饮美式黑咖啡1L0糖0脂 [SEP] 29.0 [SEP] 845329408351 [SEP] 连咖啡冰川火山滴滤咖啡冷萃咖啡液美式黑咖啡浓缩液4颗 [SEP] 29.0 [SEP] 850710215686 [SEP] 隅田川咖啡液百搭锁鲜小红条意式太妃榛果拿铁咖啡萃取条状10条 [SEP] 100.0 [SEP] 930059867330 [SEP] 瑞幸咖啡冷萃咖啡液0脂速溶浓缩冰美式黑咖啡生椰拿铁榛果 [SEP] 22.0 to 74.0 [SEP] 937713957980 [SEP] 花田萃鲜萃浓缩咖啡液榛果生椰加浓美式黑咖啡独立装 [SEP] 29.0 [SEP] 750274380787 [SEP] 浓缩咖啡液冷萃无蔗糖0脂意式黑咖啡胶囊冰美式生酮学生15ml*30杯 [SEP] 53.0 to 85.0 [SEP] 928618243560 [SEP] 瑞幸咖啡浓缩咖啡液0糖0脂速溶冰美式无糖黑咖啡生椰拿铁 [SEP] 35.0 to 69.0 [SEP] 908430899614 [SEP] 鲜萃浓缩咖啡原液咖啡液生椰拿铁美式拿铁提神黑咖啡液速溶冲泡 [SEP] 9.0 to 53.0 [SEP] 892924173638 [SEP] 瑞幸咖啡冷萃咖啡液加浓美式生椰速溶咖啡黑咖啡浓缩意式咖啡 [SEP] 9.0 to 29.0 [SEP] 848941372614 [SEP] 咖啡浓缩液鲜萃黑咖啡浓缩液冰美式官方旗舰店正品冷萃液体咖啡 [SEP] 29.0 to 99.0 [SEP] 927843840967 [SEP] 永璞【轻断食计划】浓缩咖啡液速溶冷萃美式黑咖啡生椰拿铁 [SEP] 89.0 to 154.0 [SEP] 823843099289 [SEP] COSTA咖世家意式咖啡液浓缩美式深烘冷萃黑咖啡浓缩液33ml尝鲜装 [SEP] 19.0 to 29.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"920580427030\", \"680303286035\", \"670687474285\", \"748453636750\", \"729626756951\", \"890807694290\", \"801254618832\", \"647054443185\", \"921760392642\", \"845329408351\", \"850710215686\", \"930059867330\", \"937713957980\", \"750274380787\", \"928618243560\", \"908430899614\", \"892924173638\", \"848941372614\", \"927843840967\", \"823843099289\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "next >",
+          "920580427030",
+          "680303286035",
+          "670687474285",
+          "748453636750",
+          "729626756951",
+          "890807694290",
+          "801254618832",
+          "647054443185",
+          "921760392642",
+          "845329408351",
+          "850710215686",
+          "930059867330",
+          "937713957980",
+          "750274380787",
+          "928618243560",
+          "908430899614",
+          "892924173638",
+          "848941372614",
+          "927843840967",
+          "823843099289"
+        ]
+      },
+      "raw_model_response": "Thought: 用户明确要求找一款价格在30元左右的美式黑咖啡浓缩咖啡液；画像中偏好隅田川品牌、注重方便携带与健康，且近期搜索过0糖0脂、8倍浓缩、10条装单支15g的浓缩咖啡液作为参考偏好。上一轮检索词带有“30元”等价格噪声，当前列表中的隅田川浓缩咖啡液均在49元及以上，29元的921760392642为1L即饮黑咖啡而非浓缩咖啡液。先返回搜索页，去掉价格词并围绕美式黑咖啡浓缩咖啡液及关键属性重新检索。\nAction: click[back to search]",
+      "raw_extracted_action": "click[back to search]",
+      "normalized_action": "click[back to search]",
+      "executed_action": "click[back to search]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "WebShop [SEP] 找一款美式黑咖啡浓缩咖啡液，价格在30元左右。 [SEP] 找一款美式黑咖啡浓缩咖啡液，价格在30元左右。 [SEP] Search\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+      "post_step_observation_sent": "WebShop [SEP] 找一款美式黑咖啡浓缩咖啡液，价格在30元左右。 [SEP] 找一款美式黑咖啡浓缩咖啡液，价格在30元左右。 [SEP] Search\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+      "post_step_available_actions": {
+        "has_search_bar": true,
+        "clickables": [
+          "search"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "search",
+        "current_item_asin": null,
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {},
+        "option_insertion_order": [],
+        "group_revisit_counts": {},
+        "unselected_groups": [],
+        "single_valid_groups": {},
+        "initial_price_range": null,
+        "displayed_price": null,
+        "price_driver_group": null,
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": "美式黑咖啡浓缩咖啡液 隅田川 30元",
+        "no_progress_search_streak": 1,
+        "search_bounced_via_back_to_search": true,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "eb25610c3851398b40638348d5c4029d265686dca0598f6dbd990c3fc1ba784a",
+      "latency_s": 0.0089,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_047_b236f6b2/turn_000_start.json",
+      "obs_file_sha256": "7a07308c2f515d03982495a2f67bb9919824b17b8bef10bba6b26f37ecfc40ff",
+      "obs_file_utf8_bytes": 12165,
+      "obs_char_len": 1879,
+      "obs_utf8_bytes": 2975,
+      "obs_sha256": "eb25610c3851398b40638348d5c4029d265686dca0598f6dbd990c3fc1ba784a",
+      "obs_available_actions_sha256": "ccb468084f75615ebf97fe48fb1b220eac9bad75d838d3a5c0f6f9352f4ff5ff",
+      "obs_messages_sha256": "9927975924b959a8fb937c77a0a556344beeda10a0eb14576eb45abfa8328885",
+      "teacher_ack_obs_file_sha256": "7a07308c2f515d03",
+      "teacher_ack_obs_sha256": "7a07308c2f515d03",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 1
+    },
+    {
+      "turn_1based": 3,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "WebShop [SEP] 找一款美式黑咖啡浓缩咖啡液，价格在30元左右。 [SEP] 找一款美式黑咖啡浓缩咖啡液，价格在30元左右。 [SEP] Search\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+      "policy_observation_sent": "WebShop [SEP] 找一款美式黑咖啡浓缩咖啡液，价格在30元左右。 [SEP] 找一款美式黑咖啡浓缩咖啡液，价格在30元左右。 [SEP] Search\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+      "available_actions": {
+        "has_search_bar": true,
+        "clickables": [
+          "search"
+        ]
+      },
+      "raw_model_response": "Thought: 回到搜索页后，使用美式黑咖啡浓缩咖啡液这一核心品类词，并结合用户近期关注的0糖0脂、8倍浓缩、10条15g等属性词进行检索，不带价格字符串且不强行限定品牌，以便找出更贴合需求且价位在30元左右的候选商品。\nAction: search[美式黑咖啡 0糖0脂 8倍浓缩咖啡液 10条 15g]",
+      "raw_extracted_action": "search[美式黑咖啡 0糖0脂 8倍浓缩咖啡液 10条 15g]",
+      "normalized_action": "search[美式黑咖啡 0糖0脂 8倍浓缩咖啡液 10条 15g]",
+      "executed_action": "search[美式黑咖啡 0糖0脂 8倍浓缩咖啡液 10条 15g]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 找一款美式黑咖啡浓缩咖啡液，价格在30元左右。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 821181726676 [SEP] 金猫意式浓缩咖啡液单盒120g（15g*8盒）0脂肪0糖15倍浓缩 [SEP] 19.0 to 128.0 [SEP] 709895082937 [SEP] 金猫咖啡20倍浓缩咖啡液黑巧味阿拉比卡0糖0脂速溶黑咖啡美式咖啡 [SEP] 109.0 [SEP] 908343721593 [SEP] 3盒 特价 挪瓦NOWWA美式黑咖啡8倍浓缩0糖0脂美式风味浓咖啡150g [SEP] 33.0 [SEP] 750274380787 [SEP] 浓缩咖啡液冷萃无蔗糖0脂意式黑咖啡胶囊冰美式生酮学生15ml*30杯 [SEP] 53.0 to 85.0 [SEP] 928618243560 [SEP] 瑞幸咖啡浓缩咖啡液0糖0脂速溶冰美式无糖黑咖啡生椰拿铁 [SEP] 35.0 to 69.0 [SEP] 684982753989 [SEP] 金猫咖啡20倍浓缩咖啡液黑巧味阿拉比卡0糖0脂速溶 [SEP] 129.0 [SEP] 902782210963 [SEP] COSTA咖啡液0糖0脂冷萃黑咖啡浓缩美式深烘意式拼配挂耳手冲 [SEP] 69.0 [SEP] 729217440955 [SEP] 美式咖啡浓缩液云南意式黑咖啡速溶咖啡胶囊提神0脂0糖冷萃咖啡液 [SEP] 29.0 [SEP] 827521932502 [SEP] Seesaw咖啡液0蔗糖0脂肪速溶美式意式拿铁黑咖啡浓缩液33ml*18条 [SEP] 199.0 [SEP] 930059867330 [SEP] 瑞幸咖啡冷萃咖啡液0脂速溶浓缩冰美式黑咖啡生椰拿铁榛果 [SEP] 22.0 to 74.0 [SEP] 837409259534 [SEP] 永璞|无糖浓缩咖啡液0脂速溶黑咖美式多口味可选 25g 共3条 [SEP] 39.0 [SEP] 936868826719 [SEP] 瑞幸咖啡浓缩液意式黑咖啡液0糖0脂休闲便携即饮料品办公室下午茶 [SEP] 6.0 to 25.0 [SEP] 902362914676 [SEP] 瑞幸咖啡冷萃咖啡液0糖0脂速溶浓缩美式黑咖啡生椰拿铁25ML*36杯 [SEP] 9.0 to 29.0 [SEP] 825376451333 [SEP] 云南鲜萃浓缩液体黑咖啡0脂健身提神美式拿铁云南小粒咖啡 [SEP] 4.0 to 20.0 [SEP] 873557758101 [SEP] V3 河谷系列|0糖0脂速溶浓缩黑咖啡萃取液意式黑糖风味 10杯 [SEP] 30.0 [SEP] 944383433850 [SEP] 】瑞幸经典浓缩咖啡液0糖0脂冷萃速溶咖啡 尝鲜装 [SEP] 15.0 [SEP] 859537449653 [SEP] 金猫浓缩咖啡液黑巧0糖0脂速溶黑咖啡美式咖啡-下单即送香水柠檬 [SEP] 13.0 to 35.0 [SEP] 897593886644 [SEP] 【U先试用】Seesaw斑马浓缩咖啡液0脂0蔗糖意式拼配斑马挂耳咖啡 [SEP] 59.0 [SEP] 651321647259 [SEP] agf冰美式黑咖啡液浓缩液blendy布兰迪饮料即饮大瓶原液无糖0脂 [SEP] 39.0 to 199.0 [SEP] 930623443298 [SEP] 北京同仁堂15倍浓缩咖啡液分装袋无糖0脂减非瑞幸肥冷萃氮气咖啡 [SEP] 59.0 to 177.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"821181726676\", \"709895082937\", \"908343721593\", \"750274380787\", \"928618243560\", \"684982753989\", \"902782210963\", \"729217440955\", \"827521932502\", \"930059867330\", \"837409259534\", \"936868826719\", \"902362914676\", \"825376451333\", \"873557758101\", \"944383433850\", \"859537449653\", \"897593886644\", \"651321647259\", \"930623443298\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 找一款美式黑咖啡浓缩咖啡液，价格在30元左右。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 821181726676 [SEP] 金猫意式浓缩咖啡液单盒120g（15g*8盒）0脂肪0糖15倍浓缩 [SEP] 19.0 to 128.0 [SEP] 709895082937 [SEP] 金猫咖啡20倍浓缩咖啡液黑巧味阿拉比卡0糖0脂速溶黑咖啡美式咖啡 [SEP] 109.0 [SEP] 908343721593 [SEP] 3盒 特价 挪瓦NOWWA美式黑咖啡8倍浓缩0糖0脂美式风味浓咖啡150g [SEP] 33.0 [SEP] 750274380787 [SEP] 浓缩咖啡液冷萃无蔗糖0脂意式黑咖啡胶囊冰美式生酮学生15ml*30杯 [SEP] 53.0 to 85.0 [SEP] 928618243560 [SEP] 瑞幸咖啡浓缩咖啡液0糖0脂速溶冰美式无糖黑咖啡生椰拿铁 [SEP] 35.0 to 69.0 [SEP] 684982753989 [SEP] 金猫咖啡20倍浓缩咖啡液黑巧味阿拉比卡0糖0脂速溶 [SEP] 129.0 [SEP] 902782210963 [SEP] COSTA咖啡液0糖0脂冷萃黑咖啡浓缩美式深烘意式拼配挂耳手冲 [SEP] 69.0 [SEP] 729217440955 [SEP] 美式咖啡浓缩液云南意式黑咖啡速溶咖啡胶囊提神0脂0糖冷萃咖啡液 [SEP] 29.0 [SEP] 827521932502 [SEP] Seesaw咖啡液0蔗糖0脂肪速溶美式意式拿铁黑咖啡浓缩液33ml*18条 [SEP] 199.0 [SEP] 930059867330 [SEP] 瑞幸咖啡冷萃咖啡液0脂速溶浓缩冰美式黑咖啡生椰拿铁榛果 [SEP] 22.0 to 74.0 [SEP] 837409259534 [SEP] 永璞|无糖浓缩咖啡液0脂速溶黑咖美式多口味可选 25g 共3条 [SEP] 39.0 [SEP] 936868826719 [SEP] 瑞幸咖啡浓缩液意式黑咖啡液0糖0脂休闲便携即饮料品办公室下午茶 [SEP] 6.0 to 25.0 [SEP] 902362914676 [SEP] 瑞幸咖啡冷萃咖啡液0糖0脂速溶浓缩美式黑咖啡生椰拿铁25ML*36杯 [SEP] 9.0 to 29.0 [SEP] 825376451333 [SEP] 云南鲜萃浓缩液体黑咖啡0脂健身提神美式拿铁云南小粒咖啡 [SEP] 4.0 to 20.0 [SEP] 873557758101 [SEP] V3 河谷系列|0糖0脂速溶浓缩黑咖啡萃取液意式黑糖风味 10杯 [SEP] 30.0 [SEP] 944383433850 [SEP] 】瑞幸经典浓缩咖啡液0糖0脂冷萃速溶咖啡 尝鲜装 [SEP] 15.0 [SEP] 859537449653 [SEP] 金猫浓缩咖啡液黑巧0糖0脂速溶黑咖啡美式咖啡-下单即送香水柠檬 [SEP] 13.0 to 35.0 [SEP] 897593886644 [SEP] 【U先试用】Seesaw斑马浓缩咖啡液0脂0蔗糖意式拼配斑马挂耳咖啡 [SEP] 59.0 [SEP] 651321647259 [SEP] agf冰美式黑咖啡液浓缩液blendy布兰迪饮料即饮大瓶原液无糖0脂 [SEP] 39.0 to 199.0 [SEP] 930623443298 [SEP] 北京同仁堂15倍浓缩咖啡液分装袋无糖0脂减非瑞幸肥冷萃氮气咖啡 [SEP] 59.0 to 177.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"821181726676\", \"709895082937\", \"908343721593\", \"750274380787\", \"928618243560\", \"684982753989\", \"902782210963\", \"729217440955\", \"827521932502\", \"930059867330\", \"837409259534\", \"936868826719\", \"902362914676\", \"825376451333\", \"873557758101\", \"944383433850\", \"859537449653\", \"897593886644\", \"651321647259\", \"930623443298\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "next >",
+          "821181726676",
+          "709895082937",
+          "908343721593",
+          "750274380787",
+          "928618243560",
+          "684982753989",
+          "902782210963",
+          "729217440955",
+          "827521932502",
+          "930059867330",
+          "837409259534",
+          "936868826719",
+          "902362914676",
+          "825376451333",
+          "873557758101",
+          "944383433850",
+          "859537449653",
+          "897593886644",
+          "651321647259",
+          "930623443298"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "results",
+        "current_item_asin": null,
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {},
+        "option_insertion_order": [],
+        "group_revisit_counts": {},
+        "unselected_groups": [],
+        "single_valid_groups": {},
+        "initial_price_range": null,
+        "displayed_price": null,
+        "price_driver_group": null,
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": "美式黑咖啡 0糖0脂 8倍浓缩咖啡液 10条 15g",
+        "no_progress_search_streak": 1,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "302fd0d486404f564751f5e9ff2500e39db99a235325e111d631c5069878aa03",
+      "latency_s": 0.0176,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_047_b236f6b2/turn_001_step.json",
+      "obs_file_sha256": "ddeb18ee8e824615f840a39d20effcde80fabec9ae18d7cf718822fabf324354",
+      "obs_file_utf8_bytes": 1184,
+      "obs_char_len": 108,
+      "obs_utf8_bytes": 220,
+      "obs_sha256": "302fd0d486404f564751f5e9ff2500e39db99a235325e111d631c5069878aa03",
+      "obs_available_actions_sha256": "e6398a35d6641cb51fe81c4c8b3590ddc75704235854a3894b95eee3ef5abc77",
+      "obs_messages_sha256": null,
+      "teacher_ack_obs_file_sha256": "ddeb18ee8e824615",
+      "teacher_ack_obs_sha256": "ddeb18ee8e824615",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 2
+    },
+    {
+      "turn_1based": 4,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 找一款美式黑咖啡浓缩咖啡液，价格在30元左右。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 821181726676 [SEP] 金猫意式浓缩咖啡液单盒120g（15g*8盒）0脂肪0糖15倍浓缩 [SEP] 19.0 to 128.0 [SEP] 709895082937 [SEP] 金猫咖啡20倍浓缩咖啡液黑巧味阿拉比卡0糖0脂速溶黑咖啡美式咖啡 [SEP] 109.0 [SEP] 908343721593 [SEP] 3盒 特价 挪瓦NOWWA美式黑咖啡8倍浓缩0糖0脂美式风味浓咖啡150g [SEP] 33.0 [SEP] 750274380787 [SEP] 浓缩咖啡液冷萃无蔗糖0脂意式黑咖啡胶囊冰美式生酮学生15ml*30杯 [SEP] 53.0 to 85.0 [SEP] 928618243560 [SEP] 瑞幸咖啡浓缩咖啡液0糖0脂速溶冰美式无糖黑咖啡生椰拿铁 [SEP] 35.0 to 69.0 [SEP] 684982753989 [SEP] 金猫咖啡20倍浓缩咖啡液黑巧味阿拉比卡0糖0脂速溶 [SEP] 129.0 [SEP] 902782210963 [SEP] COSTA咖啡液0糖0脂冷萃黑咖啡浓缩美式深烘意式拼配挂耳手冲 [SEP] 69.0 [SEP] 729217440955 [SEP] 美式咖啡浓缩液云南意式黑咖啡速溶咖啡胶囊提神0脂0糖冷萃咖啡液 [SEP] 29.0 [SEP] 827521932502 [SEP] Seesaw咖啡液0蔗糖0脂肪速溶美式意式拿铁黑咖啡浓缩液33ml*18条 [SEP] 199.0 [SEP] 930059867330 [SEP] 瑞幸咖啡冷萃咖啡液0脂速溶浓缩冰美式黑咖啡生椰拿铁榛果 [SEP] 22.0 to 74.0 [SEP] 837409259534 [SEP] 永璞|无糖浓缩咖啡液0脂速溶黑咖美式多口味可选 25g 共3条 [SEP] 39.0 [SEP] 936868826719 [SEP] 瑞幸咖啡浓缩液意式黑咖啡液0糖0脂休闲便携即饮料品办公室下午茶 [SEP] 6.0 to 25.0 [SEP] 902362914676 [SEP] 瑞幸咖啡冷萃咖啡液0糖0脂速溶浓缩美式黑咖啡生椰拿铁25ML*36杯 [SEP] 9.0 to 29.0 [SEP] 825376451333 [SEP] 云南鲜萃浓缩液体黑咖啡0脂健身提神美式拿铁云南小粒咖啡 [SEP] 4.0 to 20.0 [SEP] 873557758101 [SEP] V3 河谷系列|0糖0脂速溶浓缩黑咖啡萃取液意式黑糖风味 10杯 [SEP] 30.0 [SEP] 944383433850 [SEP] 】瑞幸经典浓缩咖啡液0糖0脂冷萃速溶咖啡 尝鲜装 [SEP] 15.0 [SEP] 859537449653 [SEP] 金猫浓缩咖啡液黑巧0糖0脂速溶黑咖啡美式咖啡-下单即送香水柠檬 [SEP] 13.0 to 35.0 [SEP] 897593886644 [SEP] 【U先试用】Seesaw斑马浓缩咖啡液0脂0蔗糖意式拼配斑马挂耳咖啡 [SEP] 59.0 [SEP] 651321647259 [SEP] agf冰美式黑咖啡液浓缩液blendy布兰迪饮料即饮大瓶原液无糖0脂 [SEP] 39.0 to 199.0 [SEP] 930623443298 [SEP] 北京同仁堂15倍浓缩咖啡液分装袋无糖0脂减非瑞幸肥冷萃氮气咖啡 [SEP] 59.0 to 177.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"821181726676\", \"709895082937\", \"908343721593\", \"750274380787\", \"928618243560\", \"684982753989\", \"902782210963\", \"729217440955\", \"827521932502\", \"930059867330\", \"837409259534\", \"936868826719\", \"902362914676\", \"825376451333\", \"873557758101\", \"944383433850\", \"859537449653\", \"897593886644\", \"651321647259\", \"930623443298\"]",
+      "policy_observation_sent": "Instruction: [SEP] 找一款美式黑咖啡浓缩咖啡液，价格在30元左右。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 821181726676 [SEP] 金猫意式浓缩咖啡液单盒120g（15g*8盒）0脂肪0糖15倍浓缩 [SEP] 19.0 to 128.0 [SEP] 709895082937 [SEP] 金猫咖啡20倍浓缩咖啡液黑巧味阿拉比卡0糖0脂速溶黑咖啡美式咖啡 [SEP] 109.0 [SEP] 908343721593 [SEP] 3盒 特价 挪瓦NOWWA美式黑咖啡8倍浓缩0糖0脂美式风味浓咖啡150g [SEP] 33.0 [SEP] 750274380787 [SEP] 浓缩咖啡液冷萃无蔗糖0脂意式黑咖啡胶囊冰美式生酮学生15ml*30杯 [SEP] 53.0 to 85.0 [SEP] 928618243560 [SEP] 瑞幸咖啡浓缩咖啡液0糖0脂速溶冰美式无糖黑咖啡生椰拿铁 [SEP] 35.0 to 69.0 [SEP] 684982753989 [SEP] 金猫咖啡20倍浓缩咖啡液黑巧味阿拉比卡0糖0脂速溶 [SEP] 129.0 [SEP] 902782210963 [SEP] COSTA咖啡液0糖0脂冷萃黑咖啡浓缩美式深烘意式拼配挂耳手冲 [SEP] 69.0 [SEP] 729217440955 [SEP] 美式咖啡浓缩液云南意式黑咖啡速溶咖啡胶囊提神0脂0糖冷萃咖啡液 [SEP] 29.0 [SEP] 827521932502 [SEP] Seesaw咖啡液0蔗糖0脂肪速溶美式意式拿铁黑咖啡浓缩液33ml*18条 [SEP] 199.0 [SEP] 930059867330 [SEP] 瑞幸咖啡冷萃咖啡液0脂速溶浓缩冰美式黑咖啡生椰拿铁榛果 [SEP] 22.0 to 74.0 [SEP] 837409259534 [SEP] 永璞|无糖浓缩咖啡液0脂速溶黑咖美式多口味可选 25g 共3条 [SEP] 39.0 [SEP] 936868826719 [SEP] 瑞幸咖啡浓缩液意式黑咖啡液0糖0脂休闲便携即饮料品办公室下午茶 [SEP] 6.0 to 25.0 [SEP] 902362914676 [SEP] 瑞幸咖啡冷萃咖啡液0糖0脂速溶浓缩美式黑咖啡生椰拿铁25ML*36杯 [SEP] 9.0 to 29.0 [SEP] 825376451333 [SEP] 云南鲜萃浓缩液体黑咖啡0脂健身提神美式拿铁云南小粒咖啡 [SEP] 4.0 to 20.0 [SEP] 873557758101 [SEP] V3 河谷系列|0糖0脂速溶浓缩黑咖啡萃取液意式黑糖风味 10杯 [SEP] 30.0 [SEP] 944383433850 [SEP] 】瑞幸经典浓缩咖啡液0糖0脂冷萃速溶咖啡 尝鲜装 [SEP] 15.0 [SEP] 859537449653 [SEP] 金猫浓缩咖啡液黑巧0糖0脂速溶黑咖啡美式咖啡-下单即送香水柠檬 [SEP] 13.0 to 35.0 [SEP] 897593886644 [SEP] 【U先试用】Seesaw斑马浓缩咖啡液0脂0蔗糖意式拼配斑马挂耳咖啡 [SEP] 59.0 [SEP] 651321647259 [SEP] agf冰美式黑咖啡液浓缩液blendy布兰迪饮料即饮大瓶原液无糖0脂 [SEP] 39.0 to 199.0 [SEP] 930623443298 [SEP] 北京同仁堂15倍浓缩咖啡液分装袋无糖0脂减非瑞幸肥冷萃氮气咖啡 [SEP] 59.0 to 177.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"821181726676\", \"709895082937\", \"908343721593\", \"750274380787\", \"928618243560\", \"684982753989\", \"902782210963\", \"729217440955\", \"827521932502\", \"930059867330\", \"837409259534\", \"936868826719\", \"902362914676\", \"825376451333\", \"873557758101\", \"944383433850\", \"859537449653\", \"897593886644\", \"651321647259\", \"930623443298\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "next >",
+          "821181726676",
+          "709895082937",
+          "908343721593",
+          "750274380787",
+          "928618243560",
+          "684982753989",
+          "902782210963",
+          "729217440955",
+          "827521932502",
+          "930059867330",
+          "837409259534",
+          "936868826719",
+          "902362914676",
+          "825376451333",
+          "873557758101",
+          "944383433850",
+          "859537449653",
+          "897593886644",
+          "651321647259",
+          "930623443298"
+        ]
+      },
+      "raw_model_response": "Thought: 列表中的908343721593“3盒 特价 挪瓦NOWWA美式黑咖啡8倍浓缩0糖0脂美式风味浓咖啡150g”标价33.0元，处于用户要求的30元左右价位，且包含特价、美式黑咖啡、8倍浓缩、0糖0脂、150g等与用户近期关注高度契合的信息。先点进该商品详情页核验是否为浓缩咖啡液及具体规格与价格。\nAction: click[908343721593]",
+      "raw_extracted_action": "click[908343721593]",
+      "normalized_action": "click[908343721593]",
+      "executed_action": "click[908343721593]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 找一款美式黑咖啡浓缩咖啡液，价格在30元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 口味 [SEP] 3盒美式黑咖啡150克【15克*10杯】 [SEP] 3盒 特价 挪瓦NOWWA美式黑咖啡8倍浓缩0糖0脂美式风味浓咖啡150g [SEP] 价格: 33.0 [SEP] 店铺: tb6159489512745 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"3盒美式黑咖啡150克【15克*10杯】\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 找一款美式黑咖啡浓缩咖啡液，价格在30元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 口味 [SEP] 3盒美式黑咖啡150克【15克*10杯】 [SEP] 3盒 特价 挪瓦NOWWA美式黑咖啡8倍浓缩0糖0脂美式风味浓咖啡150g [SEP] 价格: 33.0 [SEP] 店铺: tb6159489512745 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"口味(未选中；仅1个可选项 '3盒美式黑咖啡150克【15克*10杯】'，不会自动选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"3盒美式黑咖啡150克【15克*10杯】\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "3盒美式黑咖啡150克【15克*10杯】"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item",
+        "current_item_asin": "908343721593",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {},
+        "option_insertion_order": [],
+        "group_revisit_counts": {},
+        "unselected_groups": [
+          "口味"
+        ],
+        "single_valid_groups": {
+          "口味": "3盒美式黑咖啡150克【15克*10杯】"
+        },
+        "initial_price_range": {
+          "low": 33.0,
+          "high": 33.0,
+          "is_range": false,
+          "raw_text": "33.0"
+        },
+        "displayed_price": {
+          "low": 33.0,
+          "high": 33.0,
+          "is_range": false,
+          "raw_text": "33.0"
+        },
+        "price_driver_group": null,
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "3335739068687fdb7cd7ba81597d8ba00e9ff08eb871fb35bc2eee3840ab44f8",
+      "latency_s": 0.0129,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_047_b236f6b2/turn_002_step.json",
+      "obs_file_sha256": "4f269f037f221175cebec2f9a1e0a37adb0a6da80a3d5bf50d516d99e52eb306",
+      "obs_file_utf8_bytes": 4507,
+      "obs_char_len": 1931,
+      "obs_utf8_bytes": 2991,
+      "obs_sha256": "3335739068687fdb7cd7ba81597d8ba00e9ff08eb871fb35bc2eee3840ab44f8",
+      "obs_available_actions_sha256": "4b984b65856fc6bc98ba65a958ecadf2da3d0d5cd7985bc5ba6461c6cd68e4e5",
+      "obs_messages_sha256": null,
+      "teacher_ack_obs_file_sha256": "4f269f037f221175",
+      "teacher_ack_obs_sha256": "4f269f037f221175",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 3
+    },
+    {
+      "turn_1based": 5,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 找一款美式黑咖啡浓缩咖啡液，价格在30元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 口味 [SEP] 3盒美式黑咖啡150克【15克*10杯】 [SEP] 3盒 特价 挪瓦NOWWA美式黑咖啡8倍浓缩0糖0脂美式风味浓咖啡150g [SEP] 价格: 33.0 [SEP] 店铺: tb6159489512745 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"3盒美式黑咖啡150克【15克*10杯】\"]",
+      "policy_observation_sent": "Instruction: [SEP] 找一款美式黑咖啡浓缩咖啡液，价格在30元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 口味 [SEP] 3盒美式黑咖啡150克【15克*10杯】 [SEP] 3盒 特价 挪瓦NOWWA美式黑咖啡8倍浓缩0糖0脂美式风味浓咖啡150g [SEP] 价格: 33.0 [SEP] 店铺: tb6159489512745 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"口味(未选中；仅1个可选项 '3盒美式黑咖啡150克【15克*10杯】'，不会自动选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"3盒美式黑咖啡150克【15克*10杯】\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "3盒美式黑咖啡150克【15克*10杯】"
+        ]
+      },
+      "raw_model_response": "Thought: 该商品标价33.0元（单一规格“3盒美式黑咖啡150克【15克*10杯】”），标题含“特价”“美式黑咖啡”“8倍浓缩”“0糖0脂”“150g”，但标题未直接写明“咖啡液”，先点击features核验产品形态与详细参数，确认其确实为浓缩咖啡液。\nAction: click[features]",
+      "raw_extracted_action": "click[features]",
+      "normalized_action": "click[features]",
+      "executed_action": "click[features]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 找一款美式黑咖啡浓缩咖啡液，价格在30元左右。 [SEP] Back to Search [SEP] < Prev [SEP] \n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 找一款美式黑咖啡浓缩咖啡液，价格在30元左右。 [SEP] Back to Search [SEP] < Prev [SEP] \n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item_sub",
+        "current_item_asin": "908343721593",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {},
+        "option_insertion_order": [],
+        "group_revisit_counts": {},
+        "unselected_groups": [
+          "口味"
+        ],
+        "single_valid_groups": {
+          "口味": "3盒美式黑咖啡150克【15克*10杯】"
+        },
+        "initial_price_range": {
+          "low": 33.0,
+          "high": 33.0,
+          "is_range": false,
+          "raw_text": "33.0"
+        },
+        "displayed_price": {
+          "low": 33.0,
+          "high": 33.0,
+          "is_range": false,
+          "raw_text": "33.0"
+        },
+        "price_driver_group": null,
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "90387b336ec123436ba8f0e110d713bbbd7b3db7587895c056ce27bc48446370",
+      "latency_s": 0.0041,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_047_b236f6b2/turn_003_step.json",
+      "obs_file_sha256": "87888ee3ba211d6e23d5cb1045a5f3c653fbec17e85933c2ea3fc9d4fc6efdc7",
+      "obs_file_utf8_bytes": 2049,
+      "obs_char_len": 532,
+      "obs_utf8_bytes": 918,
+      "obs_sha256": "90387b336ec123436ba8f0e110d713bbbd7b3db7587895c056ce27bc48446370",
+      "obs_available_actions_sha256": "c63bdd77267e6b956441ae6e3fddd321061046285576b4ab747dd4c4049a744d",
+      "obs_messages_sha256": null,
+      "teacher_ack_obs_file_sha256": "87888ee3ba211d6e",
+      "teacher_ack_obs_sha256": "87888ee3ba211d6e",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 4
+    },
+    {
+      "turn_1based": 6,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 找一款美式黑咖啡浓缩咖啡液，价格在30元左右。 [SEP] Back to Search [SEP] < Prev [SEP] \n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+      "policy_observation_sent": "Instruction: [SEP] 找一款美式黑咖啡浓缩咖啡液，价格在30元左右。 [SEP] Back to Search [SEP] < Prev [SEP] \n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev"
+        ]
+      },
+      "raw_model_response": "Thought: features页面未显示具体参数，返回商品详情页查看description以确认该商品的具体属性。\nAction: click[< prev]",
+      "raw_extracted_action": "click[< prev]",
+      "normalized_action": "click[< prev]",
+      "executed_action": "click[< prev]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 找一款美式黑咖啡浓缩咖啡液，价格在30元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 口味 [SEP] 3盒美式黑咖啡150克【15克*10杯】 [SEP] 3盒 特价 挪瓦NOWWA美式黑咖啡8倍浓缩0糖0脂美式风味浓咖啡150g [SEP] 价格: 33.0 [SEP] 店铺: tb6159489512745 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"3盒美式黑咖啡150克【15克*10杯】\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 找一款美式黑咖啡浓缩咖啡液，价格在30元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 口味 [SEP] 3盒美式黑咖啡150克【15克*10杯】 [SEP] 3盒 特价 挪瓦NOWWA美式黑咖啡8倍浓缩0糖0脂美式风味浓咖啡150g [SEP] 价格: 33.0 [SEP] 店铺: tb6159489512745 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"口味(未选中；仅1个可选项 '3盒美式黑咖啡150克【15克*10杯】'，不会自动选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"3盒美式黑咖啡150克【15克*10杯】\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "3盒美式黑咖啡150克【15克*10杯】"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item",
+        "current_item_asin": "908343721593",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {},
+        "option_insertion_order": [],
+        "group_revisit_counts": {},
+        "unselected_groups": [
+          "口味"
+        ],
+        "single_valid_groups": {
+          "口味": "3盒美式黑咖啡150克【15克*10杯】"
+        },
+        "initial_price_range": {
+          "low": 33.0,
+          "high": 33.0,
+          "is_range": false,
+          "raw_text": "33.0"
+        },
+        "displayed_price": {
+          "low": 33.0,
+          "high": 33.0,
+          "is_range": false,
+          "raw_text": "33.0"
+        },
+        "price_driver_group": null,
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "ac77622a7cdfc1f93bebd78610e67678bdda5e791a43a8d8e7af297e424920a2",
+      "latency_s": 0.0072,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_047_b236f6b2/turn_004_step.json",
+      "obs_file_sha256": "064081ef247f13743b77a34d2d712b0206324b091e7f0a9c52fcd7ef0f045fd9",
+      "obs_file_utf8_bytes": 1195,
+      "obs_char_len": 138,
+      "obs_utf8_bytes": 208,
+      "obs_sha256": "ac77622a7cdfc1f93bebd78610e67678bdda5e791a43a8d8e7af297e424920a2",
+      "obs_available_actions_sha256": "7da70331bee5d88a1537268984b6dea96493e74120a305a4c569dc26d592bd06",
+      "obs_messages_sha256": null,
+      "teacher_ack_obs_file_sha256": "064081ef247f1374",
+      "teacher_ack_obs_sha256": "064081ef247f1374",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 5
+    },
+    {
+      "turn_1based": 7,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 找一款美式黑咖啡浓缩咖啡液，价格在30元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 口味 [SEP] 3盒美式黑咖啡150克【15克*10杯】 [SEP] 3盒 特价 挪瓦NOWWA美式黑咖啡8倍浓缩0糖0脂美式风味浓咖啡150g [SEP] 价格: 33.0 [SEP] 店铺: tb6159489512745 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"3盒美式黑咖啡150克【15克*10杯】\"]",
+      "policy_observation_sent": "Instruction: [SEP] 找一款美式黑咖啡浓缩咖啡液，价格在30元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 口味 [SEP] 3盒美式黑咖啡150克【15克*10杯】 [SEP] 3盒 特价 挪瓦NOWWA美式黑咖啡8倍浓缩0糖0脂美式风味浓咖啡150g [SEP] 价格: 33.0 [SEP] 店铺: tb6159489512745 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"口味(未选中；仅1个可选项 '3盒美式黑咖啡150克【15克*10杯】'，不会自动选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"3盒美式黑咖啡150克【15克*10杯】\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "3盒美式黑咖啡150克【15克*10杯】"
+        ]
+      },
+      "raw_model_response": "Thought: 查看description页面，核实该商品是否为浓缩咖啡液以及单盒规格、配料和包装细节。\nAction: click[description]",
+      "raw_extracted_action": "click[description]",
+      "normalized_action": "click[description]",
+      "executed_action": "click[description]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 找一款美式黑咖啡浓缩咖啡液，价格在30元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 3盒 特价 挪瓦NOWWA美式黑咖啡8倍浓缩0糖0脂美式风味浓咖啡150g\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 找一款美式黑咖啡浓缩咖啡液，价格在30元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 3盒 特价 挪瓦NOWWA美式黑咖啡8倍浓缩0糖0脂美式风味浓咖啡150g\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item_sub",
+        "current_item_asin": "908343721593",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {},
+        "option_insertion_order": [],
+        "group_revisit_counts": {},
+        "unselected_groups": [
+          "口味"
+        ],
+        "single_valid_groups": {
+          "口味": "3盒美式黑咖啡150克【15克*10杯】"
+        },
+        "initial_price_range": {
+          "low": 33.0,
+          "high": 33.0,
+          "is_range": false,
+          "raw_text": "33.0"
+        },
+        "displayed_price": {
+          "low": 33.0,
+          "high": 33.0,
+          "is_range": false,
+          "raw_text": "33.0"
+        },
+        "price_driver_group": null,
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "90387b336ec123436ba8f0e110d713bbbd7b3db7587895c056ce27bc48446370",
+      "latency_s": 0.0037,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_047_b236f6b2/turn_005_step.json",
+      "obs_file_sha256": "21b5bc83ed2b8183dbda87ff16b7dc3294785e0df44bdcbd0f6e72d33577142e",
+      "obs_file_utf8_bytes": 2043,
+      "obs_char_len": 532,
+      "obs_utf8_bytes": 918,
+      "obs_sha256": "90387b336ec123436ba8f0e110d713bbbd7b3db7587895c056ce27bc48446370",
+      "obs_available_actions_sha256": "c63bdd77267e6b956441ae6e3fddd321061046285576b4ab747dd4c4049a744d",
+      "obs_messages_sha256": null,
+      "teacher_ack_obs_file_sha256": "21b5bc83ed2b8183",
+      "teacher_ack_obs_sha256": "21b5bc83ed2b8183",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 6
+    },
+    {
+      "turn_1based": 8,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 找一款美式黑咖啡浓缩咖啡液，价格在30元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 3盒 特价 挪瓦NOWWA美式黑咖啡8倍浓缩0糖0脂美式风味浓咖啡150g\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+      "policy_observation_sent": "Instruction: [SEP] 找一款美式黑咖啡浓缩咖啡液，价格在30元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 3盒 特价 挪瓦NOWWA美式黑咖啡8倍浓缩0糖0脂美式风味浓咖啡150g\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev"
+        ]
+      },
+      "raw_model_response": "Thought: description页面与商品标题一致，未额外补充更多参数。结合商品标题“3盒 特价 挪瓦NOWWA美式黑咖啡8倍浓缩0糖0脂美式风味浓咖啡150g”、规格“3盒美式黑咖啡150克【15克*10杯】”与单一标价33.0元，该商品符合美式黑咖啡、8倍浓缩、30元左右的核心需求，也高度贴合用户近期关注的特价0糖0脂8倍浓缩及单支15g*10杯规格。返回商品详情页选中该规格并下单。\nAction: click[< prev]",
+      "raw_extracted_action": "click[< prev]",
+      "normalized_action": "click[< prev]",
+      "executed_action": "click[< prev]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 找一款美式黑咖啡浓缩咖啡液，价格在30元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 口味 [SEP] 3盒美式黑咖啡150克【15克*10杯】 [SEP] 3盒 特价 挪瓦NOWWA美式黑咖啡8倍浓缩0糖0脂美式风味浓咖啡150g [SEP] 价格: 33.0 [SEP] 店铺: tb6159489512745 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"3盒美式黑咖啡150克【15克*10杯】\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 找一款美式黑咖啡浓缩咖啡液，价格在30元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 口味 [SEP] 3盒美式黑咖啡150克【15克*10杯】 [SEP] 3盒 特价 挪瓦NOWWA美式黑咖啡8倍浓缩0糖0脂美式风味浓咖啡150g [SEP] 价格: 33.0 [SEP] 店铺: tb6159489512745 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"口味(未选中；仅1个可选项 '3盒美式黑咖啡150克【15克*10杯】'，不会自动选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"3盒美式黑咖啡150克【15克*10杯】\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "3盒美式黑咖啡150克【15克*10杯】"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item",
+        "current_item_asin": "908343721593",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {},
+        "option_insertion_order": [],
+        "group_revisit_counts": {},
+        "unselected_groups": [
+          "口味"
+        ],
+        "single_valid_groups": {
+          "口味": "3盒美式黑咖啡150克【15克*10杯】"
+        },
+        "initial_price_range": {
+          "low": 33.0,
+          "high": 33.0,
+          "is_range": false,
+          "raw_text": "33.0"
+        },
+        "displayed_price": {
+          "low": 33.0,
+          "high": 33.0,
+          "is_range": false,
+          "raw_text": "33.0"
+        },
+        "price_driver_group": null,
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "999debc2b70f86439782f114725ddb5106bc775e6746cbcd2e091f585fcc098b",
+      "latency_s": 0.0072,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_047_b236f6b2/turn_006_step.json",
+      "obs_file_sha256": "4323f11df37b951c5ff3fb4dc328cc2914b647a015a050bf6007e710f003a369",
+      "obs_file_utf8_bytes": 1279,
+      "obs_char_len": 175,
+      "obs_utf8_bytes": 289,
+      "obs_sha256": "999debc2b70f86439782f114725ddb5106bc775e6746cbcd2e091f585fcc098b",
+      "obs_available_actions_sha256": "7da70331bee5d88a1537268984b6dea96493e74120a305a4c569dc26d592bd06",
+      "obs_messages_sha256": null,
+      "teacher_ack_obs_file_sha256": "4323f11df37b951c",
+      "teacher_ack_obs_sha256": "4323f11df37b951c",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 7
+    },
+    {
+      "turn_1based": 9,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 找一款美式黑咖啡浓缩咖啡液，价格在30元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 口味 [SEP] 3盒美式黑咖啡150克【15克*10杯】 [SEP] 3盒 特价 挪瓦NOWWA美式黑咖啡8倍浓缩0糖0脂美式风味浓咖啡150g [SEP] 价格: 33.0 [SEP] 店铺: tb6159489512745 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"3盒美式黑咖啡150克【15克*10杯】\"]",
+      "policy_observation_sent": "Instruction: [SEP] 找一款美式黑咖啡浓缩咖啡液，价格在30元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 口味 [SEP] 3盒美式黑咖啡150克【15克*10杯】 [SEP] 3盒 特价 挪瓦NOWWA美式黑咖啡8倍浓缩0糖0脂美式风味浓咖啡150g [SEP] 价格: 33.0 [SEP] 店铺: tb6159489512745 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"口味(未选中；仅1个可选项 '3盒美式黑咖啡150克【15克*10杯】'，不会自动选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"3盒美式黑咖啡150克【15克*10杯】\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "3盒美式黑咖啡150克【15克*10杯】"
+        ]
+      },
+      "raw_model_response": "Thought: 当前规格组“口味”尚未选中，显式点击“3盒美式黑咖啡150克【15克*10杯】”完成规格选择，随后下单。\nAction: click[3盒美式黑咖啡150克【15克*10杯】]",
+      "raw_extracted_action": "click[3盒美式黑咖啡150克【15克*10杯】]",
+      "normalized_action": "click[3盒美式黑咖啡150克【15克*10杯】]",
+      "executed_action": "click[3盒美式黑咖啡150克【15克*10杯】]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 找一款美式黑咖啡浓缩咖啡液，价格在30元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 口味 [SEP] 3盒美式黑咖啡150克【15克*10杯】 [SEP] 3盒 特价 挪瓦NOWWA美式黑咖啡8倍浓缩0糖0脂美式风味浓咖啡150g [SEP] 价格: 33 [SEP] 店铺: tb6159489512745 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"3盒美式黑咖啡150克【15克*10杯】\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 找一款美式黑咖啡浓缩咖啡液，价格在30元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 口味 [SEP] 3盒美式黑咖啡150克【15克*10杯】 [SEP] 3盒 特价 挪瓦NOWWA美式黑咖啡8倍浓缩0糖0脂美式风味浓咖啡150g [SEP] 价格: 33 [SEP] 店铺: tb6159489512745 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"口味\": \"3盒美式黑咖啡150克【15克*10杯】\"} | 未选规格组: []\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"3盒美式黑咖啡150克【15克*10杯】\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "3盒美式黑咖啡150克【15克*10杯】"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item",
+        "current_item_asin": "908343721593",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {
+          "口味": "3盒美式黑咖啡150克【15克*10杯】"
+        },
+        "option_insertion_order": [
+          "口味"
+        ],
+        "group_revisit_counts": {},
+        "unselected_groups": [],
+        "single_valid_groups": {
+          "口味": "3盒美式黑咖啡150克【15克*10杯】"
+        },
+        "initial_price_range": {
+          "low": 33.0,
+          "high": 33.0,
+          "is_range": false,
+          "raw_text": "33.0"
+        },
+        "displayed_price": {
+          "low": 33.0,
+          "high": 33.0,
+          "is_range": false,
+          "raw_text": "33"
+        },
+        "price_driver_group": "口味",
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "90387b336ec123436ba8f0e110d713bbbd7b3db7587895c056ce27bc48446370",
+      "latency_s": 0.0069,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_047_b236f6b2/turn_007_step.json",
+      "obs_file_sha256": "dd11acbdcf96f1f2c7ef5e886c027ceddaff556f668bc9818382d2cedc984fc6",
+      "obs_file_utf8_bytes": 2043,
+      "obs_char_len": 532,
+      "obs_utf8_bytes": 918,
+      "obs_sha256": "90387b336ec123436ba8f0e110d713bbbd7b3db7587895c056ce27bc48446370",
+      "obs_available_actions_sha256": "c63bdd77267e6b956441ae6e3fddd321061046285576b4ab747dd4c4049a744d",
+      "obs_messages_sha256": null,
+      "teacher_ack_obs_file_sha256": "dd11acbdcf96f1f2",
+      "teacher_ack_obs_sha256": "dd11acbdcf96f1f2",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 8
+    },
+    {
+      "turn_1based": 10,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 找一款美式黑咖啡浓缩咖啡液，价格在30元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 口味 [SEP] 3盒美式黑咖啡150克【15克*10杯】 [SEP] 3盒 特价 挪瓦NOWWA美式黑咖啡8倍浓缩0糖0脂美式风味浓咖啡150g [SEP] 价格: 33 [SEP] 店铺: tb6159489512745 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"3盒美式黑咖啡150克【15克*10杯】\"]",
+      "policy_observation_sent": "Instruction: [SEP] 找一款美式黑咖啡浓缩咖啡液，价格在30元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 口味 [SEP] 3盒美式黑咖啡150克【15克*10杯】 [SEP] 3盒 特价 挪瓦NOWWA美式黑咖啡8倍浓缩0糖0脂美式风味浓咖啡150g [SEP] 价格: 33 [SEP] 店铺: tb6159489512745 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"口味\": \"3盒美式黑咖啡150克【15克*10杯】\"} | 未选规格组: []\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"3盒美式黑咖啡150克【15克*10杯】\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "3盒美式黑咖啡150克【15克*10杯】"
+        ]
+      },
+      "raw_model_response": "Thought: 已选中唯一规格“口味: 3盒美式黑咖啡150克【15克*10杯】”，当前价格为33元，符合用户30元左右美式黑咖啡浓缩液的核心需求，且兼顾特价、0糖0脂、8倍浓缩与15g*10杯的近期关注偏好，直接点击buy now完成下单。\nAction: click[buy now]",
+      "raw_extracted_action": "click[buy now]",
+      "normalized_action": "click[buy now]",
+      "executed_action": "click[buy now]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Thank you for shopping with us! [SEP] 找一款美式黑咖啡浓缩咖啡液，价格在30元左右。 [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] 908343721593 [SEP] options [SEP] {\"\\u53e3\\u5473\": \"3\\u76d2\\u7f8e\\u5f0f\\u9ed1\\u5496\\u5561150\\u514b\\u301015\\u514b*10\\u676f\\u3011\"} [SEP] attrs [SEP] None [SEP] category [SEP] None [SEP] query [SEP] None [SEP] product category [SEP] None [SEP] Target [SEP] asin [SEP] options [SEP] attrs [SEP] price upper [SEP] instuction text [SEP] category [SEP] product category [SEP] query [SEP] Goal [SEP] None [SEP] Reward [SEP] Your score (min 0.0, max 1.0) [SEP] 1.0 [SEP] Reward Details [SEP] None\n\n搜索功能是否可用: False\n\n可点击的按钮: []",
+      "post_step_observation_sent": "Thank you for shopping with us! [SEP] 找一款美式黑咖啡浓缩咖啡液，价格在30元左右。 [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] 908343721593 [SEP] options [SEP] {\"\\u53e3\\u5473\": \"3\\u76d2\\u7f8e\\u5f0f\\u9ed1\\u5496\\u5561150\\u514b\\u301015\\u514b*10\\u676f\\u3011\"} [SEP] attrs [SEP] None [SEP] category [SEP] None [SEP] query [SEP] None [SEP] product category [SEP] None [SEP] Target [SEP] asin [SEP] options [SEP] attrs [SEP] price upper [SEP] instuction text [SEP] category [SEP] product category [SEP] query [SEP] Goal [SEP] None [SEP] Reward [SEP] Your score (min 0.0, max 1.0) [SEP] 1.0 [SEP] Reward Details [SEP] None\n\n搜索功能是否可用: False\n\n可点击的按钮: []",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": []
+      },
+      "step_done": true,
+      "terminated_by": "terminal_done",
+      "tracker_state_snapshot": {
+        "page_type": "done",
+        "current_item_asin": "908343721593",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {
+          "口味": "3盒美式黑咖啡150克【15克*10杯】"
+        },
+        "option_insertion_order": [
+          "口味"
+        ],
+        "group_revisit_counts": {},
+        "unselected_groups": [],
+        "single_valid_groups": {
+          "口味": "3盒美式黑咖啡150克【15克*10杯】"
+        },
+        "initial_price_range": {
+          "low": 33.0,
+          "high": 33.0,
+          "is_range": false,
+          "raw_text": "33.0"
+        },
+        "displayed_price": {
+          "low": 33.0,
+          "high": 33.0,
+          "is_range": false,
+          "raw_text": "33"
+        },
+        "price_driver_group": "口味",
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "b18c880eea81052903c24daef469ed77f8a1d0da5f1b65294dcc3fb298839e87",
+      "latency_s": 0.0092,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_047_b236f6b2/turn_008_step.json",
+      "obs_file_sha256": "90270014024ee2fbbebf8e3e4e143b9a80fc3e8d1ef24b8d501f9b9c0f372f83",
+      "obs_file_utf8_bytes": 1826,
+      "obs_char_len": 441,
+      "obs_utf8_bytes": 663,
+      "obs_sha256": "b18c880eea81052903c24daef469ed77f8a1d0da5f1b65294dcc3fb298839e87",
+      "obs_available_actions_sha256": "c63bdd77267e6b956441ae6e3fddd321061046285576b4ab747dd4c4049a744d",
+      "obs_messages_sha256": null,
+      "teacher_ack_obs_file_sha256": "90270014024ee2fb",
+      "teacher_ack_obs_sha256": "90270014024ee2fb",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 9
+    }
+  ],
+  "terminal_metrics": {
+    "r_loose": 1.0,
+    "r_strict": 1.0,
+    "r_succ": 1.0,
+    "r_finish": 1.0,
+    "r_category": 1.0,
+    "r_attribute": 1.0,
+    "r_option": 1.0,
+    "r_price": 1.0,
+    "r_alpha": 1.0
+  },
+  "terminal_purchase": {
+    "asin": "908343721593",
+    "attributes": [
+      "特价",
+      "8倍浓缩",
+      "0糖",
+      "0脂"
+    ],
+    "category": "咖啡/麦片/冲饮›速溶咖啡/咖啡豆/粉›咖啡液",
+    "instruction_text": "我想买3盒价格特别优惠的0糖0脂肪浓缩咖啡液，要美式黑咖啡口味，要八倍浓缩，希望每盒里能有十份咖啡液，而且每份能不低于15克，总价格三十多块的就行。",
+    "name": "3盒 特价 挪瓦NOWWA美式黑咖啡8倍浓缩0糖0脂美式风味浓咖啡150g",
+    "options": {
+      "口味": "3盒美式黑咖啡150克【15克*10杯】"
+    },
+    "price": 33.0,
+    "product_category": "",
+    "query": null
+  },
+  "duplicate_or_rejected_submissions": []
+}

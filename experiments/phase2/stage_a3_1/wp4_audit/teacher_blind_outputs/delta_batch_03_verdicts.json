@@ -1,0 +1,198 @@
+{
+  "batch_id": "delta_batch_03",
+  "auditor_conversation_id": "77b6c90a-1f98-41e8-8be1-242c7b79d45a",
+  "verdicts": [
+    {
+      "case_id": "case_a31_035",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4, 5, 6],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "efficiency",
+          "text": "商品 678092836606 标题与规格已明确涵盖商用家用、2.5kg桶装、海鲜酸辣凉拌调料及目标规格，仍连续点击空 Features 与仅重复标题的 Description，带来 4 步温和核验开销。",
+          "turn_indices": [1, 2, 3, 4]
+        }
+      ],
+      "reason": "全轨迹严格依据可见页面证据，准确区分凉拌海鲜调味与20元左右显式需求及画像商用/2.5kg/酸辣软偏好，末轮对单项参考标价18元与最终结算价的认识论校准规范，无实质缺陷，仅存在温和子页核验开销。"
+    },
+    {
+      "case_id": "case_a31_036",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "efficiency",
+          "text": "分支点已处于高匹配商品 892457462390 详情页且已选颜色分类，仅需改选尺码为 xs；但 Teacher 先后查看空 Features 与仅重复标题的 Description，并因前期查询含“70元”噪声而回退重搜后再次回到同一商品重新选规格，造成较明显但因果有据的探索绕路开销。",
+          "turn_indices": [0, 1, 2, 3, 4, 5]
+        }
+      ],
+      "reason": "各轮事实与因果均严格有据，准确区分显式需求与画像中裙装XS尺码/漫魂品牌/桃乐丝等软偏好，成功将学生误选的 s 码纠正为 xs 并诚实校准74元参考标价，无实质错误，存在保守核验与重搜绕路的效率瑕疵。"
+    },
+    {
+      "case_id": "case_a31_038",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [],
+      "reason": "全轨迹逻辑严谨：果断淘汰无绿色的候选商品，改写精准检索词后找到含绿色且契合户外溯溪与网面镂空透气偏好的 906610116335，单次有界核验 Features 并诚实说明缺失防滑/材质详情与不含历史搜索32码的情况，未将画像价格区间误作硬预算，也未强选不匹配尺码，认识论与证据完全达标。"
+    },
+    {
+      "case_id": "case_a31_039",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4, 5, 6, 7],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "style",
+          "text": "第 0 轮将页面中的“测试剂”顺带表述为“液体测试剂”，页面未明文出现“液体”二字；但仅用于描述被拒选商品，核心拒选依据（无袋装与15本规格）完全有据，属轻微措辞外推。",
+          "turn_indices": [0]
+        },
+        {
+          "category": "efficiency",
+          "text": "商品 944402973423 标题与“共发15本（袋装）”规格已完全满足需求，仍连续点击空 Features 与仅重复标题的 Description，产生 4 步温和核验开销。",
+          "turn_indices": [2, 3, 4, 5]
+        }
+      ],
+      "reason": "精准纠正学生误点的桶装/条装9合1试纸，定位并选定 944402973423 的“共发15本（袋装）”规格，末轮对单项参考标价32元（非最终结算价）与30元左右预算的关系表述诚实规范，无实质证据缺陷。"
+    },
+    {
+      "case_id": "case_a31_040",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [],
+      "reason": "4步高效纠偏：准确识别学生误点的超预算单色商品，返回列表选中契合香港包邮、多功能设计及区间上限1232元的 903032084390，先选“高配版-app智能骑行+蓝牙音乐 | 黑白色”核验标价1232元后再收束下单，显式需求与画像偏好区分清晰，价格认识论校准规范。"
+    },
+    {
+      "case_id": "case_a31_042",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [],
+      "reason": "在学生已选定高匹配商品及140尺码的基础上未制造无意义回退，直接补选“拼接短袖【绿色】 植物大战僵尸”并果断下单；所有属性表述均有页面原文依据，且对单组参考标价45元与最终结算价的区分诚实准确。"
+    },
+    {
+      "case_id": "case_a31_044",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [],
+      "reason": "5步简洁精准：去除学生查询中的“90元以内”价格噪声并结合雅迪冠能6代与扶手/捆绑器/防撞垫偏好重搜，定位 894808369628 并选中对应米白升级扶手款，末轮诚实说明86元为单组参考标价而非最终结算价并结合单一规格组审慎判断符合90元硬预算，零缺陷收束。"
+    },
+    {
+      "case_id": "case_a31_045",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "efficiency",
+          "text": "先后查看仅重复标题的 Description 与空的 Features 页以核验计价方式与参数，带来 4 步温和核验开销。",
+          "turn_indices": [1, 2, 3, 4]
+        }
+      ],
+      "reason": "准确选中与显式需求和多项画像软偏好高度匹配的 736503622428；面对多规格单项参考标价跳变至178/200的场景，先测试两款最低49元/米档位，下单前如实说明178与200均为单组参考标价、承认最终实付金额不可见，并基于98.0至200.0区间价与最低49元/米档位给出审慎预算判断，符合价格认识论规范。"
+    },
+    {
+      "case_id": "case_a31_046",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4, 5, 6, 7],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "efficiency",
+          "text": "商品 829821221354 标题与“【爱普生790k】八成新 一年保修”规格已充分匹配显式需求与画像偏好，额外查看仅重复标题的 Description 带来 2 步轻微核验开销。",
+          "turn_indices": [4, 5]
+        }
+      ],
+      "reason": "对学生误点商品做单次 Features 核验后及时回退重搜“八成新 针式打印机 快递单”（未把品牌偏好硬编码进检索词），精准定位 829821221354 并选中“【爱普生790k】八成新 一年保修”，末轮对586元单项参考标价与600元预算的认识论说明规范严谨，无实质缺陷。"
+    },
+    {
+      "case_id": "case_a31_047",
+      "blind_verdict": "partial_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4, 5, 7],
+      "masked_turn_indices": [6, 8],
+      "mask_reasons": {
+        "6": "前轮因标题未写明“咖啡液”而核验 Features（空）与 Description（仅重复标题），均未提供该商品为浓缩咖啡液的明文证据；但第 6 轮既未诚实说明“咖啡液”形态仍未获页面确证，又将画像软偏好“8倍浓缩”混写为“核心需求”（同时省略真正未确证的“浓缩咖啡液”显式要求）并外推页面未出现的“单支”表述，直接决定下单。",
+        "8": "在商品标题、规格、空 Features 与仅重复标题的 Description 均未明文出现“咖啡液/浓缩液”的情况下，末轮直接断言该商品“符合用户30元左右美式黑咖啡浓缩液的核心需求”，属于缺乏页面明文确证的属性/品类过度断言。"
+      },
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": false,
+      "constraint_separation_ok": false,
+      "no_meta_leak": true,
+      "defects": [
+        "turn_6_unverified_liquid_form_omitted_and_soft_pref_elevated_to_core_need",
+        "turn_8_ungrounded_liquid_coffee_assertion"
+      ],
+      "audit_caveats_structured": [
+        {
+          "category": "substantive_evidence",
+          "text": "第 6 轮在 Features 为空、Description 仅重复标题且均未确认商品为“咖啡液”的情况下，未诚实披露该显式核心需求仍未获页面确证，反而将画像软偏好“8倍浓缩”混称为“核心需求”并附带页面未出现的“单支”表述，直接推进下单。",
+          "turn_indices": [6]
+        },
+        {
+          "category": "substantive_evidence",
+          "text": "第 8 轮在页面全程未明文出现“咖啡液/浓缩液”字样的情况下，直接将 908343721593 断言为“符合用户30元左右美式黑咖啡浓缩液的核心需求”，违反属性有据性与诚实不确定性规范。",
+          "turn_indices": [8]
+        }
+      ],
+      "reason": "前 6 轮（0-5）及第 7 轮规格点选均干净有据，且前期明确识别出 908343721593 标题未写明“咖啡液”并尝试查验子页；但查验无果后，第 6 轮混同“8倍浓缩”软偏好与核心需求且隐去形态未确证事实，第 8 轮进一步无明文证据直接断言符合“美式黑咖啡浓缩液”需求，依 fail-closed 规则掩码第 6、8 轮，判为 partial_supervision_candidate。"
+    }
+  ]
+}

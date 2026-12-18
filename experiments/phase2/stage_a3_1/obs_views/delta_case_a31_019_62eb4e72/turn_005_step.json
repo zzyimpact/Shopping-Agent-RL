@@ -1,0 +1,39 @@
+{
+  "schema_version": "sft-v2-teacher-obs-v2",
+  "delivery_kind": "step",
+  "session_id": "delta_case_a31_019_62eb4e72",
+  "anon_case_id": "case_a31_019",
+  "status": "active",
+  "env_done": false,
+  "episode_ended": false,
+  "teacher_step_executed": 5,
+  "next_teacher_step": 6,
+  "max_teacher_steps": 10,
+  "remaining_teacher_steps": 5,
+  "current_env_turn_1based": 7,
+  "remaining_env_turn_budget": 24,
+  "executed_action": "click[水蜜桃 | 甜橙 | 葡萄 3口味混合装]",
+  "sent_to_env": true,
+  "action_valid": true,
+  "harness_intervention": "none",
+  "intervention_reason": null,
+  "observation": "Instruction: [SEP] 有没有120元左右的咖啡液？ [SEP] Back to Search [SEP] < Prev [SEP] 总净含量 [SEP] 30杯 [SEP] 口味 [SEP] 水蜜桃 | 甜橙 | 葡萄 3口味混合装 [SEP] F5风味鲜萃咖啡液山姆艾弗五浓缩蜜桃甜橙葡萄三风味混合13g*30颗 [SEP] 价格: 120 [SEP] 店铺: 猫沃休闲食品店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"总净含量\": \"30杯\", \"口味\": \"水蜜桃 | 甜橙 | 葡萄 3口味混合装\"} | 未选规格组: []\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"30杯\", \"水蜜桃 | 甜橙 | 葡萄 3口味混合装\"]",
+  "observation_char_len": 465,
+  "observation_utf8_bytes": 717,
+  "observation_sha256": "2ca2b39988bc0529c97db1885683dc9900e6c60f640a09ae2ba1440850ff6716",
+  "available_actions": {
+    "has_search_bar": false,
+    "clickables": [
+      "back to search",
+      "< prev",
+      "description",
+      "features",
+      "reviews",
+      "buy now",
+      "30杯",
+      "水蜜桃 | 甜橙 | 葡萄 3口味混合装"
+    ]
+  },
+  "available_actions_sha256": "2de53f12f804b32ea94516ed892a7fd8c807ebe3ff0221d8ba061dccfdf5dac1",
+  "truncated": false
+}

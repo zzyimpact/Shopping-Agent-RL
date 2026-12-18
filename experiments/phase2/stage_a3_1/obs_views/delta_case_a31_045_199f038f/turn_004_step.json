@@ -1,0 +1,33 @@
+{
+  "schema_version": "sft-v2-teacher-obs-v2",
+  "delivery_kind": "step",
+  "session_id": "delta_case_a31_045_199f038f",
+  "anon_case_id": "case_a31_045",
+  "status": "active",
+  "env_done": false,
+  "episode_ended": false,
+  "teacher_step_executed": 4,
+  "next_teacher_step": 5,
+  "max_teacher_steps": 10,
+  "remaining_teacher_steps": 6,
+  "current_env_turn_1based": 6,
+  "remaining_env_turn_budget": 25,
+  "executed_action": "click[features]",
+  "sent_to_env": true,
+  "action_valid": true,
+  "harness_intervention": "none",
+  "intervention_reason": null,
+  "observation": "Instruction: [SEP] 帮我找一款可以在客厅或者阳台安装的窗帘，总价不要超过120元。 [SEP] Back to Search [SEP] < Prev [SEP] \n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+  "observation_char_len": 146,
+  "observation_utf8_bytes": 230,
+  "observation_sha256": "cc244cce63beeb89ceb22b89b699340af1d3fa220ca4a650f6c53f775c1ec865",
+  "available_actions": {
+    "has_search_bar": false,
+    "clickables": [
+      "back to search",
+      "< prev"
+    ]
+  },
+  "available_actions_sha256": "7da70331bee5d88a1537268984b6dea96493e74120a305a4c569dc26d592bd06",
+  "truncated": false
+}

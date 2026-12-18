@@ -1,0 +1,33 @@
+{
+  "schema_version": "sft-v2-teacher-obs-v2",
+  "delivery_kind": "step",
+  "session_id": "delta_case_a31_039_87470d69",
+  "anon_case_id": "case_a31_039",
+  "status": "active",
+  "env_done": false,
+  "episode_ended": false,
+  "teacher_step_executed": 5,
+  "next_teacher_step": 6,
+  "max_teacher_steps": 10,
+  "remaining_teacher_steps": 5,
+  "current_env_turn_1based": 8,
+  "remaining_env_turn_budget": 23,
+  "executed_action": "click[description]",
+  "sent_to_env": true,
+  "action_valid": true,
+  "harness_intervention": "none",
+  "intervention_reason": null,
+  "observation": "Instruction: [SEP] 预算30块左右，想要一款广泛用于水质检测的试纸，要袋装，共有15本。 [SEP] Back to Search [SEP] < Prev [SEP] PH值试纸1-14ph值测试纸ph检测试纸水族用广范ph试纸水质酸碱度\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+  "observation_char_len": 184,
+  "observation_utf8_bytes": 318,
+  "observation_sha256": "7f92a6dada03ac236c786559d7d5b65c7a5c8c3b3a847e3068505c2d4088c6e8",
+  "available_actions": {
+    "has_search_bar": false,
+    "clickables": [
+      "back to search",
+      "< prev"
+    ]
+  },
+  "available_actions_sha256": "7da70331bee5d88a1537268984b6dea96493e74120a305a4c569dc26d592bd06",
+  "truncated": false
+}

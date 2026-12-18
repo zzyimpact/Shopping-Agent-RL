@@ -1,0 +1,43 @@
+{
+  "schema_version": "sft-v2-teacher-obs-v2",
+  "delivery_kind": "step",
+  "session_id": "delta_case_a31_010_f6e95157",
+  "anon_case_id": "case_a31_010",
+  "status": "active",
+  "env_done": false,
+  "episode_ended": false,
+  "teacher_step_executed": 6,
+  "next_teacher_step": 7,
+  "max_teacher_steps": 10,
+  "remaining_teacher_steps": 4,
+  "current_env_turn_1based": 8,
+  "remaining_env_turn_budget": 23,
+  "executed_action": "click[< prev]",
+  "sent_to_env": true,
+  "action_valid": true,
+  "harness_intervention": "none",
+  "intervention_reason": null,
+  "observation": "Instruction: [SEP] 便利店需要一台卧式展示柜，价格区间在2500-3000元之间。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] sd | c458fa平面玻璃双门【1484*634*905】 [SEP] sd | c558fa平面玻璃三门(1769*634*905】 [SEP] sd | c358fa平面玻璃双门【1214*634*905】 [SEP] sd | c315fh弧面玻璃门【1239x594x860】 [SEP] sd | c366fh弧面玻璃门【1404x594x860】 [SEP] sd | c828fa平面玻璃三门【2039×724×905】 [SEP] 白雪卧式玻璃门冰柜平面弧面展示柜冷冻冷藏便利店用358/558/828L [SEP] 价格: 2699 [SEP] 店铺: 白雪电器旗舰店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"颜色分类\": \"sd | c366fh弧面玻璃门【1404x594x860】\"} | 未选规格组: []\n[价格参考] 当前显示单项标价: 2699（进页时商品区间价: 2449.0 to 4699.0；页面仅展示单个规格组的参考标价，并非叠加总价或最终结算价，请结合商品区间价与自身需求综合判断）\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"sd | c458fa平面玻璃双门【1484*634*905】\", \"sd | c558fa平面玻璃三门(1769*634*905】\", \"sd | c358fa平面玻璃双门【1214*634*905】\", \"sd | c315fh弧面玻璃门【1239x594x860】\", \"sd | c366fh弧面玻璃门【1404x594x860】\", \"sd | c828fa平面玻璃三门【2039×724×905】\"]",
+  "observation_char_len": 936,
+  "observation_utf8_bytes": 1456,
+  "observation_sha256": "cec6cf6513ea437744ea7cf99b96d2e8aa4e59a579c6ebc818ddffe81375f565",
+  "available_actions": {
+    "has_search_bar": false,
+    "clickables": [
+      "back to search",
+      "< prev",
+      "description",
+      "features",
+      "reviews",
+      "buy now",
+      "sd | c458fa平面玻璃双门【1484*634*905】",
+      "sd | c558fa平面玻璃三门(1769*634*905】",
+      "sd | c358fa平面玻璃双门【1214*634*905】",
+      "sd | c315fh弧面玻璃门【1239x594x860】",
+      "sd | c366fh弧面玻璃门【1404x594x860】",
+      "sd | c828fa平面玻璃三门【2039×724×905】"
+    ]
+  },
+  "available_actions_sha256": "5b1aa8bbf09c6ff208de54b1b510494a8c14da4f8b0a826906cdf5d58b40af4a",
+  "truncated": false
+}

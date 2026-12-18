@@ -1,0 +1,42 @@
+{
+  "schema_version": "sft-v2-teacher-obs-v2",
+  "delivery_kind": "step",
+  "session_id": "delta_case_a31_007_e80af16a",
+  "anon_case_id": "case_a31_007",
+  "status": "active",
+  "env_done": false,
+  "episode_ended": false,
+  "teacher_step_executed": 3,
+  "next_teacher_step": 4,
+  "max_teacher_steps": 10,
+  "remaining_teacher_steps": 7,
+  "current_env_turn_1based": 5,
+  "remaining_env_turn_budget": 26,
+  "executed_action": "click[576517741931]",
+  "sent_to_env": true,
+  "action_valid": true,
+  "harness_intervention": "none",
+  "intervention_reason": null,
+  "observation": "Instruction: [SEP] 想入手一款黑色的冷饮机，用于制作冰沙雪泥，价格在2500元左右就行。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 黑色【雪融5升220v50hz [SEP] 黑色【雪融30升220v50hz [SEP] 黑色【雪融15升220v50hz [SEP] 黑色【雪融45升220v50hz [SEP] 黑色【雪融60升220v50hz [SEP] 小型全自动双缸雪泥机雪融沙冰机冰爽一触电即发限时抢购 [SEP] 价格: 2450.0 to 6600.0 [SEP] 店铺: 麦可酷工厂 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"颜色分类(未选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"黑色【雪融5升220v50hz\", \"黑色【雪融30升220v50hz\", \"黑色【雪融15升220v50hz\", \"黑色【雪融45升220v50hz\", \"黑色【雪融60升220v50hz\"]",
+  "observation_char_len": 663,
+  "observation_utf8_bytes": 1121,
+  "observation_sha256": "3d1995ab7bbb8821345948a352e76e26214e1d986b9688ec092efdc7b4d5d5e7",
+  "available_actions": {
+    "has_search_bar": false,
+    "clickables": [
+      "back to search",
+      "< prev",
+      "description",
+      "features",
+      "reviews",
+      "buy now",
+      "黑色【雪融5升220v50hz",
+      "黑色【雪融30升220v50hz",
+      "黑色【雪融15升220v50hz",
+      "黑色【雪融45升220v50hz",
+      "黑色【雪融60升220v50hz"
+    ]
+  },
+  "available_actions_sha256": "9206d3c5726a986f649328a9235977a9adcd44a71cd1093cd71ab380a15ab033",
+  "truncated": false
+}

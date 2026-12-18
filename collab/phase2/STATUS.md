@@ -1,12 +1,12 @@
-# Phase II 统一工程状态与跨会话接管总入口（Stage A3.1-Prep Completed · Stopped at A3.1-Prep Review Gate）
+# Phase II 统一工程状态与跨会话接管总入口（Stage A3.1 Completed · Stopped at Stage A3.1 Review Gate）
 
-> **权威接管说明**：Phase II 唯一活跃主线为 **`main`**，本机默认工作目录为 **`/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL`**。**Stage A3.1-Prep（WP1 遗留质量小修 + WP2 150 题真实 E1 本地 GPU 采样 + WP3 原生轨迹验真与候选状态盘点）已全部完成落档**：完成 Teacher CLI v2.1 完整观测文件 SHA-256 全包绑定与移除 `--allow-missing-obs-ack` 调试跳过开关、Case 012 回归轨 T0 掩码降级及三类结构化 Caveat fail-closed 门禁（`14/14` 专项单测通过）；完成前置冻结 150 道新独立合法官方 SP 题（Batch-1 120 + 预留 30，`0` 治理违规）本地 Apple M5 Pro GPU E1 K=1 采样（`50.85 min`、`0` 基础设施异常、`83` 胜 / `67` 独立败题、`104` 候选分叉点、`16/16` CPU 精确重放抽检通过）。Phase I 冻结合同、Harness V2.2 基线及全部 A1/A2/A3.0 原生资产均保持只读未改。**现严格停止于 A3.1-Prep Review Gate，未经负责人后续授权不得启动 α/δ/γ 正式生产、历史 Tier 1 批量审核、A3.2 或 A4a。**
+> **权威接管说明**：Phase II 唯一活跃主线为 **`main`**，本机默认工作目录为 **`/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL`**。**Stage A3.1（首批受控 Teacher 生产与历史锚定筛选，WP-A3.1-1 至 WP-A3.1-4）已全部完成落档**：完成 85 题供给逐例分叉点复核并冻结 60 例正式清单（58 独立题、`40 δ` 含 `10 γ` + `20 α`、`0` 治理违规、`60/60` 精确重放）；完成全部 60 例正式订阅 Agent 生产（Batch-1 15 例冒烟通过 + Batch-2 45 例平滑收官，`0` 基础设施异常、`0` 重试，`60/60` 隔离清洁、`289/289` 轮全量观测包 SHA-256 验真；α `20/20` 合法执行 / `19/20` 盲审通过；δ `40/40` 完成 / `31/40 (77.5%)` `r_succ=1.0` / `27 full + 4 partial`）；完成 70 条历史机械 Tier 1 候选 V2.2 实境重放与逐轮独立盲审（`57 full / 13 partial`）；完成 14 例分层独立二审一致性复核（`12/14 = 85.7%` 完全一致、`0` 初审漏检）及 `a2_delta_case_a2_010` 非破坏性 rev2.2 修订（降级 `needs_repair`）；构建 158 条正式母库并通过 4 套候选视图及 3 种模板模式的真实 Qwen3-8B Tokenizer CPU dry-run（View 3 默认联合视图 `119` 独立题 / `544` 监督轮 / `47,915` 监督 Token，`0` 违规、`0` 同源冲突、`0` 超长）。Phase I 冻结合同、Harness V2.2 基线及全部 A1/A2/A3.0/A3.1-Prep 原生资产保持只读未改。**现严格停止于 Stage A3.1 Review Gate，等待负责人审阅并裁决先启动 A4a 小规模受控训练还是 A3.2 扩量，不自行启动训练或扩量。**
 
 | 字段 | 当前状态 |
 |---|---|
 | **更新时间** | 2026-12-18 CST (+08:00) |
-| **当前阶段** | **Phase II — Stage A3.1-Prep Completed (WP1 Quality Fixes + WP2 150-Task E1 Expansion + WP3 Candidate Inventory)** |
-| **状态** | **STOPPED AT A3.1-PREP REVIEW GATE（等待负责人与讨论助手审阅并制定正式 A3.1 Teacher 数据生产与配比方案，不自动进入 A3.1 / A3.2 / A4a）** |
+| **当前阶段** | **Phase II — Stage A3.1 Completed (First Controlled Teacher Production & Historical Anchor Curation)** |
+| **状态** | **STOPPED AT STAGE A3.1 REVIEW GATE（等待负责人与讨论助手审阅并裁决 A4a / A3.2 推进顺序与候选视图配比，不自行启动训练或扩量）** |
 | **唯一活跃项目目录** | `/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL` |
 | **唯一活跃开发分支** | `main`（本地提交领先 `origin/main`，按规范维护本地版本记录） |
 | **Harness V2.2 冻结版本** | `v2.2-v2_default`（代码冻结 commit：`c31475b`，评测执行代码基线：`438607e` / tag `phase2-harness-v2.2`，`harness_config_sha256`：`7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9`） |
@@ -14,6 +14,19 @@
 | **CPU ShopSim + Lucene 环境** | `/Users/zzy/Desktop/Coding/shop-rl/.venv-shopsim-cpu/bin/python`（配套 OpenJDK 17） |
 | **Apple GPU MLX 推理环境** | `/Users/zzy/Desktop/Coding/shop-rl/.venv-mlx-gpu/bin/python`（`mlx 0.32.5`, `mlx-lm 0.32.2`, Apple M5 Pro 24 GB） |
 | **图表与统计 CPU 环境** | `/Users/zzy/Desktop/Coding/shop-rl/.venv-retrospective-cpu/bin/python` |
+
+---
+
+## 零-E、Phase II Stage A3.1 首批受控 Teacher 生产与历史锚定筛选完成摘要（2026-12-18）
+
+- **权威主报告**（含全部 13 项核心研究问题解答、资源成本独立核查与 A4a/A3.2 决策备忘录）：[`docs/phase2/STAGE_A3_1_PRODUCTION_REPORT.md`](../../docs/phase2/STAGE_A3_1_PRODUCTION_REPORT.md)
+- **结构化产物索引**：[`experiments/phase2/stage_a3_1/README.md`](../../experiments/phase2/stage_a3_1/README.md)
+- **核心成果摘要**：
+  - **WP-A3.1-1 分叉点复核与冻结清单**：逐题复核 85 失败供给池（58 入选 / 8 合理替代品排除含 `777403444686` / 9 欠定或选项缺陷排除 / 2 已在旧试点 / 8 干净替补）；冻结 60 例清单（58 独立题，精确命中 `40 δ [A=6,B=16,C=8,G=10] + 20 α [A=8,B=2,C=10,G=0]`；Prevention 20 / Recovery 37 / Control 3；`0` 治理违规；`60/60` 严格前缀精确重放 `verified_exact`，耗时 `8.22s`）。
+  - **WP-A3.1-2 60 例正式订阅 Agent 生产**：Batch-1（15 例）冒烟门禁通过后完成 Batch-2（45 例），总墙钟跨度 `16.45 min`（累计子代理 `102.2 min`，`0` 异常、`0` 重试，`0` 外部付费 API）。`60/60` 隔离清洁（`restricted_context_procedural`，`0` 真实越界读）；`20/20` α `replay_exact` & `valid_env_exec`（`19/20 = 95.0%` 盲审清洁、`1` 例 `013` `needs_repair`）；`40/40` δ `completed_env`（`289/289` 轮全量观测包 SHA-256 验真、`0` Harness 干预、`31/40 = 77.5%` `r_succ=1.0`，其中 G 类 `8/10 = 80.0%` 形成真实 Lucene 查询改写闭环；双阶段审核 `27 full + 4 partial + 9 diagnostic_only`）。
+  - **WP-A3.1-3 70 条历史 Tier 1 锚定审核**：按 `25/20/10/5/10` 互斥分层抽样（9 品类、3 历史模型、零重叠、`0` 治理违规），`70/70` 实时 V2.2 重放 `r_succ=1.0`（`4.67s`，原文件只读），7 个独立只读盲审子代理逐轮审核产出 `57 full (81.4%) + 13 partial (18.6%)`（掩码 `22/346` 轮），实证复杂度梯度（顺风直达 `96% full` vs 复杂轨迹 `50% full`）。
+  - **WP-A3.1-4 审核一致性、rev2.2 小修、母库与 Dry-Run**：15/15 盲审子代理隔离清洁（墙钟 `16.97 min`）；14 例独立二审一致性复核 `12/14 (85.7%)` 完全一致、`0` 初审漏检；非破坏性 rev2.2 修订将 `sftv2_a2_delta_case_a2_010` 降级为 `needs_repair`；建成 158 条正式母库（含 28 条 δ 派生单步，不计入 α 产量），4 套候选视图与 3 种模板模式通过真实 Qwen3-8B Tokenizer CPU dry-run（View 3 默认联合视图 `119` 样本 / `119` 独立题 / `544` 监督轮 / `47,915` 监督 Token [δ 含 γ `46.04%` / 历史 `45.32%` / α `8.64%`，α 单轮密度 `230.1 tok/turn`]；View 4 含去重 rev2.2 试点 `140` 样本 / `56,589` 监督 Token；均 `0` 违规、`0` 同源冲突、`0` 超长、`0` 未掩码实质缺陷）。
+- **双交付审阅压缩包**：`/Users/zzy/Desktop/Coding/shop-rl/Phase2-StageA3.1-Review.zip` 与 `/Users/zzy/Desktop/Coding/shop-rl/Phase2-StageA3.1-Native-Traces.zip`
 
 ---
 

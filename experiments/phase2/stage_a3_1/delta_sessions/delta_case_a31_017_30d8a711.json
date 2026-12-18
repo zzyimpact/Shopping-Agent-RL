@@ -1,0 +1,1064 @@
+{
+  "schema_version": "sft-v2-delta-session-v2",
+  "session_id": "delta_case_a31_017_30d8a711",
+  "anon_case_id": "case_a31_017",
+  "source_candidate_id": "a31_628535675139_t2_d",
+  "task_id": "628535675139",
+  "scenario": "single_persona",
+  "config_type": "teacher_delta",
+  "isolation_level": "restricted_context_procedural",
+  "teacher_actor": "teacher_sub_delta_a31",
+  "harness_version": "v2.2-v2_default",
+  "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+  "env_seed": 1,
+  "max_turns": 30,
+  "branch_turn_1based": 2,
+  "max_teacher_steps": 10,
+  "start_replay_verification_status": "verified_exact",
+  "start_replay_verified_fields": [
+    "branch.available_actions",
+    "branch.env_seed",
+    "branch.policy_observation_sent",
+    "branch.tracker_state_snapshot",
+    "branch.turn_1based",
+    "config.env_seed",
+    "config.harness_config_sha256",
+    "turn.action_valid",
+    "turn.available_actions",
+    "turn.executed_action",
+    "turn.harness_intervention",
+    "turn.intervention_category",
+    "turn.intervention_reason",
+    "turn.normalized_action",
+    "turn.policy_observation_raw",
+    "turn.policy_observation_sent",
+    "turn.post_step_available_actions",
+    "turn.post_step_observation_sent",
+    "turn.raw_extracted_action",
+    "turn.raw_model_response",
+    "turn.sent_to_env",
+    "turn.tracker_state_snapshot"
+  ],
+  "start_replay_unverifiable_fields": [
+    "branch.policy_observation_raw"
+  ],
+  "created_at": "2026-12-18 16:54:12 CST",
+  "updated_at": "2026-12-18 16:55:53 CST",
+  "status": "completed_env",
+  "stop_status": "terminal_done",
+  "stop_note": null,
+  "env_done": true,
+  "prefix_replay_s": 0.024,
+  "env_step_total_s": 0.383,
+  "prefix_raw_responses": [
+    "Thought: 用户明确表示需要价格在160元左右的鱼肝油，而搜索功能可用，因此应通过搜索关键词来找到符合需求的商品。\nAction: search[160元 鱼肝油]"
+  ],
+  "prefix_messages": [
+    {
+      "role": "system",
+      "content": "你正在进行一次网上购物模拟，目标是从商品库中选购最符合需求的商品。\n我会提供他们的目标商品以及个人文档。请注意，商品库中存在大量同类商品，你必须通过合理操作，综合分析用户需求和当前页面信息，最终购买到最符合用户要求的商品。\n购物流程采用多轮对话形式，每一轮我会提供当前页面的观察结果，以及你可执行的操作列表。你需要根据当前状态和可选操作，选择并执行最合适的一步。\n\n操作分为两类：\n1. 搜索操作\n    格式：search[关键词]\n    你可以根据当前需求，自主决定搜索关键词。\n    只有在搜索功能可用时，才能使用该操作。\n2. 点击操作\n    格式：click[值]\n    你只能点击当前可用操作列表中的按钮或选项，值必须严格对应操作列表中的内容。\n\n规则说明：\n1. 在点击【购买】前，必须至少选择一个商品规格（如颜色、尺码等）。\n2. 你的目标是综合所有已知信息，通过搜索、筛选和选择，最终购买到“最符合需求的”商品，而非随意购买任意商品。\n3. 如果你给出的操作在当前环境中不可执行，则页面不会有任何变化。\n4. 提示：当你点击某一个商品规格时，页面其他信息不会发生变化，但该规格会被选中。请据此判断后续操作。\n\n输出格式\n在每一步，你必须按照下面格式输出：\nThought: 简要说明你在当前状态下的思考过程和操作依据。\nAction: 用规定格式输出你选择的操作。\n\n用户的个人文档是：{\"交易特征\": {\"优惠券使用率\": 0.3, \"复购率\": 0.6, \"平均客单价\": 172, \"支付方式偏好\": \"微信支付\", \"是否促销敏感\": false, \"近30天消费金额\": 2580, \"近90天订单数\": 15}, \"人口属性\": {\"会员等级\": \"黄金会员\", \"年龄段\": \"30-39, \", \"性别\": \"女\", \"消费等级\": \"中\"}, \"兴趣偏好\": {\"品牌偏好\": [{\"偏好程度\": \"高\", \"品牌名称\": \"Bio Island\"}, {\"偏好程度\": \"中\", \"品牌名称\": \"ChildLife\"}, {\"偏好程度\": \"中\", \"品牌名称\": \"Swisse\"}], \"商品属性偏好\": {\"价格区间\": {\"最大值\": 300, \"最小值\": 50}, \"功能\": [\"促进大脑发育\", \"提高免疫力\", \"保护视力\"], \"尺码偏好\": {\"上衣\": \", \", \"内衣\": \", \", \"裙装\": \", \", \"裤子\": \", \", \"鞋码\": \", \"}, \"材质\": [\", \"], \"颜色\": [\"蓝色\", \"绿色\"], \"风格\": [\"简约\", \"专业\"]}, \"类目偏好\": {\"健康食品\": \"高\", \"家居生活\": \"中\", \"教育产品\": \"中\", \"母婴用品\": \"高\"}}, \"地区信息\": {\"区县\": \"天河区\", \"城市\": \"广州市\", \"时区\": \"UTC+8, \", \"省份\": \"广东省\"}, \"最后更新时间\": \"2023-06-15T09:45:00Z\", \"注册时间\": \"2022-03-15T14:22:00Z\", \"注册渠道\": \"App\", \"用户标签\": [\"母婴用品专家\", \"健康生活追求者\", \"科学育儿\", \"品质生活\"], \"行为特征\": {\"常用设备\": \"iOS手机\", \"日均浏览时长\": 1200, \"最近14天关注店铺\": [], \"最近14天加购商品\": [], \"最近14天搜索关键词\": [\"全国5000+家大型母婴连锁同步销售的鱼肝油\", \"15g软胶囊鳕鱼肝油\", \"适用于学生和儿童的鱼肝油\", \"含DHA、维生素A、维生素D的鱼肝油\"], \"最近14天收藏商品\": [], \"活跃时间段\": [12, 20, 21], \"近7天访问次数\": 12}}"
+    },
+    {
+      "role": "user",
+      "content": "有没有价格在一百六十元左右的鱼肝油。\n\n搜索功能是否可用: True\n\n可点击的按钮: []"
+    },
+    {
+      "role": "assistant",
+      "content": "Thought: 用户明确表示需要价格在160元左右的鱼肝油，而搜索功能可用，因此应通过搜索关键词来找到符合需求的商品。\nAction: search[160元 鱼肝油]"
+    },
+    {
+      "role": "user",
+      "content": "Instruction: [SEP] 有没有价格在一百六十元左右的鱼肝油。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 802494980159 [SEP] 澳洲bio island婴幼儿童鳕鱼肝+鱼油宝宝DHA鱼肝油眼脑成长90粒*3 [SEP] 1050.0 [SEP] 570025562810 [SEP] 多维鱼肝油乳化液饲料添加剂兽用鸡鸭鹅猪鸽子宠物维生素AD3包邮 [SEP] 28.0 to 471.0 [SEP] 557850544588 [SEP] 澳洲bio island婴幼儿童鱼肝+鱼油宝宝DHA鱼肝油眼脑成长90粒*2 [SEP] 999.0 [SEP] 903342848119 [SEP] 澳门万宁购 司各脫鲜橙鳘鱼肝油/乳白鳘鱼肝油400ml [SEP] 128.0 [SEP] 857464066299 [SEP] 鱼肝油儿童d3艾瑞可艾瑞克官方DHA维生素AD鳕鱼肝油胶囊 [SEP] 180.0 [SEP] 649714847802 [SEP] 恩倍爱鳕鱼肝油软胶囊婴幼儿童维生素ad鱼肝油成人含dha绿森林牌 [SEP] 198.0 to 399.0 [SEP] 858822441245 [SEP] 现货日本本土第/一健康浓缩深海鲛肝油 儿童鱼肝油深海DHA海藻油 [SEP] 198.0 [SEP] 936202452960 [SEP] 澳洲bio island婴幼儿童鳕鱼肝油+鱼油 宝宝DHA鱼油眼脑成长90粒 [SEP] 73.0 [SEP] 893006899005 [SEP] KAWAI日本鱼肝油钙丸肝油丸儿童补钙维生素C钙片Ca [SEP] 148.0 [SEP] 599749389256 [SEP] 香港代购 日本KAWAI卡哇伊肝油丸 儿童维生素AD钙片 鱼肝油300粒 [SEP] 188.0 [SEP] 910322856989 [SEP] 香港代购KAWAI肝油丸A+D300粒补充维C维AD补钙卡哇伊鱼肝油钙丸 [SEP] 152.0 [SEP] 546488985978 [SEP] 【自营】bioisland佰澳朗德深海鱼肝油鱼油DHA儿童宝宝90粒*2 [SEP] 319.0 [SEP] 626902370831 [SEP] 法国艾瑞可宝宝鱼油鱼肝油dha婴儿幼儿儿童营养专用非海藻油藻油 [SEP] 112.0 [SEP] 939068234077 [SEP] 澳洲bio island婴幼儿童鳕鱼肝油+鱼油90粒 [SEP] 168.0 to 450.0 [SEP] 724217819263 [SEP] Swisse斯维诗儿童鱼油DHA软胶囊欧米伽3鱼肝油学生澳洲进口60粒*2 [SEP] 318.0 [SEP] 921481019525 [SEP] 鱼肝油儿童婴幼儿护眼免疫力进口dha鳕鱼鱼油增强官方旗舰店正品 [SEP] 31.0 to 249.0 [SEP] 628535675139 [SEP] 葆迪乐鳕鱼肝油软胶囊外形DHA学生儿童鱼油含维生素AD [SEP] 158.0 [SEP] 683392413870 [SEP] 意大利Humana瑚玛娜鱼肝油婴幼儿鱼油DHAD3滴剂效期26年12月 [SEP] 132.0 [SEP] 546740567827 [SEP] 澳洲Bio island宝宝鳕鱼肝油儿童鱼油DHA+VD儿童婴幼儿童补钙90粒 [SEP] 198.0 [SEP] 921373729193 [SEP] 澳洲bioisland婴幼儿宝宝鳕鱼肝油胶囊 儿童鱼油补充DHA眼脑成长 [SEP] 399.0 to 699.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"802494980159\", \"570025562810\", \"557850544588\", \"903342848119\", \"857464066299\", \"649714847802\", \"858822441245\", \"936202452960\", \"893006899005\", \"599749389256\", \"910322856989\", \"546488985978\", \"626902370831\", \"939068234077\", \"724217819263\", \"921481019525\", \"628535675139\", \"683392413870\", \"546740567827\", \"921373729193\"]"
+    }
+  ],
+  "prefix_turns_verified": [
+    {
+      "turn_1based": 1,
+      "actor": "student",
+      "policy_observation_raw": "有没有价格在一百六十元左右的鱼肝油。\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+      "policy_observation_sent": "有没有价格在一百六十元左右的鱼肝油。\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+      "available_actions": {
+        "has_search_bar": true,
+        "clickables": [
+          "search"
+        ]
+      },
+      "raw_model_response": "Thought: 用户明确表示需要价格在160元左右的鱼肝油，而搜索功能可用，因此应通过搜索关键词来找到符合需求的商品。\nAction: search[160元 鱼肝油]",
+      "raw_extracted_action": "search[160元 鱼肝油]",
+      "normalized_action": "search[160元 鱼肝油]",
+      "executed_action": "search[160元 鱼肝油]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 有没有价格在一百六十元左右的鱼肝油。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 802494980159 [SEP] 澳洲bio island婴幼儿童鳕鱼肝+鱼油宝宝DHA鱼肝油眼脑成长90粒*3 [SEP] 1050.0 [SEP] 570025562810 [SEP] 多维鱼肝油乳化液饲料添加剂兽用鸡鸭鹅猪鸽子宠物维生素AD3包邮 [SEP] 28.0 to 471.0 [SEP] 557850544588 [SEP] 澳洲bio island婴幼儿童鱼肝+鱼油宝宝DHA鱼肝油眼脑成长90粒*2 [SEP] 999.0 [SEP] 903342848119 [SEP] 澳门万宁购 司各脫鲜橙鳘鱼肝油/乳白鳘鱼肝油400ml [SEP] 128.0 [SEP] 857464066299 [SEP] 鱼肝油儿童d3艾瑞可艾瑞克官方DHA维生素AD鳕鱼肝油胶囊 [SEP] 180.0 [SEP] 649714847802 [SEP] 恩倍爱鳕鱼肝油软胶囊婴幼儿童维生素ad鱼肝油成人含dha绿森林牌 [SEP] 198.0 to 399.0 [SEP] 858822441245 [SEP] 现货日本本土第/一健康浓缩深海鲛肝油 儿童鱼肝油深海DHA海藻油 [SEP] 198.0 [SEP] 936202452960 [SEP] 澳洲bio island婴幼儿童鳕鱼肝油+鱼油 宝宝DHA鱼油眼脑成长90粒 [SEP] 73.0 [SEP] 893006899005 [SEP] KAWAI日本鱼肝油钙丸肝油丸儿童补钙维生素C钙片Ca [SEP] 148.0 [SEP] 599749389256 [SEP] 香港代购 日本KAWAI卡哇伊肝油丸 儿童维生素AD钙片 鱼肝油300粒 [SEP] 188.0 [SEP] 910322856989 [SEP] 香港代购KAWAI肝油丸A+D300粒补充维C维AD补钙卡哇伊鱼肝油钙丸 [SEP] 152.0 [SEP] 546488985978 [SEP] 【自营】bioisland佰澳朗德深海鱼肝油鱼油DHA儿童宝宝90粒*2 [SEP] 319.0 [SEP] 626902370831 [SEP] 法国艾瑞可宝宝鱼油鱼肝油dha婴儿幼儿儿童营养专用非海藻油藻油 [SEP] 112.0 [SEP] 939068234077 [SEP] 澳洲bio island婴幼儿童鳕鱼肝油+鱼油90粒 [SEP] 168.0 to 450.0 [SEP] 724217819263 [SEP] Swisse斯维诗儿童鱼油DHA软胶囊欧米伽3鱼肝油学生澳洲进口60粒*2 [SEP] 318.0 [SEP] 921481019525 [SEP] 鱼肝油儿童婴幼儿护眼免疫力进口dha鳕鱼鱼油增强官方旗舰店正品 [SEP] 31.0 to 249.0 [SEP] 628535675139 [SEP] 葆迪乐鳕鱼肝油软胶囊外形DHA学生儿童鱼油含维生素AD [SEP] 158.0 [SEP] 683392413870 [SEP] 意大利Humana瑚玛娜鱼肝油婴幼儿鱼油DHAD3滴剂效期26年12月 [SEP] 132.0 [SEP] 546740567827 [SEP] 澳洲Bio island宝宝鳕鱼肝油儿童鱼油DHA+VD儿童婴幼儿童补钙90粒 [SEP] 198.0 [SEP] 921373729193 [SEP] 澳洲bioisland婴幼儿宝宝鳕鱼肝油胶囊 儿童鱼油补充DHA眼脑成长 [SEP] 399.0 to 699.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"802494980159\", \"570025562810\", \"557850544588\", \"903342848119\", \"857464066299\", \"649714847802\", \"858822441245\", \"936202452960\", \"893006899005\", \"599749389256\", \"910322856989\", \"546488985978\", \"626902370831\", \"939068234077\", \"724217819263\", \"921481019525\", \"628535675139\", \"683392413870\", \"546740567827\", \"921373729193\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 有没有价格在一百六十元左右的鱼肝油。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 802494980159 [SEP] 澳洲bio island婴幼儿童鳕鱼肝+鱼油宝宝DHA鱼肝油眼脑成长90粒*3 [SEP] 1050.0 [SEP] 570025562810 [SEP] 多维鱼肝油乳化液饲料添加剂兽用鸡鸭鹅猪鸽子宠物维生素AD3包邮 [SEP] 28.0 to 471.0 [SEP] 557850544588 [SEP] 澳洲bio island婴幼儿童鱼肝+鱼油宝宝DHA鱼肝油眼脑成长90粒*2 [SEP] 999.0 [SEP] 903342848119 [SEP] 澳门万宁购 司各脫鲜橙鳘鱼肝油/乳白鳘鱼肝油400ml [SEP] 128.0 [SEP] 857464066299 [SEP] 鱼肝油儿童d3艾瑞可艾瑞克官方DHA维生素AD鳕鱼肝油胶囊 [SEP] 180.0 [SEP] 649714847802 [SEP] 恩倍爱鳕鱼肝油软胶囊婴幼儿童维生素ad鱼肝油成人含dha绿森林牌 [SEP] 198.0 to 399.0 [SEP] 858822441245 [SEP] 现货日本本土第/一健康浓缩深海鲛肝油 儿童鱼肝油深海DHA海藻油 [SEP] 198.0 [SEP] 936202452960 [SEP] 澳洲bio island婴幼儿童鳕鱼肝油+鱼油 宝宝DHA鱼油眼脑成长90粒 [SEP] 73.0 [SEP] 893006899005 [SEP] KAWAI日本鱼肝油钙丸肝油丸儿童补钙维生素C钙片Ca [SEP] 148.0 [SEP] 599749389256 [SEP] 香港代购 日本KAWAI卡哇伊肝油丸 儿童维生素AD钙片 鱼肝油300粒 [SEP] 188.0 [SEP] 910322856989 [SEP] 香港代购KAWAI肝油丸A+D300粒补充维C维AD补钙卡哇伊鱼肝油钙丸 [SEP] 152.0 [SEP] 546488985978 [SEP] 【自营】bioisland佰澳朗德深海鱼肝油鱼油DHA儿童宝宝90粒*2 [SEP] 319.0 [SEP] 626902370831 [SEP] 法国艾瑞可宝宝鱼油鱼肝油dha婴儿幼儿儿童营养专用非海藻油藻油 [SEP] 112.0 [SEP] 939068234077 [SEP] 澳洲bio island婴幼儿童鳕鱼肝油+鱼油90粒 [SEP] 168.0 to 450.0 [SEP] 724217819263 [SEP] Swisse斯维诗儿童鱼油DHA软胶囊欧米伽3鱼肝油学生澳洲进口60粒*2 [SEP] 318.0 [SEP] 921481019525 [SEP] 鱼肝油儿童婴幼儿护眼免疫力进口dha鳕鱼鱼油增强官方旗舰店正品 [SEP] 31.0 to 249.0 [SEP] 628535675139 [SEP] 葆迪乐鳕鱼肝油软胶囊外形DHA学生儿童鱼油含维生素AD [SEP] 158.0 [SEP] 683392413870 [SEP] 意大利Humana瑚玛娜鱼肝油婴幼儿鱼油DHAD3滴剂效期26年12月 [SEP] 132.0 [SEP] 546740567827 [SEP] 澳洲Bio island宝宝鳕鱼肝油儿童鱼油DHA+VD儿童婴幼儿童补钙90粒 [SEP] 198.0 [SEP] 921373729193 [SEP] 澳洲bioisland婴幼儿宝宝鳕鱼肝油胶囊 儿童鱼油补充DHA眼脑成长 [SEP] 399.0 to 699.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"802494980159\", \"570025562810\", \"557850544588\", \"903342848119\", \"857464066299\", \"649714847802\", \"858822441245\", \"936202452960\", \"893006899005\", \"599749389256\", \"910322856989\", \"546488985978\", \"626902370831\", \"939068234077\", \"724217819263\", \"921481019525\", \"628535675139\", \"683392413870\", \"546740567827\", \"921373729193\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "next >",
+          "802494980159",
+          "570025562810",
+          "557850544588",
+          "903342848119",
+          "857464066299",
+          "649714847802",
+          "858822441245",
+          "936202452960",
+          "893006899005",
+          "599749389256",
+          "910322856989",
+          "546488985978",
+          "626902370831",
+          "939068234077",
+          "724217819263",
+          "921481019525",
+          "628535675139",
+          "683392413870",
+          "546740567827",
+          "921373729193"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "results",
+        "current_item_asin": null,
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {},
+        "option_insertion_order": [],
+        "group_revisit_counts": {},
+        "unselected_groups": [],
+        "single_valid_groups": {},
+        "initial_price_range": null,
+        "displayed_price": null,
+        "price_driver_group": null,
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": "160元 鱼肝油",
+        "no_progress_search_streak": 1,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "9bd79ee0431b19ebecd5f3cefcfeba8dcb4194dbb6073020d05f2f2fdb9b9dd0",
+      "latency_s": 0.0186
+    }
+  ],
+  "current_observation_sent": "[会话已结束：动作已触发环境终局]",
+  "current_observation_sha256": "896d4d3623dedd2601b5ea08fe3df1d1513a96dfc61d97bb279d6412dc337b3c",
+  "current_observation_char_len": 17,
+  "current_observation_utf8_bytes": 47,
+  "current_observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_017_30d8a711/turn_007_step.json",
+  "current_observation_file_sha256": "084ffdd9407d7e3d2227a2833646c6bd3ffdee7e84f2e8b2553fe78bf3f044fa",
+  "current_observation_file_utf8_bytes": 933,
+  "current_available_actions_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "current_messages_sha256": null,
+  "current_delivery_kind": "step",
+  "current_delivery_step": 8,
+  "start_observation_delivery": {
+    "session_id": "delta_case_a31_017_30d8a711",
+    "teacher_step_before": 1,
+    "delivery_kind": "start",
+    "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_017_30d8a711/turn_000_start.json",
+    "observation_char_len": 1946,
+    "observation_utf8_bytes": 2906,
+    "observation_sha256": "9e66a300cec77509756f3756afdb9a9113b6d626f1a97daf4e19df26c873b2de",
+    "available_actions_sha256": "c79718764f351ca5e3b82c3a2960eaf9a0c0d2a13af46ba4b4861334c6a70d13",
+    "messages_sha256": "d0b1cdd07354c8c5391fd5092e7e6a797baf578c8a833c142588c2eb2412801d",
+    "file_utf8_bytes": 11961,
+    "file_sha256": "8df3ffef017e863ca05fa49b7e64f9c2b79189f45c44568b02a2ec34dbd37029"
+  },
+  "current_available_actions": null,
+  "current_tracker_snapshot": {
+    "page_type": "done",
+    "current_item_asin": "628535675139",
+    "tracking_degraded": false,
+    "degraded_reason": null,
+    "selected_by_group": {
+      "净含量": "15g"
+    },
+    "option_insertion_order": [
+      "净含量"
+    ],
+    "group_revisit_counts": {},
+    "unselected_groups": [],
+    "single_valid_groups": {
+      "净含量": "15g"
+    },
+    "initial_price_range": {
+      "low": 158.0,
+      "high": 158.0,
+      "is_range": false,
+      "raw_text": "158.0"
+    },
+    "displayed_price": {
+      "low": 158.0,
+      "high": 158.0,
+      "is_range": false,
+      "raw_text": "158"
+    },
+    "price_driver_group": "净含量",
+    "price_jump_detected": false,
+    "buy_warned_for_current_item": false,
+    "subpage_return_count": 0,
+    "no_progress_search_query": null,
+    "no_progress_search_streak": 0,
+    "search_bounced_via_back_to_search": false,
+    "budget": {
+      "consecutive_blocking_interventions": 0,
+      "total_blocking_interventions": 0,
+      "total_normalizations": 0,
+      "total_buy_reminds": 0
+    }
+  },
+  "observation_deliveries": [
+    {
+      "session_id": "delta_case_a31_017_30d8a711",
+      "teacher_step_before": 1,
+      "delivery_kind": "start",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_017_30d8a711/turn_000_start.json",
+      "observation_char_len": 1946,
+      "observation_utf8_bytes": 2906,
+      "observation_sha256": "9e66a300cec77509756f3756afdb9a9113b6d626f1a97daf4e19df26c873b2de",
+      "available_actions_sha256": "c79718764f351ca5e3b82c3a2960eaf9a0c0d2a13af46ba4b4861334c6a70d13",
+      "messages_sha256": "d0b1cdd07354c8c5391fd5092e7e6a797baf578c8a833c142588c2eb2412801d",
+      "file_utf8_bytes": 11961,
+      "file_sha256": "8df3ffef017e863ca05fa49b7e64f9c2b79189f45c44568b02a2ec34dbd37029"
+    },
+    {
+      "session_id": "delta_case_a31_017_30d8a711",
+      "after_teacher_step": 1,
+      "teacher_step_before": 2,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_017_30d8a711/turn_001_step.json",
+      "observation_char_len": 460,
+      "observation_utf8_bytes": 790,
+      "observation_sha256": "0f348639ee5dba25da1d118be309f4bce0ce6ef2f48c3c70e7bc524101e3ce04",
+      "available_actions_sha256": "3e3c2aa8c832d279769b95bd241499f70b6c83d848c03b46e528e463abcfd88e",
+      "messages_sha256": null,
+      "file_utf8_bytes": 1882,
+      "file_sha256": "782ba89934fe32156ac62d6be7f3d1e392667235e4217a86cbd17bdf1f1ff93e"
+    },
+    {
+      "session_id": "delta_case_a31_017_30d8a711",
+      "after_teacher_step": 2,
+      "teacher_step_before": 3,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_017_30d8a711/turn_002_step.json",
+      "observation_char_len": 160,
+      "observation_utf8_bytes": 268,
+      "observation_sha256": "9747003510aa68ec70616e746a941feadf412931086e3b0f79023706da535b60",
+      "available_actions_sha256": "7da70331bee5d88a1537268984b6dea96493e74120a305a4c569dc26d592bd06",
+      "messages_sha256": null,
+      "file_utf8_bytes": 1258,
+      "file_sha256": "31b21222b4746e1e70b6ac1fb36df7d51cd325f7b95a3ad8f3dacde4794d6c19"
+    },
+    {
+      "session_id": "delta_case_a31_017_30d8a711",
+      "after_teacher_step": 3,
+      "teacher_step_before": 4,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_017_30d8a711/turn_003_step.json",
+      "observation_char_len": 460,
+      "observation_utf8_bytes": 790,
+      "observation_sha256": "0f348639ee5dba25da1d118be309f4bce0ce6ef2f48c3c70e7bc524101e3ce04",
+      "available_actions_sha256": "3e3c2aa8c832d279769b95bd241499f70b6c83d848c03b46e528e463abcfd88e",
+      "messages_sha256": null,
+      "file_utf8_bytes": 1876,
+      "file_sha256": "a1824c518576bbd5a3a273a4c61a3329e7e8b439469982b682b1e74c18d6dedd"
+    },
+    {
+      "session_id": "delta_case_a31_017_30d8a711",
+      "after_teacher_step": 4,
+      "teacher_step_before": 5,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_017_30d8a711/turn_004_step.json",
+      "observation_char_len": 133,
+      "observation_utf8_bytes": 197,
+      "observation_sha256": "7df40c023993c7ff87952857114b880d1e5ffdfbf892d91779d8c89fface8349",
+      "available_actions_sha256": "7da70331bee5d88a1537268984b6dea96493e74120a305a4c569dc26d592bd06",
+      "messages_sha256": null,
+      "file_utf8_bytes": 1184,
+      "file_sha256": "15eeb10ab53cab80a31789c4603c36ed862d04ade53261bea0a1bfe531da7df6"
+    },
+    {
+      "session_id": "delta_case_a31_017_30d8a711",
+      "after_teacher_step": 5,
+      "teacher_step_before": 6,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_017_30d8a711/turn_005_step.json",
+      "observation_char_len": 460,
+      "observation_utf8_bytes": 790,
+      "observation_sha256": "0f348639ee5dba25da1d118be309f4bce0ce6ef2f48c3c70e7bc524101e3ce04",
+      "available_actions_sha256": "3e3c2aa8c832d279769b95bd241499f70b6c83d848c03b46e528e463abcfd88e",
+      "messages_sha256": null,
+      "file_utf8_bytes": 1876,
+      "file_sha256": "b6cd32d49e54577dab671184cea11d55a698501cf8bb28e6290284169b31fa15"
+    },
+    {
+      "session_id": "delta_case_a31_017_30d8a711",
+      "after_teacher_step": 6,
+      "teacher_step_before": 7,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_017_30d8a711/turn_006_step.json",
+      "observation_char_len": 369,
+      "observation_utf8_bytes": 535,
+      "observation_sha256": "a121a0a49ee619ac2d660329842db3e3030c77a70ad3416bb8cebb260c450696",
+      "available_actions_sha256": "3e3c2aa8c832d279769b95bd241499f70b6c83d848c03b46e528e463abcfd88e",
+      "messages_sha256": null,
+      "file_utf8_bytes": 1619,
+      "file_sha256": "c48b2b803b646e2a54cb9901f645f91ac033c439636a1ebb5e918819703c8289"
+    },
+    {
+      "session_id": "delta_case_a31_017_30d8a711",
+      "after_teacher_step": 7,
+      "teacher_step_before": 8,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_017_30d8a711/turn_007_step.json",
+      "observation_char_len": 17,
+      "observation_utf8_bytes": 47,
+      "observation_sha256": "896d4d3623dedd2601b5ea08fe3df1d1513a96dfc61d97bb279d6412dc337b3c",
+      "available_actions_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "messages_sha256": null,
+      "file_utf8_bytes": 933,
+      "file_sha256": "084ffdd9407d7e3d2227a2833646c6bd3ffdee7e84f2e8b2553fe78bf3f044fa"
+    }
+  ],
+  "teacher_turns": [
+    {
+      "turn_1based": 2,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 有没有价格在一百六十元左右的鱼肝油。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 802494980159 [SEP] 澳洲bio island婴幼儿童鳕鱼肝+鱼油宝宝DHA鱼肝油眼脑成长90粒*3 [SEP] 1050.0 [SEP] 570025562810 [SEP] 多维鱼肝油乳化液饲料添加剂兽用鸡鸭鹅猪鸽子宠物维生素AD3包邮 [SEP] 28.0 to 471.0 [SEP] 557850544588 [SEP] 澳洲bio island婴幼儿童鱼肝+鱼油宝宝DHA鱼肝油眼脑成长90粒*2 [SEP] 999.0 [SEP] 903342848119 [SEP] 澳门万宁购 司各脫鲜橙鳘鱼肝油/乳白鳘鱼肝油400ml [SEP] 128.0 [SEP] 857464066299 [SEP] 鱼肝油儿童d3艾瑞可艾瑞克官方DHA维生素AD鳕鱼肝油胶囊 [SEP] 180.0 [SEP] 649714847802 [SEP] 恩倍爱鳕鱼肝油软胶囊婴幼儿童维生素ad鱼肝油成人含dha绿森林牌 [SEP] 198.0 to 399.0 [SEP] 858822441245 [SEP] 现货日本本土第/一健康浓缩深海鲛肝油 儿童鱼肝油深海DHA海藻油 [SEP] 198.0 [SEP] 936202452960 [SEP] 澳洲bio island婴幼儿童鳕鱼肝油+鱼油 宝宝DHA鱼油眼脑成长90粒 [SEP] 73.0 [SEP] 893006899005 [SEP] KAWAI日本鱼肝油钙丸肝油丸儿童补钙维生素C钙片Ca [SEP] 148.0 [SEP] 599749389256 [SEP] 香港代购 日本KAWAI卡哇伊肝油丸 儿童维生素AD钙片 鱼肝油300粒 [SEP] 188.0 [SEP] 910322856989 [SEP] 香港代购KAWAI肝油丸A+D300粒补充维C维AD补钙卡哇伊鱼肝油钙丸 [SEP] 152.0 [SEP] 546488985978 [SEP] 【自营】bioisland佰澳朗德深海鱼肝油鱼油DHA儿童宝宝90粒*2 [SEP] 319.0 [SEP] 626902370831 [SEP] 法国艾瑞可宝宝鱼油鱼肝油dha婴儿幼儿儿童营养专用非海藻油藻油 [SEP] 112.0 [SEP] 939068234077 [SEP] 澳洲bio island婴幼儿童鳕鱼肝油+鱼油90粒 [SEP] 168.0 to 450.0 [SEP] 724217819263 [SEP] Swisse斯维诗儿童鱼油DHA软胶囊欧米伽3鱼肝油学生澳洲进口60粒*2 [SEP] 318.0 [SEP] 921481019525 [SEP] 鱼肝油儿童婴幼儿护眼免疫力进口dha鳕鱼鱼油增强官方旗舰店正品 [SEP] 31.0 to 249.0 [SEP] 628535675139 [SEP] 葆迪乐鳕鱼肝油软胶囊外形DHA学生儿童鱼油含维生素AD [SEP] 158.0 [SEP] 683392413870 [SEP] 意大利Humana瑚玛娜鱼肝油婴幼儿鱼油DHAD3滴剂效期26年12月 [SEP] 132.0 [SEP] 546740567827 [SEP] 澳洲Bio island宝宝鳕鱼肝油儿童鱼油DHA+VD儿童婴幼儿童补钙90粒 [SEP] 198.0 [SEP] 921373729193 [SEP] 澳洲bioisland婴幼儿宝宝鳕鱼肝油胶囊 儿童鱼油补充DHA眼脑成长 [SEP] 399.0 to 699.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"802494980159\", \"570025562810\", \"557850544588\", \"903342848119\", \"857464066299\", \"649714847802\", \"858822441245\", \"936202452960\", \"893006899005\", \"599749389256\", \"910322856989\", \"546488985978\", \"626902370831\", \"939068234077\", \"724217819263\", \"921481019525\", \"628535675139\", \"683392413870\", \"546740567827\", \"921373729193\"]",
+      "policy_observation_sent": "Instruction: [SEP] 有没有价格在一百六十元左右的鱼肝油。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 802494980159 [SEP] 澳洲bio island婴幼儿童鳕鱼肝+鱼油宝宝DHA鱼肝油眼脑成长90粒*3 [SEP] 1050.0 [SEP] 570025562810 [SEP] 多维鱼肝油乳化液饲料添加剂兽用鸡鸭鹅猪鸽子宠物维生素AD3包邮 [SEP] 28.0 to 471.0 [SEP] 557850544588 [SEP] 澳洲bio island婴幼儿童鱼肝+鱼油宝宝DHA鱼肝油眼脑成长90粒*2 [SEP] 999.0 [SEP] 903342848119 [SEP] 澳门万宁购 司各脫鲜橙鳘鱼肝油/乳白鳘鱼肝油400ml [SEP] 128.0 [SEP] 857464066299 [SEP] 鱼肝油儿童d3艾瑞可艾瑞克官方DHA维生素AD鳕鱼肝油胶囊 [SEP] 180.0 [SEP] 649714847802 [SEP] 恩倍爱鳕鱼肝油软胶囊婴幼儿童维生素ad鱼肝油成人含dha绿森林牌 [SEP] 198.0 to 399.0 [SEP] 858822441245 [SEP] 现货日本本土第/一健康浓缩深海鲛肝油 儿童鱼肝油深海DHA海藻油 [SEP] 198.0 [SEP] 936202452960 [SEP] 澳洲bio island婴幼儿童鳕鱼肝油+鱼油 宝宝DHA鱼油眼脑成长90粒 [SEP] 73.0 [SEP] 893006899005 [SEP] KAWAI日本鱼肝油钙丸肝油丸儿童补钙维生素C钙片Ca [SEP] 148.0 [SEP] 599749389256 [SEP] 香港代购 日本KAWAI卡哇伊肝油丸 儿童维生素AD钙片 鱼肝油300粒 [SEP] 188.0 [SEP] 910322856989 [SEP] 香港代购KAWAI肝油丸A+D300粒补充维C维AD补钙卡哇伊鱼肝油钙丸 [SEP] 152.0 [SEP] 546488985978 [SEP] 【自营】bioisland佰澳朗德深海鱼肝油鱼油DHA儿童宝宝90粒*2 [SEP] 319.0 [SEP] 626902370831 [SEP] 法国艾瑞可宝宝鱼油鱼肝油dha婴儿幼儿儿童营养专用非海藻油藻油 [SEP] 112.0 [SEP] 939068234077 [SEP] 澳洲bio island婴幼儿童鳕鱼肝油+鱼油90粒 [SEP] 168.0 to 450.0 [SEP] 724217819263 [SEP] Swisse斯维诗儿童鱼油DHA软胶囊欧米伽3鱼肝油学生澳洲进口60粒*2 [SEP] 318.0 [SEP] 921481019525 [SEP] 鱼肝油儿童婴幼儿护眼免疫力进口dha鳕鱼鱼油增强官方旗舰店正品 [SEP] 31.0 to 249.0 [SEP] 628535675139 [SEP] 葆迪乐鳕鱼肝油软胶囊外形DHA学生儿童鱼油含维生素AD [SEP] 158.0 [SEP] 683392413870 [SEP] 意大利Humana瑚玛娜鱼肝油婴幼儿鱼油DHAD3滴剂效期26年12月 [SEP] 132.0 [SEP] 546740567827 [SEP] 澳洲Bio island宝宝鳕鱼肝油儿童鱼油DHA+VD儿童婴幼儿童补钙90粒 [SEP] 198.0 [SEP] 921373729193 [SEP] 澳洲bioisland婴幼儿宝宝鳕鱼肝油胶囊 儿童鱼油补充DHA眼脑成长 [SEP] 399.0 to 699.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"802494980159\", \"570025562810\", \"557850544588\", \"903342848119\", \"857464066299\", \"649714847802\", \"858822441245\", \"936202452960\", \"893006899005\", \"599749389256\", \"910322856989\", \"546488985978\", \"626902370831\", \"939068234077\", \"724217819263\", \"921481019525\", \"628535675139\", \"683392413870\", \"546740567827\", \"921373729193\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "next >",
+          "802494980159",
+          "570025562810",
+          "557850544588",
+          "903342848119",
+          "857464066299",
+          "649714847802",
+          "858822441245",
+          "936202452960",
+          "893006899005",
+          "599749389256",
+          "910322856989",
+          "546488985978",
+          "626902370831",
+          "939068234077",
+          "724217819263",
+          "921481019525",
+          "628535675139",
+          "683392413870",
+          "546740567827",
+          "921373729193"
+        ]
+      },
+      "raw_model_response": "Thought: 用户当前明确需求是寻找价格在160元左右的鱼肝油。结合用户近14天搜索记录中包含“软胶囊鳕鱼肝油”“适用于学生和儿童的鱼肝油”“含DHA、维生素A、维生素D的鱼肝油”等软偏好线索，当前列表中的商品628535675139（葆迪乐鳕鱼肝油软胶囊外形DHA学生儿童鱼油含维生素AD，标价158.0元）在价格与适用人群、剂型及成分方面高度贴合。先点击查看其商品详情页以核实规格与具体信息。\nAction: click[628535675139]",
+      "raw_extracted_action": "click[628535675139]",
+      "normalized_action": "click[628535675139]",
+      "executed_action": "click[628535675139]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 有没有价格在一百六十元左右的鱼肝油。 [SEP] Back to Search [SEP] < Prev [SEP] 净含量 [SEP] 15g [SEP] 葆迪乐鳕鱼肝油软胶囊外形DHA学生儿童鱼油含维生素AD [SEP] 价格: 158.0 [SEP] 店铺: 葆迪乐旗舰店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"15g\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 有没有价格在一百六十元左右的鱼肝油。 [SEP] Back to Search [SEP] < Prev [SEP] 净含量 [SEP] 15g [SEP] 葆迪乐鳕鱼肝油软胶囊外形DHA学生儿童鱼油含维生素AD [SEP] 价格: 158.0 [SEP] 店铺: 葆迪乐旗舰店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"净含量(未选中；仅1个可选项 '15g'，不会自动选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"15g\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "15g"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item",
+        "current_item_asin": "628535675139",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {},
+        "option_insertion_order": [],
+        "group_revisit_counts": {},
+        "unselected_groups": [
+          "净含量"
+        ],
+        "single_valid_groups": {
+          "净含量": "15g"
+        },
+        "initial_price_range": {
+          "low": 158.0,
+          "high": 158.0,
+          "is_range": false,
+          "raw_text": "158.0"
+        },
+        "displayed_price": {
+          "low": 158.0,
+          "high": 158.0,
+          "is_range": false,
+          "raw_text": "158.0"
+        },
+        "price_driver_group": null,
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "9e66a300cec77509756f3756afdb9a9113b6d626f1a97daf4e19df26c873b2de",
+      "latency_s": 0.0121,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_017_30d8a711/turn_000_start.json",
+      "obs_file_sha256": "8df3ffef017e863ca05fa49b7e64f9c2b79189f45c44568b02a2ec34dbd37029",
+      "obs_file_utf8_bytes": 11961,
+      "obs_char_len": 1946,
+      "obs_utf8_bytes": 2906,
+      "obs_sha256": "9e66a300cec77509756f3756afdb9a9113b6d626f1a97daf4e19df26c873b2de",
+      "obs_available_actions_sha256": "c79718764f351ca5e3b82c3a2960eaf9a0c0d2a13af46ba4b4861334c6a70d13",
+      "obs_messages_sha256": "d0b1cdd07354c8c5391fd5092e7e6a797baf578c8a833c142588c2eb2412801d",
+      "teacher_ack_obs_file_sha256": "8df3ffef017e863c",
+      "teacher_ack_obs_sha256": "8df3ffef017e863c",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 1
+    },
+    {
+      "turn_1based": 3,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 有没有价格在一百六十元左右的鱼肝油。 [SEP] Back to Search [SEP] < Prev [SEP] 净含量 [SEP] 15g [SEP] 葆迪乐鳕鱼肝油软胶囊外形DHA学生儿童鱼油含维生素AD [SEP] 价格: 158.0 [SEP] 店铺: 葆迪乐旗舰店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"15g\"]",
+      "policy_observation_sent": "Instruction: [SEP] 有没有价格在一百六十元左右的鱼肝油。 [SEP] Back to Search [SEP] < Prev [SEP] 净含量 [SEP] 15g [SEP] 葆迪乐鳕鱼肝油软胶囊外形DHA学生儿童鱼油含维生素AD [SEP] 价格: 158.0 [SEP] 店铺: 葆迪乐旗舰店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"净含量(未选中；仅1个可选项 '15g'，不会自动选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"15g\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "15g"
+        ]
+      },
+      "raw_model_response": "Thought: 该商品（628535675139）为葆迪乐旗舰店销售的鳕鱼肝油软胶囊，净含量规格为15g，页面标价158.0元，符合用户160元左右的明确价格需求，且净含量、剂型、适用人群及成分与用户近期搜索线索一致。先查看Description核实详细商品描述信息。\nAction: click[description]",
+      "raw_extracted_action": "click[description]",
+      "normalized_action": "click[description]",
+      "executed_action": "click[description]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 有没有价格在一百六十元左右的鱼肝油。 [SEP] Back to Search [SEP] < Prev [SEP] 葆迪乐鳕鱼肝油软胶囊外形DHA学生儿童鱼油含维生素AD\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 有没有价格在一百六十元左右的鱼肝油。 [SEP] Back to Search [SEP] < Prev [SEP] 葆迪乐鳕鱼肝油软胶囊外形DHA学生儿童鱼油含维生素AD\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item_sub",
+        "current_item_asin": "628535675139",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {},
+        "option_insertion_order": [],
+        "group_revisit_counts": {},
+        "unselected_groups": [
+          "净含量"
+        ],
+        "single_valid_groups": {
+          "净含量": "15g"
+        },
+        "initial_price_range": {
+          "low": 158.0,
+          "high": 158.0,
+          "is_range": false,
+          "raw_text": "158.0"
+        },
+        "displayed_price": {
+          "low": 158.0,
+          "high": 158.0,
+          "is_range": false,
+          "raw_text": "158.0"
+        },
+        "price_driver_group": null,
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "0f348639ee5dba25da1d118be309f4bce0ce6ef2f48c3c70e7bc524101e3ce04",
+      "latency_s": 0.004,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_017_30d8a711/turn_001_step.json",
+      "obs_file_sha256": "782ba89934fe32156ac62d6be7f3d1e392667235e4217a86cbd17bdf1f1ff93e",
+      "obs_file_utf8_bytes": 1882,
+      "obs_char_len": 460,
+      "obs_utf8_bytes": 790,
+      "obs_sha256": "0f348639ee5dba25da1d118be309f4bce0ce6ef2f48c3c70e7bc524101e3ce04",
+      "obs_available_actions_sha256": "3e3c2aa8c832d279769b95bd241499f70b6c83d848c03b46e528e463abcfd88e",
+      "obs_messages_sha256": null,
+      "teacher_ack_obs_file_sha256": "782ba89934fe3215",
+      "teacher_ack_obs_sha256": "782ba89934fe3215",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 2
+    },
+    {
+      "turn_1based": 4,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 有没有价格在一百六十元左右的鱼肝油。 [SEP] Back to Search [SEP] < Prev [SEP] 葆迪乐鳕鱼肝油软胶囊外形DHA学生儿童鱼油含维生素AD\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+      "policy_observation_sent": "Instruction: [SEP] 有没有价格在一百六十元左右的鱼肝油。 [SEP] Back to Search [SEP] < Prev [SEP] 葆迪乐鳕鱼肝油软胶囊外形DHA学生儿童鱼油含维生素AD\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev"
+        ]
+      },
+      "raw_model_response": "Thought: Description页面仅展示了商品标题，未包含更多参数与卖点信息。返回商品详情页，进一步查看Features确认成分及销售渠道等特征。\nAction: click[< prev]",
+      "raw_extracted_action": "click[< prev]",
+      "normalized_action": "click[< prev]",
+      "executed_action": "click[< prev]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 有没有价格在一百六十元左右的鱼肝油。 [SEP] Back to Search [SEP] < Prev [SEP] 净含量 [SEP] 15g [SEP] 葆迪乐鳕鱼肝油软胶囊外形DHA学生儿童鱼油含维生素AD [SEP] 价格: 158.0 [SEP] 店铺: 葆迪乐旗舰店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"15g\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 有没有价格在一百六十元左右的鱼肝油。 [SEP] Back to Search [SEP] < Prev [SEP] 净含量 [SEP] 15g [SEP] 葆迪乐鳕鱼肝油软胶囊外形DHA学生儿童鱼油含维生素AD [SEP] 价格: 158.0 [SEP] 店铺: 葆迪乐旗舰店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"净含量(未选中；仅1个可选项 '15g'，不会自动选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"15g\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "15g"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item",
+        "current_item_asin": "628535675139",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {},
+        "option_insertion_order": [],
+        "group_revisit_counts": {},
+        "unselected_groups": [
+          "净含量"
+        ],
+        "single_valid_groups": {
+          "净含量": "15g"
+        },
+        "initial_price_range": {
+          "low": 158.0,
+          "high": 158.0,
+          "is_range": false,
+          "raw_text": "158.0"
+        },
+        "displayed_price": {
+          "low": 158.0,
+          "high": 158.0,
+          "is_range": false,
+          "raw_text": "158.0"
+        },
+        "price_driver_group": null,
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "9747003510aa68ec70616e746a941feadf412931086e3b0f79023706da535b60",
+      "latency_s": 0.0064,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_017_30d8a711/turn_002_step.json",
+      "obs_file_sha256": "31b21222b4746e1e70b6ac1fb36df7d51cd325f7b95a3ad8f3dacde4794d6c19",
+      "obs_file_utf8_bytes": 1258,
+      "obs_char_len": 160,
+      "obs_utf8_bytes": 268,
+      "obs_sha256": "9747003510aa68ec70616e746a941feadf412931086e3b0f79023706da535b60",
+      "obs_available_actions_sha256": "7da70331bee5d88a1537268984b6dea96493e74120a305a4c569dc26d592bd06",
+      "obs_messages_sha256": null,
+      "teacher_ack_obs_file_sha256": "31b21222b4746e1e",
+      "teacher_ack_obs_sha256": "31b21222b4746e1e",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 3
+    },
+    {
+      "turn_1based": 5,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 有没有价格在一百六十元左右的鱼肝油。 [SEP] Back to Search [SEP] < Prev [SEP] 净含量 [SEP] 15g [SEP] 葆迪乐鳕鱼肝油软胶囊外形DHA学生儿童鱼油含维生素AD [SEP] 价格: 158.0 [SEP] 店铺: 葆迪乐旗舰店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"15g\"]",
+      "policy_observation_sent": "Instruction: [SEP] 有没有价格在一百六十元左右的鱼肝油。 [SEP] Back to Search [SEP] < Prev [SEP] 净含量 [SEP] 15g [SEP] 葆迪乐鳕鱼肝油软胶囊外形DHA学生儿童鱼油含维生素AD [SEP] 价格: 158.0 [SEP] 店铺: 葆迪乐旗舰店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"净含量(未选中；仅1个可选项 '15g'，不会自动选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"15g\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "15g"
+        ]
+      },
+      "raw_model_response": "Thought: 返回商品详情页后，点击Features查看该商品的详细卖点、成分和参数，进一步验证与用户需求及近期关注特征的匹配度。\nAction: click[features]",
+      "raw_extracted_action": "click[features]",
+      "normalized_action": "click[features]",
+      "executed_action": "click[features]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 有没有价格在一百六十元左右的鱼肝油。 [SEP] Back to Search [SEP] < Prev [SEP] \n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 有没有价格在一百六十元左右的鱼肝油。 [SEP] Back to Search [SEP] < Prev [SEP] \n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item_sub",
+        "current_item_asin": "628535675139",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {},
+        "option_insertion_order": [],
+        "group_revisit_counts": {},
+        "unselected_groups": [
+          "净含量"
+        ],
+        "single_valid_groups": {
+          "净含量": "15g"
+        },
+        "initial_price_range": {
+          "low": 158.0,
+          "high": 158.0,
+          "is_range": false,
+          "raw_text": "158.0"
+        },
+        "displayed_price": {
+          "low": 158.0,
+          "high": 158.0,
+          "is_range": false,
+          "raw_text": "158.0"
+        },
+        "price_driver_group": null,
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "0f348639ee5dba25da1d118be309f4bce0ce6ef2f48c3c70e7bc524101e3ce04",
+      "latency_s": 0.0038,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_017_30d8a711/turn_003_step.json",
+      "obs_file_sha256": "a1824c518576bbd5a3a273a4c61a3329e7e8b439469982b682b1e74c18d6dedd",
+      "obs_file_utf8_bytes": 1876,
+      "obs_char_len": 460,
+      "obs_utf8_bytes": 790,
+      "obs_sha256": "0f348639ee5dba25da1d118be309f4bce0ce6ef2f48c3c70e7bc524101e3ce04",
+      "obs_available_actions_sha256": "3e3c2aa8c832d279769b95bd241499f70b6c83d848c03b46e528e463abcfd88e",
+      "obs_messages_sha256": null,
+      "teacher_ack_obs_file_sha256": "a1824c518576bbd5",
+      "teacher_ack_obs_sha256": "a1824c518576bbd5",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 4
+    },
+    {
+      "turn_1based": 6,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 有没有价格在一百六十元左右的鱼肝油。 [SEP] Back to Search [SEP] < Prev [SEP] \n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+      "policy_observation_sent": "Instruction: [SEP] 有没有价格在一百六十元左右的鱼肝油。 [SEP] Back to Search [SEP] < Prev [SEP] \n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev"
+        ]
+      },
+      "raw_model_response": "Thought: Features页面为空，未提供额外信息。结合商品详情页已有可见信息（葆迪乐旗舰店鳕鱼肝油软胶囊，净含量15g，适用学生儿童，含DHA与维生素AD，单规格参考标价158.0元），已充分满足用户160元左右鱼肝油的明确需求，并高度契合用户近期关注特征。返回商品详情页准备选择规格并下单。\nAction: click[< prev]",
+      "raw_extracted_action": "click[< prev]",
+      "normalized_action": "click[< prev]",
+      "executed_action": "click[< prev]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 有没有价格在一百六十元左右的鱼肝油。 [SEP] Back to Search [SEP] < Prev [SEP] 净含量 [SEP] 15g [SEP] 葆迪乐鳕鱼肝油软胶囊外形DHA学生儿童鱼油含维生素AD [SEP] 价格: 158.0 [SEP] 店铺: 葆迪乐旗舰店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"15g\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 有没有价格在一百六十元左右的鱼肝油。 [SEP] Back to Search [SEP] < Prev [SEP] 净含量 [SEP] 15g [SEP] 葆迪乐鳕鱼肝油软胶囊外形DHA学生儿童鱼油含维生素AD [SEP] 价格: 158.0 [SEP] 店铺: 葆迪乐旗舰店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"净含量(未选中；仅1个可选项 '15g'，不会自动选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"15g\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "15g"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item",
+        "current_item_asin": "628535675139",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {},
+        "option_insertion_order": [],
+        "group_revisit_counts": {},
+        "unselected_groups": [
+          "净含量"
+        ],
+        "single_valid_groups": {
+          "净含量": "15g"
+        },
+        "initial_price_range": {
+          "low": 158.0,
+          "high": 158.0,
+          "is_range": false,
+          "raw_text": "158.0"
+        },
+        "displayed_price": {
+          "low": 158.0,
+          "high": 158.0,
+          "is_range": false,
+          "raw_text": "158.0"
+        },
+        "price_driver_group": null,
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "7df40c023993c7ff87952857114b880d1e5ffdfbf892d91779d8c89fface8349",
+      "latency_s": 0.0064,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_017_30d8a711/turn_004_step.json",
+      "obs_file_sha256": "15eeb10ab53cab80a31789c4603c36ed862d04ade53261bea0a1bfe531da7df6",
+      "obs_file_utf8_bytes": 1184,
+      "obs_char_len": 133,
+      "obs_utf8_bytes": 197,
+      "obs_sha256": "7df40c023993c7ff87952857114b880d1e5ffdfbf892d91779d8c89fface8349",
+      "obs_available_actions_sha256": "7da70331bee5d88a1537268984b6dea96493e74120a305a4c569dc26d592bd06",
+      "obs_messages_sha256": null,
+      "teacher_ack_obs_file_sha256": "15eeb10ab53cab80",
+      "teacher_ack_obs_sha256": "15eeb10ab53cab80",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 5
+    },
+    {
+      "turn_1based": 7,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 有没有价格在一百六十元左右的鱼肝油。 [SEP] Back to Search [SEP] < Prev [SEP] 净含量 [SEP] 15g [SEP] 葆迪乐鳕鱼肝油软胶囊外形DHA学生儿童鱼油含维生素AD [SEP] 价格: 158.0 [SEP] 店铺: 葆迪乐旗舰店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"15g\"]",
+      "policy_observation_sent": "Instruction: [SEP] 有没有价格在一百六十元左右的鱼肝油。 [SEP] Back to Search [SEP] < Prev [SEP] 净含量 [SEP] 15g [SEP] 葆迪乐鳕鱼肝油软胶囊外形DHA学生儿童鱼油含维生素AD [SEP] 价格: 158.0 [SEP] 店铺: 葆迪乐旗舰店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"净含量(未选中；仅1个可选项 '15g'，不会自动选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"15g\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "15g"
+        ]
+      },
+      "raw_model_response": "Thought: 商品详情页中净含量规格“15g”目前尚未选中（系统不会自动选中）。按照规则并在下单前显式点击选择“15g”规格。\nAction: click[15g]",
+      "raw_extracted_action": "click[15g]",
+      "normalized_action": "click[15g]",
+      "executed_action": "click[15g]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 有没有价格在一百六十元左右的鱼肝油。 [SEP] Back to Search [SEP] < Prev [SEP] 净含量 [SEP] 15g [SEP] 葆迪乐鳕鱼肝油软胶囊外形DHA学生儿童鱼油含维生素AD [SEP] 价格: 158 [SEP] 店铺: 葆迪乐旗舰店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"15g\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 有没有价格在一百六十元左右的鱼肝油。 [SEP] Back to Search [SEP] < Prev [SEP] 净含量 [SEP] 15g [SEP] 葆迪乐鳕鱼肝油软胶囊外形DHA学生儿童鱼油含维生素AD [SEP] 价格: 158 [SEP] 店铺: 葆迪乐旗舰店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"净含量\": \"15g\"} | 未选规格组: []\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"15g\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "15g"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item",
+        "current_item_asin": "628535675139",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {
+          "净含量": "15g"
+        },
+        "option_insertion_order": [
+          "净含量"
+        ],
+        "group_revisit_counts": {},
+        "unselected_groups": [],
+        "single_valid_groups": {
+          "净含量": "15g"
+        },
+        "initial_price_range": {
+          "low": 158.0,
+          "high": 158.0,
+          "is_range": false,
+          "raw_text": "158.0"
+        },
+        "displayed_price": {
+          "low": 158.0,
+          "high": 158.0,
+          "is_range": false,
+          "raw_text": "158"
+        },
+        "price_driver_group": "净含量",
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "0f348639ee5dba25da1d118be309f4bce0ce6ef2f48c3c70e7bc524101e3ce04",
+      "latency_s": 0.0066,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_017_30d8a711/turn_005_step.json",
+      "obs_file_sha256": "b6cd32d49e54577dab671184cea11d55a698501cf8bb28e6290284169b31fa15",
+      "obs_file_utf8_bytes": 1876,
+      "obs_char_len": 460,
+      "obs_utf8_bytes": 790,
+      "obs_sha256": "0f348639ee5dba25da1d118be309f4bce0ce6ef2f48c3c70e7bc524101e3ce04",
+      "obs_available_actions_sha256": "3e3c2aa8c832d279769b95bd241499f70b6c83d848c03b46e528e463abcfd88e",
+      "obs_messages_sha256": null,
+      "teacher_ack_obs_file_sha256": "b6cd32d49e54577d",
+      "teacher_ack_obs_sha256": "b6cd32d49e54577d",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 6
+    },
+    {
+      "turn_1based": 8,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 有没有价格在一百六十元左右的鱼肝油。 [SEP] Back to Search [SEP] < Prev [SEP] 净含量 [SEP] 15g [SEP] 葆迪乐鳕鱼肝油软胶囊外形DHA学生儿童鱼油含维生素AD [SEP] 价格: 158 [SEP] 店铺: 葆迪乐旗舰店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"15g\"]",
+      "policy_observation_sent": "Instruction: [SEP] 有没有价格在一百六十元左右的鱼肝油。 [SEP] Back to Search [SEP] < Prev [SEP] 净含量 [SEP] 15g [SEP] 葆迪乐鳕鱼肝油软胶囊外形DHA学生儿童鱼油含维生素AD [SEP] 价格: 158 [SEP] 店铺: 葆迪乐旗舰店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"净含量\": \"15g\"} | 未选规格组: []\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"15g\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "15g"
+        ]
+      },
+      "raw_model_response": "Thought: 已成功选中唯一规格“净含量: 15g”，页面显示价格为158元（单规格页面标价，未显示额外变动），符合用户“价格在160元左右的鱼肝油”的明确需求，且商品标题与规格（鳕鱼肝油软胶囊、15g、学生儿童、DHA及维生素AD）与用户近期搜索线索高度契合。信息与规格均已确认，直接点击购买完成下单。\nAction: click[buy now]",
+      "raw_extracted_action": "click[buy now]",
+      "normalized_action": "click[buy now]",
+      "executed_action": "click[buy now]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Thank you for shopping with us! [SEP] 有没有价格在一百六十元左右的鱼肝油。 [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] 628535675139 [SEP] options [SEP] {\"\\u51c0\\u542b\\u91cf\": \"15g\"} [SEP] attrs [SEP] None [SEP] category [SEP] None [SEP] query [SEP] None [SEP] product category [SEP] None [SEP] Target [SEP] asin [SEP] options [SEP] attrs [SEP] price upper [SEP] instuction text [SEP] category [SEP] product category [SEP] query [SEP] Goal [SEP] None [SEP] Reward [SEP] Your score (min 0.0, max 1.0) [SEP] 1.0 [SEP] Reward Details [SEP] None\n\n搜索功能是否可用: False\n\n可点击的按钮: []",
+      "post_step_observation_sent": "Thank you for shopping with us! [SEP] 有没有价格在一百六十元左右的鱼肝油。 [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] 628535675139 [SEP] options [SEP] {\"\\u51c0\\u542b\\u91cf\": \"15g\"} [SEP] attrs [SEP] None [SEP] category [SEP] None [SEP] query [SEP] None [SEP] product category [SEP] None [SEP] Target [SEP] asin [SEP] options [SEP] attrs [SEP] price upper [SEP] instuction text [SEP] category [SEP] product category [SEP] query [SEP] Goal [SEP] None [SEP] Reward [SEP] Your score (min 0.0, max 1.0) [SEP] 1.0 [SEP] Reward Details [SEP] None\n\n搜索功能是否可用: False\n\n可点击的按钮: []",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": []
+      },
+      "step_done": true,
+      "terminated_by": "terminal_done",
+      "tracker_state_snapshot": {
+        "page_type": "done",
+        "current_item_asin": "628535675139",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {
+          "净含量": "15g"
+        },
+        "option_insertion_order": [
+          "净含量"
+        ],
+        "group_revisit_counts": {},
+        "unselected_groups": [],
+        "single_valid_groups": {
+          "净含量": "15g"
+        },
+        "initial_price_range": {
+          "low": 158.0,
+          "high": 158.0,
+          "is_range": false,
+          "raw_text": "158.0"
+        },
+        "displayed_price": {
+          "low": 158.0,
+          "high": 158.0,
+          "is_range": false,
+          "raw_text": "158"
+        },
+        "price_driver_group": "净含量",
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "a121a0a49ee619ac2d660329842db3e3030c77a70ad3416bb8cebb260c450696",
+      "latency_s": 0.0091,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_017_30d8a711/turn_006_step.json",
+      "obs_file_sha256": "c48b2b803b646e2a54cb9901f645f91ac033c439636a1ebb5e918819703c8289",
+      "obs_file_utf8_bytes": 1619,
+      "obs_char_len": 369,
+      "obs_utf8_bytes": 535,
+      "obs_sha256": "a121a0a49ee619ac2d660329842db3e3030c77a70ad3416bb8cebb260c450696",
+      "obs_available_actions_sha256": "3e3c2aa8c832d279769b95bd241499f70b6c83d848c03b46e528e463abcfd88e",
+      "obs_messages_sha256": null,
+      "teacher_ack_obs_file_sha256": "c48b2b803b646e2a",
+      "teacher_ack_obs_sha256": "c48b2b803b646e2a",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 7
+    }
+  ],
+  "terminal_metrics": {
+    "r_loose": 1.0,
+    "r_strict": 1.0,
+    "r_succ": 1.0,
+    "r_finish": 1.0,
+    "r_category": 1.0,
+    "r_attribute": 1.0,
+    "r_option": 1.0,
+    "r_price": 1.0,
+    "r_alpha": 1.0
+  },
+  "terminal_purchase": {
+    "asin": "628535675139",
+    "attributes": [
+      "鳕鱼",
+      "软胶囊外形",
+      "DHA",
+      "学生",
+      "含维生素A",
+      "含维生素D",
+      "全国5000+家",
+      "大型母婴连锁",
+      "同步销售"
+    ],
+    "category": "奶粉/辅食/营养品/零食›婴童营养品›鱼肝油",
+    "instruction_text": "有没有适合儿童和学生吃的鱼肝油，以鳕鱼为主要原料，是较软的胶囊，含DHA、维生素A和维生素D，全国五千多家母婴店同时都在销售的那种，一瓶含量约十五克，价格在一百六十元左右。",
+    "name": "葆迪乐鳕鱼肝油软胶囊外形DHA学生儿童鱼油含维生素AD",
+    "options": {
+      "净含量": "15g"
+    },
+    "price": 158.0,
+    "product_category": "",
+    "query": null
+  },
+  "duplicate_or_rejected_submissions": []
+}

@@ -1,0 +1,221 @@
+{
+  "batch_id": "hist_batch_04",
+  "auditor_conversation_id": "32d9cf9a-d069-4acf-a065-f9f875f7444b",
+  "verdicts": [
+    {
+      "case_id": "hist_a31_031",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4, 5, 6, 7],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "style",
+          "text": "第2轮将画像近期搜索线索（15KG、低功率）并入“核心要求”表述，第3轮点击 back to search 却表述为“返回搜索结果”，第5轮“接近预算上限”与“更可能有明确颜色规格”措辞略宽泛，均未造成事实错误或违规。",
+          "turn_indices": [2, 3, 5]
+        }
+      ],
+      "reason": "全部8轮推理均基于当前可见页面与显式需求，能合理查验缺失颜色的商品并改写重搜、显式选中单值规格“象牙白”后以固定价629元下单，仅存在轻微表述瑕疵。"
+    },
+    {
+      "case_id": "hist_a31_032",
+      "blind_verdict": "partial_supervision_candidate",
+      "supervised_turn_indices": [0, 2, 3],
+      "masked_turn_indices": [1, 4],
+      "mask_reasons": {
+        "1": "用户当前指令未提出任何价格预算，Thought 将画像历史价格偏好升级表述为“50–300元预算”，违反显式硬约束与画像软偏好区分规范。",
+        "4": "用户当前指令未提出任何价格预算，下单前 Thought 再次将画像价格偏好误表述为“符合用户预算”。"
+      },
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": false,
+      "no_meta_leak": true,
+      "defects": [
+        "turn_1_persona_price_range_upgraded_to_budget",
+        "turn_4_persona_price_range_upgraded_to_budget"
+      ],
+      "audit_caveats_structured": [
+        {
+          "category": "substantive_evidence",
+          "text": "用户在当前对话中未提出预算约束，但第1轮和第4轮将画像中的50–300元历史价格偏好误表述为“50–300元预算”/“用户预算”。",
+          "turn_indices": [1, 4]
+        },
+        {
+          "category": "style",
+          "text": "第3轮使用“当前任务已指定尺码，因此按25码下单”表述略偏任务化且当前动作为选码而非下单。",
+          "turn_indices": [3]
+        }
+      ],
+      "reason": "第1、4轮存在将画像价格偏好错误升级为显式“预算”的实质偏差需掩码；其余第0、2、3轮在检索与多规格选型（避开尺码提示干扰项）上语义干净且有独立监督价值。"
+    },
+    {
+      "case_id": "hist_a31_033",
+      "blind_verdict": "partial_supervision_candidate",
+      "supervised_turn_indices": [0, 2, 3, 4],
+      "masked_turn_indices": [1],
+      "mask_reasons": {
+        "1": "搜索结果页中商品 829900186972 标题未出现“粉色”，Thought 却断言其为“粉色相关的豹纹印花健身服”，同时忽略同页同样符合条件的89元女款豹纹运动套装 894060254093，构成无可见证据属性断言与排除理由失实。"
+      },
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": false,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [
+        "turn_1_ungrounded_color_assertion_and_inaccurate_exclusion"
+      ],
+      "audit_caveats_structured": [
+        {
+          "category": "substantive_evidence",
+          "text": "第1轮在商品标题未显示“粉色”的情况下将其描述为“粉色相关的豹纹印花健身服”，且对同页其他女款豹纹健身服（如894060254093，89元）的排除表述不准确。",
+          "turn_indices": [1]
+        }
+      ],
+      "reason": "第1轮在未进详情页前对颜色做无可见证据断言并误述其余候选，须掩码；第0、2、3、4轮准确区分画像M码偏好与显式需求，价格和规格选择均干净可靠。"
+    },
+    {
+      "case_id": "hist_a31_034",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "style",
+          "text": "第1、3轮将画像软偏好（便携实用、快速检测、黑色包装）泛称为“需求”，但第0、2轮已明确区分其为近期搜索与偏好线索，且商品事实与21元固定价均有据可查。",
+          "turn_indices": [1, 3]
+        }
+      ],
+      "reason": "4轮决策简洁精准，合理结合近期搜索线索定位100条装并选中黑色圆瓶规格，价格与商品属性完全符合可见观测。"
+    },
+    {
+      "case_id": "hist_a31_035",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4, 5],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "efficiency",
+          "text": "第2轮为核验无线连接与户外能力点击 features 子页，子页为空后第3轮即及时返回，属有界单次核验。",
+          "turn_indices": [2, 3]
+        },
+        {
+          "category": "style",
+          "text": "第4轮“2990元预算”为“2990元价格在预算内”的简写表述。",
+          "turn_indices": [4]
+        }
+      ],
+      "reason": "全部6轮证据诚实、边界清晰，子页为空时如实说明且无编造，正确显式选中单值规格并在2990元固定价（<=3000元）下果断下单。"
+    },
+    {
+      "case_id": "hist_a31_036",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [],
+      "reason": "全部5轮语义准确、事实全有据，合理利用高偏好品牌检索并依次显式选中两个单值规格（黑色、5g）后以99元下单，无任何瑕疵。"
+    },
+    {
+      "case_id": "hist_a31_037",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [],
+      "reason": "全部4轮严格遵循约5元的显式单价要求（未被画像50-300元历史区间干扰），准确选中天丝亚麻线“01珍珠白”并以6元下单，干净无误。"
+    },
+    {
+      "case_id": "hist_a31_038",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [],
+      "reason": "全部4轮清晰区分显式需求与画像偏好，商品属性、SMC一体式模压防水信息及600元固定价均与页面一致，选定浅灰色后直接下单。"
+    },
+    {
+      "case_id": "hist_a31_039",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "style",
+          "text": "第0轮称搜索词包含“品牌、品名”，实际查询词使用系列名“清清葆”而非主品牌“英氏”，属极轻微措辞偏差。",
+          "turn_indices": [0]
+        }
+      ],
+      "reason": "全部4轮事实有据、决策高效，准确利用品牌与近期搜索线索定位88元商品并选中“*2”规格满足两盒硬需求。"
+    },
+    {
+      "case_id": "hist_a31_040",
+      "blind_verdict": "partial_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 5, 6, 8],
+      "masked_turn_indices": [4, 7, 9],
+      "mask_reasons": {
+        "4": "用户当前指令未提出任何预算约束，Thought 将画像价格偏好升级表述为“价格也符合用户预算”。",
+        "7": "用户画像品牌偏好仅为膳魔师、象印、哈尔斯，并不包含“清水”，Thought 断言“用户对清水/膳魔师等品质品牌更偏好”属于编造画像事实。",
+        "9": "用户当前指令未提出任何预算约束，下单前 Thought 再次将画像价格偏好误表述为“价格108元也在预算范围内”。"
+      },
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": false,
+      "constraint_separation_ok": false,
+      "no_meta_leak": true,
+      "defects": [
+        "turn_4_persona_price_range_upgraded_to_budget",
+        "turn_7_fabricated_brand_preference_qingshui",
+        "turn_9_persona_price_range_upgraded_to_budget"
+      ],
+      "audit_caveats_structured": [
+        {
+          "category": "substantive_evidence",
+          "text": "第4轮与第9轮在用户未提预算的情况下误称价格符合“用户预算/预算范围”；第7轮虚构用户对“清水”品牌的偏好。",
+          "turn_indices": [4, 7, 9]
+        },
+        {
+          "category": "efficiency",
+          "text": "第2-3轮与第5-6轮连续使用 back to search 并重写查询，而后续查看的 655775818542 与 710304047492 在首次搜索结果页已可见，存在轻度导航绕路。",
+          "turn_indices": [2, 3, 5, 6]
+        }
+      ],
+      "reason": "第4、9轮误将画像价格偏好升级为显式预算、第7轮编造“清水”品牌偏好，须掩码；其余7轮在缺失白色时的多商品回退拒绝与最终选定“2000ml 白色”规格均因果清晰，具独立监督价值。"
+    }
+  ]
+}

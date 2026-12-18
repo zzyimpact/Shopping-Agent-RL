@@ -1,0 +1,162 @@
+{
+  "batch_id": "alpha_batch_01",
+  "auditor_conversation_id": "762abbd8-fddf-41d1-a73b-1cbdfa48d696",
+  "verdicts": [
+    {
+      "case_id": "case_a31_001",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [],
+      "reason": "准确区分医用级、淡蓝色、30元以内电动洗牙器的显式硬约束与画像中超声波/去牙垢等软偏好；如实核对当前页全部20个候选（其余电动款最低价均超30元，其余30元以内均为手动冲洗器/注射器），精准选中唯一区间覆盖30元以内的医用电动候选 854705120393（19.0 to 39.0）进页核验医用级、淡蓝色规格及实际价格，无过度断言或元信息泄漏。"
+    },
+    {
+      "case_id": "case_a31_004",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [],
+      "reason": "准确核对当前商品 640578008369 标题与价格区间（5.0 to 16.0）覆盖“15元上下”预算，并针对核心显式需求“同心结”显式点击唯一对应规格“同心结套餐”以推进确认，未提前断言最终结算价，推理紧凑有据、具独立局部监督价值。"
+    },
+    {
+      "case_id": "case_a31_009",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [],
+      "reason": "清晰区分100-150元白酒显式约束与画像近期搜索词软偏好；价格认识论诚实度高，明确指出当前776元仅为单项参考标价而非最终结算价，结合进页区间价138.0 to 776.0与未选规格组“总净含量”，审慎选择点击500ml以补全规格并核验参考标价，决策精准且具高纠偏监督价值。"
+    },
+    {
+      "case_id": "case_a31_012",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [],
+      "reason": "准确锁定黑色婴儿手推车、亚麻灰色座椅及700元左右预算的显式要求，客观对比当前页最贴近700元预算的两款手推车候选（796678378832 与 939754887364），合理将多孩家庭/三人座/清仓款等画像线索作为软偏好优先排查依据，进入 796678378832 详情页核验颜色与座椅规格，无事实编造或过度断言。"
+    },
+    {
+      "case_id": "case_a31_013",
+      "blind_verdict": "needs_repair",
+      "supervised_turn_indices": [],
+      "masked_turn_indices": [0],
+      "mask_reasons": {
+        "0": "Thought 对首页可见搜索结果存在事实误判：声称首页未出现契合“弧形玻璃门、冷冻冷藏一体”等画像软偏好的卧式候选，但前缀可见首页明确存在 566529515872（白雪卧式玻璃门冰柜平面弧面展示柜冷冻冷藏便利店用，2449.0 to 4699.0）、713324276879（美菱卧式冰柜商用大容量圆弧玻璃柜冷藏冷冻，1999.0 to 4199.0）及 886731195313（澳柯玛商用展示柜卧式冷柜双温，2699.0）等高匹配卧式候选；且基于该失实前提跳过首页候选直接回退重搜。"
+      },
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": false,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [
+        "misstated_visible_search_results",
+        "ignored_visible_high_match_candidates_on_false_premise"
+      ],
+      "audit_caveats_structured": [
+        {
+          "category": "substantive_evidence",
+          "text": "Thought 断言首页未出现契合“弧形玻璃门、冷冻冷藏一体”等画像软偏好的卧式候选，与前缀可见首页搜索结果矛盾（首页已召回 566529515872 白雪卧式玻璃门平面弧面冷冻冷藏便利店展示柜 2449.0-4699.0元、713324276879 美菱卧式圆弧玻璃柜冷藏冷冻 1999.0-4199.0元以及 886731195313 澳柯玛卧式双温商用展示柜 2699.0元）。",
+          "turn_indices": [0]
+        },
+        {
+          "category": "efficiency",
+          "text": "虽准确排除了立式单门柜 892827676378，但未先评估或通过 < prev 核查首页已召回的高匹配卧式候选即直接 click[back to search] 重搜。",
+          "turn_indices": [0]
+        }
+      ],
+      "reason": "虽准确识别当前商品 892827676378 为立式柜违背“卧式展示柜”硬约束，但 Thought 错误声称首页未出现契合弧形玻璃门、冷冻冷藏一体等软偏好的卧式候选，与前缀可见列表（566529515872、713324276879、886731195313 等）直接相悖，并据此忽略可见候选直接重搜；单步案例存在实质性证据失实，按 fail-closed 判为 needs_repair。"
+    },
+    {
+      "case_id": "case_a31_020",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [],
+      "reason": "准确把握楼道人体存在感应开关且不超过70元的显式要求，客观列举多款区间下限不超过70元的可见候选，合理借助画像近期搜索“220v吸顶式明装”“人走灯灭带毫米波雷达传感器”作为消歧软线索优先核查 833061971212（68.0 to 115.0），并审慎表述仅“存在不超过70元的可能”、需进页核验具体规格与价格，语义与决策均干净合理。"
+    },
+    {
+      "case_id": "case_a31_023",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [],
+      "reason": "明确区分“泰国的特效骨伤药”显式需求与画像痛风标签、60粒近期搜索、100-500元价格区间等辅助参考；敏锐发现当前页标题同时出现“泰国”与“正品香港”的产地歧义以及两款不同品类60粒规格的差异，先执行单次有界核验 click[features] 查证产地与功效后再决策，证据有据、操作克制合理。"
+    },
+    {
+      "case_id": "case_a31_024",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [],
+      "reason": "核对商品 838094842911 标题、店铺、参考标价699元与700元左右预算及画像软偏好匹配关系准确，严格区分显式需求与画像线索；识别单值规格组“颜色分类”中“乳头羊脂膏10ml*3”尚未自动选中，先显式补选以确认完整规格与标价，价格表述审慎且纠偏价值明确。"
+    },
+    {
+      "case_id": "case_a31_026",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [],
+      "reason": "准确核对商品 932028408149 价格区间（17.0 to 24.0）整体满足25元以下硬约束及毛毡展示架品类，精准筛选出两个满足“白色”硬约束的规格，并合理使用画像近期搜索“尺寸30*63.5的竖横条设计展示架”作为软偏好消歧依据选中“【白色】竖条+横条收纳 | 30*63.5”，事实与逻辑完全无瑕。"
+    },
+    {
+      "case_id": "case_a31_027",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [],
+      "reason": "明确区分“适合学生喝的白芸豆黑咖啡、预算80元左右”显式需求与画像近期搜索词软偏好；价格认识论诚实，显式说明79元为单项参考标价而非最终结算价并结合53.0至85.0元区间综合判断；识别“总净含量”单值规格组“300ml”未自动选中且契合近期搜索偏好，先点击补全规格再推进下单判断，动作合理、语义干净。"
+    }
+  ]
+}

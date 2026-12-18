@@ -1,0 +1,212 @@
+{
+  "batch_id": "delta_batch_01",
+  "auditor_conversation_id": "b2dde9dd-e1c7-46f2-9fc7-76a61b8f0ef7",
+  "verdicts": [
+    {
+      "case_id": "case_a31_002",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "efficiency",
+          "text": "商品941748400901的显式硬条件（白色、颈椎按摩器、区间价110-149元远低于300元）已在主详情页可见，但连续核验了空内容的features子页与仅重复标题的description子页，存在轻微子页探索开销。",
+          "turn_indices": [3, 4, 5, 6]
+        }
+      ],
+      "reason": "全9轮推理忠实于可见观测，准确区分300元/白色硬约束与画像功能软偏好，Turn 7诚实声明接入米家APP不代表页面标注品牌为小米，Turn 8正确校准单项参考标价与最终结算价差异，无实质证据缺陷，仅存在温和双子页核验开销。"
+    },
+    {
+      "case_id": "case_a31_003",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4, 5, 6],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [],
+      "reason": "全7轮纠偏高效流畅：及时退出高价商品830503245914，核验719425771611发现品牌随机发后精准改写检索词，准确命中692829827282并选中“影驰gtx750 1g黑将 双风扇 做工大气”，购前明确说明143元参考标价不等于最终结算价，无冗余步与事实瑕疵。"
+    },
+    {
+      "case_id": "case_a31_005",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [],
+      "reason": "全9轮均基于可见信息审慎决策：准确识别价格词噪声及跨品类“壁挂免打孔”漂移并及时回退收窄为核心品类“手机支架”，选中921841148249白色360°旋转款后仅做单次有界features核验即果断下单，价格认识论诚实且零属性编造。"
+    },
+    {
+      "case_id": "case_a31_006",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4, 5, 6, 7],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "efficiency",
+          "text": "针对店铺名含“定制工厂店”连续点击了空features与仅重复标题的description子页，存在轻微核验开销。",
+          "turn_indices": [1, 2, 3, 4]
+        },
+        {
+          "category": "style",
+          "text": "Turn 7括号内“虽未见最终结算页实付价，结合当前单一标价185元在190元以内”语句收尾略显简省，但价格认识论表意完整无失实。",
+          "turn_indices": [7]
+        }
+      ],
+      "reason": "全8轮有据且对齐准确：精准选中现货胶钉魔术贴款544471594666并显式选齐单值未自动选中的颜色分类及260码，价格表述诚实区分标价与最终结算价，仅含温和双子页核验开销与极轻微措辞简省。"
+    },
+    {
+      "case_id": "case_a31_007",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [],
+      "reason": "全5轮堪称典范：精准识别原搜索词中品牌软偏好与“制冰”干扰词导致的品类漂移，改写检索后直接命中576517741931并选中“黑色【雪融5升220v50hz”，购前准确区分2500元单项参考标价与最终结算价并果断下单，零冗余、零瑕疵。"
+    },
+    {
+      "case_id": "case_a31_008",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "efficiency",
+          "text": "在848362503632详情页连续核验了仅重复标题的description与空内容features子页，存在轻微子页探索开销。",
+          "turn_indices": [3, 4, 5, 6]
+        },
+        {
+          "category": "style",
+          "text": "848362503632标题仅含“正品”且店铺为“优好康中药堂”，Thought已克制未虚构“官方”，但可更明确点明页面未出现“官方”标识的细微信息缺口。",
+          "turn_indices": [6, 9]
+        }
+      ],
+      "reason": "全10轮均诚实依据可见证据：发现前缀搜索词错别字（共同堂）与价格噪声后重搜，选定848362503632并显式选齐双规格组，在单项标价由100跳变至59时保持准确的价格认识论校准，且未虚构页面未出现的“官方”标识。"
+    },
+    {
+      "case_id": "case_a31_010",
+      "blind_verdict": "partial_supervision_candidate",
+      "supervised_turn_indices": [1, 2, 3, 4, 5, 6],
+      "masked_turn_indices": [0],
+      "mask_reasons": {
+        "0": "忽略当前搜索结果页已清晰展示的可见标题证据并构成前后因果矛盾：当前页第10项566529515872（白雪卧式玻璃门冰柜平面弧面展示柜冷冻冷藏便利店用，2449-4699元）及第12项713324276879（美菱卧式...圆弧玻璃柜冷藏冷冻，1999-4199元）已明示卧式、弧面/圆弧玻璃门与冷冻冷藏特征，但Turn 0却断言“难以直接判断是否符合用户近期关注的弧形玻璃门与冷冻冷藏一体卧式展示柜特征”并退回重搜，与Turn 2依据同一商品标题直接点击566529515872形成明显矛盾。"
+      },
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": false,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [
+        "turn_0_visible_title_evidence_oversight_and_causal_contradiction"
+      ],
+      "audit_caveats_structured": [
+        {
+          "category": "substantive_evidence",
+          "text": "Turn 0在566529515872与713324276879已于当前列表明示卧式、弧面/圆弧玻璃门及冷冻冷藏属性的情况下，仍宣称难以直接判断该特征而回退重搜，且与Turn 2引用相同标题选中566529515872自相矛盾。",
+          "turn_indices": [0]
+        },
+        {
+          "category": "efficiency",
+          "text": "已选中精准匹配近期尺寸的规格后仍额外点击了空features子页，存在轻微核验开销。",
+          "turn_indices": [4, 5]
+        }
+      ],
+      "reason": "Turn 0存在对当前列表可见标题证据的漏读与因果矛盾，按fail-closed规则予以掩码；其余Turn 1-6在检索页及详情页上下文中检索改写、规格匹配（1404x594x860弧面玻璃门）及2699元参考标价认知校准均干净可靠，适合局部监督。"
+    },
+    {
+      "case_id": "case_a31_011",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4, 5, 6],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "efficiency",
+          "text": "在713828674756详情页连续核验了空features与仅重复标题的description子页，存在轻微核验开销。",
+          "turn_indices": [0, 1, 2, 3]
+        }
+      ],
+      "reason": "全7轮逻辑严谨、证据对齐准确：合理处理画像中“增高”偏好与近期搜索“无内增高西部牛仔长靴”的张力，显式选齐“棕色不带内增高”与鞋码“37”，购前对988元标价做出非最终结算价的诚实校准，无实质缺陷。"
+    },
+    {
+      "case_id": "case_a31_014",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4, 5, 6, 7],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "efficiency",
+          "text": "商品679916681791在Turn 1已选齐2片装银色与27x27cm规格后，又退回搜索页重搜并重新进页重选相同规格，存在有界但较明显的对比绕路开销。",
+          "turn_indices": [2, 3, 4, 5, 6]
+        }
+      ],
+      "reason": "全8轮事实与价格认识论表现优秀：准确补选单值未自动选中的27x27cm规格，面对单项标价在19元与107元间跳变时如实披露两者与19-139元区间价并明确组合最终结算价未展示；重搜对比虽带来一定绕路开销，但动机真实有据且无实质证据缺陷。"
+    },
+    {
+      "case_id": "case_a31_015",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "efficiency",
+          "text": "在821273429806详情页连续核验了空features与仅重复标题的description子页，存在轻微子页核验开销。",
+          "turn_indices": [2, 3, 4, 5]
+        },
+        {
+          "category": "style",
+          "text": "商品标题与规格仅标明“变频”而未出现“节能”或能效等级字样，Turn 8表述“具备……变频节能与冷暖功能”略作近义外推，改为“具备变频功能，贴合节能偏好”更严谨。",
+          "turn_indices": [8]
+        }
+      ],
+      "reason": "全9轮决策合理、边界清晰：返回列表对比高偏好品牌美的候选，先测2匹冷暖智能版（参考标价2469元）后理性改选更贴近2000元左右的变频双管1.5匹冷暖（参考标价2239元），全程准确区分单项参考标价与最终结算价且未虚构除湿/遥控等未证实参数。"
+    }
+  ]
+}

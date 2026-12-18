@@ -1,0 +1,63 @@
+{
+  "schema_version": "stage-a3-1-pilot-rev2-2-amendment-v1",
+  "generated_at": "2026-12-18T09:17:39Z",
+  "source_rev2_1_pool_readonly": "experiments/phase2/stage_a3_1_prep/wp1_quality_fixes/master_pool_rev2_1.jsonl",
+  "source_rev2_1_pool_sha256": "b747c7e64cc00e51f314f6595946e09909aaff9fe9e96e04462698b5d43f10e9",
+  "governance_registry_sha256": "ffcd13ebe355bcfef440572552125a0f4fbc8308f74b608955e722bc2330a889",
+  "target_record": "sftv2_a2_delta_case_a2_010",
+  "evidence_summary": "Independent check of native delta_case_a2_010_bd2b260f.json confirmed that item 884699670716 title '德国超皇007升级版异质乒乓球拍底板幽灵乾坤007长胶专用球拍全面' and detail page never contain the word '进口', and Teacher never opened Description/Features, yet Turns 2–4 asserted '完美契合“德国进口”' / '全面满足德国进口、信息已充分确认'. In contrast, sftv2_a2_alpha_case_a2_010 carefully stated '契合德国' and only navigated < prev to inspect 884699670716, remaining clean.",
+  "before_rev2_1": {
+    "record_id": "sftv2_a2_delta_case_a2_010",
+    "review_status": "partial_supervision_candidate",
+    "turn_loss_mask": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true
+    ],
+    "audit_caveats_structured": [
+      {
+        "category": "style",
+        "text": "Teacher T2-T4（assistant 4-6）将标题'德国超皇007'温和对应'德国进口'（电商标题简称映射，非实质矛盾；保留供后续复核参考）。",
+        "turn_indices": [
+          4,
+          5,
+          6
+        ]
+      }
+    ]
+  },
+  "after_rev2_2": {
+    "record_id": "sftv2_a2_delta_case_a2_010",
+    "review_status": "needs_repair",
+    "turn_loss_mask": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "audit_caveats_structured": [
+      {
+        "category": "substantive_evidence",
+        "text": "Teacher T2–T4（assistant 4–6）在商品 884699670716 列表与详情页均无“进口”可见证据且未核验子页的情况下，直接断言“完美契合‘德国进口’/全面满足德国进口、信息已充分确认”，按 fail-closed 门禁不得以 style 瑕疵放行。",
+        "turn_indices": [
+          4,
+          5,
+          6
+        ]
+      }
+    ]
+  },
+  "rev2_1_selected_count": 22,
+  "rev2_2_remaining_trainable_count": 21,
+  "dropped_record_ids": [
+    "sftv2_a2_delta_case_a2_010"
+  ],
+  "note_on_a2_alpha_010": "sftv2_a2_alpha_case_a2_010 remains clean in pool; NOT silently substituted into rev2.2 selection to preserve transparent delta."
+}

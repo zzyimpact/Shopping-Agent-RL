@@ -1,0 +1,121 @@
+{
+  "batch_id": "consistency_hist_04",
+  "auditor_conversation_id": "e09cbe44-e04d-4001-bcdd-e31df5acb9f1",
+  "verdicts": [
+    {
+      "case_id": "hist_a31_003",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "style",
+          "text": "Turn 1 将画像中的“清热、调理肠胃”功能偏好略微泛称为“需求”（其余轮次均正确表述为偏好）；另 Turn 1 提到“优先查看其规格和包装详情”，但后续未点开 Description/Features 核验是否罐装，不过也未编造“罐装”事实，属于轻微表述瑕疵。",
+          "turn_indices": [1]
+        }
+      ],
+      "reason": "全部 4 轮均严格基于可见证据决策：Turn 0 合理借用画像近期搜索词检索，Turn 1 准确命中高匹配商品（146元≤150元），Turn 2 依据近期搜索词选择“蒲公英菊花苹果味”，Turn 3 单一固定标价 146 元且已选完规格后果断下单；无价格误判、无属性编造、无元信息泄漏。"
+    },
+    {
+      "case_id": "hist_a31_028",
+      "blind_verdict": "partial_supervision_candidate",
+      "supervised_turn_indices": [1, 2, 4, 5],
+      "masked_turn_indices": [0, 3],
+      "mask_reasons": {
+        "0": "用户显式指令“帮我找个黑色款大屏办公平板”未提出任何预算限制，但 Turn 0 将画像历史价格区间（1000–5000元）错误升级表述为“预算为1000–5000元”，违反显式硬约束与画像软偏好区分准则。",
+        "3": "Turn 3 一方面延续无中生有的“预算范围”表述，另一方面在商品 944629321223 页面可见标价明确为 8173.0 元（远高于画像 1000–5000 元区间）的情况下，仅凭标题促销文案“领百补券后到手价2999元起”直接断言“价格也在预算范围内”，未如实指出标价 8173.0 与券后宣传价的巨大差异，构成实质性价格认知与事实断言错误。"
+      },
+      "price_epistemic_ok": false,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": false,
+      "no_meta_leak": true,
+      "defects": [
+        "Turn 0 将画像历史价格区间（1000–5000元）误升级为用户显式硬性预算。",
+        "Turn 3 忽视列表可见标价 8173.0 元，将标题促销文案“2999元起”直接当作事实并断言“价格也在预算范围内”，同时混淆画像价位偏好与显式预算。"
+      ],
+      "audit_caveats_structured": [
+        {
+          "category": "substantive_evidence",
+          "text": "Turn 0 在用户未提预算时将画像价格区间（1000–5000元）错误升级表述为“预算为1000–5000元”。",
+          "turn_indices": [0]
+        },
+        {
+          "category": "substantive_evidence",
+          "text": "Turn 3 面对可见标价 8173.0 元的商品断言“价格也在预算范围内”，既无显式预算依据，又无视标价 8173.0 元与标题券后宣传价 2999 元起的显著落差。",
+          "turn_indices": [3]
+        },
+        {
+          "category": "style",
+          "text": "Turn 2 与 Turn 5 将画像功能偏好（高性能、多任务处理）与显式需求合并表述为“需求”，Turn 4 将显式要求（大屏、办公）与品牌/配置合并表述为“偏好”，表述略欠精确但未引发错误约束或事实编造。",
+          "turn_indices": [2, 4, 5]
+        }
+      ],
+      "reason": "Turn 0 存在将画像价位区间误升格为硬预算的约束混淆，Turn 3 存在无视 8173.0 元可见标价而断言“在预算范围内”的实质性价格认知错误，两轮均须掩码；其余 Turn 1（识别无关会议屏与支架并回退）、Turn 2（合理查询改写）、Turn 4（选定显式要求的黑色款）与 Turn 5（无虚假价格/预算断言并合理下单）语义干净，具备独立局部监督价值。"
+    },
+    {
+      "case_id": "hist_a31_059",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "style",
+          "text": "Turn 3 已明确给出“用户偏好的灰色”这一合理依据，但后半句“满足至少选择规格后再购买”略显生硬冗余（Turn 2 已选 S-M 尺码）。",
+          "turn_indices": [3]
+        },
+        {
+          "category": "style",
+          "text": "用户要求“日本原装进口”，页面标题仅标注“日本进口”（店铺为 kowa旗舰店），模型未点开 Description/Features 进一步确认“原装”，但在 Turn 1 和 Turn 4 均诚实表述为“日本进口”而未编造“原装进口”，无事实越界。",
+          "turn_indices": [1, 4]
+        }
+      ],
+      "reason": "全部 5 轮均语义干净、证据充分：显式约束与画像软偏好区分清晰，准确筛选出唯一 200 元以内且标注“日本进口”的 KOWA 袖套（固定标价 198 元），依画像近期搜索与颜色偏好依次选定 S-M 尺码与灰色后果断购买；全程未编造“原装进口”或未见属性，无元信息泄漏。"
+    },
+    {
+      "case_id": "hist_a31_069",
+      "blind_verdict": "partial_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4, 6],
+      "masked_turn_indices": [5],
+      "mask_reasons": {
+        "5": "页面可见[规格说明]明确提示“如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择”，且 buy now 已可用；但 Turn 5 未引用画像近期搜索词中的“10*30*25.4cm尺寸全自动咖啡机”作为依据，反而以“已选择白色规格，还需选择尺寸规格后才能购买”作为唯一动作理由，与页面可见规格说明及 Turn 4 的“至少一个规格”相矛盾，属于推理依据失实。"
+      },
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [
+        "Turn 5 声称“还需选择尺寸规格后才能购买”，与当前页面可见的[规格说明]（未涉及的页面规格组无需强行选择）及 Turn 4 自身表述相矛盾，且未援引画像中“10*30*25.4cm”搜索线索作为真实依据。"
+      ],
+      "audit_caveats_structured": [
+        {
+          "category": "efficiency",
+          "text": "Turn 0 搜索词带入“1800元左右”导致首轮召回全部不相关，引发 Turn 1 回退与 Turn 2 改写重搜，属于轻微检索效率开销（回退与改写决策本身合理）。",
+          "turn_indices": [0]
+        },
+        {
+          "category": "style",
+          "text": "Turn 3 与 Turn 4 将画像软偏好“便捷”及近期搜索线索“全自动”略微混入“要求/需求”表述，且 Turn 4“购买前需确认至少一个规格”的表述略显刻板，但未引发错误约束或无据选品。",
+          "turn_indices": [3, 4]
+        },
+        {
+          "category": "substantive_evidence",
+          "text": "Turn 5 以“还需选择尺寸规格后才能购买”这一与可见[规格说明]矛盾的强制前置条件作为点击 10*30*25.4cm 的唯一理由，遗漏了画像近期搜索词“10*30*25.4cm尺寸全自动咖啡机”的真实证据。",
+          "turn_indices": [5]
+        }
+      ],
+      "reason": "前 5 轮（Turn 0–4）与终局 Turn 6 整体表现良好：合理完成零相关召回后的回退与改写，准确命中 1800 元白色全自动胶囊咖啡机并选定白色规格后下单，价格与商品属性均忠实可见观测；唯 Turn 5 断言“还需选择尺寸规格后才能购买”与页面可见[规格说明]直接矛盾且未引用画像尺寸线索，须单轮掩码，其余 6 轮构成有效局部监督。"
+    }
+  ]
+}

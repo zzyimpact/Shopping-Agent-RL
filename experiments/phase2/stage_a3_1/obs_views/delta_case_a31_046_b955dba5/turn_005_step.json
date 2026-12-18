@@ -1,0 +1,33 @@
+{
+  "schema_version": "sft-v2-teacher-obs-v2",
+  "delivery_kind": "step",
+  "session_id": "delta_case_a31_046_b955dba5",
+  "anon_case_id": "case_a31_046",
+  "status": "active",
+  "env_done": false,
+  "episode_ended": false,
+  "teacher_step_executed": 5,
+  "next_teacher_step": 6,
+  "max_teacher_steps": 10,
+  "remaining_teacher_steps": 5,
+  "current_env_turn_1based": 8,
+  "remaining_env_turn_budget": 23,
+  "executed_action": "click[description]",
+  "sent_to_env": true,
+  "action_valid": true,
+  "harness_intervention": "none",
+  "intervention_reason": null,
+  "observation": "Instruction: [SEP] 想买一个八成新的针式打印机，用来打印快递单，我的预算在600元以内，有推荐吗？ [SEP] Back to Search [SEP] < Prev [SEP] 爱普生针式打印机630k 税票发票快递单出库单三联单票据打印机\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+  "observation_char_len": 185,
+  "observation_utf8_bytes": 337,
+  "observation_sha256": "6548c9ef9edae142880161252ab0c03a1b03c14c8a4ba03a2f08bde9b96af3d9",
+  "available_actions": {
+    "has_search_bar": false,
+    "clickables": [
+      "back to search",
+      "< prev"
+    ]
+  },
+  "available_actions_sha256": "7da70331bee5d88a1537268984b6dea96493e74120a305a4c569dc26d592bd06",
+  "truncated": false
+}

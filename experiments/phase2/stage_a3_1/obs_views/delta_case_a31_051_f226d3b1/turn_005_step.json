@@ -1,0 +1,38 @@
+{
+  "schema_version": "sft-v2-teacher-obs-v2",
+  "delivery_kind": "step",
+  "session_id": "delta_case_a31_051_f226d3b1",
+  "anon_case_id": "case_a31_051",
+  "status": "active",
+  "env_done": false,
+  "episode_ended": false,
+  "teacher_step_executed": 5,
+  "next_teacher_step": 6,
+  "max_teacher_steps": 10,
+  "remaining_teacher_steps": 5,
+  "current_env_turn_1based": 7,
+  "remaining_env_turn_budget": 24,
+  "executed_action": "click[< prev]",
+  "sent_to_env": true,
+  "action_valid": true,
+  "harness_intervention": "none",
+  "intervention_reason": null,
+  "observation": "Instruction: [SEP] 能不能找下白色的洁牙仪，价格在350-400元之间。。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 时尚白_可视の洁牙仪 [SEP] 日本yabake可视牙结石去除器洗牙齿污垢除牙石超声波洗牙器の白色 [SEP] 价格: 369.0 [SEP] 店铺: yabake品牌工作室 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"颜色分类(未选中；仅1个可选项 '时尚白_可视の洁牙仪'，不会自动选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"时尚白_可视の洁牙仪\"]",
+  "observation_char_len": 503,
+  "observation_utf8_bytes": 903,
+  "observation_sha256": "bab8309fcee71614436035c54ce1283ada2ebf8ad5d055bc3b76932744d506fd",
+  "available_actions": {
+    "has_search_bar": false,
+    "clickables": [
+      "back to search",
+      "< prev",
+      "description",
+      "features",
+      "reviews",
+      "buy now",
+      "时尚白_可视の洁牙仪"
+    ]
+  },
+  "available_actions_sha256": "1be0a70b750448d5fe747b94b3f47f3071b73c353c12f947175ce98f3e7c14c3",
+  "truncated": false
+}

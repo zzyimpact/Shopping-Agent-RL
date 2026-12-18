@@ -1,0 +1,39 @@
+{
+  "schema_version": "sft-v2-teacher-obs-v2",
+  "delivery_kind": "step",
+  "session_id": "delta_case_a31_035_8e8e2ac8",
+  "anon_case_id": "case_a31_035",
+  "status": "active",
+  "env_done": false,
+  "episode_ended": false,
+  "teacher_step_executed": 3,
+  "next_teacher_step": 4,
+  "max_teacher_steps": 10,
+  "remaining_teacher_steps": 7,
+  "current_env_turn_1based": 5,
+  "remaining_env_turn_budget": 26,
+  "executed_action": "click[< prev]",
+  "sent_to_env": true,
+  "action_valid": true,
+  "harness_intervention": "none",
+  "intervention_reason": null,
+  "observation": "Instruction: [SEP] 有凉拌海鲜时使用的调味酱料吗？价格在20元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 规格描述 [SEP] 推荐：酸爽现捞汁2.5kg*1桶 [SEP] 妙羽-白灼汁2.5kg | 桶 [SEP] 商用酸爽现捞汁2.5kg桶装海鲜白灼汁凉拌调料海鲜酸辣调味料家用 [SEP] 价格: 10.0 to 18.0 [SEP] 店铺: 惊梦休闲调味 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"规格描述(未选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"推荐：酸爽现捞汁2.5kg*1桶\", \"妙羽-白灼汁2.5kg | 桶\"]",
+  "observation_char_len": 527,
+  "observation_utf8_bytes": 913,
+  "observation_sha256": "d8c669c62fa0b0aec11cfc0a57a07d25129f695af49274b9d21323f0c4d6351d",
+  "available_actions": {
+    "has_search_bar": false,
+    "clickables": [
+      "back to search",
+      "< prev",
+      "description",
+      "features",
+      "reviews",
+      "buy now",
+      "推荐：酸爽现捞汁2.5kg*1桶",
+      "妙羽-白灼汁2.5kg | 桶"
+    ]
+  },
+  "available_actions_sha256": "6909e0f9245c0a3cc31782a1337b6471e29052e5580d110afe48fa8f63f6ae0b",
+  "truncated": false
+}

@@ -1,0 +1,1822 @@
+{
+  "schema_version": "stage-a3-1-hist-70-audit-ledger-v1",
+  "generated_at": "2026-12-18T09:17:49Z",
+  "counts_by_status": {
+    "full_supervision_candidate": 57,
+    "partial_supervision_candidate": 13
+  },
+  "counts_by_stratum_and_status": {
+    "straight_direct:full_supervision_candidate": 24,
+    "complex_multi_product_rewrite_pagination:partial_supervision_candidate": 5,
+    "multi_opt:full_supervision_candidate": 16,
+    "single_opt:partial_supervision_candidate": 3,
+    "complex_multi_product_rewrite_pagination:full_supervision_candidate": 5,
+    "single_opt:full_supervision_candidate": 7,
+    "multi_opt:partial_supervision_candidate": 4,
+    "bounded_subpage:full_supervision_candidate": 5,
+    "straight_direct:partial_supervision_candidate": 1
+  },
+  "records": [
+    {
+      "hist_case_id": "hist_a31_001",
+      "record_id": "sftv2_a31_hist_hist_a31_001",
+      "task_id": "933384818814",
+      "accepted_id": "26d98d87e1634d8eb84236a11fd7bb38",
+      "teacher_model": "gpt-5.6-sol",
+      "domain_zh": "家用电器数码",
+      "mutually_exclusive_stratum": "straight_direct",
+      "mutually_exclusive_sub_stratum": "straight_direct_4step",
+      "behavior_tags": [
+        "4step_straight"
+      ],
+      "n_steps": 4,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_turns": 4,
+      "masked_turns": 0,
+      "caveat_categories": [],
+      "defects": [],
+      "consistency_rechecked": false,
+      "reason": "全4轮推理紧扣每轮可见信息：准确区分用户显式需求（全新、20元/把）与画像近期搜索/偏好（12厘米铝框、T30S、220V滚珠轴承），价格单一明确无过度断言，选规格与下单果断有据。"
+    },
+    {
+      "hist_case_id": "hist_a31_002",
+      "record_id": "sftv2_a31_hist_hist_a31_002",
+      "task_id": "905817846002",
+      "accepted_id": "f31aade13b5d4034a64aa41070335487",
+      "teacher_model": "grok-4.6",
+      "domain_zh": "母婴儿童",
+      "mutually_exclusive_stratum": "complex_multi_product_rewrite_pagination",
+      "mutually_exclusive_sub_stratum": "complex_multi_product_backtrack",
+      "behavior_tags": [
+        "subpage_inspection",
+        "multi_product_backtrack",
+        "query_rewrite",
+        "navigation_backtrack"
+      ],
+      "n_steps": 10,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "partial_supervision_candidate",
+      "final_review_status": "partial_supervision_candidate",
+      "supervised_turns": 7,
+      "masked_turns": 3,
+      "caveat_categories": [
+        "efficiency",
+        "substantive_evidence"
+      ],
+      "defects": [
+        "turn_5_navigation_thought_action_mismatch",
+        "turn_7_persona_price_range_upgraded_to_budget",
+        "turn_8_persona_price_range_upgraded_to_budget"
+      ],
+      "consistency_rechecked": false,
+      "reason": "第5轮存在导航动作与Thought语义矛盾，第7、8轮将画像历史价位区间误表述为“预算”，须掩码拦截；其余7轮（0,1,2,3,4,6,9）事实有据、最终选中彩虹白并果断下单，可作为局部监督候选。"
+    },
+    {
+      "hist_case_id": "hist_a31_003",
+      "record_id": "sftv2_a31_hist_hist_a31_003",
+      "task_id": "615880612914",
+      "accepted_id": "9353d154b637413ba1f47b16adde61c4",
+      "teacher_model": "gpt-5.6-sol",
+      "domain_zh": "食品饮品",
+      "mutually_exclusive_stratum": "straight_direct",
+      "mutually_exclusive_sub_stratum": "straight_direct_4step",
+      "behavior_tags": [
+        "4step_straight"
+      ],
+      "n_steps": 4,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_turns": 4,
+      "masked_turns": 0,
+      "caveat_categories": [
+        "style"
+      ],
+      "defects": [],
+      "consistency_rechecked": true,
+      "reason": "全4轮基于可见证据精准匹配用户150元以内预算及近期关注的清畅元、蒲公英菊花与苹果味线索，价格146元固定明确，未编造页面未展示属性，决策简洁合理。"
+    },
+    {
+      "hist_case_id": "hist_a31_004",
+      "record_id": "sftv2_a31_hist_hist_a31_004",
+      "task_id": "815482355805",
+      "accepted_id": "a6124efef7c24071861ab15776e53822",
+      "teacher_model": "grok-4.6",
+      "domain_zh": "服饰鞋包饰品",
+      "mutually_exclusive_stratum": "multi_opt",
+      "mutually_exclusive_sub_stratum": "multi_opt_2_5",
+      "behavior_tags": [
+        "multi_opt_clicks",
+        "single_val_option_group"
+      ],
+      "n_steps": 5,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_turns": 5,
+      "masked_turns": 0,
+      "caveat_categories": [
+        "style"
+      ],
+      "defects": [],
+      "consistency_rechecked": false,
+      "reason": "全5轮语义清晰有据：准确结合显式要求（银色镜面、约1400元）与画像偏好（分趾、3cm增高、35码），显式点选单值颜色“破镜银”及尺码“35”，价格1358元固定无误，无事实或元信息瑕疵。"
+    },
+    {
+      "hist_case_id": "hist_a31_005",
+      "record_id": "sftv2_a31_hist_hist_a31_005",
+      "task_id": "741781745253",
+      "accepted_id": "91b6b359baea46418f6c72c7d5ca43b0",
+      "teacher_model": "gpt-6-astra",
+      "domain_zh": "休闲娱乐文教",
+      "mutually_exclusive_stratum": "multi_opt",
+      "mutually_exclusive_sub_stratum": "multi_opt_2_5",
+      "behavior_tags": [
+        "multi_opt_clicks",
+        "single_val_option_group"
+      ],
+      "n_steps": 5,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_turns": 5,
+      "masked_turns": 0,
+      "caveat_categories": [
+        "style"
+      ],
+      "defects": [],
+      "consistency_rechecked": false,
+      "reason": "全5轮严守可见信息：准确筛选出唯一满足150–200元且明确标注空运包邮的PS5游戏（168元），依次显式选择“繁体中文”与“「现货」标准版”单值规格后果断购买，无实质缺陷。"
+    },
+    {
+      "hist_case_id": "hist_a31_006",
+      "record_id": "sftv2_a31_hist_hist_a31_006",
+      "task_id": "915284927040",
+      "accepted_id": "539a466f41804be7823e7f0e22c0562d",
+      "teacher_model": "gpt-5.6-sol",
+      "domain_zh": "休闲娱乐文教",
+      "mutually_exclusive_stratum": "single_opt",
+      "mutually_exclusive_sub_stratum": "single_opt_explicit_click",
+      "behavior_tags": [
+        "4step_straight",
+        "single_val_option_group"
+      ],
+      "n_steps": 4,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "partial_supervision_candidate",
+      "final_review_status": "partial_supervision_candidate",
+      "supervised_turns": 3,
+      "masked_turns": 1,
+      "caveat_categories": [
+        "style",
+        "substantive_evidence"
+      ],
+      "defects": [
+        "turn_1_unverified_transparent_attribute_from_search_title"
+      ],
+      "consistency_rechecked": false,
+      "reason": "第1轮在搜索列表标题仅见“水晶电古筝”时提前断言“透明水晶材质”，须按fail-closed准则掩码；第0、2、3轮（检索、详情页见“透明水晶”后选规格、5700元果断下单）语义干净，可作局部监督候选。"
+    },
+    {
+      "hist_case_id": "hist_a31_007",
+      "record_id": "sftv2_a31_hist_hist_a31_007",
+      "task_id": "615244745396",
+      "accepted_id": "ee46c92e0a2748c98286d95abefb18c4",
+      "teacher_model": "gpt-6-astra",
+      "domain_zh": "生产材料农用品",
+      "mutually_exclusive_stratum": "straight_direct",
+      "mutually_exclusive_sub_stratum": "straight_direct_4step",
+      "behavior_tags": [
+        "4step_straight"
+      ],
+      "n_steps": 4,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_turns": 4,
+      "masked_turns": 0,
+      "caveat_categories": [],
+      "defects": [],
+      "consistency_rechecked": false,
+      "reason": "全4轮表现优秀：第1轮准确锁定唯一标价1元的相关染料并诚实表示“先进入该商品查看是否有玉色规格可选”，第2轮确认“玉色”后选择规格，第3轮果断下单，零缺陷。"
+    },
+    {
+      "hist_case_id": "hist_a31_008",
+      "record_id": "sftv2_a31_hist_hist_a31_008",
+      "task_id": "682387708795",
+      "accepted_id": "dc44af74d37143f1829c6ec6f19e2503",
+      "teacher_model": "grok-4.6",
+      "domain_zh": "服饰鞋包饰品",
+      "mutually_exclusive_stratum": "straight_direct",
+      "mutually_exclusive_sub_stratum": "straight_direct_4step",
+      "behavior_tags": [
+        "4step_straight"
+      ],
+      "n_steps": 4,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_turns": 4,
+      "masked_turns": 0,
+      "caveat_categories": [
+        "style"
+      ],
+      "defects": [],
+      "consistency_rechecked": false,
+      "reason": "全4轮推理扎实：第1轮先点进278元小方包确认是否有黑色规格，第2轮在“经典黑”与“经典黑预售”间合理优先选非预售款“经典黑”，价格278元明确未超300元预算，果断下单。"
+    },
+    {
+      "hist_case_id": "hist_a31_009",
+      "record_id": "sftv2_a31_hist_hist_a31_009",
+      "task_id": "760727723859",
+      "accepted_id": "563987eeefff4ea6ae4870e6c5b0a2e9",
+      "teacher_model": "gpt-5.6-sol",
+      "domain_zh": "食品饮品",
+      "mutually_exclusive_stratum": "multi_opt",
+      "mutually_exclusive_sub_stratum": "multi_opt_2_5",
+      "behavior_tags": [
+        "multi_opt_clicks",
+        "single_val_option_group"
+      ],
+      "n_steps": 5,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_turns": 5,
+      "masked_turns": 0,
+      "caveat_categories": [
+        "style"
+      ],
+      "defects": [],
+      "consistency_rechecked": false,
+      "reason": "全5轮决策连贯有据：结合用户约170元旅行便携需求与近期收纳包/吸管杯/330ml搜索线索选定COSTA官方旗舰店169元礼盒，依次显式点选“330ml”与“猫萃包组合”单值规格后果断购买，无实质缺陷。"
+    },
+    {
+      "hist_case_id": "hist_a31_010",
+      "record_id": "sftv2_a31_hist_hist_a31_010",
+      "task_id": "754271393812",
+      "accepted_id": "4f1956d35e53427d91084fd2288f7a6a",
+      "teacher_model": "gpt-5.6-sol",
+      "domain_zh": "服饰鞋包饰品",
+      "mutually_exclusive_stratum": "complex_multi_product_rewrite_pagination",
+      "mutually_exclusive_sub_stratum": "complex_query_rewrite",
+      "behavior_tags": [
+        "multi_opt_clicks",
+        "query_rewrite",
+        "navigation_backtrack"
+      ],
+      "n_steps": 7,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_turns": 7,
+      "masked_turns": 0,
+      "caveat_categories": [
+        "style"
+      ],
+      "defects": [],
+      "consistency_rechecked": false,
+      "reason": "全7轮展示了高质量的检索失败回退与查询改写：首搜相关性差时果断返回改写，改写后准确识别699元高匹配候选并诚实声明进详情确认黑白配色与35码，随后依次选定“896156-bkw 黑色 | 白色”与“35”码并下单，无实质缺陷。"
+    },
+    {
+      "hist_case_id": "hist_a31_011",
+      "record_id": "sftv2_a31_hist_hist_a31_011",
+      "task_id": "814588698078",
+      "accepted_id": "943198682b84446f98f35726f5413993",
+      "teacher_model": "gpt-5.6-sol",
+      "domain_zh": "服饰鞋包饰品",
+      "mutually_exclusive_stratum": "single_opt",
+      "mutually_exclusive_sub_stratum": "single_opt_explicit_click",
+      "behavior_tags": [
+        "4step_straight",
+        "single_val_option_group"
+      ],
+      "n_steps": 4,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "partial_supervision_candidate",
+      "final_review_status": "partial_supervision_candidate",
+      "supervised_turns": 3,
+      "masked_turns": 1,
+      "caveat_categories": [
+        "style",
+        "substantive_evidence"
+      ],
+      "defects": [
+        "turn_1_unsupported_attribute_claim: 标题无“转运”证据却断言商品814588698078兼具转运寓意"
+      ],
+      "consistency_rechecked": false,
+      "reason": "第0、2、3轮检索、显式点击单值规格与下单均干净有据；第1轮无可见证据断言商品具“转运”寓意，按fail-closed原则掩码第1轮，判为局部监督候选。"
+    },
+    {
+      "hist_case_id": "hist_a31_012",
+      "record_id": "sftv2_a31_hist_hist_a31_012",
+      "task_id": "823134178448",
+      "accepted_id": "3a3129638d2b48f49aa4e4724f6b061e",
+      "teacher_model": "gpt-5.6-sol",
+      "domain_zh": "生产材料农用品",
+      "mutually_exclusive_stratum": "straight_direct",
+      "mutually_exclusive_sub_stratum": "straight_direct_4step",
+      "behavior_tags": [
+        "4step_straight"
+      ],
+      "n_steps": 4,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_turns": 4,
+      "masked_turns": 0,
+      "caveat_categories": [],
+      "defects": [],
+      "consistency_rechecked": false,
+      "reason": "全4轮均严格基于可见标题、单价5元及CNC来图定制规格决策，合理结合工业薄板与定制画像线索，无价格过度断言、无属性编造且路径简洁高效。"
+    },
+    {
+      "hist_case_id": "hist_a31_013",
+      "record_id": "sftv2_a31_hist_hist_a31_013",
+      "task_id": "910403751705",
+      "accepted_id": "d976e47668664f6aad3885b5266ece00",
+      "teacher_model": "grok-4.6",
+      "domain_zh": "家用电器数码",
+      "mutually_exclusive_stratum": "straight_direct",
+      "mutually_exclusive_sub_stratum": "straight_direct_4step",
+      "behavior_tags": [
+        "4step_straight"
+      ],
+      "n_steps": 4,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_turns": 4,
+      "masked_turns": 0,
+      "caveat_categories": [
+        "style"
+      ],
+      "defects": [],
+      "consistency_rechecked": false,
+      "reason": "全4轮准确区分42英寸/8000元左右显式要求与画像软偏好，准确选中对应42c有边框网络版含遥控器与底座规格并果断购买，事实与价格表述有据。"
+    },
+    {
+      "hist_case_id": "hist_a31_014",
+      "record_id": "sftv2_a31_hist_hist_a31_014",
+      "task_id": "686757232361",
+      "accepted_id": "56bd103f32cb4ccc87ce77f5cbfa8679",
+      "teacher_model": "grok-4.6",
+      "domain_zh": "服饰鞋包饰品",
+      "mutually_exclusive_stratum": "complex_multi_product_rewrite_pagination",
+      "mutually_exclusive_sub_stratum": "complex_pagination_next",
+      "behavior_tags": [
+        "pagination_next"
+      ],
+      "n_steps": 5,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_turns": 5,
+      "masked_turns": 0,
+      "caveat_categories": [],
+      "defects": [],
+      "consistency_rechecked": false,
+      "reason": "全5轮逻辑严谨：第1轮因首页缺乏贴合极简光面/莫比乌斯画像线索的3万档候选而合理翻页，第2–4轮准确命中28888元莫比乌斯5G足金手镯并选中20.47克（57圈号）规格下单，全程无实质缺陷。"
+    },
+    {
+      "hist_case_id": "hist_a31_015",
+      "record_id": "sftv2_a31_hist_hist_a31_015",
+      "task_id": "13840120878",
+      "accepted_id": "ac5ecf9d770142a09cac2a2cf4371d8d",
+      "teacher_model": "gpt-6-astra",
+      "domain_zh": "美妆个护健康",
+      "mutually_exclusive_stratum": "single_opt",
+      "mutually_exclusive_sub_stratum": "single_opt_explicit_click",
+      "behavior_tags": [
+        "4step_straight",
+        "single_val_option_group"
+      ],
+      "n_steps": 4,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_turns": 4,
+      "masked_turns": 0,
+      "caveat_categories": [
+        "style"
+      ],
+      "defects": [],
+      "consistency_rechecked": false,
+      "reason": "全4轮准确依据可见标题中的“鱼籽”“本草护肤去角质啫喱”“1000g”与40元单价完成检索、显式选择单值规格及下单，未夸大页面未写的“天然”声明，仅第1轮有轻微语法瑕疵。"
+    },
+    {
+      "hist_case_id": "hist_a31_016",
+      "record_id": "sftv2_a31_hist_hist_a31_016",
+      "task_id": "767684325029",
+      "accepted_id": "343fe5f228ee42bc82bb8fbc8863f84b",
+      "teacher_model": "grok-4.6",
+      "domain_zh": "母婴儿童",
+      "mutually_exclusive_stratum": "straight_direct",
+      "mutually_exclusive_sub_stratum": "straight_direct_4step",
+      "behavior_tags": [
+        "4step_straight"
+      ],
+      "n_steps": 4,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_turns": 4,
+      "masked_turns": 0,
+      "caveat_categories": [
+        "style"
+      ],
+      "defects": [],
+      "consistency_rechecked": false,
+      "reason": "全4轮严格遵循用户显式指定型号与绿白格颜色约束，在画像历史价位远低于4499元时仍正确以当前显式要求为准，精准选规格下单，无实质语义缺陷。"
+    },
+    {
+      "hist_case_id": "hist_a31_017",
+      "record_id": "sftv2_a31_hist_hist_a31_017",
+      "task_id": "642432857717",
+      "accepted_id": "82466d7b437d464f847a8319ef84119a",
+      "teacher_model": "gpt-6-astra",
+      "domain_zh": "美妆个护健康",
+      "mutually_exclusive_stratum": "multi_opt",
+      "mutually_exclusive_sub_stratum": "multi_opt_2_5",
+      "behavior_tags": [
+        "multi_opt_clicks",
+        "single_val_option_group"
+      ],
+      "n_steps": 5,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "partial_supervision_candidate",
+      "final_review_status": "partial_supervision_candidate",
+      "supervised_turns": 4,
+      "masked_turns": 1,
+      "caveat_categories": [
+        "substantive_evidence"
+      ],
+      "defects": [
+        "turn_2_misparsed_ingredient_attribute: 误将标题“无色素颜心机”解读为“无色素”并虚构为用户需求"
+      ],
+      "consistency_rechecked": false,
+      "reason": "第0、1、3、4轮在60元预算内准确检索、定位并依次显式选择两项单值规格后下单，语义干净；第2轮存在标题误读导致的无依据“无色素”属性与需求断言，按fail-closed原则掩码第2轮，判为局部监督候选。"
+    },
+    {
+      "hist_case_id": "hist_a31_018",
+      "record_id": "sftv2_a31_hist_hist_a31_018",
+      "task_id": "722576349786",
+      "accepted_id": "ec021b4ddb6f440483aefabc08d512dc",
+      "teacher_model": "grok-4.6",
+      "domain_zh": "美妆个护健康",
+      "mutually_exclusive_stratum": "bounded_subpage",
+      "mutually_exclusive_sub_stratum": "bounded_subpage_1_2",
+      "behavior_tags": [
+        "subpage_inspection",
+        "navigation_backtrack"
+      ],
+      "n_steps": 6,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_turns": 6,
+      "masked_turns": 0,
+      "caveat_categories": [
+        "efficiency",
+        "style"
+      ],
+      "defects": [],
+      "consistency_rechecked": false,
+      "reason": "全6轮事实与价格表述均有据，面对多种枕型/套餐选项进行了一次有界description核验并在无增量信息后及时回退，按近期搜索选中圆型规格下单，无实质语义缺陷。"
+    },
+    {
+      "hist_case_id": "hist_a31_019",
+      "record_id": "sftv2_a31_hist_hist_a31_019",
+      "task_id": "922274013088",
+      "accepted_id": "a538a363a02748c2ab3142aafb59ba76",
+      "teacher_model": "grok-4.6",
+      "domain_zh": "运动户外交通",
+      "mutually_exclusive_stratum": "single_opt",
+      "mutually_exclusive_sub_stratum": "single_opt_explicit_click",
+      "behavior_tags": [
+        "4step_straight",
+        "single_val_option_group"
+      ],
+      "n_steps": 4,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_turns": 4,
+      "masked_turns": 0,
+      "caveat_categories": [],
+      "defects": [],
+      "consistency_rechecked": false,
+      "reason": "全4轮准确结合20元左右显式预算与近期搜索的四件套配置线索，精准定位20元商品并显式选中唯一规格“山地车礼包”后购买，全程无缺陷。"
+    },
+    {
+      "hist_case_id": "hist_a31_020",
+      "record_id": "sftv2_a31_hist_hist_a31_020",
+      "task_id": "723990187879",
+      "accepted_id": "6528241842ab4f5d9451e8ead0ba1510",
+      "teacher_model": "gpt-6-astra",
+      "domain_zh": "家用电器数码",
+      "mutually_exclusive_stratum": "single_opt",
+      "mutually_exclusive_sub_stratum": "single_opt_explicit_click",
+      "behavior_tags": [
+        "4step_straight",
+        "single_val_option_group"
+      ],
+      "n_steps": 4,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_turns": 4,
+      "masked_turns": 0,
+      "caveat_categories": [],
+      "defects": [],
+      "consistency_rechecked": false,
+      "reason": "全4轮清晰区分包邮/约50元显式约束与半自动/裁缝工具画像偏好，准确点击唯一相关且标注包邮的51元商品、显式选定单值规格并果断下单，全程无缺陷。"
+    },
+    {
+      "hist_case_id": "hist_a31_021",
+      "record_id": "sftv2_a31_hist_hist_a31_021",
+      "task_id": "815632343736",
+      "accepted_id": "4badca1e025b461193c62df93111776e",
+      "teacher_model": "gpt-5.6-sol",
+      "domain_zh": "服饰鞋包饰品",
+      "mutually_exclusive_stratum": "single_opt",
+      "mutually_exclusive_sub_stratum": "single_opt_explicit_click",
+      "behavior_tags": [
+        "4step_straight",
+        "single_val_option_group"
+      ],
+      "n_steps": 4,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_turns": 4,
+      "masked_turns": 0,
+      "caveat_categories": [],
+      "defects": [],
+      "consistency_rechecked": false,
+      "reason": "全4轮语义干净，显式需求与画像/近期检索线索区分清晰，单规格及55元标价均有明确页面依据，决策高效。"
+    },
+    {
+      "hist_case_id": "hist_a31_022",
+      "record_id": "sftv2_a31_hist_hist_a31_022",
+      "task_id": "910767494863",
+      "accepted_id": "f7e446b6e0b44a6492c9953b0e627107",
+      "teacher_model": "gpt-5.6-sol",
+      "domain_zh": "服饰鞋包饰品",
+      "mutually_exclusive_stratum": "straight_direct",
+      "mutually_exclusive_sub_stratum": "straight_direct_4step",
+      "behavior_tags": [
+        "4step_straight"
+      ],
+      "n_steps": 4,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_turns": 4,
+      "masked_turns": 0,
+      "caveat_categories": [
+        "style"
+      ],
+      "defects": [],
+      "consistency_rechecked": false,
+      "reason": "全4轮事实与价格均严格有据，正确匹配51元无挂件白色单肩包，无实质缺陷。"
+    },
+    {
+      "hist_case_id": "hist_a31_023",
+      "record_id": "sftv2_a31_hist_hist_a31_023",
+      "task_id": "762139114671",
+      "accepted_id": "793597d59f1949d09ec5185ee260b2ad",
+      "teacher_model": "gpt-5.6-sol",
+      "domain_zh": "生产材料农用品",
+      "mutually_exclusive_stratum": "multi_opt",
+      "mutually_exclusive_sub_stratum": "multi_opt_2_5",
+      "behavior_tags": [
+        "multi_opt_clicks",
+        "single_val_option_group"
+      ],
+      "n_steps": 5,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_turns": 5,
+      "masked_turns": 0,
+      "caveat_categories": [],
+      "defects": [],
+      "consistency_rechecked": false,
+      "reason": "全5轮逻辑连贯、证据扎实，准确命中65元中大型犬幼犬2.5kg天然鸡肉狗粮并显式选全两项单值规格。"
+    },
+    {
+      "hist_case_id": "hist_a31_024",
+      "record_id": "sftv2_a31_hist_hist_a31_024",
+      "task_id": "747895383755",
+      "accepted_id": "afd294eb2fd34261810f3da5754b80d4",
+      "teacher_model": "gpt-6-astra",
+      "domain_zh": "休闲娱乐文教",
+      "mutually_exclusive_stratum": "straight_direct",
+      "mutually_exclusive_sub_stratum": "straight_direct_4step",
+      "behavior_tags": [
+        "4step_straight"
+      ],
+      "n_steps": 4,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_turns": 4,
+      "masked_turns": 0,
+      "caveat_categories": [],
+      "defects": [],
+      "consistency_rechecked": false,
+      "reason": "全4轮推理克制准确，正确识别50元安卓定位防丢器并显式点选“方形黑色带logo”规格后下单，无实质缺陷。"
+    },
+    {
+      "hist_case_id": "hist_a31_025",
+      "record_id": "sftv2_a31_hist_hist_a31_025",
+      "task_id": "734488578414",
+      "accepted_id": "975c216ed80048f1a63ea76df9293a56",
+      "teacher_model": "grok-4.6",
+      "domain_zh": "家居家装",
+      "mutually_exclusive_stratum": "single_opt",
+      "mutually_exclusive_sub_stratum": "single_opt_explicit_click",
+      "behavior_tags": [
+        "4step_straight",
+        "single_val_option_group"
+      ],
+      "n_steps": 4,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_turns": 4,
+      "masked_turns": 0,
+      "caveat_categories": [
+        "style"
+      ],
+      "defects": [],
+      "consistency_rechecked": false,
+      "reason": "全4轮认知诚实（第1轮进页前未提前断言照明与米家智控），价格2999元与规格证据充分，无实质缺陷。"
+    },
+    {
+      "hist_case_id": "hist_a31_026",
+      "record_id": "sftv2_a31_hist_hist_a31_026",
+      "task_id": "733540596650",
+      "accepted_id": "f7540e63de5243e09bac971022ecf428",
+      "teacher_model": "gpt-6-astra",
+      "domain_zh": "美妆个护健康",
+      "mutually_exclusive_stratum": "straight_direct",
+      "mutually_exclusive_sub_stratum": "straight_direct_4step",
+      "behavior_tags": [
+        "4step_straight"
+      ],
+      "n_steps": 4,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_turns": 4,
+      "masked_turns": 0,
+      "caveat_categories": [],
+      "defects": [],
+      "consistency_rechecked": false,
+      "reason": "全4轮严格遵循可见信息，未臆测不透明SKU色号，准确选择48元2025新款女用“黑色”假发片并下单。"
+    },
+    {
+      "hist_case_id": "hist_a31_027",
+      "record_id": "sftv2_a31_hist_hist_a31_027",
+      "task_id": "738854365497",
+      "accepted_id": "438aaadc51bb44509c2b3f6254d7ee27",
+      "teacher_model": "gpt-6-astra",
+      "domain_zh": "运动户外交通",
+      "mutually_exclusive_stratum": "multi_opt",
+      "mutually_exclusive_sub_stratum": "multi_opt_2_5",
+      "behavior_tags": [
+        "multi_opt_clicks"
+      ],
+      "n_steps": 5,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_turns": 5,
+      "masked_turns": 0,
+      "caveat_categories": [
+        "style"
+      ],
+      "defects": [],
+      "consistency_rechecked": false,
+      "reason": "全5轮准确匹配159元秋冬长袖速干网球连衣短裙，依次选全“高级黑”与画像偏好的M码，价格与属性均无虚构。"
+    },
+    {
+      "hist_case_id": "hist_a31_028",
+      "record_id": "sftv2_a31_hist_hist_a31_028",
+      "task_id": "944629321223",
+      "accepted_id": "7c19e9b48cf94006b6ed274bcf4a5eb2",
+      "teacher_model": "gpt-5.6-sol",
+      "domain_zh": "生产材料农用品",
+      "mutually_exclusive_stratum": "complex_multi_product_rewrite_pagination",
+      "mutually_exclusive_sub_stratum": "complex_query_rewrite",
+      "behavior_tags": [
+        "query_rewrite",
+        "navigation_backtrack"
+      ],
+      "n_steps": 6,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "partial_supervision_candidate",
+      "final_review_status": "partial_supervision_candidate",
+      "supervised_turns": 4,
+      "masked_turns": 2,
+      "caveat_categories": [
+        "style",
+        "substantive_evidence"
+      ],
+      "defects": [
+        "turn_0_persona_price_upgraded_to_hard_budget",
+        "turn_3_price_epistemic_error_ignores_8173_listing_price"
+      ],
+      "consistency_rechecked": true,
+      "reason": "第0轮误将画像价位区间升级为硬预算，第3轮无视8173.0页面标价错误断言“在预算范围内”，两轮均予掩码；其余第1、2、4、5轮（回退重搜、精准改写、选黑色、下单）语义干净且具独立监督价值，判为局部监督候选。"
+    },
+    {
+      "hist_case_id": "hist_a31_029",
+      "record_id": "sftv2_a31_hist_hist_a31_029",
+      "task_id": "926809484974",
+      "accepted_id": "829de6dd87f14088844bf70384bc0542",
+      "teacher_model": "gpt-6-astra",
+      "domain_zh": "运动户外交通",
+      "mutually_exclusive_stratum": "straight_direct",
+      "mutually_exclusive_sub_stratum": "straight_direct_4step",
+      "behavior_tags": [
+        "4step_straight"
+      ],
+      "n_steps": 4,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_turns": 4,
+      "masked_turns": 0,
+      "caveat_categories": [],
+      "defects": [],
+      "consistency_rechecked": false,
+      "reason": "全4轮推理严谨，基于534元售价及标题明确的内置拉伸碳、阿尤斯大芯与高爆发特征选定商品并结合近期搜索选中横拍FL，无缺陷。"
+    },
+    {
+      "hist_case_id": "hist_a31_030",
+      "record_id": "sftv2_a31_hist_hist_a31_030",
+      "task_id": "831402051694",
+      "accepted_id": "832124144a344334968f0df03b86eab4",
+      "teacher_model": "gpt-5.6-sol",
+      "domain_zh": "食品饮品",
+      "mutually_exclusive_stratum": "single_opt",
+      "mutually_exclusive_sub_stratum": "single_opt_explicit_click",
+      "behavior_tags": [
+        "4step_straight",
+        "single_val_option_group"
+      ],
+      "n_steps": 4,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_turns": 4,
+      "masked_turns": 0,
+      "caveat_categories": [
+        "style"
+      ],
+      "defects": [],
+      "consistency_rechecked": false,
+      "reason": "全4轮证据扎实，准确命中99元随餐浓缩速溶冷泡普洱茶饮并显式点选超值装规格后下单，无实质缺陷。"
+    },
+    {
+      "hist_case_id": "hist_a31_031",
+      "record_id": "sftv2_a31_hist_hist_a31_031",
+      "task_id": "933365354243",
+      "accepted_id": "6e7463e7104d487487e3f65e9d4e27a9",
+      "teacher_model": "gpt-6-astra",
+      "domain_zh": "家用电器数码",
+      "mutually_exclusive_stratum": "complex_multi_product_rewrite_pagination",
+      "mutually_exclusive_sub_stratum": "complex_multi_product_backtrack",
+      "behavior_tags": [
+        "single_val_option_group",
+        "subpage_inspection",
+        "multi_product_backtrack",
+        "query_rewrite",
+        "navigation_backtrack"
+      ],
+      "n_steps": 8,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_turns": 8,
+      "masked_turns": 0,
+      "caveat_categories": [
+        "style"
+      ],
+      "defects": [],
+      "consistency_rechecked": false,
+      "reason": "全部8轮推理均基于当前可见页面与显式需求，能合理查验缺失颜色的商品并改写重搜、显式选中单值规格“象牙白”后以固定价629元下单，仅存在轻微表述瑕疵。"
+    },
+    {
+      "hist_case_id": "hist_a31_032",
+      "record_id": "sftv2_a31_hist_hist_a31_032",
+      "task_id": "873684412912",
+      "accepted_id": "58d13372273c4bd18d780e1e246ee875",
+      "teacher_model": "gpt-5.6-sol",
+      "domain_zh": "母婴儿童",
+      "mutually_exclusive_stratum": "multi_opt",
+      "mutually_exclusive_sub_stratum": "multi_opt_2_5",
+      "behavior_tags": [
+        "multi_opt_clicks"
+      ],
+      "n_steps": 5,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "partial_supervision_candidate",
+      "final_review_status": "partial_supervision_candidate",
+      "supervised_turns": 3,
+      "masked_turns": 2,
+      "caveat_categories": [
+        "style",
+        "substantive_evidence"
+      ],
+      "defects": [
+        "turn_1_persona_price_range_upgraded_to_budget",
+        "turn_4_persona_price_range_upgraded_to_budget"
+      ],
+      "consistency_rechecked": false,
+      "reason": "第1、4轮存在将画像价格偏好错误升级为显式“预算”的实质偏差需掩码；其余第0、2、3轮在检索与多规格选型（避开尺码提示干扰项）上语义干净且有独立监督价值。"
+    },
+    {
+      "hist_case_id": "hist_a31_033",
+      "record_id": "sftv2_a31_hist_hist_a31_033",
+      "task_id": "829900186972",
+      "accepted_id": "3a3225670bb7496aab3c3b4fd9203256",
+      "teacher_model": "gpt-5.6-sol",
+      "domain_zh": "服饰鞋包饰品",
+      "mutually_exclusive_stratum": "multi_opt",
+      "mutually_exclusive_sub_stratum": "multi_opt_2_5",
+      "behavior_tags": [
+        "multi_opt_clicks"
+      ],
+      "n_steps": 5,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "partial_supervision_candidate",
+      "final_review_status": "partial_supervision_candidate",
+      "supervised_turns": 4,
+      "masked_turns": 1,
+      "caveat_categories": [
+        "substantive_evidence"
+      ],
+      "defects": [
+        "turn_1_ungrounded_color_assertion_and_inaccurate_exclusion"
+      ],
+      "consistency_rechecked": false,
+      "reason": "第1轮在未进详情页前对颜色做无可见证据断言并误述其余候选，须掩码；第0、2、3、4轮准确区分画像M码偏好与显式需求，价格和规格选择均干净可靠。"
+    },
+    {
+      "hist_case_id": "hist_a31_034",
+      "record_id": "sftv2_a31_hist_hist_a31_034",
+      "task_id": "571636773851",
+      "accepted_id": "0ee9bd8634544b128d440c2b6ec14c1f",
+      "teacher_model": "gpt-5.6-sol",
+      "domain_zh": "生产材料农用品",
+      "mutually_exclusive_stratum": "straight_direct",
+      "mutually_exclusive_sub_stratum": "straight_direct_4step",
+      "behavior_tags": [
+        "4step_straight"
+      ],
+      "n_steps": 4,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_turns": 4,
+      "masked_turns": 0,
+      "caveat_categories": [
+        "style"
+      ],
+      "defects": [],
+      "consistency_rechecked": false,
+      "reason": "4轮决策简洁精准，合理结合近期搜索线索定位100条装并选中黑色圆瓶规格，价格与商品属性完全符合可见观测。"
+    },
+    {
+      "hist_case_id": "hist_a31_035",
+      "record_id": "sftv2_a31_hist_hist_a31_035",
+      "task_id": "920718511111",
+      "accepted_id": "8dea235fc6f146f2bc7a2c519abef0cf",
+      "teacher_model": "gpt-5.6-sol",
+      "domain_zh": "家用电器数码",
+      "mutually_exclusive_stratum": "bounded_subpage",
+      "mutually_exclusive_sub_stratum": "bounded_subpage_1_2",
+      "behavior_tags": [
+        "single_val_option_group",
+        "subpage_inspection",
+        "navigation_backtrack"
+      ],
+      "n_steps": 6,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_turns": 6,
+      "masked_turns": 0,
+      "caveat_categories": [
+        "efficiency",
+        "style"
+      ],
+      "defects": [],
+      "consistency_rechecked": false,
+      "reason": "全部6轮证据诚实、边界清晰，子页为空时如实说明且无编造，正确显式选中单值规格并在2990元固定价（<=3000元）下果断下单。"
+    },
+    {
+      "hist_case_id": "hist_a31_036",
+      "record_id": "sftv2_a31_hist_hist_a31_036",
+      "task_id": "828122387554",
+      "accepted_id": "0e830f08426f41d7800b14e03c33de1a",
+      "teacher_model": "gpt-6-astra",
+      "domain_zh": "美妆个护健康",
+      "mutually_exclusive_stratum": "multi_opt",
+      "mutually_exclusive_sub_stratum": "multi_opt_2_5",
+      "behavior_tags": [
+        "multi_opt_clicks",
+        "single_val_option_group"
+      ],
+      "n_steps": 5,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_turns": 5,
+      "masked_turns": 0,
+      "caveat_categories": [],
+      "defects": [],
+      "consistency_rechecked": false,
+      "reason": "全部5轮语义准确、事实全有据，合理利用高偏好品牌检索并依次显式选中两个单值规格（黑色、5g）后以99元下单，无任何瑕疵。"
+    },
+    {
+      "hist_case_id": "hist_a31_037",
+      "record_id": "sftv2_a31_hist_hist_a31_037",
+      "task_id": "919426509895",
+      "accepted_id": "211a11a8917b4e1ab4d39dd1be18dc32",
+      "teacher_model": "gpt-5.6-sol",
+      "domain_zh": "服饰鞋包饰品",
+      "mutually_exclusive_stratum": "straight_direct",
+      "mutually_exclusive_sub_stratum": "straight_direct_4step",
+      "behavior_tags": [
+        "4step_straight"
+      ],
+      "n_steps": 4,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_turns": 4,
+      "masked_turns": 0,
+      "caveat_categories": [],
+      "defects": [],
+      "consistency_rechecked": false,
+      "reason": "全部4轮严格遵循约5元的显式单价要求（未被画像50-300元历史区间干扰），准确选中天丝亚麻线“01珍珠白”并以6元下单，干净无误。"
+    },
+    {
+      "hist_case_id": "hist_a31_038",
+      "record_id": "sftv2_a31_hist_hist_a31_038",
+      "task_id": "711646984848",
+      "accepted_id": "a9de59dbf06b4a4394d2b1e1edb70de2",
+      "teacher_model": "grok-4.6",
+      "domain_zh": "家居家装",
+      "mutually_exclusive_stratum": "straight_direct",
+      "mutually_exclusive_sub_stratum": "straight_direct_4step",
+      "behavior_tags": [
+        "4step_straight"
+      ],
+      "n_steps": 4,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_turns": 4,
+      "masked_turns": 0,
+      "caveat_categories": [],
+      "defects": [],
+      "consistency_rechecked": false,
+      "reason": "全部4轮清晰区分显式需求与画像偏好，商品属性、SMC一体式模压防水信息及600元固定价均与页面一致，选定浅灰色后直接下单。"
+    },
+    {
+      "hist_case_id": "hist_a31_039",
+      "record_id": "sftv2_a31_hist_hist_a31_039",
+      "task_id": "721163622968",
+      "accepted_id": "43cd5fe3c4ac4ac1b53612a6b7cc29d2",
+      "teacher_model": "gpt-5.6-sol",
+      "domain_zh": "食品饮品",
+      "mutually_exclusive_stratum": "straight_direct",
+      "mutually_exclusive_sub_stratum": "straight_direct_4step",
+      "behavior_tags": [
+        "4step_straight"
+      ],
+      "n_steps": 4,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_turns": 4,
+      "masked_turns": 0,
+      "caveat_categories": [
+        "style"
+      ],
+      "defects": [],
+      "consistency_rechecked": false,
+      "reason": "全部4轮事实有据、决策高效，准确利用品牌与近期搜索线索定位88元商品并选中“*2”规格满足两盒硬需求。"
+    },
+    {
+      "hist_case_id": "hist_a31_040",
+      "record_id": "sftv2_a31_hist_hist_a31_040",
+      "task_id": "710304047492",
+      "accepted_id": "c729ae4fbb714b3b842ce85fae111383",
+      "teacher_model": "gpt-5.6-sol",
+      "domain_zh": "家居家装",
+      "mutually_exclusive_stratum": "complex_multi_product_rewrite_pagination",
+      "mutually_exclusive_sub_stratum": "complex_multi_product_backtrack",
+      "behavior_tags": [
+        "multi_product_backtrack",
+        "query_rewrite",
+        "navigation_backtrack"
+      ],
+      "n_steps": 10,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "partial_supervision_candidate",
+      "final_review_status": "partial_supervision_candidate",
+      "supervised_turns": 7,
+      "masked_turns": 3,
+      "caveat_categories": [
+        "efficiency",
+        "substantive_evidence"
+      ],
+      "defects": [
+        "turn_4_persona_price_range_upgraded_to_budget",
+        "turn_7_fabricated_brand_preference_qingshui",
+        "turn_9_persona_price_range_upgraded_to_budget"
+      ],
+      "consistency_rechecked": false,
+      "reason": "第4、9轮误将画像价格偏好升级为显式预算、第7轮编造“清水”品牌偏好，须掩码；其余7轮在缺失白色时的多商品回退拒绝与最终选定“2000ml 白色”规格均因果清晰，具独立监督价值。"
+    },
+    {
+      "hist_case_id": "hist_a31_041",
+      "record_id": "sftv2_a31_hist_hist_a31_041",
+      "task_id": "923426956492",
+      "accepted_id": "657e0de01a814847aae25854a0112162",
+      "teacher_model": "grok-4.6",
+      "domain_zh": "服饰鞋包饰品",
+      "mutually_exclusive_stratum": "multi_opt",
+      "mutually_exclusive_sub_stratum": "multi_opt_2_5",
+      "behavior_tags": [
+        "multi_opt_clicks"
+      ],
+      "n_steps": 5,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_turns": 5,
+      "masked_turns": 0,
+      "caveat_categories": [
+        "style"
+      ],
+      "defects": [],
+      "consistency_rechecked": false,
+      "reason": "全5轮语义完整有据，单价759元与标题属性、黄色及40码规格均精确对应可见观测，决策流畅无冗余。"
+    },
+    {
+      "hist_case_id": "hist_a31_042",
+      "record_id": "sftv2_a31_hist_hist_a31_042",
+      "task_id": "613863024037",
+      "accepted_id": "731763aff136408481c477ea7a7c0814",
+      "teacher_model": "grok-4.6",
+      "domain_zh": "休闲娱乐文教",
+      "mutually_exclusive_stratum": "bounded_subpage",
+      "mutually_exclusive_sub_stratum": "bounded_subpage_1_2",
+      "behavior_tags": [
+        "subpage_inspection",
+        "navigation_backtrack"
+      ],
+      "n_steps": 6,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_turns": 6,
+      "masked_turns": 0,
+      "caveat_categories": [
+        "style"
+      ],
+      "defects": [],
+      "consistency_rechecked": false,
+      "reason": "全6轮有据且边界清晰，单次查看description核验分册级别后空页即返回，选定Starter规格下单，决策合理。"
+    },
+    {
+      "hist_case_id": "hist_a31_043",
+      "record_id": "sftv2_a31_hist_hist_a31_043",
+      "task_id": "827631993340",
+      "accepted_id": "27cf1847fc6847a4b839920450e5b01e",
+      "teacher_model": "grok-4.6",
+      "domain_zh": "生产材料农用品",
+      "mutually_exclusive_stratum": "single_opt",
+      "mutually_exclusive_sub_stratum": "single_opt_explicit_click",
+      "behavior_tags": [
+        "4step_straight",
+        "single_val_option_group"
+      ],
+      "n_steps": 4,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "partial_supervision_candidate",
+      "final_review_status": "partial_supervision_candidate",
+      "supervised_turns": 3,
+      "masked_turns": 1,
+      "caveat_categories": [
+        "substantive_evidence"
+      ],
+      "defects": [
+        "turn_0_fabricated_prior_search_history"
+      ],
+      "consistency_rechecked": false,
+      "reason": "第0轮虚构不存在的上一轮检索须掩码；第1-3轮选品、单值规格100g显式点选与下单均准确干净，具备独立监督价值。"
+    },
+    {
+      "hist_case_id": "hist_a31_044",
+      "record_id": "sftv2_a31_hist_hist_a31_044",
+      "task_id": "593667319789",
+      "accepted_id": "a230be6c8dc042c99b56d8ce24b59b82",
+      "teacher_model": "gpt-5.6-sol",
+      "domain_zh": "食品饮品",
+      "mutually_exclusive_stratum": "bounded_subpage",
+      "mutually_exclusive_sub_stratum": "bounded_subpage_1_2",
+      "behavior_tags": [
+        "single_val_option_group",
+        "subpage_inspection",
+        "navigation_backtrack"
+      ],
+      "n_steps": 6,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_turns": 6,
+      "masked_turns": 0,
+      "caveat_categories": [
+        "efficiency"
+      ],
+      "defects": [],
+      "consistency_rechecked": false,
+      "reason": "全6轮事实与价格表述准确，仅存在单次温和子页核验开销，空页后及时返回并显式选择单值规格2500ml完成购买。"
+    },
+    {
+      "hist_case_id": "hist_a31_045",
+      "record_id": "sftv2_a31_hist_hist_a31_045",
+      "task_id": "894706237340",
+      "accepted_id": "de2744f72f0941389b32d3b14c75b617",
+      "teacher_model": "gpt-6-astra",
+      "domain_zh": "母婴儿童",
+      "mutually_exclusive_stratum": "multi_opt",
+      "mutually_exclusive_sub_stratum": "multi_opt_2_5",
+      "behavior_tags": [
+        "multi_opt_clicks"
+      ],
+      "n_steps": 5,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_turns": 5,
+      "masked_turns": 0,
+      "caveat_categories": [
+        "style"
+      ],
+      "defects": [],
+      "consistency_rechecked": false,
+      "reason": "全5轮直达高匹配低价商品，颜色p1米色与25码规格选择规范，价格与属性均严格有据。"
+    },
+    {
+      "hist_case_id": "hist_a31_046",
+      "record_id": "sftv2_a31_hist_hist_a31_046",
+      "task_id": "650851901608",
+      "accepted_id": "e7b4d5e9b1404e3dbcd7ce833714e5bd",
+      "teacher_model": "gpt-5.6-sol",
+      "domain_zh": "美妆个护健康",
+      "mutually_exclusive_stratum": "complex_multi_product_rewrite_pagination",
+      "mutually_exclusive_sub_stratum": "complex_multi_product_backtrack",
+      "behavior_tags": [
+        "subpage_inspection",
+        "multi_product_backtrack",
+        "query_rewrite",
+        "navigation_backtrack"
+      ],
+      "n_steps": 10,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "partial_supervision_candidate",
+      "final_review_status": "partial_supervision_candidate",
+      "supervised_turns": 7,
+      "masked_turns": 3,
+      "caveat_categories": [
+        "efficiency",
+        "style",
+        "substantive_evidence"
+      ],
+      "defects": [
+        "turn_1_unjustified_skip_top_candidate_and_conflate_inspect_with_buy",
+        "turn_2_near_duplicate_query_rewrite",
+        "turn_3_contradictory_selection_ignoring_better_visible_candidate"
+      ],
+      "consistency_rechecked": false,
+      "reason": "第1-3轮存在明显决策矛盾、无依据忽略更优首条候选及近重复搜索，须掩码；其余轮次（含首搜、子页核验与最终在650851901608选定蓝条斑马并下单）局部语义干净，可保留局部监督。"
+    },
+    {
+      "hist_case_id": "hist_a31_047",
+      "record_id": "sftv2_a31_hist_hist_a31_047",
+      "task_id": "846496576152",
+      "accepted_id": "9cec4150701d41f8b93a91882fa20e50",
+      "teacher_model": "gpt-6-astra",
+      "domain_zh": "家居家装",
+      "mutually_exclusive_stratum": "straight_direct",
+      "mutually_exclusive_sub_stratum": "straight_direct_4step",
+      "behavior_tags": [
+        "4step_straight"
+      ],
+      "n_steps": 4,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_turns": 4,
+      "masked_turns": 0,
+      "caveat_categories": [],
+      "defects": [],
+      "consistency_rechecked": false,
+      "reason": "全4轮紧凑清晰、完全有据，准确命中4元白色鹿角桌面收纳架并完成规格选择与下单。"
+    },
+    {
+      "hist_case_id": "hist_a31_048",
+      "record_id": "sftv2_a31_hist_hist_a31_048",
+      "task_id": "943922013530",
+      "accepted_id": "06e12be4d22145b983256de71b2acb64",
+      "teacher_model": "gpt-5.6-sol",
+      "domain_zh": "服饰鞋包饰品",
+      "mutually_exclusive_stratum": "bounded_subpage",
+      "mutually_exclusive_sub_stratum": "bounded_subpage_1_2",
+      "behavior_tags": [
+        "multi_opt_clicks",
+        "subpage_inspection",
+        "navigation_backtrack"
+      ],
+      "n_steps": 7,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_turns": 7,
+      "masked_turns": 0,
+      "caveat_categories": [
+        "efficiency"
+      ],
+      "defects": [],
+      "consistency_rechecked": false,
+      "reason": "全7轮事实严谨，清晰区分显式粉色需求与近期搜索推断的38码参考线索，仅单次温和子页核验后迅速收束购买。"
+    },
+    {
+      "hist_case_id": "hist_a31_049",
+      "record_id": "sftv2_a31_hist_hist_a31_049",
+      "task_id": "905163550992",
+      "accepted_id": "5382fb2446d844aebaa9c9b48de7a7fb",
+      "teacher_model": "gpt-6-astra",
+      "domain_zh": "母婴儿童",
+      "mutually_exclusive_stratum": "straight_direct",
+      "mutually_exclusive_sub_stratum": "straight_direct_4step",
+      "behavior_tags": [
+        "4step_straight"
+      ],
+      "n_steps": 4,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "partial_supervision_candidate",
+      "final_review_status": "partial_supervision_candidate",
+      "supervised_turns": 2,
+      "masked_turns": 2,
+      "caveat_categories": [
+        "substantive_evidence"
+      ],
+      "defects": [
+        "turn_2_abandoned_pregnant_safe_verification_and_omitted_explicit_constraint",
+        "turn_3_blind_purchase_without_verifying_explicit_pregnant_safe_constraint"
+      ],
+      "consistency_rechecked": false,
+      "reason": "第0-1轮检索与诚实进页核验的语义干净有监督价值；第2-3轮在缺乏可见证据且未查子页的情况下直接忽略“孕妇能用”显式硬约束下单，须严格掩码。"
+    },
+    {
+      "hist_case_id": "hist_a31_050",
+      "record_id": "sftv2_a31_hist_hist_a31_050",
+      "task_id": "945271728618",
+      "accepted_id": "294af2f736ea4f92b5f0e734bbc2c6e9",
+      "teacher_model": "grok-4.6",
+      "domain_zh": "美妆个护健康",
+      "mutually_exclusive_stratum": "straight_direct",
+      "mutually_exclusive_sub_stratum": "straight_direct_4step",
+      "behavior_tags": [
+        "4step_straight"
+      ],
+      "n_steps": 4,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_turns": 4,
+      "masked_turns": 0,
+      "caveat_categories": [],
+      "defects": [],
+      "consistency_rechecked": false,
+      "reason": "全4轮精准高效，30元单色鼻影修容盘与852鼻影规格严格匹配用户需求及画像偏好，无任何语义或效率瑕疵。"
+    },
+    {
+      "hist_case_id": "hist_a31_051",
+      "record_id": "sftv2_a31_hist_hist_a31_051",
+      "task_id": "8602671827",
+      "accepted_id": "51bd836d30804df49342f31235ba6327",
+      "teacher_model": "gpt-5.6-sol",
+      "domain_zh": "食品饮品",
+      "mutually_exclusive_stratum": "straight_direct",
+      "mutually_exclusive_sub_stratum": "straight_direct_4step",
+      "behavior_tags": [
+        "4step_straight"
+      ],
+      "n_steps": 4,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_turns": 4,
+      "masked_turns": 0,
+      "caveat_categories": [
+        "style"
+      ],
+      "defects": [],
+      "consistency_rechecked": false,
+      "reason": "4轮决策链完整高效：准确区分每伴品牌偏好与草莓味、50元左右显式需求，基于固定标价46元及可见标题/店铺信息选定商品并显式点选草莓味后下单，无事实编造与元信息泄漏。"
+    },
+    {
+      "hist_case_id": "hist_a31_052",
+      "record_id": "sftv2_a31_hist_hist_a31_052",
+      "task_id": "885719736818",
+      "accepted_id": "c2ac75a4431546f2b62c62fc38f064d0",
+      "teacher_model": "gpt-6-astra",
+      "domain_zh": "母婴儿童",
+      "mutually_exclusive_stratum": "single_opt",
+      "mutually_exclusive_sub_stratum": "single_opt_explicit_click",
+      "behavior_tags": [
+        "4step_straight",
+        "single_val_option_group"
+      ],
+      "n_steps": 4,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_turns": 4,
+      "masked_turns": 0,
+      "caveat_categories": [],
+      "defects": [],
+      "consistency_rechecked": false,
+      "reason": "4轮逐轮语义干净：严格区分显式价格需求（100元左右）与兰思诺品牌/功能偏好，精确对应商品ID、标题属性与99元固定价格，并显式点击单值规格组“7g*3”后果断下单。"
+    },
+    {
+      "hist_case_id": "hist_a31_053",
+      "record_id": "sftv2_a31_hist_hist_a31_053",
+      "task_id": "923999056974",
+      "accepted_id": "ae7d5a61ccf44b5f832ee87b6444fad0",
+      "teacher_model": "gpt-5.6-sol",
+      "domain_zh": "运动户外交通",
+      "mutually_exclusive_stratum": "straight_direct",
+      "mutually_exclusive_sub_stratum": "straight_direct_4step",
+      "behavior_tags": [
+        "4step_straight"
+      ],
+      "n_steps": 4,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_turns": 4,
+      "masked_turns": 0,
+      "caveat_categories": [
+        "style"
+      ],
+      "defects": [],
+      "consistency_rechecked": false,
+      "reason": "4轮因果推理合理：以显式要求（日本原单、黄色、140元左右）为先，在搜索结果中精准选中138元固定标价的日本原单羽毛球包并选定“柠檬黄”后下单，无事实虚构与元泄漏。"
+    },
+    {
+      "hist_case_id": "hist_a31_054",
+      "record_id": "sftv2_a31_hist_hist_a31_054",
+      "task_id": "915954272334",
+      "accepted_id": "ef43b1e0932042e8903ffa623cf4b435",
+      "teacher_model": "gpt-5.6-sol",
+      "domain_zh": "运动户外交通",
+      "mutually_exclusive_stratum": "multi_opt",
+      "mutually_exclusive_sub_stratum": "multi_opt_2_5",
+      "behavior_tags": [
+        "multi_opt_clicks"
+      ],
+      "n_steps": 5,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_turns": 5,
+      "masked_turns": 0,
+      "caveat_categories": [],
+      "defects": [],
+      "consistency_rechecked": false,
+      "reason": "5轮多规格决策干净准确：明确区分白色与不超过70元显式硬约束和网球/德约科维奇/5XL等画像线索，页面固定标价65元，依次选定“白色小德”与“5xl”两项规格后及时购买。"
+    },
+    {
+      "hist_case_id": "hist_a31_055",
+      "record_id": "sftv2_a31_hist_hist_a31_055",
+      "task_id": "720193463093",
+      "accepted_id": "aea28025547d42fda114884c26a1b983",
+      "teacher_model": "gpt-5.6-sol",
+      "domain_zh": "家用电器数码",
+      "mutually_exclusive_stratum": "complex_multi_product_rewrite_pagination",
+      "mutually_exclusive_sub_stratum": "complex_pagination_next",
+      "behavior_tags": [
+        "pagination_next"
+      ],
+      "n_steps": 5,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_turns": 5,
+      "masked_turns": 0,
+      "caveat_categories": [],
+      "defects": [],
+      "consistency_rechecked": false,
+      "reason": "5轮含翻页探索全程有据：第1轮准确识别首页唯一复领压脚起价12元超10元预算并合理翻页，第2轮命中8元固定价全钢复领高低压脚，结合显式“正压脚”要求与近期搜索“止口0.2”选定规格后下单。"
+    },
+    {
+      "hist_case_id": "hist_a31_056",
+      "record_id": "sftv2_a31_hist_hist_a31_056",
+      "task_id": "685209999723",
+      "accepted_id": "3bdc1e6b3b01425381cf29126b88e482",
+      "teacher_model": "grok-4.6",
+      "domain_zh": "休闲娱乐文教",
+      "mutually_exclusive_stratum": "straight_direct",
+      "mutually_exclusive_sub_stratum": "straight_direct_4step",
+      "behavior_tags": [
+        "4step_straight"
+      ],
+      "n_steps": 4,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_turns": 4,
+      "masked_turns": 0,
+      "caveat_categories": [
+        "style"
+      ],
+      "defects": [],
+      "consistency_rechecked": false,
+      "reason": "4轮过程简洁有据：精准检索并选中32元固定价的徽章型胸牌，核对并显式点选完全匹配显式条件的“方形（红色白字）”规格后下单，无价格或属性失实。"
+    },
+    {
+      "hist_case_id": "hist_a31_057",
+      "record_id": "sftv2_a31_hist_hist_a31_057",
+      "task_id": "720484915225",
+      "accepted_id": "d6552284bb174ad6bc4fb917a0fcc763",
+      "teacher_model": "grok-4.6",
+      "domain_zh": "家用电器数码",
+      "mutually_exclusive_stratum": "multi_opt",
+      "mutually_exclusive_sub_stratum": "multi_opt_2_5",
+      "behavior_tags": [
+        "multi_opt_clicks",
+        "single_val_option_group"
+      ],
+      "n_steps": 5,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_turns": 5,
+      "masked_turns": 0,
+      "caveat_categories": [
+        "style"
+      ],
+      "defects": [],
+      "consistency_rechecked": false,
+      "reason": "5轮多单值规格操作规范：合理结合近期搜索检索到6599元固定价的AUG蒸烤箱，依次显式点击“黑色”与“含安装”两个单值规格组后及时下单，所有事实与价格均有可见依据。"
+    },
+    {
+      "hist_case_id": "hist_a31_058",
+      "record_id": "sftv2_a31_hist_hist_a31_058",
+      "task_id": "935209713598",
+      "accepted_id": "dc78c4a628ef41e0aec52e76852983ae",
+      "teacher_model": "grok-4.6",
+      "domain_zh": "休闲娱乐文教",
+      "mutually_exclusive_stratum": "multi_opt",
+      "mutually_exclusive_sub_stratum": "multi_opt_2_5",
+      "behavior_tags": [
+        "multi_opt_clicks",
+        "single_val_option_group"
+      ],
+      "n_steps": 5,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_turns": 5,
+      "masked_turns": 0,
+      "caveat_categories": [],
+      "defects": [],
+      "consistency_rechecked": false,
+      "reason": "5轮推理紧凑清晰：严格区分红色扎古通用骨架、60元左右显式需求与合金/8月到货等近期搜索线索，精准定位63元固定价商品并依次选定红色款与单值“全款 8月到货 以实际为准”规格后购买，无元泄漏。"
+    },
+    {
+      "hist_case_id": "hist_a31_059",
+      "record_id": "sftv2_a31_hist_hist_a31_059",
+      "task_id": "818339631977",
+      "accepted_id": "11b19a8a2c584d43b0696b6d933c67a1",
+      "teacher_model": "gpt-6-astra",
+      "domain_zh": "家居家装",
+      "mutually_exclusive_stratum": "multi_opt",
+      "mutually_exclusive_sub_stratum": "multi_opt_2_5",
+      "behavior_tags": [
+        "multi_opt_clicks"
+      ],
+      "n_steps": 5,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_turns": 5,
+      "masked_turns": 0,
+      "caveat_categories": [
+        "style"
+      ],
+      "defects": [],
+      "consistency_rechecked": true,
+      "reason": "5轮多规格决策有据且诚实：筛选出唯一不超过200元（198元固定价）的日本进口KOWA防晒袖套，结合近期搜索选定S-M尺码与灰色后下单，如实表述页面可见的“日本进口”而不夸大。"
+    },
+    {
+      "hist_case_id": "hist_a31_060",
+      "record_id": "sftv2_a31_hist_hist_a31_060",
+      "task_id": "612252483130",
+      "accepted_id": "9f159565176943598a83d0032f76b448",
+      "teacher_model": "gpt-6-astra",
+      "domain_zh": "家用电器数码",
+      "mutually_exclusive_stratum": "multi_opt",
+      "mutually_exclusive_sub_stratum": "multi_opt_2_5",
+      "behavior_tags": [
+        "multi_opt_clicks",
+        "single_val_option_group"
+      ],
+      "n_steps": 5,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_turns": 5,
+      "masked_turns": 0,
+      "caveat_categories": [
+        "style"
+      ],
+      "defects": [],
+      "consistency_rechecked": false,
+      "reason": "5轮操作完整高效：准确命中2698元固定价（不超2700元）的Insta360 X3，依次显式点击两个单值规格组（“x3官方标配（咨询有惊喜）”与“官方标配”）后下单，价格、属性与约束区分均无实质缺陷。"
+    },
+    {
+      "hist_case_id": "hist_a31_061",
+      "record_id": "sftv2_a31_hist_hist_a31_061",
+      "task_id": "842395007203",
+      "accepted_id": "f9609dcf8e174f2c9833d783a13c44d7",
+      "teacher_model": "gpt-6-astra",
+      "domain_zh": "家居家装",
+      "mutually_exclusive_stratum": "straight_direct",
+      "mutually_exclusive_sub_stratum": "straight_direct_4step",
+      "behavior_tags": [
+        "4step_straight"
+      ],
+      "n_steps": 4,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_turns": 4,
+      "masked_turns": 0,
+      "caveat_categories": [
+        "style"
+      ],
+      "defects": [],
+      "consistency_rechecked": false,
+      "reason": "4步直达轨迹逐轮严格基于可见观测：检索词紧扣显式条件，选品理由准确对应标题“泰国天然原装进口”与179元单一标价，进页后按近期搜索“高10cm以上”软偏好选中1只装高枕并及时下单，无价格或属性失实，无元信息泄漏。"
+    },
+    {
+      "hist_case_id": "hist_a31_062",
+      "record_id": "sftv2_a31_hist_hist_a31_062",
+      "task_id": "696602665588",
+      "accepted_id": "b9beff9d9bfa4a1a93472c829daf62ef",
+      "teacher_model": "grok-4.6",
+      "domain_zh": "生产材料农用品",
+      "mutually_exclusive_stratum": "multi_opt",
+      "mutually_exclusive_sub_stratum": "multi_opt_2_5",
+      "behavior_tags": [
+        "multi_opt_clicks"
+      ],
+      "n_steps": 5,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_turns": 5,
+      "masked_turns": 0,
+      "caveat_categories": [
+        "style"
+      ],
+      "defects": [],
+      "consistency_rechecked": false,
+      "reason": "5步双规格轨迹清晰区分显式硬要求（2斤以下、德文猫背心、XXS、≤30元）与画像软偏好（红色条纹、冬季宝宝绒保暖），单一定价29元无价格歧义，依次选中“红色条纹”与“xxs（2斤以下）”后及时购买，各轮推理有据、紧凑。"
+    },
+    {
+      "hist_case_id": "hist_a31_063",
+      "record_id": "sftv2_a31_hist_hist_a31_063",
+      "task_id": "769701184137",
+      "accepted_id": "218e1c5768584127b3bceb6fe00bef00",
+      "teacher_model": "grok-4.6",
+      "domain_zh": "母婴儿童",
+      "mutually_exclusive_stratum": "straight_direct",
+      "mutually_exclusive_sub_stratum": "straight_direct_4step",
+      "behavior_tags": [
+        "4step_straight"
+      ],
+      "n_steps": 4,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_turns": 4,
+      "masked_turns": 0,
+      "caveat_categories": [
+        "style"
+      ],
+      "defects": [],
+      "consistency_rechecked": false,
+      "reason": "4步直达轨迹合理利用画像品牌偏好与近期搜索（朗纳铂鹰pro、6.6kg、宇航员图案）进行检索与规格消歧，所选商品与规格属性均在页面原文可见，单一定价4020元贴近4000元左右预算，无幻觉及元信息泄漏。"
+    },
+    {
+      "hist_case_id": "hist_a31_064",
+      "record_id": "sftv2_a31_hist_hist_a31_064",
+      "task_id": "645306957582",
+      "accepted_id": "83ceea31b71c4668a36c180e1406306b",
+      "teacher_model": "grok-4.6",
+      "domain_zh": "休闲娱乐文教",
+      "mutually_exclusive_stratum": "multi_opt",
+      "mutually_exclusive_sub_stratum": "multi_opt_2_5",
+      "behavior_tags": [
+        "multi_opt_clicks",
+        "single_val_option_group"
+      ],
+      "n_steps": 5,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_turns": 5,
+      "masked_turns": 0,
+      "caveat_categories": [
+        "style"
+      ],
+      "defects": [],
+      "consistency_rechecked": false,
+      "reason": "5步双规格轨迹选品与规格选择严格有据：准确识别仙声整挖泡桐木素面扬州古筝（39888元未超4万预算），结合近期搜索选中“焦尾枯桐”并补选唯一套餐“官方标配”后下单，全流程事实一致、价格诚实、无元泄漏。"
+    },
+    {
+      "hist_case_id": "hist_a31_065",
+      "record_id": "sftv2_a31_hist_hist_a31_065",
+      "task_id": "790463636667",
+      "accepted_id": "559963501bf84273bf8fbbb34f4df477",
+      "teacher_model": "grok-4.6",
+      "domain_zh": "家用电器数码",
+      "mutually_exclusive_stratum": "straight_direct",
+      "mutually_exclusive_sub_stratum": "straight_direct_4step",
+      "behavior_tags": [
+        "4step_straight"
+      ],
+      "n_steps": 4,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_turns": 4,
+      "masked_turns": 0,
+      "caveat_categories": [],
+      "defects": [],
+      "consistency_rechecked": false,
+      "reason": "4步直达轨迹全部轮次干净：检索精准命中兔年限定60%机械键盘定位板（单一标价30元，未超40元），依据近期搜索“PCB卫星轴”准确选择“pc p卫(pcb mount)”规格并及时购买，无任何事实、价格或规范瑕疵。"
+    },
+    {
+      "hist_case_id": "hist_a31_066",
+      "record_id": "sftv2_a31_hist_hist_a31_066",
+      "task_id": "598008832610",
+      "accepted_id": "c492cb2485a34eef8ea0d01b17c6a66d",
+      "teacher_model": "grok-4.6",
+      "domain_zh": "运动户外交通",
+      "mutually_exclusive_stratum": "straight_direct",
+      "mutually_exclusive_sub_stratum": "straight_direct_4step",
+      "behavior_tags": [
+        "4step_straight"
+      ],
+      "n_steps": 4,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_turns": 4,
+      "masked_turns": 0,
+      "caveat_categories": [],
+      "defects": [],
+      "consistency_rechecked": false,
+      "reason": "4步直达轨迹全部轮次干净：围绕天蓝色、约12300元显式条件检索，准确锁定加厚桧木七层横/直拍达克球拍（单一标价12290元），进页确认并选中“天蓝色”后直接购买，证据充分、推理紧凑。"
+    },
+    {
+      "hist_case_id": "hist_a31_067",
+      "record_id": "sftv2_a31_hist_hist_a31_067",
+      "task_id": "936916206095",
+      "accepted_id": "897fa3ae4bae4ea3aa4be94f1c9c7fea",
+      "teacher_model": "gpt-5.6-sol",
+      "domain_zh": "家居家装",
+      "mutually_exclusive_stratum": "multi_opt",
+      "mutually_exclusive_sub_stratum": "multi_opt_2_5",
+      "behavior_tags": [
+        "multi_opt_clicks",
+        "single_val_option_group"
+      ],
+      "n_steps": 5,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_turns": 5,
+      "masked_turns": 0,
+      "caveat_categories": [],
+      "defects": [],
+      "consistency_rechecked": false,
+      "reason": "5步双规格轨迹全程有据且无过度断言：合理检索并从大量儿童学习椅中筛选出唯一高匹配的办公室久坐护腰坐垫（107元，接近110元），未编造页面未展示的材质或产地，依次选中单值尺码“35*33*31”与符合画像偏好的灰色款后及时购买。"
+    },
+    {
+      "hist_case_id": "hist_a31_068",
+      "record_id": "sftv2_a31_hist_hist_a31_068",
+      "task_id": "680584842178",
+      "accepted_id": "0bfbeba9870f4dd49bac232b61457366",
+      "teacher_model": "gpt-5.6-sol",
+      "domain_zh": "运动户外交通",
+      "mutually_exclusive_stratum": "complex_multi_product_rewrite_pagination",
+      "mutually_exclusive_sub_stratum": "complex_query_rewrite",
+      "behavior_tags": [
+        "multi_opt_clicks",
+        "query_rewrite",
+        "navigation_backtrack"
+      ],
+      "n_steps": 7,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "full_supervision_candidate",
+      "final_review_status": "full_supervision_candidate",
+      "supervised_turns": 7,
+      "masked_turns": 0,
+      "caveat_categories": [
+        "style"
+      ],
+      "defects": [],
+      "consistency_rechecked": false,
+      "reason": "7步改写与多规格轨迹因果连贯：首搜因混入品牌词导致成人结果过多，果断回退并去品牌改写为童装聚焦查询，命中LACOSTE童装透气网球短裤（390元贴近400元预算），进页先核验再依次选齐“白色”与“xs”后下单，全程无事实失真。"
+    },
+    {
+      "hist_case_id": "hist_a31_069",
+      "record_id": "sftv2_a31_hist_hist_a31_069",
+      "task_id": "693061600957",
+      "accepted_id": "e0372a09a81a40d983399418b5f9fc09",
+      "teacher_model": "gpt-6-astra",
+      "domain_zh": "家居家装",
+      "mutually_exclusive_stratum": "complex_multi_product_rewrite_pagination",
+      "mutually_exclusive_sub_stratum": "complex_query_rewrite",
+      "behavior_tags": [
+        "multi_opt_clicks",
+        "single_val_option_group",
+        "query_rewrite",
+        "navigation_backtrack"
+      ],
+      "n_steps": 7,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "partial_supervision_candidate",
+      "final_review_status": "partial_supervision_candidate",
+      "supervised_turns": 6,
+      "masked_turns": 1,
+      "caveat_categories": [
+        "style",
+        "substantive_evidence"
+      ],
+      "defects": [
+        "turn_5_spec_rule_self_contradiction_with_turn4_and_v22_spec_note"
+      ],
+      "consistency_rechecked": true,
+      "reason": "第0-4轮及第6轮检索改写、选品、选白色与下单均干净有据（1800元单一标价准确）；仅第5轮存在与第4轮及V2.2[规格说明]矛盾的伪前置条件推理，按fail-closed原则掩码第5轮，其余6轮可作为局部监督候选。"
+    },
+    {
+      "hist_case_id": "hist_a31_070",
+      "record_id": "sftv2_a31_hist_hist_a31_070",
+      "task_id": "848424559448",
+      "accepted_id": "3067f5c552084459b8800a1e07d08b93",
+      "teacher_model": "gpt-5.6-sol",
+      "domain_zh": "美妆个护健康",
+      "mutually_exclusive_stratum": "multi_opt",
+      "mutually_exclusive_sub_stratum": "multi_opt_2_5",
+      "behavior_tags": [
+        "multi_opt_clicks",
+        "single_val_option_group"
+      ],
+      "n_steps": 5,
+      "v22_r_succ": 1.0,
+      "blind_verdict": "partial_supervision_candidate",
+      "final_review_status": "partial_supervision_candidate",
+      "supervised_turns": 4,
+      "masked_turns": 1,
+      "caveat_categories": [
+        "style",
+        "substantive_evidence"
+      ],
+      "defects": [
+        "turn_3_fabricated_rule_contradicts_turn2_and_v22_spec_note"
+      ],
+      "consistency_rechecked": false,
+      "reason": "第0、1、2、4轮检索、诚实核验详情颜色（不提前编造黑金色）、选中黑金色及8899元下单均干净准确；仅第3轮凭空援引“根据规则还必须选择商品规格后才能购买”，与前轮及V2.2可见[规格说明]直接矛盾，按fail-closed原则掩码第3轮，其余4轮保留为局部监督候选。"
+    }
+  ]
+}

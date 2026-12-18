@@ -1,0 +1,33 @@
+{
+  "schema_version": "sft-v2-teacher-obs-v2",
+  "delivery_kind": "step",
+  "session_id": "delta_case_a31_057_03d16014",
+  "anon_case_id": "case_a31_057",
+  "status": "active",
+  "env_done": false,
+  "episode_ended": false,
+  "teacher_step_executed": 5,
+  "next_teacher_step": 6,
+  "max_teacher_steps": 10,
+  "remaining_teacher_steps": 5,
+  "current_env_turn_1based": 9,
+  "remaining_env_turn_budget": 22,
+  "executed_action": "click[description]",
+  "sent_to_env": true,
+  "action_valid": true,
+  "harness_intervention": "none",
+  "intervention_reason": null,
+  "observation": "Instruction: [SEP] 我需要一套原创的短袄汉服，整体的配色要碧绿色的，价格不要超过300元。 [SEP] Back to Search [SEP] < Prev [SEP] 【万字梅花纹】交领短袄 织金帝尧汉服原创传统\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+  "observation_char_len": 172,
+  "observation_utf8_bytes": 306,
+  "observation_sha256": "347b899ef5d434e24f30c2ff6a75510939310c2a505ba31694d777558a490c45",
+  "available_actions": {
+    "has_search_bar": false,
+    "clickables": [
+      "back to search",
+      "< prev"
+    ]
+  },
+  "available_actions_sha256": "7da70331bee5d88a1537268984b6dea96493e74120a305a4c569dc26d592bd06",
+  "truncated": false
+}

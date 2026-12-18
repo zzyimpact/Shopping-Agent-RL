@@ -1,0 +1,41 @@
+{
+  "schema_version": "sft-v2-teacher-obs-v2",
+  "delivery_kind": "step",
+  "session_id": "delta_case_a31_039_87470d69",
+  "anon_case_id": "case_a31_039",
+  "status": "active",
+  "env_done": false,
+  "episode_ended": false,
+  "teacher_step_executed": 7,
+  "next_teacher_step": 8,
+  "max_teacher_steps": 10,
+  "remaining_teacher_steps": 3,
+  "current_env_turn_1based": 10,
+  "remaining_env_turn_budget": 21,
+  "executed_action": "click[共发15本（袋装）]",
+  "sent_to_env": true,
+  "action_valid": true,
+  "harness_intervention": "none",
+  "intervention_reason": null,
+  "observation": "Instruction: [SEP] 预算30块左右，想要一款广泛用于水质检测的试纸，要袋装，共有15本。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 1本装（袋装） [SEP] 共发4本（袋装） [SEP] 共发15本（袋装） [SEP] 共发8本（袋装） [SEP] PH值试纸1-14ph值测试纸ph检测试纸水族用广范ph试纸水质酸碱度 [SEP] 价格: 32 [SEP] 店铺: 博金精品店 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"颜色分类\": \"共发15本（袋装）\"} | 未选规格组: []\n[价格参考] 当前显示单项标价: 32（进页时商品区间价: 7.0 to 32.0；页面仅展示单个规格组的参考标价，并非叠加总价或最终结算价，请结合商品区间价与自身需求综合判断）\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"1本装（袋装）\", \"共发4本（袋装）\", \"共发15本（袋装）\", \"共发8本（袋装）\"]",
+  "observation_char_len": 580,
+  "observation_utf8_bytes": 1034,
+  "observation_sha256": "fadf34dc32e952b55ad7757e26f536b2941a98bbf309f04ad8fe77a09fb6d1b7",
+  "available_actions": {
+    "has_search_bar": false,
+    "clickables": [
+      "back to search",
+      "< prev",
+      "description",
+      "features",
+      "reviews",
+      "buy now",
+      "1本装（袋装）",
+      "共发4本（袋装）",
+      "共发15本（袋装）",
+      "共发8本（袋装）"
+    ]
+  },
+  "available_actions_sha256": "e86a4a4426c7a2b3cbd7aa577a86bdbc6aecec0c4e3557da3f97b90748feec3b",
+  "truncated": false
+}

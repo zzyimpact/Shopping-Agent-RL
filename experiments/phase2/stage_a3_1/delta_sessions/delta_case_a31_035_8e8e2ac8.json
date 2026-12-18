@@ -1,0 +1,1050 @@
+{
+  "schema_version": "sft-v2-delta-session-v2",
+  "session_id": "delta_case_a31_035_8e8e2ac8",
+  "anon_case_id": "case_a31_035",
+  "source_candidate_id": "a31_678092836606_t2_d",
+  "task_id": "678092836606",
+  "scenario": "single_persona",
+  "config_type": "teacher_delta",
+  "isolation_level": "restricted_context_procedural",
+  "teacher_actor": "teacher_sub_delta_a31",
+  "harness_version": "v2.2-v2_default",
+  "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+  "env_seed": 1,
+  "max_turns": 30,
+  "branch_turn_1based": 2,
+  "max_teacher_steps": 10,
+  "start_replay_verification_status": "verified_exact",
+  "start_replay_verified_fields": [
+    "branch.available_actions",
+    "branch.env_seed",
+    "branch.policy_observation_sent",
+    "branch.tracker_state_snapshot",
+    "branch.turn_1based",
+    "config.env_seed",
+    "config.harness_config_sha256",
+    "turn.action_valid",
+    "turn.available_actions",
+    "turn.executed_action",
+    "turn.harness_intervention",
+    "turn.intervention_category",
+    "turn.intervention_reason",
+    "turn.normalized_action",
+    "turn.policy_observation_raw",
+    "turn.policy_observation_sent",
+    "turn.post_step_available_actions",
+    "turn.post_step_observation_sent",
+    "turn.raw_extracted_action",
+    "turn.raw_model_response",
+    "turn.sent_to_env",
+    "turn.tracker_state_snapshot"
+  ],
+  "start_replay_unverifiable_fields": [
+    "branch.policy_observation_raw"
+  ],
+  "created_at": "2026-12-18 16:57:17 CST",
+  "updated_at": "2026-12-18 16:59:35 CST",
+  "status": "completed_env",
+  "stop_status": "terminal_done",
+  "stop_note": null,
+  "env_done": true,
+  "prefix_replay_s": 0.024,
+  "env_step_total_s": 0.546,
+  "prefix_raw_responses": [
+    "Thought: 用户需要凉拌海鲜用的调味酱料，价格在20元左右，且有近期搜索记录显示偏好“可商用可家用的凉拌调味酱料”和“酸辣爽口的调味酱料”。应优先搜索符合这些特征的调味酱料。\nAction: search[凉拌海鲜 调味酱料 20元 酸辣 爽口]"
+  ],
+  "prefix_messages": [
+    {
+      "role": "system",
+      "content": "你正在进行一次网上购物模拟，目标是从商品库中选购最符合需求的商品。\n我会提供他们的目标商品以及个人文档。请注意，商品库中存在大量同类商品，你必须通过合理操作，综合分析用户需求和当前页面信息，最终购买到最符合用户要求的商品。\n购物流程采用多轮对话形式，每一轮我会提供当前页面的观察结果，以及你可执行的操作列表。你需要根据当前状态和可选操作，选择并执行最合适的一步。\n\n操作分为两类：\n1. 搜索操作\n    格式：search[关键词]\n    你可以根据当前需求，自主决定搜索关键词。\n    只有在搜索功能可用时，才能使用该操作。\n2. 点击操作\n    格式：click[值]\n    你只能点击当前可用操作列表中的按钮或选项，值必须严格对应操作列表中的内容。\n\n规则说明：\n1. 在点击【购买】前，必须至少选择一个商品规格（如颜色、尺码等）。\n2. 你的目标是综合所有已知信息，通过搜索、筛选和选择，最终购买到“最符合需求的”商品，而非随意购买任意商品。\n3. 如果你给出的操作在当前环境中不可执行，则页面不会有任何变化。\n4. 提示：当你点击某一个商品规格时，页面其他信息不会发生变化，但该规格会被选中。请据此判断后续操作。\n\n输出格式\n在每一步，你必须按照下面格式输出：\nThought: 简要说明你在当前状态下的思考过程和操作依据。\nAction: 用规定格式输出你选择的操作。\n\n用户的个人文档是：{\"交易特征\": {\"优惠券使用率\": 0.45, \"复购率\": 0.65, \"平均客单价\": 186.67, \"支付方式偏好\": \"微信支付\", \"是否促销敏感\": false, \"近30天消费金额\": 2800, \"近90天订单数\": 15}, \"人口属性\": {\"会员等级\": \"黄金会员\", \"年龄段\": \"35+\", \"性别\": \"男\", \"消费等级\": \"中\"}, \"兴趣偏好\": {\"品牌偏好\": [{\"偏好程度\": \"高\", \"品牌名称\": \"海天\"}, {\"偏好程度\": \"中\", \"品牌名称\": \"李锦记\"}, {\"偏好程度\": \"中\", \"品牌名称\": \"厨邦\"}], \"商品属性偏好\": {\"价格区间\": {\"最大值\": 50, \"最小值\": 15}, \"功能\": [\"调味\", \"腌制\"], \"尺码偏好\": {\"上衣\": \", \", \"内衣\": \", \", \"裙装\": \", \", \"裤子\": \", \", \"鞋码\": \", \"}, \"材质\": [\", \"], \"颜色\": [\"红色\", \"黄色\"], \"风格\": [\"实用\"]}, \"类目偏好\": {\"厨房用品\": \"中\", \"海鲜水产\": \"中\", \"调味品\": \"高\", \"餐饮商用设备\": \"高\"}}, \"地区信息\": {\"区县\": \"霞山区\", \"城市\": \"湛江市\", \"时区\": \"UTC+8, \", \"省份\": \"广东省\"}, \"最后更新时间\": \"2023-07-20T09:15:00Z\", \"注册时间\": \"2022-03-15T14:22:00Z\", \"注册渠道\": \"App\", \"用户标签\": [\"餐饮从业者\", \"海鲜大排档\", \"商用调料采购\", \"中档消费\"], \"行为特征\": {\"常用设备\": \"安卓手机\", \"日均浏览时长\": 1200, \"最近14天关注店铺\": [], \"最近14天加购商品\": [], \"最近14天搜索关键词\": [\"可商用可家用的凉拌调味酱料\", \"1桶2.5kg*的调味酱料\", \"酸辣爽口的调味酱料\"], \"最近14天收藏商品\": [], \"活跃时间段\": [19, 20, 21], \"近7天访问次数\": 12}}"
+    },
+    {
+      "role": "user",
+      "content": "有凉拌海鲜时使用的调味酱料吗？价格在20元左右。\n\n搜索功能是否可用: True\n\n可点击的按钮: []"
+    },
+    {
+      "role": "assistant",
+      "content": "Thought: 用户需要凉拌海鲜用的调味酱料，价格在20元左右，且有近期搜索记录显示偏好“可商用可家用的凉拌调味酱料”和“酸辣爽口的调味酱料”。应优先搜索符合这些特征的调味酱料。\nAction: search[凉拌海鲜 调味酱料 20元 酸辣 爽口]"
+    },
+    {
+      "role": "user",
+      "content": "Instruction: [SEP] 有凉拌海鲜时使用的调味酱料吗？价格在20元左右。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 746414225540 [SEP] 燕壹壹泰式酸辣王风味汁凉拌酱汁泡鸡爪多用小海鲜家用凉拌调料汁 [SEP] 4.0 to 106.0 [SEP] 925312541698 [SEP] 海天酸辣凉拌汁480g商用家用凉拌菜调味汁鲜爽冷泡捞汁调味料瓶装 [SEP] 7.0 to 26.0 [SEP] 926525203193 [SEP] 家乐鲜爽椒麻酸辣减油凉拌汁海鲜捞汁家用调味汁凉拌菜拌饭瓶装 [SEP] 22.0 to 275.0 [SEP] 888345625101 [SEP] 加点滋味海鲜捞汁小海鲜调料生腌海鲜捞汁清凉爽口凉拌调味料麻辣 [SEP] 19.0 to 59.0 [SEP] 678092836606 [SEP] 商用酸爽现捞汁2.5kg桶装海鲜白灼汁凉拌调料海鲜酸辣调味料家用 [SEP] 10.0 to 18.0 [SEP] 802907292900 [SEP] 凉拌汁0脂百搭凉菜万椒麻能酸辣冷泡汁调味料减专用肥官方旗舰店 [SEP] 9.0 to 29.0 [SEP] 923691597110 [SEP] 每味伴酸辣凉拌汁官方旗舰店减肥家用低脂酸辣调味汁冷泡捞汁调料 [SEP] 75.0 to 89.0 [SEP] 933480269285 [SEP] 海天酸辣凉拌汁510g酸爽凉菜专用调料拍黄瓜鲜香夏日轻食蘸水煮菜 [SEP] 9.0 to 23.0 [SEP] 823552280396 [SEP] 凉拌汁商用2.5kg酸辣凉拌菜调料汁专用调味料鲜爽捞汁冷泡汁大桶 [SEP] 35.0 to 148.0 [SEP] 713734304922 [SEP] 海天鲜的凉拌汁0脂肪凉拌专用凉拌菜拌面蘸料捞汁调味料酸爽入味 [SEP] 16.0 to 55.0 [SEP] 796756922154 [SEP] 捞汁小海鲜调料商用生腌海鲜捞汁料汁凉拌菜白灼汁麻辣酱料商用料 [SEP] 26.0 to 39.0 [SEP] 944777256450 [SEP] 味达美御海厨鲜爽凉拌汁510g海鲜凉菜拌面蘸料海肠提鲜酸爽可口 [SEP] 30.0 to 50.0 [SEP] 932956598992 [SEP] 紫林酸辣凉拌汁500ML0脂家常美食调味汁点蘸凉菜口感丰富海鲜捞汁 [SEP] 11.0 to 22.0 [SEP] 941458879862 [SEP] 加点滋味泰式酸辣柠檬手撕鸡凉拌汁低脂冷泡海鲜凉拌菜酸调味料 [SEP] 29.0 to 89.0 [SEP] 944298877195 [SEP] 欣和味达美凉拌汁御海厨鲜爽海鲜凉菜拌面蘸料海肠提鲜酸爽510g [SEP] 18.0 to 27.0 [SEP] 786061450045 [SEP] 好人家泰式酸辣冷泡汁200g柠檬鸡爪泡凤爪调料海鲜小捞凉拌调味汁 [SEP] 8.0 to 75.0 [SEP] 889977771827 [SEP] 超味岛凉拌汁0脂肪凉拌专用凉拌菜水煮菜椒麻捞汁调味料酸爽入味 [SEP] 8.0 to 15.0 [SEP] 923160167612 [SEP] 海天酸辣凉拌汁510g/瓶玻璃拌饭家用凉拌菜拌面凉拌调料调味汁冷 [SEP] 14.0 to 25.0 [SEP] 924073794277 [SEP] 海底捞凉拌汁230g酸辣椒麻瓶装凉拌菜调料汁专用油醋汁调味家用 [SEP] 5.0 to 12.0 [SEP] 921476809507 [SEP] 【海天】酸辣凉拌汁家常美食调味汁凉拌点蘸凉菜大厨调制口感丰富 [SEP] 11.0 to 17.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"746414225540\", \"925312541698\", \"926525203193\", \"888345625101\", \"678092836606\", \"802907292900\", \"923691597110\", \"933480269285\", \"823552280396\", \"713734304922\", \"796756922154\", \"944777256450\", \"932956598992\", \"941458879862\", \"944298877195\", \"786061450045\", \"889977771827\", \"923160167612\", \"924073794277\", \"921476809507\"]"
+    }
+  ],
+  "prefix_turns_verified": [
+    {
+      "turn_1based": 1,
+      "actor": "student",
+      "policy_observation_raw": "有凉拌海鲜时使用的调味酱料吗？价格在20元左右。\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+      "policy_observation_sent": "有凉拌海鲜时使用的调味酱料吗？价格在20元左右。\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+      "available_actions": {
+        "has_search_bar": true,
+        "clickables": [
+          "search"
+        ]
+      },
+      "raw_model_response": "Thought: 用户需要凉拌海鲜用的调味酱料，价格在20元左右，且有近期搜索记录显示偏好“可商用可家用的凉拌调味酱料”和“酸辣爽口的调味酱料”。应优先搜索符合这些特征的调味酱料。\nAction: search[凉拌海鲜 调味酱料 20元 酸辣 爽口]",
+      "raw_extracted_action": "search[凉拌海鲜 调味酱料 20元 酸辣 爽口]",
+      "normalized_action": "search[凉拌海鲜 调味酱料 20元 酸辣 爽口]",
+      "executed_action": "search[凉拌海鲜 调味酱料 20元 酸辣 爽口]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 有凉拌海鲜时使用的调味酱料吗？价格在20元左右。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 746414225540 [SEP] 燕壹壹泰式酸辣王风味汁凉拌酱汁泡鸡爪多用小海鲜家用凉拌调料汁 [SEP] 4.0 to 106.0 [SEP] 925312541698 [SEP] 海天酸辣凉拌汁480g商用家用凉拌菜调味汁鲜爽冷泡捞汁调味料瓶装 [SEP] 7.0 to 26.0 [SEP] 926525203193 [SEP] 家乐鲜爽椒麻酸辣减油凉拌汁海鲜捞汁家用调味汁凉拌菜拌饭瓶装 [SEP] 22.0 to 275.0 [SEP] 888345625101 [SEP] 加点滋味海鲜捞汁小海鲜调料生腌海鲜捞汁清凉爽口凉拌调味料麻辣 [SEP] 19.0 to 59.0 [SEP] 678092836606 [SEP] 商用酸爽现捞汁2.5kg桶装海鲜白灼汁凉拌调料海鲜酸辣调味料家用 [SEP] 10.0 to 18.0 [SEP] 802907292900 [SEP] 凉拌汁0脂百搭凉菜万椒麻能酸辣冷泡汁调味料减专用肥官方旗舰店 [SEP] 9.0 to 29.0 [SEP] 923691597110 [SEP] 每味伴酸辣凉拌汁官方旗舰店减肥家用低脂酸辣调味汁冷泡捞汁调料 [SEP] 75.0 to 89.0 [SEP] 933480269285 [SEP] 海天酸辣凉拌汁510g酸爽凉菜专用调料拍黄瓜鲜香夏日轻食蘸水煮菜 [SEP] 9.0 to 23.0 [SEP] 823552280396 [SEP] 凉拌汁商用2.5kg酸辣凉拌菜调料汁专用调味料鲜爽捞汁冷泡汁大桶 [SEP] 35.0 to 148.0 [SEP] 713734304922 [SEP] 海天鲜的凉拌汁0脂肪凉拌专用凉拌菜拌面蘸料捞汁调味料酸爽入味 [SEP] 16.0 to 55.0 [SEP] 796756922154 [SEP] 捞汁小海鲜调料商用生腌海鲜捞汁料汁凉拌菜白灼汁麻辣酱料商用料 [SEP] 26.0 to 39.0 [SEP] 944777256450 [SEP] 味达美御海厨鲜爽凉拌汁510g海鲜凉菜拌面蘸料海肠提鲜酸爽可口 [SEP] 30.0 to 50.0 [SEP] 932956598992 [SEP] 紫林酸辣凉拌汁500ML0脂家常美食调味汁点蘸凉菜口感丰富海鲜捞汁 [SEP] 11.0 to 22.0 [SEP] 941458879862 [SEP] 加点滋味泰式酸辣柠檬手撕鸡凉拌汁低脂冷泡海鲜凉拌菜酸调味料 [SEP] 29.0 to 89.0 [SEP] 944298877195 [SEP] 欣和味达美凉拌汁御海厨鲜爽海鲜凉菜拌面蘸料海肠提鲜酸爽510g [SEP] 18.0 to 27.0 [SEP] 786061450045 [SEP] 好人家泰式酸辣冷泡汁200g柠檬鸡爪泡凤爪调料海鲜小捞凉拌调味汁 [SEP] 8.0 to 75.0 [SEP] 889977771827 [SEP] 超味岛凉拌汁0脂肪凉拌专用凉拌菜水煮菜椒麻捞汁调味料酸爽入味 [SEP] 8.0 to 15.0 [SEP] 923160167612 [SEP] 海天酸辣凉拌汁510g/瓶玻璃拌饭家用凉拌菜拌面凉拌调料调味汁冷 [SEP] 14.0 to 25.0 [SEP] 924073794277 [SEP] 海底捞凉拌汁230g酸辣椒麻瓶装凉拌菜调料汁专用油醋汁调味家用 [SEP] 5.0 to 12.0 [SEP] 921476809507 [SEP] 【海天】酸辣凉拌汁家常美食调味汁凉拌点蘸凉菜大厨调制口感丰富 [SEP] 11.0 to 17.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"746414225540\", \"925312541698\", \"926525203193\", \"888345625101\", \"678092836606\", \"802907292900\", \"923691597110\", \"933480269285\", \"823552280396\", \"713734304922\", \"796756922154\", \"944777256450\", \"932956598992\", \"941458879862\", \"944298877195\", \"786061450045\", \"889977771827\", \"923160167612\", \"924073794277\", \"921476809507\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 有凉拌海鲜时使用的调味酱料吗？价格在20元左右。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 746414225540 [SEP] 燕壹壹泰式酸辣王风味汁凉拌酱汁泡鸡爪多用小海鲜家用凉拌调料汁 [SEP] 4.0 to 106.0 [SEP] 925312541698 [SEP] 海天酸辣凉拌汁480g商用家用凉拌菜调味汁鲜爽冷泡捞汁调味料瓶装 [SEP] 7.0 to 26.0 [SEP] 926525203193 [SEP] 家乐鲜爽椒麻酸辣减油凉拌汁海鲜捞汁家用调味汁凉拌菜拌饭瓶装 [SEP] 22.0 to 275.0 [SEP] 888345625101 [SEP] 加点滋味海鲜捞汁小海鲜调料生腌海鲜捞汁清凉爽口凉拌调味料麻辣 [SEP] 19.0 to 59.0 [SEP] 678092836606 [SEP] 商用酸爽现捞汁2.5kg桶装海鲜白灼汁凉拌调料海鲜酸辣调味料家用 [SEP] 10.0 to 18.0 [SEP] 802907292900 [SEP] 凉拌汁0脂百搭凉菜万椒麻能酸辣冷泡汁调味料减专用肥官方旗舰店 [SEP] 9.0 to 29.0 [SEP] 923691597110 [SEP] 每味伴酸辣凉拌汁官方旗舰店减肥家用低脂酸辣调味汁冷泡捞汁调料 [SEP] 75.0 to 89.0 [SEP] 933480269285 [SEP] 海天酸辣凉拌汁510g酸爽凉菜专用调料拍黄瓜鲜香夏日轻食蘸水煮菜 [SEP] 9.0 to 23.0 [SEP] 823552280396 [SEP] 凉拌汁商用2.5kg酸辣凉拌菜调料汁专用调味料鲜爽捞汁冷泡汁大桶 [SEP] 35.0 to 148.0 [SEP] 713734304922 [SEP] 海天鲜的凉拌汁0脂肪凉拌专用凉拌菜拌面蘸料捞汁调味料酸爽入味 [SEP] 16.0 to 55.0 [SEP] 796756922154 [SEP] 捞汁小海鲜调料商用生腌海鲜捞汁料汁凉拌菜白灼汁麻辣酱料商用料 [SEP] 26.0 to 39.0 [SEP] 944777256450 [SEP] 味达美御海厨鲜爽凉拌汁510g海鲜凉菜拌面蘸料海肠提鲜酸爽可口 [SEP] 30.0 to 50.0 [SEP] 932956598992 [SEP] 紫林酸辣凉拌汁500ML0脂家常美食调味汁点蘸凉菜口感丰富海鲜捞汁 [SEP] 11.0 to 22.0 [SEP] 941458879862 [SEP] 加点滋味泰式酸辣柠檬手撕鸡凉拌汁低脂冷泡海鲜凉拌菜酸调味料 [SEP] 29.0 to 89.0 [SEP] 944298877195 [SEP] 欣和味达美凉拌汁御海厨鲜爽海鲜凉菜拌面蘸料海肠提鲜酸爽510g [SEP] 18.0 to 27.0 [SEP] 786061450045 [SEP] 好人家泰式酸辣冷泡汁200g柠檬鸡爪泡凤爪调料海鲜小捞凉拌调味汁 [SEP] 8.0 to 75.0 [SEP] 889977771827 [SEP] 超味岛凉拌汁0脂肪凉拌专用凉拌菜水煮菜椒麻捞汁调味料酸爽入味 [SEP] 8.0 to 15.0 [SEP] 923160167612 [SEP] 海天酸辣凉拌汁510g/瓶玻璃拌饭家用凉拌菜拌面凉拌调料调味汁冷 [SEP] 14.0 to 25.0 [SEP] 924073794277 [SEP] 海底捞凉拌汁230g酸辣椒麻瓶装凉拌菜调料汁专用油醋汁调味家用 [SEP] 5.0 to 12.0 [SEP] 921476809507 [SEP] 【海天】酸辣凉拌汁家常美食调味汁凉拌点蘸凉菜大厨调制口感丰富 [SEP] 11.0 to 17.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"746414225540\", \"925312541698\", \"926525203193\", \"888345625101\", \"678092836606\", \"802907292900\", \"923691597110\", \"933480269285\", \"823552280396\", \"713734304922\", \"796756922154\", \"944777256450\", \"932956598992\", \"941458879862\", \"944298877195\", \"786061450045\", \"889977771827\", \"923160167612\", \"924073794277\", \"921476809507\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "next >",
+          "746414225540",
+          "925312541698",
+          "926525203193",
+          "888345625101",
+          "678092836606",
+          "802907292900",
+          "923691597110",
+          "933480269285",
+          "823552280396",
+          "713734304922",
+          "796756922154",
+          "944777256450",
+          "932956598992",
+          "941458879862",
+          "944298877195",
+          "786061450045",
+          "889977771827",
+          "923160167612",
+          "924073794277",
+          "921476809507"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "results",
+        "current_item_asin": null,
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {},
+        "option_insertion_order": [],
+        "group_revisit_counts": {},
+        "unselected_groups": [],
+        "single_valid_groups": {},
+        "initial_price_range": null,
+        "displayed_price": null,
+        "price_driver_group": null,
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": "凉拌海鲜 调味酱料 20元 酸辣 爽口",
+        "no_progress_search_streak": 1,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "e325dc3aab152d2466dbf9f6f11a85462e81f9a163fbd6c924285b416244dadf",
+      "latency_s": 0.0185
+    }
+  ],
+  "current_observation_sent": "[会话已结束：动作已触发环境终局]",
+  "current_observation_sha256": "896d4d3623dedd2601b5ea08fe3df1d1513a96dfc61d97bb279d6412dc337b3c",
+  "current_observation_char_len": 17,
+  "current_observation_utf8_bytes": 47,
+  "current_observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_035_8e8e2ac8/turn_007_step.json",
+  "current_observation_file_sha256": "d9eb398e09524a680ca20de49ca91115ecbc9621646f1871c75080686a559d13",
+  "current_observation_file_utf8_bytes": 933,
+  "current_available_actions_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "current_messages_sha256": null,
+  "current_delivery_kind": "step",
+  "current_delivery_step": 8,
+  "start_observation_delivery": {
+    "session_id": "delta_case_a31_035_8e8e2ac8",
+    "teacher_step_before": 1,
+    "delivery_kind": "start",
+    "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_035_8e8e2ac8/turn_000_start.json",
+    "observation_char_len": 1998,
+    "observation_utf8_bytes": 3206,
+    "observation_sha256": "2286b78730294adb9bbfc9c41c4fd09ac2854e5376de4c18bba737385d86a39e",
+    "available_actions_sha256": "2a37e79541022d6b1c9b70625f9eb03f3b7248d33ec768faade8c1eb1bf17746",
+    "messages_sha256": "664f4195dc8a05813f94436aa1aed41d8a5017c33a06b374ec396f48490e069d",
+    "file_utf8_bytes": 12569,
+    "file_sha256": "bdcba67421ec7c59785f952793d74ddb7bef303bc2a4fae5769e1cc7dc9ae981"
+  },
+  "current_available_actions": null,
+  "current_tracker_snapshot": {
+    "page_type": "done",
+    "current_item_asin": "678092836606",
+    "tracking_degraded": false,
+    "degraded_reason": null,
+    "selected_by_group": {
+      "规格描述": "推荐：酸爽现捞汁2.5kg*1桶"
+    },
+    "option_insertion_order": [
+      "规格描述"
+    ],
+    "group_revisit_counts": {},
+    "unselected_groups": [],
+    "single_valid_groups": {},
+    "initial_price_range": {
+      "low": 10.0,
+      "high": 18.0,
+      "is_range": true,
+      "raw_text": "10.0 to 18.0"
+    },
+    "displayed_price": {
+      "low": 18.0,
+      "high": 18.0,
+      "is_range": false,
+      "raw_text": "18"
+    },
+    "price_driver_group": "规格描述",
+    "price_jump_detected": true,
+    "buy_warned_for_current_item": false,
+    "subpage_return_count": 0,
+    "no_progress_search_query": null,
+    "no_progress_search_streak": 0,
+    "search_bounced_via_back_to_search": false,
+    "budget": {
+      "consecutive_blocking_interventions": 0,
+      "total_blocking_interventions": 0,
+      "total_normalizations": 0,
+      "total_buy_reminds": 0
+    }
+  },
+  "observation_deliveries": [
+    {
+      "session_id": "delta_case_a31_035_8e8e2ac8",
+      "teacher_step_before": 1,
+      "delivery_kind": "start",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_035_8e8e2ac8/turn_000_start.json",
+      "observation_char_len": 1998,
+      "observation_utf8_bytes": 3206,
+      "observation_sha256": "2286b78730294adb9bbfc9c41c4fd09ac2854e5376de4c18bba737385d86a39e",
+      "available_actions_sha256": "2a37e79541022d6b1c9b70625f9eb03f3b7248d33ec768faade8c1eb1bf17746",
+      "messages_sha256": "664f4195dc8a05813f94436aa1aed41d8a5017c33a06b374ec396f48490e069d",
+      "file_utf8_bytes": 12569,
+      "file_sha256": "bdcba67421ec7c59785f952793d74ddb7bef303bc2a4fae5769e1cc7dc9ae981"
+    },
+    {
+      "session_id": "delta_case_a31_035_8e8e2ac8",
+      "after_teacher_step": 1,
+      "teacher_step_before": 2,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_035_8e8e2ac8/turn_001_step.json",
+      "observation_char_len": 527,
+      "observation_utf8_bytes": 913,
+      "observation_sha256": "d8c669c62fa0b0aec11cfc0a57a07d25129f695af49274b9d21323f0c4d6351d",
+      "available_actions_sha256": "6909e0f9245c0a3cc31782a1337b6471e29052e5580d110afe48fa8f63f6ae0b",
+      "messages_sha256": null,
+      "file_utf8_bytes": 2075,
+      "file_sha256": "58f18ac2554e7042c5a8ed48a7b2025155eb99853ce617d271479b847dce02db"
+    },
+    {
+      "session_id": "delta_case_a31_035_8e8e2ac8",
+      "after_teacher_step": 2,
+      "teacher_step_before": 3,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_035_8e8e2ac8/turn_002_step.json",
+      "observation_char_len": 139,
+      "observation_utf8_bytes": 211,
+      "observation_sha256": "bea3d5761c130906ab9efd9b67d0468dfc2e79c83b4de1d783d278580552e3a1",
+      "available_actions_sha256": "7da70331bee5d88a1537268984b6dea96493e74120a305a4c569dc26d592bd06",
+      "messages_sha256": null,
+      "file_utf8_bytes": 1198,
+      "file_sha256": "f7937561641fe127144b6dbb256c66e334d5985dd20e437d8387225e9784bcb6"
+    },
+    {
+      "session_id": "delta_case_a31_035_8e8e2ac8",
+      "after_teacher_step": 3,
+      "teacher_step_before": 4,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_035_8e8e2ac8/turn_003_step.json",
+      "observation_char_len": 527,
+      "observation_utf8_bytes": 913,
+      "observation_sha256": "d8c669c62fa0b0aec11cfc0a57a07d25129f695af49274b9d21323f0c4d6351d",
+      "available_actions_sha256": "6909e0f9245c0a3cc31782a1337b6471e29052e5580d110afe48fa8f63f6ae0b",
+      "messages_sha256": null,
+      "file_utf8_bytes": 2069,
+      "file_sha256": "170d23b21c1f014b67ac1666461b304da5d1da6286b443fd3ac18fe6e54bac64"
+    },
+    {
+      "session_id": "delta_case_a31_035_8e8e2ac8",
+      "after_teacher_step": 4,
+      "teacher_step_before": 5,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_035_8e8e2ac8/turn_004_step.json",
+      "observation_char_len": 171,
+      "observation_utf8_bytes": 297,
+      "observation_sha256": "1134d8b30babe740deb1ae0cbf28efca692bd0f766747a49fda912d0d63b1aad",
+      "available_actions_sha256": "7da70331bee5d88a1537268984b6dea96493e74120a305a4c569dc26d592bd06",
+      "messages_sha256": null,
+      "file_utf8_bytes": 1287,
+      "file_sha256": "6fbbc882a24183e0f830aa01cd4ceb28b26fe03daa720e0fe1d6670c90dbeb1a"
+    },
+    {
+      "session_id": "delta_case_a31_035_8e8e2ac8",
+      "after_teacher_step": 5,
+      "teacher_step_before": 6,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_035_8e8e2ac8/turn_005_step.json",
+      "observation_char_len": 527,
+      "observation_utf8_bytes": 913,
+      "observation_sha256": "d8c669c62fa0b0aec11cfc0a57a07d25129f695af49274b9d21323f0c4d6351d",
+      "available_actions_sha256": "6909e0f9245c0a3cc31782a1337b6471e29052e5580d110afe48fa8f63f6ae0b",
+      "messages_sha256": null,
+      "file_utf8_bytes": 2069,
+      "file_sha256": "ef46b44579d4f784fcc199359b110251458f18e11f157b0d628f0159ad0ec89f"
+    },
+    {
+      "session_id": "delta_case_a31_035_8e8e2ac8",
+      "after_teacher_step": 6,
+      "teacher_step_before": 7,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_035_8e8e2ac8/turn_006_step.json",
+      "observation_char_len": 552,
+      "observation_utf8_bytes": 956,
+      "observation_sha256": "63a5447e019b627236bb86c1773cd853bf77478f7a34e6d664ea154ddbd66ee7",
+      "available_actions_sha256": "6909e0f9245c0a3cc31782a1337b6471e29052e5580d110afe48fa8f63f6ae0b",
+      "messages_sha256": null,
+      "file_utf8_bytes": 2142,
+      "file_sha256": "beb63d91ee62aa1b0939b116a04483d9b9dc1184bd946eea90fac2aabbcb0ba0"
+    },
+    {
+      "session_id": "delta_case_a31_035_8e8e2ac8",
+      "after_teacher_step": 7,
+      "teacher_step_before": 8,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_035_8e8e2ac8/turn_007_step.json",
+      "observation_char_len": 17,
+      "observation_utf8_bytes": 47,
+      "observation_sha256": "896d4d3623dedd2601b5ea08fe3df1d1513a96dfc61d97bb279d6412dc337b3c",
+      "available_actions_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "messages_sha256": null,
+      "file_utf8_bytes": 933,
+      "file_sha256": "d9eb398e09524a680ca20de49ca91115ecbc9621646f1871c75080686a559d13"
+    }
+  ],
+  "teacher_turns": [
+    {
+      "turn_1based": 2,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 有凉拌海鲜时使用的调味酱料吗？价格在20元左右。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 746414225540 [SEP] 燕壹壹泰式酸辣王风味汁凉拌酱汁泡鸡爪多用小海鲜家用凉拌调料汁 [SEP] 4.0 to 106.0 [SEP] 925312541698 [SEP] 海天酸辣凉拌汁480g商用家用凉拌菜调味汁鲜爽冷泡捞汁调味料瓶装 [SEP] 7.0 to 26.0 [SEP] 926525203193 [SEP] 家乐鲜爽椒麻酸辣减油凉拌汁海鲜捞汁家用调味汁凉拌菜拌饭瓶装 [SEP] 22.0 to 275.0 [SEP] 888345625101 [SEP] 加点滋味海鲜捞汁小海鲜调料生腌海鲜捞汁清凉爽口凉拌调味料麻辣 [SEP] 19.0 to 59.0 [SEP] 678092836606 [SEP] 商用酸爽现捞汁2.5kg桶装海鲜白灼汁凉拌调料海鲜酸辣调味料家用 [SEP] 10.0 to 18.0 [SEP] 802907292900 [SEP] 凉拌汁0脂百搭凉菜万椒麻能酸辣冷泡汁调味料减专用肥官方旗舰店 [SEP] 9.0 to 29.0 [SEP] 923691597110 [SEP] 每味伴酸辣凉拌汁官方旗舰店减肥家用低脂酸辣调味汁冷泡捞汁调料 [SEP] 75.0 to 89.0 [SEP] 933480269285 [SEP] 海天酸辣凉拌汁510g酸爽凉菜专用调料拍黄瓜鲜香夏日轻食蘸水煮菜 [SEP] 9.0 to 23.0 [SEP] 823552280396 [SEP] 凉拌汁商用2.5kg酸辣凉拌菜调料汁专用调味料鲜爽捞汁冷泡汁大桶 [SEP] 35.0 to 148.0 [SEP] 713734304922 [SEP] 海天鲜的凉拌汁0脂肪凉拌专用凉拌菜拌面蘸料捞汁调味料酸爽入味 [SEP] 16.0 to 55.0 [SEP] 796756922154 [SEP] 捞汁小海鲜调料商用生腌海鲜捞汁料汁凉拌菜白灼汁麻辣酱料商用料 [SEP] 26.0 to 39.0 [SEP] 944777256450 [SEP] 味达美御海厨鲜爽凉拌汁510g海鲜凉菜拌面蘸料海肠提鲜酸爽可口 [SEP] 30.0 to 50.0 [SEP] 932956598992 [SEP] 紫林酸辣凉拌汁500ML0脂家常美食调味汁点蘸凉菜口感丰富海鲜捞汁 [SEP] 11.0 to 22.0 [SEP] 941458879862 [SEP] 加点滋味泰式酸辣柠檬手撕鸡凉拌汁低脂冷泡海鲜凉拌菜酸调味料 [SEP] 29.0 to 89.0 [SEP] 944298877195 [SEP] 欣和味达美凉拌汁御海厨鲜爽海鲜凉菜拌面蘸料海肠提鲜酸爽510g [SEP] 18.0 to 27.0 [SEP] 786061450045 [SEP] 好人家泰式酸辣冷泡汁200g柠檬鸡爪泡凤爪调料海鲜小捞凉拌调味汁 [SEP] 8.0 to 75.0 [SEP] 889977771827 [SEP] 超味岛凉拌汁0脂肪凉拌专用凉拌菜水煮菜椒麻捞汁调味料酸爽入味 [SEP] 8.0 to 15.0 [SEP] 923160167612 [SEP] 海天酸辣凉拌汁510g/瓶玻璃拌饭家用凉拌菜拌面凉拌调料调味汁冷 [SEP] 14.0 to 25.0 [SEP] 924073794277 [SEP] 海底捞凉拌汁230g酸辣椒麻瓶装凉拌菜调料汁专用油醋汁调味家用 [SEP] 5.0 to 12.0 [SEP] 921476809507 [SEP] 【海天】酸辣凉拌汁家常美食调味汁凉拌点蘸凉菜大厨调制口感丰富 [SEP] 11.0 to 17.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"746414225540\", \"925312541698\", \"926525203193\", \"888345625101\", \"678092836606\", \"802907292900\", \"923691597110\", \"933480269285\", \"823552280396\", \"713734304922\", \"796756922154\", \"944777256450\", \"932956598992\", \"941458879862\", \"944298877195\", \"786061450045\", \"889977771827\", \"923160167612\", \"924073794277\", \"921476809507\"]",
+      "policy_observation_sent": "Instruction: [SEP] 有凉拌海鲜时使用的调味酱料吗？价格在20元左右。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 746414225540 [SEP] 燕壹壹泰式酸辣王风味汁凉拌酱汁泡鸡爪多用小海鲜家用凉拌调料汁 [SEP] 4.0 to 106.0 [SEP] 925312541698 [SEP] 海天酸辣凉拌汁480g商用家用凉拌菜调味汁鲜爽冷泡捞汁调味料瓶装 [SEP] 7.0 to 26.0 [SEP] 926525203193 [SEP] 家乐鲜爽椒麻酸辣减油凉拌汁海鲜捞汁家用调味汁凉拌菜拌饭瓶装 [SEP] 22.0 to 275.0 [SEP] 888345625101 [SEP] 加点滋味海鲜捞汁小海鲜调料生腌海鲜捞汁清凉爽口凉拌调味料麻辣 [SEP] 19.0 to 59.0 [SEP] 678092836606 [SEP] 商用酸爽现捞汁2.5kg桶装海鲜白灼汁凉拌调料海鲜酸辣调味料家用 [SEP] 10.0 to 18.0 [SEP] 802907292900 [SEP] 凉拌汁0脂百搭凉菜万椒麻能酸辣冷泡汁调味料减专用肥官方旗舰店 [SEP] 9.0 to 29.0 [SEP] 923691597110 [SEP] 每味伴酸辣凉拌汁官方旗舰店减肥家用低脂酸辣调味汁冷泡捞汁调料 [SEP] 75.0 to 89.0 [SEP] 933480269285 [SEP] 海天酸辣凉拌汁510g酸爽凉菜专用调料拍黄瓜鲜香夏日轻食蘸水煮菜 [SEP] 9.0 to 23.0 [SEP] 823552280396 [SEP] 凉拌汁商用2.5kg酸辣凉拌菜调料汁专用调味料鲜爽捞汁冷泡汁大桶 [SEP] 35.0 to 148.0 [SEP] 713734304922 [SEP] 海天鲜的凉拌汁0脂肪凉拌专用凉拌菜拌面蘸料捞汁调味料酸爽入味 [SEP] 16.0 to 55.0 [SEP] 796756922154 [SEP] 捞汁小海鲜调料商用生腌海鲜捞汁料汁凉拌菜白灼汁麻辣酱料商用料 [SEP] 26.0 to 39.0 [SEP] 944777256450 [SEP] 味达美御海厨鲜爽凉拌汁510g海鲜凉菜拌面蘸料海肠提鲜酸爽可口 [SEP] 30.0 to 50.0 [SEP] 932956598992 [SEP] 紫林酸辣凉拌汁500ML0脂家常美食调味汁点蘸凉菜口感丰富海鲜捞汁 [SEP] 11.0 to 22.0 [SEP] 941458879862 [SEP] 加点滋味泰式酸辣柠檬手撕鸡凉拌汁低脂冷泡海鲜凉拌菜酸调味料 [SEP] 29.0 to 89.0 [SEP] 944298877195 [SEP] 欣和味达美凉拌汁御海厨鲜爽海鲜凉菜拌面蘸料海肠提鲜酸爽510g [SEP] 18.0 to 27.0 [SEP] 786061450045 [SEP] 好人家泰式酸辣冷泡汁200g柠檬鸡爪泡凤爪调料海鲜小捞凉拌调味汁 [SEP] 8.0 to 75.0 [SEP] 889977771827 [SEP] 超味岛凉拌汁0脂肪凉拌专用凉拌菜水煮菜椒麻捞汁调味料酸爽入味 [SEP] 8.0 to 15.0 [SEP] 923160167612 [SEP] 海天酸辣凉拌汁510g/瓶玻璃拌饭家用凉拌菜拌面凉拌调料调味汁冷 [SEP] 14.0 to 25.0 [SEP] 924073794277 [SEP] 海底捞凉拌汁230g酸辣椒麻瓶装凉拌菜调料汁专用油醋汁调味家用 [SEP] 5.0 to 12.0 [SEP] 921476809507 [SEP] 【海天】酸辣凉拌汁家常美食调味汁凉拌点蘸凉菜大厨调制口感丰富 [SEP] 11.0 to 17.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"746414225540\", \"925312541698\", \"926525203193\", \"888345625101\", \"678092836606\", \"802907292900\", \"923691597110\", \"933480269285\", \"823552280396\", \"713734304922\", \"796756922154\", \"944777256450\", \"932956598992\", \"941458879862\", \"944298877195\", \"786061450045\", \"889977771827\", \"923160167612\", \"924073794277\", \"921476809507\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "next >",
+          "746414225540",
+          "925312541698",
+          "926525203193",
+          "888345625101",
+          "678092836606",
+          "802907292900",
+          "923691597110",
+          "933480269285",
+          "823552280396",
+          "713734304922",
+          "796756922154",
+          "944777256450",
+          "932956598992",
+          "941458879862",
+          "944298877195",
+          "786061450045",
+          "889977771827",
+          "923160167612",
+          "924073794277",
+          "921476809507"
+        ]
+      },
+      "raw_model_response": "Thought: 用户明确需要凉拌海鲜用的调味酱料、价格在20元左右；结合画像中近期搜索偏好（可商用可家用、1桶2.5kg、酸辣爽口）及餐饮商用采购场景，当前列表中的678092836606（商用酸爽现捞汁2.5kg桶装海鲜白灼汁凉拌调料海鲜酸辣调味料家用，区间价10.0至18.0元）匹配度很高，先进入详情页核验品牌、具体规格与价格。\nAction: click[678092836606]",
+      "raw_extracted_action": "click[678092836606]",
+      "normalized_action": "click[678092836606]",
+      "executed_action": "click[678092836606]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 有凉拌海鲜时使用的调味酱料吗？价格在20元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 规格描述 [SEP] 推荐：酸爽现捞汁2.5kg*1桶 [SEP] 妙羽-白灼汁2.5kg | 桶 [SEP] 商用酸爽现捞汁2.5kg桶装海鲜白灼汁凉拌调料海鲜酸辣调味料家用 [SEP] 价格: 10.0 to 18.0 [SEP] 店铺: 惊梦休闲调味 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"推荐：酸爽现捞汁2.5kg*1桶\", \"妙羽-白灼汁2.5kg | 桶\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 有凉拌海鲜时使用的调味酱料吗？价格在20元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 规格描述 [SEP] 推荐：酸爽现捞汁2.5kg*1桶 [SEP] 妙羽-白灼汁2.5kg | 桶 [SEP] 商用酸爽现捞汁2.5kg桶装海鲜白灼汁凉拌调料海鲜酸辣调味料家用 [SEP] 价格: 10.0 to 18.0 [SEP] 店铺: 惊梦休闲调味 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"规格描述(未选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"推荐：酸爽现捞汁2.5kg*1桶\", \"妙羽-白灼汁2.5kg | 桶\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "推荐：酸爽现捞汁2.5kg*1桶",
+          "妙羽-白灼汁2.5kg | 桶"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item",
+        "current_item_asin": "678092836606",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {},
+        "option_insertion_order": [],
+        "group_revisit_counts": {},
+        "unselected_groups": [
+          "规格描述"
+        ],
+        "single_valid_groups": {},
+        "initial_price_range": {
+          "low": 10.0,
+          "high": 18.0,
+          "is_range": true,
+          "raw_text": "10.0 to 18.0"
+        },
+        "displayed_price": {
+          "low": 10.0,
+          "high": 18.0,
+          "is_range": true,
+          "raw_text": "10.0 to 18.0"
+        },
+        "price_driver_group": null,
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "2286b78730294adb9bbfc9c41c4fd09ac2854e5376de4c18bba737385d86a39e",
+      "latency_s": 0.0129,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_035_8e8e2ac8/turn_000_start.json",
+      "obs_file_sha256": "bdcba67421ec7c59785f952793d74ddb7bef303bc2a4fae5769e1cc7dc9ae981",
+      "obs_file_utf8_bytes": 12569,
+      "obs_char_len": 1998,
+      "obs_utf8_bytes": 3206,
+      "obs_sha256": "2286b78730294adb9bbfc9c41c4fd09ac2854e5376de4c18bba737385d86a39e",
+      "obs_available_actions_sha256": "2a37e79541022d6b1c9b70625f9eb03f3b7248d33ec768faade8c1eb1bf17746",
+      "obs_messages_sha256": "664f4195dc8a05813f94436aa1aed41d8a5017c33a06b374ec396f48490e069d",
+      "teacher_ack_obs_file_sha256": "bdcba67421ec7c59",
+      "teacher_ack_obs_sha256": "bdcba67421ec7c59",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 1
+    },
+    {
+      "turn_1based": 3,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 有凉拌海鲜时使用的调味酱料吗？价格在20元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 规格描述 [SEP] 推荐：酸爽现捞汁2.5kg*1桶 [SEP] 妙羽-白灼汁2.5kg | 桶 [SEP] 商用酸爽现捞汁2.5kg桶装海鲜白灼汁凉拌调料海鲜酸辣调味料家用 [SEP] 价格: 10.0 to 18.0 [SEP] 店铺: 惊梦休闲调味 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"推荐：酸爽现捞汁2.5kg*1桶\", \"妙羽-白灼汁2.5kg | 桶\"]",
+      "policy_observation_sent": "Instruction: [SEP] 有凉拌海鲜时使用的调味酱料吗？价格在20元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 规格描述 [SEP] 推荐：酸爽现捞汁2.5kg*1桶 [SEP] 妙羽-白灼汁2.5kg | 桶 [SEP] 商用酸爽现捞汁2.5kg桶装海鲜白灼汁凉拌调料海鲜酸辣调味料家用 [SEP] 价格: 10.0 to 18.0 [SEP] 店铺: 惊梦休闲调味 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"规格描述(未选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"推荐：酸爽现捞汁2.5kg*1桶\", \"妙羽-白灼汁2.5kg | 桶\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "推荐：酸爽现捞汁2.5kg*1桶",
+          "妙羽-白灼汁2.5kg | 桶"
+        ]
+      },
+      "raw_model_response": "Thought: 678092836606的规格包含“推荐：酸爽现捞汁2.5kg*1桶”，页面区间价为10.0至18.0元（接近用户20元左右的需求），且标题涵盖商用家用、2.5kg桶装及海鲜酸辣凉拌调料，与用户显式需求及近期搜索偏好非常吻合。先点击Features查看商品属性与规格详情。\nAction: click[features]",
+      "raw_extracted_action": "click[features]",
+      "normalized_action": "click[features]",
+      "executed_action": "click[features]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 有凉拌海鲜时使用的调味酱料吗？价格在20元左右。 [SEP] Back to Search [SEP] < Prev [SEP] \n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 有凉拌海鲜时使用的调味酱料吗？价格在20元左右。 [SEP] Back to Search [SEP] < Prev [SEP] \n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item_sub",
+        "current_item_asin": "678092836606",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {},
+        "option_insertion_order": [],
+        "group_revisit_counts": {},
+        "unselected_groups": [
+          "规格描述"
+        ],
+        "single_valid_groups": {},
+        "initial_price_range": {
+          "low": 10.0,
+          "high": 18.0,
+          "is_range": true,
+          "raw_text": "10.0 to 18.0"
+        },
+        "displayed_price": {
+          "low": 10.0,
+          "high": 18.0,
+          "is_range": true,
+          "raw_text": "10.0 to 18.0"
+        },
+        "price_driver_group": null,
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "d8c669c62fa0b0aec11cfc0a57a07d25129f695af49274b9d21323f0c4d6351d",
+      "latency_s": 0.0066,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_035_8e8e2ac8/turn_001_step.json",
+      "obs_file_sha256": "58f18ac2554e7042c5a8ed48a7b2025155eb99853ce617d271479b847dce02db",
+      "obs_file_utf8_bytes": 2075,
+      "obs_char_len": 527,
+      "obs_utf8_bytes": 913,
+      "obs_sha256": "d8c669c62fa0b0aec11cfc0a57a07d25129f695af49274b9d21323f0c4d6351d",
+      "obs_available_actions_sha256": "6909e0f9245c0a3cc31782a1337b6471e29052e5580d110afe48fa8f63f6ae0b",
+      "obs_messages_sha256": null,
+      "teacher_ack_obs_file_sha256": "58f18ac2554e7042",
+      "teacher_ack_obs_sha256": "58f18ac2554e7042",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 2
+    },
+    {
+      "turn_1based": 4,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 有凉拌海鲜时使用的调味酱料吗？价格在20元左右。 [SEP] Back to Search [SEP] < Prev [SEP] \n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+      "policy_observation_sent": "Instruction: [SEP] 有凉拌海鲜时使用的调味酱料吗？价格在20元左右。 [SEP] Back to Search [SEP] < Prev [SEP] \n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev"
+        ]
+      },
+      "raw_model_response": "Thought: Features页面未展示参数信息，先返回678092836606详情页，再查看Description核验商品品牌、用途和规格说明。\nAction: click[< prev]",
+      "raw_extracted_action": "click[< prev]",
+      "normalized_action": "click[< prev]",
+      "executed_action": "click[< prev]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 有凉拌海鲜时使用的调味酱料吗？价格在20元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 规格描述 [SEP] 推荐：酸爽现捞汁2.5kg*1桶 [SEP] 妙羽-白灼汁2.5kg | 桶 [SEP] 商用酸爽现捞汁2.5kg桶装海鲜白灼汁凉拌调料海鲜酸辣调味料家用 [SEP] 价格: 10.0 to 18.0 [SEP] 店铺: 惊梦休闲调味 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"推荐：酸爽现捞汁2.5kg*1桶\", \"妙羽-白灼汁2.5kg | 桶\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 有凉拌海鲜时使用的调味酱料吗？价格在20元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 规格描述 [SEP] 推荐：酸爽现捞汁2.5kg*1桶 [SEP] 妙羽-白灼汁2.5kg | 桶 [SEP] 商用酸爽现捞汁2.5kg桶装海鲜白灼汁凉拌调料海鲜酸辣调味料家用 [SEP] 价格: 10.0 to 18.0 [SEP] 店铺: 惊梦休闲调味 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"规格描述(未选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"推荐：酸爽现捞汁2.5kg*1桶\", \"妙羽-白灼汁2.5kg | 桶\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "推荐：酸爽现捞汁2.5kg*1桶",
+          "妙羽-白灼汁2.5kg | 桶"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item",
+        "current_item_asin": "678092836606",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {},
+        "option_insertion_order": [],
+        "group_revisit_counts": {},
+        "unselected_groups": [
+          "规格描述"
+        ],
+        "single_valid_groups": {},
+        "initial_price_range": {
+          "low": 10.0,
+          "high": 18.0,
+          "is_range": true,
+          "raw_text": "10.0 to 18.0"
+        },
+        "displayed_price": {
+          "low": 10.0,
+          "high": 18.0,
+          "is_range": true,
+          "raw_text": "10.0 to 18.0"
+        },
+        "price_driver_group": null,
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "bea3d5761c130906ab9efd9b67d0468dfc2e79c83b4de1d783d278580552e3a1",
+      "latency_s": 0.0069,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_035_8e8e2ac8/turn_002_step.json",
+      "obs_file_sha256": "f7937561641fe127144b6dbb256c66e334d5985dd20e437d8387225e9784bcb6",
+      "obs_file_utf8_bytes": 1198,
+      "obs_char_len": 139,
+      "obs_utf8_bytes": 211,
+      "obs_sha256": "bea3d5761c130906ab9efd9b67d0468dfc2e79c83b4de1d783d278580552e3a1",
+      "obs_available_actions_sha256": "7da70331bee5d88a1537268984b6dea96493e74120a305a4c569dc26d592bd06",
+      "obs_messages_sha256": null,
+      "teacher_ack_obs_file_sha256": "f7937561641fe127",
+      "teacher_ack_obs_sha256": "f7937561641fe127",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 3
+    },
+    {
+      "turn_1based": 5,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 有凉拌海鲜时使用的调味酱料吗？价格在20元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 规格描述 [SEP] 推荐：酸爽现捞汁2.5kg*1桶 [SEP] 妙羽-白灼汁2.5kg | 桶 [SEP] 商用酸爽现捞汁2.5kg桶装海鲜白灼汁凉拌调料海鲜酸辣调味料家用 [SEP] 价格: 10.0 to 18.0 [SEP] 店铺: 惊梦休闲调味 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"推荐：酸爽现捞汁2.5kg*1桶\", \"妙羽-白灼汁2.5kg | 桶\"]",
+      "policy_observation_sent": "Instruction: [SEP] 有凉拌海鲜时使用的调味酱料吗？价格在20元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 规格描述 [SEP] 推荐：酸爽现捞汁2.5kg*1桶 [SEP] 妙羽-白灼汁2.5kg | 桶 [SEP] 商用酸爽现捞汁2.5kg桶装海鲜白灼汁凉拌调料海鲜酸辣调味料家用 [SEP] 价格: 10.0 to 18.0 [SEP] 店铺: 惊梦休闲调味 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"规格描述(未选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"推荐：酸爽现捞汁2.5kg*1桶\", \"妙羽-白灼汁2.5kg | 桶\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "推荐：酸爽现捞汁2.5kg*1桶",
+          "妙羽-白灼汁2.5kg | 桶"
+        ]
+      },
+      "raw_model_response": "Thought: 已返回678092836606商品详情页，点击Description查看商品详细描述，核验品牌、口味与海鲜凉拌适用说明。\nAction: click[description]",
+      "raw_extracted_action": "click[description]",
+      "normalized_action": "click[description]",
+      "executed_action": "click[description]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 有凉拌海鲜时使用的调味酱料吗？价格在20元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 商用酸爽现捞汁2.5kg桶装海鲜白灼汁凉拌调料海鲜酸辣调味料家用\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 有凉拌海鲜时使用的调味酱料吗？价格在20元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 商用酸爽现捞汁2.5kg桶装海鲜白灼汁凉拌调料海鲜酸辣调味料家用\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item_sub",
+        "current_item_asin": "678092836606",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {},
+        "option_insertion_order": [],
+        "group_revisit_counts": {},
+        "unselected_groups": [
+          "规格描述"
+        ],
+        "single_valid_groups": {},
+        "initial_price_range": {
+          "low": 10.0,
+          "high": 18.0,
+          "is_range": true,
+          "raw_text": "10.0 to 18.0"
+        },
+        "displayed_price": {
+          "low": 10.0,
+          "high": 18.0,
+          "is_range": true,
+          "raw_text": "10.0 to 18.0"
+        },
+        "price_driver_group": null,
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "d8c669c62fa0b0aec11cfc0a57a07d25129f695af49274b9d21323f0c4d6351d",
+      "latency_s": 0.0161,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_035_8e8e2ac8/turn_003_step.json",
+      "obs_file_sha256": "170d23b21c1f014b67ac1666461b304da5d1da6286b443fd3ac18fe6e54bac64",
+      "obs_file_utf8_bytes": 2069,
+      "obs_char_len": 527,
+      "obs_utf8_bytes": 913,
+      "obs_sha256": "d8c669c62fa0b0aec11cfc0a57a07d25129f695af49274b9d21323f0c4d6351d",
+      "obs_available_actions_sha256": "6909e0f9245c0a3cc31782a1337b6471e29052e5580d110afe48fa8f63f6ae0b",
+      "obs_messages_sha256": null,
+      "teacher_ack_obs_file_sha256": "170d23b21c1f014b",
+      "teacher_ack_obs_sha256": "170d23b21c1f014b",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 4
+    },
+    {
+      "turn_1based": 6,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 有凉拌海鲜时使用的调味酱料吗？价格在20元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 商用酸爽现捞汁2.5kg桶装海鲜白灼汁凉拌调料海鲜酸辣调味料家用\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+      "policy_observation_sent": "Instruction: [SEP] 有凉拌海鲜时使用的调味酱料吗？价格在20元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 商用酸爽现捞汁2.5kg桶装海鲜白灼汁凉拌调料海鲜酸辣调味料家用\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev"
+        ]
+      },
+      "raw_model_response": "Thought: Description内容与标题一致，均为“商用酸爽现捞汁2.5kg桶装海鲜白灼汁凉拌调料海鲜酸辣调味料家用”。该商品符合用户凉拌海鲜调味酱料的明确需求，页面价格区间10.0至18.0元接近20元左右目标价位，且同时契合画像中商用家用、1桶2.5kg*和酸辣爽口等偏好，先返回详情页选中对应规格。\nAction: click[< prev]",
+      "raw_extracted_action": "click[< prev]",
+      "normalized_action": "click[< prev]",
+      "executed_action": "click[< prev]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 有凉拌海鲜时使用的调味酱料吗？价格在20元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 规格描述 [SEP] 推荐：酸爽现捞汁2.5kg*1桶 [SEP] 妙羽-白灼汁2.5kg | 桶 [SEP] 商用酸爽现捞汁2.5kg桶装海鲜白灼汁凉拌调料海鲜酸辣调味料家用 [SEP] 价格: 10.0 to 18.0 [SEP] 店铺: 惊梦休闲调味 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"推荐：酸爽现捞汁2.5kg*1桶\", \"妙羽-白灼汁2.5kg | 桶\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 有凉拌海鲜时使用的调味酱料吗？价格在20元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 规格描述 [SEP] 推荐：酸爽现捞汁2.5kg*1桶 [SEP] 妙羽-白灼汁2.5kg | 桶 [SEP] 商用酸爽现捞汁2.5kg桶装海鲜白灼汁凉拌调料海鲜酸辣调味料家用 [SEP] 价格: 10.0 to 18.0 [SEP] 店铺: 惊梦休闲调味 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"规格描述(未选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"推荐：酸爽现捞汁2.5kg*1桶\", \"妙羽-白灼汁2.5kg | 桶\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "推荐：酸爽现捞汁2.5kg*1桶",
+          "妙羽-白灼汁2.5kg | 桶"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item",
+        "current_item_asin": "678092836606",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {},
+        "option_insertion_order": [],
+        "group_revisit_counts": {},
+        "unselected_groups": [
+          "规格描述"
+        ],
+        "single_valid_groups": {},
+        "initial_price_range": {
+          "low": 10.0,
+          "high": 18.0,
+          "is_range": true,
+          "raw_text": "10.0 to 18.0"
+        },
+        "displayed_price": {
+          "low": 10.0,
+          "high": 18.0,
+          "is_range": true,
+          "raw_text": "10.0 to 18.0"
+        },
+        "price_driver_group": null,
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "1134d8b30babe740deb1ae0cbf28efca692bd0f766747a49fda912d0d63b1aad",
+      "latency_s": 0.0065,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_035_8e8e2ac8/turn_004_step.json",
+      "obs_file_sha256": "6fbbc882a24183e0f830aa01cd4ceb28b26fe03daa720e0fe1d6670c90dbeb1a",
+      "obs_file_utf8_bytes": 1287,
+      "obs_char_len": 171,
+      "obs_utf8_bytes": 297,
+      "obs_sha256": "1134d8b30babe740deb1ae0cbf28efca692bd0f766747a49fda912d0d63b1aad",
+      "obs_available_actions_sha256": "7da70331bee5d88a1537268984b6dea96493e74120a305a4c569dc26d592bd06",
+      "obs_messages_sha256": null,
+      "teacher_ack_obs_file_sha256": "6fbbc882a24183e0",
+      "teacher_ack_obs_sha256": "6fbbc882a24183e0",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 5
+    },
+    {
+      "turn_1based": 7,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 有凉拌海鲜时使用的调味酱料吗？价格在20元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 规格描述 [SEP] 推荐：酸爽现捞汁2.5kg*1桶 [SEP] 妙羽-白灼汁2.5kg | 桶 [SEP] 商用酸爽现捞汁2.5kg桶装海鲜白灼汁凉拌调料海鲜酸辣调味料家用 [SEP] 价格: 10.0 to 18.0 [SEP] 店铺: 惊梦休闲调味 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"推荐：酸爽现捞汁2.5kg*1桶\", \"妙羽-白灼汁2.5kg | 桶\"]",
+      "policy_observation_sent": "Instruction: [SEP] 有凉拌海鲜时使用的调味酱料吗？价格在20元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 规格描述 [SEP] 推荐：酸爽现捞汁2.5kg*1桶 [SEP] 妙羽-白灼汁2.5kg | 桶 [SEP] 商用酸爽现捞汁2.5kg桶装海鲜白灼汁凉拌调料海鲜酸辣调味料家用 [SEP] 价格: 10.0 to 18.0 [SEP] 店铺: 惊梦休闲调味 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"规格描述(未选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"推荐：酸爽现捞汁2.5kg*1桶\", \"妙羽-白灼汁2.5kg | 桶\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "推荐：酸爽现捞汁2.5kg*1桶",
+          "妙羽-白灼汁2.5kg | 桶"
+        ]
+      },
+      "raw_model_response": "Thought: 在“规格描述”的两个选项中，“妙羽-白灼汁2.5kg | 桶”为白灼汁，而“推荐：酸爽现捞汁2.5kg*1桶”更贴合凉拌海鲜调味及画像中酸辣爽口、1桶2.5kg*的偏好，现点击选中该规格。\nAction: click[推荐：酸爽现捞汁2.5kg*1桶]",
+      "raw_extracted_action": "click[推荐：酸爽现捞汁2.5kg*1桶]",
+      "normalized_action": "click[推荐：酸爽现捞汁2.5kg*1桶]",
+      "executed_action": "click[推荐：酸爽现捞汁2.5kg*1桶]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 有凉拌海鲜时使用的调味酱料吗？价格在20元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 规格描述 [SEP] 推荐：酸爽现捞汁2.5kg*1桶 [SEP] 妙羽-白灼汁2.5kg | 桶 [SEP] 商用酸爽现捞汁2.5kg桶装海鲜白灼汁凉拌调料海鲜酸辣调味料家用 [SEP] 价格: 18 [SEP] 店铺: 惊梦休闲调味 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"推荐：酸爽现捞汁2.5kg*1桶\", \"妙羽-白灼汁2.5kg | 桶\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 有凉拌海鲜时使用的调味酱料吗？价格在20元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 规格描述 [SEP] 推荐：酸爽现捞汁2.5kg*1桶 [SEP] 妙羽-白灼汁2.5kg | 桶 [SEP] 商用酸爽现捞汁2.5kg桶装海鲜白灼汁凉拌调料海鲜酸辣调味料家用 [SEP] 价格: 18 [SEP] 店铺: 惊梦休闲调味 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"规格描述\": \"推荐：酸爽现捞汁2.5kg*1桶\"} | 未选规格组: []\n[价格参考] 当前显示单项标价: 18（进页时商品区间价: 10.0 to 18.0；页面仅展示单个规格组的参考标价，并非叠加总价或最终结算价，请结合商品区间价与自身需求综合判断）\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"推荐：酸爽现捞汁2.5kg*1桶\", \"妙羽-白灼汁2.5kg | 桶\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "推荐：酸爽现捞汁2.5kg*1桶",
+          "妙羽-白灼汁2.5kg | 桶"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item",
+        "current_item_asin": "678092836606",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {
+          "规格描述": "推荐：酸爽现捞汁2.5kg*1桶"
+        },
+        "option_insertion_order": [
+          "规格描述"
+        ],
+        "group_revisit_counts": {},
+        "unselected_groups": [],
+        "single_valid_groups": {},
+        "initial_price_range": {
+          "low": 10.0,
+          "high": 18.0,
+          "is_range": true,
+          "raw_text": "10.0 to 18.0"
+        },
+        "displayed_price": {
+          "low": 18.0,
+          "high": 18.0,
+          "is_range": false,
+          "raw_text": "18"
+        },
+        "price_driver_group": "规格描述",
+        "price_jump_detected": true,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "d8c669c62fa0b0aec11cfc0a57a07d25129f695af49274b9d21323f0c4d6351d",
+      "latency_s": 0.0073,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_035_8e8e2ac8/turn_005_step.json",
+      "obs_file_sha256": "ef46b44579d4f784fcc199359b110251458f18e11f157b0d628f0159ad0ec89f",
+      "obs_file_utf8_bytes": 2069,
+      "obs_char_len": 527,
+      "obs_utf8_bytes": 913,
+      "obs_sha256": "d8c669c62fa0b0aec11cfc0a57a07d25129f695af49274b9d21323f0c4d6351d",
+      "obs_available_actions_sha256": "6909e0f9245c0a3cc31782a1337b6471e29052e5580d110afe48fa8f63f6ae0b",
+      "obs_messages_sha256": null,
+      "teacher_ack_obs_file_sha256": "ef46b44579d4f784",
+      "teacher_ack_obs_sha256": "ef46b44579d4f784",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 6
+    },
+    {
+      "turn_1based": 8,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 有凉拌海鲜时使用的调味酱料吗？价格在20元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 规格描述 [SEP] 推荐：酸爽现捞汁2.5kg*1桶 [SEP] 妙羽-白灼汁2.5kg | 桶 [SEP] 商用酸爽现捞汁2.5kg桶装海鲜白灼汁凉拌调料海鲜酸辣调味料家用 [SEP] 价格: 18 [SEP] 店铺: 惊梦休闲调味 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"推荐：酸爽现捞汁2.5kg*1桶\", \"妙羽-白灼汁2.5kg | 桶\"]",
+      "policy_observation_sent": "Instruction: [SEP] 有凉拌海鲜时使用的调味酱料吗？价格在20元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 规格描述 [SEP] 推荐：酸爽现捞汁2.5kg*1桶 [SEP] 妙羽-白灼汁2.5kg | 桶 [SEP] 商用酸爽现捞汁2.5kg桶装海鲜白灼汁凉拌调料海鲜酸辣调味料家用 [SEP] 价格: 18 [SEP] 店铺: 惊梦休闲调味 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"规格描述\": \"推荐：酸爽现捞汁2.5kg*1桶\"} | 未选规格组: []\n[价格参考] 当前显示单项标价: 18（进页时商品区间价: 10.0 to 18.0；页面仅展示单个规格组的参考标价，并非叠加总价或最终结算价，请结合商品区间价与自身需求综合判断）\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"推荐：酸爽现捞汁2.5kg*1桶\", \"妙羽-白灼汁2.5kg | 桶\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "推荐：酸爽现捞汁2.5kg*1桶",
+          "妙羽-白灼汁2.5kg | 桶"
+        ]
+      },
+      "raw_model_response": "Thought: 已选中全部规格（规格描述：推荐：酸爽现捞汁2.5kg*1桶），页面显示的单项参考标价为18元、商品区间价为10.0至18.0元；虽然页面参考标价不等同于最终结算价，但该商品仅含单个规格组且区间价接近用户20元左右的需求，同时契合凉拌海鲜调味用途及画像中的商用家用、1桶2.5kg*和酸辣爽口偏好，现直接点击购买。\nAction: click[buy now]",
+      "raw_extracted_action": "click[buy now]",
+      "normalized_action": "click[buy now]",
+      "executed_action": "click[buy now]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Thank you for shopping with us! [SEP] 有凉拌海鲜时使用的调味酱料吗？价格在20元左右。 [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] 678092836606 [SEP] options [SEP] {\"\\u89c4\\u683c\\u63cf\\u8ff0\": \"\\u63a8\\u8350\\uff1a\\u9178\\u723d\\u73b0\\u635e\\u6c412.5kg*1\\u6876\"} [SEP] attrs [SEP] None [SEP] category [SEP] None [SEP] query [SEP] None [SEP] product category [SEP] None [SEP] Target [SEP] asin [SEP] options [SEP] attrs [SEP] price upper [SEP] instuction text [SEP] category [SEP] product category [SEP] query [SEP] Goal [SEP] None [SEP] Reward [SEP] Your score (min 0.0, max 1.0) [SEP] 1.0 [SEP] Reward Details [SEP] None\n\n搜索功能是否可用: False\n\n可点击的按钮: []",
+      "post_step_observation_sent": "Thank you for shopping with us! [SEP] 有凉拌海鲜时使用的调味酱料吗？价格在20元左右。 [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] 678092836606 [SEP] options [SEP] {\"\\u89c4\\u683c\\u63cf\\u8ff0\": \"\\u63a8\\u8350\\uff1a\\u9178\\u723d\\u73b0\\u635e\\u6c412.5kg*1\\u6876\"} [SEP] attrs [SEP] None [SEP] category [SEP] None [SEP] query [SEP] None [SEP] product category [SEP] None [SEP] Target [SEP] asin [SEP] options [SEP] attrs [SEP] price upper [SEP] instuction text [SEP] category [SEP] product category [SEP] query [SEP] Goal [SEP] None [SEP] Reward [SEP] Your score (min 0.0, max 1.0) [SEP] 1.0 [SEP] Reward Details [SEP] None\n\n搜索功能是否可用: False\n\n可点击的按钮: []",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": []
+      },
+      "step_done": true,
+      "terminated_by": "terminal_done",
+      "tracker_state_snapshot": {
+        "page_type": "done",
+        "current_item_asin": "678092836606",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {
+          "规格描述": "推荐：酸爽现捞汁2.5kg*1桶"
+        },
+        "option_insertion_order": [
+          "规格描述"
+        ],
+        "group_revisit_counts": {},
+        "unselected_groups": [],
+        "single_valid_groups": {},
+        "initial_price_range": {
+          "low": 10.0,
+          "high": 18.0,
+          "is_range": true,
+          "raw_text": "10.0 to 18.0"
+        },
+        "displayed_price": {
+          "low": 18.0,
+          "high": 18.0,
+          "is_range": false,
+          "raw_text": "18"
+        },
+        "price_driver_group": "规格描述",
+        "price_jump_detected": true,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "63a5447e019b627236bb86c1773cd853bf77478f7a34e6d664ea154ddbd66ee7",
+      "latency_s": 0.0098,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_035_8e8e2ac8/turn_006_step.json",
+      "obs_file_sha256": "beb63d91ee62aa1b0939b116a04483d9b9dc1184bd946eea90fac2aabbcb0ba0",
+      "obs_file_utf8_bytes": 2142,
+      "obs_char_len": 552,
+      "obs_utf8_bytes": 956,
+      "obs_sha256": "63a5447e019b627236bb86c1773cd853bf77478f7a34e6d664ea154ddbd66ee7",
+      "obs_available_actions_sha256": "6909e0f9245c0a3cc31782a1337b6471e29052e5580d110afe48fa8f63f6ae0b",
+      "obs_messages_sha256": null,
+      "teacher_ack_obs_file_sha256": "beb63d91ee62aa1b",
+      "teacher_ack_obs_sha256": "beb63d91ee62aa1b",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 7
+    }
+  ],
+  "terminal_metrics": {
+    "r_loose": 1.0,
+    "r_strict": 1.0,
+    "r_succ": 1.0,
+    "r_finish": 1.0,
+    "r_category": 1.0,
+    "r_attribute": 1.0,
+    "r_option": 1.0,
+    "r_price": 1.0,
+    "r_alpha": 1.0
+  },
+  "terminal_purchase": {
+    "asin": "678092836606",
+    "attributes": [
+      "商用",
+      "凉拌",
+      "辣味"
+    ],
+    "category": "粮油调味/速食/干货/烘焙›调味品/果酱/沙拉/干副食›复合预制菜/菜谱式调料›复合调味汁/冷泡汁/糟卤类",
+    "instruction_text": "想买一桶可以商用的凉拌调味酱料，海鲜大排档用，要吃起来酸辣爽口，一桶大概五斤，价格在20元左右。",
+    "name": "商用酸爽现捞汁2.5kg桶装海鲜白灼汁凉拌调料海鲜酸辣调味料家用",
+    "options": {
+      "规格描述": "推荐：酸爽现捞汁2.5kg*1桶"
+    },
+    "price": 10.24582700736428,
+    "product_category": "",
+    "query": null
+  },
+  "duplicate_or_rejected_submissions": []
+}

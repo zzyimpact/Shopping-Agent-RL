@@ -1,0 +1,1277 @@
+{
+  "schema_version": "sft-v2-delta-session-v2",
+  "session_id": "delta_case_a31_051_f226d3b1",
+  "anon_case_id": "case_a31_051",
+  "source_candidate_id": "a31_855976651365_t2_d",
+  "task_id": "855976651365",
+  "scenario": "single_persona",
+  "config_type": "teacher_delta",
+  "isolation_level": "restricted_context_procedural",
+  "teacher_actor": "teacher_sub_delta_a31",
+  "harness_version": "v2.2-v2_default",
+  "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+  "env_seed": 1,
+  "max_turns": 30,
+  "branch_turn_1based": 2,
+  "max_teacher_steps": 10,
+  "start_replay_verification_status": "verified_exact",
+  "start_replay_verified_fields": [
+    "branch.available_actions",
+    "branch.env_seed",
+    "branch.policy_observation_sent",
+    "branch.tracker_state_snapshot",
+    "branch.turn_1based",
+    "config.env_seed",
+    "config.harness_config_sha256",
+    "turn.action_valid",
+    "turn.available_actions",
+    "turn.executed_action",
+    "turn.harness_intervention",
+    "turn.intervention_category",
+    "turn.intervention_reason",
+    "turn.normalized_action",
+    "turn.policy_observation_raw",
+    "turn.policy_observation_sent",
+    "turn.post_step_available_actions",
+    "turn.post_step_observation_sent",
+    "turn.raw_extracted_action",
+    "turn.raw_model_response",
+    "turn.sent_to_env",
+    "turn.tracker_state_snapshot"
+  ],
+  "start_replay_unverifiable_fields": [
+    "branch.policy_observation_raw"
+  ],
+  "created_at": "2026-12-18 17:00:19 CST",
+  "updated_at": "2026-12-18 17:02:25 CST",
+  "status": "completed_env",
+  "stop_status": "terminal_done",
+  "stop_note": null,
+  "env_done": true,
+  "prefix_replay_s": 0.023,
+  "env_step_total_s": 0.733,
+  "prefix_raw_responses": [
+    "Thought: 根据用户需求，我需要搜索白色的洁牙仪，并且价格范围在350-400元之间。因此，使用“搜索”功能来精确匹配需求。\nAction: search[白色 洁牙仪 350-400]"
+  ],
+  "prefix_messages": [
+    {
+      "role": "system",
+      "content": "你正在进行一次网上购物模拟，目标是从商品库中选购最符合需求的商品。\n我会提供他们的目标商品以及个人文档。请注意，商品库中存在大量同类商品，你必须通过合理操作，综合分析用户需求和当前页面信息，最终购买到最符合用户要求的商品。\n购物流程采用多轮对话形式，每一轮我会提供当前页面的观察结果，以及你可执行的操作列表。你需要根据当前状态和可选操作，选择并执行最合适的一步。\n\n操作分为两类：\n1. 搜索操作\n    格式：search[关键词]\n    你可以根据当前需求，自主决定搜索关键词。\n    只有在搜索功能可用时，才能使用该操作。\n2. 点击操作\n    格式：click[值]\n    你只能点击当前可用操作列表中的按钮或选项，值必须严格对应操作列表中的内容。\n\n规则说明：\n1. 在点击【购买】前，必须至少选择一个商品规格（如颜色、尺码等）。\n2. 你的目标是综合所有已知信息，通过搜索、筛选和选择，最终购买到“最符合需求的”商品，而非随意购买任意商品。\n3. 如果你给出的操作在当前环境中不可执行，则页面不会有任何变化。\n4. 提示：当你点击某一个商品规格时，页面其他信息不会发生变化，但该规格会被选中。请据此判断后续操作。\n\n输出格式\n在每一步，你必须按照下面格式输出：\nThought: 简要说明你在当前状态下的思考过程和操作依据。\nAction: 用规定格式输出你选择的操作。\n\n用户的个人文档是：{\"交易特征\": {\"优惠券使用率\": 0.15, \"复购率\": 0.85, \"平均客单价\": 450, \"支付方式偏好\": \"信用卡\", \"是否促销敏感\": false, \"近30天消费金额\": 12500, \"近90天订单数\": 28}, \"人口属性\": {\"会员等级\": \"铂金会员\", \"年龄段\": \"35-44, \", \"性别\": \"男\", \"消费等级\": \"高\"}, \"兴趣偏好\": {\"品牌偏好\": [{\"偏好程度\": \"高\", \"品牌名称\": \"Philips\"}, {\"偏好程度\": \"高\", \"品牌名称\": \"Panasonic\"}, {\"偏好程度\": \"中\", \"品牌名称\": \"BRAUN\"}], \"商品属性偏好\": {\"价格区间\": {\"最大值\": 400, \"最小值\": 350}, \"功能\": [\"超声波\", \"智能感应\", \"可视化\"], \"尺码偏好\": {\"上衣\": \", \", \"内衣\": \", \", \"裙装\": \", \", \"裤子\": \", \", \"鞋码\": \", \"}, \"材质\": [\"金属\", \"ABS塑料\"], \"颜色\": [\"白色\", \"银色\"], \"风格\": [\"简约\", \"科技感\"]}, \"类目偏好\": {\"个人护理\": \"高\", \"数码家电\": \"高\", \"运动户外\": \"中\", \"进口商品\": \"高\"}}, \"地区信息\": {\"区县\": \"天河区\", \"城市\": \"广州市\", \"时区\": \"UTC+8, \", \"省份\": \"广东省\"}, \"最后更新时间\": \"2023-05-15T09:30:00Z\", \"注册时间\": \"2021-08-22T14:15:00Z\", \"注册渠道\": \"App\", \"用户标签\": [\"品质生活追求者\", \"进口商品爱好者\", \"科技产品尝鲜者\", \"口腔护理达人\"], \"行为特征\": {\"常用设备\": \"iOS手机\", \"日均浏览时长\": 1800, \"最近14天关注店铺\": [], \"最近14天加购商品\": [], \"最近14天搜索关键词\": [\"日本产带屏幕的洁牙仪\", \"可去除牙结石污渍具备高频声波洁牙功能的洁牙仪\"], \"最近14天收藏商品\": [], \"活跃时间段\": [20, 21, 22], \"近7天访问次数\": 12}}"
+    },
+    {
+      "role": "user",
+      "content": "能不能找下白色的洁牙仪，价格在350-400元之间。。\n\n搜索功能是否可用: True\n\n可点击的按钮: []"
+    },
+    {
+      "role": "assistant",
+      "content": "Thought: 根据用户需求，我需要搜索白色的洁牙仪，并且价格范围在350-400元之间。因此，使用“搜索”功能来精确匹配需求。\nAction: search[白色 洁牙仪 350-400]"
+    },
+    {
+      "role": "user",
+      "content": "Instruction: [SEP] 能不能找下白色的洁牙仪，价格在350-400元之间。。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 872344280284 [SEP] 德国Degaba美白牙仪家用牙结石去除器冲牙菌斑牙垢污渍声波洁牙仪 [SEP] 429.0 to 459.0 [SEP] 714646249421 [SEP] 美牙仪牙齿美牙剂牙齿洁白牙仪器凝胶冷光白牙去黄牙除黑洁牙变白 [SEP] 19.0 to 98.0 [SEP] 926781036655 [SEP] 月儿湾洁牙仪洗牙齿硬垢神器家用电动清牙齿黄黑牙仪冲除烟渍杨子 [SEP] 39.0 to 49.0 [SEP] 911276914402 [SEP] 牙齿美白美牙仪去黄牙烟渍亮白凝胶官方正品洁牙仪美白去黄神器 [SEP] 68.0 to 198.0 [SEP] 846092640006 [SEP] 美牙仪牙齿美白凝胶高效洁白冷光美白牙仪去黄牙神器官网正品 [SEP] 98.0 to 228.0 [SEP] 894477910487 [SEP] 超声波洗牙器冲牙结石去除神器牙齿清洁仪家用洁牙仪除牙垢 [SEP] 64.0 to 82.0 [SEP] 941993048012 [SEP] 超声波洗牙器冲牙结石去除神器牙齿清洁仪家用洁牙仪除牙垢 [SEP] 64.0 to 82.0 [SEP] 698221316631 [SEP] 添健碧缇福冷光美牙仪牙齿美白凝胶仪器去除烟渍茶渍黄牙洁白凝露 [SEP] 43.0 to 100.0 [SEP] 857499911597 [SEP] 美牙仪凝胶添健碧缇福美牙齿美牙仪白冷光仪亮白去黄牙去黑牙洁白 [SEP] 28.0 to 398.0 [SEP] 944292642282 [SEP] Clnenr美牙仪牙齿美白去黄神器凝胶冷光洗洁牙仪官方正品 [SEP] 10.0 to 439.0 [SEP] 913647529373 [SEP] 超声波洗牙器冲牙家用洁牙去除牙石结石神器清洁牙齿污垢牙石仪 [SEP] 27.0 to 56.0 [SEP] 780768007265 [SEP] 洗牙仪超声波牙结石去除器去黄牙垢口臭牙渍神器电动牙刷冲洁牙器 [SEP] 25.0 to 45.0 [SEP] 769091794411 [SEP] 屈臣氏【扬子YANGZI】超声波牙齿清洁器洁牙仪清洁牙黄烟渍茶渍神 [SEP] 72.0 [SEP] 876077080139 [SEP] 汇力达超声波洗牙器冲牙结石去除神器家用洁牙仪清洁牙齿牙垢烟渍 [SEP] 35.0 to 69.0 [SEP] 898454718440 [SEP] 康佳超声波洗牙器冲牙洁牙去除除牙石结石神器清洁牙齿污垢牙石仪 [SEP] 339.0 [SEP] 891140106551 [SEP] 康佳超声波洗牙器冲牙洁牙去除除牙石结石神器清洁牙齿污垢牙石仪 [SEP] 339.0 [SEP] 919084757052 [SEP] 康佳超声波洗牙器冲牙洁牙去除除牙石结石神器清洁牙齿污垢牙石仪 [SEP] 199.0 [SEP] 867616110487 [SEP] 超声波洁牙器洗牙器牙结石去除神器家用牙齿清洁美牙仪祛牙垢烟渍 [SEP] 23.0 to 39.0 [SEP] 799954386697 [SEP] 超声波洁牙器牙结石牙垢去除器牙齿美白洗牙神器全自动家用美牙仪 [SEP] 93.0 [SEP] 924016348159 [SEP] 添健碧缇福美牙仪牙齿美白补充剂凝胶冷光去烟渍茶渍黄牙洁白凝露 [SEP] 19.0 to 98.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"872344280284\", \"714646249421\", \"926781036655\", \"911276914402\", \"846092640006\", \"894477910487\", \"941993048012\", \"698221316631\", \"857499911597\", \"944292642282\", \"913647529373\", \"780768007265\", \"769091794411\", \"876077080139\", \"898454718440\", \"891140106551\", \"919084757052\", \"867616110487\", \"799954386697\", \"924016348159\"]"
+    }
+  ],
+  "prefix_turns_verified": [
+    {
+      "turn_1based": 1,
+      "actor": "student",
+      "policy_observation_raw": "能不能找下白色的洁牙仪，价格在350-400元之间。。\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+      "policy_observation_sent": "能不能找下白色的洁牙仪，价格在350-400元之间。。\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+      "available_actions": {
+        "has_search_bar": true,
+        "clickables": [
+          "search"
+        ]
+      },
+      "raw_model_response": "Thought: 根据用户需求，我需要搜索白色的洁牙仪，并且价格范围在350-400元之间。因此，使用“搜索”功能来精确匹配需求。\nAction: search[白色 洁牙仪 350-400]",
+      "raw_extracted_action": "search[白色 洁牙仪 350-400]",
+      "normalized_action": "search[白色 洁牙仪 350-400]",
+      "executed_action": "search[白色 洁牙仪 350-400]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 能不能找下白色的洁牙仪，价格在350-400元之间。。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 872344280284 [SEP] 德国Degaba美白牙仪家用牙结石去除器冲牙菌斑牙垢污渍声波洁牙仪 [SEP] 429.0 to 459.0 [SEP] 714646249421 [SEP] 美牙仪牙齿美牙剂牙齿洁白牙仪器凝胶冷光白牙去黄牙除黑洁牙变白 [SEP] 19.0 to 98.0 [SEP] 926781036655 [SEP] 月儿湾洁牙仪洗牙齿硬垢神器家用电动清牙齿黄黑牙仪冲除烟渍杨子 [SEP] 39.0 to 49.0 [SEP] 911276914402 [SEP] 牙齿美白美牙仪去黄牙烟渍亮白凝胶官方正品洁牙仪美白去黄神器 [SEP] 68.0 to 198.0 [SEP] 846092640006 [SEP] 美牙仪牙齿美白凝胶高效洁白冷光美白牙仪去黄牙神器官网正品 [SEP] 98.0 to 228.0 [SEP] 894477910487 [SEP] 超声波洗牙器冲牙结石去除神器牙齿清洁仪家用洁牙仪除牙垢 [SEP] 64.0 to 82.0 [SEP] 941993048012 [SEP] 超声波洗牙器冲牙结石去除神器牙齿清洁仪家用洁牙仪除牙垢 [SEP] 64.0 to 82.0 [SEP] 698221316631 [SEP] 添健碧缇福冷光美牙仪牙齿美白凝胶仪器去除烟渍茶渍黄牙洁白凝露 [SEP] 43.0 to 100.0 [SEP] 857499911597 [SEP] 美牙仪凝胶添健碧缇福美牙齿美牙仪白冷光仪亮白去黄牙去黑牙洁白 [SEP] 28.0 to 398.0 [SEP] 944292642282 [SEP] Clnenr美牙仪牙齿美白去黄神器凝胶冷光洗洁牙仪官方正品 [SEP] 10.0 to 439.0 [SEP] 913647529373 [SEP] 超声波洗牙器冲牙家用洁牙去除牙石结石神器清洁牙齿污垢牙石仪 [SEP] 27.0 to 56.0 [SEP] 780768007265 [SEP] 洗牙仪超声波牙结石去除器去黄牙垢口臭牙渍神器电动牙刷冲洁牙器 [SEP] 25.0 to 45.0 [SEP] 769091794411 [SEP] 屈臣氏【扬子YANGZI】超声波牙齿清洁器洁牙仪清洁牙黄烟渍茶渍神 [SEP] 72.0 [SEP] 876077080139 [SEP] 汇力达超声波洗牙器冲牙结石去除神器家用洁牙仪清洁牙齿牙垢烟渍 [SEP] 35.0 to 69.0 [SEP] 898454718440 [SEP] 康佳超声波洗牙器冲牙洁牙去除除牙石结石神器清洁牙齿污垢牙石仪 [SEP] 339.0 [SEP] 891140106551 [SEP] 康佳超声波洗牙器冲牙洁牙去除除牙石结石神器清洁牙齿污垢牙石仪 [SEP] 339.0 [SEP] 919084757052 [SEP] 康佳超声波洗牙器冲牙洁牙去除除牙石结石神器清洁牙齿污垢牙石仪 [SEP] 199.0 [SEP] 867616110487 [SEP] 超声波洁牙器洗牙器牙结石去除神器家用牙齿清洁美牙仪祛牙垢烟渍 [SEP] 23.0 to 39.0 [SEP] 799954386697 [SEP] 超声波洁牙器牙结石牙垢去除器牙齿美白洗牙神器全自动家用美牙仪 [SEP] 93.0 [SEP] 924016348159 [SEP] 添健碧缇福美牙仪牙齿美白补充剂凝胶冷光去烟渍茶渍黄牙洁白凝露 [SEP] 19.0 to 98.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"872344280284\", \"714646249421\", \"926781036655\", \"911276914402\", \"846092640006\", \"894477910487\", \"941993048012\", \"698221316631\", \"857499911597\", \"944292642282\", \"913647529373\", \"780768007265\", \"769091794411\", \"876077080139\", \"898454718440\", \"891140106551\", \"919084757052\", \"867616110487\", \"799954386697\", \"924016348159\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 能不能找下白色的洁牙仪，价格在350-400元之间。。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 872344280284 [SEP] 德国Degaba美白牙仪家用牙结石去除器冲牙菌斑牙垢污渍声波洁牙仪 [SEP] 429.0 to 459.0 [SEP] 714646249421 [SEP] 美牙仪牙齿美牙剂牙齿洁白牙仪器凝胶冷光白牙去黄牙除黑洁牙变白 [SEP] 19.0 to 98.0 [SEP] 926781036655 [SEP] 月儿湾洁牙仪洗牙齿硬垢神器家用电动清牙齿黄黑牙仪冲除烟渍杨子 [SEP] 39.0 to 49.0 [SEP] 911276914402 [SEP] 牙齿美白美牙仪去黄牙烟渍亮白凝胶官方正品洁牙仪美白去黄神器 [SEP] 68.0 to 198.0 [SEP] 846092640006 [SEP] 美牙仪牙齿美白凝胶高效洁白冷光美白牙仪去黄牙神器官网正品 [SEP] 98.0 to 228.0 [SEP] 894477910487 [SEP] 超声波洗牙器冲牙结石去除神器牙齿清洁仪家用洁牙仪除牙垢 [SEP] 64.0 to 82.0 [SEP] 941993048012 [SEP] 超声波洗牙器冲牙结石去除神器牙齿清洁仪家用洁牙仪除牙垢 [SEP] 64.0 to 82.0 [SEP] 698221316631 [SEP] 添健碧缇福冷光美牙仪牙齿美白凝胶仪器去除烟渍茶渍黄牙洁白凝露 [SEP] 43.0 to 100.0 [SEP] 857499911597 [SEP] 美牙仪凝胶添健碧缇福美牙齿美牙仪白冷光仪亮白去黄牙去黑牙洁白 [SEP] 28.0 to 398.0 [SEP] 944292642282 [SEP] Clnenr美牙仪牙齿美白去黄神器凝胶冷光洗洁牙仪官方正品 [SEP] 10.0 to 439.0 [SEP] 913647529373 [SEP] 超声波洗牙器冲牙家用洁牙去除牙石结石神器清洁牙齿污垢牙石仪 [SEP] 27.0 to 56.0 [SEP] 780768007265 [SEP] 洗牙仪超声波牙结石去除器去黄牙垢口臭牙渍神器电动牙刷冲洁牙器 [SEP] 25.0 to 45.0 [SEP] 769091794411 [SEP] 屈臣氏【扬子YANGZI】超声波牙齿清洁器洁牙仪清洁牙黄烟渍茶渍神 [SEP] 72.0 [SEP] 876077080139 [SEP] 汇力达超声波洗牙器冲牙结石去除神器家用洁牙仪清洁牙齿牙垢烟渍 [SEP] 35.0 to 69.0 [SEP] 898454718440 [SEP] 康佳超声波洗牙器冲牙洁牙去除除牙石结石神器清洁牙齿污垢牙石仪 [SEP] 339.0 [SEP] 891140106551 [SEP] 康佳超声波洗牙器冲牙洁牙去除除牙石结石神器清洁牙齿污垢牙石仪 [SEP] 339.0 [SEP] 919084757052 [SEP] 康佳超声波洗牙器冲牙洁牙去除除牙石结石神器清洁牙齿污垢牙石仪 [SEP] 199.0 [SEP] 867616110487 [SEP] 超声波洁牙器洗牙器牙结石去除神器家用牙齿清洁美牙仪祛牙垢烟渍 [SEP] 23.0 to 39.0 [SEP] 799954386697 [SEP] 超声波洁牙器牙结石牙垢去除器牙齿美白洗牙神器全自动家用美牙仪 [SEP] 93.0 [SEP] 924016348159 [SEP] 添健碧缇福美牙仪牙齿美白补充剂凝胶冷光去烟渍茶渍黄牙洁白凝露 [SEP] 19.0 to 98.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"872344280284\", \"714646249421\", \"926781036655\", \"911276914402\", \"846092640006\", \"894477910487\", \"941993048012\", \"698221316631\", \"857499911597\", \"944292642282\", \"913647529373\", \"780768007265\", \"769091794411\", \"876077080139\", \"898454718440\", \"891140106551\", \"919084757052\", \"867616110487\", \"799954386697\", \"924016348159\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "next >",
+          "872344280284",
+          "714646249421",
+          "926781036655",
+          "911276914402",
+          "846092640006",
+          "894477910487",
+          "941993048012",
+          "698221316631",
+          "857499911597",
+          "944292642282",
+          "913647529373",
+          "780768007265",
+          "769091794411",
+          "876077080139",
+          "898454718440",
+          "891140106551",
+          "919084757052",
+          "867616110487",
+          "799954386697",
+          "924016348159"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "results",
+        "current_item_asin": null,
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {},
+        "option_insertion_order": [],
+        "group_revisit_counts": {},
+        "unselected_groups": [],
+        "single_valid_groups": {},
+        "initial_price_range": null,
+        "displayed_price": null,
+        "price_driver_group": null,
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": "白色 洁牙仪 350-400",
+        "no_progress_search_streak": 1,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "050bd4b57be4eea244ba44e793688b597d1085dba156e6e0be60c58a7b35b8b2",
+      "latency_s": 0.0179
+    }
+  ],
+  "current_observation_sent": "[会话已结束：动作已触发环境终局]",
+  "current_observation_sha256": "896d4d3623dedd2601b5ea08fe3df1d1513a96dfc61d97bb279d6412dc337b3c",
+  "current_observation_char_len": 17,
+  "current_observation_utf8_bytes": 47,
+  "current_observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_051_f226d3b1/turn_009_step.json",
+  "current_observation_file_sha256": "70676a04dfd06da63c10e7d104d72d82efa5f4a092081dae3bb144ff1865169e",
+  "current_observation_file_utf8_bytes": 935,
+  "current_available_actions_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "current_messages_sha256": null,
+  "current_delivery_kind": "step",
+  "current_delivery_step": 10,
+  "start_observation_delivery": {
+    "session_id": "delta_case_a31_051_f226d3b1",
+    "teacher_step_before": 1,
+    "delivery_kind": "start",
+    "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_051_f226d3b1/turn_000_start.json",
+    "observation_char_len": 1954,
+    "observation_utf8_bytes": 3176,
+    "observation_sha256": "1f4821e247bccd15e5b6802d64f735e36a9aaf4dbbba26aab11febfe9d9559ab",
+    "available_actions_sha256": "f4106a0f51196bd099697cd685d7b573f1b1704fe03ca04820c77881ba14f39e",
+    "messages_sha256": "995a439cbd73f6f4a661faff5e8d1ad2038cbcc89813bff86735f715d8400daa",
+    "file_utf8_bytes": 12475,
+    "file_sha256": "04d7c38a23ec26b98f274125e679854efff18d52b8743d293cfa2d6264564c7c"
+  },
+  "current_available_actions": null,
+  "current_tracker_snapshot": {
+    "page_type": "done",
+    "current_item_asin": "855976651365",
+    "tracking_degraded": false,
+    "degraded_reason": null,
+    "selected_by_group": {
+      "颜色分类": "时尚白_可视の洁牙仪"
+    },
+    "option_insertion_order": [
+      "颜色分类"
+    ],
+    "group_revisit_counts": {},
+    "unselected_groups": [],
+    "single_valid_groups": {
+      "颜色分类": "时尚白_可视の洁牙仪"
+    },
+    "initial_price_range": {
+      "low": 369.0,
+      "high": 369.0,
+      "is_range": false,
+      "raw_text": "369.0"
+    },
+    "displayed_price": {
+      "low": 369.0,
+      "high": 369.0,
+      "is_range": false,
+      "raw_text": "369"
+    },
+    "price_driver_group": "颜色分类",
+    "price_jump_detected": false,
+    "buy_warned_for_current_item": false,
+    "subpage_return_count": 0,
+    "no_progress_search_query": null,
+    "no_progress_search_streak": 0,
+    "search_bounced_via_back_to_search": false,
+    "budget": {
+      "consecutive_blocking_interventions": 0,
+      "total_blocking_interventions": 0,
+      "total_normalizations": 0,
+      "total_buy_reminds": 0
+    }
+  },
+  "observation_deliveries": [
+    {
+      "session_id": "delta_case_a31_051_f226d3b1",
+      "teacher_step_before": 1,
+      "delivery_kind": "start",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_051_f226d3b1/turn_000_start.json",
+      "observation_char_len": 1954,
+      "observation_utf8_bytes": 3176,
+      "observation_sha256": "1f4821e247bccd15e5b6802d64f735e36a9aaf4dbbba26aab11febfe9d9559ab",
+      "available_actions_sha256": "f4106a0f51196bd099697cd685d7b573f1b1704fe03ca04820c77881ba14f39e",
+      "messages_sha256": "995a439cbd73f6f4a661faff5e8d1ad2038cbcc89813bff86735f715d8400daa",
+      "file_utf8_bytes": 12475,
+      "file_sha256": "04d7c38a23ec26b98f274125e679854efff18d52b8743d293cfa2d6264564c7c"
+    },
+    {
+      "session_id": "delta_case_a31_051_f226d3b1",
+      "after_teacher_step": 1,
+      "teacher_step_before": 2,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_051_f226d3b1/turn_001_step.json",
+      "observation_char_len": 116,
+      "observation_utf8_bytes": 224,
+      "observation_sha256": "0989fd67bb25bf5b8c5601617cb5db903bf5992abca07beca5da08dd6ac899b3",
+      "available_actions_sha256": "e6398a35d6641cb51fe81c4c8b3590ddc75704235854a3894b95eee3ef5abc77",
+      "messages_sha256": null,
+      "file_utf8_bytes": 1188,
+      "file_sha256": "242bdf1f2e96f5c13ef645dd6e11759500c18e61a434a763d04e11089950efdd"
+    },
+    {
+      "session_id": "delta_case_a31_051_f226d3b1",
+      "after_teacher_step": 2,
+      "teacher_step_before": 3,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_051_f226d3b1/turn_002_step.json",
+      "observation_char_len": 1913,
+      "observation_utf8_bytes": 3151,
+      "observation_sha256": "223586e3d2309d318a49865595f9282bbb0d8de30291030ddfd644fed4c991d8",
+      "available_actions_sha256": "14723827e8d48e9a6486e8326ffefc8879b3da07323e5a5ac4d6132f7d8be09b",
+      "messages_sha256": null,
+      "file_utf8_bytes": 4653,
+      "file_sha256": "dbf1150cfd966ab10ee2fa62ca704e6bdaa9f1e2b6d8e00a76063ef4942e54df"
+    },
+    {
+      "session_id": "delta_case_a31_051_f226d3b1",
+      "after_teacher_step": 3,
+      "teacher_step_before": 4,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_051_f226d3b1/turn_003_step.json",
+      "observation_char_len": 503,
+      "observation_utf8_bytes": 903,
+      "observation_sha256": "bab8309fcee71614436035c54ce1283ada2ebf8ad5d055bc3b76932744d506fd",
+      "available_actions_sha256": "1be0a70b750448d5fe747b94b3f47f3071b73c353c12f947175ce98f3e7c14c3",
+      "messages_sha256": null,
+      "file_utf8_bytes": 2020,
+      "file_sha256": "e249eb0c7302b76534b04891646004fb42506a1056a3621e6bba017480995940"
+    },
+    {
+      "session_id": "delta_case_a31_051_f226d3b1",
+      "after_teacher_step": 4,
+      "teacher_step_before": 5,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_051_f226d3b1/turn_004_step.json",
+      "observation_char_len": 142,
+      "observation_utf8_bytes": 210,
+      "observation_sha256": "a1cd2b73f968c70214ca21df00abc7be5a9013b9affb4b7212188b9ca26c623d",
+      "available_actions_sha256": "7da70331bee5d88a1537268984b6dea96493e74120a305a4c569dc26d592bd06",
+      "messages_sha256": null,
+      "file_utf8_bytes": 1197,
+      "file_sha256": "452c92b872a2210310e6874723ff80b5b9ec183639b6c372292a95c4f0804882"
+    },
+    {
+      "session_id": "delta_case_a31_051_f226d3b1",
+      "after_teacher_step": 5,
+      "teacher_step_before": 6,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_051_f226d3b1/turn_005_step.json",
+      "observation_char_len": 503,
+      "observation_utf8_bytes": 903,
+      "observation_sha256": "bab8309fcee71614436035c54ce1283ada2ebf8ad5d055bc3b76932744d506fd",
+      "available_actions_sha256": "1be0a70b750448d5fe747b94b3f47f3071b73c353c12f947175ce98f3e7c14c3",
+      "messages_sha256": null,
+      "file_utf8_bytes": 2014,
+      "file_sha256": "c31650cd9e2382d16d2ba5dca7d54e1c8bfaee53b324a8f75c502262b27964c1"
+    },
+    {
+      "session_id": "delta_case_a31_051_f226d3b1",
+      "after_teacher_step": 6,
+      "teacher_step_before": 7,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_051_f226d3b1/turn_006_step.json",
+      "observation_char_len": 175,
+      "observation_utf8_bytes": 297,
+      "observation_sha256": "075f4adbdd255a23dc30cb29bbaf73b468abd43e08d8d3c15b1a10f57032d9c3",
+      "available_actions_sha256": "7da70331bee5d88a1537268984b6dea96493e74120a305a4c569dc26d592bd06",
+      "messages_sha256": null,
+      "file_utf8_bytes": 1287,
+      "file_sha256": "c71e722302c14804900b3c644b0fcfc49c77f89e8fae41f9a398595cfab9a5dc"
+    },
+    {
+      "session_id": "delta_case_a31_051_f226d3b1",
+      "after_teacher_step": 7,
+      "teacher_step_before": 8,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_051_f226d3b1/turn_007_step.json",
+      "observation_char_len": 503,
+      "observation_utf8_bytes": 903,
+      "observation_sha256": "bab8309fcee71614436035c54ce1283ada2ebf8ad5d055bc3b76932744d506fd",
+      "available_actions_sha256": "1be0a70b750448d5fe747b94b3f47f3071b73c353c12f947175ce98f3e7c14c3",
+      "messages_sha256": null,
+      "file_utf8_bytes": 2014,
+      "file_sha256": "c3638ee13a94f423c8f23267f2911177e3f6fd7fc02eaefcca328db24a3d388c"
+    },
+    {
+      "session_id": "delta_case_a31_051_f226d3b1",
+      "after_teacher_step": 8,
+      "teacher_step_before": 9,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_051_f226d3b1/turn_008_step.json",
+      "observation_char_len": 412,
+      "observation_utf8_bytes": 648,
+      "observation_sha256": "0c152b597d31c4233bd23992658c00989077ed4fd76453bcbb747497bc9896b5",
+      "available_actions_sha256": "1be0a70b750448d5fe747b94b3f47f3071b73c353c12f947175ce98f3e7c14c3",
+      "messages_sha256": null,
+      "file_utf8_bytes": 1783,
+      "file_sha256": "5c508057dece27c5669fdb43f80f73070ae61ba9809ce5f4292d470e7f043a70"
+    },
+    {
+      "session_id": "delta_case_a31_051_f226d3b1",
+      "after_teacher_step": 9,
+      "teacher_step_before": 10,
+      "delivery_kind": "step",
+      "observation_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_051_f226d3b1/turn_009_step.json",
+      "observation_char_len": 17,
+      "observation_utf8_bytes": 47,
+      "observation_sha256": "896d4d3623dedd2601b5ea08fe3df1d1513a96dfc61d97bb279d6412dc337b3c",
+      "available_actions_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "messages_sha256": null,
+      "file_utf8_bytes": 935,
+      "file_sha256": "70676a04dfd06da63c10e7d104d72d82efa5f4a092081dae3bb144ff1865169e"
+    }
+  ],
+  "teacher_turns": [
+    {
+      "turn_1based": 2,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 能不能找下白色的洁牙仪，价格在350-400元之间。。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 872344280284 [SEP] 德国Degaba美白牙仪家用牙结石去除器冲牙菌斑牙垢污渍声波洁牙仪 [SEP] 429.0 to 459.0 [SEP] 714646249421 [SEP] 美牙仪牙齿美牙剂牙齿洁白牙仪器凝胶冷光白牙去黄牙除黑洁牙变白 [SEP] 19.0 to 98.0 [SEP] 926781036655 [SEP] 月儿湾洁牙仪洗牙齿硬垢神器家用电动清牙齿黄黑牙仪冲除烟渍杨子 [SEP] 39.0 to 49.0 [SEP] 911276914402 [SEP] 牙齿美白美牙仪去黄牙烟渍亮白凝胶官方正品洁牙仪美白去黄神器 [SEP] 68.0 to 198.0 [SEP] 846092640006 [SEP] 美牙仪牙齿美白凝胶高效洁白冷光美白牙仪去黄牙神器官网正品 [SEP] 98.0 to 228.0 [SEP] 894477910487 [SEP] 超声波洗牙器冲牙结石去除神器牙齿清洁仪家用洁牙仪除牙垢 [SEP] 64.0 to 82.0 [SEP] 941993048012 [SEP] 超声波洗牙器冲牙结石去除神器牙齿清洁仪家用洁牙仪除牙垢 [SEP] 64.0 to 82.0 [SEP] 698221316631 [SEP] 添健碧缇福冷光美牙仪牙齿美白凝胶仪器去除烟渍茶渍黄牙洁白凝露 [SEP] 43.0 to 100.0 [SEP] 857499911597 [SEP] 美牙仪凝胶添健碧缇福美牙齿美牙仪白冷光仪亮白去黄牙去黑牙洁白 [SEP] 28.0 to 398.0 [SEP] 944292642282 [SEP] Clnenr美牙仪牙齿美白去黄神器凝胶冷光洗洁牙仪官方正品 [SEP] 10.0 to 439.0 [SEP] 913647529373 [SEP] 超声波洗牙器冲牙家用洁牙去除牙石结石神器清洁牙齿污垢牙石仪 [SEP] 27.0 to 56.0 [SEP] 780768007265 [SEP] 洗牙仪超声波牙结石去除器去黄牙垢口臭牙渍神器电动牙刷冲洁牙器 [SEP] 25.0 to 45.0 [SEP] 769091794411 [SEP] 屈臣氏【扬子YANGZI】超声波牙齿清洁器洁牙仪清洁牙黄烟渍茶渍神 [SEP] 72.0 [SEP] 876077080139 [SEP] 汇力达超声波洗牙器冲牙结石去除神器家用洁牙仪清洁牙齿牙垢烟渍 [SEP] 35.0 to 69.0 [SEP] 898454718440 [SEP] 康佳超声波洗牙器冲牙洁牙去除除牙石结石神器清洁牙齿污垢牙石仪 [SEP] 339.0 [SEP] 891140106551 [SEP] 康佳超声波洗牙器冲牙洁牙去除除牙石结石神器清洁牙齿污垢牙石仪 [SEP] 339.0 [SEP] 919084757052 [SEP] 康佳超声波洗牙器冲牙洁牙去除除牙石结石神器清洁牙齿污垢牙石仪 [SEP] 199.0 [SEP] 867616110487 [SEP] 超声波洁牙器洗牙器牙结石去除神器家用牙齿清洁美牙仪祛牙垢烟渍 [SEP] 23.0 to 39.0 [SEP] 799954386697 [SEP] 超声波洁牙器牙结石牙垢去除器牙齿美白洗牙神器全自动家用美牙仪 [SEP] 93.0 [SEP] 924016348159 [SEP] 添健碧缇福美牙仪牙齿美白补充剂凝胶冷光去烟渍茶渍黄牙洁白凝露 [SEP] 19.0 to 98.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"872344280284\", \"714646249421\", \"926781036655\", \"911276914402\", \"846092640006\", \"894477910487\", \"941993048012\", \"698221316631\", \"857499911597\", \"944292642282\", \"913647529373\", \"780768007265\", \"769091794411\", \"876077080139\", \"898454718440\", \"891140106551\", \"919084757052\", \"867616110487\", \"799954386697\", \"924016348159\"]",
+      "policy_observation_sent": "Instruction: [SEP] 能不能找下白色的洁牙仪，价格在350-400元之间。。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 872344280284 [SEP] 德国Degaba美白牙仪家用牙结石去除器冲牙菌斑牙垢污渍声波洁牙仪 [SEP] 429.0 to 459.0 [SEP] 714646249421 [SEP] 美牙仪牙齿美牙剂牙齿洁白牙仪器凝胶冷光白牙去黄牙除黑洁牙变白 [SEP] 19.0 to 98.0 [SEP] 926781036655 [SEP] 月儿湾洁牙仪洗牙齿硬垢神器家用电动清牙齿黄黑牙仪冲除烟渍杨子 [SEP] 39.0 to 49.0 [SEP] 911276914402 [SEP] 牙齿美白美牙仪去黄牙烟渍亮白凝胶官方正品洁牙仪美白去黄神器 [SEP] 68.0 to 198.0 [SEP] 846092640006 [SEP] 美牙仪牙齿美白凝胶高效洁白冷光美白牙仪去黄牙神器官网正品 [SEP] 98.0 to 228.0 [SEP] 894477910487 [SEP] 超声波洗牙器冲牙结石去除神器牙齿清洁仪家用洁牙仪除牙垢 [SEP] 64.0 to 82.0 [SEP] 941993048012 [SEP] 超声波洗牙器冲牙结石去除神器牙齿清洁仪家用洁牙仪除牙垢 [SEP] 64.0 to 82.0 [SEP] 698221316631 [SEP] 添健碧缇福冷光美牙仪牙齿美白凝胶仪器去除烟渍茶渍黄牙洁白凝露 [SEP] 43.0 to 100.0 [SEP] 857499911597 [SEP] 美牙仪凝胶添健碧缇福美牙齿美牙仪白冷光仪亮白去黄牙去黑牙洁白 [SEP] 28.0 to 398.0 [SEP] 944292642282 [SEP] Clnenr美牙仪牙齿美白去黄神器凝胶冷光洗洁牙仪官方正品 [SEP] 10.0 to 439.0 [SEP] 913647529373 [SEP] 超声波洗牙器冲牙家用洁牙去除牙石结石神器清洁牙齿污垢牙石仪 [SEP] 27.0 to 56.0 [SEP] 780768007265 [SEP] 洗牙仪超声波牙结石去除器去黄牙垢口臭牙渍神器电动牙刷冲洁牙器 [SEP] 25.0 to 45.0 [SEP] 769091794411 [SEP] 屈臣氏【扬子YANGZI】超声波牙齿清洁器洁牙仪清洁牙黄烟渍茶渍神 [SEP] 72.0 [SEP] 876077080139 [SEP] 汇力达超声波洗牙器冲牙结石去除神器家用洁牙仪清洁牙齿牙垢烟渍 [SEP] 35.0 to 69.0 [SEP] 898454718440 [SEP] 康佳超声波洗牙器冲牙洁牙去除除牙石结石神器清洁牙齿污垢牙石仪 [SEP] 339.0 [SEP] 891140106551 [SEP] 康佳超声波洗牙器冲牙洁牙去除除牙石结石神器清洁牙齿污垢牙石仪 [SEP] 339.0 [SEP] 919084757052 [SEP] 康佳超声波洗牙器冲牙洁牙去除除牙石结石神器清洁牙齿污垢牙石仪 [SEP] 199.0 [SEP] 867616110487 [SEP] 超声波洁牙器洗牙器牙结石去除神器家用牙齿清洁美牙仪祛牙垢烟渍 [SEP] 23.0 to 39.0 [SEP] 799954386697 [SEP] 超声波洁牙器牙结石牙垢去除器牙齿美白洗牙神器全自动家用美牙仪 [SEP] 93.0 [SEP] 924016348159 [SEP] 添健碧缇福美牙仪牙齿美白补充剂凝胶冷光去烟渍茶渍黄牙洁白凝露 [SEP] 19.0 to 98.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"872344280284\", \"714646249421\", \"926781036655\", \"911276914402\", \"846092640006\", \"894477910487\", \"941993048012\", \"698221316631\", \"857499911597\", \"944292642282\", \"913647529373\", \"780768007265\", \"769091794411\", \"876077080139\", \"898454718440\", \"891140106551\", \"919084757052\", \"867616110487\", \"799954386697\", \"924016348159\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "next >",
+          "872344280284",
+          "714646249421",
+          "926781036655",
+          "911276914402",
+          "846092640006",
+          "894477910487",
+          "941993048012",
+          "698221316631",
+          "857499911597",
+          "944292642282",
+          "913647529373",
+          "780768007265",
+          "769091794411",
+          "876077080139",
+          "898454718440",
+          "891140106551",
+          "919084757052",
+          "867616110487",
+          "799954386697",
+          "924016348159"
+        ]
+      },
+      "raw_model_response": "Thought: 当前搜索词包含价格字符串“350-400”，导致首页结果多为低价冷光美牙仪或价格不在350-400元区间的洗牙器，未能匹配用户显式需求的白色洁牙仪以及画像中近期关注的日本产、带屏幕、可去除牙结石的高频声波洁牙仪偏好。我先返回搜索页，去掉价格文本并用核心品类和功能词重新检索。\nAction: click[back to search]",
+      "raw_extracted_action": "click[back to search]",
+      "normalized_action": "click[back to search]",
+      "executed_action": "click[back to search]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "WebShop [SEP] 能不能找下白色的洁牙仪，价格在350-400元之间。。 [SEP] 能不能找下白色的洁牙仪，价格在350-400元之间。。 [SEP] Search\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+      "post_step_observation_sent": "WebShop [SEP] 能不能找下白色的洁牙仪，价格在350-400元之间。。 [SEP] 能不能找下白色的洁牙仪，价格在350-400元之间。。 [SEP] Search\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+      "post_step_available_actions": {
+        "has_search_bar": true,
+        "clickables": [
+          "search"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "search",
+        "current_item_asin": null,
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {},
+        "option_insertion_order": [],
+        "group_revisit_counts": {},
+        "unselected_groups": [],
+        "single_valid_groups": {},
+        "initial_price_range": null,
+        "displayed_price": null,
+        "price_driver_group": null,
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": "白色 洁牙仪 350-400",
+        "no_progress_search_streak": 1,
+        "search_bounced_via_back_to_search": true,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "1f4821e247bccd15e5b6802d64f735e36a9aaf4dbbba26aab11febfe9d9559ab",
+      "latency_s": 0.0087,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_051_f226d3b1/turn_000_start.json",
+      "obs_file_sha256": "04d7c38a23ec26b98f274125e679854efff18d52b8743d293cfa2d6264564c7c",
+      "obs_file_utf8_bytes": 12475,
+      "obs_char_len": 1954,
+      "obs_utf8_bytes": 3176,
+      "obs_sha256": "1f4821e247bccd15e5b6802d64f735e36a9aaf4dbbba26aab11febfe9d9559ab",
+      "obs_available_actions_sha256": "f4106a0f51196bd099697cd685d7b573f1b1704fe03ca04820c77881ba14f39e",
+      "obs_messages_sha256": "995a439cbd73f6f4a661faff5e8d1ad2038cbcc89813bff86735f715d8400daa",
+      "teacher_ack_obs_file_sha256": "04d7c38a23ec26b9",
+      "teacher_ack_obs_sha256": "04d7c38a23ec26b9",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 1
+    },
+    {
+      "turn_1based": 3,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "WebShop [SEP] 能不能找下白色的洁牙仪，价格在350-400元之间。。 [SEP] 能不能找下白色的洁牙仪，价格在350-400元之间。。 [SEP] Search\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+      "policy_observation_sent": "WebShop [SEP] 能不能找下白色的洁牙仪，价格在350-400元之间。。 [SEP] 能不能找下白色的洁牙仪，价格在350-400元之间。。 [SEP] Search\n\n搜索功能是否可用: True\n\n可点击的按钮: []",
+      "available_actions": {
+        "has_search_bar": true,
+        "clickables": [
+          "search"
+        ]
+      },
+      "raw_model_response": "Thought: 结合用户显式需求的洁牙仪品类，以及用户近期关注的日本产、带屏幕、可去牙结石和高频声波洁牙等特征，我先使用不带价格文本的核心属性词进行检索，再从结果中筛选价格在350-400元之间且有白色规格的候选商品。\nAction: search[日本 洁牙仪 屏幕 声波 牙结石]",
+      "raw_extracted_action": "search[日本 洁牙仪 屏幕 声波 牙结石]",
+      "normalized_action": "search[日本 洁牙仪 屏幕 声波 牙结石]",
+      "executed_action": "search[日本 洁牙仪 屏幕 声波 牙结石]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 能不能找下白色的洁牙仪，价格在350-400元之间。。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 856115238349 [SEP] 日本の超声波洗牙器可视牙结石去除器洗牙齿污垢除牙石洁牙仪绿色 [SEP] 369.0 [SEP] 855976651365 [SEP] 日本yabake可视牙结石去除器洗牙齿污垢除牙石超声波洗牙器の白色 [SEP] 369.0 [SEP] 919084757052 [SEP] 康佳超声波洗牙器冲牙洁牙去除除牙石结石神器清洁牙齿污垢牙石仪 [SEP] 199.0 [SEP] 876077080139 [SEP] 汇力达超声波洗牙器冲牙结石去除神器家用洁牙仪清洁牙齿牙垢烟渍 [SEP] 35.0 to 69.0 [SEP] 673899525770 [SEP] 康佳超声波洗牙器冲牙洁牙去除除牙石结石神器清洁牙齿污垢牙石仪 [SEP] 339.0 [SEP] 891140106551 [SEP] 康佳超声波洗牙器冲牙洁牙去除除牙石结石神器清洁牙齿污垢牙石仪 [SEP] 339.0 [SEP] 898454718440 [SEP] 康佳超声波洗牙器冲牙洁牙去除除牙石结石神器清洁牙齿污垢牙石仪 [SEP] 339.0 [SEP] 894477910487 [SEP] 超声波洗牙器冲牙结石去除神器牙齿清洁仪家用洁牙仪除牙垢 [SEP] 64.0 to 82.0 [SEP] 941993048012 [SEP] 超声波洗牙器冲牙结石去除神器牙齿清洁仪家用洁牙仪除牙垢 [SEP] 64.0 to 82.0 [SEP] 902984611384 [SEP] 超声波洗牙器去除牙结石神器家用清洁牙齿机洁牙仪去冲牙石牙垢洗 [SEP] 389.0 [SEP] 920488894783 [SEP] 超声波洗牙器去除牙结石神器家用清洁牙齿机洁牙仪去冲牙石牙垢洗 [SEP] 499.0 [SEP] 872344280284 [SEP] 德国Degaba美白牙仪家用牙结石去除器冲牙菌斑牙垢污渍声波洁牙仪 [SEP] 429.0 to 459.0 [SEP] 727091343330 [SEP] 可视超声波洁牙器家用洗牙仪牙齿清洁美牙仪护理去牙结石牙渍牙黄 [SEP] 89.0 to 198.0 [SEP] 903869159997 [SEP] 超声波洁牙器去除牙结石神器洗牙齿冲污垢家用清洁仪机除牙垢牙石 [SEP] 399.0 [SEP] 867616110487 [SEP] 超声波洁牙器洗牙器牙结石去除神器家用牙齿清洁美牙仪祛牙垢烟渍 [SEP] 23.0 to 39.0 [SEP] 921274882964 [SEP] 超声波洁牙器黑牙黄牙洗牙器牙齿清洁仪祛烟渍茶渍牙结石洗牙器 [SEP] 138.0 to 158.0 [SEP] 855285199088 [SEP] 超声波洁牙器家用洁牙仪医用去除牙结石清洁牙污垢神器电动针头 [SEP] 12.0 to 19.0 [SEP] 850369571625 [SEP] 超声波洁牙器家用洁牙仪医用去除牙结石清洁牙污垢神器电动便携带 [SEP] 199.0 [SEP] 799954386697 [SEP] 超声波洁牙器牙结石牙垢去除器牙齿美白洗牙神器全自动家用美牙仪 [SEP] 93.0 [SEP] 913647529373 [SEP] 超声波洗牙器冲牙家用洁牙去除牙石结石神器清洁牙齿污垢牙石仪 [SEP] 27.0 to 56.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"856115238349\", \"855976651365\", \"919084757052\", \"876077080139\", \"673899525770\", \"891140106551\", \"898454718440\", \"894477910487\", \"941993048012\", \"902984611384\", \"920488894783\", \"872344280284\", \"727091343330\", \"903869159997\", \"867616110487\", \"921274882964\", \"855285199088\", \"850369571625\", \"799954386697\", \"913647529373\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 能不能找下白色的洁牙仪，价格在350-400元之间。。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 856115238349 [SEP] 日本の超声波洗牙器可视牙结石去除器洗牙齿污垢除牙石洁牙仪绿色 [SEP] 369.0 [SEP] 855976651365 [SEP] 日本yabake可视牙结石去除器洗牙齿污垢除牙石超声波洗牙器の白色 [SEP] 369.0 [SEP] 919084757052 [SEP] 康佳超声波洗牙器冲牙洁牙去除除牙石结石神器清洁牙齿污垢牙石仪 [SEP] 199.0 [SEP] 876077080139 [SEP] 汇力达超声波洗牙器冲牙结石去除神器家用洁牙仪清洁牙齿牙垢烟渍 [SEP] 35.0 to 69.0 [SEP] 673899525770 [SEP] 康佳超声波洗牙器冲牙洁牙去除除牙石结石神器清洁牙齿污垢牙石仪 [SEP] 339.0 [SEP] 891140106551 [SEP] 康佳超声波洗牙器冲牙洁牙去除除牙石结石神器清洁牙齿污垢牙石仪 [SEP] 339.0 [SEP] 898454718440 [SEP] 康佳超声波洗牙器冲牙洁牙去除除牙石结石神器清洁牙齿污垢牙石仪 [SEP] 339.0 [SEP] 894477910487 [SEP] 超声波洗牙器冲牙结石去除神器牙齿清洁仪家用洁牙仪除牙垢 [SEP] 64.0 to 82.0 [SEP] 941993048012 [SEP] 超声波洗牙器冲牙结石去除神器牙齿清洁仪家用洁牙仪除牙垢 [SEP] 64.0 to 82.0 [SEP] 902984611384 [SEP] 超声波洗牙器去除牙结石神器家用清洁牙齿机洁牙仪去冲牙石牙垢洗 [SEP] 389.0 [SEP] 920488894783 [SEP] 超声波洗牙器去除牙结石神器家用清洁牙齿机洁牙仪去冲牙石牙垢洗 [SEP] 499.0 [SEP] 872344280284 [SEP] 德国Degaba美白牙仪家用牙结石去除器冲牙菌斑牙垢污渍声波洁牙仪 [SEP] 429.0 to 459.0 [SEP] 727091343330 [SEP] 可视超声波洁牙器家用洗牙仪牙齿清洁美牙仪护理去牙结石牙渍牙黄 [SEP] 89.0 to 198.0 [SEP] 903869159997 [SEP] 超声波洁牙器去除牙结石神器洗牙齿冲污垢家用清洁仪机除牙垢牙石 [SEP] 399.0 [SEP] 867616110487 [SEP] 超声波洁牙器洗牙器牙结石去除神器家用牙齿清洁美牙仪祛牙垢烟渍 [SEP] 23.0 to 39.0 [SEP] 921274882964 [SEP] 超声波洁牙器黑牙黄牙洗牙器牙齿清洁仪祛烟渍茶渍牙结石洗牙器 [SEP] 138.0 to 158.0 [SEP] 855285199088 [SEP] 超声波洁牙器家用洁牙仪医用去除牙结石清洁牙污垢神器电动针头 [SEP] 12.0 to 19.0 [SEP] 850369571625 [SEP] 超声波洁牙器家用洁牙仪医用去除牙结石清洁牙污垢神器电动便携带 [SEP] 199.0 [SEP] 799954386697 [SEP] 超声波洁牙器牙结石牙垢去除器牙齿美白洗牙神器全自动家用美牙仪 [SEP] 93.0 [SEP] 913647529373 [SEP] 超声波洗牙器冲牙家用洁牙去除牙石结石神器清洁牙齿污垢牙石仪 [SEP] 27.0 to 56.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"856115238349\", \"855976651365\", \"919084757052\", \"876077080139\", \"673899525770\", \"891140106551\", \"898454718440\", \"894477910487\", \"941993048012\", \"902984611384\", \"920488894783\", \"872344280284\", \"727091343330\", \"903869159997\", \"867616110487\", \"921274882964\", \"855285199088\", \"850369571625\", \"799954386697\", \"913647529373\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "next >",
+          "856115238349",
+          "855976651365",
+          "919084757052",
+          "876077080139",
+          "673899525770",
+          "891140106551",
+          "898454718440",
+          "894477910487",
+          "941993048012",
+          "902984611384",
+          "920488894783",
+          "872344280284",
+          "727091343330",
+          "903869159997",
+          "867616110487",
+          "921274882964",
+          "855285199088",
+          "850369571625",
+          "799954386697",
+          "913647529373"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "results",
+        "current_item_asin": null,
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {},
+        "option_insertion_order": [],
+        "group_revisit_counts": {},
+        "unselected_groups": [],
+        "single_valid_groups": {},
+        "initial_price_range": null,
+        "displayed_price": null,
+        "price_driver_group": null,
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": "日本 洁牙仪 屏幕 声波 牙结石",
+        "no_progress_search_streak": 1,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "0989fd67bb25bf5b8c5601617cb5db903bf5992abca07beca5da08dd6ac899b3",
+      "latency_s": 0.0201,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_051_f226d3b1/turn_001_step.json",
+      "obs_file_sha256": "242bdf1f2e96f5c13ef645dd6e11759500c18e61a434a763d04e11089950efdd",
+      "obs_file_utf8_bytes": 1188,
+      "obs_char_len": 116,
+      "obs_utf8_bytes": 224,
+      "obs_sha256": "0989fd67bb25bf5b8c5601617cb5db903bf5992abca07beca5da08dd6ac899b3",
+      "obs_available_actions_sha256": "e6398a35d6641cb51fe81c4c8b3590ddc75704235854a3894b95eee3ef5abc77",
+      "obs_messages_sha256": null,
+      "teacher_ack_obs_file_sha256": "242bdf1f2e96f5c1",
+      "teacher_ack_obs_sha256": "242bdf1f2e96f5c1",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 2
+    },
+    {
+      "turn_1based": 4,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 能不能找下白色的洁牙仪，价格在350-400元之间。。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 856115238349 [SEP] 日本の超声波洗牙器可视牙结石去除器洗牙齿污垢除牙石洁牙仪绿色 [SEP] 369.0 [SEP] 855976651365 [SEP] 日本yabake可视牙结石去除器洗牙齿污垢除牙石超声波洗牙器の白色 [SEP] 369.0 [SEP] 919084757052 [SEP] 康佳超声波洗牙器冲牙洁牙去除除牙石结石神器清洁牙齿污垢牙石仪 [SEP] 199.0 [SEP] 876077080139 [SEP] 汇力达超声波洗牙器冲牙结石去除神器家用洁牙仪清洁牙齿牙垢烟渍 [SEP] 35.0 to 69.0 [SEP] 673899525770 [SEP] 康佳超声波洗牙器冲牙洁牙去除除牙石结石神器清洁牙齿污垢牙石仪 [SEP] 339.0 [SEP] 891140106551 [SEP] 康佳超声波洗牙器冲牙洁牙去除除牙石结石神器清洁牙齿污垢牙石仪 [SEP] 339.0 [SEP] 898454718440 [SEP] 康佳超声波洗牙器冲牙洁牙去除除牙石结石神器清洁牙齿污垢牙石仪 [SEP] 339.0 [SEP] 894477910487 [SEP] 超声波洗牙器冲牙结石去除神器牙齿清洁仪家用洁牙仪除牙垢 [SEP] 64.0 to 82.0 [SEP] 941993048012 [SEP] 超声波洗牙器冲牙结石去除神器牙齿清洁仪家用洁牙仪除牙垢 [SEP] 64.0 to 82.0 [SEP] 902984611384 [SEP] 超声波洗牙器去除牙结石神器家用清洁牙齿机洁牙仪去冲牙石牙垢洗 [SEP] 389.0 [SEP] 920488894783 [SEP] 超声波洗牙器去除牙结石神器家用清洁牙齿机洁牙仪去冲牙石牙垢洗 [SEP] 499.0 [SEP] 872344280284 [SEP] 德国Degaba美白牙仪家用牙结石去除器冲牙菌斑牙垢污渍声波洁牙仪 [SEP] 429.0 to 459.0 [SEP] 727091343330 [SEP] 可视超声波洁牙器家用洗牙仪牙齿清洁美牙仪护理去牙结石牙渍牙黄 [SEP] 89.0 to 198.0 [SEP] 903869159997 [SEP] 超声波洁牙器去除牙结石神器洗牙齿冲污垢家用清洁仪机除牙垢牙石 [SEP] 399.0 [SEP] 867616110487 [SEP] 超声波洁牙器洗牙器牙结石去除神器家用牙齿清洁美牙仪祛牙垢烟渍 [SEP] 23.0 to 39.0 [SEP] 921274882964 [SEP] 超声波洁牙器黑牙黄牙洗牙器牙齿清洁仪祛烟渍茶渍牙结石洗牙器 [SEP] 138.0 to 158.0 [SEP] 855285199088 [SEP] 超声波洁牙器家用洁牙仪医用去除牙结石清洁牙污垢神器电动针头 [SEP] 12.0 to 19.0 [SEP] 850369571625 [SEP] 超声波洁牙器家用洁牙仪医用去除牙结石清洁牙污垢神器电动便携带 [SEP] 199.0 [SEP] 799954386697 [SEP] 超声波洁牙器牙结石牙垢去除器牙齿美白洗牙神器全自动家用美牙仪 [SEP] 93.0 [SEP] 913647529373 [SEP] 超声波洗牙器冲牙家用洁牙去除牙石结石神器清洁牙齿污垢牙石仪 [SEP] 27.0 to 56.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"856115238349\", \"855976651365\", \"919084757052\", \"876077080139\", \"673899525770\", \"891140106551\", \"898454718440\", \"894477910487\", \"941993048012\", \"902984611384\", \"920488894783\", \"872344280284\", \"727091343330\", \"903869159997\", \"867616110487\", \"921274882964\", \"855285199088\", \"850369571625\", \"799954386697\", \"913647529373\"]",
+      "policy_observation_sent": "Instruction: [SEP] 能不能找下白色的洁牙仪，价格在350-400元之间。。 [SEP] Back to Search [SEP] Page 1 (Total results: 150) [SEP] Next > [SEP] 856115238349 [SEP] 日本の超声波洗牙器可视牙结石去除器洗牙齿污垢除牙石洁牙仪绿色 [SEP] 369.0 [SEP] 855976651365 [SEP] 日本yabake可视牙结石去除器洗牙齿污垢除牙石超声波洗牙器の白色 [SEP] 369.0 [SEP] 919084757052 [SEP] 康佳超声波洗牙器冲牙洁牙去除除牙石结石神器清洁牙齿污垢牙石仪 [SEP] 199.0 [SEP] 876077080139 [SEP] 汇力达超声波洗牙器冲牙结石去除神器家用洁牙仪清洁牙齿牙垢烟渍 [SEP] 35.0 to 69.0 [SEP] 673899525770 [SEP] 康佳超声波洗牙器冲牙洁牙去除除牙石结石神器清洁牙齿污垢牙石仪 [SEP] 339.0 [SEP] 891140106551 [SEP] 康佳超声波洗牙器冲牙洁牙去除除牙石结石神器清洁牙齿污垢牙石仪 [SEP] 339.0 [SEP] 898454718440 [SEP] 康佳超声波洗牙器冲牙洁牙去除除牙石结石神器清洁牙齿污垢牙石仪 [SEP] 339.0 [SEP] 894477910487 [SEP] 超声波洗牙器冲牙结石去除神器牙齿清洁仪家用洁牙仪除牙垢 [SEP] 64.0 to 82.0 [SEP] 941993048012 [SEP] 超声波洗牙器冲牙结石去除神器牙齿清洁仪家用洁牙仪除牙垢 [SEP] 64.0 to 82.0 [SEP] 902984611384 [SEP] 超声波洗牙器去除牙结石神器家用清洁牙齿机洁牙仪去冲牙石牙垢洗 [SEP] 389.0 [SEP] 920488894783 [SEP] 超声波洗牙器去除牙结石神器家用清洁牙齿机洁牙仪去冲牙石牙垢洗 [SEP] 499.0 [SEP] 872344280284 [SEP] 德国Degaba美白牙仪家用牙结石去除器冲牙菌斑牙垢污渍声波洁牙仪 [SEP] 429.0 to 459.0 [SEP] 727091343330 [SEP] 可视超声波洁牙器家用洗牙仪牙齿清洁美牙仪护理去牙结石牙渍牙黄 [SEP] 89.0 to 198.0 [SEP] 903869159997 [SEP] 超声波洁牙器去除牙结石神器洗牙齿冲污垢家用清洁仪机除牙垢牙石 [SEP] 399.0 [SEP] 867616110487 [SEP] 超声波洁牙器洗牙器牙结石去除神器家用牙齿清洁美牙仪祛牙垢烟渍 [SEP] 23.0 to 39.0 [SEP] 921274882964 [SEP] 超声波洁牙器黑牙黄牙洗牙器牙齿清洁仪祛烟渍茶渍牙结石洗牙器 [SEP] 138.0 to 158.0 [SEP] 855285199088 [SEP] 超声波洁牙器家用洁牙仪医用去除牙结石清洁牙污垢神器电动针头 [SEP] 12.0 to 19.0 [SEP] 850369571625 [SEP] 超声波洁牙器家用洁牙仪医用去除牙结石清洁牙污垢神器电动便携带 [SEP] 199.0 [SEP] 799954386697 [SEP] 超声波洁牙器牙结石牙垢去除器牙齿美白洗牙神器全自动家用美牙仪 [SEP] 93.0 [SEP] 913647529373 [SEP] 超声波洗牙器冲牙家用洁牙去除牙石结石神器清洁牙齿污垢牙石仪 [SEP] 27.0 to 56.0\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"next >\", \"856115238349\", \"855976651365\", \"919084757052\", \"876077080139\", \"673899525770\", \"891140106551\", \"898454718440\", \"894477910487\", \"941993048012\", \"902984611384\", \"920488894783\", \"872344280284\", \"727091343330\", \"903869159997\", \"867616110487\", \"921274882964\", \"855285199088\", \"850369571625\", \"799954386697\", \"913647529373\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "next >",
+          "856115238349",
+          "855976651365",
+          "919084757052",
+          "876077080139",
+          "673899525770",
+          "891140106551",
+          "898454718440",
+          "894477910487",
+          "941993048012",
+          "902984611384",
+          "920488894783",
+          "872344280284",
+          "727091343330",
+          "903869159997",
+          "867616110487",
+          "921274882964",
+          "855285199088",
+          "850369571625",
+          "799954386697",
+          "913647529373"
+        ]
+      },
+      "raw_model_response": "Thought: 搜索结果中商品855976651365（日本yabake可视牙结石去除器洗牙齿污垢除牙石超声波洗牙器の白色）列表页标价369.0元，处于350-400元区间内，且标题明确包含“白色”“日本”“可视”“牙结石去除器”“超声波”等与用户显式需求和画像软偏好高度契合的信息。我先进入其详情页核验具体规格、功能和参数。\nAction: click[855976651365]",
+      "raw_extracted_action": "click[855976651365]",
+      "normalized_action": "click[855976651365]",
+      "executed_action": "click[855976651365]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 能不能找下白色的洁牙仪，价格在350-400元之间。。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 时尚白_可视の洁牙仪 [SEP] 日本yabake可视牙结石去除器洗牙齿污垢除牙石超声波洗牙器の白色 [SEP] 价格: 369.0 [SEP] 店铺: yabake品牌工作室 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"时尚白_可视の洁牙仪\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 能不能找下白色的洁牙仪，价格在350-400元之间。。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 时尚白_可视の洁牙仪 [SEP] 日本yabake可视牙结石去除器洗牙齿污垢除牙石超声波洗牙器の白色 [SEP] 价格: 369.0 [SEP] 店铺: yabake品牌工作室 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"颜色分类(未选中；仅1个可选项 '时尚白_可视の洁牙仪'，不会自动选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"时尚白_可视の洁牙仪\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "时尚白_可视の洁牙仪"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item",
+        "current_item_asin": "855976651365",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {},
+        "option_insertion_order": [],
+        "group_revisit_counts": {},
+        "unselected_groups": [
+          "颜色分类"
+        ],
+        "single_valid_groups": {
+          "颜色分类": "时尚白_可视の洁牙仪"
+        },
+        "initial_price_range": {
+          "low": 369.0,
+          "high": 369.0,
+          "is_range": false,
+          "raw_text": "369.0"
+        },
+        "displayed_price": {
+          "low": 369.0,
+          "high": 369.0,
+          "is_range": false,
+          "raw_text": "369.0"
+        },
+        "price_driver_group": null,
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "223586e3d2309d318a49865595f9282bbb0d8de30291030ddfd644fed4c991d8",
+      "latency_s": 0.0127,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_051_f226d3b1/turn_002_step.json",
+      "obs_file_sha256": "dbf1150cfd966ab10ee2fa62ca704e6bdaa9f1e2b6d8e00a76063ef4942e54df",
+      "obs_file_utf8_bytes": 4653,
+      "obs_char_len": 1913,
+      "obs_utf8_bytes": 3151,
+      "obs_sha256": "223586e3d2309d318a49865595f9282bbb0d8de30291030ddfd644fed4c991d8",
+      "obs_available_actions_sha256": "14723827e8d48e9a6486e8326ffefc8879b3da07323e5a5ac4d6132f7d8be09b",
+      "obs_messages_sha256": null,
+      "teacher_ack_obs_file_sha256": "dbf1150cfd966ab1",
+      "teacher_ack_obs_sha256": "dbf1150cfd966ab1",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 3
+    },
+    {
+      "turn_1based": 5,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 能不能找下白色的洁牙仪，价格在350-400元之间。。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 时尚白_可视の洁牙仪 [SEP] 日本yabake可视牙结石去除器洗牙齿污垢除牙石超声波洗牙器の白色 [SEP] 价格: 369.0 [SEP] 店铺: yabake品牌工作室 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"时尚白_可视の洁牙仪\"]",
+      "policy_observation_sent": "Instruction: [SEP] 能不能找下白色的洁牙仪，价格在350-400元之间。。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 时尚白_可视の洁牙仪 [SEP] 日本yabake可视牙结石去除器洗牙齿污垢除牙石超声波洗牙器の白色 [SEP] 价格: 369.0 [SEP] 店铺: yabake品牌工作室 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"颜色分类(未选中；仅1个可选项 '时尚白_可视の洁牙仪'，不会自动选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"时尚白_可视の洁牙仪\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "时尚白_可视の洁牙仪"
+        ]
+      },
+      "raw_model_response": "Thought: 该商品855976651365仅有唯一颜色分类选项“时尚白_可视の洁牙仪”，价格为369.0元，符合350-400元和白色的显式要求。我先查看Features核验其产地、是否带屏幕及声波洁牙等详细参数。\nAction: click[features]",
+      "raw_extracted_action": "click[features]",
+      "normalized_action": "click[features]",
+      "executed_action": "click[features]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 能不能找下白色的洁牙仪，价格在350-400元之间。。 [SEP] Back to Search [SEP] < Prev [SEP] \n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 能不能找下白色的洁牙仪，价格在350-400元之间。。 [SEP] Back to Search [SEP] < Prev [SEP] \n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item_sub",
+        "current_item_asin": "855976651365",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {},
+        "option_insertion_order": [],
+        "group_revisit_counts": {},
+        "unselected_groups": [
+          "颜色分类"
+        ],
+        "single_valid_groups": {
+          "颜色分类": "时尚白_可视の洁牙仪"
+        },
+        "initial_price_range": {
+          "low": 369.0,
+          "high": 369.0,
+          "is_range": false,
+          "raw_text": "369.0"
+        },
+        "displayed_price": {
+          "low": 369.0,
+          "high": 369.0,
+          "is_range": false,
+          "raw_text": "369.0"
+        },
+        "price_driver_group": null,
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "bab8309fcee71614436035c54ce1283ada2ebf8ad5d055bc3b76932744d506fd",
+      "latency_s": 0.0037,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_051_f226d3b1/turn_003_step.json",
+      "obs_file_sha256": "e249eb0c7302b76534b04891646004fb42506a1056a3621e6bba017480995940",
+      "obs_file_utf8_bytes": 2020,
+      "obs_char_len": 503,
+      "obs_utf8_bytes": 903,
+      "obs_sha256": "bab8309fcee71614436035c54ce1283ada2ebf8ad5d055bc3b76932744d506fd",
+      "obs_available_actions_sha256": "1be0a70b750448d5fe747b94b3f47f3071b73c353c12f947175ce98f3e7c14c3",
+      "obs_messages_sha256": null,
+      "teacher_ack_obs_file_sha256": "e249eb0c7302b765",
+      "teacher_ack_obs_sha256": "e249eb0c7302b765",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 4
+    },
+    {
+      "turn_1based": 6,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 能不能找下白色的洁牙仪，价格在350-400元之间。。 [SEP] Back to Search [SEP] < Prev [SEP] \n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+      "policy_observation_sent": "Instruction: [SEP] 能不能找下白色的洁牙仪，价格在350-400元之间。。 [SEP] Back to Search [SEP] < Prev [SEP] \n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev"
+        ]
+      },
+      "raw_model_response": "Thought: Features页面为空，我返回商品855976651365详情页，继续查看Description核验商品具体说明。\nAction: click[< prev]",
+      "raw_extracted_action": "click[< prev]",
+      "normalized_action": "click[< prev]",
+      "executed_action": "click[< prev]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 能不能找下白色的洁牙仪，价格在350-400元之间。。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 时尚白_可视の洁牙仪 [SEP] 日本yabake可视牙结石去除器洗牙齿污垢除牙石超声波洗牙器の白色 [SEP] 价格: 369.0 [SEP] 店铺: yabake品牌工作室 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"时尚白_可视の洁牙仪\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 能不能找下白色的洁牙仪，价格在350-400元之间。。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 时尚白_可视の洁牙仪 [SEP] 日本yabake可视牙结石去除器洗牙齿污垢除牙石超声波洗牙器の白色 [SEP] 价格: 369.0 [SEP] 店铺: yabake品牌工作室 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"颜色分类(未选中；仅1个可选项 '时尚白_可视の洁牙仪'，不会自动选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"时尚白_可视の洁牙仪\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "时尚白_可视の洁牙仪"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item",
+        "current_item_asin": "855976651365",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {},
+        "option_insertion_order": [],
+        "group_revisit_counts": {},
+        "unselected_groups": [
+          "颜色分类"
+        ],
+        "single_valid_groups": {
+          "颜色分类": "时尚白_可视の洁牙仪"
+        },
+        "initial_price_range": {
+          "low": 369.0,
+          "high": 369.0,
+          "is_range": false,
+          "raw_text": "369.0"
+        },
+        "displayed_price": {
+          "low": 369.0,
+          "high": 369.0,
+          "is_range": false,
+          "raw_text": "369.0"
+        },
+        "price_driver_group": null,
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "a1cd2b73f968c70214ca21df00abc7be5a9013b9affb4b7212188b9ca26c623d",
+      "latency_s": 0.0063,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_051_f226d3b1/turn_004_step.json",
+      "obs_file_sha256": "452c92b872a2210310e6874723ff80b5b9ec183639b6c372292a95c4f0804882",
+      "obs_file_utf8_bytes": 1197,
+      "obs_char_len": 142,
+      "obs_utf8_bytes": 210,
+      "obs_sha256": "a1cd2b73f968c70214ca21df00abc7be5a9013b9affb4b7212188b9ca26c623d",
+      "obs_available_actions_sha256": "7da70331bee5d88a1537268984b6dea96493e74120a305a4c569dc26d592bd06",
+      "obs_messages_sha256": null,
+      "teacher_ack_obs_file_sha256": "452c92b872a22103",
+      "teacher_ack_obs_sha256": "452c92b872a22103",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 5
+    },
+    {
+      "turn_1based": 7,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 能不能找下白色的洁牙仪，价格在350-400元之间。。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 时尚白_可视の洁牙仪 [SEP] 日本yabake可视牙结石去除器洗牙齿污垢除牙石超声波洗牙器の白色 [SEP] 价格: 369.0 [SEP] 店铺: yabake品牌工作室 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"时尚白_可视の洁牙仪\"]",
+      "policy_observation_sent": "Instruction: [SEP] 能不能找下白色的洁牙仪，价格在350-400元之间。。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 时尚白_可视の洁牙仪 [SEP] 日本yabake可视牙结石去除器洗牙齿污垢除牙石超声波洗牙器の白色 [SEP] 价格: 369.0 [SEP] 店铺: yabake品牌工作室 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"颜色分类(未选中；仅1个可选项 '时尚白_可视の洁牙仪'，不会自动选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"时尚白_可视の洁牙仪\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "时尚白_可视の洁牙仪"
+        ]
+      },
+      "raw_model_response": "Thought: 我点击Description查看商品855976651365的详细说明，核实产地、可视屏幕、高频声波洁牙功能及材质等信息。\nAction: click[description]",
+      "raw_extracted_action": "click[description]",
+      "normalized_action": "click[description]",
+      "executed_action": "click[description]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 能不能找下白色的洁牙仪，价格在350-400元之间。。 [SEP] Back to Search [SEP] < Prev [SEP] 日本yabake可视牙结石去除器洗牙齿污垢除牙石超声波洗牙器の白色\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 能不能找下白色的洁牙仪，价格在350-400元之间。。 [SEP] Back to Search [SEP] < Prev [SEP] 日本yabake可视牙结石去除器洗牙齿污垢除牙石超声波洗牙器の白色\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item_sub",
+        "current_item_asin": "855976651365",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {},
+        "option_insertion_order": [],
+        "group_revisit_counts": {},
+        "unselected_groups": [
+          "颜色分类"
+        ],
+        "single_valid_groups": {
+          "颜色分类": "时尚白_可视の洁牙仪"
+        },
+        "initial_price_range": {
+          "low": 369.0,
+          "high": 369.0,
+          "is_range": false,
+          "raw_text": "369.0"
+        },
+        "displayed_price": {
+          "low": 369.0,
+          "high": 369.0,
+          "is_range": false,
+          "raw_text": "369.0"
+        },
+        "price_driver_group": null,
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "bab8309fcee71614436035c54ce1283ada2ebf8ad5d055bc3b76932744d506fd",
+      "latency_s": 0.0065,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_051_f226d3b1/turn_005_step.json",
+      "obs_file_sha256": "c31650cd9e2382d16d2ba5dca7d54e1c8bfaee53b324a8f75c502262b27964c1",
+      "obs_file_utf8_bytes": 2014,
+      "obs_char_len": 503,
+      "obs_utf8_bytes": 903,
+      "obs_sha256": "bab8309fcee71614436035c54ce1283ada2ebf8ad5d055bc3b76932744d506fd",
+      "obs_available_actions_sha256": "1be0a70b750448d5fe747b94b3f47f3071b73c353c12f947175ce98f3e7c14c3",
+      "obs_messages_sha256": null,
+      "teacher_ack_obs_file_sha256": "c31650cd9e2382d1",
+      "teacher_ack_obs_sha256": "c31650cd9e2382d1",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 6
+    },
+    {
+      "turn_1based": 8,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 能不能找下白色的洁牙仪，价格在350-400元之间。。 [SEP] Back to Search [SEP] < Prev [SEP] 日本yabake可视牙结石去除器洗牙齿污垢除牙石超声波洗牙器の白色\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+      "policy_observation_sent": "Instruction: [SEP] 能不能找下白色的洁牙仪，价格在350-400元之间。。 [SEP] Back to Search [SEP] < Prev [SEP] 日本yabake可视牙结石去除器洗牙齿污垢除牙石超声波洗牙器の白色\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev"
+        ]
+      },
+      "raw_model_response": "Thought: Description页面显示商品为“日本yabake可视牙结石去除器洗牙齿污垢除牙石超声波洗牙器の白色”，结合详情页标价369.0元和唯一颜色规格“时尚白_可视の洁牙仪”，该商品完全满足白色洁牙仪及350-400元区间的显式需求，也贴合用户关注日本、可视、超声波去牙结石等偏好。我返回详情页选中对应白色规格准备购买。\nAction: click[< prev]",
+      "raw_extracted_action": "click[< prev]",
+      "normalized_action": "click[< prev]",
+      "executed_action": "click[< prev]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 能不能找下白色的洁牙仪，价格在350-400元之间。。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 时尚白_可视の洁牙仪 [SEP] 日本yabake可视牙结石去除器洗牙齿污垢除牙石超声波洗牙器の白色 [SEP] 价格: 369.0 [SEP] 店铺: yabake品牌工作室 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"时尚白_可视の洁牙仪\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 能不能找下白色的洁牙仪，价格在350-400元之间。。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 时尚白_可视の洁牙仪 [SEP] 日本yabake可视牙结石去除器洗牙齿污垢除牙石超声波洗牙器の白色 [SEP] 价格: 369.0 [SEP] 店铺: yabake品牌工作室 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"颜色分类(未选中；仅1个可选项 '时尚白_可视の洁牙仪'，不会自动选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"时尚白_可视の洁牙仪\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "时尚白_可视の洁牙仪"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item",
+        "current_item_asin": "855976651365",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {},
+        "option_insertion_order": [],
+        "group_revisit_counts": {},
+        "unselected_groups": [
+          "颜色分类"
+        ],
+        "single_valid_groups": {
+          "颜色分类": "时尚白_可视の洁牙仪"
+        },
+        "initial_price_range": {
+          "low": 369.0,
+          "high": 369.0,
+          "is_range": false,
+          "raw_text": "369.0"
+        },
+        "displayed_price": {
+          "low": 369.0,
+          "high": 369.0,
+          "is_range": false,
+          "raw_text": "369.0"
+        },
+        "price_driver_group": null,
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "075f4adbdd255a23dc30cb29bbaf73b468abd43e08d8d3c15b1a10f57032d9c3",
+      "latency_s": 0.0062,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_051_f226d3b1/turn_006_step.json",
+      "obs_file_sha256": "c71e722302c14804900b3c644b0fcfc49c77f89e8fae41f9a398595cfab9a5dc",
+      "obs_file_utf8_bytes": 1287,
+      "obs_char_len": 175,
+      "obs_utf8_bytes": 297,
+      "obs_sha256": "075f4adbdd255a23dc30cb29bbaf73b468abd43e08d8d3c15b1a10f57032d9c3",
+      "obs_available_actions_sha256": "7da70331bee5d88a1537268984b6dea96493e74120a305a4c569dc26d592bd06",
+      "obs_messages_sha256": null,
+      "teacher_ack_obs_file_sha256": "c71e722302c14804",
+      "teacher_ack_obs_sha256": "c71e722302c14804",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 7
+    },
+    {
+      "turn_1based": 9,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 能不能找下白色的洁牙仪，价格在350-400元之间。。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 时尚白_可视の洁牙仪 [SEP] 日本yabake可视牙结石去除器洗牙齿污垢除牙石超声波洗牙器の白色 [SEP] 价格: 369.0 [SEP] 店铺: yabake品牌工作室 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"时尚白_可视の洁牙仪\"]",
+      "policy_observation_sent": "Instruction: [SEP] 能不能找下白色的洁牙仪，价格在350-400元之间。。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 时尚白_可视の洁牙仪 [SEP] 日本yabake可视牙结石去除器洗牙齿污垢除牙石超声波洗牙器の白色 [SEP] 价格: 369.0 [SEP] 店铺: yabake品牌工作室 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"颜色分类(未选中；仅1个可选项 '时尚白_可视の洁牙仪'，不会自动选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"时尚白_可视の洁牙仪\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "时尚白_可视の洁牙仪"
+        ]
+      },
+      "raw_model_response": "Thought: 当前已选规格为空，且购买前需要显式选择白色规格。我点击颜色分类选项“时尚白_可视の洁牙仪”。\nAction: click[时尚白_可视の洁牙仪]",
+      "raw_extracted_action": "click[时尚白_可视の洁牙仪]",
+      "normalized_action": "click[时尚白_可视の洁牙仪]",
+      "executed_action": "click[时尚白_可视の洁牙仪]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Instruction: [SEP] 能不能找下白色的洁牙仪，价格在350-400元之间。。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 时尚白_可视の洁牙仪 [SEP] 日本yabake可视牙结石去除器洗牙齿污垢除牙石超声波洗牙器の白色 [SEP] 价格: 369 [SEP] 店铺: yabake品牌工作室 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"时尚白_可视の洁牙仪\"]",
+      "post_step_observation_sent": "Instruction: [SEP] 能不能找下白色的洁牙仪，价格在350-400元之间。。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 时尚白_可视の洁牙仪 [SEP] 日本yabake可视牙结石去除器洗牙齿污垢除牙石超声波洗牙器の白色 [SEP] 价格: 369 [SEP] 店铺: yabake品牌工作室 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"颜色分类\": \"时尚白_可视の洁牙仪\"} | 未选规格组: []\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"时尚白_可视の洁牙仪\"]",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "时尚白_可视の洁牙仪"
+        ]
+      },
+      "step_done": false,
+      "terminated_by": null,
+      "tracker_state_snapshot": {
+        "page_type": "item",
+        "current_item_asin": "855976651365",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {
+          "颜色分类": "时尚白_可视の洁牙仪"
+        },
+        "option_insertion_order": [
+          "颜色分类"
+        ],
+        "group_revisit_counts": {},
+        "unselected_groups": [],
+        "single_valid_groups": {
+          "颜色分类": "时尚白_可视の洁牙仪"
+        },
+        "initial_price_range": {
+          "low": 369.0,
+          "high": 369.0,
+          "is_range": false,
+          "raw_text": "369.0"
+        },
+        "displayed_price": {
+          "low": 369.0,
+          "high": 369.0,
+          "is_range": false,
+          "raw_text": "369"
+        },
+        "price_driver_group": "颜色分类",
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "bab8309fcee71614436035c54ce1283ada2ebf8ad5d055bc3b76932744d506fd",
+      "latency_s": 0.0073,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_051_f226d3b1/turn_007_step.json",
+      "obs_file_sha256": "c3638ee13a94f423c8f23267f2911177e3f6fd7fc02eaefcca328db24a3d388c",
+      "obs_file_utf8_bytes": 2014,
+      "obs_char_len": 503,
+      "obs_utf8_bytes": 903,
+      "obs_sha256": "bab8309fcee71614436035c54ce1283ada2ebf8ad5d055bc3b76932744d506fd",
+      "obs_available_actions_sha256": "1be0a70b750448d5fe747b94b3f47f3071b73c353c12f947175ce98f3e7c14c3",
+      "obs_messages_sha256": null,
+      "teacher_ack_obs_file_sha256": "c3638ee13a94f423",
+      "teacher_ack_obs_sha256": "c3638ee13a94f423",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 8
+    },
+    {
+      "turn_1based": 10,
+      "actor": "teacher_sub_delta_a31",
+      "policy_observation_raw": "Instruction: [SEP] 能不能找下白色的洁牙仪，价格在350-400元之间。。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 时尚白_可视の洁牙仪 [SEP] 日本yabake可视牙结石去除器洗牙齿污垢除牙石超声波洗牙器の白色 [SEP] 价格: 369 [SEP] 店铺: yabake品牌工作室 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"时尚白_可视の洁牙仪\"]",
+      "policy_observation_sent": "Instruction: [SEP] 能不能找下白色的洁牙仪，价格在350-400元之间。。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 时尚白_可视の洁牙仪 [SEP] 日本yabake可视牙结石去除器洗牙齿污垢除牙石超声波洗牙器の白色 [SEP] 价格: 369 [SEP] 店铺: yabake品牌工作室 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {\"颜色分类\": \"时尚白_可视の洁牙仪\"} | 未选规格组: []\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"时尚白_可视の洁牙仪\"]",
+      "available_actions": {
+        "has_search_bar": false,
+        "clickables": [
+          "back to search",
+          "< prev",
+          "description",
+          "features",
+          "reviews",
+          "buy now",
+          "时尚白_可视の洁牙仪"
+        ]
+      },
+      "raw_model_response": "Thought: 已显式选中商品855976651365的唯一规格“时尚白_可视の洁牙仪”，无未选规格组，页面价格显示为369元，处于用户要求的350-400元区间内，且符合白色洁牙仪以及日本、可视、超声波去牙结石等偏好特征。我现在点击Buy Now完成购买。\nAction: click[buy now]",
+      "raw_extracted_action": "click[buy now]",
+      "normalized_action": "click[buy now]",
+      "executed_action": "click[buy now]",
+      "sent_to_env": true,
+      "action_valid": true,
+      "harness_intervention": "none",
+      "intervention_category": "none",
+      "intervention_reason": null,
+      "post_step_observation_raw": "Thank you for shopping with us! [SEP] 能不能找下白色的洁牙仪，价格在350-400元之间。。 [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] 855976651365 [SEP] options [SEP] {\"\\u989c\\u8272\\u5206\\u7c7b\": \"\\u65f6\\u5c1a\\u767d_\\u53ef\\u89c6\\u306e\\u6d01\\u7259\\u4eea\"} [SEP] attrs [SEP] None [SEP] category [SEP] None [SEP] query [SEP] None [SEP] product category [SEP] None [SEP] Target [SEP] asin [SEP] options [SEP] attrs [SEP] price upper [SEP] instuction text [SEP] category [SEP] product category [SEP] query [SEP] Goal [SEP] None [SEP] Reward [SEP] Your score (min 0.0, max 1.0) [SEP] 1.0 [SEP] Reward Details [SEP] None\n\n搜索功能是否可用: False\n\n可点击的按钮: []",
+      "post_step_observation_sent": "Thank you for shopping with us! [SEP] 能不能找下白色的洁牙仪，价格在350-400元之间。。 [SEP] None [SEP] (Paste it in your MTurk interface.) [SEP] Purchased [SEP] asin [SEP] 855976651365 [SEP] options [SEP] {\"\\u989c\\u8272\\u5206\\u7c7b\": \"\\u65f6\\u5c1a\\u767d_\\u53ef\\u89c6\\u306e\\u6d01\\u7259\\u4eea\"} [SEP] attrs [SEP] None [SEP] category [SEP] None [SEP] query [SEP] None [SEP] product category [SEP] None [SEP] Target [SEP] asin [SEP] options [SEP] attrs [SEP] price upper [SEP] instuction text [SEP] category [SEP] product category [SEP] query [SEP] Goal [SEP] None [SEP] Reward [SEP] Your score (min 0.0, max 1.0) [SEP] 1.0 [SEP] Reward Details [SEP] None\n\n搜索功能是否可用: False\n\n可点击的按钮: []",
+      "post_step_available_actions": {
+        "has_search_bar": false,
+        "clickables": []
+      },
+      "step_done": true,
+      "terminated_by": "terminal_done",
+      "tracker_state_snapshot": {
+        "page_type": "done",
+        "current_item_asin": "855976651365",
+        "tracking_degraded": false,
+        "degraded_reason": null,
+        "selected_by_group": {
+          "颜色分类": "时尚白_可视の洁牙仪"
+        },
+        "option_insertion_order": [
+          "颜色分类"
+        ],
+        "group_revisit_counts": {},
+        "unselected_groups": [],
+        "single_valid_groups": {
+          "颜色分类": "时尚白_可视の洁牙仪"
+        },
+        "initial_price_range": {
+          "low": 369.0,
+          "high": 369.0,
+          "is_range": false,
+          "raw_text": "369.0"
+        },
+        "displayed_price": {
+          "low": 369.0,
+          "high": 369.0,
+          "is_range": false,
+          "raw_text": "369"
+        },
+        "price_driver_group": "颜色分类",
+        "price_jump_detected": false,
+        "buy_warned_for_current_item": false,
+        "subpage_return_count": 0,
+        "no_progress_search_query": null,
+        "no_progress_search_streak": 0,
+        "search_bounced_via_back_to_search": false,
+        "budget": {
+          "consecutive_blocking_interventions": 0,
+          "total_blocking_interventions": 0,
+          "total_normalizations": 0,
+          "total_buy_reminds": 0
+        }
+      },
+      "observation_sent_sha256": "0c152b597d31c4233bd23992658c00989077ed4fd76453bcbb747497bc9896b5",
+      "latency_s": 0.01,
+      "obs_delivery_file": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/obs_views/delta_case_a31_051_f226d3b1/turn_008_step.json",
+      "obs_file_sha256": "5c508057dece27c5669fdb43f80f73070ae61ba9809ce5f4292d470e7f043a70",
+      "obs_file_utf8_bytes": 1783,
+      "obs_char_len": 412,
+      "obs_utf8_bytes": 648,
+      "obs_sha256": "0c152b597d31c4233bd23992658c00989077ed4fd76453bcbb747497bc9896b5",
+      "obs_available_actions_sha256": "1be0a70b750448d5fe747b94b3f47f3071b73c353c12f947175ce98f3e7c14c3",
+      "obs_messages_sha256": null,
+      "teacher_ack_obs_file_sha256": "5c508057dece27c5",
+      "teacher_ack_obs_sha256": "5c508057dece27c5",
+      "obs_integrity_verified": true,
+      "obs_bundle_integrity_verified": true,
+      "obs_integrity_scope_note": "Cryptographic full-bundle file integrity & delivery-receipt check only; does not by itself prove semantic comprehension by Teacher.",
+      "resume_replay_verification_status": "verified_exact",
+      "resume_replay_verified_turns": 9
+    }
+  ],
+  "terminal_metrics": {
+    "r_loose": 1.0,
+    "r_strict": 1.0,
+    "r_succ": 1.0,
+    "r_finish": 1.0,
+    "r_category": 1.0,
+    "r_attribute": 1.0,
+    "r_option": 1.0,
+    "r_price": 1.0,
+    "r_alpha": 1.0
+  },
+  "terminal_purchase": {
+    "asin": "855976651365",
+    "attributes": [
+      "日本",
+      "可视",
+      "牙结石去除",
+      "超声波"
+    ],
+    "category": "美容美体仪器›口腔电子/智能产品›电子美牙产品",
+    "instruction_text": "急需一款带有能看见牙石的屏幕的清理器，产地在日本，可以清洗牙齿上的污渍、结石，具备高频声波洁牙功能，要设计比较新潮的白色，价格在350-400元之间那种。",
+    "name": "日本yabake可视牙结石去除器洗牙齿污垢除牙石超声波洗牙器の白色",
+    "options": {
+      "颜色分类": "时尚白_可视の洁牙仪"
+    },
+    "price": 369.0,
+    "product_category": "",
+    "query": null
+  },
+  "duplicate_or_rejected_submissions": []
+}

@@ -1,0 +1,570 @@
+{
+  "schema_version": "sft-v2-preflight-report-v1",
+  "dry_run": true,
+  "config": {
+    "init_mode": "base_fresh_lora",
+    "init_adapter_path": null,
+    "assistant_prefix_mode": "no_think",
+    "max_length": 32768,
+    "effective_batch_size": 32,
+    "per_device_train_batch_size": 1,
+    "gradient_accumulation_steps": 32,
+    "lora_r": 8,
+    "lora_alpha": 16,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ]
+  },
+  "governance_report": {
+    "status": "passed",
+    "violation_count": 0,
+    "checked_count": 119,
+    "unique_task_count": 119,
+    "governance_registry_path": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/governance/task_governance_registry.csv.gz",
+    "governance_registry_sha256": "ffcd13ebe355bcfef440572552125a0f4fbc8308f74b608955e722bc2330a889",
+    "allow_converted_single": false,
+    "verified_converted_single_count": 0,
+    "role_counts": {
+      "train_pool_v2_official_sp": 119
+    },
+    "master_pool_path": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/sft_v2_master_pool/master_pool_a3_1.jsonl",
+    "master_pool_sha256": "186e625ddb8935b01dd8a3440cea502c95dcde4e7c49f8f3b73c61dd0164e7f0",
+    "master_pool_sha256_bound": true,
+    "selection_manifest_path": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1/sft_v2_master_pool/selection_manifest_view3_a31_default_union.json",
+    "selection_manifest_sha256": "1f80240cd332124734bb2d49a739a6812b6473e2b45a1fbeb59e73385c760955",
+    "manifest_approval_status": "stage_a3_1_candidate_dry_run_only_not_frozen_for_training",
+    "require_formal_approval": false
+  },
+  "view_statistics": {
+    "assistant_prefix_mode": "no_think",
+    "max_length": 32768,
+    "unique_tasks": 119,
+    "unique_native_lineages": 119,
+    "actual_training_samples": 119,
+    "duplicate_task_samples_count": 0,
+    "tasks_with_multiple_samples": {},
+    "full_supervision_samples": 84,
+    "partial_supervision_samples": 35,
+    "samples_with_audit_caveats": 68,
+    "samples_with_thought_revision": 0,
+    "audit_caveats_by_record": {
+      "sftv2_a31_delta_case_a31_006": [
+        "针对店铺名含“定制工厂店”连续点击了空features与仅重复标题的description子页，存在轻微核验开销。",
+        "Turn 7括号内“虽未见最终结算页实付价，结合当前单一标价185元在190元以内”语句收尾略显简省，但价格认识论表意完整无失实。"
+      ],
+      "sftv2_a31_delta_case_a31_008": [
+        "在848362503632详情页连续核验了仅重复标题的description与空内容features子页，存在轻微子页探索开销。",
+        "848362503632标题仅含“正品”且店铺为“优好康中药堂”，Thought已克制未虚构“官方”，但可更明确点明页面未出现“官方”标识的细微信息缺口。"
+      ],
+      "sftv2_a31_delta_case_a31_011": [
+        "在713828674756详情页连续核验了空features与仅重复标题的description子页，存在轻微核验开销。"
+      ],
+      "sftv2_a31_delta_case_a31_014": [
+        "商品679916681791在Turn 1已选齐2片装银色与27x27cm规格后，又退回搜索页重搜并重新进页重选相同规格，存在有界但较明显的对比绕路开销。"
+      ],
+      "sftv2_a31_delta_case_a31_017": [
+        "详情页标题、唯一规格15g与158元标价已充分匹配需求与偏好，仍连续查看Description与空Features子页增加4步探索开销。"
+      ],
+      "sftv2_a31_delta_case_a31_018": [
+        "在未先点选目标规格核价前额外查看空Features页，增加2步轻微核验开销。"
+      ],
+      "sftv2_a31_delta_case_a31_021": [
+        "商品941584092683详情页标题与规格已完整匹配核心需求与偏好，仍连续查看空Features与仅含标题的Description页，增加4步探索开销。"
+      ],
+      "sftv2_a31_delta_case_a31_025": [
+        "第1轮已选齐全部匹配规格且参考标价与区间价吻合预算，仍连续查看空Features与仅含标题的Description页，增加4步冗余核验。"
+      ],
+      "sftv2_a31_delta_case_a31_035": [
+        "商品 678092836606 标题与规格已明确涵盖商用家用、2.5kg桶装、海鲜酸辣凉拌调料及目标规格，仍连续点击空 Features 与仅重复标题的 Description，带来 4 步温和核验开销。"
+      ],
+      "sftv2_a31_delta_case_a31_036": [
+        "分支点已处于高匹配商品 892457462390 详情页且已选颜色分类，仅需改选尺码为 xs；但 Teacher 先后查看空 Features 与仅重复标题的 Description，并因前期查询含“70元”噪声而回退重搜后再次回到同一商品重新选规格，造成较明显但因果有据的探索绕路开销。"
+      ],
+      "sftv2_a31_delta_case_a31_039": [
+        "第 0 轮将页面中的“测试剂”顺带表述为“液体测试剂”，页面未明文出现“液体”二字；但仅用于描述被拒选商品，核心拒选依据（无袋装与15本规格）完全有据，属轻微措辞外推。",
+        "商品 944402973423 标题与“共发15本（袋装）”规格已完全满足需求，仍连续点击空 Features 与仅重复标题的 Description，产生 4 步温和核验开销。"
+      ],
+      "sftv2_a31_delta_case_a31_046": [
+        "商品 829821221354 标题与“【爱普生790k】八成新 一年保修”规格已充分匹配显式需求与画像偏好，额外查看仅重复标题的 Description 带来 2 步轻微核验开销。"
+      ],
+      "sftv2_a31_delta_case_a31_049": [
+        "第2-5轮在选定规格前依次查看了空的Features页与仅重复标题的Description页，存在轻微子页核验冗余，但动机合理且无事实错误。"
+      ],
+      "sftv2_a31_delta_case_a31_051": [
+        "第3-6轮为核实产地与屏幕信息依次查看空的Features页和仅重复标题的Description页，产生温和探索开销，但表述严格遵循可见证据。"
+      ],
+      "sftv2_a31_delta_case_a31_054": [
+        "最终选购的846368289986已在初始第1页出现，第0-4轮先检索偏好品牌十月天使并查看656668613592再二次重搜构成温和探索绕路，但在初始列表未展示具体6件套规格的可见上下文下属合理探索。"
+      ],
+      "sftv2_a31_delta_case_a31_056": [
+        "第0-3轮在更正尺码前先核验空的Features页和仅重复标题的Description页，存在轻微子页核验开销，但出于核实非旗舰店品牌/材质的审慎考量且表述严谨。"
+      ],
+      "sftv2_a31_delta_case_a31_057": [
+        "第2-5轮依次查看空的Features页和仅重复标题的Description页，存在温和子页核验开销。"
+      ],
+      "sftv2_a31_delta_case_a31_010": [
+        "Turn 0在566529515872与713324276879已于当前列表明示卧式、弧面/圆弧玻璃门及冷冻冷藏属性的情况下，仍宣称难以直接判断该特征而回退重搜，且与Turn 2引用相同标题选中566529515872自相矛盾。",
+        "已选中精准匹配近期尺寸的规格后仍额外点击了空features子页，存在轻微核验开销。"
+      ],
+      "sftv2_a31_delta_case_a31_028": [
+        "第0轮仅凭“德国唯宝”标题字样推断符合“进口品牌”偏好，并将不含“卧室”“双面”字样的910745873337一并归为契合卧室LED与双面偏好，缺乏页面可见证据。",
+        "在854591050502详情页选规格核价前连续查看空Features与仅含标题的Description页，增加4步冗余核验。"
+      ],
+      "sftv2_a31_delta_case_a31_047": [
+        "第 6 轮在 Features 为空、Description 仅重复标题且均未确认商品为“咖啡液”的情况下，未诚实披露该显式核心需求仍未获页面确证，反而将画像软偏好“8倍浓缩”混称为“核心需求”并附带页面未出现的“单支”表述，直接推进下单。",
+        "第 8 轮在页面全程未明文出现“咖啡液/浓缩液”字样的情况下，直接将 908343721593 断言为“符合用户30元左右美式黑咖啡浓缩液的核心需求”，违反属性有据性与诚实不确定性规范。"
+      ],
+      "sftv2_a31_delta_case_a31_058": [
+        "第0轮声称797887131694“未体现画像中关注的遮瑕、紧致、提拉脸部等偏好”，与商品标题原文中的“遮瑕”二字直接矛盾（仅缺失紧致、提拉脸部）；同时将“正装”表述为“用户明确想要的”亦超出原始指令。"
+      ],
+      "sftv2_a31_hist_hist_a31_002": [
+        "第1轮优先查看品牌偏好BeBeBus（标题未体现户外及半岁到3岁）而暂未点选首位标题全匹配的905817846002，第4轮在颜色选项明显无彩虹白且Description为空后仍点击Features核验，且第6轮因第5轮误回搜索首页而重复搜索，存在一定探索绕路。",
+        "第5轮Thought声称“返回搜索结果”，但执行的click[back to search]实际回到搜索首页而非结果列表，存在界面导航推理与动作不一致。",
+        "用户显式指令未提出任何预算约束，第7、8轮却称“价格也在预算内”，将画像历史价位区间（200–1000元）错误升级为硬性预算。"
+      ],
+      "sftv2_a31_hist_hist_a31_003": [
+        "第1轮将画像中的功能偏好（清热、调理肠胃）略宽泛地表述为“需求”（其余各轮均准确称为“偏好”），且详情页未显式标注“罐装”包装形式但全程亦未编造“罐装”事实，属轻微表述瑕疵。"
+      ],
+      "sftv2_a31_hist_hist_a31_004": [
+        "第3轮在已选中颜色“破镜银”后仍写出“满足至少一项规格后再购买”，表述偏模板化且略显冗余，但依据用户35码偏好选择尺码的决策完全合理。"
+      ],
+      "sftv2_a31_hist_hist_a31_005": [
+        "第3轮在已选语种规格后仍表述“满足购买前至少选择商品规格的要求”，略显模板化冗余，但显式点选未自动选中的单值规格“「现货」标准版”本身符合用户近期搜索偏好。"
+      ],
+      "sftv2_a31_hist_hist_a31_006": [
+        "第1轮列表页商品标题仅含“水晶电古筝”而无“透明”字样，Thought未说明进详情核对是否为透明款，直接断言符合“透明水晶材质”，缺乏当轮可见证据支撑。",
+        "第2轮称“购买前必须先选择规格”相较页面规格说明略显绝对，但该单值规格“透明水晶”未自动选中且契合用户偏好，显式点选完全合理。"
+      ],
+      "sftv2_a31_hist_hist_a31_008": [
+        "第1轮将画像性别信息（女）顺带并入“需求是黑色女款单肩包”的表述，略微混写显式需求与画像人口属性，但无约束冲突且其余核验逻辑严谨。"
+      ],
+      "sftv2_a31_hist_hist_a31_009": [
+        "第1轮商品760727723859标题仅写“COSTA猫萃随行礼盒”未显式写出“咖啡液”字样，Thought将其直接与“普通咖啡液”对比略显笃定，若补充说明进详情核验液态容量更佳；进入详情页后已由“330ml”与“猫萃包组合”印证。"
+      ],
+      "sftv2_a31_hist_hist_a31_010": [
+        "第3轮将画像标签“赵露思同款追随者”与近期搜索词“珍珠熊厚底甜酷运动鞋/复古老爹运动鞋”合并简称为“用户近期搜索过的赵露思同款珍珠熊厚底甜酷复古运动鞋”，属轻微画像字段混称，不涉及页面事实编造。"
+      ],
+      "sftv2_a31_hist_hist_a31_011": [
+        "第1轮将画像功能偏好“转运”直接套用至商品814588698078，断言其“兼具转运和装饰寓意”，但可见标题仅含足金手绳、5D金珐琅、向日葵与生日礼物，无“转运”依据。",
+        "第2轮出现“与目标商品及用户偏好一致”的略显重复措辞，未构成事实或元信息问题。"
+      ],
+      "sftv2_a31_hist_hist_a31_013": [
+        "第3轮结尾“按规则可直接购买”表述略模板化，不涉及生产流程元信息泄漏。"
+      ],
+      "sftv2_a31_hist_hist_a31_015": [
+        "第1轮“且1000g容量符合用户预算和啫喱质地偏好”主谓搭配略生硬，但1000g、40元与啫喱质地均有可见与画像依据。"
+      ],
+      "sftv2_a31_hist_hist_a31_016": [
+        "第1轮将画像品牌与近期搜索特征并称为“等需求”，措辞略笼统，但未误将画像历史价位（300–800元）升格为硬预算，完全服从显式型号要求。"
+      ],
+      "sftv2_a31_hist_hist_a31_017": [
+        "第2轮将标题“无色素颜心机”误读为“无色素素颜妆需求”，既缺乏“无色素”成分证据，也虚构了用户对该成分的需求。"
+      ],
+      "sftv2_a31_hist_hist_a31_018": [
+        "第2–3轮进入description子页核验睡眠适用性与规格差异，但描述页仅重复标题无增量信息，随后单步返回，属温和有界核验开销。",
+        "第5轮“商品含睡觉、牵引矫正、生理曲度与富贵包”表述略简省，实际对应页面标题中的适用场景与功能描述。"
+      ],
+      "sftv2_a31_hist_hist_a31_022": [
+        "第1轮将画像软偏好（帆布、大容量、可爱、日常补课）与显式需求（单肩）统称为“关键需求”，表述略不够区分，但所提属性均见于标题且未造成约束错配。"
+      ],
+      "sftv2_a31_hist_hist_a31_025": [
+        "第2轮表述“购买前必须先选规格”较系统说明（未涉及规格组无需强行选择）略偏绝对，但该单值规格包含核心功能与尺寸，显式点选完全合理。"
+      ],
+      "sftv2_a31_hist_hist_a31_027": [
+        "第2轮将用户显式要求的“黑色”表述为“黑色偏好”，用词略显宽松，但不影响对显式黑色与画像M码的准确执行。"
+      ],
+      "sftv2_a31_hist_hist_a31_028": [
+        "用户本次指令未提及预算，第0轮将画像历史价格区间1000–5000元错误升级为本次对话预算。",
+        "第3轮在商品标价为8173.0（高于所称5000元上限、仅标题称券后2999元起）的情况下直接断言“价格也在预算范围内”，存在价格认知失实与虚假预算延续。",
+        "第5轮下单前未说明标价8173元与标题百补券后价的差异，但因用户无显式预算约束且该轮未作失实价格断言，不构成实质缺陷。"
+      ],
+      "sftv2_a31_hist_hist_a31_030": [
+        "第2轮表述“需要先选择该规格后才能购买”较系统说明略偏绝对，但该单值规格与用户近期搜索完全一致，显式点选动作合理。"
+      ],
+      "sftv2_a31_hist_hist_a31_031": [
+        "第2轮将画像近期搜索线索（15KG、低功率）并入“核心要求”表述，第3轮点击 back to search 却表述为“返回搜索结果”，第5轮“接近预算上限”与“更可能有明确颜色规格”措辞略宽泛，均未造成事实错误或违规。"
+      ],
+      "sftv2_a31_hist_hist_a31_032": [
+        "用户在当前对话中未提出预算约束，但第1轮和第4轮将画像中的50–300元历史价格偏好误表述为“50–300元预算”/“用户预算”。",
+        "第3轮使用“当前任务已指定尺码，因此按25码下单”表述略偏任务化且当前动作为选码而非下单。"
+      ],
+      "sftv2_a31_hist_hist_a31_033": [
+        "第1轮在商品标题未显示“粉色”的情况下将其描述为“粉色相关的豹纹印花健身服”，且对同页其他女款豹纹健身服（如894060254093，89元）的排除表述不准确。"
+      ],
+      "sftv2_a31_hist_hist_a31_034": [
+        "第1、3轮将画像软偏好（便携实用、快速检测、黑色包装）泛称为“需求”，但第0、2轮已明确区分其为近期搜索与偏好线索，且商品事实与21元固定价均有据可查。"
+      ],
+      "sftv2_a31_hist_hist_a31_035": [
+        "第2轮为核验无线连接与户外能力点击 features 子页，子页为空后第3轮即及时返回，属有界单次核验。",
+        "第4轮“2990元预算”为“2990元价格在预算内”的简写表述。"
+      ],
+      "sftv2_a31_hist_hist_a31_039": [
+        "第0轮称搜索词包含“品牌、品名”，实际查询词使用系列名“清清葆”而非主品牌“英氏”，属极轻微措辞偏差。"
+      ],
+      "sftv2_a31_hist_hist_a31_040": [
+        "第4轮与第9轮在用户未提预算的情况下误称价格符合“用户预算/预算范围”；第7轮虚构用户对“清水”品牌的偏好。",
+        "第2-3轮与第5-6轮连续使用 back to search 并重写查询，而后续查看的 655775818542 与 710304047492 在首次搜索结果页已可见，存在轻度导航绕路。"
+      ],
+      "sftv2_a31_hist_hist_a31_041": [
+        "第2、4轮将用户显式要求的“黄色”表述为“黄色偏好”，第4轮将画像鞋码表述为“尺码需求”，措辞略显松散，但前两轮已准确区分显式需求与画像线索且无任何冲突或事实错误。"
+      ],
+      "sftv2_a31_hist_hist_a31_042": [
+        "第3轮将画像近期搜索线索简称为“需求”，但第0、1、2、4轮均准确界定为近期搜索记录，且未将画像50-300元价位区间错误升级为硬预算。"
+      ],
+      "sftv2_a31_hist_hist_a31_043": [
+        "第0轮在无任何历史交互的初始状态下虚构“上一轮关键词可能过长未命中”，构成上下文事实编造。"
+      ],
+      "sftv2_a31_hist_hist_a31_044": [
+        "第2轮详情页标题、净含量2500ml与售价62元已充分满足需求，点击features核验并在第3轮空页返回属于温和的单次核验开销。"
+      ],
+      "sftv2_a31_hist_hist_a31_045": [
+        "第4轮将画像功能偏好轻便/透气/防滑略称为“需求特征”，但第0轮已明确区分为偏好，无事实或约束错误。"
+      ],
+      "sftv2_a31_hist_hist_a31_046": [
+        "第1轮混淆“进页查看规格”与“贸然购买”而跳过首条强匹配候选650851901608；第3轮在650851901608再次居首且精确15元时，反而点击无包邮与蓝条斑马信息的13-16元商品并称其“最符合预算”，前后推理矛盾。",
+        "第2轮搜索词与第0轮高度重复，属于无效绕路。",
+        "650851901608标题原文为“选2包邮”（附带件数条件），第1、7、8、9轮直接表述为“包邮/标题明确包邮”，略微淡化了“选2”条件。"
+      ],
+      "sftv2_a31_hist_hist_a31_048": [
+        "第2轮点击features核验训练性能后空页并在第3轮立即返回，属于温和的有界核验开销。"
+      ],
+      "sftv2_a31_hist_hist_a31_049": [
+        "商品905163550992页面完全无“孕妇可用”说明，第2、3轮违背第1轮自身设定的核验目标，未查任何子页即忽略用户显式“孕妇能用”硬约束直接下单。"
+      ],
+      "sftv2_a31_hist_hist_a31_051": [
+        "第1轮将画像中的功能偏好（调理肠胃、清热降火）轻度表述为“清热及调理需求”，但未错升为硬约束且商品标题确含益生元与下火宝。"
+      ],
+      "sftv2_a31_hist_hist_a31_053": [
+        "第0轮和第1轮分别将画像属性偏好（多功能分隔、尼龙、运动风）与近期搜索词（大容量、收纳、轻便）顺带称为“需求”，但实际筛选中并未将非显式偏好当成硬约束，优先满足了日本原单、黄色与约140元预算。"
+      ],
+      "sftv2_a31_hist_hist_a31_056": [
+        "第1、3轮在复述需求时顺带纳入近期搜索线索“别针款”“防走失信息卡”，但第1轮同句已明示来自近期搜索且标题完全可见，未构成约束混淆或事实编造。"
+      ],
+      "sftv2_a31_hist_hist_a31_057": [
+        "第2、4轮将近期搜索线索（80L、陶瓷胆、含安装等）与显式硬约束并称为“核心需求”，但第0、1、3轮已明确区分为近期搜索与偏好，且商品标题与规格页均逐项可见。"
+      ],
+      "sftv2_a31_hist_hist_a31_059": [
+        "第3轮“满足至少选择规格后再购买”表述略生硬；第4轮未点开子页单独核验“原装”二字，但全程严格按页面可见文本如实表述为“日本进口”（且店铺为kowa旗舰店），未虚构未见属性。"
+      ],
+      "sftv2_a31_hist_hist_a31_060": [
+        "第1轮将画像功能偏好轻度表述为“防抖需求”，但第0轮已正确界定为偏好与关注点，未错升为硬约束。"
+      ],
+      "sftv2_a31_hist_hist_a31_061": [
+        "第3轮表述“179元预算要求”略简略（用户原需求为“180元左右”，页面实价179元），无事实错误。"
+      ],
+      "sftv2_a31_hist_hist_a31_062": [
+        "第1轮将标题“图图德文猫衣服斯芬克斯宠物猫咪…保暖背心”略概括为“德文专用背心”，属轻微措辞收窄，无实质性属性编造。"
+      ],
+      "sftv2_a31_hist_hist_a31_063": [
+        "第2、3轮将画像近期搜索线索分别简称为“图案需求”“近期搜索需求”，前文均已注明“近期明确搜过/近期搜索”，未错误升级为当前对话硬预算或与显式约束冲突，属轻微措辞瑕疵。"
+      ],
+      "sftv2_a31_hist_hist_a31_064": [
+        "第3轮表述“购买前还需选套餐规格”略强于当前页面[规格说明]“未涉及的页面规格组无需强行选择”，但作为单值官方标配规格组的补齐动作本身合理，且未与前轮自相矛盾。"
+      ],
+      "sftv2_a31_hist_hist_a31_068": [
+        "第1轮处于搜索结果页，表述“直接购买风险较高”略有口语化（实指列表缺乏明确匹配的童装网球短裤，不宜贸然点选下单），不影响动作合理性。"
+      ],
+      "sftv2_a31_hist_hist_a31_069": [
+        "第4轮“购买前需确认至少一个规格”对V2.2[规格说明]的表述略生硬，但“白色”本身为用户显式需求，动作与当前可见状态无冲突。",
+        "第5轮在已选“白色”后仍断言“还需选择尺寸规格后才能购买”，既与第4轮“确认至少一个规格”自相矛盾，也与可见[规格说明]“未涉及的页面规格组无需强行选择”不符，且未给出画像近期搜索“10*30*25.4cm”的真实可见依据。"
+      ],
+      "sftv2_a31_hist_hist_a31_070": [
+        "第2轮“购买前必须选择至少一个商品规格”表述偏模板化，但所选“黑金色”属于用户显式硬要求，动作与当轮状态相容。",
+        "第3轮在已选“黑金色”后以“根据规则还必须选择商品规格后才能购买”为由点击需求及画像均未提及的单值型号“hbrcl4d-gs-jp”，与第2轮“至少一个”及可见[规格说明]“未涉及的页面规格组无需强行选择”直接矛盾。",
+        "第4轮“8899元预算要求”措辞略简略（用户预算为一万元以下，实价8899元），无事实错误。"
+      ]
+    },
+    "caveat_counts_by_category": {
+      "style": 43,
+      "efficiency": 26,
+      "substantive_evidence_resolved_by_mask": 20
+    },
+    "samples_with_caveat_category": {
+      "style": 42,
+      "efficiency": 26,
+      "substantive_evidence_resolved_by_mask": 17
+    },
+    "rejected_over_length_count": 0,
+    "rejected_over_length_samples": [],
+    "total_supervised_turns": 544,
+    "total_supervised_tokens": 47915,
+    "total_input_tokens": 553828,
+    "input_to_supervised_token_ratio": 11.56,
+    "thought_tokens": 40539,
+    "action_tokens": 6832,
+    "eos_tokens": 544,
+    "thought_token_pct": 84.61,
+    "action_token_pct": 14.26,
+    "eos_token_pct": 1.14,
+    "projected_view_sha256": "c420de83b9c8c5c71011b9ac1f9a620fb5d404783813cc841a2a6e286cfa3591",
+    "nominal_weight_disclaimer": "nominal_supervised_token_share_pct reflects direct per-token Loss coefficient share under TRL global-token-mean normalization, NOT measured parameter gradient norm contribution.",
+    "by_sample_type": {
+      "multi_step_recovery": {
+        "samples": 31,
+        "supervised_turns": 202,
+        "supervised_tokens": 22061,
+        "sample_share_pct": 26.05,
+        "nominal_supervised_token_share_pct": 46.04
+      },
+      "single_step_patch": {
+        "samples": 18,
+        "supervised_turns": 18,
+        "supervised_tokens": 4141,
+        "sample_share_pct": 15.13,
+        "nominal_supervised_token_share_pct": 8.64
+      },
+      "historical_anchor_v22_reprojected": {
+        "samples": 70,
+        "supervised_turns": 324,
+        "supervised_tokens": 21713,
+        "sample_share_pct": 58.82,
+        "nominal_supervised_token_share_pct": 45.32
+      }
+    },
+    "by_data_origin": {
+      "teacher_delta": {
+        "samples": 23,
+        "supervised_turns": 150,
+        "supervised_tokens": 16233,
+        "sample_share_pct": 19.33,
+        "nominal_supervised_token_share_pct": 33.88
+      },
+      "teacher_delta_gamma": {
+        "samples": 8,
+        "supervised_turns": 52,
+        "supervised_tokens": 5828,
+        "sample_share_pct": 6.72,
+        "nominal_supervised_token_share_pct": 12.16
+      },
+      "teacher_alpha": {
+        "samples": 18,
+        "supervised_turns": 18,
+        "supervised_tokens": 4141,
+        "sample_share_pct": 15.13,
+        "nominal_supervised_token_share_pct": 8.64
+      },
+      "historical_tier1_v22_reprojected": {
+        "samples": 70,
+        "supervised_turns": 324,
+        "supervised_tokens": 21713,
+        "sample_share_pct": 58.82,
+        "nominal_supervised_token_share_pct": 45.32
+      }
+    },
+    "by_capability_tag": {
+      "B_item_verification_recovery": {
+        "samples": 10,
+        "supervised_turns": 64,
+        "supervised_tokens": 7319,
+        "sample_share_pct": 8.4,
+        "nominal_supervised_token_share_pct": 15.27
+      },
+      "branch_Recovery": {
+        "samples": 27,
+        "supervised_turns": 151,
+        "supervised_tokens": 17405,
+        "sample_share_pct": 22.69,
+        "nominal_supervised_token_share_pct": 36.32
+      },
+      "teacher_delta_multi_turn": {
+        "samples": 31,
+        "supervised_turns": 202,
+        "supervised_tokens": 22061,
+        "sample_share_pct": 26.05,
+        "nominal_supervised_token_share_pct": 46.04
+      },
+      "A_list_selection": {
+        "samples": 13,
+        "supervised_turns": 44,
+        "supervised_tokens": 5682,
+        "sample_share_pct": 10.92,
+        "nominal_supervised_token_share_pct": 11.86
+      },
+      "branch_Prevention": {
+        "samples": 19,
+        "supervised_turns": 56,
+        "supervised_tokens": 7344,
+        "sample_share_pct": 15.97,
+        "nominal_supervised_token_share_pct": 15.33
+      },
+      "G_query_rewrite": {
+        "samples": 8,
+        "supervised_turns": 52,
+        "supervised_tokens": 5828,
+        "sample_share_pct": 6.72,
+        "nominal_supervised_token_share_pct": 12.16
+      },
+      "teacher_gamma_query_rewrite": {
+        "samples": 8,
+        "supervised_turns": 52,
+        "supervised_tokens": 5828,
+        "sample_share_pct": 6.72,
+        "nominal_supervised_token_share_pct": 12.16
+      },
+      "C_pre_purchase_decision": {
+        "samples": 18,
+        "supervised_turns": 60,
+        "supervised_tokens": 7373,
+        "sample_share_pct": 15.13,
+        "nominal_supervised_token_share_pct": 15.39
+      },
+      "branch_Control": {
+        "samples": 3,
+        "supervised_turns": 13,
+        "supervised_tokens": 1453,
+        "sample_share_pct": 2.52,
+        "nominal_supervised_token_share_pct": 3.03
+      },
+      "teacher_alpha_single_step": {
+        "samples": 18,
+        "supervised_turns": 18,
+        "supervised_tokens": 4141,
+        "sample_share_pct": 15.13,
+        "nominal_supervised_token_share_pct": 8.64
+      },
+      "hist_stratum_straight_direct": {
+        "samples": 25,
+        "supervised_turns": 98,
+        "supervised_tokens": 6837,
+        "sample_share_pct": 21.01,
+        "nominal_supervised_token_share_pct": 14.27
+      },
+      "hist_sub_straight_direct_4step": {
+        "samples": 25,
+        "supervised_turns": 98,
+        "supervised_tokens": 6837,
+        "sample_share_pct": 21.01,
+        "nominal_supervised_token_share_pct": 14.27
+      },
+      "4step_straight": {
+        "samples": 35,
+        "supervised_turns": 135,
+        "supervised_tokens": 9277,
+        "sample_share_pct": 29.41,
+        "nominal_supervised_token_share_pct": 19.36
+      },
+      "hist_stratum_complex_multi_product_rewrite_pagination": {
+        "samples": 10,
+        "supervised_turns": 63,
+        "supervised_tokens": 4170,
+        "sample_share_pct": 8.4,
+        "nominal_supervised_token_share_pct": 8.7
+      },
+      "hist_sub_complex_multi_product_backtrack": {
+        "samples": 4,
+        "supervised_turns": 29,
+        "supervised_tokens": 1941,
+        "sample_share_pct": 3.36,
+        "nominal_supervised_token_share_pct": 4.05
+      },
+      "subpage_inspection": {
+        "samples": 8,
+        "supervised_turns": 53,
+        "supervised_tokens": 3512,
+        "sample_share_pct": 6.72,
+        "nominal_supervised_token_share_pct": 7.33
+      },
+      "multi_product_backtrack": {
+        "samples": 4,
+        "supervised_turns": 29,
+        "supervised_tokens": 1941,
+        "sample_share_pct": 3.36,
+        "nominal_supervised_token_share_pct": 4.05
+      },
+      "query_rewrite": {
+        "samples": 8,
+        "supervised_turns": 53,
+        "supervised_tokens": 3438,
+        "sample_share_pct": 6.72,
+        "nominal_supervised_token_share_pct": 7.18
+      },
+      "navigation_backtrack": {
+        "samples": 13,
+        "supervised_turns": 84,
+        "supervised_tokens": 5438,
+        "sample_share_pct": 10.92,
+        "nominal_supervised_token_share_pct": 11.35
+      },
+      "hist_stratum_multi_opt": {
+        "samples": 20,
+        "supervised_turns": 95,
+        "supervised_tokens": 6266,
+        "sample_share_pct": 16.81,
+        "nominal_supervised_token_share_pct": 13.08
+      },
+      "hist_sub_multi_opt_2_5": {
+        "samples": 20,
+        "supervised_turns": 95,
+        "supervised_tokens": 6266,
+        "sample_share_pct": 16.81,
+        "nominal_supervised_token_share_pct": 13.08
+      },
+      "multi_opt_clicks": {
+        "samples": 24,
+        "supervised_turns": 122,
+        "supervised_tokens": 7910,
+        "sample_share_pct": 20.17,
+        "nominal_supervised_token_share_pct": 16.51
+      },
+      "single_val_option_group": {
+        "samples": 26,
+        "supervised_turns": 121,
+        "supervised_tokens": 8063,
+        "sample_share_pct": 21.85,
+        "nominal_supervised_token_share_pct": 16.83
+      },
+      "hist_stratum_single_opt": {
+        "samples": 10,
+        "supervised_turns": 37,
+        "supervised_tokens": 2440,
+        "sample_share_pct": 8.4,
+        "nominal_supervised_token_share_pct": 5.09
+      },
+      "hist_sub_single_opt_explicit_click": {
+        "samples": 10,
+        "supervised_turns": 37,
+        "supervised_tokens": 2440,
+        "sample_share_pct": 8.4,
+        "nominal_supervised_token_share_pct": 5.09
+      },
+      "hist_sub_complex_query_rewrite": {
+        "samples": 4,
+        "supervised_turns": 24,
+        "supervised_tokens": 1497,
+        "sample_share_pct": 3.36,
+        "nominal_supervised_token_share_pct": 3.12
+      },
+      "hist_sub_complex_pagination_next": {
+        "samples": 2,
+        "supervised_turns": 10,
+        "supervised_tokens": 732,
+        "sample_share_pct": 1.68,
+        "nominal_supervised_token_share_pct": 1.53
+      },
+      "pagination_next": {
+        "samples": 2,
+        "supervised_turns": 10,
+        "supervised_tokens": 732,
+        "sample_share_pct": 1.68,
+        "nominal_supervised_token_share_pct": 1.53
+      },
+      "hist_stratum_bounded_subpage": {
+        "samples": 5,
+        "supervised_turns": 31,
+        "supervised_tokens": 2000,
+        "sample_share_pct": 4.2,
+        "nominal_supervised_token_share_pct": 4.17
+      },
+      "hist_sub_bounded_subpage_1_2": {
+        "samples": 5,
+        "supervised_turns": 31,
+        "supervised_tokens": 2000,
+        "sample_share_pct": 4.2,
+        "nominal_supervised_token_share_pct": 4.17
+      }
+    }
+  }
+}

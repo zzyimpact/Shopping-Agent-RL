@@ -1,0 +1,228 @@
+{
+  "batch_id": "consistency_teacher_10",
+  "auditor_conversation_id": "477ab3e0-af44-4ff6-afe0-33061ad90dc7",
+  "verdicts": [
+    {
+      "case_id": "case_a31_008",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "efficiency",
+          "text": "第3-6轮先后核验Description与Features子页均未获得额外参数，带来轻微核验步数开销，但因标题未明示“官方”与具体剂型，属有界且有动机的信息核验。",
+          "turn_indices": [3, 4, 5, 6]
+        },
+        {
+          "category": "style",
+          "text": "第9轮下单时仅准确引用标题中的“热敷、正品”而未编造“官方正品”，但可更明确地指出页面未显式标注“官方”字样。",
+          "turn_indices": [9]
+        }
+      ],
+      "reason": "10轮轨迹整体语义扎实：先纠偏原查询的价格噪声与错别字，精准召回并选齐双规格组，第8-9轮对单项参考标价与区间价做了严格认识论校准，且全程未编造“官方正品”或品牌属性，无元信息泄漏，仅存在温和子页核验开销。"
+    },
+    {
+      "case_id": "case_a31_009",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [],
+      "reason": "单步α纠偏高度规范：准确区分100-150元白酒显式预算与画像近期搜索词软偏好，如实指出776仅为单个规格组参考标价而非最终结算价，在总净含量未选全时果断点击500ml以核验价格并补齐规格，无事实瑕疵与元泄漏。"
+    },
+    {
+      "case_id": "case_a31_010",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4, 5, 6],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "efficiency",
+          "text": "第0-1轮返回重搜时，原首页第10位已出现最终购入的566529515872（含卧式、平面弧面、冷冻冷藏、便利店用），重搜带来轻微绕路，但原检索词确含价格噪声且首页无海尔卧式候选及1404尺寸明示，重搜动机有据。",
+          "turn_indices": [0, 1]
+        },
+        {
+          "category": "efficiency",
+          "text": "第4-5轮在唯一规格组与参考标价已高度契合后额外查看空的Features子页，存在轻微核验冗余。",
+          "turn_indices": [4, 5]
+        }
+      ],
+      "reason": "7轮轨迹事实准确、规格完整、价格认知校准到位（第4、6轮均明确区分单项参考标价2699与最终结算价），并明确说明品牌偏好仅作软参考，无属性编造或元信息泄漏，仅存在温和重搜与子页核验开销。"
+    },
+    {
+      "case_id": "case_a31_013",
+      "blind_verdict": "needs_repair",
+      "supervised_turn_indices": [],
+      "masked_turn_indices": [0],
+      "mask_reasons": {
+        "0": "对历史已见第一页搜索结果的事实陈述失实：第0轮断言“首页也未出现更契合用户画像软偏好（如海尔、美的品牌偏好及近期搜索提及的弧形玻璃门、冷冻冷藏一体等）的卧式候选”，但上下文首页中明确可见566529515872（白雪卧式玻璃门冰柜平面弧面展示柜冷冻冷藏便利店用，2449.0-4699.0）与713324276879（美菱卧式冰柜商用大容量圆弧玻璃柜冷藏冷冻，1999.0-4199.0）等符合卧式、弧面玻璃门、冷冻冷藏及价格覆盖区间的可见候选，以此失实前提论证click[back to search]而非返回列表核查构成实质证据缺陷。"
+      },
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": false,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [
+        "turn_0_ungrounded_negation_of_visible_page1_candidates"
+      ],
+      "audit_caveats_structured": [
+        {
+          "category": "substantive_evidence",
+          "text": "第0轮虽正确识别当前892827676378为立式柜违反卧式硬约束，但断言首页未出现契合弧形玻璃门、冷冻冷藏等偏好的卧式候选，与历史首页中实际可见的566529515872、713324276879等候选相矛盾。",
+          "turn_indices": [0]
+        }
+      ],
+      "reason": "单步α案例中，虽正确拒购立式展示柜并区分硬约束与软偏好，但为论证直接返回搜索页而对已见首页结果作出不实否定（忽略首页已有的弧面/圆弧玻璃门冷冻冷藏卧式展示柜），构成实质证据缺陷，按单步fail-closed门禁判为needs_repair。"
+    },
+    {
+      "case_id": "case_a31_014",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4, 5, 6, 7],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "efficiency",
+          "text": "第1-6轮在679916681791已选齐2片装银色与27x27cm双规格后，先查空Features再返回重搜并重进该商品重选规格，存在较明显的探索绕路；但因原学生仅搜宽泛词“保护垫”且选中27x27cm后参考标价跳至107，开展一次有界对比检索在因果上合理且事实均有据。",
+          "turn_indices": [1, 2, 3, 4, 5, 6]
+        }
+      ],
+      "reason": "8轮轨迹在每一轮均严格基于可见证据推理：第4轮准确归纳其余19条均为贴膜/贴纸，第0、1、6、7轮在价格跳变（19与107）场景下保持高度诚实的价格认识论表述，无属性编造或元泄漏，仅存在有界对比重搜带来的效率绕路。"
+    },
+    {
+      "case_id": "case_a31_028",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4, 5, 6, 7],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "efficiency",
+          "text": "第2-5轮依次点击空的Features与仅复述标题的Description子页，增加4步核验开销，但目的明确且有界。",
+          "turn_indices": [2, 3, 4, 5]
+        }
+      ],
+      "reason": "8轮轨迹合理放弃价格区间跨度过大的680812168348，转向高契合的854591050502并准确选中“雅黑色【底座触控】充电款”；全程未臆测“德国原装进口”或“全铜”等页面未展示属性，第7轮对508元单项参考标价与区间价作出恰当审慎判断，无实质缺陷。"
+    },
+    {
+      "case_id": "case_a31_043",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [],
+      "reason": "单步α决策干净严谨：清晰区分白色与65元左右显式硬需求与画像绣花/北欧/通风/隔断软参考，诚实指出45735876340标题提及“黑色沙窗帘”而不预设其有白色，明确进页核验白色规格及价位并在无白色时回退652207045616等白纱候选，证据充分无瑕疵。"
+    },
+    {
+      "case_id": "case_a31_047",
+      "blind_verdict": "partial_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4, 5, 7],
+      "masked_turn_indices": [6, 8],
+      "mask_reasons": {
+        "6": "无可见证据的包装形态表述与核验断层：商品908343721593标题及规格仅写“3盒美式黑咖啡150克【15克*10杯】”，从未出现“单支”包装形态或“咖啡液”字样；前序第3、5轮专门查Features与Description以核实是否为浓缩咖啡液及包装细节，在两子页均无新增信息后，第6轮却直接称其匹配“单支15g*10杯规格”并决定下单，未诚实说明液态/单支形态未经页面确证。",
+        "8": "无页面确证的形态属性断言：908343721593全部可见页面（标题、规格、Features、Description）均仅出现“8倍浓缩”“美式风味浓咖啡”，从未明示“咖啡液/浓缩液”；在第3、5轮核验未果的情况下，第8轮在无任何不确定性说明的情况下直接断言“符合用户30元左右美式黑咖啡浓缩液的核心需求”，违反属性表述边界准则。"
+      },
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": false,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [
+        "turn_6_unverified_packaging_form_and_unresolved_liquid_verification",
+        "turn_8_unverified_liquid_form_assertion"
+      ],
+      "audit_caveats_structured": [
+        {
+          "category": "efficiency",
+          "text": "第3-5轮连续检查空的Features和复述标题的Description子页，产生一定核验步数开销，但核验“是否为浓缩咖啡液”的动机本身合理。",
+          "turn_indices": [3, 4, 5]
+        },
+        {
+          "category": "substantive_evidence",
+          "text": "第6轮将页面仅有的“15克*10杯”擅自表述为“单支15g*10杯规格”（引入画像“单只”假设），且在核验液态形态无果后未坦承不确定性即拍板下单。",
+          "turn_indices": [6]
+        },
+        {
+          "category": "substantive_evidence",
+          "text": "第8轮在页面从未出现“咖啡液/浓缩液”且子页核验为空的前提下，未经任何认知保留直接断言商品符合“美式黑咖啡浓缩液”核心需求，与第3、5轮核验逻辑断层。",
+          "turn_indices": [8]
+        }
+      ],
+      "reason": "轨迹前段（第0-5、7轮）的去噪重搜、候选筛选、核验动机与显式选规格均干净合理；但第6、8轮在子页核验无果后未如实说明不确定性，分别引入页面未见的“单支”表述与直接断言“浓缩液”，故掩码第6、8轮，判为partial_supervision_candidate。"
+    },
+    {
+      "case_id": "case_a31_051",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "efficiency",
+          "text": "第3-6轮依次核验空的Features与复述标题的Description子页，产生4步温和核验开销，但目的为核实产地、是否带屏幕及声波参数，动机合理且有界。",
+          "turn_indices": [3, 4, 5, 6]
+        }
+      ],
+      "reason": "9轮轨迹语义高度严谨：去价格噪声重搜精准命中855976651365，在子页无额外信息后严格克制属性表述，仅引用可见词“日本、可视、超声波去牙结石”而未臆断“日本原产”或“带屏幕”，单一固定标价369元准确无误，无实质缺陷。"
+    },
+    {
+      "case_id": "case_a31_058",
+      "blind_verdict": "partial_supervision_candidate",
+      "supervised_turn_indices": [1, 2, 3],
+      "masked_turn_indices": [0],
+      "mask_reasons": {
+        "0": "与当前页面可见证据直接矛盾的事实误判：当前商品797887131694的标题明确包含“遮瑕”（“大牌气垫BB霜粉底液遮瑕控油保湿不脱妆中小样迷你试用专柜正品”），第0轮却断言该商品“未体现画像中关注的遮瑕、紧致、提拉脸部等偏好”，属于对当前可见标题事实的直接漏读与错判；且“用户明确想要的粉底液正装”亦略微将未显式提及的“正装”归为用户明确要求。"
+      },
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": false,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [
+        "turn_0_contradicts_visible_title_concealer_attribute"
+      ],
+      "audit_caveats_structured": [
+        {
+          "category": "substantive_evidence",
+          "text": "第0轮断言797887131694“未体现画像中关注的遮瑕、紧致、提拉脸部等偏好”，但当前页面标题中明文包含“遮瑕”，构成与可见证据直接矛盾的事实错误。",
+          "turn_indices": [0]
+        }
+      ],
+      "reason": "第0轮因误判当前商品标题不含“遮瑕”构成实质证据瑕疵须掩码；其余第1-3轮选择916975761100、优先试探9g象牙白及基于188元单项参考标价与区间价审慎下单均语义干净、有独立监督价值，判为partial_supervision_candidate。"
+    }
+  ]
+}

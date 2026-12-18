@@ -1,0 +1,192 @@
+{
+  "batch_id": "hist_batch_03",
+  "auditor_conversation_id": "910a9f8a-dbbc-49e8-9ea4-bc04cdf10577",
+  "verdicts": [
+    {
+      "case_id": "hist_a31_021",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [],
+      "reason": "全4轮语义干净，显式需求与画像/近期检索线索区分清晰，单规格及55元标价均有明确页面依据，决策高效。"
+    },
+    {
+      "case_id": "hist_a31_022",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "style",
+          "text": "第1轮将画像软偏好（帆布、大容量、可爱、日常补课）与显式需求（单肩）统称为“关键需求”，表述略不够区分，但所提属性均见于标题且未造成约束错配。",
+          "turn_indices": [1]
+        }
+      ],
+      "reason": "全4轮事实与价格均严格有据，正确匹配51元无挂件白色单肩包，无实质缺陷。"
+    },
+    {
+      "case_id": "hist_a31_023",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [],
+      "reason": "全5轮逻辑连贯、证据扎实，准确命中65元中大型犬幼犬2.5kg天然鸡肉狗粮并显式选全两项单值规格。"
+    },
+    {
+      "case_id": "hist_a31_024",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [],
+      "reason": "全4轮推理克制准确，正确识别50元安卓定位防丢器并显式点选“方形黑色带logo”规格后下单，无实质缺陷。"
+    },
+    {
+      "case_id": "hist_a31_025",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "style",
+          "text": "第2轮表述“购买前必须先选规格”较系统说明（未涉及规格组无需强行选择）略偏绝对，但该单值规格包含核心功能与尺寸，显式点选完全合理。",
+          "turn_indices": [2]
+        }
+      ],
+      "reason": "全4轮认知诚实（第1轮进页前未提前断言照明与米家智控），价格2999元与规格证据充分，无实质缺陷。"
+    },
+    {
+      "case_id": "hist_a31_026",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [],
+      "reason": "全4轮严格遵循可见信息，未臆测不透明SKU色号，准确选择48元2025新款女用“黑色”假发片并下单。"
+    },
+    {
+      "case_id": "hist_a31_027",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "style",
+          "text": "第2轮将用户显式要求的“黑色”表述为“黑色偏好”，用词略显宽松，但不影响对显式黑色与画像M码的准确执行。",
+          "turn_indices": [2]
+        }
+      ],
+      "reason": "全5轮准确匹配159元秋冬长袖速干网球连衣短裙，依次选全“高级黑”与画像偏好的M码，价格与属性均无虚构。"
+    },
+    {
+      "case_id": "hist_a31_028",
+      "blind_verdict": "partial_supervision_candidate",
+      "supervised_turn_indices": [1, 2, 4, 5],
+      "masked_turn_indices": [0, 3],
+      "mask_reasons": {
+        "0": "用户指令未提出任何预算上限，该轮将画像历史价格区间错误升级表述为硬性“预算为1000–5000元”。",
+        "3": "搜索列表标价明确为8173.0（仅标题宣传“领百补券后到手价2999元起”），该轮却无视实际页面标价并沿用虚构预算，错误断言“价格也在预算范围内”。"
+      },
+      "price_epistemic_ok": false,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": false,
+      "no_meta_leak": true,
+      "defects": [
+        "turn_0_persona_price_upgraded_to_hard_budget",
+        "turn_3_price_epistemic_error_ignores_8173_listing_price"
+      ],
+      "audit_caveats_structured": [
+        {
+          "category": "substantive_evidence",
+          "text": "用户本次指令未提及预算，第0轮将画像历史价格区间1000–5000元错误升级为本次对话预算。",
+          "turn_indices": [0]
+        },
+        {
+          "category": "substantive_evidence",
+          "text": "第3轮在商品标价为8173.0（高于所称5000元上限、仅标题称券后2999元起）的情况下直接断言“价格也在预算范围内”，存在价格认知失实与虚假预算延续。",
+          "turn_indices": [3]
+        },
+        {
+          "category": "style",
+          "text": "第5轮下单前未说明标价8173元与标题百补券后价的差异，但因用户无显式预算约束且该轮未作失实价格断言，不构成实质缺陷。",
+          "turn_indices": [5]
+        }
+      ],
+      "reason": "第0轮误将画像价位区间升级为硬预算，第3轮无视8173.0页面标价错误断言“在预算范围内”，两轮均予掩码；其余第1、2、4、5轮（回退重搜、精准改写、选黑色、下单）语义干净且具独立监督价值，判为局部监督候选。"
+    },
+    {
+      "case_id": "hist_a31_029",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [],
+      "reason": "全4轮推理严谨，基于534元售价及标题明确的内置拉伸碳、阿尤斯大芯与高爆发特征选定商品并结合近期搜索选中横拍FL，无缺陷。"
+    },
+    {
+      "case_id": "hist_a31_030",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "style",
+          "text": "第2轮表述“需要先选择该规格后才能购买”较系统说明略偏绝对，但该单值规格与用户近期搜索完全一致，显式点选动作合理。",
+          "turn_indices": [2]
+        }
+      ],
+      "reason": "全4轮证据扎实，准确命中99元随餐浓缩速溶冷泡普洱茶饮并显式点选超值装规格后下单，无实质缺陷。"
+    }
+  ]
+}

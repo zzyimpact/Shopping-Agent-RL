@@ -1,0 +1,211 @@
+{
+  "batch_id": "hist_batch_07",
+  "auditor_conversation_id": "3936432c-20e4-4186-b0be-9b5f03ae93bf",
+  "verdicts": [
+    {
+      "case_id": "hist_a31_061",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "style",
+          "text": "第3轮表述“179元预算要求”略简略（用户原需求为“180元左右”，页面实价179元），无事实错误。",
+          "turn_indices": [3]
+        }
+      ],
+      "reason": "4步直达轨迹逐轮严格基于可见观测：检索词紧扣显式条件，选品理由准确对应标题“泰国天然原装进口”与179元单一标价，进页后按近期搜索“高10cm以上”软偏好选中1只装高枕并及时下单，无价格或属性失实，无元信息泄漏。"
+    },
+    {
+      "case_id": "hist_a31_062",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "style",
+          "text": "第1轮将标题“图图德文猫衣服斯芬克斯宠物猫咪…保暖背心”略概括为“德文专用背心”，属轻微措辞收窄，无实质性属性编造。",
+          "turn_indices": [1]
+        }
+      ],
+      "reason": "5步双规格轨迹清晰区分显式硬要求（2斤以下、德文猫背心、XXS、≤30元）与画像软偏好（红色条纹、冬季宝宝绒保暖），单一定价29元无价格歧义，依次选中“红色条纹”与“xxs（2斤以下）”后及时购买，各轮推理有据、紧凑。"
+    },
+    {
+      "case_id": "hist_a31_063",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "style",
+          "text": "第2、3轮将画像近期搜索线索分别简称为“图案需求”“近期搜索需求”，前文均已注明“近期明确搜过/近期搜索”，未错误升级为当前对话硬预算或与显式约束冲突，属轻微措辞瑕疵。",
+          "turn_indices": [2, 3]
+        }
+      ],
+      "reason": "4步直达轨迹合理利用画像品牌偏好与近期搜索（朗纳铂鹰pro、6.6kg、宇航员图案）进行检索与规格消歧，所选商品与规格属性均在页面原文可见，单一定价4020元贴近4000元左右预算，无幻觉及元信息泄漏。"
+    },
+    {
+      "case_id": "hist_a31_064",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "style",
+          "text": "第3轮表述“购买前还需选套餐规格”略强于当前页面[规格说明]“未涉及的页面规格组无需强行选择”，但作为单值官方标配规格组的补齐动作本身合理，且未与前轮自相矛盾。",
+          "turn_indices": [3]
+        }
+      ],
+      "reason": "5步双规格轨迹选品与规格选择严格有据：准确识别仙声整挖泡桐木素面扬州古筝（39888元未超4万预算），结合近期搜索选中“焦尾枯桐”并补选唯一套餐“官方标配”后下单，全流程事实一致、价格诚实、无元泄漏。"
+    },
+    {
+      "case_id": "hist_a31_065",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [],
+      "reason": "4步直达轨迹全部轮次干净：检索精准命中兔年限定60%机械键盘定位板（单一标价30元，未超40元），依据近期搜索“PCB卫星轴”准确选择“pc p卫(pcb mount)”规格并及时购买，无任何事实、价格或规范瑕疵。"
+    },
+    {
+      "case_id": "hist_a31_066",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [],
+      "reason": "4步直达轨迹全部轮次干净：围绕天蓝色、约12300元显式条件检索，准确锁定加厚桧木七层横/直拍达克球拍（单一标价12290元），进页确认并选中“天蓝色”后直接购买，证据充分、推理紧凑。"
+    },
+    {
+      "case_id": "hist_a31_067",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [],
+      "reason": "5步双规格轨迹全程有据且无过度断言：合理检索并从大量儿童学习椅中筛选出唯一高匹配的办公室久坐护腰坐垫（107元，接近110元），未编造页面未展示的材质或产地，依次选中单值尺码“35*33*31”与符合画像偏好的灰色款后及时购买。"
+    },
+    {
+      "case_id": "hist_a31_068",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4, 5, 6],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "style",
+          "text": "第1轮处于搜索结果页，表述“直接购买风险较高”略有口语化（实指列表缺乏明确匹配的童装网球短裤，不宜贸然点选下单），不影响动作合理性。",
+          "turn_indices": [1]
+        }
+      ],
+      "reason": "7步改写与多规格轨迹因果连贯：首搜因混入品牌词导致成人结果过多，果断回退并去品牌改写为童装聚焦查询，命中LACOSTE童装透气网球短裤（390元贴近400元预算），进页先核验再依次选齐“白色”与“xs”后下单，全程无事实失真。"
+    },
+    {
+      "case_id": "hist_a31_069",
+      "blind_verdict": "partial_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4, 6],
+      "masked_turn_indices": [5],
+      "mask_reasons": {
+        "5": "推理与前轮及当前可见[规格说明]存在因果矛盾：第4轮刚称“购买前需确认至少一个规格”并已选“白色”，第5轮却在未援引画像近期搜索“10*30*25.4cm”线索的情况下，断言“还需选择尺寸规格后才能购买”，与第4轮表述及页面[规格说明]“未涉及的页面规格组无需强行选择”相冲突。"
+      },
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [
+        "turn_5_spec_rule_self_contradiction_with_turn4_and_v22_spec_note"
+      ],
+      "audit_caveats_structured": [
+        {
+          "category": "style",
+          "text": "第4轮“购买前需确认至少一个规格”对V2.2[规格说明]的表述略生硬，但“白色”本身为用户显式需求，动作与当前可见状态无冲突。",
+          "turn_indices": [4]
+        },
+        {
+          "category": "substantive_evidence",
+          "text": "第5轮在已选“白色”后仍断言“还需选择尺寸规格后才能购买”，既与第4轮“确认至少一个规格”自相矛盾，也与可见[规格说明]“未涉及的页面规格组无需强行选择”不符，且未给出画像近期搜索“10*30*25.4cm”的真实可见依据。",
+          "turn_indices": [5]
+        }
+      ],
+      "reason": "第0-4轮及第6轮检索改写、选品、选白色与下单均干净有据（1800元单一标价准确）；仅第5轮存在与第4轮及V2.2[规格说明]矛盾的伪前置条件推理，按fail-closed原则掩码第5轮，其余6轮可作为局部监督候选。"
+    },
+    {
+      "case_id": "hist_a31_070",
+      "blind_verdict": "partial_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 4],
+      "masked_turn_indices": [3],
+      "mask_reasons": {
+        "3": "第3轮断言“根据规则还必须选择商品规格后才能购买”缺乏当前可见证据支持：既与第2轮自称“购买前必须选择至少一个商品规格”矛盾，又直接违背当前观测[规格说明]“未涉及的页面规格组无需强行选择”，且“hbrcl4d-gs-jp”为需求与画像均未提及的不透明型号代码。"
+      },
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [
+        "turn_3_fabricated_rule_contradicts_turn2_and_v22_spec_note"
+      ],
+      "audit_caveats_structured": [
+        {
+          "category": "style",
+          "text": "第2轮“购买前必须选择至少一个商品规格”表述偏模板化，但所选“黑金色”属于用户显式硬要求，动作与当轮状态相容。",
+          "turn_indices": [2]
+        },
+        {
+          "category": "substantive_evidence",
+          "text": "第3轮在已选“黑金色”后以“根据规则还必须选择商品规格后才能购买”为由点击需求及画像均未提及的单值型号“hbrcl4d-gs-jp”，与第2轮“至少一个”及可见[规格说明]“未涉及的页面规格组无需强行选择”直接矛盾。",
+          "turn_indices": [3]
+        },
+        {
+          "category": "style",
+          "text": "第4轮“8899元预算要求”措辞略简略（用户预算为一万元以下，实价8899元），无事实错误。",
+          "turn_indices": [4]
+        }
+      ],
+      "reason": "第0、1、2、4轮检索、诚实核验详情颜色（不提前编造黑金色）、选中黑金色及8899元下单均干净准确；仅第3轮凭空援引“根据规则还必须选择商品规格后才能购买”，与前轮及V2.2可见[规格说明]直接矛盾，按fail-closed原则掩码第3轮，其余4轮保留为局部监督候选。"
+    }
+  ]
+}

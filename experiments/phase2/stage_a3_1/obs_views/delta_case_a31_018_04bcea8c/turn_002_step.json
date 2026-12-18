@@ -1,0 +1,40 @@
+{
+  "schema_version": "sft-v2-teacher-obs-v2",
+  "delivery_kind": "step",
+  "session_id": "delta_case_a31_018_04bcea8c",
+  "anon_case_id": "case_a31_018",
+  "status": "active",
+  "env_done": false,
+  "episode_ended": false,
+  "teacher_step_executed": 2,
+  "next_teacher_step": 3,
+  "max_teacher_steps": 10,
+  "remaining_teacher_steps": 8,
+  "current_env_turn_1based": 9,
+  "remaining_env_turn_budget": 22,
+  "executed_action": "click[< prev]",
+  "sent_to_env": true,
+  "action_valid": true,
+  "harness_intervention": "none",
+  "intervention_reason": null,
+  "observation": "Instruction: [SEP] 帮忙搜一款价格在100元左右的企业CRM系统。 [SEP] Back to Search [SEP] < Prev [SEP] 颜色分类 [SEP] 测试版 [SEP] 聚划算 [SEP] 企业定制 [SEP] 外呼系统人工企业管理客服管理软件营销安卓CRM系统 [SEP] 价格: 20.0 to 500.0 [SEP] 店铺: 电销外呼系统壹号 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"颜色分类(未选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"测试版\", \"聚划算\", \"企业定制\"]",
+  "observation_char_len": 491,
+  "observation_utf8_bytes": 841,
+  "observation_sha256": "9d4c178e6fc4986177e13b6d5f2212612cc0f40436693593bceb113781d6b8b2",
+  "available_actions": {
+    "has_search_bar": false,
+    "clickables": [
+      "back to search",
+      "< prev",
+      "description",
+      "features",
+      "reviews",
+      "buy now",
+      "测试版",
+      "聚划算",
+      "企业定制"
+    ]
+  },
+  "available_actions_sha256": "43078df4c4f15d4113f5e2e353e212b24334709554787630fb9d9e70d9197ac2",
+  "truncated": false
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": "sft-v2-teacher-obs-v2",
+  "delivery_kind": "step",
+  "session_id": "delta_case_a31_008_23556e50",
+  "anon_case_id": "case_a31_008",
+  "status": "active",
+  "env_done": false,
+  "episode_ended": false,
+  "teacher_step_executed": 7,
+  "next_teacher_step": 8,
+  "max_teacher_steps": 10,
+  "remaining_teacher_steps": 3,
+  "current_env_turn_1based": 9,
+  "remaining_env_turn_budget": 22,
+  "executed_action": "click[< prev]",
+  "sent_to_env": true,
+  "action_valid": true,
+  "harness_intervention": "none",
+  "intervention_reason": null,
+  "observation": "Instruction: [SEP] 急需要一款官方正品热敷膏药，价格在60元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 尺码 [SEP] 舒筋通络膏 [SEP] 颜色分类 [SEP] 买5送5发10盒【优惠】 [SEP] 1盒35克【体验】 [SEP] 买3送2发5盒【巩固】 [SEP] 买2送1发3盒【推荐】 [SEP] 舒筋活络膏跌打损伤颈肩腿膝盖舒筋消肿通络筋骨膏热敷透骨膏正品 [SEP] 价格: 19.0 to 100.0 [SEP] 店铺: 优好康中药堂 [SEP] Description [SEP] Features [SEP] Reviews [SEP] Buy Now\n\n[商品状态] 已选规格: {} | 未选规格组: [\"尺码(未选中；仅1个可选项 '舒筋通络膏'，不会自动选中)\", \"颜色分类(未选中)\"]\n[规格说明] 系统不会自动选中任何规格（即使该组仅有1个可选项）；如用户需求涉及该规格，请显式点击对应选项，未涉及的页面规格组无需强行选择。\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\", \"description\", \"features\", \"reviews\", \"buy now\", \"舒筋通络膏\", \"买5送5发10盒【优惠】\", \"1盒35克【体验】\", \"买3送2发5盒【巩固】\", \"买2送1发3盒【推荐】\"]",
+  "observation_char_len": 634,
+  "observation_utf8_bytes": 1154,
+  "observation_sha256": "661816fa1eaecab7f477daa793e399c3c0cda1702c65eec38ecfa398c7be351b",
+  "available_actions": {
+    "has_search_bar": false,
+    "clickables": [
+      "back to search",
+      "< prev",
+      "description",
+      "features",
+      "reviews",
+      "buy now",
+      "舒筋通络膏",
+      "买5送5发10盒【优惠】",
+      "1盒35克【体验】",
+      "买3送2发5盒【巩固】",
+      "买2送1发3盒【推荐】"
+    ]
+  },
+  "available_actions_sha256": "d61f08917eea1a56e8b9ed4a8ca0167bbe1778016c05769fe797442998397bd3",
+  "truncated": false
+}

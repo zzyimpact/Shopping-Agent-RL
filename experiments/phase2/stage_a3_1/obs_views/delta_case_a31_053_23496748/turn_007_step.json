@@ -1,0 +1,33 @@
+{
+  "schema_version": "sft-v2-teacher-obs-v2",
+  "delivery_kind": "step",
+  "session_id": "delta_case_a31_053_23496748",
+  "anon_case_id": "case_a31_053",
+  "status": "active",
+  "env_done": false,
+  "episode_ended": false,
+  "teacher_step_executed": 7,
+  "next_teacher_step": 8,
+  "max_teacher_steps": 10,
+  "remaining_teacher_steps": 3,
+  "current_env_turn_1based": 10,
+  "remaining_env_turn_budget": 21,
+  "executed_action": "click[description]",
+  "sent_to_env": true,
+  "action_valid": true,
+  "harness_intervention": "none",
+  "intervention_reason": null,
+  "observation": "Instruction: [SEP] 想入手一款适合户外夜市摆摊的车载移动电源，我能接受的价格在7000元左右。 [SEP] Back to Search [SEP] < Prev [SEP] 2kW3kW6kW家用户外移动电源太阳能发电系统阳台储能电源一体机不间断快充应急储能车载摆摊夜市磷酸铁锂电池\n\n搜索功能是否可用: False\n\n可点击的按钮: [\"back to search\", \"< prev\"]",
+  "observation_char_len": 206,
+  "observation_utf8_bytes": 390,
+  "observation_sha256": "27906094d688f1852d8c107645b13e30581d9c95c2d5ac2f7d33ba7cf57c3943",
+  "available_actions": {
+    "has_search_bar": false,
+    "clickables": [
+      "back to search",
+      "< prev"
+    ]
+  },
+  "available_actions_sha256": "7da70331bee5d88a1537268984b6dea96493e74120a305a4c569dc26d592bd06",
+  "truncated": false
+}

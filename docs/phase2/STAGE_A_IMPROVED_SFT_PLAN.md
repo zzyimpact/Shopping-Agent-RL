@@ -188,3 +188,11 @@ Stage A3.0（Quality & Engineering Patch）五个工作包（WP-A3.0-1 至 WP-A3
 - 加固代码与 12 项回归测试：`sft_v2_teacher_cli.py`（v2）、`sft_v2_replay.py`、`sft_v2_teacher_views.py`、`sft_v2_data.py`、`sft_v2.py`、`task_governance.py`、`train_sft_v2.py`、`tests/phase2/test_stage_a3_0_quality_patch.py`；
 - Stage A3.0 结构化证据、3 例 CLI v2 原生回归轨迹与修订母库/干跑对比：[`experiments/phase2/stage_a3_0/`](../../experiments/phase2/stage_a3_0/)；
 - 双包交付：`/Users/zzy/Desktop/Coding/shop-rl/Phase2-StageA3.0-Quality-Patch-Review.zip` 与 `/Users/zzy/Desktop/Coding/shop-rl/Phase2-StageA3.0-Regression-Native-Traces.zip`。
+
+---
+
+## 七、Stage A3.1-Prep 与 Stage A3.1 进展记录（2026-12-18）
+
+- **Stage A3.1-Prep（已完成，`main@03a0dbd`）**：完成 CLI v2.1 全量观测包 SHA-256 绑定与移除调试跳过开关、Case 012 T0 掩码降级、三类结构化 Caveat fail-closed 门禁，以及 150 道新合法官方 SP 任务的本地 Apple M5 Pro GPU E1 K=1 采样（`83` 胜 / `67` 独立败题，叠加 A1 剩余 18 题构成 85 题供给池）；详见 [`A3_1_PREP_STUDENT_STATE_EXPANSION_REPORT.md`](A3_1_PREP_STUDENT_STATE_EXPANSION_REPORT.md)。
+- **Stage A3.1（已完成，现严格停止于 Stage A3.1 Review Gate）**：完成 85 题分叉点逐题复核、冻结 60 例正式清单（58 独立题、`40 δ [含 10 γ] + 20 α`、`60/60` 精确重放）、全部 60 例订阅 Agent 生产（α `19/20` 盲审清洁；δ `31/40` `r_succ=1.0` 且 `27 full + 4 partial`，`9` 例归档 `diagnostic_only`；`60/60` 隔离清洁、`289/289` 观测包 SHA-256 验真）、70 条历史 Tier 1 锚定 V2.2 重放与逐轮盲审（`57 full + 13 partial`）、14 例独立二审一致性复核（`12/14` 完全一致、`0` 漏检）、`a2_delta_case_a2_010` 非破坏性 rev2.2 修订、158 条正式分层母库构建及 4 套候选视图真实 Qwen3 Tokenizer CPU dry-run（View 3 默认联合视图 `119` 独立题 / `47,915` 监督 Token；View 4 含去重 rev2.2 试点 `140` 独立题 / `56,589` 监督 Token）；详见 [`STAGE_A3_1_PRODUCTION_REPORT.md`](STAGE_A3_1_PRODUCTION_REPORT.md)。
+- **下一阶段待裁决**：建议在 Review Gate 优先授权启动小规模受控 **Stage A4a**（使用 View 3 或 View 4 + Dev-SP-256 闭环验证），再基于真实训练与评测反馈决定 **Stage A3.2** 扩量方向与最终 SFT-V2 配比；本阶段不擅自冻结最终训练配比或启动训练。

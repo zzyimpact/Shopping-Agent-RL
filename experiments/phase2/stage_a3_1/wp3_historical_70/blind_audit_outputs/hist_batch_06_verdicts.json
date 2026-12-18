@@ -1,0 +1,182 @@
+{
+  "batch_id": "hist_batch_06",
+  "auditor_conversation_id": "4ac4bbc6-4ca0-4e94-8748-2860aaaf4867",
+  "verdicts": [
+    {
+      "case_id": "hist_a31_051",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "style",
+          "text": "第1轮将画像中的功能偏好（调理肠胃、清热降火）轻度表述为“清热及调理需求”，但未错升为硬约束且商品标题确含益生元与下火宝。",
+          "turn_indices": [1]
+        }
+      ],
+      "reason": "4轮决策链完整高效：准确区分每伴品牌偏好与草莓味、50元左右显式需求，基于固定标价46元及可见标题/店铺信息选定商品并显式点选草莓味后下单，无事实编造与元信息泄漏。"
+    },
+    {
+      "case_id": "hist_a31_052",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [],
+      "reason": "4轮逐轮语义干净：严格区分显式价格需求（100元左右）与兰思诺品牌/功能偏好，精确对应商品ID、标题属性与99元固定价格，并显式点击单值规格组“7g*3”后果断下单。"
+    },
+    {
+      "case_id": "hist_a31_053",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "style",
+          "text": "第0轮和第1轮分别将画像属性偏好（多功能分隔、尼龙、运动风）与近期搜索词（大容量、收纳、轻便）顺带称为“需求”，但实际筛选中并未将非显式偏好当成硬约束，优先满足了日本原单、黄色与约140元预算。",
+          "turn_indices": [0, 1]
+        }
+      ],
+      "reason": "4轮因果推理合理：以显式要求（日本原单、黄色、140元左右）为先，在搜索结果中精准选中138元固定标价的日本原单羽毛球包并选定“柠檬黄”后下单，无事实虚构与元泄漏。"
+    },
+    {
+      "case_id": "hist_a31_054",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [],
+      "reason": "5轮多规格决策干净准确：明确区分白色与不超过70元显式硬约束和网球/德约科维奇/5XL等画像线索，页面固定标价65元，依次选定“白色小德”与“5xl”两项规格后及时购买。"
+    },
+    {
+      "case_id": "hist_a31_055",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [],
+      "reason": "5轮含翻页探索全程有据：第1轮准确识别首页唯一复领压脚起价12元超10元预算并合理翻页，第2轮命中8元固定价全钢复领高低压脚，结合显式“正压脚”要求与近期搜索“止口0.2”选定规格后下单。"
+    },
+    {
+      "case_id": "hist_a31_056",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "style",
+          "text": "第1、3轮在复述需求时顺带纳入近期搜索线索“别针款”“防走失信息卡”，但第1轮同句已明示来自近期搜索且标题完全可见，未构成约束混淆或事实编造。",
+          "turn_indices": [1, 3]
+        }
+      ],
+      "reason": "4轮过程简洁有据：精准检索并选中32元固定价的徽章型胸牌，核对并显式点选完全匹配显式条件的“方形（红色白字）”规格后下单，无价格或属性失实。"
+    },
+    {
+      "case_id": "hist_a31_057",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "style",
+          "text": "第2、4轮将近期搜索线索（80L、陶瓷胆、含安装等）与显式硬约束并称为“核心需求”，但第0、1、3轮已明确区分为近期搜索与偏好，且商品标题与规格页均逐项可见。",
+          "turn_indices": [2, 4]
+        }
+      ],
+      "reason": "5轮多单值规格操作规范：合理结合近期搜索检索到6599元固定价的AUG蒸烤箱，依次显式点击“黑色”与“含安装”两个单值规格组后及时下单，所有事实与价格均有可见依据。"
+    },
+    {
+      "case_id": "hist_a31_058",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [],
+      "reason": "5轮推理紧凑清晰：严格区分红色扎古通用骨架、60元左右显式需求与合金/8月到货等近期搜索线索，精准定位63元固定价商品并依次选定红色款与单值“全款 8月到货 以实际为准”规格后购买，无元泄漏。"
+    },
+    {
+      "case_id": "hist_a31_059",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "style",
+          "text": "第3轮“满足至少选择规格后再购买”表述略生硬；第4轮未点开子页单独核验“原装”二字，但全程严格按页面可见文本如实表述为“日本进口”（且店铺为kowa旗舰店），未虚构未见属性。",
+          "turn_indices": [3, 4]
+        }
+      ],
+      "reason": "5轮多规格决策有据且诚实：筛选出唯一不超过200元（198元固定价）的日本进口KOWA防晒袖套，结合近期搜索选定S-M尺码与灰色后下单，如实表述页面可见的“日本进口”而不夸大。"
+    },
+    {
+      "case_id": "hist_a31_060",
+      "blind_verdict": "full_supervision_candidate",
+      "supervised_turn_indices": [0, 1, 2, 3, 4],
+      "masked_turn_indices": [],
+      "mask_reasons": {},
+      "price_epistemic_ok": true,
+      "attribute_evidence_ok": true,
+      "constraint_separation_ok": true,
+      "no_meta_leak": true,
+      "defects": [],
+      "audit_caveats_structured": [
+        {
+          "category": "style",
+          "text": "第1轮将画像功能偏好轻度表述为“防抖需求”，但第0轮已正确界定为偏好与关注点，未错升为硬约束。",
+          "turn_indices": [1]
+        }
+      ],
+      "reason": "5轮操作完整高效：准确命中2698元固定价（不超2700元）的Insta360 X3，依次显式点击两个单值规格组（“x3官方标配（咨询有惊喜）”与“官方标配”）后下单，价格、属性与约束区分均无实质缺陷。"
+    }
+  ]
+}

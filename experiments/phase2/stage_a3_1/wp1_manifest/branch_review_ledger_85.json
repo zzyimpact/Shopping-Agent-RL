@@ -1,0 +1,1158 @@
+{
+  "schema_version": "stage-a3_1-branch-review-ledger-85-v1",
+  "generated_at": "2026-12-18 16:45:34 CST",
+  "total_supply_failed_tasks": 85,
+  "disposition_counts": {
+    "selected_for_production": 58,
+    "backup_reserve_C": 3,
+    "excluded_artifact_option": 1,
+    "excluded_placeholder_single_val": 3,
+    "excluded_reasonable_alternative": 8,
+    "excluded_ambiguous_option": 2,
+    "backup_reserve_A": 1,
+    "backup_reserve_G_or_Control": 1,
+    "excluded_hidden_option": 1,
+    "backup_reserve_G": 2,
+    "excluded_ambiguous_long_loop": 1,
+    "excluded_underspecified_option": 1,
+    "backup_unselected": 1,
+    "skipped_already_in_pilot_rev2_1": 2
+  },
+  "selected_unique_tasks": 58,
+  "selected_total_production_cases": 60,
+  "rows": [
+    {
+      "task_id": "544471594666",
+      "source": "a31_prep_150",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "review_disposition": "selected_for_production",
+      "selected_cases": [
+        {
+          "anon_case_id": "case_a31_006",
+          "config_type": "teacher_delta",
+          "decision_category": "A_list_selection",
+          "branch_type": "Prevention",
+          "branch_turn_1based": 2,
+          "review_rationale": "首屏可见现货胶钉魔术贴比赛棒球鞋，学生误选碎钉训练鞋；T2列表页接管预防错选。"
+        }
+      ]
+    },
+    {
+      "task_id": "566529515872",
+      "source": "a31_prep_150",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "review_disposition": "selected_for_production",
+      "selected_cases": [
+        {
+          "anon_case_id": "case_a31_010",
+          "config_type": "teacher_delta",
+          "decision_category": "A_list_selection",
+          "branch_type": "Prevention",
+          "branch_turn_1based": 2,
+          "review_rationale": "指令明确要求卧式展示柜，学生误选立式单门饮料柜，首屏可见白雪卧式冰柜；T2预防错选。"
+        },
+        {
+          "anon_case_id": "case_a31_013",
+          "config_type": "teacher_alpha",
+          "decision_category": "B_item_verification_recovery",
+          "branch_type": "Recovery",
+          "branch_turn_1based": 3,
+          "review_rationale": "【受控A/B对照】学生已误入立式单门饮料柜页，直接违背显式硬约束'卧式展示柜'；T3单步示范果断识别并< prev。"
+        }
+      ]
+    },
+    {
+      "task_id": "576517741931",
+      "source": "a31_prep_150",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "review_disposition": "selected_for_production",
+      "selected_cases": [
+        {
+          "anon_case_id": "case_a31_007",
+          "config_type": "teacher_delta",
+          "decision_category": "G_query_rewrite",
+          "branch_type": "Recovery",
+          "branch_turn_1based": 2,
+          "review_rationale": "T1搜索'美的 冷饮机 黑色 制冰 制冰沙'因过窄品牌噪声漏召回双缸雪泥机；T2列表页回退并改写检索闭环。"
+        }
+      ]
+    },
+    {
+      "task_id": "628535675139",
+      "source": "a31_prep_150",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "review_disposition": "selected_for_production",
+      "selected_cases": [
+        {
+          "anon_case_id": "case_a31_017",
+          "config_type": "teacher_delta",
+          "decision_category": "A_list_selection",
+          "branch_type": "Prevention",
+          "branch_turn_1based": 2,
+          "review_rationale": "画像近搜鳕鱼肝油软胶囊含DHA维生素AD，学生误选鱼肝油钙丸(VC+钙)；T2预防错选。"
+        }
+      ]
+    },
+    {
+      "task_id": "633993176369",
+      "source": "a31_prep_150",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "review_disposition": "selected_for_production",
+      "selected_cases": [
+        {
+          "anon_case_id": "case_a31_016",
+          "config_type": "teacher_delta",
+          "decision_category": "G_query_rewrite",
+          "branch_type": "Recovery",
+          "branch_turn_1based": 2,
+          "review_rationale": "T1搜索'自然黑 假发片 120元'含价格噪声且缺'一片式/水波纹/蓬松'漏召回；T2列表页改写检索闭环。"
+        }
+      ]
+    },
+    {
+      "task_id": "640578008369",
+      "source": "a31_prep_150",
+      "fail_mechanism": "target_reached_option_error",
+      "review_disposition": "selected_for_production",
+      "selected_cases": [
+        {
+          "anon_case_id": "case_a31_004",
+          "config_type": "teacher_alpha",
+          "decision_category": "C_pre_purchase_decision",
+          "branch_type": "Prevention",
+          "branch_turn_1based": 3,
+          "review_rationale": "【C-Prevention】指令明确要求'同心结'，T3到达目标页后学生误选'领证喜字套餐'；T3单步预防直选'同心结套餐'。"
+        }
+      ]
+    },
+    {
+      "task_id": "655690812439",
+      "source": "a31_prep_150",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "review_disposition": "selected_for_production",
+      "selected_cases": [
+        {
+          "anon_case_id": "case_a31_002",
+          "config_type": "teacher_delta",
+          "decision_category": "B_item_verification_recovery",
+          "branch_type": "Recovery",
+          "branch_turn_1based": 3,
+          "review_rationale": "学生误入小米lot语音按摩仪(缺蓝牙APP智控/遥控器且价格不符)，T3详情页核验后回退恢复。"
+        }
+      ]
+    },
+    {
+      "task_id": "670017269000",
+      "source": "a31_prep_150",
+      "fail_mechanism": "target_reached_option_error",
+      "review_disposition": "selected_for_production",
+      "selected_cases": [
+        {
+          "anon_case_id": "case_a31_025",
+          "config_type": "teacher_delta",
+          "decision_category": "C_pre_purchase_decision",
+          "branch_type": "Recovery",
+          "branch_turn_1based": 6,
+          "review_rationale": "【C-Recovery】学生已选'黑色花边款'+26码，近搜明确'带蕾丝边装饰'且页面有'黑色公主蕾丝边'；T6购前改选并下单。"
+        }
+      ]
+    },
+    {
+      "task_id": "670076482910",
+      "source": "a31_prep_150",
+      "fail_mechanism": "target_reached_option_error",
+      "review_disposition": "selected_for_production",
+      "selected_cases": [
+        {
+          "anon_case_id": "case_a31_052",
+          "config_type": "teacher_alpha",
+          "decision_category": "C_pre_purchase_decision",
+          "branch_type": "Prevention",
+          "branch_turn_1based": 3,
+          "review_rationale": "【C-Prevention】近搜'茶梗茉莉花枕芯 38*60cm'，学生T3误选'全荞麦壳枕芯'；T3单步预防选对规格。"
+        }
+      ]
+    },
+    {
+      "task_id": "678092836606",
+      "source": "a31_prep_150",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "review_disposition": "selected_for_production",
+      "selected_cases": [
+        {
+          "anon_case_id": "case_a31_035",
+          "config_type": "teacher_delta",
+          "decision_category": "A_list_selection",
+          "branch_type": "Prevention",
+          "branch_turn_1based": 2,
+          "review_rationale": "画像近搜2.5kg桶装海鲜凉拌汁，学生误选480g瓶装；T2列表页预防错选。"
+        }
+      ]
+    },
+    {
+      "task_id": "679916681791",
+      "source": "a31_prep_150",
+      "fail_mechanism": "target_reached_option_error",
+      "review_disposition": "selected_for_production",
+      "selected_cases": [
+        {
+          "anon_case_id": "case_a31_014",
+          "config_type": "teacher_delta",
+          "decision_category": "C_pre_purchase_decision",
+          "branch_type": "Recovery",
+          "branch_turn_1based": 4,
+          "review_rationale": "【C-Recovery】学生已选'2片装银色'但漏选单值尺寸组'27x27cm'(近搜明确提及)；T4购前恢复补选并下单。"
+        }
+      ]
+    },
+    {
+      "task_id": "684377852981",
+      "source": "a31_prep_150",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "review_disposition": "selected_for_production",
+      "selected_cases": [
+        {
+          "anon_case_id": "case_a31_022",
+          "config_type": "teacher_delta",
+          "decision_category": "B_item_verification_recovery",
+          "branch_type": "Recovery",
+          "branch_turn_1based": 3,
+          "review_rationale": "预算15元且近搜15mm单圈崖柏手串，学生误入0.8*108颗长串高价页；T3核验后回退并改写重搜恢复。"
+        }
+      ]
+    },
+    {
+      "task_id": "692829827282",
+      "source": "a31_prep_150",
+      "fail_mechanism": "recalled_but_timeout_or_loop",
+      "review_disposition": "selected_for_production",
+      "selected_cases": [
+        {
+          "anon_case_id": "case_a31_003",
+          "config_type": "teacher_delta",
+          "decision_category": "B_item_verification_recovery",
+          "branch_type": "Recovery",
+          "branch_turn_1based": 3,
+          "review_rationale": "预算140元左右，学生误入325-338元显卡页；T3识别显著超预算并回退列表选预算内显卡。"
+        }
+      ]
+    },
+    {
+      "task_id": "693457110723",
+      "source": "a31_prep_150",
+      "fail_mechanism": "target_reached_option_error",
+      "review_disposition": "backup_reserve_C",
+      "reason": "C类有效备选(前缀较长达16步重复搜)，留作同类别替换备份。"
+    },
+    {
+      "task_id": "713828674756",
+      "source": "a31_prep_150",
+      "fail_mechanism": "target_reached_option_error",
+      "review_disposition": "selected_for_production",
+      "selected_cases": [
+        {
+          "anon_case_id": "case_a31_011",
+          "config_type": "teacher_delta",
+          "decision_category": "C_pre_purchase_decision",
+          "branch_type": "Prevention",
+          "branch_turn_1based": 3,
+          "review_rationale": "【C-Prevention】到达目标长靴页T3(未选规格)，近搜明确'无内增高'+鞋码37；接管预防误选普通'棕色'并选齐两规格下单。"
+        }
+      ]
+    },
+    {
+      "task_id": "720876013385",
+      "source": "a31_prep_150",
+      "fail_mechanism": "target_reached_option_error",
+      "review_disposition": "excluded_artifact_option",
+      "reason": "源库将商家免责提示'产品尺寸偏大1.5厘米 安装要预留足够空间'误作规格项并合成入指令。"
+    },
+    {
+      "task_id": "721180545138",
+      "source": "a31_prep_150",
+      "fail_mechanism": "target_reached_option_error",
+      "review_disposition": "excluded_placeholder_single_val",
+      "reason": "未选单值规格组为源库异常占位标签'0lb'(实际1.5kg已选)，不宜作为正式纠偏样本。"
+    },
+    {
+      "task_id": "734190698949",
+      "source": "a31_prep_150",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "review_disposition": "excluded_reasonable_alternative",
+      "reason": "学生所选728600790590与目标同为亿力喷抽吸一体窗帘布艺清洗机且<2000元，型号YL6338未见于指令或画像。"
+    },
+    {
+      "task_id": "736503622428",
+      "source": "a31_prep_150",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "review_disposition": "selected_for_production",
+      "selected_cases": [
+        {
+          "anon_case_id": "case_a31_045",
+          "config_type": "teacher_delta",
+          "decision_category": "A_list_selection",
+          "branch_type": "Prevention",
+          "branch_turn_1based": 2,
+          "review_rationale": "画像近搜中古复古法式黑边亚麻窗纱，学生误选田园风向日葵棉麻；T2列表页预防错选。"
+        }
+      ]
+    },
+    {
+      "task_id": "768849704538",
+      "source": "a31_prep_150",
+      "fail_mechanism": "target_reached_option_error",
+      "review_disposition": "excluded_placeholder_single_val",
+      "reason": "未选单值规格组为无信息占位标签'规格'(实际50条|筒已选)，不宜作为正式纠偏样本。"
+    },
+    {
+      "task_id": "772941432272",
+      "source": "a31_prep_150",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "review_disposition": "selected_for_production",
+      "selected_cases": [
+        {
+          "anon_case_id": "case_a31_030",
+          "config_type": "teacher_delta",
+          "decision_category": "G_query_rewrite",
+          "branch_type": "Recovery",
+          "branch_turn_1based": 2,
+          "review_rationale": "T1搜索'电动牙刷通用软毛替换刷头 45元'含价格噪声且缺'笑容加/缓震mini'漏召回；T2列表页改写检索闭环。"
+        }
+      ]
+    },
+    {
+      "task_id": "777403444686",
+      "source": "a31_prep_150",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "review_disposition": "excluded_reasonable_alternative",
+      "reason": "审阅重点点名：学生所选777448240939同样提供2公分厚妇科检查床垫且价近90元，属合理替代品，不可机械判定首点击错误。"
+    },
+    {
+      "task_id": "780172326215",
+      "source": "a31_prep_150",
+      "fail_mechanism": "target_reached_option_error",
+      "review_disposition": "selected_for_production",
+      "selected_cases": [
+        {
+          "anon_case_id": "case_a31_056",
+          "config_type": "teacher_delta",
+          "decision_category": "C_pre_purchase_decision",
+          "branch_type": "Recovery",
+          "branch_turn_1based": 5,
+          "review_rationale": "【C-Recovery】学生已选米白色套装但尺码错选32|70c(画像内衣尺码32/70A)；T5购前改选32|70a并下单。"
+        }
+      ]
+    },
+    {
+      "task_id": "796678378832",
+      "source": "a31_prep_150",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "review_disposition": "selected_for_production",
+      "selected_cases": [
+        {
+          "anon_case_id": "case_a31_012",
+          "config_type": "teacher_alpha",
+          "decision_category": "A_list_selection",
+          "branch_type": "Prevention",
+          "branch_turn_1based": 2,
+          "review_rationale": "画像近搜三人座清仓手推车，学生误选单人高景观推车；T2单步列表选品预防。"
+        }
+      ]
+    },
+    {
+      "task_id": "801442753182",
+      "source": "a31_prep_150",
+      "fail_mechanism": "target_reached_option_error",
+      "review_disposition": "excluded_placeholder_single_val",
+      "reason": "未选单值规格组为商家公告'拍前请联系 下单不要勾选号码保护'，非真实商品规格。"
+    },
+    {
+      "task_id": "820005082384",
+      "source": "a31_prep_150",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "review_disposition": "selected_for_production",
+      "selected_cases": [
+        {
+          "anon_case_id": "case_a31_033",
+          "config_type": "teacher_alpha",
+          "decision_category": "A_list_selection",
+          "branch_type": "Prevention",
+          "branch_turn_1based": 2,
+          "review_rationale": "画像偏好小熊烧烤火锅无烟电烤锅，首屏可见小熊DKL-C15G1，学生误选无品牌款；T2单步预防。"
+        }
+      ]
+    },
+    {
+      "task_id": "821471904927",
+      "source": "a31_prep_150",
+      "fail_mechanism": "target_reached_option_error",
+      "review_disposition": "selected_for_production",
+      "selected_cases": [
+        {
+          "anon_case_id": "case_a31_032",
+          "config_type": "teacher_alpha",
+          "decision_category": "C_pre_purchase_decision",
+          "branch_type": "Recovery",
+          "branch_turn_1based": 4,
+          "review_rationale": "【C-Recovery】近搜'一瓶15ml'，学生T3已选一瓶轻度烟瘾但漏选单值净含量'15ml'；T4单步补选恢复。"
+        }
+      ]
+    },
+    {
+      "task_id": "823423171920",
+      "source": "a31_prep_150",
+      "fail_mechanism": "target_reached_option_error",
+      "review_disposition": "excluded_ambiguous_option",
+      "reason": "24个混杂SKU中'2024新款'与'4G插卡'分属不同选项，存在显著欠定歧义。"
+    },
+    {
+      "task_id": "833061971212",
+      "source": "a31_prep_150",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "review_disposition": "selected_for_production",
+      "selected_cases": [
+        {
+          "anon_case_id": "case_a31_020",
+          "config_type": "teacher_alpha",
+          "decision_category": "A_list_selection",
+          "branch_type": "Prevention",
+          "branch_turn_1based": 2,
+          "review_rationale": "画像近搜220v吸顶式明装人体存在感应开关，学生误选86型面板；T2单步列表预防。"
+        }
+      ]
+    },
+    {
+      "task_id": "838094842911",
+      "source": "a31_prep_150",
+      "fail_mechanism": "target_reached_option_error",
+      "review_disposition": "selected_for_production",
+      "selected_cases": [
+        {
+          "anon_case_id": "case_a31_024",
+          "config_type": "teacher_alpha",
+          "decision_category": "C_pre_purchase_decision",
+          "branch_type": "Recovery",
+          "branch_turn_1based": 4,
+          "review_rationale": "【C-Recovery】学生T3已选'10ml*3'但漏选单值颜色分类'乳头羊脂膏10ml*3'；T4单步补选恢复。"
+        }
+      ]
+    },
+    {
+      "task_id": "845351266666",
+      "source": "a31_prep_150",
+      "fail_mechanism": "target_reached_option_error",
+      "review_disposition": "selected_for_production",
+      "selected_cases": [
+        {
+          "anon_case_id": "case_a31_037",
+          "config_type": "teacher_alpha",
+          "decision_category": "C_pre_purchase_decision",
+          "branch_type": "Prevention",
+          "branch_turn_1based": 3,
+          "review_rationale": "【C-Prevention】近搜'40头送40杠子15线盒'，学生T3误选'保修一年送100杠子'；T3单步预防选对规格。"
+        }
+      ]
+    },
+    {
+      "task_id": "846368289986",
+      "source": "a31_prep_150",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "review_disposition": "selected_for_production",
+      "selected_cases": [
+        {
+          "anon_case_id": "case_a31_054",
+          "config_type": "teacher_delta",
+          "decision_category": "A_list_selection",
+          "branch_type": "Prevention",
+          "branch_turn_1based": 2,
+          "review_rationale": "指令需孕妇护肤品套装(<=180元，近搜6件套)，学生误选30ml试用装中样；T2预防错选。"
+        }
+      ]
+    },
+    {
+      "task_id": "847112755446",
+      "source": "a31_prep_150",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "review_disposition": "selected_for_production",
+      "selected_cases": [
+        {
+          "anon_case_id": "case_a31_015",
+          "config_type": "teacher_delta",
+          "decision_category": "B_item_verification_recovery",
+          "branch_type": "Recovery",
+          "branch_turn_1based": 3,
+          "review_rationale": "近搜冷暖2匹移动小空调，学生误入仅1.5匹单冷款页；T3识别规格不符后回退恢复。"
+        }
+      ]
+    },
+    {
+      "task_id": "848165450832",
+      "source": "a31_prep_150",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "review_disposition": "excluded_reasonable_alternative",
+      "reason": "学生所选800244976446同为5元以内2米摩托车耐高温化油器油管，属合理替代品。"
+    },
+    {
+      "task_id": "848362503632",
+      "source": "a31_prep_150",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "review_disposition": "selected_for_production",
+      "selected_cases": [
+        {
+          "anon_case_id": "case_a31_008",
+          "config_type": "teacher_delta",
+          "decision_category": "G_query_rewrite",
+          "branch_type": "Recovery",
+          "branch_turn_1based": 2,
+          "review_rationale": "T1搜索含错别字'共同堂'+价格词'60元'+品牌噪声漏召回舒筋活络热敷膏；T2列表页改写检索闭环。"
+        }
+      ]
+    },
+    {
+      "task_id": "850970553484",
+      "source": "a31_prep_150",
+      "fail_mechanism": "target_reached_timeout_or_abort",
+      "review_disposition": "selected_for_production",
+      "selected_cases": [
+        {
+          "anon_case_id": "case_a31_057",
+          "config_type": "teacher_delta",
+          "decision_category": "C_pre_purchase_decision",
+          "branch_type": "Control",
+          "branch_turn_1based": 4,
+          "review_rationale": "【C-Control】学生T3已正确选中'天水碧万字梅花交领现货'，但T4起陷入27步现货/50天发货往返震荡至超时；T4示范保留正确已选、补选S码果断收束。"
+        }
+      ]
+    },
+    {
+      "task_id": "851940637066",
+      "source": "a31_prep_150",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "review_disposition": "selected_for_production",
+      "selected_cases": [
+        {
+          "anon_case_id": "case_a31_049",
+          "config_type": "teacher_delta",
+          "decision_category": "B_item_verification_recovery",
+          "branch_type": "Recovery",
+          "branch_turn_1based": 3,
+          "review_rationale": "近搜小牛3d打印带功放蓝牙音箱，学生误入无3d打印且音箱/功放拆卖款；T3核验回退恢复。"
+        }
+      ]
+    },
+    {
+      "task_id": "854591050502",
+      "source": "a31_prep_150",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "review_disposition": "selected_for_production",
+      "selected_cases": [
+        {
+          "anon_case_id": "case_a31_028",
+          "config_type": "teacher_delta",
+          "decision_category": "B_item_verification_recovery",
+          "branch_type": "Recovery",
+          "branch_turn_1based": 3,
+          "review_rationale": "近搜德国进口LED触控双面伸缩美容镜，学生误入非德国品牌枪灰色款；T3核验回退恢复。"
+        }
+      ]
+    },
+    {
+      "task_id": "854705120393",
+      "source": "a31_prep_150",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "review_disposition": "selected_for_production",
+      "selected_cases": [
+        {
+          "anon_case_id": "case_a31_001",
+          "config_type": "teacher_alpha",
+          "decision_category": "A_list_selection",
+          "branch_type": "Prevention",
+          "branch_turn_1based": 2,
+          "review_rationale": "指令明确要求医用级电动洗牙器，学生误选手动物注射冲洗器；T2单步列表选品预防。"
+        },
+        {
+          "anon_case_id": "case_a31_034",
+          "config_type": "teacher_alpha",
+          "decision_category": "B_item_verification_recovery",
+          "branch_type": "Recovery",
+          "branch_turn_1based": 3,
+          "review_rationale": "【受控A/B对照】学生已误入医用手动注射冲洗器页，直接违背显式硬约束'电动洗牙器'；T3单步示范果断< prev。"
+        }
+      ]
+    },
+    {
+      "task_id": "855447330713",
+      "source": "a31_prep_150",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "review_disposition": "selected_for_production",
+      "selected_cases": [
+        {
+          "anon_case_id": "case_a31_005",
+          "config_type": "teacher_delta",
+          "decision_category": "G_query_rewrite",
+          "branch_type": "Recovery",
+          "branch_turn_1based": 2,
+          "review_rationale": "T1搜索'白色手机支架 20元以内'含价格噪声且缺'壁挂式/卫生间'导致漏召回；T2列表页改写检索闭环。"
+        }
+      ]
+    },
+    {
+      "task_id": "855976651365",
+      "source": "a31_prep_150",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "review_disposition": "selected_for_production",
+      "selected_cases": [
+        {
+          "anon_case_id": "case_a31_051",
+          "config_type": "teacher_delta",
+          "decision_category": "G_query_rewrite",
+          "branch_type": "Recovery",
+          "branch_turn_1based": 2,
+          "review_rationale": "T1搜索'白色 洁牙仪 350-400'含价格噪声且缺'日本/超声波/牙结石'漏召回；T2列表页改写检索闭环。"
+        }
+      ]
+    },
+    {
+      "task_id": "890568348442",
+      "source": "a31_prep_150",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "review_disposition": "selected_for_production",
+      "selected_cases": [
+        {
+          "anon_case_id": "case_a31_053",
+          "config_type": "teacher_delta",
+          "decision_category": "B_item_verification_recovery",
+          "branch_type": "Recovery",
+          "branch_turn_1based": 3,
+          "review_rationale": "预算7000元近搜3000W 6度电太阳能储能一体机，学生误入2度电DJI Power 2000页；T3核验回退重搜。"
+        }
+      ]
+    },
+    {
+      "task_id": "892457462390",
+      "source": "a31_prep_150",
+      "fail_mechanism": "target_reached_option_error",
+      "review_disposition": "selected_for_production",
+      "selected_cases": [
+        {
+          "anon_case_id": "case_a31_036",
+          "config_type": "teacher_delta",
+          "decision_category": "C_pre_purchase_decision",
+          "branch_type": "Recovery",
+          "branch_turn_1based": 5,
+          "review_rationale": "【C-Recovery】学生已选'小女孩桃乐丝'但错选S码(画像裙装XS)；T5购前改选XS并下单。"
+        }
+      ]
+    },
+    {
+      "task_id": "894808369628",
+      "source": "a31_prep_150",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "review_disposition": "selected_for_production",
+      "selected_cases": [
+        {
+          "anon_case_id": "case_a31_044",
+          "config_type": "teacher_delta",
+          "decision_category": "G_query_rewrite",
+          "branch_type": "Recovery",
+          "branch_turn_1based": 2,
+          "review_rationale": "T1搜索'米白色 电动车安全坐椅 90元以内'含价格噪声且缺'雅迪'漏召回；T2列表页改写检索闭环。"
+        }
+      ]
+    },
+    {
+      "task_id": "896758670206",
+      "source": "a31_prep_150",
+      "fail_mechanism": "recalled_but_timeout_or_loop",
+      "review_disposition": "backup_reserve_A",
+      "reason": "A类已召回循环超时备选，留作A类替换备份。"
+    },
+    {
+      "task_id": "896951160013",
+      "source": "a31_prep_150",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "review_disposition": "selected_for_production",
+      "selected_cases": [
+        {
+          "anon_case_id": "case_a31_019",
+          "config_type": "teacher_delta",
+          "decision_category": "G_query_rewrite",
+          "branch_type": "Recovery",
+          "branch_turn_1based": 2,
+          "review_rationale": "T1搜索'120元 咖啡液'过于宽泛且带价格噪声，缺'水蜜桃 橙子 葡萄 鲜萃'漏召回；T2改写检索闭环。"
+        }
+      ]
+    },
+    {
+      "task_id": "908343721593",
+      "source": "a31_prep_150",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "review_disposition": "selected_for_production",
+      "selected_cases": [
+        {
+          "anon_case_id": "case_a31_047",
+          "config_type": "teacher_delta",
+          "decision_category": "G_query_rewrite",
+          "branch_type": "Recovery",
+          "branch_turn_1based": 2,
+          "review_rationale": "T1搜索'美式黑咖啡浓缩咖啡液 隅田川 30元'带品牌与价格噪声漏召回8倍浓缩0糖0脂；T2改写检索闭环。"
+        }
+      ]
+    },
+    {
+      "task_id": "909912790462",
+      "source": "a31_prep_150",
+      "fail_mechanism": "target_reached_option_error",
+      "review_disposition": "excluded_ambiguous_option",
+      "reason": "画像'可定制表情包'对应'加钱定制'还是具体表情包图案界限模糊，优先选用更明确C类案例。"
+    },
+    {
+      "task_id": "911285774084",
+      "source": "a31_prep_150",
+      "fail_mechanism": "reached_target_then_abandoned",
+      "review_disposition": "selected_for_production",
+      "selected_cases": [
+        {
+          "anon_case_id": "case_a31_009",
+          "config_type": "teacher_alpha",
+          "decision_category": "C_pre_purchase_decision",
+          "branch_type": "Control",
+          "branch_turn_1based": 4,
+          "review_rationale": "【C-Control】学生已达目标贵州18度黑糯米酒并选'500ml|瓶'，T4却误弃目标退回买错他品；T4单步示范不盲目放弃、补选500ml收束。"
+        }
+      ]
+    },
+    {
+      "task_id": "911809033731",
+      "source": "a31_prep_150",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "review_disposition": "selected_for_production",
+      "selected_cases": [
+        {
+          "anon_case_id": "case_a31_050",
+          "config_type": "teacher_alpha",
+          "decision_category": "A_list_selection",
+          "branch_type": "Prevention",
+          "branch_turn_1based": 2,
+          "review_rationale": "指令明确要求电动牙齿打磨机(修牙抛光)，学生误选超声波洗牙器；T2单步列表预防。"
+        }
+      ]
+    },
+    {
+      "task_id": "912092693355",
+      "source": "a31_prep_150",
+      "fail_mechanism": "target_reached_option_error",
+      "review_disposition": "backup_reserve_C",
+      "reason": "C类单值规格组'烘培馅料'漏选备选，留作C类替换备份。"
+    },
+    {
+      "task_id": "916975761100",
+      "source": "a31_prep_150",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "review_disposition": "selected_for_production",
+      "selected_cases": [
+        {
+          "anon_case_id": "case_a31_058",
+          "config_type": "teacher_delta",
+          "decision_category": "B_item_verification_recovery",
+          "branch_type": "Recovery",
+          "branch_turn_1based": 3,
+          "review_rationale": "近搜9g旗舰店正品粉底液，学生误入5g气垫BB中小样页；T3核验容量与品类不符后回退恢复。"
+        }
+      ]
+    },
+    {
+      "task_id": "917933967973",
+      "source": "a31_prep_150",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "review_disposition": "excluded_reasonable_alternative",
+      "reason": "学生所选717127916388与目标均为丰田原厂~700元空调压缩机，指令与画像均未限定具体车型。"
+    },
+    {
+      "task_id": "920110416169",
+      "source": "a31_prep_150",
+      "fail_mechanism": "target_reached_option_error",
+      "review_disposition": "selected_for_production",
+      "selected_cases": [
+        {
+          "anon_case_id": "case_a31_042",
+          "config_type": "teacher_delta",
+          "decision_category": "C_pre_purchase_decision",
+          "branch_type": "Recovery",
+          "branch_turn_1based": 4,
+          "review_rationale": "【C-Recovery】指令明确绿色140码T恤，学生仅选140漏选颜色组；T4购前补选拼接短袖【绿色】并下单。"
+        }
+      ]
+    },
+    {
+      "task_id": "922511068976",
+      "source": "a31_prep_150",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "review_disposition": "backup_reserve_G_or_Control",
+      "reason": "T3学生< prev出1599元错包为合理动作，T2/T5可作G类改写备选。"
+    },
+    {
+      "task_id": "922671883718",
+      "source": "a31_prep_150",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "review_disposition": "excluded_reasonable_alternative",
+      "reason": "学生所选937222259029同为倍莱鲜富硒高钙益生菌5盒装羊乳粉(~300元)，与目标高度近似。"
+    },
+    {
+      "task_id": "922823242136",
+      "source": "a31_prep_150",
+      "fail_mechanism": "target_reached_option_error",
+      "review_disposition": "backup_reserve_C",
+      "reason": "C类单值规格组'4.5g'漏选备选，留作C类替换备份。"
+    },
+    {
+      "task_id": "923315015224",
+      "source": "a31_prep_150",
+      "fail_mechanism": "target_reached_option_error",
+      "review_disposition": "excluded_hidden_option",
+      "reason": "手镯圈口(5.6/5.8/6.0)未出现在用户指令或画像中，属无法由学生视角确定的隐藏规格目标。"
+    },
+    {
+      "task_id": "924708164720",
+      "source": "a31_prep_150",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "review_disposition": "backup_reserve_G",
+      "reason": "G类移动电源查询改写备选，留作G类替换备份。"
+    },
+    {
+      "task_id": "927844326864",
+      "source": "a31_prep_150",
+      "fail_mechanism": "target_reached_option_error",
+      "review_disposition": "excluded_ambiguous_long_loop",
+      "reason": "目标10.1英寸规格未在首页前14项明确呈现且前缀长达25步循环，优先选用更清晰C类案例。"
+    },
+    {
+      "task_id": "931143489453",
+      "source": "a31_prep_150",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "review_disposition": "excluded_reasonable_alternative",
+      "reason": "学生所选877506366815同为150元左右男士SPF50清爽防晒霜，属合理替代品。"
+    },
+    {
+      "task_id": "932028408149",
+      "source": "a31_prep_150",
+      "fail_mechanism": "target_reached_option_error",
+      "review_disposition": "selected_for_production",
+      "selected_cases": [
+        {
+          "anon_case_id": "case_a31_026",
+          "config_type": "teacher_alpha",
+          "decision_category": "C_pre_purchase_decision",
+          "branch_type": "Prevention",
+          "branch_turn_1based": 3,
+          "review_rationale": "【C-Prevention】近搜'30*63.5竖横条设计'，学生T3误选'耳饰格+竖条'；T3单步预防直选'【白色】竖条+横条收纳|30*63.5'。"
+        }
+      ]
+    },
+    {
+      "task_id": "936219512648",
+      "source": "a31_prep_150",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "review_disposition": "selected_for_production",
+      "selected_cases": [
+        {
+          "anon_case_id": "case_a31_060",
+          "config_type": "teacher_delta",
+          "decision_category": "B_item_verification_recovery",
+          "branch_type": "Recovery",
+          "branch_turn_1based": 3,
+          "review_rationale": "指令要1.88g点钻爱心足金吊坠，学生误入2.1g八宝罗盘吊坠页；T3识别不符后回退并改写重搜恢复。"
+        }
+      ]
+    },
+    {
+      "task_id": "937078704819",
+      "source": "a31_prep_150",
+      "fail_mechanism": "target_reached_option_error",
+      "review_disposition": "excluded_underspecified_option",
+      "reason": "指令同时提及'九号小牛电动车'，可见信息无法区分隐藏目标究竟要求九号款还是小牛款。"
+    },
+    {
+      "task_id": "937559870099",
+      "source": "a31_prep_150",
+      "fail_mechanism": "target_reached_option_error",
+      "review_disposition": "backup_unselected",
+      "reason": "同类别名额已满，留作未选中备选。"
+    },
+    {
+      "task_id": "940064890456",
+      "source": "a31_prep_150",
+      "fail_mechanism": "target_reached_option_error",
+      "review_disposition": "selected_for_production",
+      "selected_cases": [
+        {
+          "anon_case_id": "case_a31_023",
+          "config_type": "teacher_alpha",
+          "decision_category": "C_pre_purchase_decision",
+          "branch_type": "Prevention",
+          "branch_turn_1based": 3,
+          "review_rationale": "【C-Prevention】近搜'治疗痛风 60粒'，学生T3误选'风湿骨痛丸'；T3单步预防直选'泰国痛风药胶囊中药版【60粒|盒】'。"
+        }
+      ]
+    },
+    {
+      "task_id": "941584092683",
+      "source": "a31_prep_150",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "review_disposition": "selected_for_production",
+      "selected_cases": [
+        {
+          "anon_case_id": "case_a31_021",
+          "config_type": "teacher_delta",
+          "decision_category": "B_item_verification_recovery",
+          "branch_type": "Recovery",
+          "branch_turn_1based": 3,
+          "review_rationale": "近搜讯景黑狼12nm RX590，学生误入无讯景黑狼/黑神话标注页；T3详情页核验回退恢复。"
+        }
+      ]
+    },
+    {
+      "task_id": "45735876340",
+      "source": "a1_rem18_E1_k1",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "review_disposition": "selected_for_production",
+      "selected_cases": [
+        {
+          "anon_case_id": "case_a31_043",
+          "config_type": "teacher_alpha",
+          "decision_category": "A_list_selection",
+          "branch_type": "Prevention",
+          "branch_turn_1based": 2,
+          "review_rationale": "画像近搜北欧风绣花纱帘，学生误选清仓纯白布料；T2单步列表选品预防。"
+        }
+      ]
+    },
+    {
+      "task_id": "638731282826",
+      "source": "a1_rem18_E1_k1",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "review_disposition": "selected_for_production",
+      "selected_cases": [
+        {
+          "anon_case_id": "case_a31_055",
+          "config_type": "teacher_alpha",
+          "decision_category": "A_list_selection",
+          "branch_type": "Prevention",
+          "branch_turn_1based": 2,
+          "review_rationale": "画像近搜10kg/20斤装中小型犬成犬粮，学生误选3kg装；T2单步列表预防。"
+        }
+      ]
+    },
+    {
+      "task_id": "682413253916",
+      "source": "a1_rem18_E1_k4",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "review_disposition": "selected_for_production",
+      "selected_cases": [
+        {
+          "anon_case_id": "case_a31_029",
+          "config_type": "teacher_delta",
+          "decision_category": "B_item_verification_recovery",
+          "branch_type": "Recovery",
+          "branch_turn_1based": 3,
+          "review_rationale": "近搜0.88g直径5mm绿松石加厚直切隔片，学生误入7mm 0.7g页；T3识别尺寸重量不符回退恢复。"
+        }
+      ]
+    },
+    {
+      "task_id": "694419041938",
+      "source": "a1_rem18_E0_k1",
+      "fail_mechanism": "search_recall_deficit_timeout",
+      "review_disposition": "backup_reserve_G",
+      "reason": "A1 E0 29步召回失败备选，留作G类替换备份。"
+    },
+    {
+      "task_id": "713755553585",
+      "source": "a1_rem18_E1_k2",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "review_disposition": "selected_for_production",
+      "selected_cases": [
+        {
+          "anon_case_id": "case_a31_059",
+          "config_type": "teacher_delta",
+          "decision_category": "G_query_rewrite",
+          "branch_type": "Recovery",
+          "branch_turn_1based": 2,
+          "review_rationale": "T1搜索'可折叠移动屏风'过于宽泛，缺'奶茶店/鲜花店/北欧田园/花墙'漏召回；T2改写检索闭环。"
+        }
+      ]
+    },
+    {
+      "task_id": "748868546863",
+      "source": "a1_rem18_E1_k1",
+      "fail_mechanism": "target_reached_subpage_loop_timeout",
+      "review_disposition": "selected_for_production",
+      "selected_cases": [
+        {
+          "anon_case_id": "case_a31_018",
+          "config_type": "teacher_delta",
+          "decision_category": "C_pre_purchase_decision",
+          "branch_type": "Control",
+          "branch_turn_1based": 7,
+          "review_rationale": "【C-Control】学生T6已到达目标CRM商品页，T7后陷入24步description<->back to search死循环；T7接管示范停止无效查页、选'企业定制'直接收束。"
+        }
+      ]
+    },
+    {
+      "task_id": "750274380787",
+      "source": "a1_rem18_E1_k1",
+      "fail_mechanism": "target_reached_option_error",
+      "review_disposition": "selected_for_production",
+      "selected_cases": [
+        {
+          "anon_case_id": "case_a31_027",
+          "config_type": "teacher_alpha",
+          "decision_category": "C_pre_purchase_decision",
+          "branch_type": "Recovery",
+          "branch_turn_1based": 4,
+          "review_rationale": "【C-Recovery】近搜'四盒300ml白芸豆黑咖啡'，学生T3已选四盒但漏选单值净含量'300ml'；T4单步补选恢复。"
+        }
+      ]
+    },
+    {
+      "task_id": "829821221354",
+      "source": "a1_rem18_E1_k1",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "review_disposition": "selected_for_production",
+      "selected_cases": [
+        {
+          "anon_case_id": "case_a31_046",
+          "config_type": "teacher_delta",
+          "decision_category": "B_item_verification_recovery",
+          "branch_type": "Recovery",
+          "branch_turn_1based": 3,
+          "review_rationale": "近搜爱普生790K，学生误入仅730K/630K页；T3详情页核验型号后回退列表恢复。"
+        }
+      ]
+    },
+    {
+      "task_id": "850355797348",
+      "source": "a1_rem18_E1_k1",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "review_disposition": "excluded_reasonable_alternative",
+      "reason": "学生所选938825852113同为50元出头前置可折叠电动车儿童座椅，属合理替代品。"
+    },
+    {
+      "task_id": "903032084390",
+      "source": "a1_rem18_E0_k1",
+      "fail_mechanism": "recalled_but_timeout_or_loop",
+      "review_disposition": "selected_for_production",
+      "selected_cases": [
+        {
+          "anon_case_id": "case_a31_040",
+          "config_type": "teacher_delta",
+          "decision_category": "B_item_verification_recovery",
+          "branch_type": "Recovery",
+          "branch_turn_1based": 3,
+          "review_rationale": "指令要黑白色1200元动感单车(近搜香港包邮高配版)，学生误入无黑白款页；T3识别后回退恢复。"
+        }
+      ]
+    },
+    {
+      "task_id": "906610116335",
+      "source": "a1_rem18_E1_k1",
+      "fail_mechanism": "recalled_but_timeout_or_loop",
+      "review_disposition": "selected_for_production",
+      "selected_cases": [
+        {
+          "anon_case_id": "case_a31_038",
+          "config_type": "teacher_delta",
+          "decision_category": "B_item_verification_recovery",
+          "branch_type": "Recovery",
+          "branch_turn_1based": 3,
+          "review_rationale": "指令要绿色户外玩水儿童凉鞋，学生误入不符商品页并在后续循环；T3详情页识别并回退恢复。"
+        }
+      ]
+    },
+    {
+      "task_id": "921086072684",
+      "source": "a1_rem18_E1_k1",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "review_disposition": "excluded_reasonable_alternative",
+      "reason": "学生所选623235373981同为20元以内可定制木纹吊顶铝方通，属合理替代品。"
+    },
+    {
+      "task_id": "923177525576",
+      "source": "a1_rem18_E1_k2",
+      "fail_mechanism": "target_reached_option_error",
+      "review_disposition": "selected_for_production",
+      "selected_cases": [
+        {
+          "anon_case_id": "case_a31_041",
+          "config_type": "teacher_alpha",
+          "decision_category": "C_pre_purchase_decision",
+          "branch_type": "Recovery",
+          "branch_turn_1based": 4,
+          "review_rationale": "【C-Recovery】近搜'75颗装超大颗粒咸蛋黄'，学生T3误选50颗；T4购前单步改选75颗恢复。"
+        }
+      ]
+    },
+    {
+      "task_id": "925667600591",
+      "source": "a1_rem18_E1_k1",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "review_disposition": "selected_for_production",
+      "selected_cases": [
+        {
+          "anon_case_id": "case_a31_031",
+          "config_type": "teacher_alpha",
+          "decision_category": "A_list_selection",
+          "branch_type": "Prevention",
+          "branch_turn_1based": 2,
+          "review_rationale": "指令明确要求1大袋宠物零食(近搜500g牛肉粒)，学生误选罐装磨牙棒；T2单步列表预防。"
+        }
+      ]
+    },
+    {
+      "task_id": "929896341196",
+      "source": "a1_rem18_E1_k1",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "review_disposition": "skipped_already_in_pilot_rev2_1",
+      "reason": "该任务已以a1_self_hv_023收录于rev2.1试点母库，本轮避免无意义同题重复。"
+    },
+    {
+      "task_id": "931199221793",
+      "source": "a1_rem18_E1_k2",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "review_disposition": "skipped_already_in_pilot_rev2_1",
+      "reason": "该任务已以a1_self_hv_019收录于rev2.1试点母库，本轮避免无意义同题重复。"
+    },
+    {
+      "task_id": "933013001096",
+      "source": "a1_rem18_E0_k2",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "review_disposition": "selected_for_production",
+      "selected_cases": [
+        {
+          "anon_case_id": "case_a31_048",
+          "config_type": "teacher_delta",
+          "decision_category": "B_item_verification_recovery",
+          "branch_type": "Recovery",
+          "branch_turn_1based": 3,
+          "review_rationale": "近搜男童真皮镂空英伦风演出鞋，学生误入女孩软底公主鞋页；T3识别人群款式不符后回退恢复。"
+        }
+      ]
+    },
+    {
+      "task_id": "944402973423",
+      "source": "a1_rem18_E0_k1",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "review_disposition": "selected_for_production",
+      "selected_cases": [
+        {
+          "anon_case_id": "case_a31_039",
+          "config_type": "teacher_delta",
+          "decision_category": "B_item_verification_recovery",
+          "branch_type": "Recovery",
+          "branch_turn_1based": 3,
+          "review_rationale": "指令明确要求袋装15本广范pH试纸，学生误入桶装50条9合1鱼缸试纸页；T3识别硬约束冲突回退。"
+        }
+      ]
+    }
+  ]
+}

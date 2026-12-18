@@ -1,6 +1,6 @@
 # Shopping-Agent-RL — Phase II 工程与研究文档索引
 
-**当前阶段：Stage A3.0 Completed · Stopped at A3.0 Review Gate Before A3.1 (`main`)**  
+**当前阶段：Stage A3.1-Prep Completed · Stopped at A3.1-Prep Review Gate Before A3.1 (`main`)**  
 **权威状态与接管入口**：[`collab/phase2/STATUS.md`](../../collab/phase2/STATUS.md) · [`collab/phase2/README.md`](../../collab/phase2/README.md)
 
 本目录承载 Phase II（Data-centric AI 与 Agent Evaluation）的总体路线、数据治理与任务生产规范、Harness V2 工程实现与 WP6 真实模型研究报告。文档随工程进展维护，不覆盖 Phase I 冻结合同与历史只读快照。
@@ -16,9 +16,10 @@
 7. [`SFT_V2_ENGINEERING_CONTRACT.md`](SFT_V2_ENGINEERING_CONTRACT.md)：**SFT-V2 正式数据与训练工程合同（Rev 1.1 · Stage A3.0 Hardened）** — CLI v2 文件验真观测交付、精确重放状态分界、三视图严格白名单、Fail-Closed 数据准入门禁、哈希绑定与正式训练授权护栏（取代历史草案 [`SFT_V2_ENGINEERING_CONTRACT_DRAFT.md`](SFT_V2_ENGINEERING_CONTRACT_DRAFT.md)）。
 8. [`TEACHER_SEMANTIC_QUALITY_SPEC.md`](TEACHER_SEMANTIC_QUALITY_SPEC.md)：**Teacher 语义质量与行为规范（Rev 1.0 · Stage A3.0）** — 十一条核心语义准则（含价格参考认知校准、材质边界、画像偏好与硬约束区分、禁元信息泄漏）、五级审核分类与受控修订派生规则。
 
-## 2. Harness V2、WP6、V2.2 全量基线与 Stage A1/A2/A3.0 实证研究报告
+## 2. Harness V2、WP6、V2.2 全量基线与 Stage A1/A2/A3.0/A3.1-Prep 实证研究报告
 
-1. [`STAGE_A3_0_QUALITY_PATCH_REPORT.md`](STAGE_A3_0_QUALITY_PATCH_REPORT.md)：**最新主报告（Stage A3.0 Quality & Engineering Patch）** — CLI v2 观测截断根因与 3 例真实回归（0 截断、100% 实读）、45 前缀 22 字段精确重放验真、零侧信道三视图白名单、全量 38 条轨迹独立盲审复审（9 项降级/收紧）、Fail-Closed 门禁与修订干跑对比。
+1. [`A3_1_PREP_STUDENT_STATE_EXPANSION_REPORT.md`](A3_1_PREP_STUDENT_STATE_EXPANSION_REPORT.md)：**最新主报告（Stage A3.1-Prep: Student State Expansion & Final Quality Fixes）** — WP1 完整观测包全文件 SHA-256 绑定与移除调试跳过开关、Case 012 回归轨 T0 掩码降级及三类结构化 Caveat 门禁、WP2 150 题合法官方 SP 本地 Apple GPU E1 K=1 采样（`50.85 min`、`0` 异常、`0` 治理违规）、WP3 104 候选分叉点（67 独立败题 + 83 成功行为盘点 + A1 剩余 18 题补充 + 16/16 CPU 精确重放抽检）及 8 项生产前决策支撑。
+2. [`STAGE_A3_0_QUALITY_PATCH_REPORT.md`](STAGE_A3_0_QUALITY_PATCH_REPORT.md)：Stage A3.0 Quality & Engineering Patch 主报告 — CLI v2 观测截断根因与 3 例真实回归（0 截断、100% 实读）、45 前缀 22 字段精确重放验真、零侧信道三视图白名单、全量 38 条轨迹独立盲审复审（9 项降级/收紧）、Fail-Closed 门禁与修订干跑对比。
 2. [`A3_PRODUCTION_READINESS_AND_OPEN_DECISIONS.md`](A3_PRODUCTION_READINESS_AND_OPEN_DECISIONS.md)：**A3 正式数据生产前决策备忘录** — 现有 240 探针与历史资产剩余供给精确盘点、本地 rollout 成本估算、八类行为覆盖、多维配比框架、精确分口径耗时核查、去阈值化 API 判据、A3.1 参考批次可行性分析及 7 项待裁决开放问题。
 3. [`STAGE_A2_RESEARCH_REPORT.md`](STAGE_A2_RESEARCH_REPORT.md)：Stage A2 工程建设与小规模订阅 Agent 试点研究报告。
 2. [`STAGE_A1_REVIEW_AMENDMENTS.md`](STAGE_A1_REVIEW_AMENDMENTS.md)：**Stage A1 审阅定向修正记录** — WP4 `a1_self_hv_014/011/023` 语义复核降级、历史机械 Tier 1 缺失 101 条全量分类补齐与轻抽检、以及 A1 五项严谨性表述校准。

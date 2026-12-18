@@ -1,0 +1,154 @@
+{
+  "schema_version": "stage-a3_1_prep-wp1-dry-run-diff-v1",
+  "generated_at": "2026-12-18 14:58:03 CST",
+  "a3_0_rev2": {
+    "label": "A3.0_revised_pilot_with_3_CLI_v2_regressions_v2",
+    "master_pool_records": 48,
+    "actual_training_samples": 22,
+    "unique_tasks": 22,
+    "unique_native_lineages": 22,
+    "duplicate_task_samples_count": 0,
+    "full_supervision_samples": 11,
+    "partial_supervision_samples": 11,
+    "samples_with_audit_caveats": 15,
+    "total_supervised_turns": 75,
+    "total_supervised_tokens": 9523,
+    "total_input_tokens": 123751,
+    "input_to_supervised_token_ratio": 12.99,
+    "thought_token_pct": 89.82,
+    "action_token_pct": 9.39,
+    "eos_token_pct": 0.79,
+    "rejected_over_length_count": 0,
+    "governance_violations": 0,
+    "projected_view_sha256": "b0ed8822f0370d0837fde17952fc17d9e333ec805e15c6d4b5beef508625b58e"
+  },
+  "a3_1_prep_rev2_1": {
+    "label": "A3.1_Prep_rev2_1 (WP1.2 Case012 T0 masked + WP1.3 substantive_evidence gate)",
+    "master_pool_records": 48,
+    "actual_training_samples": 22,
+    "unique_tasks": 22,
+    "unique_native_lineages": 22,
+    "duplicate_task_samples_count": 0,
+    "full_supervision_samples": 9,
+    "partial_supervision_samples": 13,
+    "samples_with_audit_caveats": 15,
+    "caveat_counts_by_category": {
+      "style": 14,
+      "efficiency": 5,
+      "substantive_evidence_resolved_by_mask": 3
+    },
+    "samples_with_caveat_category": {
+      "style": 12,
+      "efficiency": 4,
+      "substantive_evidence_resolved_by_mask": 3
+    },
+    "total_supervised_turns": 72,
+    "total_supervised_tokens": 9111,
+    "total_input_tokens": 123317,
+    "input_to_supervised_token_ratio": 13.53,
+    "thought_token_pct": 89.76,
+    "action_token_pct": 9.45,
+    "eos_token_pct": 0.79,
+    "rejected_over_length_count": 0,
+    "governance_violations": 0,
+    "projected_view_sha256": "291e3dd30a093a3f90e94be04f815c8afb0f9734e316ce5dbc35cda159ec6511"
+  },
+  "deltas_rev2_1_minus_a3_0": {
+    "full_supervision_samples": -2,
+    "partial_supervision_samples": 2,
+    "total_supervised_turns": -3,
+    "total_supervised_tokens": -412,
+    "total_input_tokens": -434
+  },
+  "record_level_changes": [
+    {
+      "record_id": "sftv2_a1self_a1_self_hv_011",
+      "change_source": "WP1.3",
+      "from_status": "partial_supervision_candidate",
+      "to_status": "partial_supervision_candidate",
+      "from_mask": [
+        false,
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "to_mask": [
+        false,
+        false,
+        true,
+        false,
+        true,
+        true
+      ],
+      "newly_masked_assistant_turns": [
+        3
+      ],
+      "native_text_modified": false,
+      "reason": "Substantive brand factual error ('适配Doiiz多自在' misstated as '品牌为多自在')"
+    },
+    {
+      "record_id": "sftv2_a1self_a1_self_hv_019",
+      "change_source": "WP1.3",
+      "from_status": "full_supervision_candidate",
+      "to_status": "partial_supervision_candidate",
+      "from_mask": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "to_mask": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "newly_masked_assistant_turns": [
+        6
+      ],
+      "native_text_modified": false,
+      "reason": "Substantive user-constraint misquote (1600元以内 written as 1598元以内); native raw text restored for masked T6"
+    },
+    {
+      "record_id": "sftv2_a3_0_reg_delta_case_a2_012",
+      "change_source": "WP1.2",
+      "from_status": "full_supervision_candidate",
+      "to_status": "partial_supervision_candidate",
+      "from_mask": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "to_mask": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "newly_masked_assistant_turns": [
+        3
+      ],
+      "native_text_modified": false,
+      "reason": "Case 012 regression Teacher T0 price overassertion before 500ml selection & checkout price visibility"
+    }
+  ]
+}

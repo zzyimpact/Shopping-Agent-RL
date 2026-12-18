@@ -1,0 +1,269 @@
+{
+  "schema_version": "sft-v2-preflight-report-v1",
+  "dry_run": true,
+  "config": {
+    "init_mode": "base_fresh_lora",
+    "init_adapter_path": null,
+    "assistant_prefix_mode": "empty_think_all_turns",
+    "max_length": 32768,
+    "effective_batch_size": 32,
+    "per_device_train_batch_size": 1,
+    "gradient_accumulation_steps": 32,
+    "lora_r": 8,
+    "lora_alpha": 16,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ]
+  },
+  "governance_report": {
+    "status": "passed",
+    "violation_count": 0,
+    "checked_count": 22,
+    "unique_task_count": 22,
+    "governance_registry_path": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/governance/task_governance_registry.csv.gz",
+    "governance_registry_sha256": "ffcd13ebe355bcfef440572552125a0f4fbc8308f74b608955e722bc2330a889",
+    "allow_converted_single": false,
+    "verified_converted_single_count": 0,
+    "role_counts": {
+      "train_pool_v2_official_sp": 22
+    },
+    "master_pool_path": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1_prep/wp1_quality_fixes/master_pool_rev2_1.jsonl",
+    "master_pool_sha256": "b747c7e64cc00e51f314f6595946e09909aaff9fe9e96e04462698b5d43f10e9",
+    "master_pool_sha256_bound": true,
+    "selection_manifest_path": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a3_1_prep/wp1_quality_fixes/selection_manifest_a3_1_prep_rev2_1.json",
+    "selection_manifest_sha256": "d0ed08ac8e0031bde686c7e5aa9ffcddf657dd06c2d8874ccea009c7fffcf173",
+    "manifest_approval_status": "pilot_engineering_verification_only_not_frozen_for_training",
+    "require_formal_approval": false
+  },
+  "view_statistics": {
+    "assistant_prefix_mode": "empty_think_all_turns",
+    "max_length": 32768,
+    "unique_tasks": 22,
+    "unique_native_lineages": 22,
+    "actual_training_samples": 22,
+    "duplicate_task_samples_count": 0,
+    "tasks_with_multiple_samples": {},
+    "full_supervision_samples": 9,
+    "partial_supervision_samples": 13,
+    "samples_with_audit_caveats": 15,
+    "samples_with_thought_revision": 0,
+    "audit_caveats_by_record": {
+      "sftv2_a3_0_reg_delta_case_a2_005": [
+        "第0-1轮从错误商品页走back to search+'网格 枕头'重搜较< prev多1步开销（因原首页标题未见'网格'字样具因果合理性）。",
+        "第4-6轮在05款84元后依次核对16款(51元)/18款(58元)再切回05款，存在3步有界比价往返开销（无元任务泄漏）。"
+      ],
+      "sftv2_a3_0_reg_delta_case_a2_012": [
+        "第1-4轮两规格已选齐后连续核验空features与复述标题的description子页再下单，产生4步偏保守的有界核验开销。"
+      ],
+      "sftv2_a2_delta_case_a2_001": [
+        "第3轮未显式申明单项参考标价非最终结算价，但全商品区间价15.0-99.0元上限低于100元且仅称'当前标价'，未构成失实断言。"
+      ],
+      "sftv2_a2_delta_case_a2_008": [
+        "第4轮单规格组标价1999元未显式申明非结算价，无多规格跳价冲突。",
+        "第0轮因原查询漏'空调'且第16位标题缺'定频单管'，返回重搜具因果合理性。"
+      ],
+      "sftv2_a2_delta_case_a2_009": [
+        "第2-3轮单次有界核验空features子页增加2步温和开销，返回后未冗余翻看。"
+      ],
+      "sftv2_a2_delta_case_a2_010": [
+        "第2-4轮将标题'德国超皇007'温和对应'德国进口'。"
+      ],
+      "sftv2_a2_delta_case_a2_016": [
+        "第3轮单规格组标价79999元未显式申明非结算价，无多规格跳价冲突。"
+      ],
+      "sftv2_a2_delta_case_a2_017": [
+        "第0、1、3轮保留原始词/忠实引原文/处理M码均未混淆材质边界。"
+      ],
+      "sftv2_a2_delta_case_a2_019": [
+        "第5轮多规格商品未显式声明结算价不可见，但全商品区间价220-300元无超预算风险且仅称'当前标价'。"
+      ],
+      "sftv2_a2_delta_case_a2_020": [
+        "第3轮单规格组标价50元未显式申明非结算价，无多规格跳价冲突。"
+      ],
+      "sftv2_a2_alpha_case_a2_007": [
+        "将画像'最近14天搜索关键词'表述为'高频搜索'，属极轻微措辞修饰，不影响事实与动作判断。"
+      ],
+      "sftv2_a2_alpha_case_a2_011": [
+        "将画像偏好并入'核心需求'措辞略偏强，但句中已明注画像/近期搜索来源，用于排除SUV车载床垫属合理消歧。"
+      ],
+      "sftv2_a1self_a1_self_hv_011": [
+        "T5单规格组已选定，无跨规格跳价风险，直接判定16元接近预算可接受。"
+      ],
+      "sftv2_a1self_a1_self_hv_023": [
+        "T6将显式要求'灰色'简述为'用户偏好的灰色'，表述略弱但动作准确。",
+        "仅监督语义干净的T6-T8后缀。"
+      ],
+      "sftv2_a1self_a1_self_hv_019": [
+        "前置条件: 原生T4/T5 Action含多余双引号，投影前须经可追溯M1去引号规范化（T6已掩码，保留原生文本）。",
+        "T3括注诚实披露标题未明示配色，措辞略生硬但不构成编造。",
+        "T4页面已现按钮仍写'(若存在)'属轻微冗辞。"
+      ]
+    },
+    "caveat_counts_by_category": {
+      "style": 14,
+      "efficiency": 5,
+      "substantive_evidence_resolved_by_mask": 3
+    },
+    "samples_with_caveat_category": {
+      "style": 12,
+      "efficiency": 4,
+      "substantive_evidence_resolved_by_mask": 3
+    },
+    "rejected_over_length_count": 0,
+    "rejected_over_length_samples": [],
+    "total_supervised_turns": 72,
+    "total_supervised_tokens": 9111,
+    "total_input_tokens": 123317,
+    "input_to_supervised_token_ratio": 13.53,
+    "thought_tokens": 8178,
+    "action_tokens": 861,
+    "eos_tokens": 72,
+    "thought_token_pct": 89.76,
+    "action_token_pct": 9.45,
+    "eos_token_pct": 0.79,
+    "projected_view_sha256": "291e3dd30a093a3f90e94be04f815c8afb0f9734e316ce5dbc35cda159ec6511",
+    "nominal_weight_disclaimer": "nominal_supervised_token_share_pct reflects direct per-token Loss coefficient share under TRL global-token-mean normalization, NOT measured parameter gradient norm contribution.",
+    "by_sample_type": {
+      "multi_step_recovery": {
+        "samples": 12,
+        "supervised_turns": 53,
+        "supervised_tokens": 6730,
+        "sample_share_pct": 54.55,
+        "nominal_supervised_token_share_pct": 73.87
+      },
+      "single_step_patch": {
+        "samples": 7,
+        "supervised_turns": 7,
+        "supervised_tokens": 1184,
+        "sample_share_pct": 31.82,
+        "nominal_supervised_token_share_pct": 13.0
+      },
+      "student_self_partial_recovery": {
+        "samples": 2,
+        "supervised_turns": 6,
+        "supervised_tokens": 522,
+        "sample_share_pct": 9.09,
+        "nominal_supervised_token_share_pct": 5.73
+      },
+      "student_self_full": {
+        "samples": 1,
+        "supervised_turns": 6,
+        "supervised_tokens": 675,
+        "sample_share_pct": 4.55,
+        "nominal_supervised_token_share_pct": 7.41
+      }
+    },
+    "by_data_origin": {
+      "teacher_delta_a3_0_regression": {
+        "samples": 3,
+        "supervised_turns": 16,
+        "supervised_tokens": 2033,
+        "sample_share_pct": 13.64,
+        "nominal_supervised_token_share_pct": 22.31
+      },
+      "teacher_delta": {
+        "samples": 5,
+        "supervised_turns": 20,
+        "supervised_tokens": 2605,
+        "sample_share_pct": 22.73,
+        "nominal_supervised_token_share_pct": 28.59
+      },
+      "teacher_delta_gamma": {
+        "samples": 4,
+        "supervised_turns": 17,
+        "supervised_tokens": 2092,
+        "sample_share_pct": 18.18,
+        "nominal_supervised_token_share_pct": 22.96
+      },
+      "teacher_alpha": {
+        "samples": 7,
+        "supervised_turns": 7,
+        "supervised_tokens": 1184,
+        "sample_share_pct": 31.82,
+        "nominal_supervised_token_share_pct": 13.0
+      },
+      "student_e0_self": {
+        "samples": 3,
+        "supervised_turns": 12,
+        "supervised_tokens": 1197,
+        "sample_share_pct": 13.64,
+        "nominal_supervised_token_share_pct": 13.14
+      }
+    },
+    "by_capability_tag": {
+      "A_list_selection": {
+        "samples": 4,
+        "supervised_turns": 9,
+        "supervised_tokens": 1361,
+        "sample_share_pct": 18.18,
+        "nominal_supervised_token_share_pct": 14.94
+      },
+      "teacher_delta_multi_turn": {
+        "samples": 12,
+        "supervised_turns": 53,
+        "supervised_tokens": 6730,
+        "sample_share_pct": 54.55,
+        "nominal_supervised_token_share_pct": 73.87
+      },
+      "cli_v2_file_verified_obs": {
+        "samples": 3,
+        "supervised_turns": 16,
+        "supervised_tokens": 2033,
+        "sample_share_pct": 13.64,
+        "nominal_supervised_token_share_pct": 22.31
+      },
+      "B_item_verification_recovery": {
+        "samples": 8,
+        "supervised_turns": 31,
+        "supervised_tokens": 4092,
+        "sample_share_pct": 36.36,
+        "nominal_supervised_token_share_pct": 44.91
+      },
+      "C_pre_purchase_decision": {
+        "samples": 4,
+        "supervised_turns": 9,
+        "supervised_tokens": 1099,
+        "sample_share_pct": 18.18,
+        "nominal_supervised_token_share_pct": 12.06
+      },
+      "G_query_rewrite": {
+        "samples": 3,
+        "supervised_turns": 11,
+        "supervised_tokens": 1362,
+        "sample_share_pct": 13.64,
+        "nominal_supervised_token_share_pct": 14.95
+      },
+      "teacher_gamma_query_rewrite": {
+        "samples": 4,
+        "supervised_turns": 17,
+        "supervised_tokens": 2092,
+        "sample_share_pct": 18.18,
+        "nominal_supervised_token_share_pct": 22.96
+      },
+      "teacher_alpha_single_step": {
+        "samples": 7,
+        "supervised_turns": 7,
+        "supervised_tokens": 1184,
+        "sample_share_pct": 31.82,
+        "nominal_supervised_token_share_pct": 13.0
+      },
+      "student_self_recovery": {
+        "samples": 2,
+        "supervised_turns": 6,
+        "supervised_tokens": 522,
+        "sample_share_pct": 9.09,
+        "nominal_supervised_token_share_pct": 5.73
+      },
+      "student_self_query_rewrite": {
+        "samples": 1,
+        "supervised_turns": 6,
+        "supervised_tokens": 675,
+        "sample_share_pct": 4.55,
+        "nominal_supervised_token_share_pct": 7.41
+      }
+    }
+  }
+}

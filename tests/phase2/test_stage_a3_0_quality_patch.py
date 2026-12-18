@@ -192,7 +192,9 @@ def test_cli_full_observation_delivery_long_pages_and_truncation_detection(tmp_p
             "observation_utf8_bytes": len(obs_text.encode("utf-8")),
             "observation_sha256": sha256_text(obs_text),
             "available_actions": {"has_search_bar": False, "clickables": ["back to search", "700000000000"]},
-            "available_actions_sha256": sha256_text('{"clickables":["back to search","700000000000"],"has_search_bar":false}'),
+            "available_actions_sha256": sha256_text(
+                json.dumps({"has_search_bar": False, "clickables": ["back to search", "700000000000"]}, ensure_ascii=False, sort_keys=True)
+            ),
             "truncated": False,
         }
         delivery = cli.write_and_verify_observation_file(
@@ -207,6 +209,12 @@ def test_cli_full_observation_delivery_long_pages_and_truncation_detection(tmp_p
             expected_sha256=delivery["observation_sha256"],
             expected_char_len=delivery["observation_char_len"],
             expected_utf8_bytes=delivery["observation_utf8_bytes"],
+            expected_file_sha256=delivery["file_sha256"],
+            expected_file_utf8_bytes=delivery["file_utf8_bytes"],
+            expected_session_id=f"sess_{name}",
+            expected_next_teacher_step=1,
+            expected_delivery_kind="step",
+            expected_available_actions_sha256=delivery["available_actions_sha256"],
         )
         assert loaded["observation"] == obs_text
         assert loaded["truncated"] is False
@@ -216,6 +224,7 @@ def test_cli_full_observation_delivery_long_pages_and_truncation_detection(tmp_p
     tampered_obj = json.loads(tampered_path.read_text(encoding="utf-8"))
     orig_sha = tampered_obj["observation_sha256"]
     orig_len = tampered_obj["observation_char_len"]
+    orig_file_sha = hashlib.sha256(tampered_path.read_bytes()).hexdigest()
     tampered_obj["observation"] = tampered_obj["observation"][:500]  # silent truncation!
     tampered_path.write_text(json.dumps(tampered_obj, ensure_ascii=False), encoding="utf-8")
     with pytest.raises(cli.ObservationIntegrityError, match="truncation/length mismatch"):
@@ -225,12 +234,14 @@ def test_cli_full_observation_delivery_long_pages_and_truncation_detection(tmp_p
             expected_char_len=orig_len,
         )
 
-    # Verify ack-obs-sha256 enforcement (missing & wrong hash rejected, valid prefix accepted)
-    with pytest.raises(cli.ObservationIntegrityError, match="Missing required --ack-obs-sha256"):
-        cli.verify_obs_ack(None, orig_sha, required=True)
+    # Verify full-bundle obs_file_sha256 ack enforcement (missing, wrong, inner-only, stale rejected)
+    with pytest.raises(cli.ObservationIntegrityError, match="Missing required --ack-obs-file-sha256"):
+        cli.verify_obs_ack(None, orig_file_sha)
     with pytest.raises(cli.ObservationIntegrityError, match="mismatch"):
-        cli.verify_obs_ack("deadbeef12345678", orig_sha, required=True)
-    assert cli.verify_obs_ack(orig_sha[:16], orig_sha, required=True) is True
+        cli.verify_obs_ack("deadbeef12345678", orig_file_sha)
+    with pytest.raises(cli.ObservationIntegrityError, match="inner-only observation_sha256"):
+        cli.verify_obs_ack(orig_sha[:16], orig_file_sha, inner_observation_sha256=orig_sha)
+    assert cli.verify_obs_ack(orig_file_sha[:16], orig_file_sha, inner_observation_sha256=orig_sha) is True
 
 
 def test_cli_start_multi_step_and_target_id_click_symmetry(tmp_path: Path, monkeypatch, capsys):
@@ -336,18 +347,19 @@ def test_cli_start_multi_step_and_target_id_click_symmetry(tmp_path: Path, monke
         expected_step=1,
         response=f"Thought: 第一条高度匹配，点击核验。\nAction: click[{hidden_target_id}]",
         response_file=None,
-        ack_obs_sha256=start_obj["observation_sha256"][:16],
-        allow_missing_obs_ack=False,
+        ack_obs_file_sha256=start_obj["obs_file_sha256"][:16],
+        ack_obs_sha256=None,
     ))
     step1_stdout = capsys.readouterr().out
-    assert len(step1_stdout.encode("utf-8")) < 1500
+    assert len(step1_stdout.encode("utf-8")) < 1800
     step1_obj = json.loads(step1_stdout)
     assert step1_obj["executed_action"] == f"click[{hidden_target_id}]"
     assert step1_obj["action_valid"] is True
     assert step1_obj["obs_integrity_verified"] is True
+    assert step1_obj["obs_bundle_integrity_verified"] is True
 
-    # 3. step 2: missing ack MUST fail closed!
-    with pytest.raises(SystemExit, match="Missing required --ack-obs-sha256"):
+    # 3. step 2: missing ack, stale step-1 ack, inner-only observation_sha256, and debug bypass MUST ALL fail closed!
+    with pytest.raises(SystemExit, match="Missing required --ack-obs-file-sha256"):
         cli.cmd_step(SimpleNamespace(
             session_dir=str(sess_dir),
             obs_dir=str(obs_dir),
@@ -356,11 +368,48 @@ def test_cli_start_multi_step_and_target_id_click_symmetry(tmp_path: Path, monke
             expected_step=2,
             response="Thought: 购买。\nAction: click[buy now]",
             response_file=None,
+            ack_obs_file_sha256=None,
             ack_obs_sha256=None,
-            allow_missing_obs_ack=False,
+        ))
+    with pytest.raises(SystemExit, match="Stale observation bundle SHA-256"):
+        cli.cmd_step(SimpleNamespace(
+            session_dir=str(sess_dir),
+            obs_dir=str(obs_dir),
+            endpoint="http://mock",
+            session=sid,
+            expected_step=2,
+            response="Thought: 购买。\nAction: click[buy now]",
+            response_file=None,
+            ack_obs_file_sha256=start_obj["obs_file_sha256"][:16],
+            ack_obs_sha256=None,
+        ))
+    with pytest.raises(SystemExit, match="inner-only observation_sha256"):
+        cli.cmd_step(SimpleNamespace(
+            session_dir=str(sess_dir),
+            obs_dir=str(obs_dir),
+            endpoint="http://mock",
+            session=sid,
+            expected_step=2,
+            response="Thought: 购买。\nAction: click[buy now]",
+            response_file=None,
+            ack_obs_file_sha256=step1_obj["observation_sha256"][:16],
+            ack_obs_sha256=None,
+        ))
+    with pytest.raises(SystemExit, match="bypass is forbidden"):
+        cli.cmd_step(SimpleNamespace(
+            session_dir=str(sess_dir),
+            obs_dir=str(obs_dir),
+            endpoint="http://mock",
+            session=sid,
+            expected_step=2,
+            response="Thought: 购买。\nAction: click[buy now]",
+            response_file=None,
+            ack_obs_file_sha256=step1_obj["obs_file_sha256"][:16],
+            ack_obs_sha256=None,
+            allow_missing_obs_ack=True,
         ))
 
-    # 4. step 2 with valid ack -> completes terminal buy now & verifies turn-by-turn resume!
+    # 4. step 2 with valid full-bundle file SHA-256 ack -> completes terminal buy now & verifies turn-by-turn resume!
     cli.cmd_step(SimpleNamespace(
         session_dir=str(sess_dir),
         obs_dir=str(obs_dir),
@@ -369,16 +418,130 @@ def test_cli_start_multi_step_and_target_id_click_symmetry(tmp_path: Path, monke
         expected_step=2,
         response="Thought: 信息充分，直接购买。\nAction: click[buy now]",
         response_file=None,
-        ack_obs_sha256=step1_obj["observation_sha256"][:16],
-        allow_missing_obs_ack=False,
+        ack_obs_file_sha256=step1_obj["obs_file_sha256"][:16],
+        ack_obs_sha256=None,
     ))
     step2_obj = json.loads(capsys.readouterr().out)
     assert step2_obj["episode_ended"] is True
     assert step2_obj["session_status"] == "completed_env"
-    # Verify internal session state recorded full turn-by-turn verified resume
+    # Verify internal session state recorded full turn-by-turn verified resume & bundle integrity
     saved_state = json.loads((sess_dir / f"{sid}.json").read_text(encoding="utf-8"))
     assert all(t["resume_replay_verification_status"] == "verified_exact" for t in saved_state["teacher_turns"])
-    assert all(t["obs_integrity_verified"] is True for t in saved_state["teacher_turns"])
+    assert all(t["obs_bundle_integrity_verified"] is True for t in saved_state["teacher_turns"])
+
+
+def test_cli_full_bundle_tamper_messages_available_actions_and_cross_session(tmp_path: Path, monkeypatch, capsys):
+    """WP1.1 A3.1-Prep regression: tampering historical `messages` (even when `observation` is untouched,
+    as in Case 003), tampering `available_actions`, cross-session ack replay, and CLI bypass flag rejection."""
+    obs_text = "Short current observation (595B style) with key titles in historical messages."
+    avail = {"has_search_bar": False, "clickables": ["< prev", "buy now"]}
+    hist_msgs = [
+        {"role": "system", "content": "sys prompt"},
+        {"role": "user", "content": "历史搜索列表里包含关键商品标题：桂林老三花52度米香型白酒"},
+        {"role": "assistant", "content": "Thought: 查看商品。\nAction: click[801190962445]"},
+        {"role": "user", "content": obs_text},
+    ]
+    payload = {
+        "schema_version": "sft-v2-teacher-obs-v2",
+        "delivery_kind": "start",
+        "session_id": "sess_case003_a",
+        "anon_case_id": "case_a2_003",
+        "status": "active",
+        "env_done": False,
+        "episode_ended": False,
+        "next_teacher_step": 1,
+        "max_teacher_steps": 6,
+        "remaining_teacher_steps": 6,
+        "current_env_turn_1based": 3,
+        "remaining_env_turn_budget": 28,
+        "messages": hist_msgs,
+        "messages_count": len(hist_msgs),
+        "messages_sha256": sha256_text(json.dumps(hist_msgs, ensure_ascii=False)),
+        "observation": obs_text,
+        "observation_char_len": len(obs_text),
+        "observation_utf8_bytes": len(obs_text.encode("utf-8")),
+        "observation_sha256": sha256_text(obs_text),
+        "available_actions": avail,
+        "available_actions_sha256": sha256_text(json.dumps(avail, ensure_ascii=False, sort_keys=True)),
+        "truncated": False,
+    }
+    obs_dir = tmp_path / "obs_views"
+    deliv_a = cli.write_and_verify_observation_file(
+        obs_dir=obs_dir,
+        session_id="sess_case003_a",
+        filename="turn_000_start.json",
+        payload=payload,
+    )
+    # Build a second session with IDENTICAL observation & messages -> MUST yield a different file_sha256!
+    payload_b = dict(payload, session_id="sess_case003_b")
+    deliv_b = cli.write_and_verify_observation_file(
+        obs_dir=obs_dir,
+        session_id="sess_case003_b",
+        filename="turn_000_start.json",
+        payload=payload_b,
+    )
+    assert deliv_a["observation_sha256"] == deliv_b["observation_sha256"]
+    assert deliv_a["file_sha256"] != deliv_b["file_sha256"]
+    # Cross-session ack MUST fail!
+    with pytest.raises(cli.ObservationIntegrityError, match="wrong turn or wrong session"):
+        cli.verify_obs_ack(deliv_b["file_sha256"][:16], deliv_a["file_sha256"])
+
+    # 1. Tamper ONLY historical messages[1] (leaving current `observation` completely untouched!) -> MUST fail!
+    p_a = Path(deliv_a["observation_file"])
+    orig_bytes = p_a.read_bytes()
+    tampered_msgs = json.loads(orig_bytes.decode("utf-8"))
+    tampered_msgs["messages"][1]["content"] = "被篡改的历史商品列表"
+    p_a.write_text(json.dumps(tampered_msgs, ensure_ascii=False, indent=2), encoding="utf-8")
+    with pytest.raises(cli.ObservationIntegrityError, match="Full observation bundle file SHA-256 mismatch"):
+        cli.verify_observation_file_integrity(
+            obs_path=p_a,
+            expected_sha256=deliv_a["observation_sha256"],
+            expected_char_len=deliv_a["observation_char_len"],
+            expected_utf8_bytes=deliv_a["observation_utf8_bytes"],
+            expected_file_sha256=deliv_a["file_sha256"],
+            expected_file_utf8_bytes=deliv_a["file_utf8_bytes"],
+            expected_session_id="sess_case003_a",
+            expected_next_teacher_step=1,
+            expected_available_actions_sha256=deliv_a["available_actions_sha256"],
+            expected_messages_sha256=deliv_a["messages_sha256"],
+        )
+    # Even without expected_file_sha256, internal messages_sha256 consistency check MUST catch it!
+    with pytest.raises(cli.ObservationIntegrityError, match="Historical messages SHA-256 tamper"):
+        cli.verify_observation_file_integrity(
+            obs_path=p_a,
+            expected_sha256=deliv_a["observation_sha256"],
+            expected_char_len=deliv_a["observation_char_len"],
+            expected_utf8_bytes=deliv_a["observation_utf8_bytes"],
+        )
+
+    # 2. Tamper ONLY available_actions (leaving observation and messages untouched!) -> MUST fail!
+    p_a.write_bytes(orig_bytes)
+    tampered_avail = json.loads(orig_bytes.decode("utf-8"))
+    tampered_avail["available_actions"]["clickables"].append("999999999999")
+    p_a.write_text(json.dumps(tampered_avail, ensure_ascii=False, indent=2), encoding="utf-8")
+    with pytest.raises(cli.ObservationIntegrityError, match="available_actions SHA-256 tamper"):
+        cli.verify_observation_file_integrity(
+            obs_path=p_a,
+            expected_sha256=deliv_a["observation_sha256"],
+            expected_char_len=deliv_a["observation_char_len"],
+            expected_utf8_bytes=deliv_a["observation_utf8_bytes"],
+        )
+
+    # 3. Verify --allow-missing-obs-ack is completely removed from production CLI parser
+    proc = subprocess.run(
+        [
+            sys.executable,
+            str(REPO_ROOT / "scripts/phase2/sft_v2_teacher_cli.py"),
+            "step",
+            "--session", "sess_fake",
+            "--response", "Thought: x\nAction: click[buy now]",
+            "--allow-missing-obs-ack",
+        ],
+        capture_output=True,
+        text=True,
+    )
+    assert proc.returncode != 0
+    assert "unrecognized arguments: --allow-missing-obs-ack" in proc.stderr
 
 
 # ---------------------------------------------------------------------------
@@ -687,3 +850,27 @@ def test_sft_v2_audit_caveats_and_overlength_stats_preserved():
 
     with pytest.raises(OverLengthSampleError):
         tokenize_sft_v2_example(tok, ex, max_length=16)
+
+
+def test_sft_v2_structured_caveat_gate_blocks_unresolved_substantive_evidence():
+    """WP1.3 regression: substantive_evidence defects cannot pass supervision as minor caveats."""
+    # Unmasked turn 2 carrying substantive_evidence -> MUST fail closed!
+    rec_bad = _make_base_record(review_status="full_supervision_candidate", turn_loss_mask=[False, False, True, True])
+    rec_bad["audit_caveats_structured"] = [
+        {"category": "substantive_evidence", "text": "单组参考价过度断言符合硬预算", "turn_indices": [2]}
+    ]
+    with pytest.raises(ValueError, match="unresolved substantive_evidence defect"):
+        validate_sft_v2_record(rec_bad)
+
+    # Once turn 2 is masked (False) and downgraded to partial, validation succeeds cleanly alongside efficiency/style caveats!
+    rec_fixed = _make_base_record(review_status="partial_supervision_candidate", turn_loss_mask=[False, False, False, True])
+    rec_fixed["audit_caveats_structured"] = [
+        {"category": "substantive_evidence", "text": "单组参考价过度断言符合硬预算（已掩码T2）", "turn_indices": [2]},
+        {"category": "efficiency", "text": "额外子页核验开销", "turn_indices": [3]},
+        {"category": "style", "text": "轻微措辞略显生硬", "turn_indices": [3]},
+    ]
+    ex = validate_sft_v2_record(rec_fixed)
+    assert len(ex.audit_caveats_structured) == 3
+    assert ex.audit_caveats_structured[0]["resolved_by_mask"] is True
+    assert ex.audit_caveats_structured[1]["category"] == "efficiency"
+    assert ex.audit_caveats_structured[2]["category"] == "style"

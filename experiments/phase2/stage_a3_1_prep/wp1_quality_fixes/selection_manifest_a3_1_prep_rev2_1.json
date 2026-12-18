@@ -1,0 +1,33 @@
+{
+  "schema_version": "sft-v2-selection-manifest-v2.1",
+  "manifest_name": "stage_a3_1_prep_pilot_rev2_1",
+  "data_version": "pilot-rev2.1-wp1-quality-fixes",
+  "approval_status": "pilot_engineering_verification_only_not_frozen_for_training",
+  "master_pool_sha256": "b747c7e64cc00e51f314f6595946e09909aaff9fe9e96e04462698b5d43f10e9",
+  "governance_registry_sha256": "ffcd13ebe355bcfef440572552125a0f4fbc8308f74b608955e722bc2330a889",
+  "selection_policy": "Same 22 unique-task pilot records as A3.0 rev2, updated with WP1.2 (Case 012 regression T0 masked & downgraded full->partial) and WP1.3 (structured 3-class caveat taxonomy; substantive_evidence turns masked on a1_self_hv_011 T3 and a1_self_hv_019 T6). Zero native text modification, zero duplicate tasks/lineages.",
+  "selected_record_ids": [
+    "sftv2_a3_0_reg_delta_case_a2_003",
+    "sftv2_a3_0_reg_delta_case_a2_005",
+    "sftv2_a3_0_reg_delta_case_a2_012",
+    "sftv2_a2_delta_case_a2_001",
+    "sftv2_a2_delta_case_a2_008",
+    "sftv2_a2_delta_case_a2_009",
+    "sftv2_a2_delta_case_a2_010",
+    "sftv2_a2_delta_case_a2_014",
+    "sftv2_a2_delta_case_a2_016",
+    "sftv2_a2_delta_case_a2_017",
+    "sftv2_a2_delta_case_a2_019",
+    "sftv2_a2_delta_case_a2_020",
+    "sftv2_a2_alpha_case_a2_002",
+    "sftv2_a2_alpha_case_a2_004",
+    "sftv2_a2_alpha_case_a2_006",
+    "sftv2_a2_alpha_case_a2_007",
+    "sftv2_a2_alpha_case_a2_011",
+    "sftv2_a2_alpha_case_a2_013",
+    "sftv2_a2_alpha_case_a2_015",
+    "sftv2_a1self_a1_self_hv_011",
+    "sftv2_a1self_a1_self_hv_023",
+    "sftv2_a1self_a1_self_hv_019"
+  ]
+}

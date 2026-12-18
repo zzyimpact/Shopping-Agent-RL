@@ -1,19 +1,33 @@
-# Phase II 统一工程状态与跨会话接管总入口（Stage A3.0 Completed · Stopped at A3.0 Review Gate）
+# Phase II 统一工程状态与跨会话接管总入口（Stage A3.1-Prep Completed · Stopped at A3.1-Prep Review Gate）
 
-> **权威接管说明**：Phase II 唯一活跃主线为 **`main`**，本机默认工作目录为 **`/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL`**。**Stage A3.0 Quality & Engineering Patch（WP-A3.0-1 至 WP-A3.0-5）已全部完成落档**：完成 Teacher CLI v2 文件验真完整观测修复及 3 例真实 δ 回归（0 截断、100% 实读、零侧信道）、45/45 前缀 22 字段精确重放与三视图严格白名单、11 条正式语义规范与全量 38 条轨迹独立盲审复审、SFT-V2 全量 Fail-Closed 准入门禁（`12/12` 专项单测通过 + 全仓 `handoff --verify` 0 回归）、修订试点母库/干跑对比以及 A3 生产前决策备忘录。Phase I 冻结合同、Harness V2.2 基线及全部 A1/A2 原生实验资产均保持只读未改。**现严格停止于 A3.0 Review Gate，未经负责人后续授权不得启动 A3.1、A3.2 或 A4a。**
+> **权威接管说明**：Phase II 唯一活跃主线为 **`main`**，本机默认工作目录为 **`/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL`**。**Stage A3.1-Prep（WP1 遗留质量小修 + WP2 150 题真实 E1 本地 GPU 采样 + WP3 原生轨迹验真与候选状态盘点）已全部完成落档**：完成 Teacher CLI v2.1 完整观测文件 SHA-256 全包绑定与移除 `--allow-missing-obs-ack` 调试跳过开关、Case 012 回归轨 T0 掩码降级及三类结构化 Caveat fail-closed 门禁（`14/14` 专项单测通过）；完成前置冻结 150 道新独立合法官方 SP 题（Batch-1 120 + 预留 30，`0` 治理违规）本地 Apple M5 Pro GPU E1 K=1 采样（`50.85 min`、`0` 基础设施异常、`83` 胜 / `67` 独立败题、`104` 候选分叉点、`16/16` CPU 精确重放抽检通过）。Phase I 冻结合同、Harness V2.2 基线及全部 A1/A2/A3.0 原生资产均保持只读未改。**现严格停止于 A3.1-Prep Review Gate，未经负责人后续授权不得启动 α/δ/γ 正式生产、历史 Tier 1 批量审核、A3.2 或 A4a。**
 
 | 字段 | 当前状态 |
 |---|---|
 | **更新时间** | 2026-12-18 CST (+08:00) |
-| **当前阶段** | **Phase II — Stage A3.0 Completed (Quality & Engineering Patch, WP-A3.0-1 ~ WP-A3.0-5)** |
-| **状态** | **STOPPED AT A3.0 REVIEW GATE（等待负责人与讨论助手审阅并裁决 7 项生产前决策，不自动进入 A3.1 / A3.2 / A4a）** |
+| **当前阶段** | **Phase II — Stage A3.1-Prep Completed (WP1 Quality Fixes + WP2 150-Task E1 Expansion + WP3 Candidate Inventory)** |
+| **状态** | **STOPPED AT A3.1-PREP REVIEW GATE（等待负责人与讨论助手审阅并制定正式 A3.1 Teacher 数据生产与配比方案，不自动进入 A3.1 / A3.2 / A4a）** |
 | **唯一活跃项目目录** | `/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL` |
-| **唯一活跃开发分支** | `main`（已与 `origin/main` 同步） |
+| **唯一活跃开发分支** | `main`（本地提交领先 `origin/main`，按规范维护本地版本记录） |
 | **Harness V2.2 冻结版本** | `v2.2-v2_default`（代码冻结 commit：`c31475b`，评测执行代码基线：`438607e` / tag `phase2-harness-v2.2`，`harness_config_sha256`：`7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9`） |
 | **历史 WP6 V2.1 追溯标签** | `phase2-wp6-v2.1`（commit `fd79f4d`） |
 | **CPU ShopSim + Lucene 环境** | `/Users/zzy/Desktop/Coding/shop-rl/.venv-shopsim-cpu/bin/python`（配套 OpenJDK 17） |
 | **Apple GPU MLX 推理环境** | `/Users/zzy/Desktop/Coding/shop-rl/.venv-mlx-gpu/bin/python`（`mlx 0.32.5`, `mlx-lm 0.32.2`, Apple M5 Pro 24 GB） |
 | **图表与统计 CPU 环境** | `/Users/zzy/Desktop/Coding/shop-rl/.venv-retrospective-cpu/bin/python` |
+
+---
+
+## 零-D、Phase II Stage A3.1-Prep 学生状态扩展与遗留质量小修完成摘要（2026-12-18）
+
+- **权威报告**：[`docs/phase2/A3_1_PREP_STUDENT_STATE_EXPANSION_REPORT.md`](../../docs/phase2/A3_1_PREP_STUDENT_STATE_EXPANSION_REPORT.md)
+- **结构化产物索引**：[`experiments/phase2/stage_a3_1_prep/README.md`](../../experiments/phase2/stage_a3_1_prep/README.md)
+- **核心成果摘要**：
+  - **WP1 遗留质量小修**：`sft_v2_teacher_cli.py` 升级完整观测文件全包 SHA-256 绑定（覆盖 `messages`、`observation`、`available_actions`、会话与轮次）并移除 `--allow-missing-obs-ack` 跳过开关（`14/14` 专项单测通过）；独立复核并单轮掩码 Case 012 回归轨 Teacher T0（`full -> partial`，零原生改写）；`sft_v2_data.py` 新增 `style` / `efficiency` / `substantive_evidence` 三类结构化 Caveat fail-closed 门禁，定向掩码 `a1_self_hv_011` T3 与 `a1_self_hv_019` T6，修订 `rev2.1` CPU dry-run 通过（`22` 样本，`9` full / `13` partial，`72` 监督轮，`9,111` 监督 tokens，`0` 治理违规，`0` 未掩码实质缺陷）。
+  - **WP2 真实 E1 本地 GPU 采样**：前置冻结 Batch-1（120 题）+ Reserve（30 题）合法官方 SP 清单（60% 非冻结 SFT 含 24 题零历史 Teacher 尝试 `reserve_52` + 40% 冻结 SFT，9 类目均衡，与 A1-48 及同簇零重叠，`0` 治理违规）；完成 `150/150` 独立任务 E1 MLX 8-bit K=1 采样（总耗时 `50.85 min`，`20.34 s/轨`，峰值显存 `13.40 GB`，`0` 基础设施异常；完成后已关闭本地 56112 环境服务）。
+  - **WP3 验真与候选盘点**：`150/150` 原生完整性、`0` 泄漏、`0` 治理违规、`16/16` A/B/C/G 优先候选 CPU 精确重放 `verified_exact`；总体成功率 `55.33% (83/150)`，新增 **`67` 道独立失败任务（`104` 个初步候选分叉点：`A=24 / B=37 / C=28 / G=15`）**与 **`83` 道独立成功任务（含 `78` 例果断直购、`40` 例非平凡成功特征，未认证入训）**；叠加 A1 剩余未用 `18` 题合计形成 **`85` 道可用独立失败任务池**。
+- **双交付压缩包与原生大资产**：
+  - 仓库外完整原生轨迹：`/Users/zzy/Desktop/Coding/shop-rl/phase2-stage-a3_1-prep-runs/`（`e1-sft-batch1-120-v2_2` + `e1-sft-reserve-30-v2_2`）
+  - 双审阅压缩包：`/Users/zzy/Desktop/Coding/shop-rl/Phase2-A3.1-Prep-Review.zip` 与 `/Users/zzy/Desktop/Coding/shop-rl/Phase2-A3.1-Prep-Native-Traces.zip`
 
 ---
 

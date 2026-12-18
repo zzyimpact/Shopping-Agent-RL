@@ -54,6 +54,11 @@ TRAINABLE_REVIEW_STATUSES = frozenset({
     "full_supervision_candidate",
     "partial_supervision_candidate",
 })
+ALLOWED_CAVEAT_CATEGORIES = frozenset({
+    "style",
+    "efficiency",
+    "substantive_evidence",
+})
 EMPTY_THINK_PREFIX = "<think>\n\n</think>\n\n"
 ACTION_LINE_RE = re.compile(r"(Action:\s*)([^\n]+)$")
 
@@ -86,6 +91,7 @@ class SFTV2Example:
     turn_loss_mask: list[bool]
     turn_records: list[dict[str, Any]] = field(default_factory=list)
     audit_caveats: tuple[str, ...] = ()
+    audit_caveats_structured: tuple[dict[str, Any], ...] = ()
     masked_turn_reasons: dict[str, str] = field(default_factory=dict)
     verification_boundaries: tuple[str, ...] = ()
     conversion_proof: dict[str, Any] | None = None
@@ -280,6 +286,53 @@ def validate_sft_v2_record(
     tags = tuple(str(t) for t in (record.get("capability_tags") or []))
     raw_caveats = record.get("audit_caveats") or (audit_rec.get("audit_caveats") if isinstance(audit_rec, Mapping) else None) or []
     audit_caveats = tuple(str(c) for c in raw_caveats if str(c).strip())
+    raw_struct_caveats = (
+        record.get("audit_caveats_structured")
+        or (audit_rec.get("audit_caveats_structured") if isinstance(audit_rec, Mapping) else None)
+        or []
+    )
+    audit_caveats_structured: list[dict[str, Any]] = []
+    if raw_struct_caveats:
+        if not isinstance(raw_struct_caveats, list):
+            raise ValueError(f"Record {record_id} audit_caveats_structured must be a list")
+        for cidx, item in enumerate(raw_struct_caveats):
+            if not isinstance(item, Mapping):
+                raise ValueError(f"Record {record_id} audit_caveats_structured[{cidx}] must be a mapping")
+            cat = str(item.get("category") or "").strip()
+            txt = str(item.get("text") or "").strip()
+            if cat not in ALLOWED_CAVEAT_CATEGORIES:
+                raise ValueError(
+                    f"Record {record_id} audit_caveats_structured[{cidx}] unsupported category={cat!r}; "
+                    f"allowed={sorted(ALLOWED_CAVEAT_CATEGORIES)}"
+                )
+            if not txt:
+                raise ValueError(f"Record {record_id} audit_caveats_structured[{cidx}] missing non-empty 'text'")
+            t_indices_raw = item.get("turn_indices")
+            t_indices: list[int] = []
+            if t_indices_raw is not None:
+                if not isinstance(t_indices_raw, list):
+                    raise ValueError(f"Record {record_id} audit_caveats_structured[{cidx}].turn_indices must be a list")
+                for ti in t_indices_raw:
+                    if type(ti) is bool or not isinstance(ti, int) or ti < 0 or ti >= len(turn_loss_mask):
+                        raise ValueError(
+                            f"Record {record_id} audit_caveats_structured[{cidx}] invalid turn index {ti!r}"
+                        )
+                    t_indices.append(ti)
+            # Fail-closed substantive factual/evidence gate:
+            # A substantive_evidence defect MUST NOT slip into trainable supervision as a minor caveat.
+            if cat == "substantive_evidence" and review_status in TRAINABLE_REVIEW_STATUSES:
+                if not t_indices or any(turn_loss_mask[ti] for ti in t_indices):
+                    raise ValueError(
+                        f"Record {record_id} has unresolved substantive_evidence defect in supervised turn(s) "
+                        f"(turn_indices={t_indices}); substantive factual/constraint/causal errors cannot be "
+                        "admitted merely as minor caveats—mask the affected turn(s) or downgrade to needs_repair"
+                    )
+            audit_caveats_structured.append({
+                "category": cat,
+                "text": txt,
+                "turn_indices": t_indices,
+                "resolved_by_mask": bool(t_indices and all(not turn_loss_mask[ti] for ti in t_indices)),
+            })
     raw_mask_reasons = record.get("masked_turn_reasons") or (audit_rec.get("mask_reasons") if isinstance(audit_rec, Mapping) else None) or {}
     masked_turn_reasons = {str(k): str(v) for k, v in raw_mask_reasons.items()} if isinstance(raw_mask_reasons, Mapping) else {}
     raw_bounds = record.get("verification_boundaries") or []
@@ -299,6 +352,7 @@ def validate_sft_v2_record(
         turn_loss_mask=turn_loss_mask,
         turn_records=turn_records,
         audit_caveats=audit_caveats,
+        audit_caveats_structured=tuple(audit_caveats_structured),
         masked_turn_reasons=masked_turn_reasons,
         verification_boundaries=verification_boundaries,
         conversion_proof=conv_proof,
@@ -617,6 +671,7 @@ def tokenize_sft_v2_example(
         "data_origin": example.data_origin,
         "review_status": example.review_status,
         "audit_caveats": list(example.audit_caveats),
+        "audit_caveats_structured": list(example.audit_caveats_structured),
         "has_thought_revision": has_revised_turn,
         "capability_tags": list(example.capability_tags),
         "assistant_prefix_mode": assistant_prefix_mode,
@@ -712,6 +767,15 @@ def build_tokenized_view_and_stats(
             json.dumps({"record_id": r["record_id"], "input_ids": r["input_ids"], "labels": r["labels"]}, separators=(",", ":")).encode("utf-8")
         )
 
+    caveat_cat_counts: Counter[str] = Counter()
+    samples_by_caveat_cat: dict[str, set[str]] = {"style": set(), "efficiency": set(), "substantive_evidence": set()}
+    for r in tokenized:
+        for item in r.get("audit_caveats_structured") or []:
+            cat = str(item.get("category") or "")
+            if cat:
+                caveat_cat_counts[cat] += 1
+                samples_by_caveat_cat.setdefault(cat, set()).add(r["record_id"])
+
     summary = {
         "assistant_prefix_mode": assistant_prefix_mode,
         "max_length": max_length,
@@ -725,6 +789,16 @@ def build_tokenized_view_and_stats(
         "samples_with_audit_caveats": sum(1 for r in tokenized if r["audit_caveats"]),
         "samples_with_thought_revision": sum(1 for r in tokenized if r["has_thought_revision"]),
         "audit_caveats_by_record": {r["record_id"]: r["audit_caveats"] for r in tokenized if r["audit_caveats"]},
+        "caveat_counts_by_category": {
+            "style": int(caveat_cat_counts.get("style", 0)),
+            "efficiency": int(caveat_cat_counts.get("efficiency", 0)),
+            "substantive_evidence_resolved_by_mask": int(caveat_cat_counts.get("substantive_evidence", 0)),
+        },
+        "samples_with_caveat_category": {
+            "style": len(samples_by_caveat_cat["style"]),
+            "efficiency": len(samples_by_caveat_cat["efficiency"]),
+            "substantive_evidence_resolved_by_mask": len(samples_by_caveat_cat["substantive_evidence"]),
+        },
         "rejected_over_length_count": len(rejected_over_length),
         "rejected_over_length_samples": rejected_over_length,
         "total_supervised_turns": total_sup_turns,

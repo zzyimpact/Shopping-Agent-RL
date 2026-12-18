@@ -1,0 +1,173 @@
+{
+  "schema_version": "stage-a3_1_prep-wp2-governance-verification-v1",
+  "verified_at": "2026-12-18 14:59:14 CST",
+  "batch1_manifest_sha256": "e0eb385059e229515f690ccf4e24edb353856e6f693b9aaeecb5c9cca8d28e5c",
+  "reserve_manifest_sha256": "47767381ded61103a010d7b37c7e7f0c5d2867939a9fdaf233ef61fc1294450e",
+  "combined_150_governance_report": {
+    "status": "passed",
+    "violation_count": 0,
+    "checked_count": 150,
+    "unique_task_count": 150,
+    "governance_registry_path": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/governance/task_governance_registry.csv.gz",
+    "governance_registry_sha256": "ffcd13ebe355bcfef440572552125a0f4fbc8308f74b608955e722bc2330a889",
+    "allow_converted_single": false,
+    "verified_converted_single_count": 0,
+    "role_counts": {
+      "train_pool_v2_official_sp": 150
+    }
+  },
+  "a1_overlap_task_count": 0,
+  "a1_overlap_cluster_count": 0,
+  "duplicate_task_count": 0,
+  "duplicate_cluster_count": 0,
+  "batch1_summary": {
+    "total_tasks": 120,
+    "strata_counts": {
+      "non_sft_reserve_untouched": 18,
+      "non_sft_gate_rejected": 6,
+      "non_sft_tf_multi_opt_or_price": 18,
+      "non_sft_tf_retrieval_mid_hard": 16,
+      "non_sft_tf_rank1_general": 14,
+      "sft_seen_multi_opt_or_price": 18,
+      "sft_seen_retrieval_mid_hard": 15,
+      "sft_seen_rank1_general": 15
+    },
+    "domain_counts": {
+      "生产材料农用品": 16,
+      "美妆个护健康": 14,
+      "服饰鞋包饰品": 15,
+      "休闲娱乐文教": 12,
+      "运动户外交通": 10,
+      "家居家装": 17,
+      "食品饮品": 12,
+      "家用电器数码": 14,
+      "母婴儿童": 10
+    },
+    "sft_pool_counts": {
+      "reserve_52": 18,
+      "gate_rejected_14": 6,
+      "teacher_failed_598": 48,
+      "frozen_sft_2659": 48
+    },
+    "exposure_summary": {
+      "in_frozen_sft": 48,
+      "not_in_frozen_sft": 72,
+      "in_grpo_u50": 7,
+      "not_in_grpo_u50": 113,
+      "in_teacher_sp_raw": 102,
+      "never_attempted_by_teacher_sp": 18,
+      "teacher_failed_598": 48,
+      "reserve_52_untouched": 18,
+      "gate_rejected_14": 6
+    },
+    "feature_summary": {
+      "is_multi_opt": 39,
+      "opt_exceeds_budget": 41,
+      "has_single_val_group": 36,
+      "any_persona_only_opt": 47,
+      "blind_kw0_rank_1": 67,
+      "blind_kw0_rank_2_to_5": 28,
+      "blind_kw0_rank_ge6_or_none": 25
+    }
+  },
+  "reserve_summary": {
+    "total_tasks": 30,
+    "strata_counts": {
+      "non_sft_reserve_untouched": 6,
+      "non_sft_gate_rejected": 2,
+      "non_sft_tf_multi_opt_or_price": 4,
+      "non_sft_tf_retrieval_mid_hard": 4,
+      "non_sft_tf_rank1_general": 2,
+      "sft_seen_multi_opt_or_price": 5,
+      "sft_seen_retrieval_mid_hard": 4,
+      "sft_seen_rank1_general": 3
+    },
+    "domain_counts": {
+      "美妆个护健康": 7,
+      "家居家装": 3,
+      "运动户外交通": 3,
+      "家用电器数码": 4,
+      "母婴儿童": 4,
+      "食品饮品": 3,
+      "生产材料农用品": 3,
+      "服饰鞋包饰品": 2,
+      "休闲娱乐文教": 1
+    },
+    "sft_pool_counts": {
+      "reserve_52": 6,
+      "gate_rejected_14": 2,
+      "teacher_failed_598": 10,
+      "frozen_sft_2659": 12
+    },
+    "exposure_summary": {
+      "in_frozen_sft": 12,
+      "not_in_frozen_sft": 18,
+      "in_grpo_u50": 2,
+      "not_in_grpo_u50": 28,
+      "in_teacher_sp_raw": 24,
+      "never_attempted_by_teacher_sp": 6,
+      "teacher_failed_598": 10,
+      "reserve_52_untouched": 6,
+      "gate_rejected_14": 2
+    },
+    "feature_summary": {
+      "is_multi_opt": 7,
+      "opt_exceeds_budget": 14,
+      "has_single_val_group": 5,
+      "any_persona_only_opt": 9,
+      "blind_kw0_rank_1": 17,
+      "blind_kw0_rank_2_to_5": 9,
+      "blind_kw0_rank_ge6_or_none": 4
+    }
+  },
+  "combined_150_summary": {
+    "total_tasks": 150,
+    "strata_counts": {
+      "non_sft_reserve_untouched": 24,
+      "non_sft_gate_rejected": 8,
+      "non_sft_tf_multi_opt_or_price": 22,
+      "non_sft_tf_retrieval_mid_hard": 20,
+      "non_sft_tf_rank1_general": 16,
+      "sft_seen_multi_opt_or_price": 23,
+      "sft_seen_retrieval_mid_hard": 19,
+      "sft_seen_rank1_general": 18
+    },
+    "domain_counts": {
+      "生产材料农用品": 19,
+      "美妆个护健康": 21,
+      "服饰鞋包饰品": 17,
+      "休闲娱乐文教": 13,
+      "运动户外交通": 13,
+      "家居家装": 20,
+      "食品饮品": 15,
+      "家用电器数码": 18,
+      "母婴儿童": 14
+    },
+    "sft_pool_counts": {
+      "reserve_52": 24,
+      "gate_rejected_14": 8,
+      "teacher_failed_598": 58,
+      "frozen_sft_2659": 60
+    },
+    "exposure_summary": {
+      "in_frozen_sft": 60,
+      "not_in_frozen_sft": 90,
+      "in_grpo_u50": 9,
+      "not_in_grpo_u50": 141,
+      "in_teacher_sp_raw": 126,
+      "never_attempted_by_teacher_sp": 24,
+      "teacher_failed_598": 58,
+      "reserve_52_untouched": 24,
+      "gate_rejected_14": 8
+    },
+    "feature_summary": {
+      "is_multi_opt": 46,
+      "opt_exceeds_budget": 55,
+      "has_single_val_group": 41,
+      "any_persona_only_opt": 56,
+      "blind_kw0_rank_1": 84,
+      "blind_kw0_rank_2_to_5": 37,
+      "blind_kw0_rank_ge6_or_none": 29
+    }
+  }
+}

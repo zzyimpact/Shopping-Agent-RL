@@ -78,11 +78,16 @@ ALLOWED_CLI_STDOUT_KEYS = frozenset({
     "harness_intervention",
     "intervention_reason",
     "observation_file",
+    "obs_file_sha256",
+    "obs_file_utf8_bytes",
     "observation_char_len",
     "observation_utf8_bytes",
     "observation_sha256",
+    "messages_sha256",
+    "available_actions_sha256",
     "available_actions_count",
     "obs_integrity_verified",
+    "obs_bundle_integrity_verified",
     "read_instruction",
 })
 
@@ -159,10 +164,14 @@ def write_and_verify_observation_file(
     filename: str,
     payload: Mapping[str, Any],
 ) -> dict[str, Any]:
-    """Atomically write a complete untruncated observation file and verify read-back SHA-256."""
+    """Atomically write a complete untruncated observation bundle file and verify full-bundle SHA-256."""
     assert_whitelisted_payload(payload, ALLOWED_OBS_FILE_KEYS, context="obs_file")
     if payload.get("truncated") is not False:
         raise ObservationIntegrityError("Observation delivery payload must set truncated=False")
+    if str(payload.get("session_id") or "") != str(session_id):
+        raise ObservationIntegrityError(
+            f"Observation delivery session_id mismatch before write: payload={payload.get('session_id')!r}, expected={session_id!r}"
+        )
 
     obs_text = str(payload["observation"])
     expected_char_len = len(obs_text)
@@ -176,29 +185,57 @@ def write_and_verify_observation_file(
     if str(payload["observation_sha256"]) != expected_sha256:
         raise ObservationIntegrityError("observation_sha256 mismatch before write")
 
+    expected_avail_sha = sha256_text(json.dumps(payload.get("available_actions"), ensure_ascii=False, sort_keys=True))
+    if str(payload.get("available_actions_sha256")) != expected_avail_sha:
+        raise ObservationIntegrityError("available_actions_sha256 mismatch before write")
+
+    expected_messages_sha: str | None = None
+    if "messages" in payload:
+        msgs = payload["messages"]
+        if not isinstance(msgs, list):
+            raise ObservationIntegrityError("messages must be a list before write")
+        if int(payload.get("messages_count", -1)) != len(msgs):
+            raise ObservationIntegrityError("messages_count mismatch before write")
+        expected_messages_sha = sha256_text(json.dumps(msgs, ensure_ascii=False))
+        if str(payload.get("messages_sha256")) != expected_messages_sha:
+            raise ObservationIntegrityError("messages_sha256 mismatch before write")
+
     sess_obs_dir = obs_dir / session_id
     sess_obs_dir.mkdir(parents=True, exist_ok=True)
     target = sess_obs_dir / filename
     tmp = sess_obs_dir / f".{filename}.{uuid.uuid4().hex[:6]}.tmp"
 
     raw_json = json.dumps(payload, ensure_ascii=False, indent=2)
-    tmp.write_text(raw_json, encoding="utf-8")
+    raw_bytes = raw_json.encode("utf-8")
+    expected_file_sha256 = hashlib.sha256(raw_bytes).hexdigest()
+    expected_file_utf8_bytes = len(raw_bytes)
+
+    tmp.write_bytes(raw_bytes)
     os.replace(tmp, target)
 
-    # Mandatory read-back verification (fail-closed against silent write truncation)
+    # Mandatory read-back verification of the ENTIRE JSON file bundle (fail-closed)
     verify_observation_file_integrity(
         obs_path=target,
         expected_sha256=expected_sha256,
         expected_char_len=expected_char_len,
         expected_utf8_bytes=expected_utf8_bytes,
+        expected_file_sha256=expected_file_sha256,
+        expected_file_utf8_bytes=expected_file_utf8_bytes,
+        expected_session_id=session_id,
+        expected_next_teacher_step=int(payload["next_teacher_step"]) if payload.get("next_teacher_step") is not None else None,
+        expected_delivery_kind=str(payload.get("delivery_kind")) if payload.get("delivery_kind") is not None else None,
+        expected_available_actions_sha256=expected_avail_sha,
+        expected_messages_sha256=expected_messages_sha,
     )
     return {
         "observation_file": str(target),
         "observation_char_len": expected_char_len,
         "observation_utf8_bytes": expected_utf8_bytes,
         "observation_sha256": expected_sha256,
-        "file_utf8_bytes": target.stat().st_size,
-        "file_sha256": hashlib.sha256(target.read_bytes()).hexdigest(),
+        "available_actions_sha256": expected_avail_sha,
+        "messages_sha256": expected_messages_sha,
+        "file_utf8_bytes": expected_file_utf8_bytes,
+        "file_sha256": expected_file_sha256,
     }
 
 
@@ -208,17 +245,66 @@ def verify_observation_file_integrity(
     expected_sha256: str,
     expected_char_len: int,
     expected_utf8_bytes: int | None = None,
+    expected_file_sha256: str | None = None,
+    expected_file_utf8_bytes: int | None = None,
+    expected_session_id: str | None = None,
+    expected_next_teacher_step: int | None = None,
+    expected_delivery_kind: str | None = None,
+    expected_available_actions_sha256: str | None = None,
+    expected_messages_sha256: str | None = None,
 ) -> dict[str, Any]:
-    """Verify an on-disk observation file is complete, valid JSON, and matches expected SHA-256 & lengths."""
+    """Verify the complete on-disk observation JSON bundle (file hash, session/turn binding,
+    historical messages, current observation, available_actions, and internal digests).
+
+    Note: This provides cryptographic proof of complete file-bundle integrity on disk,
+    NOT proof that a Teacher agent semantically read or understood every token.
+    """
     if not obs_path.is_file():
         raise ObservationIntegrityError(f"Observation file missing: {obs_path}")
     try:
-        loaded = json.loads(obs_path.read_text(encoding="utf-8"))
+        raw_bytes = obs_path.read_bytes()
+        actual_file_utf8_bytes = len(raw_bytes)
+        actual_file_sha256 = hashlib.sha256(raw_bytes).hexdigest()
+        loaded = json.loads(raw_bytes.decode("utf-8"))
     except (OSError, json.JSONDecodeError, UnicodeDecodeError) as exc:
         raise ObservationIntegrityError(f"Observation file unreadable/truncated JSON ({obs_path}): {exc}") from exc
 
+    if not isinstance(loaded, Mapping):
+        raise ObservationIntegrityError(f"Observation file must be a JSON object: {obs_path}")
+
+    assert_whitelisted_payload(loaded, ALLOWED_OBS_FILE_KEYS, context="obs_file_verify")
+
+    if expected_file_sha256 is not None and actual_file_sha256 != str(expected_file_sha256):
+        raise ObservationIntegrityError(
+            f"Full observation bundle file SHA-256 mismatch in {obs_path}: "
+            f"expected_file_sha256={expected_file_sha256}, actual_file_sha256={actual_file_sha256}"
+        )
+    if expected_file_utf8_bytes is not None and actual_file_utf8_bytes != int(expected_file_utf8_bytes):
+        raise ObservationIntegrityError(
+            f"Observation bundle file byte size mismatch in {obs_path}: "
+            f"expected_file_bytes={expected_file_utf8_bytes}, actual_file_bytes={actual_file_utf8_bytes}"
+        )
+
     if loaded.get("truncated") is not False:
         raise ObservationIntegrityError(f"Observation file flagged truncated!=False: {obs_path}")
+
+    if expected_session_id is not None and str(loaded.get("session_id") or "") != str(expected_session_id):
+        raise ObservationIntegrityError(
+            f"Observation bundle session_id mismatch in {obs_path}: "
+            f"expected={expected_session_id!r}, actual={loaded.get('session_id')!r}"
+        )
+    if expected_next_teacher_step is not None:
+        actual_step = loaded.get("next_teacher_step")
+        if actual_step is None or int(actual_step) != int(expected_next_teacher_step):
+            raise ObservationIntegrityError(
+                f"Observation bundle next_teacher_step mismatch in {obs_path}: "
+                f"expected={expected_next_teacher_step}, actual={actual_step}"
+            )
+    if expected_delivery_kind is not None and str(loaded.get("delivery_kind") or "") != str(expected_delivery_kind):
+        raise ObservationIntegrityError(
+            f"Observation bundle delivery_kind mismatch in {obs_path}: "
+            f"expected={expected_delivery_kind!r}, actual={loaded.get('delivery_kind')!r}"
+        )
 
     obs_text = loaded.get("observation")
     if not isinstance(obs_text, str):
@@ -228,11 +314,13 @@ def verify_observation_file_integrity(
     actual_utf8_bytes = len(obs_text.encode("utf-8"))
     actual_sha256 = sha256_text(obs_text)
 
-    if actual_char_len != int(expected_char_len):
+    if actual_char_len != int(expected_char_len) or int(loaded.get("observation_char_len", -1)) != actual_char_len:
         raise ObservationIntegrityError(
             f"Observation truncation/length mismatch in {obs_path}: expected_chars={expected_char_len}, actual_chars={actual_char_len}"
         )
-    if expected_utf8_bytes is not None and actual_utf8_bytes != int(expected_utf8_bytes):
+    if (expected_utf8_bytes is not None and actual_utf8_bytes != int(expected_utf8_bytes)) or int(
+        loaded.get("observation_utf8_bytes", -1)
+    ) != actual_utf8_bytes:
         raise ObservationIntegrityError(
             f"Observation byte length mismatch in {obs_path}: expected_bytes={expected_utf8_bytes}, actual_bytes={actual_utf8_bytes}"
         )
@@ -240,22 +328,98 @@ def verify_observation_file_integrity(
         raise ObservationIntegrityError(
             f"Observation SHA-256 mismatch in {obs_path}: expected={expected_sha256}, actual={actual_sha256}"
         )
-    return loaded
 
-
-def verify_obs_ack(ack: str | None, expected_sha256: str, *, required: bool = True) -> bool:
-    """Verify Teacher's acknowledged observation SHA-256 (accepts full 64-hex or >=12-hex prefix)."""
-    if not ack or not str(ack).strip():
-        if required:
-            raise ObservationIntegrityError(
-                "Missing required --ack-obs-sha256 proof; Teacher must read observation_file and acknowledge its observation_sha256"
-            )
-        return False
-    cleaned = str(ack).strip().lower()
-    expected = str(expected_sha256).strip().lower()
-    if len(cleaned) < 12 or not expected.startswith(cleaned):
+    # Verify available_actions digest consistency (protects clickable buttons & search bar flag)
+    actual_avail_sha = sha256_text(json.dumps(loaded.get("available_actions"), ensure_ascii=False, sort_keys=True))
+    if str(loaded.get("available_actions_sha256") or "") != actual_avail_sha:
         raise ObservationIntegrityError(
-            f"Observation SHA-256 acknowledgement mismatch: got={cleaned!r}, expected_prefix={expected[:16]!r}"
+            f"available_actions SHA-256 tamper/mismatch in {obs_path}: "
+            f"declared={loaded.get('available_actions_sha256')}, computed={actual_avail_sha}"
+        )
+    if expected_available_actions_sha256 is not None and actual_avail_sha != str(expected_available_actions_sha256):
+        raise ObservationIntegrityError(
+            f"available_actions SHA-256 mismatch against delivery record in {obs_path}: "
+            f"expected={expected_available_actions_sha256}, actual={actual_avail_sha}"
+        )
+
+    # Verify historical messages consistency whenever messages are present or expected
+    has_messages = "messages" in loaded
+    if expected_messages_sha256 is not None and not has_messages:
+        raise ObservationIntegrityError(f"Expected historical 'messages' field missing in {obs_path}")
+    if has_messages:
+        msgs = loaded.get("messages")
+        if not isinstance(msgs, list) or not msgs:
+            raise ObservationIntegrityError(f"Invalid/empty 'messages' list in {obs_path}")
+        if int(loaded.get("messages_count", -1)) != len(msgs):
+            raise ObservationIntegrityError(
+                f"messages_count mismatch in {obs_path}: declared={loaded.get('messages_count')}, actual={len(msgs)}"
+            )
+        actual_msgs_sha = sha256_text(json.dumps(msgs, ensure_ascii=False))
+        if str(loaded.get("messages_sha256") or "") != actual_msgs_sha:
+            raise ObservationIntegrityError(
+                f"Historical messages SHA-256 tamper/mismatch in {obs_path}: "
+                f"declared={loaded.get('messages_sha256')}, computed={actual_msgs_sha}"
+            )
+        if expected_messages_sha256 is not None and actual_msgs_sha != str(expected_messages_sha256):
+            raise ObservationIntegrityError(
+                f"Historical messages SHA-256 mismatch against delivery record in {obs_path}: "
+                f"expected={expected_messages_sha256}, actual={actual_msgs_sha}"
+            )
+        if loaded.get("delivery_kind") == "start":
+            last_msg = msgs[-1]
+            if not isinstance(last_msg, Mapping) or str(last_msg.get("content")) != obs_text:
+                raise ObservationIntegrityError(
+                    f"Start bundle consistency violation in {obs_path}: last message content != observation"
+                )
+
+    return dict(loaded)
+
+
+def verify_obs_ack(
+    ack: str | None,
+    expected_file_sha256: str,
+    *,
+    inner_observation_sha256: str | None = None,
+    stale_file_sha256s: set[str] | list[str] | None = None,
+) -> bool:
+    """Verify Teacher's mandatory full-observation-bundle file SHA-256 acknowledgement.
+
+    Fail-closed production rule:
+      - No optional bypass switch is permitted.
+      - Must match the complete observation JSON file SHA-256 (`obs_file_sha256`, which binds
+        session_id, next_teacher_step, messages, observation, and available_actions), >=16 hex chars.
+      - Rejects stale prior-turn hashes, other-session hashes, and inner-only `observation_sha256`.
+    """
+    if not ack or not str(ack).strip():
+        raise ObservationIntegrityError(
+            "Missing required --ack-obs-file-sha256 proof; Teacher must read the full observation_file "
+            "and acknowledge its complete bundle obs_file_sha256"
+        )
+    cleaned = str(ack).strip().lower()
+    expected = str(expected_file_sha256).strip().lower()
+    if len(cleaned) < 16 or any(ch not in "0123456789abcdef" for ch in cleaned):
+        raise ObservationIntegrityError(
+            f"Invalid observation bundle SHA-256 acknowledgement format (need >=16 lowercase hex chars): got={cleaned!r}"
+        )
+    if stale_file_sha256s:
+        for stale in stale_file_sha256s:
+            s_low = str(stale).strip().lower()
+            if s_low and s_low != expected and s_low.startswith(cleaned):
+                raise ObservationIntegrityError(
+                    f"Stale observation bundle SHA-256 from a previous turn rejected: got={cleaned!r}, "
+                    f"current_expected_prefix={expected[:16]!r}"
+                )
+    if inner_observation_sha256:
+        inner_low = str(inner_observation_sha256).strip().lower()
+        if inner_low and inner_low != expected and inner_low.startswith(cleaned):
+            raise ObservationIntegrityError(
+                "Rejected inner-only observation_sha256; must acknowledge complete bundle file SHA-256 "
+                f"(obs_file_sha256, expected_prefix={expected[:16]!r})"
+            )
+    if not expected.startswith(cleaned):
+        raise ObservationIntegrityError(
+            f"Observation bundle file SHA-256 acknowledgement mismatch (wrong turn or wrong session): "
+            f"got={cleaned!r}, expected_prefix={expected[:16]!r}"
         )
     return True
 
@@ -416,9 +580,26 @@ def cmd_start(args: argparse.Namespace) -> None:
         "current_observation_char_len": delivery["observation_char_len"],
         "current_observation_utf8_bytes": delivery["observation_utf8_bytes"],
         "current_observation_file": delivery["observation_file"],
+        "current_observation_file_sha256": delivery["file_sha256"],
+        "current_observation_file_utf8_bytes": delivery["file_utf8_bytes"],
+        "current_available_actions_sha256": delivery["available_actions_sha256"],
+        "current_messages_sha256": delivery["messages_sha256"],
+        "current_delivery_kind": "start",
+        "current_delivery_step": 1,
+        "start_observation_delivery": {
+            "session_id": session_id,
+            "teacher_step_before": 1,
+            "delivery_kind": "start",
+            **delivery,
+        },
         "current_available_actions": avail,
         "current_tracker_snapshot": ver.branch_tracker_snapshot,
-        "observation_deliveries": [{"teacher_step_before": 1, **delivery}],
+        "observation_deliveries": [{
+            "session_id": session_id,
+            "teacher_step_before": 1,
+            "delivery_kind": "start",
+            **delivery,
+        }],
         "teacher_turns": [],
         "terminal_metrics": None,
         "terminal_purchase": None,
@@ -427,7 +608,7 @@ def cmd_start(args: argparse.Namespace) -> None:
     _session_path(session_dir, session_id).write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
 
     _emit_safe_stdout({
-        "schema_version": "sft-v2-cli-stdout-v2",
+        "schema_version": "sft-v2-cli-stdout-v2.1",
         "delivery_mode": "file_verified_full_observation",
         "session_id": session_id,
         "anon_case_id": str(icase["anon_case_id"]),
@@ -438,14 +619,17 @@ def cmd_start(args: argparse.Namespace) -> None:
         "current_env_turn_1based": int(icase["branch_turn_1based"]),
         "remaining_env_turn_budget": int(ver.remaining_env_turn_budget),
         "observation_file": delivery["observation_file"],
+        "obs_file_sha256": delivery["file_sha256"],
+        "obs_file_utf8_bytes": delivery["file_utf8_bytes"],
         "observation_char_len": delivery["observation_char_len"],
         "observation_utf8_bytes": delivery["observation_utf8_bytes"],
         "observation_sha256": delivery["observation_sha256"],
         "available_actions_count": _avail_count(avail),
         "obs_integrity_verified": True,
+        "obs_bundle_integrity_verified": True,
         "read_instruction": (
-            f"请使用 read_file 完整读取 {delivery['observation_file']} 获取未经截断的 messages、observation 与 available_actions，"
-            f"并在调用 step 时传入 --ack-obs-sha256 {delivery['observation_sha256'][:16]}。"
+            f"请使用 read_file 完整读取 {delivery['observation_file']} 获取未经截断的历史 messages、当前 observation 与 available_actions，"
+            f"并在调用 step 时传入完整观测文件哈希 --ack-obs-file-sha256 {delivery['file_sha256'][:16]}。"
         ),
     })
 
@@ -489,7 +673,7 @@ def cmd_state(args: argparse.Namespace) -> None:
         payload=obs_payload,
     )
     _emit_safe_stdout({
-        "schema_version": "sft-v2-cli-stdout-v2",
+        "schema_version": "sft-v2-cli-stdout-v2.1",
         "delivery_mode": "file_verified_full_observation",
         "session_id": state["session_id"],
         "anon_case_id": state["anon_case_id"],
@@ -502,11 +686,14 @@ def cmd_state(args: argparse.Namespace) -> None:
         "current_env_turn_1based": env_turn,
         "remaining_env_turn_budget": rem_env,
         "observation_file": delivery["observation_file"],
+        "obs_file_sha256": delivery["file_sha256"],
+        "obs_file_utf8_bytes": delivery["file_utf8_bytes"],
         "observation_char_len": delivery["observation_char_len"],
         "observation_utf8_bytes": delivery["observation_utf8_bytes"],
         "observation_sha256": delivery["observation_sha256"],
         "available_actions_count": _avail_count(avail),
         "obs_integrity_verified": True,
+        "obs_bundle_integrity_verified": True,
     })
 
 
@@ -540,24 +727,88 @@ def cmd_step(args: argparse.Namespace) -> None:
         sp.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
         raise SystemExit(f"ERROR: max_teacher_steps={state['max_teacher_steps']} reached")
 
-    # Verify current observation file on disk is intact AND Teacher acknowledged its SHA-256
+    # Fail-closed guard: production path NEVER allows skipping observation integrity/ack verification.
+    if bool(getattr(args, "allow_missing_obs_ack", False)):
+        state["duplicate_or_rejected_submissions"].append({
+            "timestamp": time.strftime("%Y-%m-%d %H:%M:%S CST"),
+            "reason": "forbidden_debug_bypass:allow_missing_obs_ack",
+            "expected_step": expected,
+        })
+        sp.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
+        raise SystemExit("ERROR: --allow-missing-obs-ack bypass is forbidden in production Teacher CLI")
+
+    # Verify COMPLETE observation bundle file on disk (messages + observation + available_actions + session/turn)
+    # AND mandatory full-bundle SHA-256 acknowledgement bound to this session & turn.
     cur_obs_sha = str(state.get("current_observation_sha256") or sha256_text(state["current_observation_sent"]))
     cur_obs_len = int(state.get("current_observation_char_len") or len(state["current_observation_sent"]))
     cur_obs_bytes = int(state.get("current_observation_utf8_bytes") or len(state["current_observation_sent"].encode("utf-8")))
     cur_obs_file = state.get("current_observation_file")
+    cur_file_sha = state.get("current_observation_file_sha256")
+    cur_file_bytes = state.get("current_observation_file_utf8_bytes")
+    cur_avail_sha = state.get("current_available_actions_sha256") or sha256_text(
+        json.dumps(state.get("current_available_actions"), ensure_ascii=False, sort_keys=True)
+    )
+    cur_msgs_sha = state.get("current_messages_sha256")
+    cur_delivery_kind = state.get("current_delivery_kind")
+    cur_delivery_step = state.get("current_delivery_step")
+
+    # Fallback lookup from observation_deliveries if reading a legacy A3.0 session file
+    deliveries = list(state.get("observation_deliveries") or [])
+    if not cur_file_sha and deliveries:
+        last_deliv = deliveries[-1]
+        cur_file_sha = last_deliv.get("file_sha256")
+        cur_file_bytes = cur_file_bytes or last_deliv.get("file_utf8_bytes")
+
+    stale_hashes = [
+        str(d.get("file_sha256"))
+        for d in deliveries[:-1]
+        if isinstance(d, Mapping) and d.get("file_sha256")
+    ]
+    ack_input = getattr(args, "ack_obs_file_sha256", None) or getattr(args, "ack_obs_sha256", None)
 
     try:
-        if cur_obs_file:
+        if not cur_obs_file or not cur_file_sha:
+            raise ObservationIntegrityError(
+                f"Session {state['session_id']} missing bound observation_file or full file SHA-256 for step {expected}"
+            )
+        if cur_delivery_step is not None and int(cur_delivery_step) != expected:
+            raise ObservationIntegrityError(
+                f"Observation delivery step binding mismatch: delivery_step={cur_delivery_step}, expected_step={expected}"
+            )
+        verify_observation_file_integrity(
+            obs_path=Path(cur_obs_file),
+            expected_sha256=cur_obs_sha,
+            expected_char_len=cur_obs_len,
+            expected_utf8_bytes=cur_obs_bytes,
+            expected_file_sha256=str(cur_file_sha),
+            expected_file_utf8_bytes=int(cur_file_bytes) if cur_file_bytes is not None else None,
+            expected_session_id=str(state["session_id"]),
+            expected_next_teacher_step=expected,
+            expected_delivery_kind=str(cur_delivery_kind) if cur_delivery_kind else None,
+            expected_available_actions_sha256=str(cur_avail_sha),
+            expected_messages_sha256=str(cur_msgs_sha) if cur_msgs_sha else None,
+        )
+        # Also verify the initial start bundle (historical messages) remains untampered on disk
+        start_deliv = state.get("start_observation_delivery")
+        if isinstance(start_deliv, Mapping) and start_deliv.get("observation_file") and str(start_deliv.get("observation_file")) != str(cur_obs_file):
             verify_observation_file_integrity(
-                obs_path=Path(cur_obs_file),
-                expected_sha256=cur_obs_sha,
-                expected_char_len=cur_obs_len,
-                expected_utf8_bytes=cur_obs_bytes,
+                obs_path=Path(str(start_deliv["observation_file"])),
+                expected_sha256=str(start_deliv["observation_sha256"]),
+                expected_char_len=int(start_deliv["observation_char_len"]),
+                expected_utf8_bytes=int(start_deliv["observation_utf8_bytes"]),
+                expected_file_sha256=str(start_deliv["file_sha256"]),
+                expected_file_utf8_bytes=int(start_deliv["file_utf8_bytes"]),
+                expected_session_id=str(state["session_id"]),
+                expected_next_teacher_step=1,
+                expected_delivery_kind="start",
+                expected_available_actions_sha256=str(start_deliv["available_actions_sha256"]),
+                expected_messages_sha256=str(start_deliv["messages_sha256"]) if start_deliv.get("messages_sha256") else None,
             )
         obs_ack_ok = verify_obs_ack(
-            args.ack_obs_sha256,
-            cur_obs_sha,
-            required=not bool(args.allow_missing_obs_ack),
+            ack_input,
+            str(cur_file_sha),
+            inner_observation_sha256=cur_obs_sha,
+            stale_file_sha256s=stale_hashes,
         )
     except ObservationIntegrityError as exc:
         state["duplicate_or_rejected_submissions"].append({
@@ -616,11 +867,21 @@ def cmd_step(args: argparse.Namespace) -> None:
 
         turn_dict = rec.to_dict()
         turn_dict["obs_delivery_file"] = cur_obs_file
+        turn_dict["obs_file_sha256"] = cur_file_sha
+        turn_dict["obs_file_utf8_bytes"] = cur_file_bytes
         turn_dict["obs_char_len"] = cur_obs_len
         turn_dict["obs_utf8_bytes"] = cur_obs_bytes
         turn_dict["obs_sha256"] = cur_obs_sha
-        turn_dict["teacher_ack_obs_sha256"] = args.ack_obs_sha256
+        turn_dict["obs_available_actions_sha256"] = cur_avail_sha
+        turn_dict["obs_messages_sha256"] = cur_msgs_sha
+        turn_dict["teacher_ack_obs_file_sha256"] = ack_input
+        turn_dict["teacher_ack_obs_sha256"] = ack_input
         turn_dict["obs_integrity_verified"] = bool(obs_ack_ok)
+        turn_dict["obs_bundle_integrity_verified"] = bool(obs_ack_ok)
+        turn_dict["obs_integrity_scope_note"] = (
+            "Cryptographic full-bundle file integrity & delivery-receipt check only; "
+            "does not by itself prove semantic comprehension by Teacher."
+        )
         turn_dict["resume_replay_verification_status"] = ver.verification_status
         turn_dict["resume_replay_verified_turns"] = ver.n_prefix_turns_replayed
 
@@ -688,17 +949,25 @@ def cmd_step(args: argparse.Namespace) -> None:
         state["current_observation_char_len"] = delivery["observation_char_len"]
         state["current_observation_utf8_bytes"] = delivery["observation_utf8_bytes"]
         state["current_observation_file"] = delivery["observation_file"]
+        state["current_observation_file_sha256"] = delivery["file_sha256"]
+        state["current_observation_file_utf8_bytes"] = delivery["file_utf8_bytes"]
+        state["current_available_actions_sha256"] = delivery["available_actions_sha256"]
+        state["current_messages_sha256"] = delivery["messages_sha256"]
+        state["current_delivery_kind"] = "step"
+        state["current_delivery_step"] = next_step
         state["current_available_actions"] = next_avail
         state.setdefault("observation_deliveries", []).append({
+            "session_id": state["session_id"],
             "after_teacher_step": expected,
             "teacher_step_before": next_step,
+            "delivery_kind": "step",
             **delivery,
         })
 
         sp.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
 
         out_stdout = {
-            "schema_version": "sft-v2-cli-stdout-v2",
+            "schema_version": "sft-v2-cli-stdout-v2.1",
             "delivery_mode": "file_verified_full_observation",
             "session_id": state["session_id"],
             "anon_case_id": state["anon_case_id"],
@@ -715,16 +984,19 @@ def cmd_step(args: argparse.Namespace) -> None:
             "remaining_teacher_steps": rem_teacher,
             "remaining_env_turn_budget": rem_env,
             "observation_file": delivery["observation_file"],
+            "obs_file_sha256": delivery["file_sha256"],
+            "obs_file_utf8_bytes": delivery["file_utf8_bytes"],
             "observation_char_len": delivery["observation_char_len"],
             "observation_utf8_bytes": delivery["observation_utf8_bytes"],
             "observation_sha256": delivery["observation_sha256"],
             "available_actions_count": _avail_count(next_avail),
             "obs_integrity_verified": True,
+            "obs_bundle_integrity_verified": True,
         }
         if not live.done and state["status"] == "active":
             out_stdout["read_instruction"] = (
                 f"请使用 read_file 完整读取 {delivery['observation_file']} 获取完整 next_observation 与 available_actions，"
-                f"并在下一步传入 --ack-obs-sha256 {delivery['observation_sha256'][:16]}。"
+                f"并在下一步传入完整观测文件哈希 --ack-obs-file-sha256 {delivery['file_sha256'][:16]}。"
             )
         _emit_safe_stdout(out_stdout)
     finally:
@@ -777,8 +1049,16 @@ def main() -> None:
     p_step.add_argument("--expected-step", type=int, default=None)
     p_step.add_argument("--response", default=None)
     p_step.add_argument("--response-file", default=None)
-    p_step.add_argument("--ack-obs-sha256", default=None, help="SHA-256 (or >=12-char prefix) from observation_file proving full read")
-    p_step.add_argument("--allow-missing-obs-ack", action="store_true", help="Disable mandatory obs SHA-256 ack (debug only)")
+    p_step.add_argument(
+        "--ack-obs-file-sha256",
+        default=None,
+        help="Required complete observation JSON bundle file SHA-256 (or >=16-hex prefix) bound to current session & turn",
+    )
+    p_step.add_argument(
+        "--ack-obs-sha256",
+        default=None,
+        help="Alias for --ack-obs-file-sha256 (still strictly validated against full obs_file_sha256; inner-only hash rejected)",
+    )
 
     p_fin = sub.add_parser("finish")
     p_fin.add_argument("--session", required=True)

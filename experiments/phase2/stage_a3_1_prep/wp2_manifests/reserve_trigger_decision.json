@@ -1,0 +1,14 @@
+{
+  "decision": "TRIGGER_PRE_FROZEN_RESERVE_30",
+  "batch1_completed_tasks": 120,
+  "batch1_successes": 67,
+  "batch1_independent_failed_tasks": 53,
+  "reference_failed_task_guide": 55,
+  "batch1_independent_tasks_by_category": {
+    "A_list_selection": 20,
+    "B_item_verification_recovery": 28,
+    "C_pre_purchase_decision": 23,
+    "G_query_rewrite": 10
+  },
+  "rationale": "Batch-1 yielded 53 independent failed tasks (< ~55 sufficiency reference) and G_query_rewrite had only 10 independent tasks; triggered pre-frozen Reserve-30 (hard cap 150) to expand failed-task supply to 67 and G_query_rewrite by +50% (10->15)."
+}

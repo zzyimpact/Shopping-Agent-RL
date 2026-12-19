@@ -1,6 +1,6 @@
 # Shopping-Agent-RL — Phase II 工程与研究文档索引
 
-**当前阶段：Stage A3.1 Completed · Stopped at Stage A3.1 Review Gate Before A4a / A3.2 (`main`)**  
+**当前阶段：Stage A4a Completed · Stopped at Stage A4a Review Gate Before A3.2 / A4b (`main`)**  
 **权威状态与接管入口**：[`collab/phase2/STATUS.md`](../../collab/phase2/STATUS.md) · [`collab/phase2/README.md`](../../collab/phase2/README.md)
 
 本目录承载 Phase II（Data-centric AI 与 Agent Evaluation）的总体路线、数据治理与任务生产规范、Harness V2 工程实现与 WP6 真实模型研究报告。文档随工程进展维护，不覆盖 Phase I 冻结合同与历史只读快照。
@@ -12,13 +12,14 @@
 3. [`EVALUATION_AND_HARNESS_GUIDANCE.md`](EVALUATION_AND_HARNESS_GUIDANCE.md)：Evaluation V2 四层解耦原则与 Harness V2 五模块设计方向。
 4. [`TASK_PRODUCTION_SPEC_V2.md`](TASK_PRODUCTION_SPEC_V2.md)：现行 `Dev-SP-256 v1.1` 任务合成、脱敏与双审质量规范（取代试点期 [`TASK_PRODUCTION_SPEC_V1.md`](TASK_PRODUCTION_SPEC_V1.md)）。
 5. [`STAGE_0A_MISSION.md`](STAGE_0A_MISSION.md)：*(历史归档)* Stage 0A 试点阶段任务书。
-6. [`STAGE_A_IMPROVED_SFT_PLAN.md`](STAGE_A_IMPROVED_SFT_PLAN.md)：**Stage A 正式研究规划（Rev 1.2）** — Improved SFT（A0–A5）技术路线、资源授权边界、Stage A3.0 质量补丁状态及 A3.1/A4a 衔接规则。
+6. [`STAGE_A_IMPROVED_SFT_PLAN.md`](STAGE_A_IMPROVED_SFT_PLAN.md)：**Stage A 正式研究规划（Rev 1.3）** — Improved SFT（A0–A5）技术路线、资源授权边界、Stage A3.1 与 Stage A4a 完成态及 A3.2/A4b 衔接规则。
 7. [`SFT_V2_ENGINEERING_CONTRACT.md`](SFT_V2_ENGINEERING_CONTRACT.md)：**SFT-V2 正式数据与训练工程合同（Rev 1.1 · Stage A3.0 Hardened）** — CLI v2 文件验真观测交付、精确重放状态分界、三视图严格白名单、Fail-Closed 数据准入门禁、哈希绑定与正式训练授权护栏（取代历史草案 [`SFT_V2_ENGINEERING_CONTRACT_DRAFT.md`](SFT_V2_ENGINEERING_CONTRACT_DRAFT.md)）。
 8. [`TEACHER_SEMANTIC_QUALITY_SPEC.md`](TEACHER_SEMANTIC_QUALITY_SPEC.md)：**Teacher 语义质量与行为规范（Rev 1.0 · Stage A3.0）** — 十一条核心语义准则（含价格参考认知校准、材质边界、画像偏好与硬约束区分、禁元信息泄漏）、五级审核分类与受控修订派生规则。
 
-## 2. Harness V2、WP6、V2.2 全量基线与 Stage A1/A2/A3.0/A3.1 实证研究报告
+## 2. Harness V2、WP6、V2.2 全量基线与 Stage A1–A4a 实证研究报告
 
-1. [`STAGE_A3_1_PRODUCTION_REPORT.md`](STAGE_A3_1_PRODUCTION_REPORT.md)：**最新主报告（Stage A3.1: First Controlled Teacher Production & Historical Anchor Curation）** — WP-A3.1-1 85 题分叉点逐题复核与 60 例冻结清单（58 独立题，60/60 精确重放，0 治理违规）、WP-A3.1-2 首批 60 例正式订阅 Agent Teacher 生产（20 α `100%` 实境执行 / `95.0%` 盲审通过；40 δ 含 10 γ `100%` 完成 / `77.5%` `r_succ=1.0` / `67.5%` `full` + `10.0%` `partial`；60/60 隔离清洁、289/289 全量观测包 SHA-256 验真）、WP-A3.1-3 70 条历史 Tier 1 锚定 V2.2 重放与逐轮盲审（57 `full` / 13 `partial`，揭示复杂层 50% 掩码梯度）、WP-A3.1-4 14 例独立二审一致性复核（12/14 = 85.7% 精确一致、0 漏检）、`a2_delta_case_a2_010` rev2.2 修订、158 条正式母库、4 套候选视图 Qwen3 Tokenizer CPU dry-run（View 3 默认联合 119 题 / 47,915 监督 Token）及 13 项核心研究问题与生产成本核查。
+1. [`STAGE_A4A_CONTROLLED_TRAINING_REPORT.md`](STAGE_A4A_CONTROLLED_TRAINING_REPORT.md)：**最新主报告（Stage A4a: Controlled SFT-V2 Training & Diagnostic Evaluation）** — `View3-A4a-rev1` 训练前非破坏性质量修订（18 条修订 / 60 轮新增掩码 / δ 子页轮占比 `32.67%→10.56%`）与 A3.1 75 子代理脱敏转录补充、真实 Colab NVIDIA L4 12 项 GPU 预检与 `E1-A4a-Continue-v1` 30 步正式训练（`loss=1.1968`, `delta_L2=0.3502`, Pre/Ep1/Ep2 诊断 NLL, 消耗 `3.22 CU`）、本地 Apple GPU MLX 8-bit 转换与双预冻结独立种子配对 `Dev-SP-256 v1.1` 评测（1,024 轨：总体 `+1.56 pp`, CI `[-2.54, +5.47]`；固定 `multi_opt` 切片显著 `+13.71 pp`, CI `[+5.65, +22.58]`；零过度探索副作用）及全部 15 项研究问题解答与 A3.2/A4b 决策建议。
+2. [`STAGE_A3_1_PRODUCTION_REPORT.md`](STAGE_A3_1_PRODUCTION_REPORT.md)：Stage A3.1 主报告（First Controlled Teacher Production & Historical Anchor Curation） — WP-A3.1-1 85 题分叉点逐题复核与 60 例冻结清单（58 独立题，60/60 精确重放，0 治理违规）、WP-A3.1-2 首批 60 例正式订阅 Agent Teacher 生产（20 α `100%` 实境执行 / `95.0%` 盲审通过；40 δ 含 10 γ `100%` 完成 / `77.5%` `r_succ=1.0` / `67.5%` `full` + `10.0%` `partial`；60/60 隔离清洁、289/289 全量观测包 SHA-256 验真）、WP-A3.1-3 70 条历史 Tier 1 锚定 V2.2 重放与逐轮盲审（57 `full` / 13 `partial`，揭示复杂层 50% 掩码梯度）、WP-A3.1-4 14 例独立二审一致性复核（12/14 = 85.7% 精确一致、0 漏检）、`a2_delta_case_a2_010` rev2.2 修订、158 条正式母库、4 套候选视图 Qwen3 Tokenizer CPU dry-run（View 3 默认联合 119 题 / 47,915 监督 Token）及 13 项核心研究问题与生产成本核查。
 2. [`A3_1_PREP_STUDENT_STATE_EXPANSION_REPORT.md`](A3_1_PREP_STUDENT_STATE_EXPANSION_REPORT.md)：Stage A3.1-Prep 主报告 — WP1 完整观测包全文件 SHA-256 绑定与移除调试跳过开关、Case 012 回归轨 T0 掩码降级及三类结构化 Caveat 门禁、WP2 150 题合法官方 SP 本地 Apple GPU E1 K=1 采样（`50.85 min`、`0` 异常、`0` 治理违规）、WP3 104 候选分叉点（67 独立败题 + 83 成功行为盘点 + A1 剩余 18 题补充 + 16/16 CPU 精确重放抽检）及 8 项生产前决策支撑。
 2. [`STAGE_A3_0_QUALITY_PATCH_REPORT.md`](STAGE_A3_0_QUALITY_PATCH_REPORT.md)：Stage A3.0 Quality & Engineering Patch 主报告 — CLI v2 观测截断根因与 3 例真实回归（0 截断、100% 实读）、45 前缀 22 字段精确重放验真、零侧信道三视图白名单、全量 38 条轨迹独立盲审复审（9 项降级/收紧）、Fail-Closed 门禁与修订干跑对比。
 2. [`A3_PRODUCTION_READINESS_AND_OPEN_DECISIONS.md`](A3_PRODUCTION_READINESS_AND_OPEN_DECISIONS.md)：**A3 正式数据生产前决策备忘录** — 现有 240 探针与历史资产剩余供给精确盘点、本地 rollout 成本估算、八类行为覆盖、多维配比框架、精确分口径耗时核查、去阈值化 API 判据、A3.1 参考批次可行性分析及 7 项待裁决开放问题。

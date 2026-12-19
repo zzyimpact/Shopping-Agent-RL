@@ -1,0 +1,53 @@
+{
+  "schema_version": "sft-v2-train-summary-v1",
+  "research_model_name": "E1-A4a-Continue-v1",
+  "versions": {
+    "python": "3.13.18",
+    "torch": "2.14.1+cu130",
+    "torch_cuda_version": "13.0",
+    "cuda_available": true,
+    "gpu_name": "NVIDIA L4",
+    "gpu_total_memory_gib": 22.03,
+    "bf16_supported": true,
+    "transformers": "4.57.6",
+    "trl": "1.12.0",
+    "peft": "0.19.1",
+    "accelerate": "1.15.0",
+    "datasets": "4.8.5",
+    "huggingface_hub": "0.36.2",
+    "safetensors": "0.8.0"
+  },
+  "global_step": 30,
+  "training_loss": 1.196786892414093,
+  "metrics": {
+    "train_runtime": 1611.7625,
+    "train_samples_per_second": 0.148,
+    "train_steps_per_second": 0.019,
+    "total_flos": 5.053719642899251e+16,
+    "train_loss": 1.196786892414093,
+    "epoch": 2.0
+  },
+  "total_samples_consumed": 238,
+  "total_supervised_tokens_consumed": 86442,
+  "total_input_tokens_consumed": 1111772,
+  "train_wall_time_s": 1612.321,
+  "cuda_max_memory_allocated_mb": 19998.43,
+  "base_weights_unchanged": true,
+  "pre_train_base_sample_sha256": "8ca1a7b2f4b57d714a426bbc2804405273f840c68b7ba8831ceb7a3896d313ea",
+  "post_train_base_sample_sha256": "8ca1a7b2f4b57d714a426bbc2804405273f840c68b7ba8831ceb7a3896d313ea",
+  "lora_weights_updated": true,
+  "pre_train_lora_exact_sha256": "73188e527bc27c24b956423f2724d51d3df5640e80560713031fa328974eb9d9",
+  "post_train_lora_exact_sha256": "c02e85b38b7b1e317cce016c35bdf8a8d52c3dd647345be625e3c98a57ac8ac3",
+  "pre_train_lora_l2_norm": 19.852876,
+  "post_train_lora_l2_norm": 19.872857,
+  "lora_delta_l2_norm": 0.35017,
+  "lora_delta_max_abs": 0.00016335,
+  "lora_tensors_changed": 288,
+  "lora_tensors_total": 288,
+  "saved_epoch_checkpoints": [
+    "checkpoint-15",
+    "checkpoint-30"
+  ],
+  "final_adapter_model_sha256": "0607a22cef9abc838777d1c5f7a52b70721b377185cb16f08f040c2baeeb34b4",
+  "final_adapter_config_sha256": "7c66ec09c96340293a41158ace216706211bc786758021ded06f1d472bd28d54"
+}

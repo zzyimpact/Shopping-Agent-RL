@@ -1,0 +1,31 @@
+# Pre-frozen Stage A4a Dev-SP-256 Seed Schedule 2 evaluation config (local Apple Silicon MLX + Harness V2.2).
+#
+# Identical to frozen `configs/experiments/phase2_dev_mlx_v2_2.yaml` EXCEPT:
+#   - `seed: 1001` / `base_seed: 1001` (deterministic disjoint model sampling seeds 1001..1256 vs Schedule 1's 1..256)
+#   - `allow_unseeded_dev_env: true` ONLY so unmodified frozen `scripts/eval_policy.py` can pair with
+#     the exact same `--train-seed 1` V2.2 environment service (keeping env RNG identical to Schedule 1!).
+# Environment `train_rng` (`formal_eval_seed=1`, `test_runtime_task_session_sha256_v1`) is still recorded
+# verbatim in `eval_identity.json` and explicitly verified before launch.
+scenario: single_persona
+seed: 1001
+base_seed: 1001
+max_action_steps: 30
+reward_alpha: 1.0
+use_model_defaults: false
+sampling_seed_strategy: per_episode_manifest_index_v1
+diagnostic_only: true
+merge_into_formal_results: false
+allow_dev_manifest: true
+allow_unseeded_dev_env: true
+backend: mlx
+harness: v2_default
+generation:
+  chat_template_kwargs:
+    enable_thinking: false
+  max_new_tokens: 512
+  max_context_tokens: 32768
+  do_sample: true
+  temperature: 0.7
+  top_p: 0.8
+  top_k: 20
+  min_p: 0.0

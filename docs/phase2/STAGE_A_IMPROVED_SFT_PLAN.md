@@ -1,9 +1,10 @@
-# Phase II Stage A：改进型监督微调（Improved SFT）正式研究规划（Rev 1.2）
+# Phase II Stage A：改进型监督微调（Improved SFT）正式研究规划（Rev 1.3）
 
 > **文档状态与修订说明**：
 > - **Rev 1.0**（Stage A0）：经项目负责人与讨论助手审阅修订后正式落档，确立 Phase II Stage A（A1–A5）总体路线与资源边界。
 > - **Rev 1.1**（Stage A2）：同步 Stage A1 审阅修订（[`STAGE_A1_REVIEW_AMENDMENTS.md`](STAGE_A1_REVIEW_AMENDMENTS.md)）与 Stage A2 工程建设及真实试点结论（[`STAGE_A2_RESEARCH_REPORT.md`](STAGE_A2_RESEARCH_REPORT.md)）。
-> - **Rev 1.2**（Stage A3.0 收尾修订）：记录 **Stage A3.0 Quality & Engineering Patch** 完成（[`STAGE_A3_0_QUALITY_PATCH_REPORT.md`](STAGE_A3_0_QUALITY_PATCH_REPORT.md)、[`TEACHER_SEMANTIC_QUALITY_SPEC.md`](TEACHER_SEMANTIC_QUALITY_SPEC.md)、[`A3_PRODUCTION_READINESS_AND_OPEN_DECISIONS.md`](A3_PRODUCTION_READINESS_AND_OPEN_DECISIONS.md)），现严格停驻于 **A3.0 Review Gate**，待负责人就生产前 7 项开放决策裁决后再启动 A3.1。不覆盖 Phase I 冻结合同与 Harness V2.2 冻结基线。
+> - **Rev 1.2**（Stage A3.0 收尾修订）：记录 **Stage A3.0 Quality & Engineering Patch** 完成（[`STAGE_A3_0_QUALITY_PATCH_REPORT.md`](STAGE_A3_0_QUALITY_PATCH_REPORT.md)、[`TEACHER_SEMANTIC_QUALITY_SPEC.md`](TEACHER_SEMANTIC_QUALITY_SPEC.md)、[`A3_PRODUCTION_READINESS_AND_OPEN_DECISIONS.md`](A3_PRODUCTION_READINESS_AND_OPEN_DECISIONS.md)）。
+> - **Rev 1.3**（Stage A4a 收尾修订）：同步记录 **Stage A3.1-Prep / Stage A3.1 首批受控生产**（[`STAGE_A3_1_PRODUCTION_REPORT.md`](STAGE_A3_1_PRODUCTION_REPORT.md)）与 **Stage A4a 受控训练与双种子诊断评测**（[`STAGE_A4A_CONTROLLED_TRAINING_REPORT.md`](STAGE_A4A_CONTROLLED_TRAINING_REPORT.md)）完成，明确长期评测资源约束（仅用本地 Apple GPU MLX 开展开发集评测、Colab GPU 负责训练）。现严格停驻于 **Stage A4a Review Gate**，待负责人裁决 Stage A3.2 定向扩量与 A4b 对照训练方案。不覆盖 Phase I 冻结合同与 Harness V2.2 冻结基线。
 >
 > **证据分层约定**：本文档严格区分四类信息——**[已确认决策]**、**[已有实验证据]**、**[机制假说]** 与 **[待验证问题]**，防止将未证实的推测当作既定结论。
 
@@ -15,7 +16,7 @@
 
 **[已确认决策]** Phase II 的总体技术路线保持如下：
 
-- **Stage A：Improved SFT**（必选，**当前已完成 Stage A1 及审阅修订、Stage A2 试点与 Stage A3.0 工程质量补丁及全量复审，严格停驻于 A3.0 Review Gate，尚未启动 A3.1/A3.2/A4a**）
+- **Stage A：Improved SFT**（必选，**当前已完成 Stage A1–A3.1 首批生产与 Stage A4a 首轮受控 SFT-V2 训练及双种子配对诊断评测，严格停驻于 Stage A4a Review Gate，待裁决是否启动定向 A3.2 扩量与 A4b 对照训练**）
 - **Stage B：Self-Distillation**（探索）
 - **Stage C：Preference Optimization**（探索）
 - **Stage D：Modern Multi-turn Agentic RL**（必选）
@@ -87,9 +88,10 @@
 | **A0：研究规划与问题定义** *(已完成并修订落档)* | 确定技术路线、治理边界、工作包与资源授权。 | 本文档（`STAGE_A_IMPROVED_SFT_PLAN.md`）。 | 负责人审阅确认（已完成）。 |
 | **A1：实证诊断、历史迁移核验、工程合同与学生探针** *(已完成并完成 Rev 1.1 审阅修订)* | 以零远程训练、零付费 API 成本拿齐真实证据，支撑制定具体的 A2 试点方案。 | 完整执行 `WP-A1-1` 至 `WP-A1-4`；产出综合研究报告（Rev 1.1）、审阅修订记录、统计证据、4,335 条历史重放与完整 2,613 机械 Tier 1 分层补齐、240 条本地探针原生轨迹与 45 个学生错误前缀候选。 | 已通过审阅验收并完成全部定向修正（[`STAGE_A1_REVIEW_AMENDMENTS.md`](STAGE_A1_REVIEW_AMENDMENTS.md)）。 |
 | **A2：最小工程建设与多构型小规模数据试点** *(已完成并通过审阅)* | 补齐 `SFT-V2` 最小可用工程链路，用真实训练侧样本实测数据生产构型、隔离边界与审核标准。 | 45 前缀复核账本与精确重放器；三视图因果隔离与受限 δ CLI；20 独立任务真实订阅 Agent 试点（18 α + 12 正式 δ 含 4 γ）；独立双阶段审核；SFT-V2 最小实现与试点干跑预检。 | 已通过审阅验收；审阅暴露的 CLI 截断、重放边界、侧信道、语义瑕疵与 fail-closed 缺口已转入 A3.0 补丁关闭。 |
-| **A3.0：工程质量补丁与试点数据复审** *(本轮已完成，停驻于 A3.0 Review Gate)* | 在规模化生产前关闭全部工程缺陷与语义边界漏洞，输出生产前决策备忘录。 | CLI v2 文件验真完整观测交付（0 截断）与 3 例真实 δ 回归（`003/005/012`）；45/45 前缀 22 字段精确重放验真；严格白名单与零侧信道隔离；11 条正式语义规范与 38 条轨迹独立盲审复审；SFT-V2 全量 fail-closed 门禁与 12 项回归测试；A3 生产前决策备忘录。 | **已完成并严格停驻于 A3.0 Review Gate**（[`STAGE_A3_0_QUALITY_PATCH_REPORT.md`](STAGE_A3_0_QUALITY_PATCH_REPORT.md)），等待负责人就 [`A3_PRODUCTION_READINESS_AND_OPEN_DECISIONS.md`](A3_PRODUCTION_READINESS_AND_OPEN_DECISIONS.md) 的 7 项决策裁决后方可启动 A3.1。 |
-| **A3.1 / A3.2：正式数据生产、分级质量审核与母库冻结** *(待 A3.0 Review Gate 审批后启动)* | 构造高质量、可追溯、行为覆盖均衡的分层母库与候选视图。 | 经负责人裁决前缀供给（如补跑轻量 E1 `K=1` rollout）、首批参考规模（参考：30–50 δ + 15–25 α + 50–80 历史 Tier 1）与修订规则后分批推进；全量经 CLI v2 + 独立双审 + fail-closed 门禁冻结母库。 | `violation_count = 0`、盲审+后验分层准入达标、八类核心行为覆盖均衡、hash 绑定审批通过。 |
-| **A4：受控裁决（A4a）与主力训练评测（A4b）** | 实证裁决关键训练分歧，产出优于现有基线且保留 RL 探索空间的 $\theta_A$。 | **A4a**：轻量远程 GPU 补做固定训练栈（`TRL 1.12.0 + PEFT 0.19.1`）预检，并对关键训练分歧做受控对照（E0 重训 vs E1 续训 vs merged_base、模板模式 `empty_think_all_turns` vs `eval_policy_last_turn_only`、单步 α vs 多步 δ 混合配比与有效 Token 权重）；**A4b**：主力训练并在 `Dev-SP-256 v1.1` 与 `Hard-Slice-100 v1` 上进行四层配对评测与探索空间诊断（`Pass@K`）。 | 总体与核心短板显著改善，未出现机械过度回退或探索坍缩；否则进入 A5 定向迭代。 |
+| **A3.0：工程质量补丁与试点数据复审** *(已完成并通过审阅)* | 在规模化生产前关闭全部工程缺陷与语义边界漏洞，输出生产前决策备忘录。 | CLI v2 文件验真完整观测交付（0 截断）与 3 例真实 δ 回归（`003/005/012`）；45/45 前缀 22 字段精确重放验真；严格白名单与零侧信道隔离；11 条正式语义规范与 38 条轨迹独立盲审复审；SFT-V2 全量 fail-closed 门禁与 12 项回归测试；A3 生产前决策备忘录。 | 已通过审阅（[`STAGE_A3_0_QUALITY_PATCH_REPORT.md`](STAGE_A3_0_QUALITY_PATCH_REPORT.md)），进入 A3.1-Prep / A3.1。 |
+| **A3.1（含 A3.1-Prep）：首批受控生产与历史锚定筛选** *(已完成并通过审阅)* | 验证规模化生产链路并产出首批高质量母库与候选视图。 | 补跑 150 题合法训练池 E1 rollout；完成 60 例正式订阅 Agent 生产（40 δ 含 10 γ + 20 α）与 70 条历史 Tier 1 V2.2 盲审，建成 158 条母库与默认 View 3（119 独立题 / 47,915 tok）。 | 已通过审阅（[`STAGE_A3_1_PRODUCTION_REPORT.md`](STAGE_A3_1_PRODUCTION_REPORT.md)），负责人批准优先进入 A4a 验证训练工程与行为信号。 |
+| **A4a：首轮受控训练与诊断评测** *(本轮已完成，停驻于 A4a Review Gate)* | 验真 Colab SFT-V2 真实训练栈，诊断少量纠偏数据能否改变 E1 购物行为及是否引发过度探索副作用。 | 非破坏性修订 `View3-A4a-rev1`（119 题 / 43,221 tok，δ 子页轮占比 `32.67%→10.56%`）；Colab L4 12 项真实 GPU 预检与 30 步 `adapter_continue` 训练（`E1-A4a-Continue-v1`）；双预冻结种子 `Dev-SP-256 v1.1` MLX 8-bit 1,024 轨配对评测（总体 `+1.56 pp`, CI `[-2.54, +5.47]`；固定 `multi_opt +13.71 pp`, CI `[+5.65, +22.58]`；零过度探索）。 | **已完成并严格停驻于 Stage A4a Review Gate**（[`STAGE_A4A_CONTROLLED_TRAINING_REPORT.md`](STAGE_A4A_CONTROLLED_TRAINING_REPORT.md)），建议定向启动 A3.2（聚焦 B/A/G）后再行 A4b 多起点受控对照。 |
+| **A3.2 / A4b：定向扩量生产与主力受控训练评测** *(待 A4a Review Gate 审批后启动)* | 补齐 A4a 暴露的 B（错品核验回退）/ A（P1 可见选品）/ G（去噪改写）监督短板，裁决 E1 续训 vs E0/merged-base 与模板/超参分歧，产出最终公共基座 $\theta_A$。 | **A3.2**：合法训练池补跑 300–400 题 E1 rollout 并按 P0 B / P1 A / P2 G / P3 C 新增 `110–145` 条高质量 Teacher（沿用反双子页 Turn-Mask 规范）；**A4b**：在扩量母库上执行受控起点对照与主力训练，并在 `Dev-SP-256 v1.1`（双种子）及 `Hard-Slice-100 v1` 上四层配对评测。 | 总体与核心短板显著改善，未出现机械过度回退或探索坍缩；否则进入 A5 定向迭代。 |
 | **A5：归因总结与 Stage B/C/D 交接** | 厘清各类数据对不同能力的边际贡献，划分剩余 Badcase 归属。 | 四象限行为转移分析；区分已解决 / `Pass@K > 0`（交 Stage D RL）/ `Pass@K = 0`（评估 Stage B/C 或补数）；仅在版本完全锁定后按计划调用 `Milestone-TEST-1343`。 | 产出 Stage A 总结与交接资产。 |
 
 ---

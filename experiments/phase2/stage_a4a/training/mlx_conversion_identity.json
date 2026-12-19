@@ -1,0 +1,37 @@
+{
+  "schema_version": "wp6-mlx-conversion-v1",
+  "base_model_path": "/Users/zzy/Desktop/Coding/shop-rl/models/Qwen3-8B",
+  "adapter_dir": "/Users/zzy/Desktop/Coding/shop-rl/phase2-stage-a4a-runs/hf_download_export/stage_a4a/formal_run_export/checkpoints/final",
+  "mlx_path": "/Users/zzy/Desktop/Coding/shop-rl/wp6-local-models/qwen3-8b-e1-a4a-continue-v1-mlx-q8",
+  "quantized": true,
+  "q_bits": 8,
+  "q_group_size": 64,
+  "mlx_version": "0.32.5",
+  "mlx_lm_version": "0.32.2",
+  "device_info": {
+    "resource_limit": 499000,
+    "max_buffer_length": 14302248960,
+    "architecture": "applegpu_g17s",
+    "memory_size": 25769803776,
+    "max_recommended_working_set_size": 19069665280,
+    "device_name": "Apple M5 Pro"
+  },
+  "convert_elapsed_s": 4.48,
+  "total_output_bytes": 8714555518,
+  "total_output_gib": 8.116,
+  "merge_info": {
+    "merge_elapsed_s": 6.26,
+    "lora_r": 8,
+    "lora_alpha": 16.0,
+    "lora_scaling": 2.0,
+    "lora_target_weights_merged": 144,
+    "lora_delta_l2_min": 0.056037,
+    "lora_delta_l2_mean": 0.131354,
+    "lora_delta_l2_max": 0.230935,
+    "base_index_sha256": "f9fdbcb91c23971c13ec5d5f2573d2349e8f61f2f049371ec699281748fdb1bc",
+    "adapter_model_sha256": "0607a22cef9abc838777d1c5f7a52b70721b377185cb16f08f040c2baeeb34b4",
+    "adapter_config_sha256": "7c66ec09c96340293a41158ace216706211bc786758021ded06f1d472bd28d54"
+  },
+  "mlx_index_sha256": "7a67741321e7e11d1c7ad8815ea70fd8146d10713b30fa73a61c3693e094f6b2",
+  "mlx_config_sha256": "c5e63de2b2d56c1db01874a8560bac5c2c5b81f9c3f20d62ad64ad7b605e13e0"
+}

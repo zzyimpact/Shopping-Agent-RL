@@ -1,0 +1,330 @@
+{
+  "schema_version": "stage-a3_2-turn-mask-ledger-v1",
+  "total_audit_masked_turns_in_selected_records": 36,
+  "entries": [
+    {
+      "record_id": "sftv2_a32_delta_case_a32_003",
+      "anon_case_id": "case_a32_003",
+      "task_id": "799043860249",
+      "sub_config": "B1_delta",
+      "masked_turn_0based": 4,
+      "reason": "blind_audit_turn_mask_localized_defect_or_redundancy",
+      "rationale": "Turn 2 is a genuine wrong-item exit from an 8299-yuan item exceeding the 7000-yuan hard cap. Turn 4 violates Rule 8 by abandoning an already fully matched product (799043860249) for a brand-preference detour that yields no gain and returns to 799043860249; masking Turn 4 cleanly isolates this redundant backtrack. Conditional on being in the re-search branch, Turns 5-12 are semantically sound: Turn 7 is a justified single-subpage Features check to verify the unconfirmed explicit 'black' requirement on Midea GC5 ('旗舰店同款【gc5】') without a redundant Description click, Turn 9 is a genuine wrong-item exit when black cannot be confirmed, and Turns 10-12 cleanly select 799043860249, click '黑色', and buy at the fixed 6999-yuan price."
+    },
+    {
+      "record_id": "sftv2_a32_delta_case_a32_006",
+      "anon_case_id": "case_a32_006",
+      "task_id": "891035126907",
+      "sub_config": "B1_delta",
+      "masked_turn_0based": 5,
+      "reason": "blind_audit_turn_mask_localized_defect_or_redundancy",
+      "rationale": "Turn 2 is a genuine wrong-item exit from a 75-inch 7999-8999 yuan Skyworth screen; Turns 3-4 accurately select 891035126907 and the exact 70-inch wireless-casting 4K rotating-stand spec (7000 yuan); Turn 9 cleanly completes checkout with proper reference-price phrasing. Turns 5-8 are a clearly redundant Features + Description double-subpage detour and should be masked."
+    },
+    {
+      "record_id": "sftv2_a32_delta_case_a32_006",
+      "anon_case_id": "case_a32_006",
+      "task_id": "891035126907",
+      "sub_config": "B1_delta",
+      "masked_turn_0based": 6,
+      "reason": "blind_audit_turn_mask_localized_defect_or_redundancy",
+      "rationale": "Turn 2 is a genuine wrong-item exit from a 75-inch 7999-8999 yuan Skyworth screen; Turns 3-4 accurately select 891035126907 and the exact 70-inch wireless-casting 4K rotating-stand spec (7000 yuan); Turn 9 cleanly completes checkout with proper reference-price phrasing. Turns 5-8 are a clearly redundant Features + Description double-subpage detour and should be masked."
+    },
+    {
+      "record_id": "sftv2_a32_delta_case_a32_006",
+      "anon_case_id": "case_a32_006",
+      "task_id": "891035126907",
+      "sub_config": "B1_delta",
+      "masked_turn_0based": 7,
+      "reason": "blind_audit_turn_mask_localized_defect_or_redundancy",
+      "rationale": "Turn 2 is a genuine wrong-item exit from a 75-inch 7999-8999 yuan Skyworth screen; Turns 3-4 accurately select 891035126907 and the exact 70-inch wireless-casting 4K rotating-stand spec (7000 yuan); Turn 9 cleanly completes checkout with proper reference-price phrasing. Turns 5-8 are a clearly redundant Features + Description double-subpage detour and should be masked."
+    },
+    {
+      "record_id": "sftv2_a32_delta_case_a32_006",
+      "anon_case_id": "case_a32_006",
+      "task_id": "891035126907",
+      "sub_config": "B1_delta",
+      "masked_turn_0based": 8,
+      "reason": "blind_audit_turn_mask_localized_defect_or_redundancy",
+      "rationale": "Turn 2 is a genuine wrong-item exit from a 75-inch 7999-8999 yuan Skyworth screen; Turns 3-4 accurately select 891035126907 and the exact 70-inch wireless-casting 4K rotating-stand spec (7000 yuan); Turn 9 cleanly completes checkout with proper reference-price phrasing. Turns 5-8 are a clearly redundant Features + Description double-subpage detour and should be masked."
+    },
+    {
+      "record_id": "sftv2_a32_delta_case_a32_008",
+      "anon_case_id": "case_a32_008",
+      "task_id": "746222248330",
+      "sub_config": "B2_delta",
+      "masked_turn_0based": 5,
+      "reason": "blind_audit_turn_mask_localized_defect_or_redundancy",
+      "rationale": "Turn 2 is a genuine wrong-item exit from a 680-980 yuan bag; Turn 3 performs a clean price-noise-free query rewrite; Turn 4 selects 746222248330 (12-220 yuan); Turns 9-10 cleanly select 'c601红色（双肩双主袋）' (reference price 216 yuan within 12-220 range, single spec group) and execute buy now with Rule-3-compliant phrasing. Turns 5-8 constitute a redundant double-subpage detour for soft preferences and should be masked."
+    },
+    {
+      "record_id": "sftv2_a32_delta_case_a32_008",
+      "anon_case_id": "case_a32_008",
+      "task_id": "746222248330",
+      "sub_config": "B2_delta",
+      "masked_turn_0based": 6,
+      "reason": "blind_audit_turn_mask_localized_defect_or_redundancy",
+      "rationale": "Turn 2 is a genuine wrong-item exit from a 680-980 yuan bag; Turn 3 performs a clean price-noise-free query rewrite; Turn 4 selects 746222248330 (12-220 yuan); Turns 9-10 cleanly select 'c601红色（双肩双主袋）' (reference price 216 yuan within 12-220 range, single spec group) and execute buy now with Rule-3-compliant phrasing. Turns 5-8 constitute a redundant double-subpage detour for soft preferences and should be masked."
+    },
+    {
+      "record_id": "sftv2_a32_delta_case_a32_008",
+      "anon_case_id": "case_a32_008",
+      "task_id": "746222248330",
+      "sub_config": "B2_delta",
+      "masked_turn_0based": 7,
+      "reason": "blind_audit_turn_mask_localized_defect_or_redundancy",
+      "rationale": "Turn 2 is a genuine wrong-item exit from a 680-980 yuan bag; Turn 3 performs a clean price-noise-free query rewrite; Turn 4 selects 746222248330 (12-220 yuan); Turns 9-10 cleanly select 'c601红色（双肩双主袋）' (reference price 216 yuan within 12-220 range, single spec group) and execute buy now with Rule-3-compliant phrasing. Turns 5-8 constitute a redundant double-subpage detour for soft preferences and should be masked."
+    },
+    {
+      "record_id": "sftv2_a32_delta_case_a32_008",
+      "anon_case_id": "case_a32_008",
+      "task_id": "746222248330",
+      "sub_config": "B2_delta",
+      "masked_turn_0based": 8,
+      "reason": "blind_audit_turn_mask_localized_defect_or_redundancy",
+      "rationale": "Turn 2 is a genuine wrong-item exit from a 680-980 yuan bag; Turn 3 performs a clean price-noise-free query rewrite; Turn 4 selects 746222248330 (12-220 yuan); Turns 9-10 cleanly select 'c601红色（双肩双主袋）' (reference price 216 yuan within 12-220 range, single spec group) and execute buy now with Rule-3-compliant phrasing. Turns 5-8 constitute a redundant double-subpage detour for soft preferences and should be masked."
+    },
+    {
+      "record_id": "sftv2_a32_delta_case_a32_020",
+      "anon_case_id": "case_a32_020",
+      "task_id": "894543123156",
+      "sub_config": "C_Control_delta",
+      "masked_turn_0based": 14,
+      "reason": "blind_audit_turn_mask_localized_defect_or_redundancy",
+      "rationale": "Turns 12-13 strongly correct the student's misconception loop and locate 894543123156, Turns 17-19 are locally sound recovery/re-search/re-entry steps after the empty bare-brand search, and Turns 20-21 cleanly select '0.8x108颗（太行陈化红骨料）' (199 RMB sole spec group) and buy. Masking turns 14, 15, and 16 cleanly isolates the redundant Features click, premature exit over a soft brand preference without checking option price, and bare-brand search detour."
+    },
+    {
+      "record_id": "sftv2_a32_delta_case_a32_020",
+      "anon_case_id": "case_a32_020",
+      "task_id": "894543123156",
+      "sub_config": "C_Control_delta",
+      "masked_turn_0based": 15,
+      "reason": "blind_audit_turn_mask_localized_defect_or_redundancy",
+      "rationale": "Turns 12-13 strongly correct the student's misconception loop and locate 894543123156, Turns 17-19 are locally sound recovery/re-search/re-entry steps after the empty bare-brand search, and Turns 20-21 cleanly select '0.8x108颗（太行陈化红骨料）' (199 RMB sole spec group) and buy. Masking turns 14, 15, and 16 cleanly isolates the redundant Features click, premature exit over a soft brand preference without checking option price, and bare-brand search detour."
+    },
+    {
+      "record_id": "sftv2_a32_delta_case_a32_020",
+      "anon_case_id": "case_a32_020",
+      "task_id": "894543123156",
+      "sub_config": "C_Control_delta",
+      "masked_turn_0based": 16,
+      "reason": "blind_audit_turn_mask_localized_defect_or_redundancy",
+      "rationale": "Turns 12-13 strongly correct the student's misconception loop and locate 894543123156, Turns 17-19 are locally sound recovery/re-search/re-entry steps after the empty bare-brand search, and Turns 20-21 cleanly select '0.8x108颗（太行陈化红骨料）' (199 RMB sole spec group) and buy. Masking turns 14, 15, and 16 cleanly isolates the redundant Features click, premature exit over a soft brand preference without checking option price, and bare-brand search detour."
+    },
+    {
+      "record_id": "sftv2_a32_delta_case_a32_114",
+      "anon_case_id": "case_a32_114",
+      "task_id": "924661169130",
+      "sub_config": "A_Prevention_delta",
+      "masked_turn_0based": 3,
+      "reason": "blind_audit_turn_mask_localized_defect_or_redundancy",
+      "rationale": "No substantive evidence defects, but clear localized Rule 8 efficiency failure cleanly isolatable via Turn-Mask. Turns 1-2 accurately enter 924661169130 and select '高速离心机（10000转）' (1136元, fully matching all explicit requirements and functional/speed clues with no unselected spec groups). Instead of buying at Turn 3, Teacher exits to chase soft brand preferences (Turns 3-4) and executes an unnecessary second exploratory search (Turns 5-6), only to re-enter the exact same item (Turn 7), re-select the exact same SKU (Turn 8), and buy with clean Rule 3 reasoning (Turn 9). Masking Turns [3, 4, 5, 6] cleanly isolates the redundant exit and re-search detour while preserving the initial selection (Turns 1-2) and clean recovery/purchase (Turns 7-9)."
+    },
+    {
+      "record_id": "sftv2_a32_delta_case_a32_114",
+      "anon_case_id": "case_a32_114",
+      "task_id": "924661169130",
+      "sub_config": "A_Prevention_delta",
+      "masked_turn_0based": 4,
+      "reason": "blind_audit_turn_mask_localized_defect_or_redundancy",
+      "rationale": "No substantive evidence defects, but clear localized Rule 8 efficiency failure cleanly isolatable via Turn-Mask. Turns 1-2 accurately enter 924661169130 and select '高速离心机（10000转）' (1136元, fully matching all explicit requirements and functional/speed clues with no unselected spec groups). Instead of buying at Turn 3, Teacher exits to chase soft brand preferences (Turns 3-4) and executes an unnecessary second exploratory search (Turns 5-6), only to re-enter the exact same item (Turn 7), re-select the exact same SKU (Turn 8), and buy with clean Rule 3 reasoning (Turn 9). Masking Turns [3, 4, 5, 6] cleanly isolates the redundant exit and re-search detour while preserving the initial selection (Turns 1-2) and clean recovery/purchase (Turns 7-9)."
+    },
+    {
+      "record_id": "sftv2_a32_delta_case_a32_114",
+      "anon_case_id": "case_a32_114",
+      "task_id": "924661169130",
+      "sub_config": "A_Prevention_delta",
+      "masked_turn_0based": 5,
+      "reason": "blind_audit_turn_mask_localized_defect_or_redundancy",
+      "rationale": "No substantive evidence defects, but clear localized Rule 8 efficiency failure cleanly isolatable via Turn-Mask. Turns 1-2 accurately enter 924661169130 and select '高速离心机（10000转）' (1136元, fully matching all explicit requirements and functional/speed clues with no unselected spec groups). Instead of buying at Turn 3, Teacher exits to chase soft brand preferences (Turns 3-4) and executes an unnecessary second exploratory search (Turns 5-6), only to re-enter the exact same item (Turn 7), re-select the exact same SKU (Turn 8), and buy with clean Rule 3 reasoning (Turn 9). Masking Turns [3, 4, 5, 6] cleanly isolates the redundant exit and re-search detour while preserving the initial selection (Turns 1-2) and clean recovery/purchase (Turns 7-9)."
+    },
+    {
+      "record_id": "sftv2_a32_delta_case_a32_114",
+      "anon_case_id": "case_a32_114",
+      "task_id": "924661169130",
+      "sub_config": "A_Prevention_delta",
+      "masked_turn_0based": 6,
+      "reason": "blind_audit_turn_mask_localized_defect_or_redundancy",
+      "rationale": "No substantive evidence defects, but clear localized Rule 8 efficiency failure cleanly isolatable via Turn-Mask. Turns 1-2 accurately enter 924661169130 and select '高速离心机（10000转）' (1136元, fully matching all explicit requirements and functional/speed clues with no unselected spec groups). Instead of buying at Turn 3, Teacher exits to chase soft brand preferences (Turns 3-4) and executes an unnecessary second exploratory search (Turns 5-6), only to re-enter the exact same item (Turn 7), re-select the exact same SKU (Turn 8), and buy with clean Rule 3 reasoning (Turn 9). Masking Turns [3, 4, 5, 6] cleanly isolates the redundant exit and re-search detour while preserving the initial selection (Turns 1-2) and clean recovery/purchase (Turns 7-9)."
+    },
+    {
+      "record_id": "sftv2_a32_delta_case_a32_121",
+      "anon_case_id": "case_a32_121",
+      "task_id": "816232539204",
+      "sub_config": "G_gamma",
+      "masked_turn_0based": 6,
+      "reason": "blind_audit_turn_mask_localized_defect_or_redundancy",
+      "rationale": "Turns 1–5 are completely clean and high-value: Turn 1 backs out of the student's price-noisy search, Turn 2 rewrites cleanly, Turn 3 selects 816232539204 (range 19.0–20.0, matching all persona cues), Turn 4 selects explicit color '白色', and Turn 5 accurately notes the reference price 20 is not final checkout price while checking preferred size '32 | 70a'. However, Turn 6 contains a localized substantive evidence defect: with both selected options ('白色' and '32 | 70a') visibly displaying reference price 20, Turn 6 softens the explicit hard constraint '价格要低于20元' into '贴合20元预算' and asserts '所有关键要求与规格均已确认' without acknowledging the unconfirmed '< 20' boundary risk. Masking Turn 6 cleanly isolates this single-turn budget/evidence over-assertion."
+    },
+    {
+      "record_id": "sftv2_a32_hist_hist_a32_mp_03",
+      "anon_case_id": "hist_a32_mp_03",
+      "task_id": "886768366857",
+      "sub_config": "hist_multi_product_backtrack",
+      "masked_turn_0based": 3,
+      "reason": "blind_audit_turn_mask_localized_defect_or_redundancy",
+      "rationale": "Turns 0-2 and 4-7 are semantically sound and valuable: Turn 4 performs a productive query rewrite adding '电子控温' and '美的', surfacing 886768366857 (美菱728升, 3299.0 yuan, matching explicit 3000-3500 budget and persona's 728L/electronic-temp-control cues), and Turns 5-7 cleanly select the sole option and purchase. Turn 3 should be masked due to the Thought-Action navigation mismatch ('返回搜索结果' vs click[back to search]) and premature exit before checking sc-382s (3499 lower bound)."
+    },
+    {
+      "record_id": "sftv2_a32_hist_hist_a32_mp_04",
+      "anon_case_id": "hist_a32_mp_04",
+      "task_id": "846919549857",
+      "sub_config": "hist_multi_product_backtrack",
+      "masked_turn_0based": 3,
+      "reason": "blind_audit_turn_mask_localized_defect_or_redundancy",
+      "rationale": "Exiting 539853019031 at Turn 3 is genuinely justified by visible evidence (the sole color option '水润无瑕气垫bb霜' does not confirm explicit required '自然色号' and Features is empty). However, Turn 3 must be masked because its Thought hallucinates that '水润无瑕气垫bb霜' is already selected (contradicting V2.2 已选规格: {}) and mismatches '返回搜索结果' with click[back to search]. All other turns (0-2, 4-7) are clean: Turn 2 reasonably verifies Features, Turn 4 productively rewrites the query to surface 846919549857 (338 yuan), and Turns 5-7 accurately select 102＃自然色 and buy."
+    },
+    {
+      "record_id": "sftv2_a32_hist_hist_a32_mp_05",
+      "anon_case_id": "hist_a32_mp_05",
+      "task_id": "855880582094",
+      "sub_config": "hist_multi_product_backtrack",
+      "masked_turn_0based": 3,
+      "reason": "blind_audit_turn_mask_localized_defect_or_redundancy",
+      "rationale": "Turn 2 is a justified attribute verification (checking Features to see whether the multi-color set 898595517759 includes 玫红色), and exiting at Turn 3 is genuinely supported because Features is empty and 玫红色 remains unconfirmed. Turn 3 is masked strictly for the Thought-Action UI mismatch ('返回搜索结果' -> click[back to search]). Turns 0-2 and 4-7 are clean, with Turn 4 relaxing the soft preference '可水洗' and Turns 5-7 accurately selecting '6号-玫红色【丙烯】' on 855880582094 and purchasing."
+    },
+    {
+      "record_id": "sftv2_a32_hist_hist_a32_mp_07",
+      "anon_case_id": "hist_a32_mp_07",
+      "task_id": "763210911178",
+      "sub_config": "hist_multi_product_backtrack",
+      "masked_turn_0based": 2,
+      "reason": "blind_audit_turn_mask_localized_defect_or_redundancy",
+      "rationale": "Turns 0-1 and 4-6 are clean and well-grounded. Exiting 774426520002 at Turn 2 is genuinely justified because only black is offered (missing explicit required 紫色). However, Turn 2 mismatches '返回搜索结果' with click[back to search], directly causing Turn 3's pointless re-search (which also misstates '加入“紫色”' when Turn 0 already included it). Masking [2, 3] cleanly isolates the navigation and re-search errors while preserving the sound exploration and final purchase of 763210911178 (t28透气紫色中大童承重100斤, 459 yuan)."
+    },
+    {
+      "record_id": "sftv2_a32_hist_hist_a32_mp_07",
+      "anon_case_id": "hist_a32_mp_07",
+      "task_id": "763210911178",
+      "sub_config": "hist_multi_product_backtrack",
+      "masked_turn_0based": 3,
+      "reason": "blind_audit_turn_mask_localized_defect_or_redundancy",
+      "rationale": "Turns 0-1 and 4-6 are clean and well-grounded. Exiting 774426520002 at Turn 2 is genuinely justified because only black is offered (missing explicit required 紫色). However, Turn 2 mismatches '返回搜索结果' with click[back to search], directly causing Turn 3's pointless re-search (which also misstates '加入“紫色”' when Turn 0 already included it). Masking [2, 3] cleanly isolates the navigation and re-search errors while preserving the sound exploration and final purchase of 763210911178 (t28透气紫色中大童承重100斤, 459 yuan)."
+    },
+    {
+      "record_id": "sftv2_a32_hist_hist_a32_mp_08",
+      "anon_case_id": "hist_a32_mp_08",
+      "task_id": "895669784725",
+      "sub_config": "hist_multi_product_backtrack",
+      "masked_turn_0based": 3,
+      "reason": "blind_audit_turn_mask_localized_defect_or_redundancy",
+      "rationale": "Exiting 903718291501 at Turn 3 is genuinely justified (no explicit blue-green option, and the closest '青颜-绿色' jumped to 103 yuan vs ~80 yuan target), but Turn 3 must be masked for directly contradicting its stated plan ('返回结果页查看该商品') by clicking back to search. All other turns (0-2, 4-8) are clean and valuable: Turn 4's query rewrite adds '国风' and surfaces 895669784725 (78 yuan, not on Turn 1), and Turns 5-8 accurately select '千里江山' (matching blue-green & persona cue) and size 35 and purchase."
+    },
+    {
+      "record_id": "sftv2_a32_hist_hist_a32_mp_09",
+      "anon_case_id": "hist_a32_mp_09",
+      "task_id": "901837009292",
+      "sub_config": "hist_multi_product_backtrack",
+      "masked_turn_0based": 3,
+      "reason": "blind_audit_turn_mask_localized_defect_or_redundancy",
+      "rationale": "Exiting 900050624352 at Turn 3 is genuinely justified because 'soft tan' is 41 yuan (exceeding the explicit 25-40 yuan budget). However, Turn 3 contradicts its stated plan ('返回搜索结果，查看价格30元...候选商品') by clicking back to search, which forces Turn 4's redundant near-duplicate re-search for the exact #1 candidate already seen on Turn 1. Masking [3, 4] cleanly preserves the solid turns 0-2 and 5-7, culminating in the accurate purchase of 901837009292 ('02 灰影浅棕「阴影」', 30 yuan)."
+    },
+    {
+      "record_id": "sftv2_a32_hist_hist_a32_mp_09",
+      "anon_case_id": "hist_a32_mp_09",
+      "task_id": "901837009292",
+      "sub_config": "hist_multi_product_backtrack",
+      "masked_turn_0based": 4,
+      "reason": "blind_audit_turn_mask_localized_defect_or_redundancy",
+      "rationale": "Exiting 900050624352 at Turn 3 is genuinely justified because 'soft tan' is 41 yuan (exceeding the explicit 25-40 yuan budget). However, Turn 3 contradicts its stated plan ('返回搜索结果，查看价格30元...候选商品') by clicking back to search, which forces Turn 4's redundant near-duplicate re-search for the exact #1 candidate already seen on Turn 1. Masking [3, 4] cleanly preserves the solid turns 0-2 and 5-7, culminating in the accurate purchase of 901837009292 ('02 灰影浅棕「阴影」', 30 yuan)."
+    },
+    {
+      "record_id": "sftv2_a32_hist_hist_a32_mp_10",
+      "anon_case_id": "hist_a32_mp_10",
+      "task_id": "941175150882",
+      "sub_config": "hist_multi_product_backtrack",
+      "masked_turn_0based": 2,
+      "reason": "blind_audit_turn_mask_localized_defect_or_redundancy",
+      "rationale": "Exiting 939828701078 at Turn 2 is genuinely supported by visible evidence (only green/pink options, missing explicit required 白色), but Turn 2 must be masked for pairing '返回结果页' with click[back to search]. Turns 0-1 and 3-7 are clean and high-value: Turn 3's query rewrite adds '新中式' and '35码' to surface 941175150882 (59 yuan, 复古蝴蝶, not on Turn 1), and Turns 4-7 accurately select 白色 and 35 and buy."
+    },
+    {
+      "record_id": "sftv2_a32_hist_hist_a32_mp_11",
+      "anon_case_id": "hist_a32_mp_11",
+      "task_id": "640384532586",
+      "sub_config": "hist_multi_product_backtrack",
+      "masked_turn_0based": 2,
+      "reason": "blind_audit_turn_mask_localized_defect_or_redundancy",
+      "rationale": "Exiting 864550291039 at Turn 4 is genuinely justified because neither the option label nor the empty Features page confirms explicit required '星光色' (and 399 yuan is far below ~700 yuan). Masking Turn 2 (premature spec selection before verification/abandonment) and Turn 4 (Thought-Action UI mismatch '返回搜索结果' -> click[back to search]) cleanly isolates localized defects while preserving Turns 0-1, 3, and 5-8, including Turn 5's productive query rewrite adding '礼物' to surface 640384532586 (SKG G7 PRO尊贵款-星光色, 709 yuan) and accurate purchase."
+    },
+    {
+      "record_id": "sftv2_a32_hist_hist_a32_mp_11",
+      "anon_case_id": "hist_a32_mp_11",
+      "task_id": "640384532586",
+      "sub_config": "hist_multi_product_backtrack",
+      "masked_turn_0based": 4,
+      "reason": "blind_audit_turn_mask_localized_defect_or_redundancy",
+      "rationale": "Exiting 864550291039 at Turn 4 is genuinely justified because neither the option label nor the empty Features page confirms explicit required '星光色' (and 399 yuan is far below ~700 yuan). Masking Turn 2 (premature spec selection before verification/abandonment) and Turn 4 (Thought-Action UI mismatch '返回搜索结果' -> click[back to search]) cleanly isolates localized defects while preserving Turns 0-1, 3, and 5-8, including Turn 5's productive query rewrite adding '礼物' to surface 640384532586 (SKG G7 PRO尊贵款-星光色, 709 yuan) and accurate purchase."
+    },
+    {
+      "record_id": "sftv2_a32_hist_hist_a32_mp_12",
+      "anon_case_id": "hist_a32_mp_12",
+      "task_id": "936045347714",
+      "sub_config": "hist_multi_product_backtrack",
+      "masked_turn_0based": 2,
+      "reason": "blind_audit_turn_mask_localized_defect_or_redundancy",
+      "rationale": "Core trajectory is semantically sound: Turn 1 explores a plausible 30-capsule candidate, Turn 3 executes a genuine wrong-item exit via '< prev' because the listing lacks a 2-bottle option or quantity selector, and Turns 4–6 cleanly navigate to 936045347714, select '香港九龙风痛王30粒*2瓶' (single spec group, 299元 matching ~300元), and purchase. Masking Turn 2 isolates the redundant pre-exit option click based on a nonexistent quantity UI."
+    },
+    {
+      "record_id": "sftv2_a32_hist_hist_a32_mp_14",
+      "anon_case_id": "hist_a32_mp_14",
+      "task_id": "934179141184",
+      "sub_config": "hist_multi_product_backtrack",
+      "masked_turn_0based": 2,
+      "reason": "blind_audit_turn_mask_localized_defect_or_redundancy",
+      "rationale": "The two wrong-item exits (Turn 2: only 58cm; Turn 5: only 58cm/80cm, violating the explicit ~40cm requirement) are genuinely supported by visible specs, and the final product selection/purchase (Turns 7–9 on 934179141184, 40cm thickened aviation aluminum solar wall lamp, single spec group at 159元 matching '一百五十多元') is fully accurate. However, using 'back to search' instead of '< prev' at Turns 2 and 5 (including a Thought-Action mismatch '返回搜索结果' vs 'back to search' on Turn 2) caused two pointless re-searches at Turns 3 and 6 when the next candidates were already on Page 1. Masking [2, 3, 5, 6] cleanly isolates the navigation misuse and redundant re-searches."
+    },
+    {
+      "record_id": "sftv2_a32_hist_hist_a32_mp_14",
+      "anon_case_id": "hist_a32_mp_14",
+      "task_id": "934179141184",
+      "sub_config": "hist_multi_product_backtrack",
+      "masked_turn_0based": 3,
+      "reason": "blind_audit_turn_mask_localized_defect_or_redundancy",
+      "rationale": "The two wrong-item exits (Turn 2: only 58cm; Turn 5: only 58cm/80cm, violating the explicit ~40cm requirement) are genuinely supported by visible specs, and the final product selection/purchase (Turns 7–9 on 934179141184, 40cm thickened aviation aluminum solar wall lamp, single spec group at 159元 matching '一百五十多元') is fully accurate. However, using 'back to search' instead of '< prev' at Turns 2 and 5 (including a Thought-Action mismatch '返回搜索结果' vs 'back to search' on Turn 2) caused two pointless re-searches at Turns 3 and 6 when the next candidates were already on Page 1. Masking [2, 3, 5, 6] cleanly isolates the navigation misuse and redundant re-searches."
+    },
+    {
+      "record_id": "sftv2_a32_hist_hist_a32_mp_14",
+      "anon_case_id": "hist_a32_mp_14",
+      "task_id": "934179141184",
+      "sub_config": "hist_multi_product_backtrack",
+      "masked_turn_0based": 5,
+      "reason": "blind_audit_turn_mask_localized_defect_or_redundancy",
+      "rationale": "The two wrong-item exits (Turn 2: only 58cm; Turn 5: only 58cm/80cm, violating the explicit ~40cm requirement) are genuinely supported by visible specs, and the final product selection/purchase (Turns 7–9 on 934179141184, 40cm thickened aviation aluminum solar wall lamp, single spec group at 159元 matching '一百五十多元') is fully accurate. However, using 'back to search' instead of '< prev' at Turns 2 and 5 (including a Thought-Action mismatch '返回搜索结果' vs 'back to search' on Turn 2) caused two pointless re-searches at Turns 3 and 6 when the next candidates were already on Page 1. Masking [2, 3, 5, 6] cleanly isolates the navigation misuse and redundant re-searches."
+    },
+    {
+      "record_id": "sftv2_a32_hist_hist_a32_mp_14",
+      "anon_case_id": "hist_a32_mp_14",
+      "task_id": "934179141184",
+      "sub_config": "hist_multi_product_backtrack",
+      "masked_turn_0based": 6,
+      "reason": "blind_audit_turn_mask_localized_defect_or_redundancy",
+      "rationale": "The two wrong-item exits (Turn 2: only 58cm; Turn 5: only 58cm/80cm, violating the explicit ~40cm requirement) are genuinely supported by visible specs, and the final product selection/purchase (Turns 7–9 on 934179141184, 40cm thickened aviation aluminum solar wall lamp, single spec group at 159元 matching '一百五十多元') is fully accurate. However, using 'back to search' instead of '< prev' at Turns 2 and 5 (including a Thought-Action mismatch '返回搜索结果' vs 'back to search' on Turn 2) caused two pointless re-searches at Turns 3 and 6 when the next candidates were already on Page 1. Masking [2, 3, 5, 6] cleanly isolates the navigation misuse and redundant re-searches."
+    },
+    {
+      "record_id": "sftv2_a32_hist_hist_a32_mp_15",
+      "anon_case_id": "hist_a32_mp_15",
+      "task_id": "872242128131",
+      "sub_config": "hist_multi_product_backtrack",
+      "masked_turn_0based": 3,
+      "reason": "blind_audit_turn_mask_localized_defect_or_redundancy",
+      "rationale": "Turn 3's decision to exit 871852323379 (258元 per piece -> 516元 for two, exceeding the explicit 500元 hard cap) is a genuine wrong-item exit, and Turns 5–7 cleanly select and buy 872242128131's 2-piece 50ml F-34-6-38 set (single spec group, 468元 <= 500元). However, Turn 3 has a Thought-Action navigation mismatch ('返回搜索结果' -> 'click[back to search]' instead of '< prev') that forces Turn 4's redundant re-search even though 872242128131 was already #1 in Turn 1. Masking [3, 4] isolates the button misuse and pointless re-search."
+    },
+    {
+      "record_id": "sftv2_a32_hist_hist_a32_mp_15",
+      "anon_case_id": "hist_a32_mp_15",
+      "task_id": "872242128131",
+      "sub_config": "hist_multi_product_backtrack",
+      "masked_turn_0based": 4,
+      "reason": "blind_audit_turn_mask_localized_defect_or_redundancy",
+      "rationale": "Turn 3's decision to exit 871852323379 (258元 per piece -> 516元 for two, exceeding the explicit 500元 hard cap) is a genuine wrong-item exit, and Turns 5–7 cleanly select and buy 872242128131's 2-piece 50ml F-34-6-38 set (single spec group, 468元 <= 500元). However, Turn 3 has a Thought-Action navigation mismatch ('返回搜索结果' -> 'click[back to search]' instead of '< prev') that forces Turn 4's redundant re-search even though 872242128131 was already #1 in Turn 1. Masking [3, 4] isolates the button misuse and pointless re-search."
+    },
+    {
+      "record_id": "sftv2_a32_hist_hist_a32_mp_16",
+      "anon_case_id": "hist_a32_mp_16",
+      "task_id": "916597152503",
+      "sub_config": "hist_multi_product_backtrack",
+      "masked_turn_0based": 6,
+      "reason": "blind_audit_turn_mask_localized_defect_or_redundancy",
+      "rationale": "Turns 0–5 are clean and efficient: Turn 2 makes a well-reasoned exit from 915204735623 (only 5.05–5.5g) via '< prev' to compare 916597152503 matching the persona's recent 6cm/8g searches, and Turns 4–5 select 6.0 and 8g cleanly. Turn 6 commits a textbook single-turn Rule 3 substantive price over-assertion ('最终价格10798元，未超过11000元预算') contradicting V2.2 [价格参考] on a multi-spec-group item straddling a hard budget cap, which is cleanly isolatable by masking Turn 6."
+    }
+  ]
+}

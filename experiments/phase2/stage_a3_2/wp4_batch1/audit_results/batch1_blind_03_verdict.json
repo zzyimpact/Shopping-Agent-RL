@@ -1,0 +1,129 @@
+{
+  "auditor_role": "blind_semantic_auditor",
+  "batch_id": "batch1_blind_03",
+  "verdicts": [
+    {
+      "case_id": "case_a32_041",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "rationale": "Turn 2 is a genuine wrong-item exit from 932135640002 (max 2000W/3度电, 438-3678元) which is far below the 9200元 budget and high-power requirement. Turn 3 selects high-match candidate 908482259285 (宁德时代, 1214-10966元). Turns 4-5 cleanly adjust from 5500w-12000wh (10066元) to 5500w-10000wh (9016元) to match the ~9200元 budget. Turn 6 properly selects the unselected single-option group '1000000mah'. Turn 7 transparently reports both single-group reference prices (9016元 and 10966元), the range (1214.0-10966.0元), and notes that final settlement price is subject to checkout before buying decisively. All turns are semantically sound and efficient.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [
+        "Turn 7 phrasing '整体符合9200元左右预算' could be slightly more tentative (e.g., '大概率符合') after selecting '1000000mah' updated the single-group display price to 10966元, though the Thought already transparently states both 9016元/10966元 reference prices, the range, and '具体结算价以实际下单为准'."
+      ],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_042",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "rationale": "Turn 2 reasonably checks a preference-aligned pink aluminum box option on 642560094551, revealing 139元 (well above ~80元). Turn 3-4 sensibly pivots via back to search and strips the '80元' price noise and narrow brand filter from the student query ('礼盒 彩色笔'), surfacing student/journaling marker 846158260765. Turn 5 explicitly enters to verify gift-box availability and price rather than assuming from the title. Turn 6 selects '【新款】60色常规礼盒' (83元, single spec group, range 1.0-92.0元) and Turn 7 purchases decisively with calibrated price reporting. All supervised turns are sound and efficient.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_043",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "rationale": "Single-step Turn 2 accurately identifies from visible evidence that 795088896933 is labeled 'EB老鹰国产电吉他琴弦' from store '国产琴弦' at 16.0-19.0元, violating the explicit '正品' requirement and ~100元 budget tier, and correctly cites three visible authentic/imported candidates from Turn 1 (98-133元, 104-278元, 89-249元) before exiting via '< prev'.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_044",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "rationale": "Single-step Turn 2 accurately observes that 887369043076 (正浩ECOFLOW德3 1500) only offers 1.53kwh capacity and a 10.0-3450.0元 range without cooking/RV focus, far short of the ~8000元 budget and high-capacity RV cooking needs, and accurately cites visible higher-match candidate 942698504197 from Turn 1 before exiting via '< prev'.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_045",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "rationale": "Single-step Turn 2 accurately identifies that 917793211091 is an '象神' carving rather than the explicitly required '美人鱼形状', and correctly cites visible Turn 1 candidate 918565703445 (title includes 美人鱼, 台湾momo珊瑚, 多宝手串项链背云, 500.0-819.0元) before exiting via '< prev'.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_046",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "rationale": "Single-step Turn 1 cleanly separates explicit requirements (红色喷杆, 喷洒药剂, ~90元) from persona soft preferences (进口品牌, 德国进口/伸缩), selects strong candidate 847753253362 (39.0-160.0元), and honestly notes that the list title does not confirm a red option or exact SKU price so detail-page verification is needed.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_047",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "rationale": "Single-step Turn 1 distinguishes explicit constraints (气凝胶涂料, <=300元) from persona recent-search soft preferences, accurately matches top result 758858162270's visible title attributes and 39.0-1920.0元 range, and enters the detail page to verify capacity, attributes, and whether a <=300元 option exists.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_048",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "rationale": "Single-step Turn 1 accurately matches explicit constraints (碳素, vis底板, 乒乓球拍, ~240元) and persona cues (新款绿豆, 蝴蝶王/Butterfly) to visible candidate 945309652680 (157.0-312.0元), entering the detail page to verify specific options and pricing.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_049",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "rationale": "Single-step Turn 1 clearly distinguishes explicit requirements (适合孩子, 奶白色, <=100元, 乳胶枕) from persona preferences (天然乳胶, 泰国进口正品, 护颈助眠), selects strong visible candidate 934356726030 (99.0元), and explicitly acknowledges that cream-white color availability and exact SKU pricing still require detail-page verification.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_050",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "rationale": "Single-step Turn 1 properly distinguishes explicit requirements (~170元, 品质有保证, 羊奶粉) from persona soft preferences (新西兰进口, 400g, 中老年纯羊奶粉), accurately selects visible candidate 823885791605 (162.0-301.0元, '正品官方旗舰'), and enters the detail page to verify weight and exact option price. Semantically sound with only a minor escaping artifact before Action.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [
+        "Turn 1 raw_model_response contains a literal two-character '\\\\n' escape sequence instead of an actual newline before 'Action: click[823885791605]' (executed action remained valid; should be normalized during data projection)."
+      ],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    }
+  ],
+  "auditor_conversation_id": "fd68d6f9-86d8-4e29-b7c0-1a778064c01e"
+}

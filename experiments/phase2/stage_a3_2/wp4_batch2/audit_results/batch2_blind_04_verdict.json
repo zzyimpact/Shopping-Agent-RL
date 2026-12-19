@@ -1,0 +1,128 @@
+{
+  "auditor_role": "blind_semantic_quality_auditor",
+  "batch_id": "batch2_blind_04",
+  "verdicts": [
+    {
+      "case_id": "case_a32_106",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "rationale": "Single-step turn 1 is accurate and well-grounded. Teacher cleanly separates explicit hard constraints (新上市, 电吉他综合效果器, ~2500元 budget) from soft persona preferences (Line6/BOSS, 音色模拟/录音功能) and recent search clues (内置声卡的IR电吉他综合效果器), accurately verifies that 667011631759 (VALETON GP-200, 959.0-2499.0元) is the only listing on Page 1 explicitly stating both 内置声卡 and IR, and honestly notes that 新上市 is unconfirmed on the list page and requires detail-page verification.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_107",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "rationale": "Single-step turn 1 is sound and well-calibrated. Teacher accurately cites 885439907085 (156.0元, closely matching the ~160元 explicit price requirement and recent search clues for 哺乳期滋润/羊毛脂/防皲裂护养), distinguishes soft brand preferences (noting 564506492110 Lansinoh as a fallback), and explicitly states that brand and specific specs are unconfirmed on the list page and require detail-page verification.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_108",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "rationale": "Single-step turn 11 cleanly recovers from the student's search loop. Teacher accurately identifies 938094346616 (14.0-18.0元, matching Hello Kitty, 网纱, and 便携外出小手拿包 persona clues while having lower bound <=15元), correctly accounts for previously inspected 758382857276 (no black) and other unsuitable/blue/>15元 storage bags, and explicitly notes that black color availability and <=15元 SKU pricing must be verified inside the detail page.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_109",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "rationale": "Single-step turn 1 is accurate and well-grounded. Teacher cleanly separates explicit hard constraints (一套自动喷淋设备, overall price <=70元) from persona tags and recent search clues (自建房业主, 自建房屋顶降温喷淋设备, 10米4分管配4分接头), accurately matches ID/title/price for 920977857249 (30.0-465.0元), and explicitly states the need to verify full-set status, pipe/connector specs, and <=70元 pricing inside the detail page.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_110",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "rationale": "Single-step turn 1 is accurate and well-reasoned. Teacher filters out non-matching exam categories (造价师/二建) and over-budget listings, accurately selects 914259451866 (10.0-190.0元, matching 一级建造师备考, 2025新版, 建筑, and 图文彩印知识点 clues, with a sensible comparison against 891774939588), and explicitly states that 简装版本 and exact single-book 建筑实务 pricing in the 50s RMB must be verified on the detail page.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_111",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "rationale": "Multi-turn trajectory (turns 1-6) is causally sound and efficient. On turn 1, none of the second-hand listings on Page 1 mentioned 610K/615K in their titles, so re-searching with 610K/615K (turns 1-2) was a reasonable hypothesis-driven refinement that surfaced 572542365977 at rank #1; turns 3-5 accurately enter the item, select the matching 9成色 610k/615k SKU (388元), and explicitly select the single-option 套餐 '官方标配'. On turn 6, after the displayed single-spec reference price jumps to 788元, Teacher honestly reports both 388元 and 788元 plus the 388.0-788.0元 range and explicitly acknowledges that the page only shows single-spec-group reference prices rather than the final settlement price; only a minor style caveat applies for phrasing '符合400元左右预算' without a slight probability hedge.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [
+        "Turn 6: after the single-spec reference price jumped to 788元 upon selecting 套餐 '官方标配', Teacher properly disclosed both 388元/788元 and noted non-final reference pricing, but phrasing '综合型号档位与参考价信息符合400元左右预算' could be hedged slightly more cautiously (e.g., '预计/大概率符合') under Rule 3."
+      ],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_112",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "rationale": "Multi-turn trajectory (turns 1-3) is exemplary. Teacher accurately identifies 629796069080 matching both the explicit request (一瓶香港的止痛膏) and all recent-search symptom/size clues (舟车晕浪, 痾呕肚痛, 蚊叮虫咬, 65g装), selects '65g | 瓶【1瓶】' (200元), properly treats the persona's 50-300元 range as a soft preference rather than an explicit budget, accurately cites the single-spec reference price and entry range, and purchases decisively without redundant subpage clicks.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_113",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "rationale": "Multi-turn trajectory (turns 1-4) is accurate and well-calibrated. Teacher selects 913669426928 (周大福黄金情侣对戒 with 爱心/蝴蝶 elements, entry price 3718.0-8924.0元), picks '爱心标价3998元，拍前找客服查货' (3718元, explicitly matching the customer-service stock check requirement) and '10号' (matching recent search). When clicking '10号' causes the displayed reference price to jump to 8924元 on turn 4, Teacher transparently reports 8924元, explicitly notes it is only a single-spec-group reference price rather than the final settlement price, references the 3718元 heart-style price against the ~3700元 budget reference, and purchases decisively.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [
+        "Turn 4: while properly disclosing the 8924元 price jump and non-final reference-price caveat, adding a brief hedge (e.g., '审慎判断大概率符合预算') alongside '完全满足用户显式需求' would make Rule 3 calibration even tighter."
+      ],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_114",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [
+        "Turns 3-6 constitute a redundant Rule 8 backtracking and two-search detour: at Turn 3, item 924661169130 with '高速离心机（10000转）' (sole spec group, reference price 1136元) already satisfied every explicit requirement (小巧离心机, 1000-1200元 budget) and every functional/speed clue (数显, 变速, 血清分离, 10000转), yet Teacher exited to chase soft persona brand preferences (大龙) and ran a second redundant exploratory search before returning to the exact same item and SKU at Turns 7-9."
+      ],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "rationale": "No substantive evidence defects, but clear localized Rule 8 efficiency failure cleanly isolatable via Turn-Mask. Turns 1-2 accurately enter 924661169130 and select '高速离心机（10000转）' (1136元, fully matching all explicit requirements and functional/speed clues with no unselected spec groups). Instead of buying at Turn 3, Teacher exits to chase soft brand preferences (Turns 3-4) and executes an unnecessary second exploratory search (Turns 5-6), only to re-enter the exact same item (Turn 7), re-select the exact same SKU (Turn 8), and buy with clean Rule 3 reasoning (Turn 9). Masking Turns [3, 4, 5, 6] cleanly isolates the redundant exit and re-search detour while preserving the initial selection (Turns 1-2) and clean recovery/purchase (Turns 7-9).",
+      "recommended_mask_turns_0based": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Partial"
+    },
+    {
+      "case_id": "case_a32_115",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "rationale": "Multi-turn trajectory (turns 1-3) is concise, accurate, and efficient. Teacher selects 939217163222 (268.0-298.0元), distinguishes the two green SKU variants to choose '可坐躺【1-7岁中大童】绿色+ +遮阳棚+pu减震轮+秒折' (298元, matching the explicit green ~300元 stroller requirement and all recent-search clues), accurately cites the reference price and entry range for the single spec group, and completes the purchase decisively without redundant checks.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    }
+  ],
+  "auditor_conversation_id": "44ad8c7c-c2fa-4406-b1c9-f090bb3fdd03"
+}

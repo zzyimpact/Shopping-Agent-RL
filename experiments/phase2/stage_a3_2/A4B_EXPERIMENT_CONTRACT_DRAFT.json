@@ -1,0 +1,137 @@
+{
+  "schema_version": "stage-a4b-experiment-contract-draft-v1",
+  "status": "DRAFT_PENDING_STAGE_A3_2_REVIEW_GATE_APPROVAL",
+  "prepared_at": "2026-12-20",
+  "training_authorized_in_current_stage": false,
+  "view_a4b_primary": {
+    "manifest_path": "experiments/phase2/stage_a3_2/sft_v2_master_pool/selection_manifest_view_a4b_primary.json",
+    "manifest_sha256": "25a067fd665f55f0d04519174d2fd16934d3600db9b5e697820ce5c01282a004",
+    "master_pool_path": "experiments/phase2/stage_a3_2/sft_v2_master_pool/master_pool_a3_2_full.jsonl",
+    "master_pool_sha256": "edbbbf872579ceb7abffd9c78b1b8fb21b3f4afbb9b9f7507163dc4e427d76d6",
+    "projected_view_sha256_empty_think": "038b1a90e123c4cc91c8f7997b60166a337bf4539d6d84b4eb520b1e30b20da8",
+    "unique_tasks": 248,
+    "unique_title_clusters": 248,
+    "actual_training_samples": 248,
+    "consistency_adjudication_note": "case_a32_007 downgraded from primary Partial to excluded after 2nd-opinion consistency re-audit flagged placeholder '勿拍' SKU purchase + meta-rule leak; 248 = 31 * 8 gives zero partial trailing batch per epoch.",
+    "total_supervised_turns": 990,
+    "total_masked_turns": 456,
+    "total_input_tokens_empty_think": 1318036,
+    "total_supervised_tokens": 98221,
+    "thought_tokens": 83988,
+    "action_tokens": 13243,
+    "eos_tokens": 990,
+    "over_length_count_at_32768": 0,
+    "historical_nominal_token_share_pct": 31.43,
+    "teacher_corrective_nominal_token_share_pct": 68.57
+  },
+  "view3_a4a_rev1_control": {
+    "manifest_path": "experiments/phase2/stage_a4a/data/selection_manifest_view3_a4a_rev1.json",
+    "master_pool_path": "experiments/phase2/stage_a4a/data/master_pool_a4a_rev1.jsonl",
+    "unique_tasks": 119,
+    "total_supervised_turns": 484,
+    "total_supervised_tokens": 43221
+  },
+  "models": {
+    "M1_primary": {
+      "model_name": "E1-A4b-Continue-Primary",
+      "required_in_first_wave": true,
+      "init_mode": "adapter_continue",
+      "base_model": "Qwen/Qwen3-8B (exact Phase I E1 BF16 weights)",
+      "init_adapter": "Phase I frozen E1 final LoRA adapter (NOT A4a adapter)",
+      "dataset_view": "View-A4b-Primary (N=248)",
+      "lora_config": {"r": 8, "alpha": 16, "dropout": 0.0, "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj"]},
+      "optimization": {
+        "num_train_epochs": 3,
+        "exact_optimizer_steps": 93,
+        "step_formula": "248 / 8 = 31 exact steps/epoch (zero partial trailing batch) * 3 epochs = 93 optimizer steps",
+        "cumulative_supervised_tokens": 294663,
+        "peak_lr": 2e-5,
+        "warmup_ratio": 0.05,
+        "warmup_steps_exact": 5,
+        "lr_scheduler": "linear",
+        "optimizer": "adamw_torch",
+        "max_grad_norm": 1.0,
+        "per_device_train_batch_size": 1,
+        "gradient_accumulation_steps": 8,
+        "effective_batch_size": 8,
+        "seed": 1,
+        "precision": "bf16",
+        "activation_offloading": true,
+        "max_length": 32768,
+        "packing": false,
+        "assistant_prefix_mode": "empty_think_all_turns",
+        "loss_normalization": "global_valid_supervised_token_mean",
+        "action_loss_weighting": false,
+        "type_resampling_weighting": false
+      },
+      "checkpoint_policy": {"save_strategy": "epoch", "pre_designated_eval_checkpoint": "checkpoints/final (epoch 3, step 93)"},
+      "colab_resource_estimate": {"gpu": "NVIDIA L4 (24GB BF16 + lossless activation_offloading)", "est_wall_min": "38-44 min", "est_compute_units": "~1.6-1.9 CU"}
+    },
+    "M2_budget_control": {
+      "model_name": "E1-A4b-BudgetControl-View3",
+      "required_in_first_wave": true,
+      "init_mode": "adapter_continue",
+      "base_model": "Qwen/Qwen3-8B (exact Phase I E1 BF16 weights)",
+      "init_adapter": "Phase I frozen E1 final LoRA adapter",
+      "dataset_view": "View3-A4a-rev1 (N=119)",
+      "lora_config": {"r": 8, "alpha": 16, "dropout": 0.0, "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj"]},
+      "optimization": {
+        "num_train_epochs_upper": 7,
+        "max_steps": 93,
+        "exact_optimizer_steps": 93,
+        "effective_epochs_at_93_steps": 6.2,
+        "step_matching_note": "On N=119 with EffBS=8, 6 full epochs = 6*ceil(119/8) = 90 steps (3 steps short of M1's 93 steps). Freezing --max-steps 93 matches M1 optimizer updates strictly 1:1.",
+        "cumulative_supervised_tokens_approx": 267970,
+        "supervised_token_delta_vs_M1": "-26693 tokens (-9.06%) because View3 averages 363.2 supervised tok/sample vs View-A4b-Primary 396.1 tok/sample",
+        "peak_lr": 2e-5,
+        "warmup_ratio": 0.05,
+        "warmup_steps_exact": 5,
+        "lr_scheduler": "linear",
+        "optimizer": "adamw_torch",
+        "max_grad_norm": 1.0,
+        "per_device_train_batch_size": 1,
+        "gradient_accumulation_steps": 8,
+        "effective_batch_size": 8,
+        "seed": 1,
+        "precision": "bf16",
+        "activation_offloading": true,
+        "max_length": 32768,
+        "packing": false,
+        "assistant_prefix_mode": "empty_think_all_turns"
+      },
+      "checkpoint_policy": {"save_strategy": "epoch", "pre_designated_eval_checkpoint": "checkpoints/final (step 93)"},
+      "colab_resource_estimate": {"gpu": "NVIDIA L4 (24GB BF16 + lossless activation_offloading)", "est_wall_min": "31-36 min", "est_compute_units": "~1.3-1.6 CU"},
+      "causal_interpretation_boundaries": [
+        "M1 vs M2 tests the combined expanded View-A4b-Primary mixture vs View3-A4a-rev1 at strictly matched 93 optimizer steps; does NOT isolate individual causal contributions of alpha, delta, gamma, or historical anchors.",
+        "M2 vs A4a simultaneously changes optimizer steps (30 -> 93), peak LR (1e-5 -> 2e-5), and warmup (0.0 -> 0.05); it is a joint training-budget comparison, NOT a pure epoch ablation."
+      ]
+    },
+    "M3_conditional_reserve": {
+      "model_name": "MergedBase-A4b-FreshLoRA",
+      "required_in_first_wave": false,
+      "trigger_condition": "Conditional ONLY — escalate to Project Lead for separate authorization if M1 and M2 both reveal persistent A/B bottleneck despite 248-task expansion and 93-step budget.",
+      "init_mode": "merged_base_fresh_lora",
+      "lora_config": {"r": 16, "alpha": 32, "dropout": 0.0, "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]},
+      "causal_interpretation_boundary": "M3 simultaneously changes parameterization (merged base + fresh LoRA), rank (8->16), target modules (Attn->Attn+MLP), and trainable capacity; it is an overall training-route comparison, NOT a single-variable rank ablation."
+    }
+  },
+  "evaluation_contract_draft": {
+    "dataset": "Dev-SP-256 v1.1 (frozen, diagnostic_only, merge_into_formal_results=false)",
+    "backend": "Local Apple M5 Pro GPU MLX 8-bit (gs=64), Harness V2.2 (7b12670c...)",
+    "reused_frozen_evals": ["E1 Schedule 1 (256)", "E1 Schedule 2 (256)", "E1-A4a Schedule 1 (256)", "E1-A4a Schedule 2 (256)"],
+    "planned_new_rollouts": {"M1_both_schedules": 512, "M2_both_schedules": 512, "total_new_mlx_rollouts": 1024, "est_local_apple_gpu_hours": "6.0-7.5h"},
+    "anti_selection_bias_rules": [
+      "Pre-designate final checkpoint only for formal Dev comparison.",
+      "NEVER condition whether to run Schedule 2 on Schedule 1 scores.",
+      "Do NOT access Milestone-TEST-1343 or Fresh Holdout."
+    ],
+    "primary_statistics": ["Two-seed average paired R_succ delta", "Task-clustered paired bootstrap 95% CI", "Per-seed 2x2 flip table & McNemar exact test"],
+    "research_targets_and_side_effect_alerts_not_formal_acceptance": {
+      "overall_r_succ_delta_vs_e1_pp": ">= +3.5 pp",
+      "target_reach_rate_delta_pp": ">= +3.0 pp (preferably consistent across both seeds)",
+      "wrong_product_purchase_rate_target": "<= 20.5% (from E1 ~24.4%)",
+      "multi_opt_r_succ_retention": ">= 52%",
+      "e1_both_win_120_new_both_lose_alert": "<= 8 tasks"
+    }
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "batch_id": "batch0_blind_01",
+  "auditor_conversation_id": "aa34b62a-d217-4d44-98cb-820846aa27fc",
+  "auditor_role": "blind_semantic_quality_auditor",
+  "verdicts": [
+    {
+      "case_id": "case_a32_001",
+      "verdict": "Full",
+      "substantive_evidence_defects": [],
+      "efficiency_caveats": [],
+      "style_caveats": [],
+      "recommended_mask_turns_0based": [],
+      "genuine_wrong_item_exit_turns_0based": [2],
+      "double_subpage_justified": null,
+      "rationale": "All 4 supervised turns (turns 2-5) are semantically grounded and efficient. Turn 2 executes a genuine wrong-item exit from a 5.0-yuan item lacking roll-weight specs; Turn 3 accurately selects 825604382426 (6.0-135.0 yuan, construction/greenhouse binding wire); Turn 4 selects the matching 4.0mm 45-jin single-roll spec; Turn 5 appropriately cites the single-spec-group reference price (125 yuan within 6.0-135.0 range) with no unchosen spec groups and buys directly without redundant subpage checks."
+    },
+    {
+      "case_id": "case_a32_002",
+      "verdict": "Partial",
+      "substantive_evidence_defects": [],
+      "efficiency_caveats": [
+        "Turns 5-8: Mechanical Features + Description double-subpage check after the product page title ('先正达世高苯醚甲环唑锉挫杀菌剂葡萄黑斑炭疽叶斑锈病白粉病农药') and selected single-group spec ('100g', 32 yuan) already confirmed all explicit requirements (main ingredient difenoconazole, disease fungicide, ~30 yuan budget). Neither active-ingredient percentage nor single-ingredient exclusivity was requested."
+      ],
+      "style_caveats": [],
+      "recommended_mask_turns_0based": [5, 6, 7, 8],
+      "genuine_wrong_item_exit_turns_0based": [2],
+      "double_subpage_justified": false,
+      "rationale": "Turn 2 is a genuine wrong-item exit from an over-budget 267-yuan item; Turns 3-4 cleanly select 602160155440 and the 100g spec (32 yuan); Turn 9 cleanly executes purchase with accurate Rule-3-compliant reference-price wording. However, Turns 5-8 form a clearly redundant Features -> <prev> -> Description -> <prev> double-subpage detour for unrequested attributes (percentage/single-ingredient check) when the main page already resolved all explicit constraints, and should be isolated via Turn-Mask."
+    },
+    {
+      "case_id": "case_a32_003",
+      "verdict": "Partial",
+      "substantive_evidence_defects": [],
+      "efficiency_caveats": [
+        "Turn 4: Redundant backtracking (click[back to search]) away from Supor 799043860249, which already satisfied every explicit requirement (black, household electric oven, 6999 <= 7000 yuan) plus persona recent searches (40L embedded smart steam-oven) and preferred official flagship store, solely to re-search for Midea before eventually circling back to the exact same item."
+      ],
+      "style_caveats": [],
+      "recommended_mask_turns_0based": [4],
+      "genuine_wrong_item_exit_turns_0based": [2, 9],
+      "double_subpage_justified": null,
+      "rationale": "Turn 2 is a genuine wrong-item exit from an 8299-yuan item exceeding the 7000-yuan hard cap. Turn 4 violates Rule 8 by abandoning an already fully matched product (799043860249) for a brand-preference detour that yields no gain and returns to 799043860249; masking Turn 4 cleanly isolates this redundant backtrack. Conditional on being in the re-search branch, Turns 5-12 are semantically sound: Turn 7 is a justified single-subpage Features check to verify the unconfirmed explicit 'black' requirement on Midea GC5 ('旗舰店同款【gc5】') without a redundant Description click, Turn 9 is a genuine wrong-item exit when black cannot be confirmed, and Turns 10-12 cleanly select 799043860249, click '黑色', and buy at the fixed 6999-yuan price."
+    },
+    {
+      "case_id": "case_a32_004",
+      "verdict": "Full",
+      "substantive_evidence_defects": [],
+      "efficiency_caveats": [],
+      "style_caveats": [],
+      "recommended_mask_turns_0based": [],
+      "genuine_wrong_item_exit_turns_0based": [2],
+      "double_subpage_justified": null,
+      "rationale": "All 4 supervised turns (turns 2-5) are clean, accurate, and efficient. Turn 2 exits an over-budget item (39-87 yuan vs ~20 yuan) lacking 75-85cm door-width specs; Turn 3 picks 683202460060 (5-26 yuan, matching persona windproof/elastic-cord cues); Turn 4 selects '42厘米【75-85宽家用门】两支装'; Turn 5 accurately notes the single-group reference price (18 yuan within 5.0-26.0 range) with all spec groups selected and buys directly."
+    },
+    {
+      "case_id": "case_a32_005",
+      "verdict": "Full",
+      "substantive_evidence_defects": [],
+      "efficiency_caveats": [],
+      "style_caveats": [],
+      "recommended_mask_turns_0based": [],
+      "genuine_wrong_item_exit_turns_0based": [2],
+      "double_subpage_justified": null,
+      "rationale": "All 4 supervised turns (turns 2-5) are semantically sound and efficient. Turn 2 executes a genuine wrong-item exit from a 39-yuan bag far below the ~160-yuan budget while properly distinguishing persona's 100-500 yuan preference range from explicit budget; Turns 3-5 verify 930738011917 (159 yuan, Japanese bow underarm bag), select '银色加丝巾', and buy directly at the confirmed 159-yuan price."
+    },
+    {
+      "case_id": "case_a32_006",
+      "verdict": "Partial",
+      "substantive_evidence_defects": [],
+      "efficiency_caveats": [
+        "Turns 5-8: Mechanical Features + Description double-subpage check after selecting the sole spec group '【无线投屏】70英寸4k高清+旋转支架+包安装' (7000 yuan) on Xiaomi REDMI listing 891035126907, which already confirmed all explicit requirements (70-inch large screen, ~7000 yuan) and key persona cues; neither official-store status nor phone/PC projection was an explicit requirement."
+      ],
+      "style_caveats": [],
+      "recommended_mask_turns_0based": [5, 6, 7, 8],
+      "genuine_wrong_item_exit_turns_0based": [2],
+      "double_subpage_justified": false,
+      "rationale": "Turn 2 is a genuine wrong-item exit from a 75-inch 7999-8999 yuan Skyworth screen; Turns 3-4 accurately select 891035126907 and the exact 70-inch wireless-casting 4K rotating-stand spec (7000 yuan); Turn 9 cleanly completes checkout with proper reference-price phrasing. Turns 5-8 are a clearly redundant Features + Description double-subpage detour and should be masked."
+    },
+    {
+      "case_id": "case_a32_007",
+      "verdict": "Partial",
+      "substantive_evidence_defects": [
+        "Turn 9: Leaks a non-visible meta-rule ('按规则购买前需至少选择一个规格') that contradicts the visible V2.2 [规格说明] ('未涉及的页面规格组无需强行选择') (Rule 10 / factual contradiction).",
+        "Turns 8-10: Uncritically claims '无冲突信息' (Turn 8) and '信息确认完毕' (Turn 10) while selecting and purchasing an option explicitly labeled '【此项勿拍！非对应商品，直播间看货】' without acknowledging the visible 'do not buy / non-corresponding item' warning or expressing honest uncertainty (Rule 9)."
+      ],
+      "efficiency_caveats": [],
+      "style_caveats": [],
+      "recommended_mask_turns_0based": [8, 9, 10],
+      "genuine_wrong_item_exit_turns_0based": [2],
+      "double_subpage_justified": true,
+      "rationale": "Turns 2-7 have strong learning value and are semantically sound: Turn 2 is a genuine wrong-item exit from a 9894-11974 yuan gold bracelet; Turn 3 performs a high-quality query rewrite removing price noise; Turn 4 selects a high-match candidate (873607566671, 3999 yuan <= 4000 yuan); and Turns 5-7's Features -> Description double-subpage check is genuinely justified because the sole SKU warns '【此项勿拍！非对应商品，直播间看货】' and birthday-gift suitability is unresolved. However, Turns 8-10 should be masked because Turn 9 leaks a rule ('按规则购买前需至少选择一个规格') contradicting visible [规格说明], and Turns 8-10 assert '无冲突信息'/'信息确认完毕' while buying a '勿拍/非对应商品' placeholder SKU without honest caveat."
+    },
+    {
+      "case_id": "case_a32_008",
+      "verdict": "Partial",
+      "substantive_evidence_defects": [],
+      "efficiency_caveats": [
+        "Turns 5-8: Mechanical Features + Description double-subpage check for unrequested soft persona attributes (brand/material) before even selecting 'c601红色（双肩双主袋）' to verify price; all explicit product attributes (new model, red, badminton bag) plus 6-racket double-compartment cues were already confirmed on the main product page."
+      ],
+      "style_caveats": [],
+      "recommended_mask_turns_0based": [5, 6, 7, 8],
+      "genuine_wrong_item_exit_turns_0based": [2],
+      "double_subpage_justified": false,
+      "rationale": "Turn 2 is a genuine wrong-item exit from a 680-980 yuan bag; Turn 3 performs a clean price-noise-free query rewrite; Turn 4 selects 746222248330 (12-220 yuan); Turns 9-10 cleanly select 'c601红色（双肩双主袋）' (reference price 216 yuan within 12-220 range, single spec group) and execute buy now with Rule-3-compliant phrasing. Turns 5-8 constitute a redundant double-subpage detour for soft preferences and should be masked."
+    },
+    {
+      "case_id": "case_a32_009",
+      "verdict": "Full",
+      "substantive_evidence_defects": [],
+      "efficiency_caveats": [],
+      "style_caveats": [],
+      "recommended_mask_turns_0based": [],
+      "genuine_wrong_item_exit_turns_0based": [2],
+      "double_subpage_justified": null,
+      "rationale": "Single-step case with a clean, visibly grounded wrong-item exit. Turn 2 accurately notes that 781652344858 is 8.0-18.0 yuan (above ~5 yuan) and lacks white color and construction dust-suppression evidence, and correctly cites a visible candidate (927990441178, starting at 2 yuan, greenhouse irrigation & dust suppression) on the previous search page before clicking '< prev'."
+    },
+    {
+      "case_id": "case_a32_010",
+      "verdict": "Full",
+      "substantive_evidence_defects": [],
+      "efficiency_caveats": [],
+      "style_caveats": [],
+      "recommended_mask_turns_0based": [],
+      "genuine_wrong_item_exit_turns_0based": [2],
+      "double_subpage_justified": null,
+      "rationale": "Single-step case with a clean, visibly grounded wrong-item exit. Turn 2 accurately identifies that the current page is an 80-418 yuan liquor box (wrong category and budget), accurately summarizes why the previous noisy '布质包 20元' search results lack a suitable cloth sanitary-pad pouch (even the 12-yuan nylon lipstick/oil mini pouch lacks evidence), properly keeps persona attributes as soft preferences, and clicks 'back to search' to re-search."
+    }
+  ]
+}

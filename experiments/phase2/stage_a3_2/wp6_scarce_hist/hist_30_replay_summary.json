@@ -1,0 +1,23 @@
+{
+  "schema_version": "stage-a3_2-wp6-hist-30-replay-summary-v1",
+  "manifest_sha256": "69a9ea645e208d1113168af75f1ec6d427d13e62b402bb65e9af155148ca9334",
+  "total_candidates": 30,
+  "v22_replay_verified": 30,
+  "v22_replay_failed": 0,
+  "failed_replays": [],
+  "by_bucket": {
+    "multi_product_backtrack": 22,
+    "non_top1_straight_direct": 8
+  },
+  "by_priority_tier": {
+    "tier_a_zero_price_drift": 19,
+    "tier_b_zero_thought_price_contradiction": 11
+  },
+  "replay_elapsed_s": 11.103,
+  "total_elapsed_s": 12.151,
+  "blind_audit_batches": [
+    "experiments/phase2/stage_a3_2/wp6_scarce_hist/blind_audit_batches/hist_a32_batch_01.json",
+    "experiments/phase2/stage_a3_2/wp6_scarce_hist/blind_audit_batches/hist_a32_batch_02.json",
+    "experiments/phase2/stage_a3_2/wp6_scarce_hist/blind_audit_batches/hist_a32_batch_03.json"
+  ]
+}

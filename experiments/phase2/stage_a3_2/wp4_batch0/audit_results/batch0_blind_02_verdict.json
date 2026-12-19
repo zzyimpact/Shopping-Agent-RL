@@ -1,0 +1,126 @@
+{
+  "batch_id": "batch0_blind_02",
+  "auditor_conversation_id": "32df6fee-90c3-472f-bb88-437ebb9773e3",
+  "auditor_role": "blind_semantic_quality_auditor",
+  "verdicts": [
+    {
+      "case_id": "case_a32_011",
+      "verdict": "Full",
+      "substantive_evidence_defects": [],
+      "efficiency_caveats": [],
+      "style_caveats": [],
+      "recommended_mask_turns_0based": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "double_subpage_justified": null,
+      "rationale": "Single-step turn 1 accurately matches explicit requirements (blue children's electric toothbrush heads, <=70 RMB) and persona clues (combo user, original 4-pack with charger/induction base) to item 749945301106 (19.0-78.0 RMB), without over-asserting unverified color or option price, and clicks to verify details."
+    },
+    {
+      "case_id": "case_a32_012",
+      "verdict": "Full",
+      "substantive_evidence_defects": [],
+      "efficiency_caveats": [],
+      "style_caveats": [],
+      "recommended_mask_turns_0based": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "double_subpage_justified": null,
+      "rationale": "Single-step turn 1 faithfully aligns visible ID, title, and price range (13.0-31.0 RMB) for 833422984901 with the explicit request (PC case cooling fan around 20 RMB) and persona cues (silent, DC 24V high-power, power-supply cooling) without fabricating unseen dimensions or PWM claims, appropriately entering the product page to verify size, voltage, and price."
+    },
+    {
+      "case_id": "case_a32_013",
+      "verdict": "Full",
+      "substantive_evidence_defects": [],
+      "efficiency_caveats": [],
+      "style_caveats": [],
+      "recommended_mask_turns_0based": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "double_subpage_justified": null,
+      "rationale": "Single-step turn 1 selects 600934015301 (25.0-95.0 RMB), which matches persona cues (student-grade, filbert/half-round synthetic fiber brush) and notes the title's '绿杆' honestly without prematurely asserting '军绿色' or <=30 RMB option confirmation, clicking to verify exact color and price."
+    },
+    {
+      "case_id": "case_a32_014",
+      "verdict": "Full",
+      "substantive_evidence_defects": [],
+      "efficiency_caveats": [],
+      "style_caveats": [],
+      "recommended_mask_turns_0based": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "double_subpage_justified": null,
+      "rationale": "Single-step turn 1 accurately selects 930893835926 (4.0-14.0 RMB), whose title explicitly matches herbicide spraying, round windproof cover, and manual/electric sprayer compatibility, with clean visible-evidence grounding and no price over-assertion."
+    },
+    {
+      "case_id": "case_a32_015",
+      "verdict": "Full",
+      "substantive_evidence_defects": [],
+      "efficiency_caveats": [],
+      "style_caveats": [
+        "Turn 16 phrases '页面显示最终价格为9元' slightly loosely where the page simply shows fixed price '价格: 9' (benign here since the item has a uniform fixed price 9.0 with no range/jump and no [价格参考] disclaimer)."
+      ],
+      "recommended_mask_turns_0based": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "double_subpage_justified": null,
+      "rationale": "Turns 13-16 cleanly break the student's repetitive search loop by spotting the 9.0 RMB avocado cushion 707308417403, selecting '(象牙白)8g+12g' and the single unselected '20g' option relevant to persona cues, and buying decisively at the fixed 9 RMB price with zero unnecessary subpage clicks."
+    },
+    {
+      "case_id": "case_a32_016",
+      "verdict": "Full",
+      "substantive_evidence_defects": [],
+      "efficiency_caveats": [],
+      "style_caveats": [],
+      "recommended_mask_turns_0based": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "double_subpage_justified": null,
+      "rationale": "Turns 1-5 execute a justified query rewrite removing price noise ('400元以内'), surface the exact matching 399 RMB vintage vinyl moon-clock Bluetooth speaker (861988266210), select the '奶油黄 | 顶配版【高端芯片+hifi立体音质】' option, and buy decisively with accurate, grounded reasoning throughout."
+    },
+    {
+      "case_id": "case_a32_017",
+      "verdict": "Full",
+      "substantive_evidence_defects": [],
+      "efficiency_caveats": [],
+      "style_caveats": [],
+      "recommended_mask_turns_0based": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "double_subpage_justified": null,
+      "rationale": "Turns 1-5 appropriately leave noisy search results contaminated by '70元', rewrite to clean domain/persona keywords ('琉璃 高足 盘香炉 香炉'), select the 68 RMB item 939105518309, click the sole unselected SKU 'ms20250655' without fabricating attributes from the opaque code, and buy cleanly."
+    },
+    {
+      "case_id": "case_a32_018",
+      "verdict": "Full",
+      "substantive_evidence_defects": [],
+      "efficiency_caveats": [],
+      "style_caveats": [
+        "Turn 5 says '当前显示单项参考标价为98元，符合不超过100元的显式预算要求' before selecting size (though it immediately proceeds to select size 's' and re-check price), and Turn 6 says '结合商品区间价55.0至112.0元及两项参考标价判断，符合不超过100元的预算要求' without a hedge word like '大概率' despite the 112.0 RMB upper range; however, Turn 6 explicitly acknowledges '虽非最终结算价' and accurately cites both reference prices (98 and 55) and the 55.0-112.0 range rather than misstating 55 RMB as a guaranteed checkout price."
+      ],
+      "recommended_mask_turns_0based": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "double_subpage_justified": null,
+      "rationale": "Turns 1-6 cleanly recover from the noisy student query, retrieve and enter 599341989984, select both the two-pack jogger/straight bundle and persona-matched size 's', and buy decisively while transparently reporting both single-option reference prices (98 and 55), the entry price range (55.0-112.0), and that they are not the final checkout price."
+    },
+    {
+      "case_id": "case_a32_019",
+      "verdict": "Full",
+      "substantive_evidence_defects": [],
+      "efficiency_caveats": [],
+      "style_caveats": [],
+      "recommended_mask_turns_0based": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "double_subpage_justified": null,
+      "rationale": "Single-step turn 3 properly interprets the 70 RMB single-option reference price under range 8.0-70.0 RMB without falsely rejecting the product, selects '有盒，两个挂架' aligned with the user's explicit Revice holder request and recent search cues, and explicitly plans to verify whether the option price fits the <=30 RMB budget."
+    },
+    {
+      "case_id": "case_a32_020",
+      "verdict": "Partial",
+      "substantive_evidence_defects": [
+        "Turn 15 prematurely abandons the best-matching candidate 894543123156 without even clicking its target option '0.8x108颗（太行陈化红骨料）' to check whether its price is within the 200 RMB budget (speculating budget risk when it is 199 RMB), effectively elevating the soft persona brand preference ('杨氏六喜', which already had zero hits in Turn 13) into abandoning a valid match."
+      ],
+      "efficiency_caveats": [
+        "Turn 14 clicks 'features' unnecessarily when the product title already confirms all explicit requirements ('玉化料佛珠手串') and persona cues, the store name ('和卉堂饰品旗舰店') already clarifies brand, and checking the target option price directly takes one click.",
+        "Turns 15-16 execute a pointless detour exiting 894543123156 to run a category-less bare brand search 'search[杨氏六喜]', yielding 20 off-category items before returning to the exact same product 894543123156."
+      ],
+      "style_caveats": [],
+      "recommended_mask_turns_0based": [14, 15, 16],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "double_subpage_justified": null,
+      "rationale": "Turns 12-13 strongly correct the student's misconception loop and locate 894543123156, Turns 17-19 are locally sound recovery/re-search/re-entry steps after the empty bare-brand search, and Turns 20-21 cleanly select '0.8x108颗（太行陈化红骨料）' (199 RMB sole spec group) and buy. Masking turns 14, 15, and 16 cleanly isolates the redundant Features click, premature exit over a soft brand preference without checking option price, and bare-brand search detour."
+    }
+  ]
+}

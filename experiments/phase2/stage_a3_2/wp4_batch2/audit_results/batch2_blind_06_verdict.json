@@ -1,0 +1,66 @@
+{
+  "auditor_role": "independent_blind_semantic_auditor",
+  "batch_id": "batch2_blind_06",
+  "verdicts": [
+    {
+      "case_id": "case_a32_126",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "rationale": "Single-step Teacher turn (turn 7) accurately distinguishes the explicit hard requirements (抹茶红豆馅, <=30元) from persona search clues (500克装抹茶红豆馅), cites the exact visible price range (27.0-547.0) and unselected option state, and prudently clicks the smallest weight option 抹茶红豆馅500g（抹茶+红豆颗粒） to verify its price before buying. No substantive, efficiency, or style defects.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_127",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "rationale": "Single-step Teacher turn (turn 3) cleanly separates explicit constraints (适合黄皮, <=100元) from persona preferences (干皮/混干皮, 13g装, 轻薄防水水光肌), accurately reads the fixed 99元 price and current selection state, and properly selects the single-value unselected option 13g per V2.2 spec rules and persona cues. Clean and efficient.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_128",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "rationale": "Single-step Teacher turn (turn 3) accurately aligns explicit requirements (PS5格斗类、年度版、约300元) with persona clues (Capcom/PlayStation, 简体中文标准版街头霸王6, 快打旋风Years1-2), accurately notes the fixed 328元 price and already-selected 简体中文 option, and appropriately clicks the unselected single-option 游戏版本 标准版 before checkout. No defects.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_129",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "rationale": "Both Teacher turns (turns 3-4) are sound and efficient. Turn 3 correctly identifies that the currently selected gold radar option's 49元 reference price exceeds the 15-20元 explicit budget and uses persona search clues (二线声光控感应开关, 100W) plus the explicit gold-panel requirement to switch to 二线声光控感应开关【100w大板金】. Turn 4 verifies all explicit criteria (楼道, 金色面板, 感应开关, 15-20元), notes that only one option group exists and is selected with reference price 17元 (range 9.0-196.0), and executes buy now without redundant clicks.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [
+        "Turn 4 could slightly more explicitly note that final checkout price is not shown pre-purchase per V2.2 [价格参考], though it already clarifies that only a single option group (颜色分类) exists and cites both the 17元 reference price and 9.0-196.0 range without false over-assertion."
+      ],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_130",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "rationale": "Both Teacher turns (turns 3-4) are semantically sound and efficient. Turn 3 smartly avoids falsely rejecting the item when 颜色分类 displays 1568 (above 1200 budget), noting the 1168.0-1568.0 range and unselected 尺码 group, and selects s小领 matching persona S-size and 小领 preferences. Turn 4 accurately reports the updated 单项参考标价 of 1168元 (within the 1168.0-1568.0 range and 1200 budget) without conflating it with a guaranteed final checkout price, and decisively buys.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [
+        "Turn 4 operates in a two-option-group price-jump context (1568 -> 1168); while it avoids Rule 3 over-assertion by carefully qualifying 1168元 as 单项参考标价/参考标价, it could be slightly more explicit about final checkout price non-visibility and why the single-color + standard-size lower bound makes the combination very likely within budget."
+      ],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    }
+  ],
+  "auditor_conversation_id": "387de7c3-dbd3-4c2a-b142-926e8b6428be"
+}

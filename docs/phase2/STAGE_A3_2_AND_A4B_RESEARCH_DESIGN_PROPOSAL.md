@@ -1,6 +1,13 @@
 # Phase II — Stage A3.2 正式数据扩量与 Stage A4b 受控 SFT-V2 训练研究设计方案
 
-- **文档定位**：独立研究方案设计交付物（供与另一份独立方案交叉审议，待项目负责人最终裁决后执行）
+> **[交叉审议状态：已完成审议，后续执行以最终批准方案为准]**
+> 本文件完整保留原独立研究提案的历史原貌，不做无痕覆盖。项目负责人及讨论助手已完成交叉审议，正式批准的修订方案与机器可读合同已分别归档于：
+> - 权威批准方案：[`docs/phase2/STAGE_A3_2_APPROVED_PRODUCTION_PLAN.md`](STAGE_A3_2_APPROVED_PRODUCTION_PLAN.md)
+> - 机器可读生产合同：[`experiments/phase2/stage_a3_2/PRODUCTION_CONTRACT.json`](../../experiments/phase2/stage_a3_2/PRODUCTION_CONTRACT.json)
+>
+> 核心修订包括：取消 `+60` 额外微批次（硬上限 `450` 题）、修正 `Primary-360`/`Reserve-90` 洁净 A/B/G 分层供给预测（`97.4–102.1` / `117.3–124.4`）、强化候选两两 `title_cluster_id` 唯一性与 `Heldout-19` 隔离、升级为环境状态感知动作细分类器、预冻结 `30` 条有序稀缺历史候选（`22+8` → 最多选 `15+5`）、将 `M3` 降格为条件性后续路线并严控因果归因口径。
+
+- **文档定位**：独立研究方案设计交付物（历史研究档案；现已由 [`STAGE_A3_2_APPROVED_PRODUCTION_PLAN.md`](STAGE_A3_2_APPROVED_PRODUCTION_PLAN.md) 接替为执行依据）
 - **基线状态**：建立在 `main@8bd7036`（Stage A4a 完成态）及全套本地原生研究资产（Stage A1–A4a）之上；**本轮零新增学生 rollout、零 Teacher/盲审生产调用、零 Colab/本地 GPU 训练或评测、零外部付费 API、零保留集接触**
 - **配套可复现统计与来源索引**：[`experiments/phase2/stage_a3_2_a4b_design/design_evidence_and_funnel_tables.json`](../../experiments/phase2/stage_a3_2_a4b_design/design_evidence_and_funnel_tables.json)（由只读脚本 [`scripts/phase2/stage_a3_2_a4b_design_audit.py`](../../scripts/phase2/stage_a3_2_a4b_design_audit.py) 直接从原生 JSONL/CSV 计算生成）
 - **证据分层标记约定**：全文所有关键判断显式标注为 **`[事实 / 原生证据]`**、**`[待验假设]`** 或 **`[主动设计选择]`**，严禁将未经消融验证的推测表述为既定因果结论。

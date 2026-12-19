@@ -1,12 +1,12 @@
-# Phase II 统一工程状态与跨会话接管总入口（Stage A4a Completed & A3.2/A4b Research Design Submitted · Waiting for Cross-Review）
+# Phase II 统一工程状态与跨会话接管总入口（Stage A3.2 Completed · Stopped at Stage A3.2 Review Gate）
 
-> **权威接管说明**：Phase II 唯一活跃主线为 **`main`**，本机默认工作目录为 **`/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL`**。在 **Stage A4a（受控 SFT-V2 训练与诊断评测）** 完成落档基础上，已完成 **Stage A3.2 & A4b 独立研究方案设计轮**（[`docs/phase2/STAGE_A3_2_AND_A4B_RESEARCH_DESIGN_PROPOSAL.md`](../../docs/phase2/STAGE_A3_2_AND_A4B_RESEARCH_DESIGN_PROPOSAL.md)，零新增 GPU 训练/评测、零新增 Teacher/审核生产），并按 WP-Design-7 完成两项非破坏性溯源与统计精确校准（显式区分生成 NLL 报告的 `a4a-train-l4-v8` [`final=8acf615b..., loss=1.1974`] 与生成持久化/MLX 评测模型的 `a4a-train-l4-export` [`final=0607a22c..., loss=1.1968`]；精确拆分 `a4a_s2` 2 例 `loop_aborted` 为 1 例同值重复点击耗尽 `732389748473` + 1 例交替搜索耗尽 `897652516665`，分离 M4 防环拦截与原始无效动作统计）。Phase I 冻结合同、Harness V2.2 评测脚本与全部 A1–A4a 原生资产保持只读未改。**现严格停止，等待负责人及讨论助手完成交叉审议并下达正式执行裁决。**
+> **权威接管说明**：Phase II 唯一活跃主线为 **`main`**，本机默认工作目录为 **`/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL`**。已完成 **Stage A3.2 定向纠偏数据扩量与 A4b 训练视图准备**（权威主报告 [`docs/phase2/STAGE_A3_2_PRODUCTION_REPORT.md`](../../docs/phase2/STAGE_A3_2_PRODUCTION_REPORT.md)，批准方案 [`docs/phase2/STAGE_A3_2_APPROVED_PRODUCTION_PLAN.md`](../../docs/phase2/STAGE_A3_2_APPROVED_PRODUCTION_PLAN.md)，Review Gate 决策备忘录 [`experiments/phase2/stage_a3_2/A3_2_REVIEW_GATE_DECISION_MEMO.md`](../../experiments/phase2/stage_a3_2/A3_2_REVIEW_GATE_DECISION_MEMO.md)）：完成 `450/450` 冻结 `E1` MLX 学生 rollout（`Primary-360` + 依 §2.3 启用的 `Reserve-90`）、`130/130` 互斥主 Teacher 生产（`109/130 = 83.85%` 合格：`B=48, A=31, G=16, C=14`，未动用 §8.2 条件补充）、`30→20` 稀缺历史锚定审计、全量 `149/149` 子代理隔离核验（`real_oob_reads = 0`）与 `16` 例二次盲审一致性复核（`15/16 = 93.75%`，分歧项 `case_a32_007` 采纳更严 `excluded`），建成 **`View-A4b-Primary`（`248` 独立任务 / `990` 监督轮 / `98,221` 监督 Token，历史锚定 `31.43%`，`exit_mismatched_item_to_list` `6→50` 轮 `8.33×`，零违规零截断）**，并完成 A4b 精确合同草案（`M1` 与 `M2` 严格 1:1 对齐 `93` optimizer steps）。本轮**零 Colab GPU、零 A4b 训练、零 Dev/TEST 评测、零付费 API**；Phase I 冻结合同、Harness V2.2 与全部 A1–A4a 原生资产只读未改。**现严格停止于 Stage A3.2 Review Gate，等待项目负责人裁决。**
 
 | 字段 | 当前状态 |
 |---|---|
-| **更新时间** | 2026-12-19 CST (+08:00) |
-| **当前阶段** | **Phase II — Stage A4a Completed · A3.2 & A4b Independent Research Design Proposal Submitted** |
-| **状态** | **STOPPED FOR A3.2 & A4b CROSS-REVIEW（已提交 [`STAGE_A3_2_AND_A4B_RESEARCH_DESIGN_PROPOSAL.md`](../../docs/phase2/STAGE_A3_2_AND_A4B_RESEARCH_DESIGN_PROPOSAL.md)，等待负责人交叉审议裁决，不自行启动数据生产或 GPU 训练）** |
+| **更新时间** | 2026-12-20 CST (+08:00) |
+| **当前阶段** | **Phase II — Stage A3.2 Completed · A4b Dataset (`View-A4b-Primary`, N=248) Ready for Review Gate** |
+| **状态** | **STOPPED AT STAGE A3.2 REVIEW GATE（等待负责人审批 `View-A4b-Primary` 及 Stage A4b `M1`/`M2` 训练评测授权，不自行启动 GPU 训练或评测）** |
 | **唯一活跃项目目录** | `/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL` |
 | **唯一活跃开发分支** | `main`（本地提交领先 `origin/main`，按规范维护本地版本记录） |
 | **Harness V2.2 冻结版本** | `v2.2-v2_default`（代码冻结 commit：`c31475b`，评测执行代码基线：`438607e` / tag `phase2-harness-v2.2`，`harness_config_sha256`：`7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9`） |
@@ -14,6 +14,21 @@
 | **CPU ShopSim + Lucene 环境** | `/Users/zzy/Desktop/Coding/shop-rl/.venv-shopsim-cpu/bin/python`（配套 OpenJDK 17） |
 | **Apple GPU MLX 推理环境** | `/Users/zzy/Desktop/Coding/shop-rl/.venv-mlx-gpu/bin/python`（`mlx 0.32.5`, `mlx-lm 0.32.2`, Apple M5 Pro 24 GB） |
 | **图表与统计 CPU 环境** | `/Users/zzy/Desktop/Coding/shop-rl/.venv-retrospective-cpu/bin/python` |
+
+---
+
+## 零-G、Phase II Stage A3.2 定向纠偏数据扩量与 A4b 训练视图准备完成摘要（2026-12-20）
+
+- **权威生产主报告（完整回答 Q1–Q22）**：[`docs/phase2/STAGE_A3_2_PRODUCTION_REPORT.md`](../../docs/phase2/STAGE_A3_2_PRODUCTION_REPORT.md)
+- **最终批准生产方案与合同**：[`docs/phase2/STAGE_A3_2_APPROVED_PRODUCTION_PLAN.md`](../../docs/phase2/STAGE_A3_2_APPROVED_PRODUCTION_PLAN.md) · [`experiments/phase2/stage_a3_2/PRODUCTION_CONTRACT.json`](../../experiments/phase2/stage_a3_2/PRODUCTION_CONTRACT.json)
+- **A4b 实验合同草案与 Review Gate 备忘录**：[`experiments/phase2/stage_a3_2/A4B_EXPERIMENT_CONTRACT_DRAFT.json`](../../experiments/phase2/stage_a3_2/A4B_EXPERIMENT_CONTRACT_DRAFT.json) · [`experiments/phase2/stage_a3_2/A3_2_REVIEW_GATE_DECISION_MEMO.md`](../../experiments/phase2/stage_a3_2/A3_2_REVIEW_GATE_DECISION_MEMO.md)
+- **结构化产物索引**：[`experiments/phase2/stage_a3_2/README.md`](../../experiments/phase2/stage_a3_2/README.md)
+- **核心实证数据**：
+  - **学生 Rollout（`450/450` 零错）**：`Primary-360`（`157.81 min`, `128` 胜 / `232` 败）+ 依 §2.3 启用的 `Reserve-90`（`26.12 min`, `39` 胜 / `51` 败），累计 Apple M5 Pro GPU `183.93 min`，实测原始 ABG `194` 题、洁净独立 ABG `160` 题。
+  - **130 例互斥主 Teacher 生产与 Batch-0 校准**：`130/130` V2.2 精确重放 `verified_exact`；Batch-0（20 例）校准捕获 3 例软偏好冗余双子页（原始 `30.77%`）并按 §5.3 微调中性提示词，使 Batch-1/2 双子页率骤降至 `5.26%` / `2.63%`；全量 `130` 例后验通过 `112/130 (86.15%)`，经 `14` 路独立盲审 + `16` 例分层二审（`15/16 = 93.75%` 一致，唯一分歧 `case_a32_007` 采纳 `excluded`）最终合格 **`109/130 (83.85%)`**（`B=48, A=31, G=16, C=14`，未触发 §8.2 条件补充）。
+  - **稀缺历史锚定（`30→20`）与全量 `149` 路隔离审计**：`30/30` V2.2 实时重放与 3 路盲审按序选入 `15` 多品回退 + `5` 非首位直购（`124` 监督轮，`6` 未掩码真实错品退出）；全部 `149` 路子代理 `real_oob_reads = 0`、`forbidden = 0`、`487/487` δ 轮全文件 SHA-256 绑定。
+  - **`View-A4b-Primary` 与三模板 CPU Dry-Run**：`248` 独立题（`248 = 31 × 8` 整除 EffBS=8，`248` 唯一标题簇，零 `Heldout-19` 重叠，零违规，零超长截断）、`990` 监督轮、`98,221` 监督 Token（Teacher `68.57%` / 历史 `31.43%`；`Thought 85.51% / Action 13.48% / EOS 1.01%`）；`exit_mismatched_item_to_list` `6→50 (8.33×)`、`list_reselection_after_exit` `14→83 (5.93×)`；A4b 合同草案精确对齐 `M1`（`3 Epoch = 93 steps`）与 `M2`（`--max-steps 93`）。
+- **双交付审阅压缩包**：`/Users/zzy/Desktop/Coding/shop-rl/Phase2-StageA3.2-Review.zip` 与 `/Users/zzy/Desktop/Coding/shop-rl/Phase2-StageA3.2-Native-Traces.zip`
 
 ---
 

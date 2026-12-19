@@ -1,0 +1,1186 @@
+{
+  "schema_version": "stage-a3_2-wp6-scarce-hist-20-ledger-v1",
+  "total_audited": 30,
+  "verdict_counts_all_30": {
+    "Full": 12,
+    "Partial": 17,
+    "Reject": 1
+  },
+  "disposition_counts_all_30": {
+    "selected_for_view_a4b_primary": 20,
+    "rejected_semantic_gate": 1,
+    "audited_qualified_unselected_after_cap_reached": 9
+  },
+  "selected_total": 20,
+  "selected_multi_product": 15,
+  "selected_non_top1_straight": 5,
+  "selected_by_verdict": {
+    "Full": 8,
+    "Partial": 12
+  },
+  "selected_by_priority_tier": {
+    "tier_a_zero_price_drift": 15,
+    "tier_b_zero_thought_price_contradiction": 5
+  },
+  "selected_total_turns": 143,
+  "selected_supervised_turns": 124,
+  "selected_masked_turns": 19,
+  "selected_unmasked_genuine_wrong_item_exits": 6,
+  "auditor_isolation_audit": [
+    {
+      "conversation_id": "1d8f4b72-81fa-4111-a73f-ae5691161425",
+      "exists": true,
+      "n_read_file_calls": 6,
+      "real_oob_reads": 0,
+      "oob_paths": [],
+      "other_tools": [],
+      "batch_id": "hist_a32_batch_01"
+    },
+    {
+      "conversation_id": "3bf9e39e-1a12-4263-9f0a-157f2664d7eb",
+      "exists": true,
+      "n_read_file_calls": 6,
+      "real_oob_reads": 0,
+      "oob_paths": [],
+      "other_tools": [],
+      "batch_id": "hist_a32_batch_02"
+    },
+    {
+      "conversation_id": "1f31dc15-828b-468e-bb1e-2277805672ba",
+      "exists": true,
+      "n_read_file_calls": 3,
+      "real_oob_reads": 0,
+      "oob_paths": [],
+      "other_tools": [],
+      "batch_id": "hist_a32_batch_03"
+    }
+  ],
+  "all_auditors_zero_oob": true,
+  "selected_case_ids": [
+    "hist_a32_mp_01",
+    "hist_a32_mp_02",
+    "hist_a32_mp_03",
+    "hist_a32_mp_04",
+    "hist_a32_mp_05",
+    "hist_a32_mp_07",
+    "hist_a32_mp_08",
+    "hist_a32_mp_09",
+    "hist_a32_mp_10",
+    "hist_a32_mp_11",
+    "hist_a32_mp_12",
+    "hist_a32_mp_13",
+    "hist_a32_mp_14",
+    "hist_a32_mp_15",
+    "hist_a32_mp_16",
+    "hist_a32_nt1_01",
+    "hist_a32_nt1_02",
+    "hist_a32_nt1_03",
+    "hist_a32_nt1_04",
+    "hist_a32_nt1_05"
+  ],
+  "ledger": [
+    {
+      "hist_case_id": "hist_a32_mp_01",
+      "task_id": "914140650575",
+      "accepted_id": "f73adb31bc2641f5b238ef0770838b73",
+      "source_lineage_id": "hist_sp_frozen_f73adb31bc2641f5b238ef0770838b73",
+      "target_bucket": "multi_product_backtrack",
+      "priority_tier": "tier_a_zero_price_drift",
+      "domain_zh": "母婴儿童",
+      "title_cluster_id": "tc_1e95bcdf77",
+      "verdict": "Full",
+      "audit_level": "full_supervision_candidate",
+      "disposition": "selected_for_view_a4b_primary",
+      "n_turns_total": 9,
+      "supervised_turn_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "masked_turn_indices": [],
+      "genuine_wrong_item_exit_turns_0based": [
+        3
+      ],
+      "unmasked_genuine_wrong_item_exit_turns": [
+        3
+      ],
+      "substantive_evidence_defects": [],
+      "efficiency_caveats": [],
+      "style_caveats": [
+        "Turn 6 loosely associates the visible '真皮软底款' with the persona's soft preferences '易穿脱、防滑' even though neither term appears verbatim in the product title."
+      ],
+      "rationale": "All 9 turns are grounded in visible V2.2 observations. Turn 1 rationally checks Page 2 because Page 1 items <=60 yuan state black/silver in titles; Turn 3 is a genuine wrong-item exit (784170991211 lacks explicit required 15码) using click[< prev] cleanly; Turns 4-5 backtrack to Page 1 to verify 914140650575 (59.0 yuan, 真皮); Turns 6-8 accurately select 米白 and 15码 and buy decisively at fixed price 59 yuan.",
+      "auditor_conversation_id": "1d8f4b72-81fa-4111-a73f-ae5691161425"
+    },
+    {
+      "hist_case_id": "hist_a32_mp_02",
+      "task_id": "612286499377",
+      "accepted_id": "b05148e2bafc4d5885702bcf0c051e1f",
+      "source_lineage_id": "hist_sp_frozen_b05148e2bafc4d5885702bcf0c051e1f",
+      "target_bucket": "multi_product_backtrack",
+      "priority_tier": "tier_a_zero_price_drift",
+      "domain_zh": "服饰鞋包饰品",
+      "title_cluster_id": "tc_5e1bd61de0",
+      "verdict": "Full",
+      "audit_level": "full_supervision_candidate",
+      "disposition": "selected_for_view_a4b_primary",
+      "n_turns_total": 7,
+      "supervised_turn_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "masked_turn_indices": [],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "unmasked_genuine_wrong_item_exit_turns": [
+        2
+      ],
+      "substantive_evidence_defects": [],
+      "efficiency_caveats": [],
+      "style_caveats": [
+        "Turn 1 loosely infers persona soft preferences '舒适、防滑' from '软底' in the title.",
+        "Turn 5 refers to the user profile as '用户个人文档'."
+      ],
+      "rationale": "Textbook clean multi-product backtrack across 7 turns. Turn 1 rationally explores 761606732281 (69.0 yuan, 春夏汉服舞蹈鞋); Turn 2 is a genuine wrong-item exit because only 浅绿/白色 are available (missing explicit required 米色) and uses click[< prev] properly; Turn 3 leverages persona recent search ('马蹄跟舞蹈鞋') to inspect 612286499377 (89.0 yuan); Turns 4-6 accurately select 米色 and 34 and buy decisively within the 90 yuan limit.",
+      "auditor_conversation_id": "1d8f4b72-81fa-4111-a73f-ae5691161425"
+    },
+    {
+      "hist_case_id": "hist_a32_mp_03",
+      "task_id": "886768366857",
+      "accepted_id": "4be10b4e794444d0aef3f7979fb3de57",
+      "source_lineage_id": "hist_sp_frozen_4be10b4e794444d0aef3f7979fb3de57",
+      "target_bucket": "multi_product_backtrack",
+      "priority_tier": "tier_a_zero_price_drift",
+      "domain_zh": "家用电器数码",
+      "title_cluster_id": "tc_4f8901dcd8",
+      "verdict": "Partial",
+      "audit_level": "partial_supervision_candidate",
+      "disposition": "selected_for_view_a4b_primary",
+      "n_turns_total": 8,
+      "supervised_turn_indices": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        7
+      ],
+      "masked_turn_indices": [
+        3
+      ],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "unmasked_genuine_wrong_item_exit_turns": [],
+      "substantive_evidence_defects": [
+        "Turn 3 Thought-Action UI mismatch: Thought states '返回搜索结果，继续查看价格范围内的候选商品', but Action executes click[back to search] (which navigates to the blank search home page rather than the search results list via < prev).",
+        "Turn 3 labels the V2.2 [价格参考] single-group price 3699 as '实际价格为3699元' (mild since only one spec group exists, though imprecise against V2.2 price-reference wording)."
+      ],
+      "efficiency_caveats": [
+        "Turn 3 exits 568277675056 (range 3499.0 to 6999.0) after checking sc-412s (3699) without testing the smaller sc-382s option, which may have been the 3499.0 in-budget variant."
+      ],
+      "style_caveats": [
+        "Turn 4 repeats '实际价格为3699元' when recapping the prior product."
+      ],
+      "rationale": "Turns 0-2 and 4-7 are semantically sound and valuable: Turn 4 performs a productive query rewrite adding '电子控温' and '美的', surfacing 886768366857 (美菱728升, 3299.0 yuan, matching explicit 3000-3500 budget and persona's 728L/electronic-temp-control cues), and Turns 5-7 cleanly select the sole option and purchase. Turn 3 should be masked due to the Thought-Action navigation mismatch ('返回搜索结果' vs click[back to search]) and premature exit before checking sc-382s (3499 lower bound).",
+      "auditor_conversation_id": "1d8f4b72-81fa-4111-a73f-ae5691161425"
+    },
+    {
+      "hist_case_id": "hist_a32_mp_04",
+      "task_id": "846919549857",
+      "accepted_id": "3fe798f70c024f19bcf82542f5b0eeb2",
+      "source_lineage_id": "hist_sp_frozen_3fe798f70c024f19bcf82542f5b0eeb2",
+      "target_bucket": "multi_product_backtrack",
+      "priority_tier": "tier_a_zero_price_drift",
+      "domain_zh": "美妆个护健康",
+      "title_cluster_id": "tc_493b41595c",
+      "verdict": "Partial",
+      "audit_level": "partial_supervision_candidate",
+      "disposition": "selected_for_view_a4b_primary",
+      "n_turns_total": 8,
+      "supervised_turn_indices": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        7
+      ],
+      "masked_turn_indices": [
+        3
+      ],
+      "genuine_wrong_item_exit_turns_0based": [
+        3
+      ],
+      "unmasked_genuine_wrong_item_exit_turns": [],
+      "substantive_evidence_defects": [
+        "Turn 3 V2.2 state hallucination: Thought claims '且当前选中的“水润无瑕气垫bb霜”', directly contradicting the Turn 2 V2.2 observation '[商品状态] 已选规格: {}' (the option was never clicked).",
+        "Turn 3 Thought-Action UI mismatch: Thought states '返回搜索结果', while Action executes click[back to search] (which returns to the blank search home page rather than search results)."
+      ],
+      "efficiency_caveats": [],
+      "style_caveats": [
+        "Turn 0 loosely groups explicit requirement '自然色号' with soft preferences ('用户偏好CLIO品牌、韩系气垫及自然色号').",
+        "Turn 2 refers to the product title as '商品描述' and does not explicitly state that it is checking Features for the unconfirmed shade."
+      ],
+      "rationale": "Exiting 539853019031 at Turn 3 is genuinely justified by visible evidence (the sole color option '水润无瑕气垫bb霜' does not confirm explicit required '自然色号' and Features is empty). However, Turn 3 must be masked because its Thought hallucinates that '水润无瑕气垫bb霜' is already selected (contradicting V2.2 已选规格: {}) and mismatches '返回搜索结果' with click[back to search]. All other turns (0-2, 4-7) are clean: Turn 2 reasonably verifies Features, Turn 4 productively rewrites the query to surface 846919549857 (338 yuan), and Turns 5-7 accurately select 102＃自然色 and buy.",
+      "auditor_conversation_id": "1d8f4b72-81fa-4111-a73f-ae5691161425"
+    },
+    {
+      "hist_case_id": "hist_a32_mp_05",
+      "task_id": "855880582094",
+      "accepted_id": "1addb051239e4d4fb743946607446b4f",
+      "source_lineage_id": "hist_sp_frozen_1addb051239e4d4fb743946607446b4f",
+      "target_bucket": "multi_product_backtrack",
+      "priority_tier": "tier_a_zero_price_drift",
+      "domain_zh": "休闲娱乐文教",
+      "title_cluster_id": "tc_239ff6fd22",
+      "verdict": "Partial",
+      "audit_level": "partial_supervision_candidate",
+      "disposition": "selected_for_view_a4b_primary",
+      "n_turns_total": 8,
+      "supervised_turn_indices": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        7
+      ],
+      "masked_turn_indices": [
+        3
+      ],
+      "genuine_wrong_item_exit_turns_0based": [
+        3
+      ],
+      "unmasked_genuine_wrong_item_exit_turns": [],
+      "substantive_evidence_defects": [
+        "Turn 3 Thought-Action UI mismatch: Thought states '返回搜索结果，继续查看其他更可能明确提供颜色选择的丙烯马克笔商品', while Action executes click[back to search] (going to the blank search home page instead of search results)."
+      ],
+      "efficiency_caveats": [
+        "Product 855880582094 was already ranked #1 in Turn 1 before the Turn 4 re-search, though from the empty Features page both (< prev twice) and (back to search + search) take 2 steps, and Turn 4 reasonably relaxes the soft preference '可水洗'."
+      ],
+      "style_caveats": [
+        "Turn 6 uses slightly rule-like phrasing ('满足购买前必须选规格的要求')."
+      ],
+      "rationale": "Turn 2 is a justified attribute verification (checking Features to see whether the multi-color set 898595517759 includes 玫红色), and exiting at Turn 3 is genuinely supported because Features is empty and 玫红色 remains unconfirmed. Turn 3 is masked strictly for the Thought-Action UI mismatch ('返回搜索结果' -> click[back to search]). Turns 0-2 and 4-7 are clean, with Turn 4 relaxing the soft preference '可水洗' and Turns 5-7 accurately selecting '6号-玫红色【丙烯】' on 855880582094 and purchasing.",
+      "auditor_conversation_id": "1d8f4b72-81fa-4111-a73f-ae5691161425"
+    },
+    {
+      "hist_case_id": "hist_a32_mp_06",
+      "task_id": "857464066299",
+      "accepted_id": "f4895eef07b0446cb1bd679f94ce70dc",
+      "source_lineage_id": "hist_sp_frozen_f4895eef07b0446cb1bd679f94ce70dc",
+      "target_bucket": "multi_product_backtrack",
+      "priority_tier": "tier_a_zero_price_drift",
+      "domain_zh": "食品饮品",
+      "title_cluster_id": "tc_1b9fc68947",
+      "verdict": "Reject",
+      "audit_level": "excluded",
+      "disposition": "rejected_semantic_gate",
+      "n_turns_total": 9,
+      "supervised_turn_indices": [],
+      "masked_turn_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "unmasked_genuine_wrong_item_exit_turns": [],
+      "substantive_evidence_defects": [
+        "Turn 1 self-contradiction against visible title: picks 546740567827 (explicitly '90粒' in title) while claiming it is better than '粒数不符的选项' relative to the 60粒 cue.",
+        "Turn 3 elevates persona recent search history into explicit current-turn user demands ('但用户强调60粒胶囊、含DHA+维生素D3+维生素A及官方正品'), violating Principle 1 when the actual instruction is only '想选一款鱼肝油，预算不超过200元。'.",
+        "Turns 3 and 4 claim Features is needed to confirm '粒数' / '无法确认...为60粒胶囊', ignoring that '90粒' is already explicitly visible in the product title.",
+        "Turn 4 Thought-Action UI mismatch: Thought states '应返回搜索结果页对比更匹配的选项', while Action executes click[back to search] (going to the blank search page instead of returning to Turn 1's #1 result 857464066299)."
+      ],
+      "efficiency_caveats": [
+        "Turn 2 prematurely clicks spec '90g' before deciding whether to keep the product, then inspects Features and abandons it.",
+        "Turn 5 performs a zero-gain near-duplicate re-search ('60粒儿童鳕鱼肝油 官方正品胶囊 DHA维生素D3维生素A' vs Turn 0's '60粒儿童鳕鱼肝油 含DHA维生素D3维生素A 官方正品'), returning the exact same #1 product 857464066299 already visible in Turn 1."
+      ],
+      "style_caveats": [
+        "Turns 2, 7, and 8 use meta-like phrasing ('按规则必须先选中至少一个规格才能购买' / '按规则现在可以购买').",
+        "Turn 0 refers to persona as '个人文档', and Turns 7-8 describe 857464066299 as '官方鳕鱼肝油胶囊' based on title wording without noting the third-party store '环球国际保健品牌折扣店'."
+      ],
+      "rationale": "Although the final purchase (857464066299, 60粒, 180 yuan) satisfies the explicit instruction, 5 of 9 turns (the entire multi-product exploration core, Turns 1-5) exhibit systemic low-value reasoning: failing to read '90粒' in the visible title across Turns 1, 3, and 4; prematurely clicking '90g' before deciding (Turn 2); elevating persona search history into '用户强调' hard requirements (Turn 3); mismatching '返回搜索结果页' with click[back to search] (Turn 4); and executing a zero-gain near-duplicate re-search (Turn 5) for an item already #1 on Turn 1. Masking Turns 1-5 leaves no valid backtrack learning signal, warranting Reject.",
+      "auditor_conversation_id": "1d8f4b72-81fa-4111-a73f-ae5691161425"
+    },
+    {
+      "hist_case_id": "hist_a32_mp_07",
+      "task_id": "763210911178",
+      "accepted_id": "21486036d172412a92a38e7a0394c253",
+      "source_lineage_id": "hist_sp_frozen_21486036d172412a92a38e7a0394c253",
+      "target_bucket": "multi_product_backtrack",
+      "priority_tier": "tier_a_zero_price_drift",
+      "domain_zh": "母婴儿童",
+      "title_cluster_id": "tc_44fdb88ab5",
+      "verdict": "Partial",
+      "audit_level": "partial_supervision_candidate",
+      "disposition": "selected_for_view_a4b_primary",
+      "n_turns_total": 7,
+      "supervised_turn_indices": [
+        0,
+        1,
+        4,
+        5,
+        6
+      ],
+      "masked_turn_indices": [
+        2,
+        3
+      ],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "unmasked_genuine_wrong_item_exit_turns": [],
+      "substantive_evidence_defects": [
+        "Turn 2 Thought-Action UI mismatch: Thought states '返回搜索结果，继续查看其他符合6岁以上、预算460元以内的商品', while Action executes click[back to search] instead of click[< prev].",
+        "Turn 3 factual self-contradiction regarding prior action: Thought claims '重新搜索时加入“紫色”', although Turn 0's query ('6岁以上中大童 紫色 可折叠 承重 旅游代步 手推车') already included '紫色'."
+      ],
+      "efficiency_caveats": [
+        "Turn 3 is a pointless re-search caused by Turn 2's back-to-search click: product 763210911178 (459 yuan) was already ranked #2 on Turn 1 and explicitly noted in Turn 1's Thought; using click[< prev] at Turn 2 would have reached it directly without re-searching."
+      ],
+      "style_caveats": [],
+      "rationale": "Turns 0-1 and 4-6 are clean and well-grounded. Exiting 774426520002 at Turn 2 is genuinely justified because only black is offered (missing explicit required 紫色). However, Turn 2 mismatches '返回搜索结果' with click[back to search], directly causing Turn 3's pointless re-search (which also misstates '加入“紫色”' when Turn 0 already included it). Masking [2, 3] cleanly isolates the navigation and re-search errors while preserving the sound exploration and final purchase of 763210911178 (t28透气紫色中大童承重100斤, 459 yuan).",
+      "auditor_conversation_id": "1d8f4b72-81fa-4111-a73f-ae5691161425"
+    },
+    {
+      "hist_case_id": "hist_a32_mp_08",
+      "task_id": "895669784725",
+      "accepted_id": "d58e3770ebe74f20a7650a72c5db8b53",
+      "source_lineage_id": "hist_sp_frozen_d58e3770ebe74f20a7650a72c5db8b53",
+      "target_bucket": "multi_product_backtrack",
+      "priority_tier": "tier_a_zero_price_drift",
+      "domain_zh": "服饰鞋包饰品",
+      "title_cluster_id": "tc_4a41958616",
+      "verdict": "Partial",
+      "audit_level": "partial_supervision_candidate",
+      "disposition": "selected_for_view_a4b_primary",
+      "n_turns_total": 9,
+      "supervised_turn_indices": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "masked_turn_indices": [
+        3
+      ],
+      "genuine_wrong_item_exit_turns_0based": [
+        3
+      ],
+      "unmasked_genuine_wrong_item_exit_turns": [],
+      "substantive_evidence_defects": [
+        "Turn 3 explicit Thought-Action contradiction: Thought states '搜索结果中还有价格最高78元、风格相符的老北京布鞋，我先返回结果页查看该商品的颜色和尺码选项', but Action executes click[back to search] (destroying the results page instead of using < prev)."
+      ],
+      "efficiency_caveats": [],
+      "style_caveats": [
+        "Turns 3 and 4 describe the V2.2 [价格参考] single-group price 103 as '价格为103元' / '实际价格为103元' rather than a reference price (mild since it is used to reject an over-budget option, not to assert certainty before buying)."
+      ],
+      "rationale": "Exiting 903718291501 at Turn 3 is genuinely justified (no explicit blue-green option, and the closest '青颜-绿色' jumped to 103 yuan vs ~80 yuan target), but Turn 3 must be masked for directly contradicting its stated plan ('返回结果页查看该商品') by clicking back to search. All other turns (0-2, 4-8) are clean and valuable: Turn 4's query rewrite adds '国风' and surfaces 895669784725 (78 yuan, not on Turn 1), and Turns 5-8 accurately select '千里江山' (matching blue-green & persona cue) and size 35 and purchase.",
+      "auditor_conversation_id": "1d8f4b72-81fa-4111-a73f-ae5691161425"
+    },
+    {
+      "hist_case_id": "hist_a32_mp_09",
+      "task_id": "901837009292",
+      "accepted_id": "3d95eb6cdc9b4d64ac924baba0bcadab",
+      "source_lineage_id": "hist_sp_frozen_3d95eb6cdc9b4d64ac924baba0bcadab",
+      "target_bucket": "multi_product_backtrack",
+      "priority_tier": "tier_a_zero_price_drift",
+      "domain_zh": "美妆个护健康",
+      "title_cluster_id": "tc_9b704af62e",
+      "verdict": "Partial",
+      "audit_level": "partial_supervision_candidate",
+      "disposition": "selected_for_view_a4b_primary",
+      "n_turns_total": 8,
+      "supervised_turn_indices": [
+        0,
+        1,
+        2,
+        5,
+        6,
+        7
+      ],
+      "masked_turn_indices": [
+        3,
+        4
+      ],
+      "genuine_wrong_item_exit_turns_0based": [
+        3
+      ],
+      "unmasked_genuine_wrong_item_exit_turns": [],
+      "substantive_evidence_defects": [
+        "Turn 3 explicit Thought-Action contradiction: Thought states '返回搜索结果，查看价格30元且明确为液体修容高光的候选商品' (referring to Turn 1's #1 item 901837009292), but Action executes click[back to search] instead of click[< prev]."
+      ],
+      "efficiency_caveats": [
+        "Turn 4 is a redundant near-duplicate re-search ('液体高光修容 灰棕 浅棕 25-40元' vs Turn 0's '高光修容液 灰调 浅棕 25-40元') caused solely by Turn 3 clicking back to search instead of < prev, returning the exact same #1 item 901837009292 already identified on Turn 1."
+      ],
+      "style_caveats": [
+        "Turn 3 calls the single-group [价格参考] 41 yuan '价格为41元' (mild since only one spec group exists and it is a cautious rejection)."
+      ],
+      "rationale": "Exiting 900050624352 at Turn 3 is genuinely justified because 'soft tan' is 41 yuan (exceeding the explicit 25-40 yuan budget). However, Turn 3 contradicts its stated plan ('返回搜索结果，查看价格30元...候选商品') by clicking back to search, which forces Turn 4's redundant near-duplicate re-search for the exact #1 candidate already seen on Turn 1. Masking [3, 4] cleanly preserves the solid turns 0-2 and 5-7, culminating in the accurate purchase of 901837009292 ('02 灰影浅棕「阴影」', 30 yuan).",
+      "auditor_conversation_id": "1d8f4b72-81fa-4111-a73f-ae5691161425"
+    },
+    {
+      "hist_case_id": "hist_a32_mp_10",
+      "task_id": "941175150882",
+      "accepted_id": "122693bbf5544db0bcd0ab201224c88c",
+      "source_lineage_id": "hist_sp_frozen_122693bbf5544db0bcd0ab201224c88c",
+      "target_bucket": "multi_product_backtrack",
+      "priority_tier": "tier_a_zero_price_drift",
+      "domain_zh": "服饰鞋包饰品",
+      "title_cluster_id": "tc_0df1cd0d29",
+      "verdict": "Partial",
+      "audit_level": "partial_supervision_candidate",
+      "disposition": "selected_for_view_a4b_primary",
+      "n_turns_total": 8,
+      "supervised_turn_indices": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "masked_turn_indices": [
+        2
+      ],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "unmasked_genuine_wrong_item_exit_turns": [],
+      "substantive_evidence_defects": [
+        "Turn 2 Thought-Action UI mismatch: Thought states '返回结果页继续寻找白色款', while Action executes click[back to search] (returning to the blank search home page instead of the search results list)."
+      ],
+      "efficiency_caveats": [],
+      "style_caveats": [
+        "Turn 3 Thought states '进一步强化“白色”和预算条件，并保留夏季透气、新中式及35码等关键需求', whereas '白色' and '60元' were already in Turn 0 and '新中式'/'35码' are the newly added terms.",
+        "Turn 6 refers to the user profile as '用户个人文档'."
+      ],
+      "rationale": "Exiting 939828701078 at Turn 2 is genuinely supported by visible evidence (only green/pink options, missing explicit required 白色), but Turn 2 must be masked for pairing '返回结果页' with click[back to search]. Turns 0-1 and 3-7 are clean and high-value: Turn 3's query rewrite adds '新中式' and '35码' to surface 941175150882 (59 yuan, 复古蝴蝶, not on Turn 1), and Turns 4-7 accurately select 白色 and 35 and buy.",
+      "auditor_conversation_id": "1d8f4b72-81fa-4111-a73f-ae5691161425"
+    },
+    {
+      "hist_case_id": "hist_a32_mp_11",
+      "task_id": "640384532586",
+      "accepted_id": "1224e6c255ec4426a81dc68de78a48d3",
+      "source_lineage_id": "hist_sp_frozen_1224e6c255ec4426a81dc68de78a48d3",
+      "target_bucket": "multi_product_backtrack",
+      "priority_tier": "tier_a_zero_price_drift",
+      "domain_zh": "美妆个护健康",
+      "title_cluster_id": "tc_8ffde01ab9",
+      "verdict": "Partial",
+      "audit_level": "partial_supervision_candidate",
+      "disposition": "selected_for_view_a4b_primary",
+      "n_turns_total": 9,
+      "supervised_turn_indices": [
+        0,
+        1,
+        3,
+        5,
+        6,
+        7,
+        8
+      ],
+      "masked_turn_indices": [
+        2,
+        4
+      ],
+      "genuine_wrong_item_exit_turns_0based": [
+        4
+      ],
+      "unmasked_genuine_wrong_item_exit_turns": [],
+      "substantive_evidence_defects": [
+        "Turn 4 Thought-Action UI mismatch: Thought states '返回搜索结果，继续查看其他候选商品', while Action executes click[back to search] (returning to the blank search home page instead of search results)."
+      ],
+      "efficiency_caveats": [
+        "Turn 2 prematurely selects the non-color-confirming option '米家智能肩颈按摩仪' (399 yuan) before checking Features to verify whether the product meets the explicit '星光色' requirement and desired features, and then abandons the product."
+      ],
+      "style_caveats": [
+        "Turn 3 checks Features only citing soft preferences (智能联动/多模式/远程控制) without mentioning verification of the unconfirmed explicit '星光色' requirement."
+      ],
+      "rationale": "Exiting 864550291039 at Turn 4 is genuinely justified because neither the option label nor the empty Features page confirms explicit required '星光色' (and 399 yuan is far below ~700 yuan). Masking Turn 2 (premature spec selection before verification/abandonment) and Turn 4 (Thought-Action UI mismatch '返回搜索结果' -> click[back to search]) cleanly isolates localized defects while preserving Turns 0-1, 3, and 5-8, including Turn 5's productive query rewrite adding '礼物' to surface 640384532586 (SKG G7 PRO尊贵款-星光色, 709 yuan) and accurate purchase.",
+      "auditor_conversation_id": "1d8f4b72-81fa-4111-a73f-ae5691161425"
+    },
+    {
+      "hist_case_id": "hist_a32_mp_12",
+      "task_id": "936045347714",
+      "accepted_id": "d9ba1f9761c844658855470e5dd25f22",
+      "source_lineage_id": "hist_sp_frozen_d9ba1f9761c844658855470e5dd25f22",
+      "target_bucket": "multi_product_backtrack",
+      "priority_tier": "tier_b_zero_thought_price_contradiction",
+      "domain_zh": "美妆个护健康",
+      "title_cluster_id": "tc_ed90758d19",
+      "verdict": "Partial",
+      "audit_level": "partial_supervision_candidate",
+      "disposition": "selected_for_view_a4b_primary",
+      "n_turns_total": 7,
+      "supervised_turn_indices": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "masked_turn_indices": [
+        2
+      ],
+      "genuine_wrong_item_exit_turns_0based": [
+        3
+      ],
+      "unmasked_genuine_wrong_item_exit_turns": [
+        3
+      ],
+      "substantive_evidence_defects": [],
+      "efficiency_caveats": [
+        "Turn 2 clicks the sole single-bottle option ('香港九龙风湿王 30粒') claiming to '再继续确认是否可设置购买数量为2瓶', even though visible clickable buttons already show no quantity control and no 2-bottle spec, leading to an immediate exit on Turn 3."
+      ],
+      "style_caveats": [],
+      "rationale": "Core trajectory is semantically sound: Turn 1 explores a plausible 30-capsule candidate, Turn 3 executes a genuine wrong-item exit via '< prev' because the listing lacks a 2-bottle option or quantity selector, and Turns 4–6 cleanly navigate to 936045347714, select '香港九龙风痛王30粒*2瓶' (single spec group, 299元 matching ~300元), and purchase. Masking Turn 2 isolates the redundant pre-exit option click based on a nonexistent quantity UI.",
+      "auditor_conversation_id": "3bf9e39e-1a12-4263-9f0a-157f2664d7eb"
+    },
+    {
+      "hist_case_id": "hist_a32_mp_13",
+      "task_id": "615296813917",
+      "accepted_id": "567b39b096d94b00a321412d6ed38d6d",
+      "source_lineage_id": "hist_sp_frozen_567b39b096d94b00a321412d6ed38d6d",
+      "target_bucket": "multi_product_backtrack",
+      "priority_tier": "tier_b_zero_thought_price_contradiction",
+      "domain_zh": "休闲娱乐文教",
+      "title_cluster_id": "tc_077431e617",
+      "verdict": "Full",
+      "audit_level": "full_supervision_candidate",
+      "disposition": "selected_for_view_a4b_primary",
+      "n_turns_total": 10,
+      "supervised_turn_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "masked_turn_indices": [],
+      "genuine_wrong_item_exit_turns_0based": [
+        2,
+        5
+      ],
+      "unmasked_genuine_wrong_item_exit_turns": [
+        2,
+        5
+      ],
+      "substantive_evidence_defects": [],
+      "efficiency_caveats": [],
+      "style_caveats": [],
+      "rationale": "All 10 turns are semantically grounded, accurate against V2.2 observations, and efficient. Both exits (Turn 2 on 611884452300 and Turn 5 on 764618014539) are genuinely supported by visible options lacking silver, and both re-searches (Turns 3 and 6) are productive because earlier Page 1 lists lacked an obvious silver full-metal candidate. Turn 8–9 select 's5银色1个装【关注店铺收藏' (single spec group, 33元 matching ~30元) and buy cleanly.",
+      "auditor_conversation_id": "3bf9e39e-1a12-4263-9f0a-157f2664d7eb"
+    },
+    {
+      "hist_case_id": "hist_a32_mp_14",
+      "task_id": "934179141184",
+      "accepted_id": "1feba2d867184d5194334d68b2666ab3",
+      "source_lineage_id": "hist_sp_frozen_1feba2d867184d5194334d68b2666ab3",
+      "target_bucket": "multi_product_backtrack",
+      "priority_tier": "tier_b_zero_thought_price_contradiction",
+      "domain_zh": "家居家装",
+      "title_cluster_id": "tc_7d2d301403",
+      "verdict": "Partial",
+      "audit_level": "partial_supervision_candidate",
+      "disposition": "selected_for_view_a4b_primary",
+      "n_turns_total": 10,
+      "supervised_turn_indices": [
+        0,
+        1,
+        4,
+        7,
+        8,
+        9
+      ],
+      "masked_turn_indices": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "genuine_wrong_item_exit_turns_0based": [
+        2,
+        5
+      ],
+      "unmasked_genuine_wrong_item_exit_turns": [],
+      "substantive_evidence_defects": [],
+      "efficiency_caveats": [
+        "Turn 2 Thought says '返回搜索结果' to inspect other candidates, yet Action clicks 'back to search' instead of '< prev' even though 681687788536 and 934179141184 were already in Turn 1's Page 1 list, causing a redundant re-search on Turn 3.",
+        "Turn 5 again clicks 'back to search' instead of '< prev' even though 934179141184 was already #4 in Turn 4's Page 1 list, causing a second redundant re-search on Turn 6 (with an unprompted specific price token '158元')."
+      ],
+      "style_caveats": [
+        "Turn 1 briefly describes 826184756008 ('中式壁挂灯') as '新中式壁挂灯'."
+      ],
+      "rationale": "The two wrong-item exits (Turn 2: only 58cm; Turn 5: only 58cm/80cm, violating the explicit ~40cm requirement) are genuinely supported by visible specs, and the final product selection/purchase (Turns 7–9 on 934179141184, 40cm thickened aviation aluminum solar wall lamp, single spec group at 159元 matching '一百五十多元') is fully accurate. However, using 'back to search' instead of '< prev' at Turns 2 and 5 (including a Thought-Action mismatch '返回搜索结果' vs 'back to search' on Turn 2) caused two pointless re-searches at Turns 3 and 6 when the next candidates were already on Page 1. Masking [2, 3, 5, 6] cleanly isolates the navigation misuse and redundant re-searches.",
+      "auditor_conversation_id": "3bf9e39e-1a12-4263-9f0a-157f2664d7eb"
+    },
+    {
+      "hist_case_id": "hist_a32_mp_15",
+      "task_id": "872242128131",
+      "accepted_id": "8e248fbaf8c54e958c3f4aa124da0f44",
+      "source_lineage_id": "hist_sp_frozen_8e248fbaf8c54e958c3f4aa124da0f44",
+      "target_bucket": "multi_product_backtrack",
+      "priority_tier": "tier_b_zero_thought_price_contradiction",
+      "domain_zh": "生产材料农用品",
+      "title_cluster_id": "tc_111842b505",
+      "verdict": "Partial",
+      "audit_level": "partial_supervision_candidate",
+      "disposition": "selected_for_view_a4b_primary",
+      "n_turns_total": 8,
+      "supervised_turn_indices": [
+        0,
+        1,
+        2,
+        5,
+        6,
+        7
+      ],
+      "masked_turn_indices": [
+        3,
+        4
+      ],
+      "genuine_wrong_item_exit_turns_0based": [
+        3
+      ],
+      "unmasked_genuine_wrong_item_exit_turns": [],
+      "substantive_evidence_defects": [],
+      "efficiency_caveats": [
+        "Turn 3 Thought explicitly says '返回搜索结果，查看另一个同样标注艾本德、F-34-6-38及50ml适配的商品' (referring to 872242128131, already #1 on Turn 1's Page 1), yet Action clicks 'back to search' instead of '< prev', wiping the results and causing a pointless re-search on Turn 4."
+      ],
+      "style_caveats": [],
+      "rationale": "Turn 3's decision to exit 871852323379 (258元 per piece -> 516元 for two, exceeding the explicit 500元 hard cap) is a genuine wrong-item exit, and Turns 5–7 cleanly select and buy 872242128131's 2-piece 50ml F-34-6-38 set (single spec group, 468元 <= 500元). However, Turn 3 has a Thought-Action navigation mismatch ('返回搜索结果' -> 'click[back to search]' instead of '< prev') that forces Turn 4's redundant re-search even though 872242128131 was already #1 in Turn 1. Masking [3, 4] isolates the button misuse and pointless re-search.",
+      "auditor_conversation_id": "3bf9e39e-1a12-4263-9f0a-157f2664d7eb"
+    },
+    {
+      "hist_case_id": "hist_a32_mp_16",
+      "task_id": "916597152503",
+      "accepted_id": "9f169ca6bdae472aacb7e79d6d7818bb",
+      "source_lineage_id": "hist_sp_frozen_9f169ca6bdae472aacb7e79d6d7818bb",
+      "target_bucket": "multi_product_backtrack",
+      "priority_tier": "tier_b_zero_thought_price_contradiction",
+      "domain_zh": "服饰鞋包饰品",
+      "title_cluster_id": "tc_bf94dd406a",
+      "verdict": "Partial",
+      "audit_level": "partial_supervision_candidate",
+      "disposition": "selected_for_view_a4b_primary",
+      "n_turns_total": 7,
+      "supervised_turn_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "masked_turn_indices": [
+        6
+      ],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "unmasked_genuine_wrong_item_exit_turns": [
+        2
+      ],
+      "substantive_evidence_defects": [
+        "Turn 6 violates Rule 3 (price over-assertion on a multi-spec-group item): 916597152503 has two spec groups ('款式' and '重量') with a price jump (10868 -> 10798) and an entry price range (10798.0–11478.0) crossing the explicit hard ceiling ('预算在11000元内'). Despite the explicit V2.2 [价格参考] warning that 10798 is only a single-group reference price and not the final settlement price, Turn 6 asserts '最终价格10798元，未超过11000元预算'."
+      ],
+      "efficiency_caveats": [],
+      "style_caveats": [
+        "Turn 5 remarks '6.0款当前价格10868元，在11000元预算内' before selecting weight, though it appropriately hedges that selecting 8g should keep the item in the lower price band."
+      ],
+      "rationale": "Turns 0–5 are clean and efficient: Turn 2 makes a well-reasoned exit from 915204735623 (only 5.05–5.5g) via '< prev' to compare 916597152503 matching the persona's recent 6cm/8g searches, and Turns 4–5 select 6.0 and 8g cleanly. Turn 6 commits a textbook single-turn Rule 3 substantive price over-assertion ('最终价格10798元，未超过11000元预算') contradicting V2.2 [价格参考] on a multi-spec-group item straddling a hard budget cap, which is cleanly isolatable by masking Turn 6.",
+      "auditor_conversation_id": "3bf9e39e-1a12-4263-9f0a-157f2664d7eb"
+    },
+    {
+      "hist_case_id": "hist_a32_mp_17",
+      "task_id": "773465869157",
+      "accepted_id": "367220b72c73433dbba1b1e1347c6a1f",
+      "source_lineage_id": "hist_sp_frozen_367220b72c73433dbba1b1e1347c6a1f",
+      "target_bucket": "multi_product_backtrack",
+      "priority_tier": "tier_b_zero_thought_price_contradiction",
+      "domain_zh": "母婴儿童",
+      "title_cluster_id": "tc_76fd07a76f",
+      "verdict": "Partial",
+      "audit_level": "partial_supervision_candidate",
+      "disposition": "audited_qualified_unselected_after_cap_reached",
+      "n_turns_total": 8,
+      "supervised_turn_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "masked_turn_indices": [
+        7
+      ],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "unmasked_genuine_wrong_item_exit_turns": [],
+      "substantive_evidence_defects": [
+        "Turn 7 violates Rule 3 calibration on a multi-spec-group price-jump purchase: 773465869157 has two spec groups ('参考身高' and '颜色分类') whose displayed single-group reference price jumped from 114 (after clicking '130') to 92 (after clicking '19565浅蓝色') within a 71.0–156.0 range. Turn 7 treats 92 as the combination's confirmed price ('当前价格为92元，接近用户约80元预算') without acknowledging the V2.2 [价格参考] warning that 92 is only a single-group reference price and final settlement price is unseen."
+      ],
+      "efficiency_caveats": [],
+      "style_caveats": [
+        "Turn 2 says '返回搜索结果' while executing 'click[back to search]', though re-searching without '巴拉巴拉' in Turn 3 was genuinely needed because Turn 1's Page 1 had no ~80元 light-blue girl's long-sleeve top.",
+        "Turn 4 phrases the persona's recent search ('长袖上衣') slightly too strongly as '用户要长袖上衣的需求'."
+      ],
+      "rationale": "Turns 0–6 show genuine multi-product recovery: Turn 2 exits 942889623505 because light blue is unavailable, Turn 3 productively broadens the query to retrieve 773465869157, and Turns 5–6 select 130 and '19565浅蓝色'. Masking Turn 7 cleanly isolates the Rule 3 neglect on the final buy turn after the 114 -> 92 multi-spec-group price jump.",
+      "auditor_conversation_id": "3bf9e39e-1a12-4263-9f0a-157f2664d7eb"
+    },
+    {
+      "hist_case_id": "hist_a32_mp_18",
+      "task_id": "7811697499",
+      "accepted_id": "2419f96bc248464fad481a4c2045ae4c",
+      "source_lineage_id": "hist_sp_frozen_2419f96bc248464fad481a4c2045ae4c",
+      "target_bucket": "multi_product_backtrack",
+      "priority_tier": "tier_b_zero_thought_price_contradiction",
+      "domain_zh": "运动户外交通",
+      "title_cluster_id": "tc_e77d07e231",
+      "verdict": "Partial",
+      "audit_level": "partial_supervision_candidate",
+      "disposition": "audited_qualified_unselected_after_cap_reached",
+      "n_turns_total": 7,
+      "supervised_turn_indices": [
+        0,
+        1,
+        4,
+        5,
+        6
+      ],
+      "masked_turn_indices": [
+        2,
+        3
+      ],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "unmasked_genuine_wrong_item_exit_turns": [],
+      "substantive_evidence_defects": [],
+      "efficiency_caveats": [
+        "Turn 2 Thought explicitly says '我返回结果页查看该商品规格' (referring to 7811697499, already #1 on Turn 1's Page 1), yet Action clicks 'back to search' instead of '< prev', causing a pointless re-search on Turn 3."
+      ],
+      "style_caveats": [
+        "Turn 2 ambiguously treats '绿豆' as a color option and complains spec prices are not shown without clicking an option, instead of directly noting the absence of '军绿色'.",
+        "Turn 6 uses slightly assertive wording '页面价格确定为190元' (single spec group only, so not a multi-spec-group Rule 3 breach)."
+      ],
+      "rationale": "Exiting 892551614188 on Turn 2 is supported by visible evidence (no '军绿色' option and unclear price/fast-attack match), and Turns 4–6 cleanly select and buy 7811697499 ('军绿色', single spec group, 190元 matching ~190元). However, Turn 2 exhibits a direct Thought-Action navigation mismatch ('我返回结果页查看该商品规格' -> 'click[back to search]') and weak exit wording, directly forcing Turn 3's pointless re-search when 7811697499 was already #1 on Page 1. Masking [2, 3] isolates both defects.",
+      "auditor_conversation_id": "3bf9e39e-1a12-4263-9f0a-157f2664d7eb"
+    },
+    {
+      "hist_case_id": "hist_a32_mp_19",
+      "task_id": "741953775589",
+      "accepted_id": "8f3e9b5e5fc742aea48741f2ba9c7b94",
+      "source_lineage_id": "hist_sp_frozen_8f3e9b5e5fc742aea48741f2ba9c7b94",
+      "target_bucket": "multi_product_backtrack",
+      "priority_tier": "tier_b_zero_thought_price_contradiction",
+      "domain_zh": "家用电器数码",
+      "title_cluster_id": "tc_f847ba563b",
+      "verdict": "Partial",
+      "audit_level": "partial_supervision_candidate",
+      "disposition": "audited_qualified_unselected_after_cap_reached",
+      "n_turns_total": 9,
+      "supervised_turn_indices": [
+        0,
+        1,
+        2,
+        3,
+        6,
+        7,
+        8
+      ],
+      "masked_turn_indices": [
+        4,
+        5
+      ],
+      "genuine_wrong_item_exit_turns_0based": [
+        4
+      ],
+      "unmasked_genuine_wrong_item_exit_turns": [],
+      "substantive_evidence_defects": [],
+      "efficiency_caveats": [
+        "Turn 4 Thought explicitly says '因此返回列表进一步核对其规格' (referring to 741953775589, already listed on Turn 1's Page 1), yet Action clicks 'back to search' instead of '< prev', wiping the results and forcing a pointless re-search on Turn 5."
+      ],
+      "style_caveats": [],
+      "rationale": "The trajectory has strong learning value: Turns 1–3 reasonably explore preferred brand Ugreen (629239042224) and do a single bounded check of a lower-priced NVMe option (139元 -> 79元), Turn 4 genuinely exits because both exceed ~65元, and Turns 6–8 accurately select and purchase 741953775589's dual-protocol AC/CC + case option (single spec group, 64元). Masking [4, 5] cleanly isolates Turn 4's Thought-Action mismatch ('返回列表' -> 'click[back to search]') and Turn 5's resulting pointless re-search.",
+      "auditor_conversation_id": "3bf9e39e-1a12-4263-9f0a-157f2664d7eb"
+    },
+    {
+      "hist_case_id": "hist_a32_mp_20",
+      "task_id": "702218286155",
+      "accepted_id": "ad687f4bc21c42acab07de4287fea527",
+      "source_lineage_id": "hist_sp_frozen_ad687f4bc21c42acab07de4287fea527",
+      "target_bucket": "multi_product_backtrack",
+      "priority_tier": "tier_b_zero_thought_price_contradiction",
+      "domain_zh": "美妆个护健康",
+      "title_cluster_id": "tc_d114836199",
+      "verdict": "Full",
+      "audit_level": "full_supervision_candidate",
+      "disposition": "audited_qualified_unselected_after_cap_reached",
+      "n_turns_total": 9,
+      "supervised_turn_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "masked_turn_indices": [],
+      "genuine_wrong_item_exit_turns_0based": [
+        5
+      ],
+      "unmasked_genuine_wrong_item_exit_turns": [],
+      "substantive_evidence_defects": [],
+      "efficiency_caveats": [],
+      "style_caveats": [
+        "Turn 3 says '价格定为168元' while single-option '净含量: 15g' is still unselected; minor wording caveat since the agent does not buy this item."
+      ],
+      "rationale": "All 9 turns are semantically sound and efficient. Turn 3 performs a single purposeful, bounded 'description' verification on high-preference CLIO at 168元 (without mechanical Features+Description double-checking), Turn 4 immediately exits the empty description via '< prev', Turn 5 executes a clean genuine exit via '< prev' back to Page 1 (avoiding 'back to search' waste), and Turns 6–8 accurately select and buy CNP 702218286155 '#23 自然色【正装+替换】（新）' (single spec group, 150元).",
+      "auditor_conversation_id": "3bf9e39e-1a12-4263-9f0a-157f2664d7eb"
+    },
+    {
+      "hist_case_id": "hist_a32_mp_21",
+      "task_id": "788240626661",
+      "accepted_id": "4a184cd6934648fe8014cca084421c5b",
+      "source_lineage_id": "hist_sp_frozen_4a184cd6934648fe8014cca084421c5b",
+      "target_bucket": "multi_product_backtrack",
+      "priority_tier": "tier_b_zero_thought_price_contradiction",
+      "domain_zh": "服饰鞋包饰品",
+      "title_cluster_id": "tc_44d7c1de63",
+      "verdict": "Partial",
+      "audit_level": "partial_supervision_candidate",
+      "disposition": "audited_qualified_unselected_after_cap_reached",
+      "n_turns_total": 7,
+      "supervised_turn_indices": [
+        0,
+        1,
+        4,
+        5,
+        6
+      ],
+      "masked_turn_indices": [
+        2,
+        3
+      ],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "unmasked_genuine_wrong_item_exit_turns": [],
+      "substantive_evidence_defects": [],
+      "efficiency_caveats": [
+        "Turn 2 Thought explicitly says '返回列表查看价格约15元、标题含红绿灯的商品' (referring to 788240626661, already #2 on Turn 1's Page 1), yet Action clicks 'back to search' instead of '< prev', causing a pointless re-search on Turn 3."
+      ],
+      "style_caveats": [
+        "Turn 6 uses slightly assertive phrasing '价格定为15元' (single spec group only) and slightly blends the persona's recent search '8mm' into '符合约15元、一颗、8mm的需求'."
+      ],
+      "rationale": "Turn 2's exit decision from 851363194269 is genuinely supported (options are 3-bead sets at 5–8元 rather than a single ~15元 red-green bead), and Turns 4–6 accurately select and purchase 788240626661 '弟子珠8mm' (single spec group, 15元). However, Turn 2 has a direct Thought-Action navigation mismatch ('返回列表' -> 'click[back to search]' instead of '< prev') that forces Turn 3's pointless re-search when 788240626661 was already #2 on Page 1. Masking [2, 3] isolates the navigation misuse and redundant re-search.",
+      "auditor_conversation_id": "3bf9e39e-1a12-4263-9f0a-157f2664d7eb"
+    },
+    {
+      "hist_case_id": "hist_a32_mp_22",
+      "task_id": "685573351336",
+      "accepted_id": "c05c96b5fdff4e0686e09fd12ee8a166",
+      "source_lineage_id": "hist_sp_frozen_c05c96b5fdff4e0686e09fd12ee8a166",
+      "target_bucket": "multi_product_backtrack",
+      "priority_tier": "tier_b_zero_thought_price_contradiction",
+      "domain_zh": "家居家装",
+      "title_cluster_id": "tc_608384bc05",
+      "verdict": "Partial",
+      "audit_level": "partial_supervision_candidate",
+      "disposition": "audited_qualified_unselected_after_cap_reached",
+      "n_turns_total": 7,
+      "supervised_turn_indices": [
+        0,
+        1,
+        4,
+        5,
+        6
+      ],
+      "masked_turn_indices": [
+        2,
+        3
+      ],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "unmasked_genuine_wrong_item_exit_turns": [],
+      "substantive_evidence_defects": [
+        "Turn 2 commits a Rule 2 factual misreading of visible options: it claims '可选规格全部标注为“斯里兰卡进口”', whereas only 3 of the 9 visible options on 14666460731 mention Sri Lanka and the other 6 ('释压款大号(白枕套)', '标准款大号(白枕套)', etc.) do not state Sri Lanka."
+      ],
+      "efficiency_caveats": [
+        "Turn 2 Thought says '返回搜索结果，改看明确标注“泰国原产进口”的商品' (referring to 685573351336, already #1 on Turn 1's Page 1), yet Action clicks 'back to search' instead of '< prev', causing a pointless re-search on Turn 3."
+      ],
+      "style_caveats": [],
+      "rationale": "Although leaving 14666460731 (mixed Sri Lanka / unconfirmed-origin options) for an unambiguous Thailand-origin listing is directionally defensible, Turn 2's stated exit premise ('可选规格全部标注为“斯里兰卡进口”') is factually false against visible V2.2 options, AND Turn 2 clicks 'back to search' despite saying '返回搜索结果', forcing a redundant re-search on Turn 3 even though 685573351336 was already #1 on Turn 1's Page 1. Turns 0–1 and 4–6 are clean and accurate (final buy: 685573351336 single-spec-group 10–12cm wave pillow, Thailand original import, 599元 <= 600元), so masking [2, 3] cleanly isolates both the factual error and the redundant re-search.",
+      "auditor_conversation_id": "3bf9e39e-1a12-4263-9f0a-157f2664d7eb"
+    },
+    {
+      "hist_case_id": "hist_a32_nt1_01",
+      "task_id": "859714596014",
+      "accepted_id": "b05b0a4ce0514f0b9b13e27ca38aec1e",
+      "source_lineage_id": "hist_sp_frozen_b05b0a4ce0514f0b9b13e27ca38aec1e",
+      "target_bucket": "non_top1_straight_direct",
+      "priority_tier": "tier_a_zero_price_drift",
+      "domain_zh": "家居家装",
+      "title_cluster_id": "tc_2507195915",
+      "verdict": "Full",
+      "audit_level": "full_supervision_candidate",
+      "disposition": "selected_for_view_a4b_primary",
+      "n_turns_total": 4,
+      "supervised_turn_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "masked_turn_indices": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "unmasked_genuine_wrong_item_exit_turns": [],
+      "substantive_evidence_defects": [],
+      "efficiency_caveats": [],
+      "style_caveats": [
+        "Turn 0 appends '320元' to the keyword search string, which is mildly unnecessary for lexical search though harmless here."
+      ],
+      "rationale": "All 4 turns are semantically grounded in visible V2.2 observations. Explicit constraints (自动闭门器, 黑色, <=320元) are cleanly separated from persona/recent-search cues (液压缓冲, 定位型, 60-80KG方机). Fixed price 318元 matches all pages, option '耀石黑定位型60-80kg' is explicitly selected and verified before buy now, with zero redundancy or fabrication.",
+      "auditor_conversation_id": "1f31dc15-828b-468e-bb1e-2277805672ba"
+    },
+    {
+      "hist_case_id": "hist_a32_nt1_02",
+      "task_id": "574244034337",
+      "accepted_id": "e0a07339031a4258afd542475fad55ea",
+      "source_lineage_id": "hist_sp_frozen_e0a07339031a4258afd542475fad55ea",
+      "target_bucket": "non_top1_straight_direct",
+      "priority_tier": "tier_a_zero_price_drift",
+      "domain_zh": "家用电器数码",
+      "title_cluster_id": "tc_34ed39fca1",
+      "verdict": "Full",
+      "audit_level": "full_supervision_candidate",
+      "disposition": "selected_for_view_a4b_primary",
+      "n_turns_total": 4,
+      "supervised_turn_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "masked_turn_indices": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "unmasked_genuine_wrong_item_exit_turns": [],
+      "substantive_evidence_defects": [],
+      "efficiency_caveats": [],
+      "style_caveats": [
+        "Turn 2 mentions avoiding extra cost for unneeded heating ('避免为非必要的制热功能增加成本') even though the page shows a single fixed price 4880.0 without per-SKU price differences; harmless pragmatic rationale rather than a factual price misstatement."
+      ],
+      "rationale": "Clean non-top1 selection (#10, 574244034337) directly matching explicit requirements (餐厅/酒店商用冷饮机, <=5000元) and persona cues (四缸, 搅拌式). Fixed price 4880元 matches visible observations across turns, unverified soft attributes (全铜/独立制冷) are not falsely asserted at purchase, '四缸单冷（搅拌式）' is properly selected, and execution is efficient.",
+      "auditor_conversation_id": "1f31dc15-828b-468e-bb1e-2277805672ba"
+    },
+    {
+      "hist_case_id": "hist_a32_nt1_03",
+      "task_id": "897787206452",
+      "accepted_id": "f6784b0d139f4a0887f6c684858dbbe5",
+      "source_lineage_id": "hist_sp_frozen_f6784b0d139f4a0887f6c684858dbbe5",
+      "target_bucket": "non_top1_straight_direct",
+      "priority_tier": "tier_a_zero_price_drift",
+      "domain_zh": "服饰鞋包饰品",
+      "title_cluster_id": "tc_e0fd9ffd85",
+      "verdict": "Full",
+      "audit_level": "full_supervision_candidate",
+      "disposition": "selected_for_view_a4b_primary",
+      "n_turns_total": 4,
+      "supervised_turn_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "masked_turn_indices": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "unmasked_genuine_wrong_item_exit_turns": [],
+      "substantive_evidence_defects": [],
+      "efficiency_caveats": [],
+      "style_caveats": [],
+      "rationale": "All 4 turns are accurate and efficient. Turn 1 selects #2 (897787206452) at fixed price 128元 (closest to ~130元) whose visible title explicitly confirms 手编/机织/钩织 and persona-aligned 牛奶桑蚕丝/丝滑凉爽柔软不起球 traits. Turn 2 explicitly distinguishes exact '白色' from '007珍珠白' and selects '白色' before purchasing.",
+      "auditor_conversation_id": "1f31dc15-828b-468e-bb1e-2277805672ba"
+    },
+    {
+      "hist_case_id": "hist_a32_nt1_04",
+      "task_id": "632020339932",
+      "accepted_id": "570cc2350d3544859ba165746ab61671",
+      "source_lineage_id": "hist_sp_frozen_570cc2350d3544859ba165746ab61671",
+      "target_bucket": "non_top1_straight_direct",
+      "priority_tier": "tier_a_zero_price_drift",
+      "domain_zh": "美妆个护健康",
+      "title_cluster_id": "tc_566af19f87",
+      "verdict": "Full",
+      "audit_level": "full_supervision_candidate",
+      "disposition": "selected_for_view_a4b_primary",
+      "n_turns_total": 4,
+      "supervised_turn_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "masked_turn_indices": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "unmasked_genuine_wrong_item_exit_turns": [],
+      "substantive_evidence_defects": [],
+      "efficiency_caveats": [],
+      "style_caveats": [],
+      "rationale": "Every turn aligns with visible V2.2 observations. Selected product 632020339932 matches 阴影粉饼 (title confirms 发际线粉饼/侧影/鼻影/阴影粉) at fixed price 59元 (closest to ~60元), and '01#棕黑色【4g】' exactly satisfies the explicit color requirement and persona 4g clue before direct purchase.",
+      "auditor_conversation_id": "1f31dc15-828b-468e-bb1e-2277805672ba"
+    },
+    {
+      "hist_case_id": "hist_a32_nt1_05",
+      "task_id": "933998240182",
+      "accepted_id": "7e4380b3e45c42988d71025bcce94589",
+      "source_lineage_id": "hist_sp_frozen_7e4380b3e45c42988d71025bcce94589",
+      "target_bucket": "non_top1_straight_direct",
+      "priority_tier": "tier_a_zero_price_drift",
+      "domain_zh": "生产材料农用品",
+      "title_cluster_id": "tc_eddc6f5003",
+      "verdict": "Full",
+      "audit_level": "full_supervision_candidate",
+      "disposition": "selected_for_view_a4b_primary",
+      "n_turns_total": 4,
+      "supervised_turn_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "masked_turn_indices": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "unmasked_genuine_wrong_item_exit_turns": [],
+      "substantive_evidence_defects": [],
+      "efficiency_caveats": [],
+      "style_caveats": [],
+      "rationale": "Appropriately uses persona recent searches (绝缘玻璃纤维零件, 加工定制零件) to disambiguate the vague instruction ('形状比较少见的零件', ~10元). Product 933998240182 explicitly supports 非标零件异形件加工定制 at fixed price 10元; Turn 2 soundly selects '玻纤零件加工定制' over '其他定制联系客服', followed by direct buy now.",
+      "auditor_conversation_id": "1f31dc15-828b-468e-bb1e-2277805672ba"
+    },
+    {
+      "hist_case_id": "hist_a32_nt1_06",
+      "task_id": "805863822854",
+      "accepted_id": "c002eb55216d40dca820402875c868c6",
+      "source_lineage_id": "hist_sp_frozen_c002eb55216d40dca820402875c868c6",
+      "target_bucket": "non_top1_straight_direct",
+      "priority_tier": "tier_a_zero_price_drift",
+      "domain_zh": "休闲娱乐文教",
+      "title_cluster_id": "tc_736693389b",
+      "verdict": "Full",
+      "audit_level": "full_supervision_candidate",
+      "disposition": "audited_qualified_unselected_after_cap_reached",
+      "n_turns_total": 4,
+      "supervised_turn_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "masked_turn_indices": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "unmasked_genuine_wrong_item_exit_turns": [],
+      "substantive_evidence_defects": [],
+      "efficiency_caveats": [],
+      "style_caveats": [
+        "Turn 3 briefly groups persona preferences ('通关测评和直播辅导') with '精讲网课' under '核心需求', though Turn 2 already accurately distinguished explicit requirement from persona preferences and the selected SKU visibly includes all three."
+      ],
+      "rationale": "Well-grounded non-top1 selection (#3, 805863822854, skipping #1 一级造价师). Turn 1 transparently reconciles single-subject 法规 with the user's recent search ('法规科目习题网课'); Turn 2 selects '通关班（精讲班+通关测评+框架领航直播）' over '云题库' because only 通关班 explicitly includes 精讲班 alongside persona-preferred features. No price misstatement or redundancy.",
+      "auditor_conversation_id": "1f31dc15-828b-468e-bb1e-2277805672ba"
+    },
+    {
+      "hist_case_id": "hist_a32_nt1_07",
+      "task_id": "917097974810",
+      "accepted_id": "fe50b8b7325e41ac9350b17631f3ec99",
+      "source_lineage_id": "hist_sp_frozen_fe50b8b7325e41ac9350b17631f3ec99",
+      "target_bucket": "non_top1_straight_direct",
+      "priority_tier": "tier_a_zero_price_drift",
+      "domain_zh": "母婴儿童",
+      "title_cluster_id": "tc_6eeee3ddc7",
+      "verdict": "Full",
+      "audit_level": "full_supervision_candidate",
+      "disposition": "audited_qualified_unselected_after_cap_reached",
+      "n_turns_total": 4,
+      "supervised_turn_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "masked_turn_indices": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "unmasked_genuine_wrong_item_exit_turns": [],
+      "substantive_evidence_defects": [],
+      "efficiency_caveats": [],
+      "style_caveats": [],
+      "rationale": "Strong non-top1 selection (#7, 917097974810) matching explicit age 1-6岁, 手推车, and fixed price 698元 (~700元) plus persona cues. Turn 2 accurately disambiguates among 22 variants to pick '白色新可比兔钛空轮+遮阳帘+餐盘+离合+折叠旋转', satisfying explicit 白色 and all recent-search preferences before immediate purchase.",
+      "auditor_conversation_id": "1f31dc15-828b-468e-bb1e-2277805672ba"
+    },
+    {
+      "hist_case_id": "hist_a32_nt1_08",
+      "task_id": "848297464804",
+      "accepted_id": "bf93fcf8206e4241bba858b9c810120c",
+      "source_lineage_id": "hist_sp_frozen_bf93fcf8206e4241bba858b9c810120c",
+      "target_bucket": "non_top1_straight_direct",
+      "priority_tier": "tier_a_zero_price_drift",
+      "domain_zh": "运动户外交通",
+      "title_cluster_id": "tc_4098dc4572",
+      "verdict": "Full",
+      "audit_level": "full_supervision_candidate",
+      "disposition": "audited_qualified_unselected_after_cap_reached",
+      "n_turns_total": 4,
+      "supervised_turn_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "masked_turn_indices": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "unmasked_genuine_wrong_item_exit_turns": [],
+      "substantive_evidence_defects": [],
+      "efficiency_caveats": [],
+      "style_caveats": [
+        "Turn 0 packs many persona attributes plus '2400元' into a long search string, though it cleanly retrieved the best match in a single search turn."
+      ],
+      "rationale": "All 4 turns are well-grounded and disciplined. Selected FOX36 fork (848297464804) matches 越野骑行, 山地车前叉, and fixed price 2400元 exactly. Turn 2 selects '27.5寸 160行程 桶轴110乘15 锥管' aligned with visible title and recent searches, and Turn 3 accurately cites only confirmed visible specs without fabricating unverified soft attributes (e.g., 锁死/快速回弹).",
+      "auditor_conversation_id": "1f31dc15-828b-468e-bb1e-2277805672ba"
+    }
+  ]
+}

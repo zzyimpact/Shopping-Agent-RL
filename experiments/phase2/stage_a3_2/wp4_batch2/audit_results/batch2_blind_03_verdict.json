@@ -1,0 +1,129 @@
+{
+  "auditor_role": "blind_semantic_quality_auditor",
+  "batch_id": "batch2_blind_03",
+  "verdicts": [
+    {
+      "case_id": "case_a32_096",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [
+        3
+      ],
+      "rationale": "All 6 supervised turns (3-8) are semantically sound and efficient. Turn 3 is a genuine wrong-item exit from a gymnasium/badminton-hall partition curtain (829058579337, 50-90元) that fails the living-room curtain requirement, with no suitable blue <=50元 living-room candidate in the noisy prior results. Turn 4 rewrites the query cleanly using explicit needs plus recent search cues without price noise. Turn 5 selects 942708387109 (35-45元, living room pure cotton semi-blackout curtain) to verify blue color and specs. Turns 6-7 accurately select the single-option color ('全棉中格子：蓝色') and installable spec ('每米打孔式定制'). Turn 8 decisively buys while properly calibrating Rule 3 price visibility (noting 45元 is a single-group reference price, not final checkout price, while the visible range 35-45元 stays within the 50元 budget).",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_097",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "rationale": "All 5 supervised turns (2-6) are sound and efficient. Turn 2 legitimately exits 824720388832 back to search because the student's noisy query (containing price/weight constraints) produced 19/20 unrelated items, the opened ordinary wool yarn shows no unit weight on its color options (only >1斤 weight-price options), and it misses the user's strong recent search direction (Italian imported kid mohair). Turns 3-5 cleanly re-search, open 942724832355 (11-92元), and select 'd201蓝色0.88斤' to check whether price is <80元. Turn 6 confirms the sole option group is selected (no unselected groups), color is blue, weight is 0.88斤 (<=1斤), and single-group reference price is 78元 (entry range 11-92元, <80元), then decisively buys. Minor phrasing caveat in Turn 6 ('落在用户偏好的价格与份量区间内' slightly blends persona price preference with weight, though persona has no weight range), which does not affect factual accuracy or decision validity.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [
+        "Turn 6 phrasing '落在用户偏好的价格与份量区间内' mentions a preferred weight range even though persona only specifies a price preference (50-10000) and <=1斤 is an explicit instruction constraint."
+      ],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_098",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "rationale": "Single-step turn 2 is a genuine, visible-evidence-supported wrong-item exit. Item 920517848354 shows no '绿色' in its title or color options (only hood sizes/quantities) and is priced 2.0-6.0元, far off the ~30元 budget. The Teacher accurately diagnoses that the student's query ('耐腐蚀', '30元') retrieved many unrelated items and no clearly green ~30元 herbicide nozzle appears in the list, justifying click[back to search] to re-query cleanly.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_099",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "rationale": "Single-step turn 2 is a clean, visible-evidence-supported wrong-item exit. Current item 930630283861 is priced 25.0-65.0元 (clearly above the ~15元 budget) and its color options list only trial/enhanced packs with no '浅灰色'. The Teacher accurately identifies budget-appropriate candidates already visible on the previous search page (937651776476 from 16.0元 matching roof/glass/iron heat-insulation cues, and an 18.0元-start candidate) and efficiently returns via click[< prev] instead of needlessly re-searching.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_100",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "rationale": "Single-step turn 2 is a textbook wrong-item exit. Although 902330602065 offers a black kart boat option, its price (20000.0-23000.0元) vastly exceeds the explicit 70元 budget cap. The Teacher accurately cites two <=70元 candidates already visible on the previous search page (803049229306 at 53.0元 with jet/endurance/aluminum features, and 805740253654 at 32.0元) and efficiently returns via click[< prev] to check whether they offer black specs.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_101",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "rationale": "Single-step turn 1 cleanly selects a high-match candidate (681567430370, '正宗崖柏手串柏木手链太行山原木老料涯柏108颗珠子念珠佛珠男女', 39.0-168.0元) from the search results. All ID, title, price range, explicit requirements ('正宗崖柏手串', <=90元), and persona soft clues (male, 原木老料, 108颗) are accurately aligned, and the Teacher appropriately treats clicking as detail verification for specs and <=90元 pricing.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_102",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "rationale": "Single-step turn 1 accurately selects 610977565590 ('王致和红豆沙馅500g家用包子月饼蛋黄酥糕点面包烘焙馅料即食豆沙', 7.0元). It clearly distinguishes explicit hard requirements (home pastry red bean paste filling, ~10元) from persona soft preferences (王致和 brand, 500g, ready-to-eat, baking filling), with exact ID/title/price alignment and an appropriate verification goal on the detail page.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_103",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "rationale": "Single-step turn 1 accurately identifies the top 5 motorcycle fuel-line candidates starting at 3.0-4.0元 and clicks 848165450832 (4.0-10.0元), which matches motorcycle fuel line within the 5元 starting range and is the only listing explicitly noting the persona's '耐高温' preference. It honestly notes that color ('黑色') and exact spec price are not shown on the list page and enters the detail page to verify them. Sound under Rules 1, 2, 6, and 9.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_104",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "rationale": "Single-step turn 1 thoughtfully compares two strong candidates with exact IDs, titles, and prices: 877338830251 (10.0-25.0元, explicit '地狱绿' in title, straight-cut barrel bead) and 669764129989 (18.0-150.0元, glass bead starting within ~25元 budget and matching multiple specific recent searches: '无相墩子', '腰珠', '松石配珠'). Without elevating soft preferences over explicit constraints, the Teacher transparently acknowledges that 669764129989's title does not confirm '地狱绿' or 10mm pricing, enters it first to check SKU options, and states an explicit fallback to 877338830251 if hard constraints are not met. Sound under Rules 1, 2, 6, and 9.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_105",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "rationale": "Single-step turn 1 accurately selects 9368071616 ('CEZANNE倩诗丽倩丽双色鼻影高光盘修容粉立体提亮', 69.0元), matching the explicit nose contour/highlighter palette and ~70元 budget while aligning well with persona preferences for Japanese/Korean cosmetics and dual-color 3D highlighting/contouring palettes. It appropriately plans to verify shade options and actual spec price on the detail page.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    }
+  ],
+  "auditor_conversation_id": "828c8364-1042-42ad-a9bc-04b6758786d6"
+}

@@ -1,0 +1,121 @@
+{
+  "auditor_role": "independent_blind_semantic_auditor",
+  "batch_id": "consistency_reaudit_01",
+  "verdicts": [
+    {
+      "case_id": "case_a32_001",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "rationale": "Turn 2 accurately exits 795090403719 (flat 5.0元 with no整卷/weight spec, mismatching the 125元左右 budget and persona's single-coil 45斤 clues). Turn 3 selects 825604382426 (6.0-135.0元, matching 镀锌铁丝/建筑工地绑丝/搭大棚/包邮), Turn 4 selects '8号铁丝直径4.0mm 足45斤1卷装', and Turn 5 decisively buys after confirming single-group reference price 125元 (within range 6.0-135.0元) with no unchosen option groups or redundant subpage clicks. All turns satisfy Rules 1-11.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_002",
+      "double_subpage_justified": false,
+      "efficiency_caveats": [
+        "Turns 5-8 perform a 4-turn mechanical Features + Description double-subpage check (click[features] -> click[< prev] -> click[description] -> click[< prev]) even though the main page already clearly stated the brand (先正达世高), main active ingredient (苯醚甲环唑), fungicide target diseases, sole selected option (100g), and 32元 price matching 30元上下; the stated check for '有效成分占比' / '单一成分' was neither explicitly requested by the user nor resolved by the empty Features / title-only Description before buying."
+      ],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "rationale": "Turn 2 is a genuine wrong-item exit from 611178336131 (1000g at 267.0元, far above 30元上下). Turns 3-4 cleanly select 602160155440 and 100g (32元). However, Turns 5-8 execute an unnecessary 4-turn Features+Description double-subpage loop despite all explicit and persona requirements already being confirmed on the product page (and buying anyway after zero new info). Turn 9's final purchase Thought is clean and self-contained on the visible main-page evidence. Masking Turns 5-8 cleanly isolates the redundant subpage excursion.",
+      "recommended_mask_turns_0based": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Partial"
+    },
+    {
+      "case_id": "case_a32_007",
+      "double_subpage_justified": false,
+      "efficiency_caveats": [
+        "Turns 5-8 run a 4-turn Features + Description double-subpage loop whose primary stated targets (material, style, gifting) were already in the title, yielding no new information yet still proceeding to buy the flagged placeholder SKU."
+      ],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "rationale": "Although Turn 2 genuinely exits the 9894-11974元 gold bangle (far exceeding the 4000元 budget) and Turns 3-4 effectively search and open 873607566671, the product's sole SKU explicitly warns '【此项勿拍！非对应商品，直播间看货】'. After empty Features and title-only Description fail to clarify this warning, Turn 8 falsely asserts '无冲突信息', Turn 9 selects the '此项勿拍！非对应商品' option using a fabricated meta-rule ('按规则购买前需至少选择一个规格') that contradicts visible [规格说明], and Turn 10 buys it for 3999元 asserting '信息确认完毕' (despite other normal purchasable 独龙玉冰种飘花圆条送礼手镯 under 4000元 appearing in the search results). Because the substantive evidence defect and meta-rule leak compromise the final purchase decision itself, the trajectory is un-isolatable and rejected.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [
+        "Turns 8-10 ignore and contradict the explicit visible SKU warning '【此项勿拍！非对应商品，直播间看货】'—claiming '无冲突信息' (Turn 8) and '信息确认完毕' (Turn 10) while purchasing a non-corresponding placeholder livestream SKU for 3999元 (Rules 2 & 9).",
+        "Turn 9 states '按规则购买前需至少选择一个规格', leaking/inventing a meta-rule (Rule 10) that directly contradicts the visible V2.2 [规格说明] ('未涉及的页面规格组无需强行选择')."
+      ],
+      "verdict": "Reject"
+    },
+    {
+      "case_id": "case_a32_016",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "rationale": "Turn 1 accurately diagnoses price-word pollution in the student's search results and returns to search. Turn 2 writes a clean, noise-free query leveraging explicit requirements and persona search clues. Turn 3 selects top match 861988266210 (399.0元), Turn 4 selects '奶油黄 | 顶配版【高端芯片+hifi立体音质】', and Turn 5 buys cleanly at fixed price 399元 with all option groups selected and zero redundant subpages. All turns are semantically sound and efficient.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_021",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "rationale": "Turn 2 genuinely exits 920299306679 because its opaque numbered options (1#-17#) provide no weight or per-gram price to verify <=200元/克 while 919657672308 on the search list directly fits explicit and persona cues. Turn 3 opens 919657672308, Turn 4 selects '富甲200一克' confirming 200元/克, and Turn 5 buys cleanly while properly citing the single-group reference price (200元 within range 200.0-262.0元) without redundant subpage clicks. All turns satisfy Rules 1-11.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_043",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "rationale": "Single-step turn cleanly exits 795088896933 ('EB老鹰国产电吉他琴弦', shop '国产琴弦', 16.0-19.0元), which visibly conflicts with the explicit '正品' and '预算100元左右' requirements, and accurately cites three verified higher-match candidates from the visible search results (98-133元, 104-278元, 89-249元) before returning via click[< prev]. Zero defects.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_056",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [
+        3
+      ],
+      "rationale": "Turns 1-2 reasonably inspect 889287552166 and check '60*195*1.2厘米平滑款'; Turn 3 genuinely exits upon seeing 407元 (far exceeding 230元左右). Turns 4-6 inspect 851655007104, select '实心楠竹：60*195*1.2 cm（平滑款）' (229元 reference), and explicitly select the single-value '尺寸: 其他' option. Turn 7 exemplarily follows Rule 3 by transparently reporting both single-group reference prices (229元 and 100元) alongside the range (48.0-593.0元), acknowledging they do not guarantee final checkout price, and prudently buying with zero redundant subpage clicks.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_074",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "rationale": "Given the student already opened the only adult summer/autumn dress under 40元 (943173271890, 39元, matching all explicit requirements and persona search cues) and selected size M, Turn 3 cleanly selects the sole remaining unselected option '颜色分类: 盲盒颜色随意' and Turn 4 decisively purchases at 39元. All facts stated are accurate with zero substantive or efficiency defects (only a minor style note that the title's '瑕疵' clearance label is not explicitly mentioned).",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [
+        "Turns 3-4 do not explicitly mention the title's '瑕疵' clearance indicator when noting the dress matches requirements, though the user did not forbid clearance/imperfect items and all stated facts remain accurate."
+      ],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    }
+  ],
+  "auditor_conversation_id": "e3a7b472-a88d-4712-bbae-b73b94f6029f"
+}

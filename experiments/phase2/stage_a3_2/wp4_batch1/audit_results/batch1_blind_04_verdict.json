@@ -1,0 +1,121 @@
+{
+  "auditor_role": "blind_semantic_quality_auditor_stage_a3_2",
+  "batch_id": "batch1_blind_04",
+  "verdicts": [
+    {
+      "case_id": "case_a32_051",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "rationale": "Turn 1 cleanly distinguishes the explicit requirement (60元左右防晒霜) from persona soft preferences (男/户外/防晒修护/SPF50/喷雾/面部躯干通用), accurately quotes item 911348429532's exact title and 61.0 reference price, and enters the detail page to verify options, capacity, and actual price. No substantive or efficiency defects.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_052",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "rationale": "Turn 1 accurately separates explicit requirements (德国进口暖气系统排水阀、30元上下) from persona soft clues (铜材质、近期搜索、关注店铺), faithfully describes the top four visible results marked 德国进口, and rationally clicks high-match candidate 907063095938 (28.0-43.0元) to inspect SKU details, diameter, store, and per-option prices. Compliant with Rules 1-11.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_053",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "rationale": "Turn 1 rigorously distinguishes hard constraints (手机/平板/电脑/Switch/PS适配、黑色、400元以内) from persona soft preferences (散热、霍尔摇杆、拉伸), accurately compares 911721241244 (356.0-436.0元) against over-budget 793661684727 (599.0起), and explicitly notes that PS support, black SKU availability, and SKU price remain unconfirmed on the list page, justifying a targeted click-in verification.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_054",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "rationale": "Turn 1 clearly distinguishes explicit constraints (黑色、家庭影院回音壁音响、<=18000元) from recent-search soft clues (Dione型号、全景声3D环绕、国行全新未拆封), accurately cites 857321223887's title and 15555.0-23559.0元 reference range, and enters the detail page to verify black color and within-budget SKU options. Clean and well-grounded.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_055",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "rationale": "Turn 1 accurately separates the explicit requirement (洗地机、<=5800元) from persona soft preferences (添可3.0LCD、新品、吸拖一体、可躺平), accurately cites 895710494298's title and 4220.0-6539.0元 range (lower bound within budget), and clicks in to verify specific SKU configuration and pricing. No defects.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_056",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [
+        3
+      ],
+      "rationale": "All 7 supervised turns are causally grounded and efficient. Turn 1 rationally inspects 889287552166 (explicitly titled 楠竹); Turn 2 checks the persona-aligned 60*195*1.2厘米平滑款 SKU; Turn 3 is a genuine visible-evidence-supported wrong-item exit (407元 clearly exceeds ~230元 budget) to inspect lower-priced candidate 851655007104; Turns 4-6 locate 实心楠竹：60*195*1.2 cm（平滑款） (229元 reference price) and explicitly select the single-option unselected 尺寸: 其他 group; Turn 7 handles the 229->100 reference price jump per Rule 3 by reporting both single-group reference prices, the 48.0-593.0 entry range, and the non-final-checkout-price caveat before buying.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_057",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "rationale": "Turns 1-4 cleanly verify every explicit requirement (全新 via 原包全新fp-530kiii+, 针式打印机 & 必须能打印发票 via title 平推发票, ~900元 budget via 880元 single-group reference price and 328.0-880.0元 entry range) while properly selecting the single-option 套餐: 官方标配 group and explicitly noting the non-final-checkout-price caveat per Rule 3. Zero redundancy or fabrication.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_058",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "rationale": "Turns 1-4 accurately match the explicit requirement (PH试纸检测套装, <=7元) and persona clue (含蓝石蕊红石蕊碘化钾PH试纸检测套装) by selecting the only multi-book set option (蓝石芯、红石芯、碘化钾试纸 各1本) and the single-option 规格类型: ph试纸 on item 870840381729. Both single-group reference prices are 7元 and the entire product's entry range ceiling is 7.0元 (no price jump, no final-price overclaim). Minor style caveat only on Turn 4 for not explicitly restating the non-final-checkout-price disclaimer on a two-group item, though the phrasing carefully cites 单项参考标价 and 进页区间价2.0至7.0元.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [
+        "Turn 4 (assistant_turn_0based=4): On a 2-attribute-group product, although there was no price jump and both the single-group reference price (7元) and full entry range ceiling (2.0-7.0元) are within the 7元 cap, explicitly adding a brief '非保证最终结算价' caveat would make Rule 3 calibration even stricter."
+      ],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_059",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "rationale": "Turns 1-3 cleanly verify all explicit constraints (可连接笔记本电脑 via title, 银色 via nvme硬盘盒-9210主控【银色】+双c线, 移动硬盘盒, <=50元 via 47元 single-group reference price and 22.0-47.0元 entry range on a single-attribute-group item) and align with persona soft clues (M.2 NVMe, 3.1, 9210主控, 双C线) before buying decisively with zero redundancy.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_060",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "rationale": "Turns 1-4 cleanly verify all explicit requirements (大童男孩运动鞋, 米灰 | 浅棕, 209元 fixed price fitting ~200元 budget) and properly treat 32码 as a persona recent-search clue rather than an explicit instruction constraint. Both attribute groups are explicitly selected and purchase is executed cleanly with no redundant actions or factual defects.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    }
+  ],
+  "auditor_conversation_id": "5691ca23-5cee-4f4a-ae08-38942588f085"
+}

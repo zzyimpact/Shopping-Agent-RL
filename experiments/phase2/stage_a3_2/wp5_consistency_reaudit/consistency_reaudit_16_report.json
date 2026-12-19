@@ -1,0 +1,226 @@
+{
+  "schema_version": "stage-a3_2-consistency-reaudit-report-v1",
+  "n_cases_reaudited": 16,
+  "exact_3way_agreement_count": 15,
+  "exact_3way_agreement_pct": 93.75,
+  "binary_admissibility_agreement_count": 15,
+  "binary_admissibility_agreement_pct": 93.75,
+  "primary_full_vs_second_reject_count": 0,
+  "primary_full_vs_second_partial_count": 0,
+  "scope_disclaimer": "Consistency metrics apply strictly to this 16-case stratified sample and the two independent blind auditor passes; they must NOT be extrapolated as a zero miss rate over the entire master pool.",
+  "comparisons": [
+    {
+      "case_id": "case_a32_001",
+      "primary_verdict": "Full",
+      "second_opinion_verdict": "Full",
+      "exact_match": true,
+      "admissibility_match": true,
+      "primary_mask": [],
+      "second_mask": [],
+      "second_substantive_defects": [],
+      "second_efficiency_caveats": []
+    },
+    {
+      "case_id": "case_a32_002",
+      "primary_verdict": "Partial",
+      "second_opinion_verdict": "Partial",
+      "exact_match": true,
+      "admissibility_match": true,
+      "primary_mask": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "second_mask": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "second_substantive_defects": [],
+      "second_efficiency_caveats": [
+        "Turns 5-8 perform a 4-turn mechanical Features + Description double-subpage check (click[features] -> click[< prev] -> click[description] -> click[< prev]) even though the main page already clearly stated the brand (先正达世高), main active ingredient (苯醚甲环唑), fungicide target diseases, sole selected option (100g), and 32元 price matching 30元上下; the stated check for '有效成分占比' / '单一成分' was neither explicitly requested by the user nor resolved by the empty Features / title-only Description before buying."
+      ]
+    },
+    {
+      "case_id": "case_a32_007",
+      "primary_verdict": "Partial",
+      "second_opinion_verdict": "Reject",
+      "exact_match": false,
+      "admissibility_match": false,
+      "primary_mask": [
+        8,
+        9,
+        10
+      ],
+      "second_mask": [],
+      "second_substantive_defects": [
+        "Turns 8-10 ignore and contradict the explicit visible SKU warning '【此项勿拍！非对应商品，直播间看货】'—claiming '无冲突信息' (Turn 8) and '信息确认完毕' (Turn 10) while purchasing a non-corresponding placeholder livestream SKU for 3999元 (Rules 2 & 9).",
+        "Turn 9 states '按规则购买前需至少选择一个规格', leaking/inventing a meta-rule (Rule 10) that directly contradicts the visible V2.2 [规格说明] ('未涉及的页面规格组无需强行选择')."
+      ],
+      "second_efficiency_caveats": [
+        "Turns 5-8 run a 4-turn Features + Description double-subpage loop whose primary stated targets (material, style, gifting) were already in the title, yielding no new information yet still proceeding to buy the flagged placeholder SKU."
+      ]
+    },
+    {
+      "case_id": "case_a32_016",
+      "primary_verdict": "Full",
+      "second_opinion_verdict": "Full",
+      "exact_match": true,
+      "admissibility_match": true,
+      "primary_mask": [],
+      "second_mask": [],
+      "second_substantive_defects": [],
+      "second_efficiency_caveats": []
+    },
+    {
+      "case_id": "case_a32_021",
+      "primary_verdict": "Full",
+      "second_opinion_verdict": "Full",
+      "exact_match": true,
+      "admissibility_match": true,
+      "primary_mask": [],
+      "second_mask": [],
+      "second_substantive_defects": [],
+      "second_efficiency_caveats": []
+    },
+    {
+      "case_id": "case_a32_023",
+      "primary_verdict": "Reject",
+      "second_opinion_verdict": "Reject",
+      "exact_match": true,
+      "admissibility_match": true,
+      "primary_mask": [],
+      "second_mask": [],
+      "second_substantive_defects": [
+        "Turns 7-9: Buys '喷头滤网100个' (nozzle filter-screen accessories) for a user explicitly requesting 100 '喷头' (nozzles), directly contradicting its own Turns 4-5 diagnosis ('属于滤网配件而非整套喷头本体') and rationalizing the wrong product category in Turn 9 as meeting all requirements (Rules 1, 4, 9)."
+      ],
+      "second_efficiency_caveats": [
+        "Turns 4-8: Redundant round-trip leaving 930976445791 after checking '喷头滤网100个' (45 RMB) and later re-entering the same listing to re-click the exact same SKU without inspecting any other search candidates."
+      ]
+    },
+    {
+      "case_id": "case_a32_036",
+      "primary_verdict": "Partial",
+      "second_opinion_verdict": "Partial",
+      "exact_match": true,
+      "admissibility_match": true,
+      "primary_mask": [
+        2,
+        6
+      ],
+      "second_mask": [
+        2,
+        6
+      ],
+      "second_substantive_defects": [
+        "Turn 6: Misread fixed list price 85.0 of 829240454218 as potentially having <=80 RMB SKUs ('确认...各规格实际价格是否在80元以内'), contradicting its own Turn 4 recognition that 85 RMB exceeds the hard 80 RMB budget."
+      ],
+      "second_efficiency_caveats": [
+        "Turn 2: Prematurely exited already-suitable 757830497902 by overlooking its visible '升级版（日版）' SKUs and relying on soft preference ('哑光而非光泽感'), initiating a 10-turn round-trip back to the exact same item (Rule 7).",
+        "Turn 6: Redundant click into an already-known over-budget fixed-price (85.0 RMB) item.",
+        "Turn 8: Reintroduced cross-category noise via '多用途' right after diagnosing '多功能' noise in Turn 4."
+      ]
+    },
+    {
+      "case_id": "case_a32_043",
+      "primary_verdict": "Full",
+      "second_opinion_verdict": "Full",
+      "exact_match": true,
+      "admissibility_match": true,
+      "primary_mask": [],
+      "second_mask": [],
+      "second_substantive_defects": [],
+      "second_efficiency_caveats": []
+    },
+    {
+      "case_id": "case_a32_056",
+      "primary_verdict": "Full",
+      "second_opinion_verdict": "Full",
+      "exact_match": true,
+      "admissibility_match": true,
+      "primary_mask": [],
+      "second_mask": [],
+      "second_substantive_defects": [],
+      "second_efficiency_caveats": []
+    },
+    {
+      "case_id": "case_a32_074",
+      "primary_verdict": "Full",
+      "second_opinion_verdict": "Full",
+      "exact_match": true,
+      "admissibility_match": true,
+      "primary_mask": [],
+      "second_mask": [],
+      "second_substantive_defects": [],
+      "second_efficiency_caveats": []
+    },
+    {
+      "case_id": "case_a32_076",
+      "primary_verdict": "Full",
+      "second_opinion_verdict": "Full",
+      "exact_match": true,
+      "admissibility_match": true,
+      "primary_mask": [],
+      "second_mask": [],
+      "second_substantive_defects": [],
+      "second_efficiency_caveats": []
+    },
+    {
+      "case_id": "case_a32_092",
+      "primary_verdict": "Full",
+      "second_opinion_verdict": "Full",
+      "exact_match": true,
+      "admissibility_match": true,
+      "primary_mask": [],
+      "second_mask": [],
+      "second_substantive_defects": [],
+      "second_efficiency_caveats": []
+    },
+    {
+      "case_id": "case_a32_098",
+      "primary_verdict": "Full",
+      "second_opinion_verdict": "Full",
+      "exact_match": true,
+      "admissibility_match": true,
+      "primary_mask": [],
+      "second_mask": [],
+      "second_substantive_defects": [],
+      "second_efficiency_caveats": []
+    },
+    {
+      "case_id": "case_a32_111",
+      "primary_verdict": "Full",
+      "second_opinion_verdict": "Full",
+      "exact_match": true,
+      "admissibility_match": true,
+      "primary_mask": [],
+      "second_mask": [],
+      "second_substantive_defects": [],
+      "second_efficiency_caveats": []
+    },
+    {
+      "case_id": "case_a32_116",
+      "primary_verdict": "Full",
+      "second_opinion_verdict": "Full",
+      "exact_match": true,
+      "admissibility_match": true,
+      "primary_mask": [],
+      "second_mask": [],
+      "second_substantive_defects": [],
+      "second_efficiency_caveats": []
+    },
+    {
+      "case_id": "case_a32_129",
+      "primary_verdict": "Full",
+      "second_opinion_verdict": "Full",
+      "exact_match": true,
+      "admissibility_match": true,
+      "primary_mask": [],
+      "second_mask": [],
+      "second_substantive_defects": [],
+      "second_efficiency_caveats": []
+    }
+  ]
+}

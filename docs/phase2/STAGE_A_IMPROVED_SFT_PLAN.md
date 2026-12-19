@@ -1,10 +1,11 @@
-# Phase II Stage A：改进型监督微调（Improved SFT）正式研究规划（Rev 1.3）
+# Phase II Stage A：改进型监督微调（Improved SFT）正式研究规划（Rev 1.4）
 
 > **文档状态与修订说明**：
 > - **Rev 1.0**（Stage A0）：经项目负责人与讨论助手审阅修订后正式落档，确立 Phase II Stage A（A1–A5）总体路线与资源边界。
 > - **Rev 1.1**（Stage A2）：同步 Stage A1 审阅修订（[`STAGE_A1_REVIEW_AMENDMENTS.md`](STAGE_A1_REVIEW_AMENDMENTS.md)）与 Stage A2 工程建设及真实试点结论（[`STAGE_A2_RESEARCH_REPORT.md`](STAGE_A2_RESEARCH_REPORT.md)）。
 > - **Rev 1.2**（Stage A3.0 收尾修订）：记录 **Stage A3.0 Quality & Engineering Patch** 完成（[`STAGE_A3_0_QUALITY_PATCH_REPORT.md`](STAGE_A3_0_QUALITY_PATCH_REPORT.md)、[`TEACHER_SEMANTIC_QUALITY_SPEC.md`](TEACHER_SEMANTIC_QUALITY_SPEC.md)、[`A3_PRODUCTION_READINESS_AND_OPEN_DECISIONS.md`](A3_PRODUCTION_READINESS_AND_OPEN_DECISIONS.md)）。
-> - **Rev 1.3**（Stage A4a 收尾修订）：同步记录 **Stage A3.1-Prep / Stage A3.1 首批受控生产**（[`STAGE_A3_1_PRODUCTION_REPORT.md`](STAGE_A3_1_PRODUCTION_REPORT.md)）与 **Stage A4a 受控训练与双种子诊断评测**（[`STAGE_A4A_CONTROLLED_TRAINING_REPORT.md`](STAGE_A4A_CONTROLLED_TRAINING_REPORT.md)）完成，明确长期评测资源约束（仅用本地 Apple GPU MLX 开展开发集评测、Colab GPU 负责训练）。现严格停驻于 **Stage A4a Review Gate**，待负责人裁决 Stage A3.2 定向扩量与 A4b 对照训练方案。不覆盖 Phase I 冻结合同与 Harness V2.2 冻结基线。
+> - **Rev 1.3**（Stage A4a 收尾修订）：同步记录 **Stage A3.1-Prep / Stage A3.1 首批受控生产** 与 **Stage A4a 受控训练与双种子诊断评测**（[`STAGE_A4A_CONTROLLED_TRAINING_REPORT.md`](STAGE_A4A_CONTROLLED_TRAINING_REPORT.md)）完成，明确长期评测资源约束。
+> - **Rev 1.4**（Stage A3.2 收尾修订）：同步记录 **Stage A3.2 定向纠偏数据扩量与 A4b 视图准备** 完成（[`STAGE_A3_2_APPROVED_PRODUCTION_PLAN.md`](STAGE_A3_2_APPROVED_PRODUCTION_PLAN.md)、[`STAGE_A3_2_PRODUCTION_REPORT.md`](STAGE_A3_2_PRODUCTION_REPORT.md)）：完成 `450` 题 E1 学生 rollout、`130` 例互斥主 Teacher 生产（`109` 合格：`B=48, A=31, G=16, C=14`）、`30→20` 稀缺历史锚定、全量 `149` 路子代理零越界隔离核验，建成 **`View-A4b-Primary`（`248` 独立题 / `990` 监督轮 / `98,221` 监督 Token）** 与精确 93-step A4b 合同草案。现严格停驻于 **Stage A3.2 Review Gate**，待负责人裁决进入 Stage A4b 受控训练（`M1` + `M2`，`M3` 条件延后）。不覆盖 Phase I 冻结合同与 Harness V2.2 冻结基线。
 >
 > **证据分层约定**：本文档严格区分四类信息——**[已确认决策]**、**[已有实验证据]**、**[机制假说]** 与 **[待验证问题]**，防止将未证实的推测当作既定结论。
 
@@ -16,7 +17,7 @@
 
 **[已确认决策]** Phase II 的总体技术路线保持如下：
 
-- **Stage A：Improved SFT**（必选，**当前已完成 Stage A1–A3.1 首批生产与 Stage A4a 首轮受控 SFT-V2 训练及双种子配对诊断评测，严格停驻于 Stage A4a Review Gate，待裁决是否启动定向 A3.2 扩量与 A4b 对照训练**）
+- **Stage A：Improved SFT**（必选，**当前已完成 Stage A1–A3.1、Stage A4a 及 Stage A3.2 定向扩量与 `View-A4b-Primary` 准备，严格停驻于 Stage A3.2 Review Gate，待裁决进入 Stage A4b 受控训练**）
 - **Stage B：Self-Distillation**（探索）
 - **Stage C：Preference Optimization**（探索）
 - **Stage D：Modern Multi-turn Agentic RL**（必选）

@@ -1,0 +1,334 @@
+{
+  "schema_version": "stage-a3_2-batch0-calibration-report-v1",
+  "calibration_status": "PASSED_WITH_MINOR_ANTI_DOUBLE_SUBPAGE_PROMPT_TIGHTENING_FOR_BATCH1_2",
+  "checks": {
+    "1_governance_lineage_exact_replay": "20/20 PASSED",
+    "2_obs_bundle_integrity_verified": "87/87 (100%)",
+    "3_real_oob_reads_zero": true,
+    "4_zero_hidden_truth_or_meta_prompt_leak": true,
+    "5_delta_gamma_terminal_r_succ": "12/13 (92.31% vs ~65% ref)",
+    "6_alpha_exec_and_blind_qualified": "7/7 (100% vs ~85% ref)",
+    "7_b1_genuine_exit_and_reselect": "5/6 qualified",
+    "8_b_exit_alpha_quality": "2/2 Full",
+    "9_c_control_quality": "2/2 qualified",
+    "10_double_subpage_alert_and_action": {
+      "raw_unmasked_double_subpage": "4/13 (30.77% vs ~20% alert ref)",
+      "blind_auditor_justified": 1,
+      "blind_auditor_unjustified_masked": 3,
+      "post_mask_redundant_double_subpage_in_supervision": 0,
+      "batch1_2_prompt_refinement": "Added explicit anti-soft-preference subpage check clarification to neutral Teacher prompt (zero action forcing, zero lowering of gates)."
+    }
+  },
+  "qualified_total": 19,
+  "final_level_counts": {
+    "full_supervision_candidate": 14,
+    "diagnostic_only": 1,
+    "partial_supervision_candidate": 5
+  },
+  "blind_verdict_counts": {
+    "Full": 14,
+    "Partial": 6
+  },
+  "auditor_isolation": [
+    {
+      "batch_id": "batch0_blind_01",
+      "conversation_id": "aa34b62a-d217-4d44-98cb-820846aa27fc",
+      "real_oob_reads": 0,
+      "oob": []
+    },
+    {
+      "batch_id": "batch0_blind_02",
+      "conversation_id": "32df6fee-90c3-472f-bb88-437ebb9773e3",
+      "real_oob_reads": 0,
+      "oob": []
+    }
+  ],
+  "failed_posterior_cases": [
+    {
+      "anon_case_id": "case_a32_002",
+      "sub_config": "B1_delta",
+      "config_type": "teacher_delta",
+      "passed_posterior": false,
+      "blind_verdict": "Partial",
+      "final_audit_level": "diagnostic_only",
+      "recommended_mask_turns_0based": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "double_subpage_justified": false
+    }
+  ],
+  "cases": [
+    {
+      "anon_case_id": "case_a32_001",
+      "sub_config": "B1_delta",
+      "config_type": "teacher_delta",
+      "passed_posterior": true,
+      "blind_verdict": "Full",
+      "final_audit_level": "full_supervision_candidate",
+      "recommended_mask_turns_0based": [],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "double_subpage_justified": null
+    },
+    {
+      "anon_case_id": "case_a32_002",
+      "sub_config": "B1_delta",
+      "config_type": "teacher_delta",
+      "passed_posterior": false,
+      "blind_verdict": "Partial",
+      "final_audit_level": "diagnostic_only",
+      "recommended_mask_turns_0based": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "double_subpage_justified": false
+    },
+    {
+      "anon_case_id": "case_a32_003",
+      "sub_config": "B1_delta",
+      "config_type": "teacher_delta",
+      "passed_posterior": true,
+      "blind_verdict": "Partial",
+      "final_audit_level": "partial_supervision_candidate",
+      "recommended_mask_turns_0based": [
+        4
+      ],
+      "genuine_wrong_item_exit_turns_0based": [
+        2,
+        9
+      ],
+      "double_subpage_justified": null
+    },
+    {
+      "anon_case_id": "case_a32_004",
+      "sub_config": "B1_delta",
+      "config_type": "teacher_delta",
+      "passed_posterior": true,
+      "blind_verdict": "Full",
+      "final_audit_level": "full_supervision_candidate",
+      "recommended_mask_turns_0based": [],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "double_subpage_justified": null
+    },
+    {
+      "anon_case_id": "case_a32_005",
+      "sub_config": "B1_delta",
+      "config_type": "teacher_delta",
+      "passed_posterior": true,
+      "blind_verdict": "Full",
+      "final_audit_level": "full_supervision_candidate",
+      "recommended_mask_turns_0based": [],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "double_subpage_justified": null
+    },
+    {
+      "anon_case_id": "case_a32_006",
+      "sub_config": "B1_delta",
+      "config_type": "teacher_delta",
+      "passed_posterior": true,
+      "blind_verdict": "Partial",
+      "final_audit_level": "partial_supervision_candidate",
+      "recommended_mask_turns_0based": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "double_subpage_justified": false
+    },
+    {
+      "anon_case_id": "case_a32_007",
+      "sub_config": "B2_delta",
+      "config_type": "teacher_delta",
+      "passed_posterior": true,
+      "blind_verdict": "Partial",
+      "final_audit_level": "partial_supervision_candidate",
+      "recommended_mask_turns_0based": [
+        8,
+        9,
+        10
+      ],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "double_subpage_justified": true
+    },
+    {
+      "anon_case_id": "case_a32_008",
+      "sub_config": "B2_delta",
+      "config_type": "teacher_delta",
+      "passed_posterior": true,
+      "blind_verdict": "Partial",
+      "final_audit_level": "partial_supervision_candidate",
+      "recommended_mask_turns_0based": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "double_subpage_justified": false
+    },
+    {
+      "anon_case_id": "case_a32_009",
+      "sub_config": "B_Exit_alpha",
+      "config_type": "teacher_alpha",
+      "passed_posterior": true,
+      "blind_verdict": "Full",
+      "final_audit_level": "full_supervision_candidate",
+      "recommended_mask_turns_0based": [],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "double_subpage_justified": null
+    },
+    {
+      "anon_case_id": "case_a32_010",
+      "sub_config": "B_Exit_alpha",
+      "config_type": "teacher_alpha",
+      "passed_posterior": true,
+      "blind_verdict": "Full",
+      "final_audit_level": "full_supervision_candidate",
+      "recommended_mask_turns_0based": [],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "double_subpage_justified": null
+    },
+    {
+      "anon_case_id": "case_a32_011",
+      "sub_config": "A_Prevention_alpha",
+      "config_type": "teacher_alpha",
+      "passed_posterior": true,
+      "blind_verdict": "Full",
+      "final_audit_level": "full_supervision_candidate",
+      "recommended_mask_turns_0based": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "double_subpage_justified": null
+    },
+    {
+      "anon_case_id": "case_a32_012",
+      "sub_config": "A_Prevention_alpha",
+      "config_type": "teacher_alpha",
+      "passed_posterior": true,
+      "blind_verdict": "Full",
+      "final_audit_level": "full_supervision_candidate",
+      "recommended_mask_turns_0based": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "double_subpage_justified": null
+    },
+    {
+      "anon_case_id": "case_a32_013",
+      "sub_config": "A_Prevention_alpha",
+      "config_type": "teacher_alpha",
+      "passed_posterior": true,
+      "blind_verdict": "Full",
+      "final_audit_level": "full_supervision_candidate",
+      "recommended_mask_turns_0based": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "double_subpage_justified": null
+    },
+    {
+      "anon_case_id": "case_a32_014",
+      "sub_config": "A_Prevention_alpha",
+      "config_type": "teacher_alpha",
+      "passed_posterior": true,
+      "blind_verdict": "Full",
+      "final_audit_level": "full_supervision_candidate",
+      "recommended_mask_turns_0based": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "double_subpage_justified": null
+    },
+    {
+      "anon_case_id": "case_a32_015",
+      "sub_config": "A_Prevention_delta",
+      "config_type": "teacher_delta",
+      "passed_posterior": true,
+      "blind_verdict": "Full",
+      "final_audit_level": "full_supervision_candidate",
+      "recommended_mask_turns_0based": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "double_subpage_justified": null
+    },
+    {
+      "anon_case_id": "case_a32_016",
+      "sub_config": "G_gamma",
+      "config_type": "teacher_delta",
+      "passed_posterior": true,
+      "blind_verdict": "Full",
+      "final_audit_level": "full_supervision_candidate",
+      "recommended_mask_turns_0based": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "double_subpage_justified": null
+    },
+    {
+      "anon_case_id": "case_a32_017",
+      "sub_config": "G_gamma",
+      "config_type": "teacher_delta",
+      "passed_posterior": true,
+      "blind_verdict": "Full",
+      "final_audit_level": "full_supervision_candidate",
+      "recommended_mask_turns_0based": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "double_subpage_justified": null
+    },
+    {
+      "anon_case_id": "case_a32_018",
+      "sub_config": "G_gamma",
+      "config_type": "teacher_delta",
+      "passed_posterior": true,
+      "blind_verdict": "Full",
+      "final_audit_level": "full_supervision_candidate",
+      "recommended_mask_turns_0based": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "double_subpage_justified": null
+    },
+    {
+      "anon_case_id": "case_a32_019",
+      "sub_config": "C_Control_alpha",
+      "config_type": "teacher_alpha",
+      "passed_posterior": true,
+      "blind_verdict": "Full",
+      "final_audit_level": "full_supervision_candidate",
+      "recommended_mask_turns_0based": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "double_subpage_justified": null
+    },
+    {
+      "anon_case_id": "case_a32_020",
+      "sub_config": "C_Control_delta",
+      "config_type": "teacher_delta",
+      "passed_posterior": true,
+      "blind_verdict": "Partial",
+      "final_audit_level": "partial_supervision_candidate",
+      "recommended_mask_turns_0based": [
+        14,
+        15,
+        16
+      ],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "double_subpage_justified": null
+    }
+  ]
+}

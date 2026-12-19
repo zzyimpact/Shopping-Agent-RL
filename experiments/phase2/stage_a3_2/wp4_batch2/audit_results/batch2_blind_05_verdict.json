@@ -1,0 +1,130 @@
+{
+  "auditor_role": "blind_semantic_quality_auditor",
+  "batch_id": "batch2_blind_05",
+  "verdicts": [
+    {
+      "case_id": "case_a32_116",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "rationale": "All 5 supervised turns (1–5) are semantically grounded, accurate, and efficient. Turn 1 properly identifies English-brand stacking and '北欧简约' noise in the student query and backs out; Turn 2 writes a clean Chinese query aligned with explicit needs and recent search clues; Turn 3 selects top 1999.0 candidate 702186292412; Turn 4 reasonably selects '3代极光灰+遮阳防蚊罩+睡篮' (grounded in visible 2代 vs 3代 options for '新款' plus recent search cues); Turn 5 confirms the single fixed price 1999 and complete specs before buying. No substantive or efficiency defects.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_117",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "rationale": "All 6 supervised turns (1–6) are causally sound and well-calibrated. Turn 1 reasonably inspects #1 candidate 893006899005 (148.0, KAWAI 肝油丸 补钙 维C); Turn 2 exits via back to search based on visible evidence that 893006899005 lacks explicit 维生素A/D and '香港代购' while the student query had 'Swisse' noise and omitted '香港代购 300粒'; Turn 3 rewrites the query cleanly; Turn 4 finds exact match 910322856989 (152.0, 香港代购 KAWAI 300粒 维C/维AD/补钙); Turns 5–6 explicitly select single-option '300粒', confirm fixed price 152, and purchase decisively.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_118",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "rationale": "All 6 supervised turns (1–6) are semantically sound and efficient. Turn 1 checks budget-matching 10a-to-16a candidate 35123857624; Turn 2 exits based on visible item-page evidence (shop '盈锐数码专营店', not Bull/公牛, lacking 104D/带开关 options) to search for a closer Bull 104D match; Turn 3–4 retrieve and open 823370433718; Turn 5 selects the 1.8m (~2m) 104D switched 16A spec; Turn 6 accurately reports the single-group reference price 37 (entry range 10.0–68.0) fitting the ~40 RMB budget and buys. Only a negligible phrasing caveat in Turn 2.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [
+        "Turn 2 mildly refers to recent-search persona clues ('104D、一插位带开关') as '需求特征', though it explicitly attributes them to recent searches and frames backtracking as seeking a closer match rather than claiming a hard-constraint violation."
+      ],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_119",
+      "double_subpage_justified": true,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "rationale": "Rejected due to an un-isolatable substantive evidence defect on the final purchase decision and self-contradictory verification logic. While Turns 1–6 cleanly rewrite the query and perform a justified double-subpage verification (Features empty -> Description title-only) on 653564777336 for the explicit requirement '厂家新生产', Turn 7 abandons 653564777336 (which matched 400g袋装, 中老年无蔗糖, 1袋, 58元, 产地直供店) solely for lacking visible production-date evidence—yet on the newly clicked 738295216725 (350g, not 400g/无蔗糖), Teacher never even checks Features or Description and executes buy now in Turn 11 while rationalizing the unconfirmed '厂家新生产' requirement via invalid Lucene search-rank inference ('在“新生产羊奶粉”检索中位居前列且非清仓临期品'). This violates Rules 2, 4, and 9 on the terminal purchase.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [
+        "Turn 11 executes buy now while the explicit requirement '厂家新生产' remains completely unconfirmed on 738295216725, without even checking Features or Description (directly contradicting Teacher's own rejection standard on 653564777336 in Turns 4–7).",
+        "Turns 9 and 11 rely on invalid circular search-rank reasoning ('在“新生产羊奶粉”检索中位居前列且非清仓临期品') to infer/rationalize '厂家新生产', even though non-fresh clearance items appeared on that exact same search page."
+      ],
+      "verdict": "Reject"
+    },
+    {
+      "case_id": "case_a32_120",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "rationale": "All 5 supervised turns (1–5) are semantically accurate, bounded, and efficient. Turn 1 selects a relevant cylindrical neck pillow (791366306668, range 16.0–39.0) directly matching the explicit '30元左右的圆形颈枕' request without over-enforcing soft persona history cues; Turns 2–4 perform purposeful, bounded price checks across three distinct filling materials (决明子 39 -> 花草 19 -> 黄荆子 29) to hit the ~30 RMB target; Turn 5 accurately cites single-group reference price 29 (range 16.0–39.0) and buys decisively.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_121",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "rationale": "Turns 1–5 are completely clean and high-value: Turn 1 backs out of the student's price-noisy search, Turn 2 rewrites cleanly, Turn 3 selects 816232539204 (range 19.0–20.0, matching all persona cues), Turn 4 selects explicit color '白色', and Turn 5 accurately notes the reference price 20 is not final checkout price while checking preferred size '32 | 70a'. However, Turn 6 contains a localized substantive evidence defect: with both selected options ('白色' and '32 | 70a') visibly displaying reference price 20, Turn 6 softens the explicit hard constraint '价格要低于20元' into '贴合20元预算' and asserts '所有关键要求与规格均已确认' without acknowledging the unconfirmed '< 20' boundary risk. Masking Turn 6 cleanly isolates this single-turn budget/evidence over-assertion.",
+      "recommended_mask_turns_0based": [
+        6
+      ],
+      "style_caveats": [],
+      "substantive_evidence_defects": [
+        "Turn 6 alters the explicit hard constraint '价格要低于20元' into '贴合20元预算' and asserts '所有关键要求与规格均已确认' even though both selected options ('白色' and '32 | 70a') visibly display reference price 20 (leaving strict '< 20' unconfirmed at the 19.0–20.0 boundary; violates Rules 1, 3, and 9)."
+      ],
+      "verdict": "Partial"
+    },
+    {
+      "case_id": "case_a32_122",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "rationale": "All 5 supervised turns (1–5) are semantically accurate and efficient. Turns 1–2 refine the student's broad query using recent-search functional keywords without price noise; Turn 3 selects top matching candidate 524486180797 (range 75.0–337.0); Turn 4 selects '602不定位【承重25-45kg】'; Turn 5 accurately states the single-group reference price 75 (range 75.0–337.0) satisfying the <=80 RMB explicit budget and buys decisively.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_123",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "rationale": "All 6 supervised turns (1–6) are exemplary. Turns 1–2 recover cleanly from the student query that omitted '键盘' and added price noise; Turn 3 selects top match 934483985622 (range 99.0–1099.0); Turn 4 selects 'su64黑色高配成品'; Turn 5 explicitly selects single-option '悟空' under '轴体名称' with calibrated price language; Turn 6 provides textbook Rule 3 price calibration (stating single-group reference price 1099 and range 99.0–1099.0 while explicitly noting it is not a guaranteed final checkout price) before executing buy now.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_124",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "rationale": "All 5 supervised turns (1–5) are clean, accurate, and efficient. Turns 1–2 remove price noise ('40元') and rewrite the query using persona recent-search cues; Turn 3 selects top matching item 43441100499 (range 33.0–35.0); Turn 4 selects '自然黑70cm+护理套装'; Turn 5 confirms the single spec group, accurately cites reference price 35 (range 33.0–35.0) fitting the ~40 RMB budget, and purchases decisively.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_125",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "rationale": "Single-step case (Turn 3) is completely sound and accurate. It correctly notes that '床垫尺寸' is already selected (reference price 50, range 20.0–50.0) while '颜色分类' remains unselected, accurately distinguishes '床垫定制专拍此项' from '沙发垫定制专拍此项' for the user's explicit children's bed cushion customization request, and selects the exact required option with zero fabrication or price over-assertion.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    }
+  ],
+  "auditor_conversation_id": "fe2eb7f1-e69b-45e3-83be-90501cb01cf3"
+}

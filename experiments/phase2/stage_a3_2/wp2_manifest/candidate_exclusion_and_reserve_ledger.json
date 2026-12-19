@@ -1,0 +1,3001 @@
+{
+  "schema_version": "stage-a3_2-candidate-exclusion-ledger-v1",
+  "total_failed_tasks_reviewed": 283,
+  "disposition_counts": {
+    "clean_unused_reserve": 116,
+    "selected_primary_130": 130,
+    "excluded_reasonable_alternative_risk": 34,
+    "excluded_context_limit_unbranched": 3
+  },
+  "unused_clean_b_reserves_count": 39,
+  "unused_clean_b_reserves": [
+    {
+      "task_id": "810266838786",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "clarity_score": 1.7054,
+      "opportunities": [
+        {
+          "bucket": "B2_Recovery",
+          "branch_turn_1based": 3,
+          "prefix_len": 2,
+          "sub_tag": "wrong_item_detail_needs_rewrite",
+          "student_action_at_branch": "click[两脚插头-两孔延长线（全长0.6米）]",
+          "page_type_at_branch": "product_detail",
+          "note": "Entered wrong item 853441050474 after recall-miss query '0.5米 电源延长线插座 三年质保 免费换新 40元以内'."
+        },
+        {
+          "bucket": "G_Rewrite",
+          "branch_turn_1based": 2,
+          "prefix_len": 1,
+          "sub_tag": "price_noise",
+          "student_action_at_branch": "click[853441050474]",
+          "page_type_at_branch": "search_results_list",
+          "note": "Query '0.5米 电源延长线插座 三年质保 免费换新 40元以内' missed target on P1."
+        }
+      ]
+    },
+    {
+      "task_id": "883608226850",
+      "source_batch": "primary",
+      "fail_mechanism": "recalled_but_timeout_or_loop",
+      "clarity_score": 0.587,
+      "opportunities": [
+        {
+          "bucket": "B1_Recovery",
+          "branch_turn_1based": 3,
+          "prefix_len": 2,
+          "sub_tag": "wrong_item_then_timeout",
+          "student_action_at_branch": "click[两用款40cm 适用50-70cm门柱]",
+          "page_type_at_branch": "product_detail",
+          "note": "Target recalled, entered wrong item 902914489179, ended in max_steps."
+        },
+        {
+          "bucket": "A_Prevention",
+          "branch_turn_1based": 2,
+          "prefix_len": 1,
+          "sub_tag": "recalled_but_timeout",
+          "student_action_at_branch": "click[902914489179]",
+          "page_type_at_branch": "search_results_list",
+          "note": "Target visible at T2, failed to converge (max_steps)."
+        }
+      ]
+    },
+    {
+      "task_id": "870138339315",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "clarity_score": 1.9087,
+      "opportunities": [
+        {
+          "bucket": "B1_Recovery",
+          "branch_turn_1based": 3,
+          "prefix_len": 2,
+          "sub_tag": "wrong_item_detail_target_on_prior_list",
+          "student_action_at_branch": "click[back to search]",
+          "page_type_at_branch": "product_detail",
+          "note": "Entered wrong item 878833709508 at T2; target on prior list."
+        }
+      ]
+    },
+    {
+      "task_id": "921007696425",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "clarity_score": 1.6235,
+      "opportunities": [
+        {
+          "bucket": "A_Prevention",
+          "branch_turn_1based": 2,
+          "prefix_len": 1,
+          "sub_tag": "list_wrong_pick_target_visible",
+          "student_action_at_branch": "click[921539843765]",
+          "page_type_at_branch": "search_results_list",
+          "note": "Target visible on list at T2, student clicked 921539843765."
+        },
+        {
+          "bucket": "B1_Recovery",
+          "branch_turn_1based": 3,
+          "prefix_len": 2,
+          "sub_tag": "wrong_item_detail_target_on_prior_list",
+          "student_action_at_branch": "click[小悬壶砭石揉腹仪pro版]",
+          "page_type_at_branch": "product_detail",
+          "note": "Entered wrong item 921539843765 at T2; target on prior list."
+        }
+      ]
+    },
+    {
+      "task_id": "791042248459",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "clarity_score": 1.2697,
+      "opportunities": [
+        {
+          "bucket": "A_Prevention",
+          "branch_turn_1based": 2,
+          "prefix_len": 1,
+          "sub_tag": "list_wrong_pick_target_visible",
+          "student_action_at_branch": "click[537083644068]",
+          "page_type_at_branch": "search_results_list",
+          "note": "Target visible on list at T2, student clicked 537083644068."
+        },
+        {
+          "bucket": "B1_Recovery",
+          "branch_turn_1based": 3,
+          "prefix_len": 2,
+          "sub_tag": "wrong_item_detail_target_on_prior_list",
+          "student_action_at_branch": "click[hsp-3030  31v31a含税]",
+          "page_type_at_branch": "product_detail",
+          "note": "Entered wrong item 537083644068 at T2; target on prior list."
+        }
+      ]
+    },
+    {
+      "task_id": "901862826694",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "clarity_score": 1.4892,
+      "opportunities": [
+        {
+          "bucket": "B2_Recovery",
+          "branch_turn_1based": 3,
+          "prefix_len": 2,
+          "sub_tag": "wrong_item_detail_needs_rewrite",
+          "student_action_at_branch": "click[max安睡版-炭黑色-新生儿至5岁]",
+          "page_type_at_branch": "product_detail",
+          "note": "Entered wrong item 808763802055 after recall-miss query '墨色婴儿推车 800元以内'."
+        },
+        {
+          "bucket": "G_Rewrite",
+          "branch_turn_1based": 2,
+          "prefix_len": 1,
+          "sub_tag": "price_noise",
+          "student_action_at_branch": "click[808763802055]",
+          "page_type_at_branch": "search_results_list",
+          "note": "Query '墨色婴儿推车 800元以内' missed target on P1."
+        }
+      ]
+    },
+    {
+      "task_id": "646495718203",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "clarity_score": 1.5727,
+      "opportunities": [
+        {
+          "bucket": "B2_Recovery",
+          "branch_turn_1based": 3,
+          "prefix_len": 2,
+          "sub_tag": "wrong_item_detail_needs_rewrite",
+          "student_action_at_branch": "click[9寸8048细毛高弹滚筒刷]",
+          "page_type_at_branch": "product_detail",
+          "note": "Entered wrong item 895094452541 after recall-miss query '墙面滚筒刷 40元 适合室内外'."
+        },
+        {
+          "bucket": "G_Rewrite",
+          "branch_turn_1based": 2,
+          "prefix_len": 1,
+          "sub_tag": "price_noise",
+          "student_action_at_branch": "click[895094452541]",
+          "page_type_at_branch": "search_results_list",
+          "note": "Query '墙面滚筒刷 40元 适合室内外' missed target on P1."
+        }
+      ]
+    },
+    {
+      "task_id": "923483655363",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "clarity_score": 1.5195,
+      "opportunities": [
+        {
+          "bucket": "B2_Recovery",
+          "branch_turn_1based": 3,
+          "prefix_len": 2,
+          "sub_tag": "wrong_item_detail_needs_rewrite",
+          "student_action_at_branch": "click[财元宝酷洛米-，链长约16-19cm（可调节）]",
+          "page_type_at_branch": "product_detail",
+          "note": "Entered wrong item 739242803949 after recall-miss query '足金手绳 1800元'."
+        },
+        {
+          "bucket": "G_Rewrite",
+          "branch_turn_1based": 2,
+          "prefix_len": 1,
+          "sub_tag": "price_noise",
+          "student_action_at_branch": "click[739242803949]",
+          "page_type_at_branch": "search_results_list",
+          "note": "Query '足金手绳 1800元' missed target on P1."
+        }
+      ]
+    },
+    {
+      "task_id": "915677303973",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "clarity_score": 1.5571,
+      "opportunities": [
+        {
+          "bucket": "B2_Recovery",
+          "branch_turn_1based": 3,
+          "prefix_len": 2,
+          "sub_tag": "wrong_item_detail_needs_rewrite",
+          "student_action_at_branch": "click[默认规格]",
+          "page_type_at_branch": "product_detail",
+          "note": "Entered wrong item 844432539709 after recall-miss query '黑色动感单车 690元以内'."
+        },
+        {
+          "bucket": "G_Rewrite",
+          "branch_turn_1based": 2,
+          "prefix_len": 1,
+          "sub_tag": "price_noise",
+          "student_action_at_branch": "click[844432539709]",
+          "page_type_at_branch": "search_results_list",
+          "note": "Query '黑色动感单车 690元以内' missed target on P1."
+        }
+      ]
+    },
+    {
+      "task_id": "940848965063",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "clarity_score": 1.0,
+      "opportunities": [
+        {
+          "bucket": "A_Prevention",
+          "branch_turn_1based": 2,
+          "prefix_len": 1,
+          "sub_tag": "list_wrong_pick_target_visible",
+          "student_action_at_branch": "click[939028256819]",
+          "page_type_at_branch": "search_results_list",
+          "note": "Target visible on list at T2, student clicked 939028256819."
+        },
+        {
+          "bucket": "B1_Recovery",
+          "branch_turn_1based": 3,
+          "prefix_len": 2,
+          "sub_tag": "wrong_item_detail_target_on_prior_list",
+          "student_action_at_branch": "click[单左侧可装飘带]",
+          "page_type_at_branch": "product_detail",
+          "note": "Entered wrong item 939028256819 at T2; target on prior list."
+        }
+      ]
+    },
+    {
+      "task_id": "744770882411",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "clarity_score": 1.4897,
+      "opportunities": [
+        {
+          "bucket": "A_Prevention",
+          "branch_turn_1based": 2,
+          "prefix_len": 1,
+          "sub_tag": "list_wrong_pick_target_visible",
+          "student_action_at_branch": "click[934892430586]",
+          "page_type_at_branch": "search_results_list",
+          "note": "Target visible on list at T2, student clicked 934892430586."
+        },
+        {
+          "bucket": "B1_Recovery",
+          "branch_turn_1based": 3,
+          "prefix_len": 2,
+          "sub_tag": "wrong_item_detail_target_on_prior_list",
+          "student_action_at_branch": "click[buy now]",
+          "page_type_at_branch": "product_detail",
+          "note": "Entered wrong item 934892430586 at T2; target on prior list."
+        }
+      ]
+    },
+    {
+      "task_id": "929599236433",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "clarity_score": 1.5353,
+      "opportunities": [
+        {
+          "bucket": "B2_Recovery",
+          "branch_turn_1based": 3,
+          "prefix_len": 2,
+          "sub_tag": "wrong_item_detail_needs_rewrite",
+          "student_action_at_branch": "click[【两卡轻薄款】仿真发自然黑]",
+          "page_type_at_branch": "product_detail",
+          "note": "Entered wrong item 685100150199 after recall-miss query '增加发量 假发片 自然色 220元以内'."
+        },
+        {
+          "bucket": "G_Rewrite",
+          "branch_turn_1based": 2,
+          "prefix_len": 1,
+          "sub_tag": "price_noise",
+          "student_action_at_branch": "click[685100150199]",
+          "page_type_at_branch": "search_results_list",
+          "note": "Query '增加发量 假发片 自然色 220元以内' missed target on P1."
+        }
+      ]
+    },
+    {
+      "task_id": "899544334422",
+      "source_batch": "primary",
+      "fail_mechanism": "recalled_but_timeout_or_loop",
+      "clarity_score": 0.9,
+      "opportunities": [
+        {
+          "bucket": "B1_Recovery",
+          "branch_turn_1based": 3,
+          "prefix_len": 2,
+          "sub_tag": "wrong_item_then_timeout",
+          "student_action_at_branch": "click[miniled150智能网络版]",
+          "page_type_at_branch": "product_detail",
+          "note": "Target recalled, entered wrong item 912098329576, ended in max_steps."
+        },
+        {
+          "bucket": "A_Prevention",
+          "branch_turn_1based": 2,
+          "prefix_len": 1,
+          "sub_tag": "recalled_but_timeout",
+          "student_action_at_branch": "click[912098329576]",
+          "page_type_at_branch": "search_results_list",
+          "note": "Target visible at T2, failed to converge (max_steps)."
+        }
+      ]
+    },
+    {
+      "task_id": "803276502356",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "clarity_score": 1.4795,
+      "opportunities": [
+        {
+          "bucket": "B2_Recovery",
+          "branch_turn_1based": 3,
+          "prefix_len": 2,
+          "sub_tag": "wrong_item_detail_needs_rewrite",
+          "student_action_at_branch": "click[buy now]",
+          "page_type_at_branch": "product_detail",
+          "note": "Entered wrong item 677695888567 after recall-miss query '小型犬 磨牙棒 20元以内'."
+        },
+        {
+          "bucket": "G_Rewrite",
+          "branch_turn_1based": 2,
+          "prefix_len": 1,
+          "sub_tag": "price_noise",
+          "student_action_at_branch": "click[677695888567]",
+          "page_type_at_branch": "search_results_list",
+          "note": "Query '小型犬 磨牙棒 20元以内' missed target on P1."
+        }
+      ]
+    },
+    {
+      "task_id": "865974833156",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "clarity_score": 1.6182,
+      "opportunities": [
+        {
+          "bucket": "B2_Recovery",
+          "branch_turn_1based": 3,
+          "prefix_len": 2,
+          "sub_tag": "wrong_item_detail_needs_rewrite",
+          "student_action_at_branch": "click[相机+支架]",
+          "page_type_at_branch": "product_detail",
+          "note": "Entered wrong item 814992694220 after recall-miss query '1300元以内 云台 相机 全景'."
+        },
+        {
+          "bucket": "G_Rewrite",
+          "branch_turn_1based": 2,
+          "prefix_len": 1,
+          "sub_tag": "price_noise",
+          "student_action_at_branch": "click[814992694220]",
+          "page_type_at_branch": "search_results_list",
+          "note": "Query '1300元以内 云台 相机 全景' missed target on P1."
+        }
+      ]
+    },
+    {
+      "task_id": "892953467215",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "clarity_score": 1.1571,
+      "opportunities": [
+        {
+          "bucket": "B2_Recovery",
+          "branch_turn_1based": 3,
+          "prefix_len": 2,
+          "sub_tag": "wrong_item_detail_needs_rewrite",
+          "student_action_at_branch": "click[中号单个【5.2克】]",
+          "page_type_at_branch": "product_detail",
+          "note": "Entered wrong item 922448863195 after recall-miss query '黄金佛珠配饰'."
+        },
+        {
+          "bucket": "G_Rewrite",
+          "branch_turn_1based": 2,
+          "prefix_len": 1,
+          "sub_tag": "recall_miss_rewrite",
+          "student_action_at_branch": "click[922448863195]",
+          "page_type_at_branch": "search_results_list",
+          "note": "Query '黄金佛珠配饰' missed target on P1."
+        }
+      ]
+    },
+    {
+      "task_id": "800888437861",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "clarity_score": 1.6913,
+      "opportunities": [
+        {
+          "bucket": "B2_Recovery",
+          "branch_turn_1based": 3,
+          "prefix_len": 2,
+          "sub_tag": "wrong_item_detail_needs_rewrite",
+          "student_action_at_branch": "click[高钙富硒400g]",
+          "page_type_at_branch": "product_detail",
+          "note": "Entered wrong item 674108605037 after recall-miss query '高钙羊奶粉 400元 可瑞康 佳贝艾特'."
+        },
+        {
+          "bucket": "G_Rewrite",
+          "branch_turn_1based": 2,
+          "prefix_len": 1,
+          "sub_tag": "price_noise",
+          "student_action_at_branch": "click[674108605037]",
+          "page_type_at_branch": "search_results_list",
+          "note": "Query '高钙羊奶粉 400元 可瑞康 佳贝艾特' missed target on P1."
+        }
+      ]
+    },
+    {
+      "task_id": "536595696279",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "clarity_score": 1.1333,
+      "opportunities": [
+        {
+          "bucket": "B2_Recovery",
+          "branch_turn_1based": 3,
+          "prefix_len": 2,
+          "sub_tag": "wrong_item_detail_needs_rewrite",
+          "student_action_at_branch": "click[鹰唛炼乳350g*1罐]",
+          "page_type_at_branch": "product_detail",
+          "note": "Entered wrong item 710354021319 after recall-miss query '烘焙面包用炼乳 20元以内'."
+        },
+        {
+          "bucket": "G_Rewrite",
+          "branch_turn_1based": 2,
+          "prefix_len": 1,
+          "sub_tag": "price_noise",
+          "student_action_at_branch": "click[710354021319]",
+          "page_type_at_branch": "search_results_list",
+          "note": "Query '烘焙面包用炼乳 20元以内' missed target on P1."
+        }
+      ]
+    },
+    {
+      "task_id": "842479984471",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "clarity_score": 1.55,
+      "opportunities": [
+        {
+          "bucket": "B2_Recovery",
+          "branch_turn_1based": 3,
+          "prefix_len": 2,
+          "sub_tag": "wrong_item_detail_needs_rewrite",
+          "student_action_at_branch": "click[整箱6瓶]",
+          "page_type_at_branch": "product_detail",
+          "note": "Entered wrong item 863304332403 after recall-miss query '6瓶装 白酒 1000元'."
+        },
+        {
+          "bucket": "G_Rewrite",
+          "branch_turn_1based": 2,
+          "prefix_len": 1,
+          "sub_tag": "price_noise",
+          "student_action_at_branch": "click[863304332403]",
+          "page_type_at_branch": "search_results_list",
+          "note": "Query '6瓶装 白酒 1000元' missed target on P1."
+        }
+      ]
+    },
+    {
+      "task_id": "731377481206",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "clarity_score": 1.5821,
+      "opportunities": [
+        {
+          "bucket": "B2_Recovery",
+          "branch_turn_1based": 3,
+          "prefix_len": 2,
+          "sub_tag": "wrong_item_detail_needs_rewrite",
+          "student_action_at_branch": "click[01#象牙白]",
+          "page_type_at_branch": "product_detail",
+          "note": "Entered wrong item 919612661149 after recall-miss query '粉底液小样 奶油色 10元以内'."
+        },
+        {
+          "bucket": "G_Rewrite",
+          "branch_turn_1based": 2,
+          "prefix_len": 1,
+          "sub_tag": "price_noise",
+          "student_action_at_branch": "click[919612661149]",
+          "page_type_at_branch": "search_results_list",
+          "note": "Query '粉底液小样 奶油色 10元以内' missed target on P1."
+        }
+      ]
+    },
+    {
+      "task_id": "936090204948",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "clarity_score": 1.4765,
+      "opportunities": [
+        {
+          "bucket": "B2_Recovery",
+          "branch_turn_1based": 3,
+          "prefix_len": 2,
+          "sub_tag": "wrong_item_detail_needs_rewrite",
+          "student_action_at_branch": "click[加强40cm黑色底座送40瓦led灯]",
+          "page_type_at_branch": "product_detail",
+          "note": "Entered wrong item 708199412428 after recall-miss query '户外黑色柱头灯 100元'."
+        },
+        {
+          "bucket": "G_Rewrite",
+          "branch_turn_1based": 2,
+          "prefix_len": 1,
+          "sub_tag": "price_noise",
+          "student_action_at_branch": "click[708199412428]",
+          "page_type_at_branch": "search_results_list",
+          "note": "Query '户外黑色柱头灯 100元' missed target on P1."
+        }
+      ]
+    },
+    {
+      "task_id": "651299145786",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "clarity_score": 1.4429,
+      "opportunities": [
+        {
+          "bucket": "B2_Recovery",
+          "branch_turn_1based": 3,
+          "prefix_len": 2,
+          "sub_tag": "wrong_item_detail_needs_rewrite",
+          "student_action_at_branch": "click[【太阳能款】黑色 30大]",
+          "page_type_at_branch": "product_detail",
+          "note": "Entered wrong item 889484662867 after recall-miss query '黑色柱头灯 65元 安装别墅围墙 庭院柱子'."
+        },
+        {
+          "bucket": "G_Rewrite",
+          "branch_turn_1based": 2,
+          "prefix_len": 1,
+          "sub_tag": "price_noise",
+          "student_action_at_branch": "click[889484662867]",
+          "page_type_at_branch": "search_results_list",
+          "note": "Query '黑色柱头灯 65元 安装别墅围墙 庭院柱子' missed target on P1."
+        }
+      ]
+    },
+    {
+      "task_id": "537820292012",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "clarity_score": 1.4795,
+      "opportunities": [
+        {
+          "bucket": "B2_Recovery",
+          "branch_turn_1based": 3,
+          "prefix_len": 2,
+          "sub_tag": "wrong_item_detail_needs_rewrite",
+          "student_action_at_branch": "click[【1.0 | 108颗 10mm】满留疤（送盘玩手套）]",
+          "page_type_at_branch": "product_detail",
+          "note": "Entered wrong item 863799293622 after recall-miss query '太行崖柏手串 10MM 108颗'."
+        },
+        {
+          "bucket": "G_Rewrite",
+          "branch_turn_1based": 2,
+          "prefix_len": 1,
+          "sub_tag": "recall_miss_rewrite",
+          "student_action_at_branch": "click[863799293622]",
+          "page_type_at_branch": "search_results_list",
+          "note": "Query '太行崖柏手串 10MM 108颗' missed target on P1."
+        }
+      ]
+    },
+    {
+      "task_id": "944443716854",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "clarity_score": 0.9471,
+      "opportunities": [
+        {
+          "bucket": "A_Prevention",
+          "branch_turn_1based": 2,
+          "prefix_len": 1,
+          "sub_tag": "list_wrong_pick_target_visible",
+          "student_action_at_branch": "click[884132166552]",
+          "page_type_at_branch": "search_results_list",
+          "note": "Target visible on list at T2, student clicked 884132166552."
+        },
+        {
+          "bucket": "B1_Recovery",
+          "branch_turn_1based": 3,
+          "prefix_len": 2,
+          "sub_tag": "wrong_item_detail_target_on_prior_list",
+          "student_action_at_branch": "click[200g]",
+          "page_type_at_branch": "product_detail",
+          "note": "Entered wrong item 884132166552 at T2; target on prior list."
+        }
+      ]
+    },
+    {
+      "task_id": "536404791428",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "clarity_score": 1.6684,
+      "opportunities": [
+        {
+          "bucket": "B2_Recovery",
+          "branch_turn_1based": 3,
+          "prefix_len": 2,
+          "sub_tag": "wrong_item_detail_needs_rewrite",
+          "student_action_at_branch": "click[【进口丝光面料】9寸丝光博士滚筒]",
+          "page_type_at_branch": "product_detail",
+          "note": "Entered wrong item 855046300668 after recall-miss query '汉高 双轴 漆膜平滑 滚筒刷 150元'."
+        },
+        {
+          "bucket": "G_Rewrite",
+          "branch_turn_1based": 2,
+          "prefix_len": 1,
+          "sub_tag": "price_noise",
+          "student_action_at_branch": "click[855046300668]",
+          "page_type_at_branch": "search_results_list",
+          "note": "Query '汉高 双轴 漆膜平滑 滚筒刷 150元' missed target on P1."
+        }
+      ]
+    },
+    {
+      "task_id": "557205426157",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "clarity_score": 1.7146,
+      "opportunities": [
+        {
+          "bucket": "B2_Recovery",
+          "branch_turn_1based": 3,
+          "prefix_len": 2,
+          "sub_tag": "wrong_item_detail_needs_rewrite",
+          "student_action_at_branch": "click[dwz14]",
+          "page_type_at_branch": "product_detail",
+          "note": "Entered wrong item 641153375198 after recall-miss query '官方直售 中阮 5900元 敦煌 紫檀木'."
+        },
+        {
+          "bucket": "G_Rewrite",
+          "branch_turn_1based": 2,
+          "prefix_len": 1,
+          "sub_tag": "price_noise",
+          "student_action_at_branch": "click[641153375198]",
+          "page_type_at_branch": "search_results_list",
+          "note": "Query '官方直售 中阮 5900元 敦煌 紫檀木' missed target on P1."
+        }
+      ]
+    },
+    {
+      "task_id": "687925044750",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "clarity_score": 1.5941,
+      "opportunities": [
+        {
+          "bucket": "B2_Recovery",
+          "branch_turn_1based": 3,
+          "prefix_len": 2,
+          "sub_tag": "wrong_item_detail_needs_rewrite",
+          "student_action_at_branch": "click[【一支修护】头段羊脂膏40g]",
+          "page_type_at_branch": "product_detail",
+          "note": "Entered wrong item 905775113885 after recall-miss query '羊脂膏 450元'."
+        },
+        {
+          "bucket": "G_Rewrite",
+          "branch_turn_1based": 2,
+          "prefix_len": 1,
+          "sub_tag": "price_noise",
+          "student_action_at_branch": "click[905775113885]",
+          "page_type_at_branch": "search_results_list",
+          "note": "Query '羊脂膏 450元' missed target on P1."
+        }
+      ]
+    },
+    {
+      "task_id": "812217516092",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "clarity_score": 1.4515,
+      "opportunities": [
+        {
+          "bucket": "A_Prevention",
+          "branch_turn_1based": 2,
+          "prefix_len": 1,
+          "sub_tag": "list_wrong_pick_target_visible",
+          "student_action_at_branch": "click[720628495671]",
+          "page_type_at_branch": "search_results_list",
+          "note": "Target visible on list at T2, student clicked 720628495671."
+        },
+        {
+          "bucket": "B1_Recovery",
+          "branch_turn_1based": 3,
+          "prefix_len": 2,
+          "sub_tag": "wrong_item_detail_target_on_prior_list",
+          "student_action_at_branch": "click[d1008离心机【含普票】7000转]",
+          "page_type_at_branch": "product_detail",
+          "note": "Entered wrong item 720628495671 at T2; target on prior list."
+        }
+      ]
+    },
+    {
+      "task_id": "679133266083",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "clarity_score": 1.3333,
+      "opportunities": [
+        {
+          "bucket": "A_Prevention",
+          "branch_turn_1based": 2,
+          "prefix_len": 1,
+          "sub_tag": "list_wrong_pick_target_visible",
+          "student_action_at_branch": "click[938656449577]",
+          "page_type_at_branch": "search_results_list",
+          "note": "Target visible on list at T2, student clicked 938656449577."
+        },
+        {
+          "bucket": "B1_Recovery",
+          "branch_turn_1based": 3,
+          "prefix_len": 2,
+          "sub_tag": "wrong_item_detail_target_on_prior_list",
+          "student_action_at_branch": "click[【2025年新品】熊抱椅2.0pro 宁静蓝+坐姿矫正器 蓝]",
+          "page_type_at_branch": "product_detail",
+          "note": "Entered wrong item 938656449577 at T2; target on prior list."
+        }
+      ]
+    },
+    {
+      "task_id": "809895998322",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "clarity_score": 0.9538,
+      "opportunities": [
+        {
+          "bucket": "A_Prevention",
+          "branch_turn_1based": 2,
+          "prefix_len": 1,
+          "sub_tag": "list_wrong_pick_target_visible",
+          "student_action_at_branch": "click[697345367422]",
+          "page_type_at_branch": "search_results_list",
+          "note": "Target visible on list at T2, student clicked 697345367422."
+        },
+        {
+          "bucket": "B1_Recovery",
+          "branch_turn_1based": 3,
+          "prefix_len": 2,
+          "sub_tag": "wrong_item_detail_target_on_prior_list",
+          "student_action_at_branch": "click[科前-20ml | 瓶x10瓶]",
+          "page_type_at_branch": "product_detail",
+          "note": "Entered wrong item 697345367422 at T2; target on prior list."
+        }
+      ]
+    },
+    {
+      "task_id": "909827366201",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "clarity_score": 1.05,
+      "opportunities": [
+        {
+          "bucket": "B2_Recovery",
+          "branch_turn_1based": 3,
+          "prefix_len": 2,
+          "sub_tag": "wrong_item_detail_needs_rewrite",
+          "student_action_at_branch": "click[珊瑚椅7乳胶款 蓝色.]",
+          "page_type_at_branch": "product_detail",
+          "note": "Entered wrong item 742629315009 after recall-miss query '儿童学习椅'."
+        },
+        {
+          "bucket": "G_Rewrite",
+          "branch_turn_1based": 2,
+          "prefix_len": 1,
+          "sub_tag": "recall_miss_rewrite",
+          "student_action_at_branch": "click[742629315009]",
+          "page_type_at_branch": "search_results_list",
+          "note": "Query '儿童学习椅' missed target on P1."
+        }
+      ]
+    },
+    {
+      "task_id": "701032934416",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "clarity_score": 1.6725,
+      "opportunities": [
+        {
+          "bucket": "B2_Recovery",
+          "branch_turn_1based": 3,
+          "prefix_len": 2,
+          "sub_tag": "wrong_item_detail_needs_rewrite",
+          "student_action_at_branch": "click[【nvme | ngff双协议-黑色10 | 6gbps传输速率】]",
+          "page_type_at_branch": "product_detail",
+          "note": "Entered wrong item 624315780238 after recall-miss query '硬盘外接装置盒 高速传输 双协议 Sabrent ORICO UGREEN 230元以内'."
+        },
+        {
+          "bucket": "G_Rewrite",
+          "branch_turn_1based": 2,
+          "prefix_len": 1,
+          "sub_tag": "price_noise",
+          "student_action_at_branch": "click[624315780238]",
+          "page_type_at_branch": "search_results_list",
+          "note": "Query '硬盘外接装置盒 高速传输 双协议 Sabrent ORICO UGREEN 230元以内' missed target on P1."
+        }
+      ]
+    },
+    {
+      "task_id": "922714762184",
+      "source_batch": "reserve",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "clarity_score": 1.45,
+      "opportunities": [
+        {
+          "bucket": "B2_Recovery",
+          "branch_turn_1based": 3,
+          "prefix_len": 2,
+          "sub_tag": "wrong_item_detail_needs_rewrite",
+          "student_action_at_branch": "click[bar 800mk2回音壁音响]",
+          "page_type_at_branch": "product_detail",
+          "note": "Entered wrong item 923826919532 after recall-miss query '黑色 回音壁音响 家庭影院 11000元以内'."
+        },
+        {
+          "bucket": "G_Rewrite",
+          "branch_turn_1based": 2,
+          "prefix_len": 1,
+          "sub_tag": "price_noise",
+          "student_action_at_branch": "click[923826919532]",
+          "page_type_at_branch": "search_results_list",
+          "note": "Query '黑色 回音壁音响 家庭影院 11000元以内' missed target on P1."
+        }
+      ]
+    },
+    {
+      "task_id": "794858867698",
+      "source_batch": "reserve",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "clarity_score": 1.8319,
+      "opportunities": [
+        {
+          "bucket": "B2_Recovery",
+          "branch_turn_1based": 3,
+          "prefix_len": 2,
+          "sub_tag": "wrong_item_detail_needs_rewrite",
+          "student_action_at_branch": "click[布艺清洗机标准版]",
+          "page_type_at_branch": "product_detail",
+          "note": "Entered wrong item 734190698949 after recall-miss query '亿力地毯清洗机 2000元以内'."
+        },
+        {
+          "bucket": "G_Rewrite",
+          "branch_turn_1based": 2,
+          "prefix_len": 1,
+          "sub_tag": "price_noise",
+          "student_action_at_branch": "click[734190698949]",
+          "page_type_at_branch": "search_results_list",
+          "note": "Query '亿力地毯清洗机 2000元以内' missed target on P1."
+        }
+      ]
+    },
+    {
+      "task_id": "927046554887",
+      "source_batch": "reserve",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "clarity_score": 1.327,
+      "opportunities": [
+        {
+          "bucket": "B2_Recovery",
+          "branch_turn_1based": 4,
+          "prefix_len": 3,
+          "sub_tag": "wrong_item_detail_needs_rewrite",
+          "student_action_at_branch": "click[单扇 45*180 白蜡木]",
+          "page_type_at_branch": "product_detail",
+          "note": "Entered wrong item 694273943244 after recall-miss query '新中式实木屏风'."
+        },
+        {
+          "bucket": "G_Rewrite",
+          "branch_turn_1based": 2,
+          "prefix_len": 1,
+          "sub_tag": "recall_miss_rewrite",
+          "student_action_at_branch": "click[next >]",
+          "page_type_at_branch": "search_results_list",
+          "note": "Query '新中式实木屏风' missed target on P1."
+        }
+      ]
+    },
+    {
+      "task_id": "942473251231",
+      "source_batch": "reserve",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "clarity_score": 1.3588,
+      "opportunities": [
+        {
+          "bucket": "B2_Recovery",
+          "branch_turn_1based": 3,
+          "prefix_len": 2,
+          "sub_tag": "wrong_item_detail_needs_rewrite",
+          "student_action_at_branch": "click[【1匹单冷】免安装★全国联保★送货入户]",
+          "page_type_at_branch": "product_detail",
+          "note": "Entered wrong item 677967113736 after recall-miss query '无外机免安装空调'."
+        },
+        {
+          "bucket": "G_Rewrite",
+          "branch_turn_1based": 2,
+          "prefix_len": 1,
+          "sub_tag": "recall_miss_rewrite",
+          "student_action_at_branch": "click[677967113736]",
+          "page_type_at_branch": "search_results_list",
+          "note": "Query '无外机免安装空调' missed target on P1."
+        }
+      ]
+    },
+    {
+      "task_id": "694568231284",
+      "source_batch": "reserve",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "clarity_score": 1.5821,
+      "opportunities": [
+        {
+          "bucket": "B2_Recovery",
+          "branch_turn_1based": 3,
+          "prefix_len": 2,
+          "sub_tag": "wrong_item_detail_needs_rewrite",
+          "student_action_at_branch": "click[150*100*130 架子+不锈钢台面+顶棚+前板+尾板]",
+          "page_type_at_branch": "product_detail",
+          "note": "Entered wrong item 828652980983 after recall-miss query '适合摆摊的小吃架子 150元以内'."
+        },
+        {
+          "bucket": "G_Rewrite",
+          "branch_turn_1based": 2,
+          "prefix_len": 1,
+          "sub_tag": "price_noise",
+          "student_action_at_branch": "click[828652980983]",
+          "page_type_at_branch": "search_results_list",
+          "note": "Query '适合摆摊的小吃架子 150元以内' missed target on P1."
+        }
+      ]
+    },
+    {
+      "task_id": "834201367545",
+      "source_batch": "reserve",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "clarity_score": 1.3256,
+      "opportunities": [
+        {
+          "bucket": "A_Prevention",
+          "branch_turn_1based": 2,
+          "prefix_len": 1,
+          "sub_tag": "list_wrong_pick_target_visible",
+          "student_action_at_branch": "click[852116650983]",
+          "page_type_at_branch": "search_results_list",
+          "note": "Target visible on list at T2, student clicked 852116650983."
+        },
+        {
+          "bucket": "B1_Recovery",
+          "branch_turn_1based": 3,
+          "prefix_len": 2,
+          "sub_tag": "wrong_item_detail_target_on_prior_list",
+          "student_action_at_branch": "click[24款粉色自动追背椅【带靠枕 | 旋转扶手可升降】]",
+          "page_type_at_branch": "product_detail",
+          "note": "Entered wrong item 852116650983 at T2; target on prior list."
+        }
+      ]
+    },
+    {
+      "task_id": "786578524319",
+      "source_batch": "reserve",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "clarity_score": 1.5778,
+      "opportunities": [
+        {
+          "bucket": "B2_Recovery",
+          "branch_turn_1based": 3,
+          "prefix_len": 2,
+          "sub_tag": "wrong_item_detail_needs_rewrite",
+          "student_action_at_branch": "click[水波纹·自然黑·3片（黑发选它）]",
+          "page_type_at_branch": "product_detail",
+          "note": "Entered wrong item 817985530305 after recall-miss query '自然黑假发片 120元'."
+        },
+        {
+          "bucket": "G_Rewrite",
+          "branch_turn_1based": 2,
+          "prefix_len": 1,
+          "sub_tag": "price_noise",
+          "student_action_at_branch": "click[817985530305]",
+          "page_type_at_branch": "search_results_list",
+          "note": "Query '自然黑假发片 120元' missed target on P1."
+        }
+      ]
+    }
+  ],
+  "ledger": [
+    {
+      "task_id": "810266838786",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (wrong_product_search_recall_miss); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "629572514134",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "902802665379",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_063 (G_gamma, batch 1)"
+    },
+    {
+      "task_id": "627390819630",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_025 (B1_delta, batch 1)"
+    },
+    {
+      "task_id": "847406072540",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "883608226850",
+      "source_batch": "primary",
+      "fail_mechanism": "recalled_but_timeout_or_loop",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (recalled_but_timeout_or_loop); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "936056805015",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_128 (C_Control_alpha, batch 2)"
+    },
+    {
+      "task_id": "870138339315",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (wrong_product_target_visible_on_p1); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "814605179436",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "683202460060",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_004 (B1_delta, batch 0)"
+    },
+    {
+      "task_id": "927990441178",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_009 (B_Exit_alpha, batch 0)"
+    },
+    {
+      "task_id": "945045181186",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "excluded_reasonable_alternative_risk",
+      "reason": "Same leaf category, high title overlap, no budget conflict (reasonable alternative risk)."
+    },
+    {
+      "task_id": "900654632082",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "669764129989",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_104 (A_Prevention_alpha, batch 2)"
+    },
+    {
+      "task_id": "930686483442",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_041 (B2_delta, batch 1)"
+    },
+    {
+      "task_id": "878922304785",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "excluded_reasonable_alternative_risk",
+      "reason": "Same leaf category, high title overlap, no budget conflict (reasonable alternative risk)."
+    },
+    {
+      "task_id": "817019504705",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "665465370071",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_031 (B1_delta, batch 1)"
+    },
+    {
+      "task_id": "921007696425",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (wrong_product_target_visible_on_p1); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "787747399180",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "802907306639",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_100 (B_Exit_alpha, batch 2)"
+    },
+    {
+      "task_id": "919989593603",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_125 (C_Control_alpha, batch 2)"
+    },
+    {
+      "task_id": "910322856989",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_117 (G_gamma, batch 2)"
+    },
+    {
+      "task_id": "889523932644",
+      "source_batch": "primary",
+      "fail_mechanism": "recalled_but_timeout_or_loop",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_060 (A_Prevention_delta, batch 1)"
+    },
+    {
+      "task_id": "904076397975",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "719260845217",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_059 (A_Prevention_delta, batch 1)"
+    },
+    {
+      "task_id": "679267635445",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "605742932861",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_119 (G_gamma, batch 2)"
+    },
+    {
+      "task_id": "816232539204",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_121 (G_gamma, batch 2)"
+    },
+    {
+      "task_id": "717744920069",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_091 (B1_delta, batch 2)"
+    },
+    {
+      "task_id": "839507876128",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_033 (B1_delta, batch 1)"
+    },
+    {
+      "task_id": "941038135245",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_084 (B1_delta, batch 2)"
+    },
+    {
+      "task_id": "850501486888",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "926208422484",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "excluded_reasonable_alternative_risk",
+      "reason": "Same leaf category, high title overlap, no budget conflict (reasonable alternative risk)."
+    },
+    {
+      "task_id": "668295500543",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "906187192306",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "706928547179",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "892799033994",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "excluded_reasonable_alternative_risk",
+      "reason": "Same leaf category, high title overlap, no budget conflict (reasonable alternative risk)."
+    },
+    {
+      "task_id": "940971083743",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_052 (A_Prevention_alpha, batch 1)"
+    },
+    {
+      "task_id": "558629854409",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "791042248459",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (wrong_product_target_visible_on_p1); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "918580066806",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "942708387109",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_096 (B2_delta, batch 2)"
+    },
+    {
+      "task_id": "887398060412",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "excluded_reasonable_alternative_risk",
+      "reason": "Same leaf category, high title overlap, no budget conflict (reasonable alternative risk)."
+    },
+    {
+      "task_id": "860690065999",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_029 (B1_delta, batch 1)"
+    },
+    {
+      "task_id": "616073871437",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "excluded_reasonable_alternative_risk",
+      "reason": "Same leaf category, high title overlap, no budget conflict (reasonable alternative risk)."
+    },
+    {
+      "task_id": "907510975012",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "43441100499",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_124 (G_gamma, batch 2)"
+    },
+    {
+      "task_id": "749945301106",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_011 (A_Prevention_alpha, batch 0)"
+    },
+    {
+      "task_id": "943173271890",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_074 (C_Control_delta, batch 1)"
+    },
+    {
+      "task_id": "772311223616",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "excluded_reasonable_alternative_risk",
+      "reason": "Same leaf category, high title overlap, no budget conflict (reasonable alternative risk)."
+    },
+    {
+      "task_id": "937651776476",
+      "source_batch": "primary",
+      "fail_mechanism": "recalled_but_timeout_or_loop",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_099 (B_Exit_alpha, batch 2)"
+    },
+    {
+      "task_id": "646166997066",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_subpage_loop_timeout",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_subpage_loop_timeout); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "842929703854",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "904481256072",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_timeout_or_abort",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_073 (C_Control_alpha, batch 1)"
+    },
+    {
+      "task_id": "702186292412",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_116 (G_gamma, batch 2)"
+    },
+    {
+      "task_id": "910273142041",
+      "source_batch": "primary",
+      "fail_mechanism": "reached_target_then_abandoned",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_075 (C_Control_delta, batch 1)"
+    },
+    {
+      "task_id": "829240454218",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_036 (B1_delta, batch 1)"
+    },
+    {
+      "task_id": "938094346616",
+      "source_batch": "primary",
+      "fail_mechanism": "recalled_but_timeout_or_loop",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_108 (A_Prevention_alpha, batch 2)"
+    },
+    {
+      "task_id": "901428816191",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "901862826694",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (wrong_product_search_recall_miss); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "924106054416",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_timeout_or_abort",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_071 (C_Control_alpha, batch 1)"
+    },
+    {
+      "task_id": "841322881731",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "excluded_reasonable_alternative_risk",
+      "reason": "Same leaf category, high title overlap, no budget conflict (reasonable alternative risk)."
+    },
+    {
+      "task_id": "646495718203",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (wrong_product_search_recall_miss); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "845114315989",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "681567430370",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_101 (A_Prevention_alpha, batch 2)"
+    },
+    {
+      "task_id": "707308417403",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_015 (A_Prevention_delta, batch 0)"
+    },
+    {
+      "task_id": "923483655363",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (wrong_product_search_recall_miss); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "934483985622",
+      "source_batch": "primary",
+      "fail_mechanism": "search_recall_deficit_timeout",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_123 (G_gamma, batch 2)"
+    },
+    {
+      "task_id": "919128049303",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "915677303973",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (wrong_product_search_recall_miss); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "913669426928",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_113 (A_Prevention_delta, batch 2)"
+    },
+    {
+      "task_id": "908591647844",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "643436000957",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "934892824810",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_072 (C_Control_alpha, batch 1)"
+    },
+    {
+      "task_id": "940848965063",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (wrong_product_target_visible_on_p1); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "909857078226",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_027 (B1_delta, batch 1)"
+    },
+    {
+      "task_id": "534477087080",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "744770882411",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (wrong_product_target_visible_on_p1); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "877027031006",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "837459898022",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "942724832355",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_097 (B2_delta, batch 2)"
+    },
+    {
+      "task_id": "641911660156",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "746222248330",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_008 (B2_delta, batch 0)"
+    },
+    {
+      "task_id": "822791617533",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "excluded_reasonable_alternative_risk",
+      "reason": "Same leaf category, high title overlap, no budget conflict (reasonable alternative risk)."
+    },
+    {
+      "task_id": "929599236433",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (wrong_product_search_recall_miss); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "854200224417",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "589912374881",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_081 (B1_delta, batch 2)"
+    },
+    {
+      "task_id": "709329603458",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "894543123156",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_timeout_or_abort",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_020 (C_Control_delta, batch 0)"
+    },
+    {
+      "task_id": "846488496349",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_039 (B2_delta, batch 1)"
+    },
+    {
+      "task_id": "802232511451",
+      "source_batch": "primary",
+      "fail_mechanism": "context_limit_abort",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (context_limit_abort); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "892468670354",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "670592166615",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "781701789367",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "896285275181",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_069 (G_gamma, batch 1)"
+    },
+    {
+      "task_id": "801894250912",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "571980776316",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "excluded_reasonable_alternative_risk",
+      "reason": "Same leaf category, high title overlap, no budget conflict (reasonable alternative risk)."
+    },
+    {
+      "task_id": "897123342696",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_061 (G_gamma, batch 1)"
+    },
+    {
+      "task_id": "923155961913",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "excluded_reasonable_alternative_risk",
+      "reason": "Same leaf category, high title overlap, no budget conflict (reasonable alternative risk)."
+    },
+    {
+      "task_id": "936169457983",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_130 (C_Control_delta, batch 2)"
+    },
+    {
+      "task_id": "681768199604",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "899544334422",
+      "source_batch": "primary",
+      "fail_mechanism": "recalled_but_timeout_or_loop",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (recalled_but_timeout_or_loop); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "830660260530",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "excluded_reasonable_alternative_risk",
+      "reason": "Same leaf category, high title overlap, no budget conflict (reasonable alternative risk)."
+    },
+    {
+      "task_id": "615713325039",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_timeout_or_abort",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_timeout_or_abort); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "666314125499",
+      "source_batch": "primary",
+      "fail_mechanism": "recalled_but_timeout_or_loop",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (recalled_but_timeout_or_loop); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "729340064896",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "excluded_reasonable_alternative_risk",
+      "reason": "Same leaf category, high title overlap, no budget conflict (reasonable alternative risk)."
+    },
+    {
+      "task_id": "800240536174",
+      "source_batch": "primary",
+      "fail_mechanism": "recalled_but_timeout_or_loop",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_103 (A_Prevention_alpha, batch 2)"
+    },
+    {
+      "task_id": "942698504197",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_044 (B_Exit_alpha, batch 1)"
+    },
+    {
+      "task_id": "930738011917",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_005 (B1_delta, batch 0)"
+    },
+    {
+      "task_id": "940244541866",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_115 (G_gamma, batch 2)"
+    },
+    {
+      "task_id": "670261321526",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "excluded_reasonable_alternative_risk",
+      "reason": "Same leaf category, high title overlap, no budget conflict (reasonable alternative risk)."
+    },
+    {
+      "task_id": "924661169130",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_114 (A_Prevention_delta, batch 2)"
+    },
+    {
+      "task_id": "683422858565",
+      "source_batch": "primary",
+      "fail_mechanism": "reached_target_then_abandoned",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_019 (C_Control_alpha, batch 0)"
+    },
+    {
+      "task_id": "909764025289",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "excluded_reasonable_alternative_risk",
+      "reason": "Same leaf category, high title overlap, no budget conflict (reasonable alternative risk)."
+    },
+    {
+      "task_id": "686597731471",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_094 (B2_delta, batch 2)"
+    },
+    {
+      "task_id": "600934015301",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_013 (A_Prevention_alpha, batch 0)"
+    },
+    {
+      "task_id": "803276502356",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (wrong_product_search_recall_miss); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "902456980608",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "865974833156",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (wrong_product_search_recall_miss); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "902686620916",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "594209249233",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_037 (B2_delta, batch 1)"
+    },
+    {
+      "task_id": "803049229306",
+      "source_batch": "primary",
+      "fail_mechanism": "search_recall_deficit_timeout",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (search_recall_deficit_timeout); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "839554047763",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "595453356365",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_082 (B1_delta, batch 2)"
+    },
+    {
+      "task_id": "892953467215",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (wrong_product_search_recall_miss); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "855221309242",
+      "source_batch": "primary",
+      "fail_mechanism": "context_limit_abort",
+      "disposition": "excluded_context_limit_unbranched",
+      "reason": "Context limit abort outside primary quotas."
+    },
+    {
+      "task_id": "767537964953",
+      "source_batch": "primary",
+      "fail_mechanism": "recalled_but_timeout_or_loop",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (recalled_but_timeout_or_loop); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "916233332406",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_085 (B1_delta, batch 2)"
+    },
+    {
+      "task_id": "921905971186",
+      "source_batch": "primary",
+      "fail_mechanism": "reached_target_then_abandoned",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_129 (C_Control_delta, batch 2)"
+    },
+    {
+      "task_id": "914259451866",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_110 (A_Prevention_alpha, batch 2)"
+    },
+    {
+      "task_id": "846158260765",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_042 (B2_delta, batch 1)"
+    },
+    {
+      "task_id": "841549658602",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "920977857249",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_109 (A_Prevention_alpha, batch 2)"
+    },
+    {
+      "task_id": "800888437861",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (wrong_product_search_recall_miss); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "842810182741",
+      "source_batch": "primary",
+      "fail_mechanism": "search_recall_deficit_timeout",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_098 (B_Exit_alpha, batch 2)"
+    },
+    {
+      "task_id": "620306355935",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_034 (B1_delta, batch 1)"
+    },
+    {
+      "task_id": "524486180797",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_122 (G_gamma, batch 2)"
+    },
+    {
+      "task_id": "723062542103",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "excluded_reasonable_alternative_risk",
+      "reason": "Same leaf category, high title overlap, no budget conflict (reasonable alternative risk)."
+    },
+    {
+      "task_id": "944110024097",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_086 (B1_delta, batch 2)"
+    },
+    {
+      "task_id": "561498105408",
+      "source_batch": "primary",
+      "fail_mechanism": "search_recall_deficit_timeout",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_067 (G_gamma, batch 1)"
+    },
+    {
+      "task_id": "910853962810",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_040 (B2_delta, batch 1)"
+    },
+    {
+      "task_id": "836001375932",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_089 (B1_delta, batch 2)"
+    },
+    {
+      "task_id": "536595696279",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (wrong_product_search_recall_miss); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "842479984471",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (wrong_product_search_recall_miss); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "9368071616",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_105 (A_Prevention_alpha, batch 2)"
+    },
+    {
+      "task_id": "857321223887",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_054 (A_Prevention_alpha, batch 1)"
+    },
+    {
+      "task_id": "758858162270",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_047 (A_Prevention_alpha, batch 1)"
+    },
+    {
+      "task_id": "930893835926",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_014 (A_Prevention_alpha, batch 0)"
+    },
+    {
+      "task_id": "918565703445",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_045 (B_Exit_alpha, batch 1)"
+    },
+    {
+      "task_id": "941079296396",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_065 (G_gamma, batch 1)"
+    },
+    {
+      "task_id": "567459292170",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "665169185529",
+      "source_batch": "primary",
+      "fail_mechanism": "reached_target_then_abandoned",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (reached_target_then_abandoned); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "876624969866",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_076 (B1_delta, batch 2)"
+    },
+    {
+      "task_id": "731377481206",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (wrong_product_search_recall_miss); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "744875192135",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_083 (B1_delta, batch 2)"
+    },
+    {
+      "task_id": "773039480350",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_079 (B1_delta, batch 2)"
+    },
+    {
+      "task_id": "911721241244",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_053 (A_Prevention_alpha, batch 1)"
+    },
+    {
+      "task_id": "887230619969",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_078 (B1_delta, batch 2)"
+    },
+    {
+      "task_id": "576795751342",
+      "source_batch": "primary",
+      "fail_mechanism": "context_limit_abort",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_126 (C_Control_alpha, batch 2)"
+    },
+    {
+      "task_id": "929215867498",
+      "source_batch": "primary",
+      "fail_mechanism": "recalled_but_timeout_or_loop",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_046 (A_Prevention_alpha, batch 1)"
+    },
+    {
+      "task_id": "945309652680",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_048 (A_Prevention_alpha, batch 1)"
+    },
+    {
+      "task_id": "861988266210",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_016 (G_gamma, batch 0)"
+    },
+    {
+      "task_id": "919184589116",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "667011631759",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_106 (A_Prevention_alpha, batch 2)"
+    },
+    {
+      "task_id": "562544075792",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_030 (B1_delta, batch 1)"
+    },
+    {
+      "task_id": "936090204948",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (wrong_product_search_recall_miss); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "873607566671",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_007 (B2_delta, batch 0)"
+    },
+    {
+      "task_id": "718974146446",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_062 (G_gamma, batch 1)"
+    },
+    {
+      "task_id": "742629315009",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "771608500028",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "588203584887",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "excluded_reasonable_alternative_risk",
+      "reason": "Same leaf category, high title overlap, no budget conflict (reasonable alternative risk)."
+    },
+    {
+      "task_id": "651299145786",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (wrong_product_search_recall_miss); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "895710494298",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_055 (A_Prevention_alpha, batch 1)"
+    },
+    {
+      "task_id": "706641124720",
+      "source_batch": "primary",
+      "fail_mechanism": "context_limit_abort",
+      "disposition": "excluded_context_limit_unbranched",
+      "reason": "Context limit abort outside primary quotas."
+    },
+    {
+      "task_id": "537820292012",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (wrong_product_search_recall_miss); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "919657672308",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_021 (B1_delta, batch 1)"
+    },
+    {
+      "task_id": "836335935825",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "excluded_reasonable_alternative_risk",
+      "reason": "Same leaf category, high title overlap, no budget conflict (reasonable alternative risk)."
+    },
+    {
+      "task_id": "626609413829",
+      "source_batch": "primary",
+      "fail_mechanism": "recalled_but_timeout_or_loop",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (recalled_but_timeout_or_loop); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "944443716854",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (wrong_product_target_visible_on_p1); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "825604382426",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_001 (B1_delta, batch 0)"
+    },
+    {
+      "task_id": "911348429532",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_051 (A_Prevention_alpha, batch 1)"
+    },
+    {
+      "task_id": "855410887393",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "924801897607",
+      "source_batch": "primary",
+      "fail_mechanism": "recalled_but_timeout_or_loop",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (recalled_but_timeout_or_loop); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "536404791428",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (wrong_product_search_recall_miss); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "889647289756",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_010 (B_Exit_alpha, batch 0)"
+    },
+    {
+      "task_id": "823885791605",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_050 (A_Prevention_alpha, batch 1)"
+    },
+    {
+      "task_id": "914014974085",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "841048580686",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "833422984901",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_012 (A_Prevention_alpha, batch 0)"
+    },
+    {
+      "task_id": "940955471715",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "excluded_reasonable_alternative_risk",
+      "reason": "Same leaf category, high title overlap, no budget conflict (reasonable alternative risk)."
+    },
+    {
+      "task_id": "624445936783",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "557205426157",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (wrong_product_search_recall_miss); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "778095365659",
+      "source_batch": "primary",
+      "fail_mechanism": "context_limit_abort",
+      "disposition": "excluded_context_limit_unbranched",
+      "reason": "Context limit abort outside primary quotas."
+    },
+    {
+      "task_id": "660663257584",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "806536734355",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "856127844986",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "excluded_reasonable_alternative_risk",
+      "reason": "Same leaf category, high title overlap, no budget conflict (reasonable alternative risk)."
+    },
+    {
+      "task_id": "559444796867",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_087 (B1_delta, batch 2)"
+    },
+    {
+      "task_id": "687925044750",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (wrong_product_search_recall_miss); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "812217516092",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (wrong_product_target_visible_on_p1); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "842117096735",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_022 (B1_delta, batch 1)"
+    },
+    {
+      "task_id": "626492251485",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_002 (B1_delta, batch 0)"
+    },
+    {
+      "task_id": "904644390475",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "569582404077",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "916559443920",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_068 (G_gamma, batch 1)"
+    },
+    {
+      "task_id": "679133266083",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (wrong_product_target_visible_on_p1); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "925090962144",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "660436291369",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "excluded_reasonable_alternative_risk",
+      "reason": "Same leaf category, high title overlap, no budget conflict (reasonable alternative risk)."
+    },
+    {
+      "task_id": "808094150463",
+      "source_batch": "primary",
+      "fail_mechanism": "reached_target_then_abandoned",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_070 (C_Control_alpha, batch 1)"
+    },
+    {
+      "task_id": "761850470369",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_043 (B_Exit_alpha, batch 1)"
+    },
+    {
+      "task_id": "897092238287",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_other_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_other_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "787471443182",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_026 (B1_delta, batch 1)"
+    },
+    {
+      "task_id": "927264349280",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "826782538691",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "excluded_reasonable_alternative_risk",
+      "reason": "Same leaf category, high title overlap, no budget conflict (reasonable alternative risk)."
+    },
+    {
+      "task_id": "760173854117",
+      "source_batch": "primary",
+      "fail_mechanism": "reached_target_then_abandoned",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (reached_target_then_abandoned); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "903008693950",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "excluded_reasonable_alternative_risk",
+      "reason": "Same leaf category, high title overlap, no budget conflict (reasonable alternative risk)."
+    },
+    {
+      "task_id": "545016073893",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_035 (B1_delta, batch 1)"
+    },
+    {
+      "task_id": "581272225706",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_038 (B2_delta, batch 1)"
+    },
+    {
+      "task_id": "735543921241",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "excluded_reasonable_alternative_risk",
+      "reason": "Same leaf category, high title overlap, no budget conflict (reasonable alternative risk)."
+    },
+    {
+      "task_id": "892225279084",
+      "source_batch": "primary",
+      "fail_mechanism": "search_recall_deficit_timeout",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_095 (B2_delta, batch 2)"
+    },
+    {
+      "task_id": "652487818602",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_024 (B1_delta, batch 1)"
+    },
+    {
+      "task_id": "860988105150",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "934356726030",
+      "source_batch": "primary",
+      "fail_mechanism": "recalled_but_timeout_or_loop",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_049 (A_Prevention_alpha, batch 1)"
+    },
+    {
+      "task_id": "924912366917",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_077 (B1_delta, batch 2)"
+    },
+    {
+      "task_id": "603196706700",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_066 (G_gamma, batch 1)"
+    },
+    {
+      "task_id": "730866597538",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "excluded_reasonable_alternative_risk",
+      "reason": "Same leaf category, high title overlap, no budget conflict (reasonable alternative risk)."
+    },
+    {
+      "task_id": "823370433718",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_118 (G_gamma, batch 2)"
+    },
+    {
+      "task_id": "847627614535",
+      "source_batch": "primary",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "809895998322",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (wrong_product_target_visible_on_p1); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "909827366201",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (wrong_product_search_recall_miss); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "701032934416",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (wrong_product_search_recall_miss); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "904545392468",
+      "source_batch": "primary",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "excluded_reasonable_alternative_risk",
+      "reason": "Same leaf category, high title overlap, no budget conflict (reasonable alternative risk)."
+    },
+    {
+      "task_id": "900050624352",
+      "source_batch": "reserve",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "851655007104",
+      "source_batch": "reserve",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_056 (A_Prevention_delta, batch 1)"
+    },
+    {
+      "task_id": "652726304926",
+      "source_batch": "reserve",
+      "fail_mechanism": "recalled_but_timeout_or_loop",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_080 (B1_delta, batch 2)"
+    },
+    {
+      "task_id": "941162753826",
+      "source_batch": "reserve",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "929211037103",
+      "source_batch": "reserve",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_127 (C_Control_alpha, batch 2)"
+    },
+    {
+      "task_id": "926742473561",
+      "source_batch": "reserve",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "excluded_reasonable_alternative_risk",
+      "reason": "Same leaf category, high title overlap, no budget conflict (reasonable alternative risk)."
+    },
+    {
+      "task_id": "599341989984",
+      "source_batch": "reserve",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_018 (G_gamma, batch 0)"
+    },
+    {
+      "task_id": "799043860249",
+      "source_batch": "reserve",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_003 (B1_delta, batch 0)"
+    },
+    {
+      "task_id": "620856614153",
+      "source_batch": "reserve",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "excluded_reasonable_alternative_risk",
+      "reason": "Same leaf category, high title overlap, no budget conflict (reasonable alternative risk)."
+    },
+    {
+      "task_id": "650954492188",
+      "source_batch": "reserve",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_032 (B1_delta, batch 1)"
+    },
+    {
+      "task_id": "881803526641",
+      "source_batch": "reserve",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "615403647539",
+      "source_batch": "reserve",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "870840381729",
+      "source_batch": "reserve",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_058 (A_Prevention_delta, batch 1)"
+    },
+    {
+      "task_id": "922714762184",
+      "source_batch": "reserve",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (wrong_product_search_recall_miss); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "794858867698",
+      "source_batch": "reserve",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (wrong_product_search_recall_miss); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "786854206609",
+      "source_batch": "reserve",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "885439907085",
+      "source_batch": "reserve",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_107 (A_Prevention_alpha, batch 2)"
+    },
+    {
+      "task_id": "936150824659",
+      "source_batch": "reserve",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_090 (B1_delta, batch 2)"
+    },
+    {
+      "task_id": "930976445791",
+      "source_batch": "reserve",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_023 (B1_delta, batch 1)"
+    },
+    {
+      "task_id": "729835649551",
+      "source_batch": "reserve",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "939105518309",
+      "source_batch": "reserve",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_017 (G_gamma, batch 0)"
+    },
+    {
+      "task_id": "940221559702",
+      "source_batch": "reserve",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_120 (G_gamma, batch 2)"
+    },
+    {
+      "task_id": "548170770026",
+      "source_batch": "reserve",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "806115810382",
+      "source_batch": "reserve",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "923710281748",
+      "source_batch": "reserve",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "excluded_reasonable_alternative_risk",
+      "reason": "Same leaf category, high title overlap, no budget conflict (reasonable alternative risk)."
+    },
+    {
+      "task_id": "941477193317",
+      "source_batch": "reserve",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_088 (B1_delta, batch 2)"
+    },
+    {
+      "task_id": "771777030083",
+      "source_batch": "reserve",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_057 (A_Prevention_delta, batch 1)"
+    },
+    {
+      "task_id": "927046554887",
+      "source_batch": "reserve",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (wrong_product_search_recall_miss); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "914629954290",
+      "source_batch": "reserve",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "629796069080",
+      "source_batch": "reserve",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_112 (A_Prevention_delta, batch 2)"
+    },
+    {
+      "task_id": "722931410406",
+      "source_batch": "reserve",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "842991174341",
+      "source_batch": "reserve",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "excluded_reasonable_alternative_risk",
+      "reason": "Same leaf category, high title overlap, no budget conflict (reasonable alternative risk)."
+    },
+    {
+      "task_id": "713355732995",
+      "source_batch": "reserve",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "excluded_reasonable_alternative_risk",
+      "reason": "Same leaf category, high title overlap, no budget conflict (reasonable alternative risk)."
+    },
+    {
+      "task_id": "638313378727",
+      "source_batch": "reserve",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "572542365977",
+      "source_batch": "reserve",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_111 (A_Prevention_delta, batch 2)"
+    },
+    {
+      "task_id": "942473251231",
+      "source_batch": "reserve",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (wrong_product_search_recall_miss); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "839672841158",
+      "source_batch": "reserve",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "excluded_reasonable_alternative_risk",
+      "reason": "Same leaf category, high title overlap, no budget conflict (reasonable alternative risk)."
+    },
+    {
+      "task_id": "893040281979",
+      "source_batch": "reserve",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_093 (B2_delta, batch 2)"
+    },
+    {
+      "task_id": "694568231284",
+      "source_batch": "reserve",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (wrong_product_search_recall_miss); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "763329041536",
+      "source_batch": "reserve",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "762288704103",
+      "source_batch": "reserve",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "891035126907",
+      "source_batch": "reserve",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_006 (B1_delta, batch 0)"
+    },
+    {
+      "task_id": "887201255012",
+      "source_batch": "reserve",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_092 (B2_delta, batch 2)"
+    },
+    {
+      "task_id": "692240417444",
+      "source_batch": "reserve",
+      "fail_mechanism": "target_reached_option_error",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (target_reached_option_error); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "683710352154",
+      "source_batch": "reserve",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "excluded_reasonable_alternative_risk",
+      "reason": "Same leaf category, high title overlap, no budget conflict (reasonable alternative risk)."
+    },
+    {
+      "task_id": "609688438912",
+      "source_batch": "reserve",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_028 (B1_delta, batch 1)"
+    },
+    {
+      "task_id": "834201367545",
+      "source_batch": "reserve",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (wrong_product_target_visible_on_p1); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "794748678902",
+      "source_batch": "reserve",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_064 (G_gamma, batch 1)"
+    },
+    {
+      "task_id": "929139617516",
+      "source_batch": "reserve",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "excluded_reasonable_alternative_risk",
+      "reason": "Same leaf category, high title overlap, no budget conflict (reasonable alternative risk)."
+    },
+    {
+      "task_id": "786578524319",
+      "source_batch": "reserve",
+      "fail_mechanism": "wrong_product_search_recall_miss",
+      "disposition": "clean_unused_reserve",
+      "reason": "Clean unused candidate (wrong_product_search_recall_miss); retained for §8.2 conditional δ-B reserve if eligible."
+    },
+    {
+      "task_id": "610977565590",
+      "source_batch": "reserve",
+      "fail_mechanism": "wrong_product_target_visible_on_p1",
+      "disposition": "selected_primary_130",
+      "reason": "Assigned to case_a32_102 (A_Prevention_alpha, batch 2)"
+    }
+  ]
+}

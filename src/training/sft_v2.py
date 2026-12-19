@@ -57,6 +57,7 @@ class SFTV2ConfigSpec:
     assistant_prefix_mode: str = "empty_think_all_turns"
     num_train_epochs: float = 2.0
     learning_rate: float = 1e-5
+    warmup_ratio: float = 0.0
     effective_batch_size: int = 32
     per_device_train_batch_size: int = 1
     gradient_accumulation_steps: int = 32
@@ -92,6 +93,8 @@ class SFTV2ConfigSpec:
             raise ValueError(f"Unsupported save_strategy={self.save_strategy!r}")
         if self.max_steps != -1 and self.max_steps < 1:
             raise ValueError("max_steps must be -1 or >= 1")
+        if self.warmup_ratio < 0.0 or self.warmup_ratio >= 1.0:
+            raise ValueError("warmup_ratio must be in [0.0, 1.0)")
         if min(self.num_train_epochs, self.learning_rate, self.max_length, self.save_steps, self.logging_steps) <= 0:
             raise ValueError("num_train_epochs, learning_rate, max_length, save_steps, logging_steps must be positive")
 
@@ -379,7 +382,7 @@ def build_sft_v2_trainer(
         save_steps=config.save_steps,
         logging_steps=config.logging_steps,
         optim="adamw_torch",
-        warmup_ratio=0.0,
+        warmup_ratio=config.warmup_ratio,
         max_grad_norm=1.0,
     )
 
@@ -399,5 +402,6 @@ def build_sft_v2_trainer(
     init_report["logging_steps"] = config.logging_steps
     init_report["max_steps"] = config.max_steps
     init_report["activation_offloading"] = bool(config.activation_offloading and (not use_cpu))
+    init_report["warmup_ratio"] = float(config.warmup_ratio)
     init_report["trl_loss_type"] = str(getattr(trainer.args, "loss_type", None) or "chunked_nll_default")
     return trainer, init_report

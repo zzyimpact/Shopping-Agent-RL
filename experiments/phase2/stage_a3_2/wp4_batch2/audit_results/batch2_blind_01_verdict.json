@@ -1,0 +1,141 @@
+{
+  "auditor_role": "blind_semantic_quality_auditor",
+  "batch_id": "batch2_blind_01",
+  "verdicts": [
+    {
+      "case_id": "case_a32_076",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "rationale": "All four Teacher supervised turns (2-5) are grounded in visible evidence, concise, and efficient. On turn 2, Teacher legitimately exits 840980228591 (a mini woven bag that does not confirm fitting a phone or leather/Korean style) in favor of 876624969866 already visible at rank #1 (explicitly a Korean leather phone crossbody bag at 40.0-95.0). Turns 3-5 accurately select 白色+长肩带（二层牛皮）, properly report the single-group reference price of 82 within 40.0-95.0 (fitting ~80 budget) with no unselected spec groups, and buy decisively without redundant subpage checks.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_077",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "rationale": "All four Teacher supervised turns (2-5) are semantically sound and efficient. Turn 2 legitimately exits 698886397368 (fixed price 4599, clearly exceeding the ~3600 budget and max 2P). Turn 3 clicks 924912366917 (window/portable integrated AC, 1188.0-3618.0), Turn 4 selects the exact 25-33平 spec matching recent search cues (kch-60b 大3匹冷暖遥控25-33平 升级加厚双排铜管 钛金免清洗), and Turn 5 properly cites the 3618 single-group reference price (range 1188.0-3618.0) matching ~3600 budget with no unselected spec groups and buys decisively.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_078",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [
+        "Turns 2-5 perform two back-to-search re-search cycles (first overly broad, then narrowed to '女士手拿包 礼品袋') only to click 887230619969 on turn 6, which was already ranked #1 in the student's turn 1 search results and #1 again on turn 4."
+      ],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "rationale": "Systemic substantive evidence defect culminating in an un-isolatable purchase with an unconfirmed/visibly-contradicted explicit category requirement. The user explicitly requested a '女士手拿包' (clutch bag), and on turn 4 Teacher itself classified 波士顿包 as '非手拿包商品'. Yet on turns 6-10 Teacher selects and buys 887230619969 ('UR小众撞色波士顿包女2025新款高级感手提保龄球包休闲通勤单肩包'). After correctly noticing on turn 7 that the title does not confirm 手拿包 and checking Features (which returns empty on turn 8), Teacher never checks Description, instead relies on search-rank #1 and persona soft clues ('送品牌礼品袋') to rationalize buying it, and quietly downgrades the explicit requirement from '女士手拿包' to '黑色女包' on turn 10. Combined with the redundant double re-search returning to turn 1's #1 item, this case must be rejected.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [
+        "Rule 1/4/9: Explicit core category constraint ('女士手拿包') is never confirmed by visible evidence on 887230619969 (title states 波士顿包/手提保龄球包/单肩包; Features is empty; Description is never checked); Teacher self-contradicts turn 4 (where it called 波士顿包 a '非手拿包商品'), uses search-result rank #1 and persona soft search clue ('送品牌礼品袋') as a proxy for category verification on turns 8-10, and silently downgrades '女士手拿包' to '黑色女包' at purchase (turn 10)."
+      ],
+      "verdict": "Reject"
+    },
+    {
+      "case_id": "case_a32_079",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "rationale": "All four Teacher supervised turns (2-5) are clean, accurate, and efficient. Turn 2 legitimately exits 865351557023 because all its specs are random color ('颜色随机') or standalone battery, violating the explicit '白色' constraint. Turn 3 selects 773039480350 (fixed price 9.0, matching <=10 budget and persona's smart Bluetooth two-way finder cues), Turn 4 selects '钥匙防丢神器【白色】', and Turn 5 confirms fixed price 9 and all explicit constraints before decisively buying.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_080",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "rationale": "All five Teacher supervised turns (2-6) are clean, well-grounded, and efficient. Turn 2 legitimately exits 921374966518 because only 米白色/棕色/黑色 are available (missing explicit '酒红色'). Turn 3 selects 652726304926 (fixed price 249.0, close to ~240 budget and matching retro forest-style soft-sole non-slip cues), Turns 4-5 explicitly select both required specs ('酒红色' and '23码'), and Turn 6 confirms all selections and fixed price 249 before buying decisively.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_081",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "rationale": "All six Teacher supervised turns (2-7) are semantically sound and justified. Turn 2 legitimately exits 901204553400 (a student learning-tablet stand without active fan cooling) in favor of 589912374881 (explicitly for Surface Pro/iPad with cooling fan and stand, 13.0-228.0). Turn 4 checks '单头大直径surface 散热器' (49元, fitting ~50 budget and recent search '单头大直径散热支架'). Turn 5 performs a single bounded comparison of the competing option '多角度surface散热支架' (explicitly named 散热支架 and matching persona's 多角度调节 preference) under Rule 9; seeing 148元 (far over budget), Turn 6 switches back to the 49元 spec and Turn 7 buys decisively with calibrated single-group reference price phrasing.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_082",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "rationale": "All four Teacher supervised turns (2-5) are accurate, well-grounded, and efficient. Turn 2 legitimately exits 546055105501 (labeled commercial use and lacking the 13g*15 small-pack format) in favor of 595453356365 (home baking small-pack 13g*15, 8.0-36.0). Turns 3-4 select '炼乳13g*15包', and Turn 5 confirms the single spec group is selected at displayed price 8 (range 8.0-36.0, <=10 hard budget) and buys decisively without redundant clicks.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_083",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "rationale": "All four Teacher supervised turns (2-5) are semantically sound and efficient. Turn 2 legitimately exits 726215334856 (wide 2470-7100 range lacking 618L and deep-bottom commercial ice-cream/meat chest freezer cues) to inspect rank #1 candidate 744875192135 (fixed price 7198.0 squarely in 7000-7500 and matching commercial single-temp deep chest freezer cues). Turns 3-4 select '618升家商两用大冰柜（冷藏冷冻可调）', and Turn 5 confirms fixed price 7198 and buys decisively.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_084",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "rationale": "All five Teacher supervised turns (2-6) are grounded in visible evidence and adhere to Rule 3's multi-spec price-jump calibration. Turn 2 legitimately exits 839297970681 (lacks explicit '月牙白' spec). Turns 3-5 navigate to 941038135245 (30.0-86.0) and select both specs ('50*50' showing single-group reference price 57, then '月牙白单框+同尺寸白色肌理纸+角贴' showing single-group reference price 70). On Turn 6, Teacher truthfully reports all visible numbers (range 30.0-86.0, 50*50 reference 57, color reference 70), explicitly acknowledges that the displayed number is a single-spec-group reference price rather than the final settlement price, avoids any false certainty assertion about final price <=60, and buys based on the 57 reference price and exact spec alignment. Only a minor style caveat applies for not explicitly noting the residual risk that combined checkout price could exceed 60.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [
+        "Turn 6 properly reports both single-spec reference prices (57 for 50*50, 70 for the color option) and avoids asserting final checkout price <=60, though it could more explicitly acknowledge the residual budget-overrun risk posed by the 70 reference price."
+      ],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_085",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "rationale": "All four Teacher supervised turns (2-5) are accurate, well-reasoned, and efficient. Turn 2 legitimately exits 639042228420 (tractor sprayer copper nozzle mis-clicked by student) in favor of rank #1 candidate 916233332406 (high-pressure stainless fan-atomizing nozzle for electric/gasoline sprayers, 11.0-57.0). Turns 3-4 select '进口加厚不锈钢单喷k-5双孔' (directly matching persona recent search), and Turn 5 properly cites the single-group reference price 14 (range 11.0-57.0, fitting ~15 budget) with no unselected spec groups and buys decisively.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    }
+  ],
+  "auditor_conversation_id": "a8deca90-0633-474a-a01f-16c9fa7f9a4e"
+}

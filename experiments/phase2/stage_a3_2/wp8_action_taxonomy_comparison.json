@@ -1,0 +1,1521 @@
+{
+  "schema_version": "stage-a3_2-action-taxonomy-comparison-v1",
+  "view3_a4a_rev1": {
+    "total_records": 119,
+    "total_supervised_turns": 484,
+    "total_masked_turns": 183,
+    "supervised_by_action_class": {
+      "option_selection": {
+        "count": 136,
+        "pct": 28.1
+      },
+      "purchase_closure": {
+        "count": 96,
+        "pct": 19.83
+      },
+      "list_initial_selection": {
+        "count": 85,
+        "pct": 17.56
+      },
+      "query_initial_search": {
+        "count": 68,
+        "pct": 14.05
+      },
+      "query_rewrite_effective": {
+        "count": 24,
+        "pct": 4.96
+      },
+      "subpage_inspection_click": {
+        "count": 19,
+        "pct": 3.93
+      },
+      "list_reselection_after_exit": {
+        "count": 14,
+        "pct": 2.89
+      },
+      "list_back_to_search_for_rewrite": {
+        "count": 14,
+        "pct": 2.89
+      },
+      "return_from_subpage_to_detail": {
+        "count": 12,
+        "pct": 2.48
+      },
+      "exit_mismatched_item_to_list": {
+        "count": 6,
+        "pct": 1.24
+      },
+      "exit_mismatched_item_to_search": {
+        "count": 5,
+        "pct": 1.03
+      },
+      "exit_subpage_to_search": {
+        "count": 3,
+        "pct": 0.62
+      },
+      "pagination_click": {
+        "count": 2,
+        "pct": 0.41
+      }
+    },
+    "masked_by_action_class": {
+      "query_initial_search": 51,
+      "list_initial_selection": 34,
+      "subpage_inspection_click": 27,
+      "return_from_subpage_to_detail": 26,
+      "option_selection": 22,
+      "list_reselection_after_exit": 6,
+      "purchase_closure": 5,
+      "exit_subpage_to_search": 4,
+      "query_rewrite_effective": 4,
+      "list_back_to_search_for_rewrite": 2,
+      "exit_mismatched_item_to_list": 2
+    },
+    "supervised_by_origin": {
+      "historical_tier1_v22_reprojected": {
+        "option_selection": 89,
+        "query_initial_search": 68,
+        "purchase_closure": 67,
+        "list_initial_selection": 64,
+        "subpage_inspection_click": 9,
+        "query_rewrite_effective": 9,
+        "return_from_subpage_to_detail": 6,
+        "list_back_to_search_for_rewrite": 4,
+        "pagination_click": 2,
+        "exit_subpage_to_search": 2,
+        "list_reselection_after_exit": 2,
+        "exit_mismatched_item_to_search": 2
+      },
+      "teacher_alpha": {
+        "option_selection": 9,
+        "list_initial_selection": 8,
+        "subpage_inspection_click": 1
+      },
+      "teacher_delta": {
+        "option_selection": 28,
+        "purchase_closure": 23,
+        "list_reselection_after_exit": 12,
+        "query_rewrite_effective": 7,
+        "exit_mismatched_item_to_list": 6,
+        "list_initial_selection": 5,
+        "subpage_inspection_click": 4,
+        "exit_mismatched_item_to_search": 3,
+        "return_from_subpage_to_detail": 2,
+        "list_back_to_search_for_rewrite": 2,
+        "exit_subpage_to_search": 1
+      },
+      "teacher_delta_gamma": {
+        "option_selection": 10,
+        "list_back_to_search_for_rewrite": 8,
+        "query_rewrite_effective": 8,
+        "list_initial_selection": 8,
+        "purchase_closure": 6,
+        "subpage_inspection_click": 5,
+        "return_from_subpage_to_detail": 4
+      }
+    },
+    "supervised_item_exit_turn_details": [
+      {
+        "record_id": "sftv2_a31_delta_case_a31_003",
+        "task_id": "692829827282",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a31_delta_case_a31_003",
+        "task_id": "692829827282",
+        "data_origin": "teacher_delta",
+        "turn_index": 4,
+        "action_class": "exit_mismatched_item_to_search",
+        "action": "click[back to search]"
+      },
+      {
+        "record_id": "sftv2_a31_delta_case_a31_021",
+        "task_id": "941584092683",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a31_delta_case_a31_029",
+        "task_id": "682413253916",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a31_delta_case_a31_039",
+        "task_id": "944402973423",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a31_delta_case_a31_040",
+        "task_id": "903032084390",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a31_delta_case_a31_049",
+        "task_id": "851940637066",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a31_delta_case_a31_054",
+        "task_id": "846368289986",
+        "data_origin": "teacher_delta",
+        "turn_index": 4,
+        "action_class": "exit_mismatched_item_to_search",
+        "action": "click[back to search]"
+      },
+      {
+        "record_id": "sftv2_a31_delta_case_a31_060",
+        "task_id": "936219512648",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_search",
+        "action": "click[back to search]"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_040",
+        "task_id": "710304047492",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_search",
+        "action": "click[back to search]"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_040",
+        "task_id": "710304047492",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "turn_index": 5,
+        "action_class": "exit_mismatched_item_to_search",
+        "action": "click[back to search]"
+      }
+    ]
+  },
+  "new_a32_additions_only": {
+    "total_records": 129,
+    "total_supervised_turns": 506,
+    "total_masked_turns": 273,
+    "supervised_by_action_class": {
+      "option_selection": {
+        "count": 133,
+        "pct": 26.28
+      },
+      "purchase_closure": {
+        "count": 89,
+        "pct": 17.59
+      },
+      "list_reselection_after_exit": {
+        "count": 69,
+        "pct": 13.64
+      },
+      "list_initial_selection": {
+        "count": 66,
+        "pct": 13.04
+      },
+      "exit_mismatched_item_to_list": {
+        "count": 44,
+        "pct": 8.7
+      },
+      "query_rewrite_effective": {
+        "count": 38,
+        "pct": 7.51
+      },
+      "query_initial_search": {
+        "count": 20,
+        "pct": 3.95
+      },
+      "exit_mismatched_item_to_search": {
+        "count": 17,
+        "pct": 3.36
+      },
+      "list_back_to_search_for_rewrite": {
+        "count": 15,
+        "pct": 2.96
+      },
+      "subpage_inspection_click": {
+        "count": 8,
+        "pct": 1.58
+      },
+      "return_from_subpage_to_detail": {
+        "count": 5,
+        "pct": 0.99
+      },
+      "pagination_click": {
+        "count": 2,
+        "pct": 0.4
+      }
+    },
+    "masked_by_action_class": {
+      "query_initial_search": 109,
+      "list_initial_selection": 63,
+      "option_selection": 19,
+      "exit_mismatched_item_to_search": 14,
+      "query_rewrite_effective": 13,
+      "query_repeat_or_low_gain": 12,
+      "list_reselection_after_exit": 9,
+      "subpage_inspection_click": 6,
+      "exit_target_or_reasonable_item": 5,
+      "list_back_to_search_for_rewrite": 5,
+      "other_or_unknown": 5,
+      "exit_subpage_to_search": 5,
+      "return_from_subpage_to_detail": 4,
+      "purchase_closure": 2,
+      "pagination_click": 1,
+      "exit_mismatched_item_to_list": 1
+    },
+    "supervised_by_origin": {
+      "historical_tier1_v22_reprojected": {
+        "option_selection": 29,
+        "query_initial_search": 20,
+        "list_initial_selection": 20,
+        "purchase_closure": 19,
+        "list_reselection_after_exit": 17,
+        "query_rewrite_effective": 8,
+        "exit_mismatched_item_to_list": 4,
+        "subpage_inspection_click": 3,
+        "pagination_click": 2,
+        "exit_mismatched_item_to_search": 2
+      },
+      "teacher_alpha": {
+        "list_initial_selection": 20,
+        "option_selection": 9,
+        "exit_mismatched_item_to_list": 6,
+        "exit_mismatched_item_to_search": 2,
+        "list_reselection_after_exit": 1
+      },
+      "teacher_delta": {
+        "option_selection": 75,
+        "purchase_closure": 55,
+        "list_reselection_after_exit": 47,
+        "exit_mismatched_item_to_list": 33,
+        "query_rewrite_effective": 14,
+        "exit_mismatched_item_to_search": 10,
+        "list_initial_selection": 10,
+        "list_back_to_search_for_rewrite": 2,
+        "subpage_inspection_click": 1,
+        "return_from_subpage_to_detail": 1
+      },
+      "teacher_delta_gamma": {
+        "option_selection": 20,
+        "query_rewrite_effective": 16,
+        "list_initial_selection": 16,
+        "purchase_closure": 15,
+        "list_back_to_search_for_rewrite": 13,
+        "list_reselection_after_exit": 4,
+        "subpage_inspection_click": 4,
+        "return_from_subpage_to_detail": 4,
+        "exit_mismatched_item_to_search": 3,
+        "exit_mismatched_item_to_list": 1
+      }
+    },
+    "supervised_item_exit_turn_details": [
+      {
+        "record_id": "sftv2_a32_delta_case_a32_001",
+        "task_id": "825604382426",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_003",
+        "task_id": "799043860249",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_003",
+        "task_id": "799043860249",
+        "data_origin": "teacher_delta",
+        "turn_index": 9,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_004",
+        "task_id": "683202460060",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_005",
+        "task_id": "930738011917",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_006",
+        "task_id": "891035126907",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_008",
+        "task_id": "746222248330",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_search",
+        "action": "click[back to search]"
+      },
+      {
+        "record_id": "sftv2_a32_alpha_case_a32_009",
+        "task_id": "927990441178",
+        "data_origin": "teacher_alpha",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_alpha_case_a32_010",
+        "task_id": "889647289756",
+        "data_origin": "teacher_alpha",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_search",
+        "action": "click[back to search]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_021",
+        "task_id": "919657672308",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_022",
+        "task_id": "842117096735",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_024",
+        "task_id": "652487818602",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_026",
+        "task_id": "787471443182",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_027",
+        "task_id": "909857078226",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_028",
+        "task_id": "609688438912",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_029",
+        "task_id": "860690065999",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_030",
+        "task_id": "562544075792",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_031",
+        "task_id": "665465370071",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_search",
+        "action": "click[back to search]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_032",
+        "task_id": "650954492188",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_034",
+        "task_id": "620306355935",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_035",
+        "task_id": "545016073893",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_037",
+        "task_id": "594209249233",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_search",
+        "action": "click[back to search]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_040",
+        "task_id": "910853962810",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_search",
+        "action": "click[back to search]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_042",
+        "task_id": "846158260765",
+        "data_origin": "teacher_delta",
+        "turn_index": 3,
+        "action_class": "exit_mismatched_item_to_search",
+        "action": "click[back to search]"
+      },
+      {
+        "record_id": "sftv2_a32_alpha_case_a32_043",
+        "task_id": "761850470369",
+        "data_origin": "teacher_alpha",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_alpha_case_a32_044",
+        "task_id": "942698504197",
+        "data_origin": "teacher_alpha",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_alpha_case_a32_045",
+        "task_id": "918565703445",
+        "data_origin": "teacher_alpha",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_056",
+        "task_id": "851655007104",
+        "data_origin": "teacher_delta",
+        "turn_index": 3,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_062",
+        "task_id": "718974146446",
+        "data_origin": "teacher_delta_gamma",
+        "turn_index": 4,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_065",
+        "task_id": "941079296396",
+        "data_origin": "teacher_delta_gamma",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_search",
+        "action": "click[back to search]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_076",
+        "task_id": "876624969866",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_077",
+        "task_id": "924912366917",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_079",
+        "task_id": "773039480350",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_080",
+        "task_id": "652726304926",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_081",
+        "task_id": "589912374881",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_082",
+        "task_id": "595453356365",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_083",
+        "task_id": "744875192135",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_084",
+        "task_id": "941038135245",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_085",
+        "task_id": "916233332406",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_087",
+        "task_id": "559444796867",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_088",
+        "task_id": "941477193317",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_089",
+        "task_id": "836001375932",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_090",
+        "task_id": "936150824659",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_091",
+        "task_id": "717744920069",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_093",
+        "task_id": "893040281979",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_search",
+        "action": "click[back to search]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_094",
+        "task_id": "686597731471",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_search",
+        "action": "click[back to search]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_094",
+        "task_id": "686597731471",
+        "data_origin": "teacher_delta",
+        "turn_index": 6,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_095",
+        "task_id": "892225279084",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_search",
+        "action": "click[back to search]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_096",
+        "task_id": "942708387109",
+        "data_origin": "teacher_delta",
+        "turn_index": 3,
+        "action_class": "exit_mismatched_item_to_search",
+        "action": "click[back to search]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_097",
+        "task_id": "942724832355",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_search",
+        "action": "click[back to search]"
+      },
+      {
+        "record_id": "sftv2_a32_alpha_case_a32_098",
+        "task_id": "842810182741",
+        "data_origin": "teacher_alpha",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_search",
+        "action": "click[back to search]"
+      },
+      {
+        "record_id": "sftv2_a32_alpha_case_a32_099",
+        "task_id": "937651776476",
+        "data_origin": "teacher_alpha",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_alpha_case_a32_100",
+        "task_id": "802907306639",
+        "data_origin": "teacher_alpha",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_117",
+        "task_id": "910322856989",
+        "data_origin": "teacher_delta_gamma",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_search",
+        "action": "click[back to search]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_118",
+        "task_id": "823370433718",
+        "data_origin": "teacher_delta_gamma",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_search",
+        "action": "click[back to search]"
+      },
+      {
+        "record_id": "sftv2_a32_hist_hist_a32_mp_01",
+        "task_id": "914140650575",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "turn_index": 3,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_hist_hist_a32_mp_02",
+        "task_id": "612286499377",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_hist_hist_a32_mp_12",
+        "task_id": "936045347714",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "turn_index": 3,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_hist_hist_a32_mp_13",
+        "task_id": "615296813917",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_search",
+        "action": "click[back to search]"
+      },
+      {
+        "record_id": "sftv2_a32_hist_hist_a32_mp_13",
+        "task_id": "615296813917",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "turn_index": 5,
+        "action_class": "exit_mismatched_item_to_search",
+        "action": "click[back to search]"
+      },
+      {
+        "record_id": "sftv2_a32_hist_hist_a32_mp_16",
+        "task_id": "916597152503",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      }
+    ]
+  },
+  "view_a4b_primary": {
+    "total_records": 248,
+    "total_supervised_turns": 990,
+    "total_masked_turns": 456,
+    "supervised_by_action_class": {
+      "option_selection": {
+        "count": 269,
+        "pct": 27.17
+      },
+      "purchase_closure": {
+        "count": 185,
+        "pct": 18.69
+      },
+      "list_initial_selection": {
+        "count": 151,
+        "pct": 15.25
+      },
+      "query_initial_search": {
+        "count": 88,
+        "pct": 8.89
+      },
+      "list_reselection_after_exit": {
+        "count": 83,
+        "pct": 8.38
+      },
+      "query_rewrite_effective": {
+        "count": 62,
+        "pct": 6.26
+      },
+      "exit_mismatched_item_to_list": {
+        "count": 50,
+        "pct": 5.05
+      },
+      "list_back_to_search_for_rewrite": {
+        "count": 29,
+        "pct": 2.93
+      },
+      "subpage_inspection_click": {
+        "count": 27,
+        "pct": 2.73
+      },
+      "exit_mismatched_item_to_search": {
+        "count": 22,
+        "pct": 2.22
+      },
+      "return_from_subpage_to_detail": {
+        "count": 17,
+        "pct": 1.72
+      },
+      "pagination_click": {
+        "count": 4,
+        "pct": 0.4
+      },
+      "exit_subpage_to_search": {
+        "count": 3,
+        "pct": 0.3
+      }
+    },
+    "masked_by_action_class": {
+      "query_initial_search": 160,
+      "list_initial_selection": 97,
+      "option_selection": 41,
+      "subpage_inspection_click": 33,
+      "return_from_subpage_to_detail": 30,
+      "query_rewrite_effective": 17,
+      "list_reselection_after_exit": 15,
+      "exit_mismatched_item_to_search": 14,
+      "query_repeat_or_low_gain": 12,
+      "exit_subpage_to_search": 9,
+      "purchase_closure": 7,
+      "list_back_to_search_for_rewrite": 7,
+      "exit_target_or_reasonable_item": 5,
+      "other_or_unknown": 5,
+      "exit_mismatched_item_to_list": 3,
+      "pagination_click": 1
+    },
+    "supervised_by_origin": {
+      "historical_tier1_v22_reprojected": {
+        "option_selection": 118,
+        "query_initial_search": 88,
+        "purchase_closure": 86,
+        "list_initial_selection": 84,
+        "list_reselection_after_exit": 19,
+        "query_rewrite_effective": 17,
+        "subpage_inspection_click": 12,
+        "return_from_subpage_to_detail": 6,
+        "list_back_to_search_for_rewrite": 4,
+        "pagination_click": 4,
+        "exit_mismatched_item_to_search": 4,
+        "exit_mismatched_item_to_list": 4,
+        "exit_subpage_to_search": 2
+      },
+      "teacher_alpha": {
+        "list_initial_selection": 28,
+        "option_selection": 18,
+        "exit_mismatched_item_to_list": 6,
+        "exit_mismatched_item_to_search": 2,
+        "subpage_inspection_click": 1,
+        "list_reselection_after_exit": 1
+      },
+      "teacher_delta": {
+        "option_selection": 103,
+        "purchase_closure": 78,
+        "list_reselection_after_exit": 59,
+        "exit_mismatched_item_to_list": 39,
+        "query_rewrite_effective": 21,
+        "list_initial_selection": 15,
+        "exit_mismatched_item_to_search": 13,
+        "subpage_inspection_click": 5,
+        "list_back_to_search_for_rewrite": 4,
+        "return_from_subpage_to_detail": 3,
+        "exit_subpage_to_search": 1
+      },
+      "teacher_delta_gamma": {
+        "option_selection": 30,
+        "query_rewrite_effective": 24,
+        "list_initial_selection": 24,
+        "list_back_to_search_for_rewrite": 21,
+        "purchase_closure": 21,
+        "subpage_inspection_click": 9,
+        "return_from_subpage_to_detail": 8,
+        "list_reselection_after_exit": 4,
+        "exit_mismatched_item_to_search": 3,
+        "exit_mismatched_item_to_list": 1
+      }
+    },
+    "supervised_item_exit_turn_details": [
+      {
+        "record_id": "sftv2_a31_delta_case_a31_003",
+        "task_id": "692829827282",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a31_delta_case_a31_003",
+        "task_id": "692829827282",
+        "data_origin": "teacher_delta",
+        "turn_index": 4,
+        "action_class": "exit_mismatched_item_to_search",
+        "action": "click[back to search]"
+      },
+      {
+        "record_id": "sftv2_a31_delta_case_a31_021",
+        "task_id": "941584092683",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a31_delta_case_a31_029",
+        "task_id": "682413253916",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a31_delta_case_a31_039",
+        "task_id": "944402973423",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a31_delta_case_a31_040",
+        "task_id": "903032084390",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a31_delta_case_a31_049",
+        "task_id": "851940637066",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a31_delta_case_a31_054",
+        "task_id": "846368289986",
+        "data_origin": "teacher_delta",
+        "turn_index": 4,
+        "action_class": "exit_mismatched_item_to_search",
+        "action": "click[back to search]"
+      },
+      {
+        "record_id": "sftv2_a31_delta_case_a31_060",
+        "task_id": "936219512648",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_search",
+        "action": "click[back to search]"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_040",
+        "task_id": "710304047492",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_search",
+        "action": "click[back to search]"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_040",
+        "task_id": "710304047492",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "turn_index": 5,
+        "action_class": "exit_mismatched_item_to_search",
+        "action": "click[back to search]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_001",
+        "task_id": "825604382426",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_003",
+        "task_id": "799043860249",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_003",
+        "task_id": "799043860249",
+        "data_origin": "teacher_delta",
+        "turn_index": 9,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_004",
+        "task_id": "683202460060",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_005",
+        "task_id": "930738011917",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_006",
+        "task_id": "891035126907",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_008",
+        "task_id": "746222248330",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_search",
+        "action": "click[back to search]"
+      },
+      {
+        "record_id": "sftv2_a32_alpha_case_a32_009",
+        "task_id": "927990441178",
+        "data_origin": "teacher_alpha",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_alpha_case_a32_010",
+        "task_id": "889647289756",
+        "data_origin": "teacher_alpha",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_search",
+        "action": "click[back to search]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_021",
+        "task_id": "919657672308",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_022",
+        "task_id": "842117096735",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_024",
+        "task_id": "652487818602",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_026",
+        "task_id": "787471443182",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_027",
+        "task_id": "909857078226",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_028",
+        "task_id": "609688438912",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_029",
+        "task_id": "860690065999",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_030",
+        "task_id": "562544075792",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_031",
+        "task_id": "665465370071",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_search",
+        "action": "click[back to search]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_032",
+        "task_id": "650954492188",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_034",
+        "task_id": "620306355935",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_035",
+        "task_id": "545016073893",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_037",
+        "task_id": "594209249233",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_search",
+        "action": "click[back to search]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_040",
+        "task_id": "910853962810",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_search",
+        "action": "click[back to search]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_042",
+        "task_id": "846158260765",
+        "data_origin": "teacher_delta",
+        "turn_index": 3,
+        "action_class": "exit_mismatched_item_to_search",
+        "action": "click[back to search]"
+      },
+      {
+        "record_id": "sftv2_a32_alpha_case_a32_043",
+        "task_id": "761850470369",
+        "data_origin": "teacher_alpha",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_alpha_case_a32_044",
+        "task_id": "942698504197",
+        "data_origin": "teacher_alpha",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_alpha_case_a32_045",
+        "task_id": "918565703445",
+        "data_origin": "teacher_alpha",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_056",
+        "task_id": "851655007104",
+        "data_origin": "teacher_delta",
+        "turn_index": 3,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_062",
+        "task_id": "718974146446",
+        "data_origin": "teacher_delta_gamma",
+        "turn_index": 4,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_065",
+        "task_id": "941079296396",
+        "data_origin": "teacher_delta_gamma",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_search",
+        "action": "click[back to search]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_076",
+        "task_id": "876624969866",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_077",
+        "task_id": "924912366917",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_079",
+        "task_id": "773039480350",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_080",
+        "task_id": "652726304926",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_081",
+        "task_id": "589912374881",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_082",
+        "task_id": "595453356365",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_083",
+        "task_id": "744875192135",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_084",
+        "task_id": "941038135245",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_085",
+        "task_id": "916233332406",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_087",
+        "task_id": "559444796867",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_088",
+        "task_id": "941477193317",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_089",
+        "task_id": "836001375932",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_090",
+        "task_id": "936150824659",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_091",
+        "task_id": "717744920069",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_093",
+        "task_id": "893040281979",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_search",
+        "action": "click[back to search]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_094",
+        "task_id": "686597731471",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_search",
+        "action": "click[back to search]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_094",
+        "task_id": "686597731471",
+        "data_origin": "teacher_delta",
+        "turn_index": 6,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_095",
+        "task_id": "892225279084",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_search",
+        "action": "click[back to search]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_096",
+        "task_id": "942708387109",
+        "data_origin": "teacher_delta",
+        "turn_index": 3,
+        "action_class": "exit_mismatched_item_to_search",
+        "action": "click[back to search]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_097",
+        "task_id": "942724832355",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_search",
+        "action": "click[back to search]"
+      },
+      {
+        "record_id": "sftv2_a32_alpha_case_a32_098",
+        "task_id": "842810182741",
+        "data_origin": "teacher_alpha",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_search",
+        "action": "click[back to search]"
+      },
+      {
+        "record_id": "sftv2_a32_alpha_case_a32_099",
+        "task_id": "937651776476",
+        "data_origin": "teacher_alpha",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_alpha_case_a32_100",
+        "task_id": "802907306639",
+        "data_origin": "teacher_alpha",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_117",
+        "task_id": "910322856989",
+        "data_origin": "teacher_delta_gamma",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_search",
+        "action": "click[back to search]"
+      },
+      {
+        "record_id": "sftv2_a32_delta_case_a32_118",
+        "task_id": "823370433718",
+        "data_origin": "teacher_delta_gamma",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_search",
+        "action": "click[back to search]"
+      },
+      {
+        "record_id": "sftv2_a32_hist_hist_a32_mp_01",
+        "task_id": "914140650575",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "turn_index": 3,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_hist_hist_a32_mp_02",
+        "task_id": "612286499377",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_hist_hist_a32_mp_12",
+        "task_id": "936045347714",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "turn_index": 3,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a32_hist_hist_a32_mp_13",
+        "task_id": "615296813917",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_search",
+        "action": "click[back to search]"
+      },
+      {
+        "record_id": "sftv2_a32_hist_hist_a32_mp_13",
+        "task_id": "615296813917",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "turn_index": 5,
+        "action_class": "exit_mismatched_item_to_search",
+        "action": "click[back to search]"
+      },
+      {
+        "record_id": "sftv2_a32_hist_hist_a32_mp_16",
+        "task_id": "916597152503",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      }
+    ]
+  }
+}

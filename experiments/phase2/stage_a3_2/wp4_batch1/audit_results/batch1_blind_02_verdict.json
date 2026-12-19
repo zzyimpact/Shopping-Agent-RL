@@ -1,0 +1,150 @@
+{
+  "auditor_role": "blind_semantic_quality_auditor_stage_a3_2",
+  "batch_id": "batch1_blind_02",
+  "verdicts": [
+    {
+      "case_id": "case_a32_031",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "rationale": "Turn 2 cleanly exits the 29.0元 item that runs above the ~20元 target and lacks the persona's recent search match. Turns 3-6 execute a focused re-search using the recent search cue ('新版针对湿痒乳膏'), locate 665465370071, select the single-tube option '一只装【新版浦嘉维肤净】', accurately report the single-group reference price of 20元 alongside the 20.0-179.0元 range (Rule 3 compliant), and buy decisively without redundant subpage checks.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_032",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "rationale": "Turn 2 properly exits wrong-category household dye 851118620711 via '< prev' without wasting a re-search, directly pivoting to the visible保色剂 candidate 650954492188. Turns 3-5 accurately select '优质汽油亮黄100克' matching both explicit bright-yellow/<=200元 requirements and the persona's 100g cue, properly report the 200元 single-group reference price with the 200.0-750.0元 range, and purchase cleanly.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_033",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "rationale": "Follows Rule 7 by staying on the student's already-suitable item 809592758462 whose title explicitly confirms 艾草, 热敷, and 护颈椎枕 within 110.0-170.0元. Turn 2 selects a heat-compress option in a light neutral color ('素雅米') aligned with persona color preference, and Turn 3 accurately reports the 170元 single-group reference price (range 110.0-170.0元) before buying decisively.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [
+        "Option string '【按摩+热敷+充气+磁疗】12味中草圆柱枕-素雅米' states '12味中草' rather than repeating '艾草' verbatim, though '艾草' and '热敷' are explicitly confirmed in the product title and no heat-compress SKU lists '艾草' separately."
+      ],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_034",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "rationale": "Turn 2 cleanly uses '< prev' to leave standard-size 616266275943 for the visibly stronger candidate 620306355935 already in the search list, accurately framing portable 125cm/整挖素面 as persona preferences rather than fabricating hard constraints. Turns 3-5 verify 620306355935 at fixed price 9988元 (<=10000元), select '一尘不染整挖【1.25m有琴盒】', and purchase cleanly with zero defects.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_035",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "rationale": "Turn 2 cleanly exits decorative corrugated panel 913761142817 (only '可定制', no milky-white option) via '< prev' to check rank-1 candidate 545016073893. Turns 3-5 select '乳白色（铝本色）', cite the 35元 single-group reference price with the 10.0-35.0元 range in exemplary Rule 3 fashion, satisfy all explicit 30-40元/乳白色/铝合金板材 requirements plus persona clues, and buy decisively.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_036",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [
+        "Turn 2 prematurely abandons 757830497902 despite visible '升级版（日版）' options and 55-60元 pricing, initiating a 10-turn loop that returns to buy the exact same product.",
+        "Turn 6 clicks fixed-price 85.0元 item 829240454218 claiming to check whether any SKU is <=80元, contradicting Turn 4's own observation that 85元 exceeds the 80元 hard budget."
+      ],
+      "genuine_wrong_item_exit_turns_0based": [
+        7
+      ],
+      "rationale": "Final selection and purchase of 757830497902 ('02灰粉色升级版（日版）', 60元 reference price in 55.0-60.0元 range) are semantically sound and strictly respect the <=80元 hard budget while honestly referring to '日版升级版'. Turn 7 is a genuine over-budget exit from 85.0元 MUICE, and Turns 8-13 cleanly verify no <=80元 MUICE listing exists before recovering and purchasing 757830497902. Masking Turns 2 and 6 isolates the premature backtracking (overlooking visible '升级版（日版）' options and over-weighting soft '光泽感' clue) and the contradictory click on fixed-price 85.0元 item 829240454218.",
+      "recommended_mask_turns_0based": [
+        2,
+        6
+      ],
+      "style_caveats": [],
+      "substantive_evidence_defects": [
+        "Turn 6 misreads fixed listing price 85.0元 on 829240454218 as potentially containing <=80元 SKUs, contradicting Turn 4's own over-budget assessment."
+      ],
+      "verdict": "Partial"
+    },
+    {
+      "case_id": "case_a32_037",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "rationale": "Turn 2 properly exits 150ml sunscreen spray 911348429532 to search for a sunscreen cream without price noise. Turns 3-6 locate 594209249233 (俞唐化妆品旗舰店), select the 100g option matching the persona search cue, accurately report the 68元 single-group reference price (<70元) with the 5.0-108.0元 range, cite only visibly confirmed attributes (without fabricating unshown SPF/hours claims), and buy cleanly.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_038",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "rationale": "Turn 2 cleanly exits 98-108元 item 522810016541 (far below ~230元) via '< prev' to inspect the visible DORMA TS68 fire-door closer 554696583073 (25.0-225.0元). Turns 3-5 select 'ts68 原装 定位' aligned with persona brand and positioning cues, accurately report the 225元 displayed price with the 25.0-225.0元 range, and purchase decisively.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_039",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [
+        "Turn 9 performs a single bounded check switching from size 12号 (12895元 reference) to size 10号 (13126元 reference) to see if a smaller standard size shows a lower single-group reference price; Turn 10 appropriately stops switching and buys without looping."
+      ],
+      "genuine_wrong_item_exit_turns_0based": [
+        2,
+        5
+      ],
+      "rationale": "Turn 2 genuinely exits wrong-category bracelet 886868503921, and Turn 5 genuinely exits custom-quote/deposit-only listing 806115810382. Turns 6-10 locate 795365510318 (足金999古法金复古女戒, 8838.0-13276.0元), select 8.72g (9413元 reference) and an in-stock standard ring size, and transparently report both single-group reference prices (9413元 and 13126元) and the range without falsely asserting a confirmed final settlement price (strong Rule 3 compliance).",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_040",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "rationale": "Turn 2 genuinely exits non-black floral/starry chest bag 920582977037. Turns 3-6 craft a clean query combining explicit and persona cues, select 910853962810 (日本SONDR Hello Kitty single-shoulder bag, fixed price 356元 <= 400元), choose '（大号）黑kity【加厚防水软pu】', and buy decisively with full visible alignment.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [
+        "Title and SKU explicitly confirm Hello Kitty cartoon character ('Hellokitty猫', '黑kity') rather than literally printing the word '印花'; describing it as cartoon character motif/element would be slightly more exact than asserting '印花' verbatim."
+      ],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    }
+  ],
+  "auditor_conversation_id": "612696c1-5894-4b56-98b6-6a239fe30bec"
+}

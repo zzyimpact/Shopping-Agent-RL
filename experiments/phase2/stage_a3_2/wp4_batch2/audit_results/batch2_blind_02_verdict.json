@@ -1,0 +1,146 @@
+{
+  "auditor_role": "blind_semantic_quality_auditor",
+  "batch_id": "batch2_blind_02",
+  "verdicts": [
+    {
+      "case_id": "case_a32_086",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [
+        "Turns 2-10 form an 8-turn circular detour (3 re-searches and 2 other item visits) that exits the student's starting item 628495939344 without inspecting its Description/Features subpages, only to return to the exact same item 628495939344 at Turn 10 and buy 12蜜糖砂橘 with no new visible evidence (Rule 7/8).",
+        "Turn 6 searches '镜面 水光 唇釉', dropping the user's explicit core color requirement ('烤奶'/'橘子橙') in favor of a soft persona search-history keyword."
+      ],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "rationale": "Reject due to systemic Rule 1 and Rule 4 substantive defects coupled with an un-isolatable 8-turn circular detour back to the exact starting item. On Turns 4 and 11, the Teacher upgrades the persona's soft price range (50-200) into an explicit '预算区间' even though the user instruction specifies no budget. On Turn 5 it implicitly treats unlabelled English shade 'going right' as a matching shade via external knowledge, and on Turns 11-12 it asserts without subpage verification that '12蜜糖砂橘' is a non-matte water-gloss shade ('非【慕斯】哑光款', '水光保湿唇釉') despite the title reading '冰糖慕斯唇釉墨水晶亮保湿唇彩'. Moreover, exiting 628495939344 at Turn 2 for lacking a烤奶+橘子橙 match only to buy the same item and shade at Turns 10-12 without any new product evidence makes the trajectory internally contradictory and unsuitable for Partial turn-masking.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [
+        "Turn 11 stretches '蜜糖' (honey/syrup) into '暖甜奶调' to rationalize closeness to '烤奶'."
+      ],
+      "substantive_evidence_defects": [
+        "Rule 1 (Turn 4 & Turn 11): Incorrectly upgrades the persona's soft historical price range (50-200元) into an explicit user budget ('预算区间'), even though the user instruction states no budget (and 641255086234 at Turn 4 starts at 49元).",
+        "Rule 2/4 (Turn 11 & Turn 12): Asserts without checking Description/Features that '12蜜糖砂橘' is '非【慕斯】哑光款' and describes the product as '水光保湿唇釉', whereas the visible title is '冰糖慕斯唇釉墨水晶亮保湿唇彩' and the finish of '12蜜糖砂橘' is unconfirmed by visible evidence.",
+        "Rule 2/4 (Turn 5): Cites English-only option 'going right' alongside 'walk n talk 奶茶橘' as a relevant warm/apricot shade using external pretraining knowledge not present in the visible observation."
+      ],
+      "verdict": "Reject"
+    },
+    {
+      "case_id": "case_a32_087",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "rationale": "Full supervision candidate. Turn 2 is a genuine visible-evidence-supported wrong-item exit from 597645037290 ('干粉架', options '长款3层'/'加长款3层' lack the explicit '每层一个格子' structure). Turns 3-5 cleanly navigate to 559444796867, accurately identify '三层3格' as 3 tiers with 1 compartment per tier, verify the single-group reference price of 40元 (within the 9.0-100.0 range and matching the explicit ~40元 budget), and buy decisively with no redundant clicks or factual defects.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [
+        "Turns 4-5 describe the item as '亚克力' based on the store name ('穗芳亚克力 有机玻璃 展示架工厂直销店') rather than the product title; acceptable as visible store evidence and not an explicit user constraint."
+      ],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_088",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "rationale": "Full supervision candidate. Turn 2 transparently acknowledges that 925231985629 meets explicit requirements (奶油米色, 粉霜粉底液, 89-90元) without fabricating flaws, and reasonably returns to the search list to inspect 941477193317 given the strong persona recent-search alignment ('特价清仓微瑕粉底液', '20g混油皮专用粉底液') and exact 99元 price point. Turns 3-6 accurately verify the item, explicitly select both required/relevant option groups ('奶油米色20g【混油皮用】' and the single-option unselected group '20g'), and purchase decisively at fixed price 99元 with zero substantive or efficiency defects.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [
+        "Exiting a cheaper unopened item (925231985629, 89-90元) to inspect and buy an opened/used clearance item (941477193317, 99元) relies heavily on the persona's recent search keywords, but the Teacher states the trade-off honestly and strictly from visible evidence."
+      ],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_089",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "rationale": "Full supervision candidate. Turn 2 is a genuine visible-evidence-supported wrong-item exit from 863582365640, whose title and options do not confirm the explicit '黑色' requirement and whose price starts at the 50元 upper bound. Turns 3-5 accurately select 836001375932 (40.0-52.0元, multi-voltage, navigation/music high-volume Bluetooth speaker), choose '黑色单通道蓝牙音响（9-100v通用）', verify the single-group reference price of 40元 (noting entry range 40.0-52.0元 and single option group), and buy decisively with no defects.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_090",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "rationale": "Full supervision candidate. Turn 2 is a textbook genuine wrong-item exit from 927351637128 because its color options lack the explicit '藏蓝色' requirement. Turns 3-6 accurately navigate to 936150824659 (139.0元, explicitly suitable for tennis/badminton and matching persona recent searches), select '藏蓝' and persona-preferred dress size 'm', and purchase decisively at fixed price 139元 with zero substantive or efficiency defects.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [
+        "Turn 5 refers to the persona as '用户个人文档', which is slightly stiff phrasing compared to '用户画像' but is not a production-metadata leak under Rule 10."
+      ],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_091",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "rationale": "Full supervision candidate. Turn 2 is a genuine visible-evidence-supported exit from 883352975941 (699.0元 exceeds the explicit ~600元 target, only 12 pieces vs persona's 16-piece search clue, and lacks plant-based/non-lanolin cues in title while 717744920069 is right in the list at 600.0元). Turns 3-5 verify 717744920069 (睦清旗舰店, 600.0元), explicitly select the single-option unselected specification '睦清舒缓乳贴16片', and buy decisively with zero defects.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_092",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "rationale": "Full supervision candidate. Turn 2 carefully explains why 724434525591 (outdoor portable, '黑金色') may be suboptimal given the noisy student query ('1800元起', missing 'Marshall') and re-searches cleanly at Turn 3 ('Marshall 马歇尔 无线蓝牙家用音箱 复古'), yielding high retrieval gain by surfacing 887201255012. Turns 4-6 accurately select '黑色stanmore iii', verify the single-group reference price of 1899元 (noting entry range 1450.0-1899.0元 and no remaining unselected groups), properly distinguish the persona's 1000-5000元 range as '画像偏好' (Rule 1), and buy decisively.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_093",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "rationale": "Full supervision candidate. Turn 2 reasonably exits 923654446357 (wall protective film starting at 6.0元, retrieved via a noisy '5元' query) to incorporate strong persona local-service and furniture/countertop film clues without falsely upgrading soft preferences into hard constraints. Turn 3's query rewrite immediately surfaces 893040281979 (5.0元) at rank 1, and Turns 4-6 accurately verify the item, explicitly select the single-option unselected specification '透明灶台贴膜', and buy decisively at fixed price 5元.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_094",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [
+        6
+      ],
+      "rationale": "Full supervision candidate. Turn 2 honestly notes 924667541369 meets explicit requirements before re-searching the persona's high-signal '1g奢华臻粹粉霜小样' clue without price noise; Turns 4-6 explore top candidate 876286605120 and perform a genuine over-budget exit at Turn 6 when 'pob#粉调白皙肤色【1g】' displays 45元 (>40元 budget). Turns 7-10 navigate to 686597731471, handle the Turn 9 single-group reference price jump (175元) strictly in accordance with Rule 3, select '1g' (displaying 37元), explicitly acknowledge that 37元 is a single-group reference price and not the final checkout price (entry range 22.0-217.0), and buy decisively.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [
+        "Turn 10 includes the proper Rule 3 disclaimer ('1g单组参考标价为37元...参考标价并非最终结算价'), though its closing phrase '当前主页面信息已满足所有显式要求' could be slightly more hedged ('大概率满足预算') after Turn 9's 175元 display."
+      ],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_095",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "rationale": "Full supervision candidate. Turn 2 is a textbook genuine wrong-item exit from 672913716457 (2599.0元 far exceeds the explicit ~1000元 budget). Turn 3 removes price/modifier noise to execute a high-gain query rewrite ('可移动空调 单冷 小1匹 美的') that surfaces 892225279084 at 999.0元. Turns 4-6 accurately verify the item, explicitly select the single-option unselected specification '白色', and purchase decisively at fixed price 999元 with zero defects.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    }
+  ],
+  "auditor_conversation_id": "6f1645ab-3cee-4eb5-8fe1-46cbfbbebc59"
+}

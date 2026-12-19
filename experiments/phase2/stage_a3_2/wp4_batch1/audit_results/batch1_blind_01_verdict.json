@@ -1,0 +1,139 @@
+{
+  "auditor_role": "blind_semantic_quality_auditor",
+  "batch_id": "batch1_blind_01",
+  "verdicts": [
+    {
+      "case_id": "case_a32_021",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "rationale": "Turn 2 genuinely exits 920299306679 because its opaque numbered SKUs (1#-17#) cannot confirm per-gram price and it does not match the strong persona clues, whereas visible search result #1 (919657672308) explicitly matches 台湾momo粉珊瑚/富甲龟背/文玩多宝手串. Turns 3-5 cleanly enter 919657672308, select '富甲200一克' confirming per-gram price <=200元, accurately cite single-option reference price 200元 (range 200.0-262.0元) with no unchosen option groups, and buy decisively without redundant subpage clicks.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_022",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "rationale": "Turn 2 genuinely exits 886544097030 because its 60g/120g/180g options fail to confirm the explicit '两瓶眼霜' requirement, while visible result 842117096735 explicitly specifies '30ml*2' at 798.0元 (<=800元). Turns 3-5 cleanly open 842117096735, select the required single-option group '(30ml)*2', verify the fixed 798元 price, and purchase without redundant clicks or factual errors.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_023",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [
+        "Turns 5-8 form a zero-gain round-trip loop: after selecting '喷头滤网100个' and seeing its 45元 price on 930976445791 in Turn 4, the Teacher goes back to search (Turn 5), runs search[工地 喷头 100个] (Turn 6), inspects zero alternative products from the new results, and returns to click 930976445791 (Turn 7) and re-click '喷头滤网100个' (Turn 8)."
+      ],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "rationale": "Turn 2 is a valid exit from single-nozzle item 681768199604, and Turns 3-5 honestly observe that all nozzle-body options on 930976445791 are 50个/盒 while '喷头滤网100个' is merely a filter accessory rather than 100 nozzles. However, after re-searching in Turn 6 without inspecting any alternative product, Turns 7-9 contradict Turns 4-5 by silently dropping the accessory-vs-nozzle caveat and purchasing '喷头滤网100个' while asserting it satisfies the user's explicit request for 100 construction nozzles under 50元. Because 5 of 8 supervised turns (Turns 5-9) are tainted by a zero-gain backtrack loop and an un-isolatable rationalized purchase of a spare filter accessory instead of nozzles, this case is rejected.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [
+        "Rule 1/4/9 violation in Turns 7-9: Teacher explicitly identified in Turns 4-5 that '喷头滤网100个' is a filter screen accessory ('滤网配件而非整套喷头本体') rather than 100 nozzles ('喷头，数量为100个'), yet in Turns 7-9 reverses course without new confirming evidence, omits any disclosure of the product-category mismatch, and rationalizes buying '喷头滤网100个' as satisfying the explicit requirement ('符合工地喷淋降温喷头场景、100个数量要求及50元预算上限')."
+      ],
+      "verdict": "Reject"
+    },
+    {
+      "case_id": "case_a32_024",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "rationale": "Turn 2 genuinely exits angel silicone mold 551102682587 because it does not match the explicit '翻糖围边蛋糕压膜模具' purpose, while visible candidate 652487818602 explicitly covers fondant border pressing/embossing molds within 2.0-20.0元. Turns 3-5 enter 652487818602, select '塑料切模五角星5件套' matching the persona's 5-piece plastic star mold clues, accurately attribute title vs SKU facts without fabricating unverified attributes, calibrate the 5元 single-option reference price (range 2.0-20.0元) against the ~6元 budget, and purchase efficiently.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_025",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "rationale": "Consistent with Rule 7, the Teacher recognizes that the student's chosen item 798128589899 (发廊单只盖白染发膏, range 2.0-4.0元) already satisfies the explicit requirements without pointless backtracking. Turn 2 selects '22.88（雾霾蓝黑）', and Turn 3 accurately cites the 2元 single-option reference price (range 2.0-4.0元, wholly <=5元) and buys decisively.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_026",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "rationale": "Turn 2 genuinely exits 714106047161 because its 406L-865L commercial supermarket freezers clearly contradict the explicit '速冻小冰箱' requirement. Turns 3-5 open visible top candidate 787471443182, select 'dw-38（-45℃）（长565宽550高785）' matching both the small quick-freeze fridge requirement and exact persona dimension/temperature clues, properly report the 3000元 single-option reference price (range 3000.0-27600.0元) within the 2500-3500元 budget, and buy cleanly.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_027",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "rationale": "Turn 2 exits 40050916031 based on visible evidence that it only lists generic high/low pressure gauges while visible result #1 (909857078226, 10.0-48.0元) explicitly matches the user's 空调抽真空/加氟安全阀/加雪种/防冻手 clues. Turns 3-5 open 909857078226, select '油浸款高压表头', accurately report the 30元 single-option reference price (range 10.0-48.0元) matching the ~30元 budget, and purchase efficiently with zero redundancy.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_028",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "rationale": "Turn 2 genuinely exits 940041558924 because it is a folding infinity cube lacking both explicit '透明' and '磁力' attributes and priced 20-46元. Turns 3-5 enter visible candidate 609688438912, select '磁力魔方【透明色】送54张造型卡' satisfying all explicit attributes and persona clues, properly cite the 58元 single-option reference price (range 58.0-208.0元) matching the ~60元 budget, and buy cleanly.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_029",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "rationale": "Turn 2 genuinely exits 673654866238 because its 10088.0元 price violates the explicit <=10000元 budget cap, while visible candidate 860690065999 is priced at 9900.0元 and matches all explicit and persona clues. Turns 3-6 open 860690065999, explicitly select both unselected option groups ('金桃瑞云童镯（单只 金重）' and '7.46g'), confirm the fixed 9900元 price, and purchase decisively.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    },
+    {
+      "case_id": "case_a32_030",
+      "double_subpage_justified": null,
+      "efficiency_caveats": [],
+      "genuine_wrong_item_exit_turns_0based": [
+        2
+      ],
+      "rationale": "Turn 2 genuinely exits 597645037290 because neither title nor options confirm the explicit '加厚' requirement and its 3-layer starting price of 36元 suggests 5-layer options likely exceed ~40元, whereas visible result #1 (562544075792, 7.0-58.0元) strongly matches the detachable perfume rack clues. Turns 3-5 open 562544075792, select '加厚 5层架 （格子内宽4.7cm）', properly cite the 42元 single-option reference price (range 7.0-58.0元) matching ~40元, and purchase without redundant clicks.",
+      "recommended_mask_turns_0based": [],
+      "style_caveats": [],
+      "substantive_evidence_defects": [],
+      "verdict": "Full"
+    }
+  ],
+  "auditor_conversation_id": "8aec22a5-ec35-4768-af9d-80fcd1c5fa5c"
+}

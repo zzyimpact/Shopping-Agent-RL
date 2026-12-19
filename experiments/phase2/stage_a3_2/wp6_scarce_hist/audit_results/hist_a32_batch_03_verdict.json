@@ -1,0 +1,103 @@
+{
+  "batch_id": "hist_a32_batch_03",
+  "auditor_conversation_id": "1f31dc15-828b-468e-bb1e-2277805672ba",
+  "auditor_role": "independent_blind_semantic_auditor_stage_a3_2",
+  "verdicts": [
+    {
+      "case_id": "hist_a32_nt1_01",
+      "verdict": "Full",
+      "substantive_evidence_defects": [],
+      "efficiency_caveats": [],
+      "style_caveats": [
+        "Turn 0 appends '320元' to the keyword search string, which is mildly unnecessary for lexical search though harmless here."
+      ],
+      "recommended_mask_turns_0based": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "double_subpage_justified": null,
+      "rationale": "All 4 turns are semantically grounded in visible V2.2 observations. Explicit constraints (自动闭门器, 黑色, <=320元) are cleanly separated from persona/recent-search cues (液压缓冲, 定位型, 60-80KG方机). Fixed price 318元 matches all pages, option '耀石黑定位型60-80kg' is explicitly selected and verified before buy now, with zero redundancy or fabrication."
+    },
+    {
+      "case_id": "hist_a32_nt1_02",
+      "verdict": "Full",
+      "substantive_evidence_defects": [],
+      "efficiency_caveats": [],
+      "style_caveats": [
+        "Turn 2 mentions avoiding extra cost for unneeded heating ('避免为非必要的制热功能增加成本') even though the page shows a single fixed price 4880.0 without per-SKU price differences; harmless pragmatic rationale rather than a factual price misstatement."
+      ],
+      "recommended_mask_turns_0based": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "double_subpage_justified": null,
+      "rationale": "Clean non-top1 selection (#10, 574244034337) directly matching explicit requirements (餐厅/酒店商用冷饮机, <=5000元) and persona cues (四缸, 搅拌式). Fixed price 4880元 matches visible observations across turns, unverified soft attributes (全铜/独立制冷) are not falsely asserted at purchase, '四缸单冷（搅拌式）' is properly selected, and execution is efficient."
+    },
+    {
+      "case_id": "hist_a32_nt1_03",
+      "verdict": "Full",
+      "substantive_evidence_defects": [],
+      "efficiency_caveats": [],
+      "style_caveats": [],
+      "recommended_mask_turns_0based": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "double_subpage_justified": null,
+      "rationale": "All 4 turns are accurate and efficient. Turn 1 selects #2 (897787206452) at fixed price 128元 (closest to ~130元) whose visible title explicitly confirms 手编/机织/钩织 and persona-aligned 牛奶桑蚕丝/丝滑凉爽柔软不起球 traits. Turn 2 explicitly distinguishes exact '白色' from '007珍珠白' and selects '白色' before purchasing."
+    },
+    {
+      "case_id": "hist_a32_nt1_04",
+      "verdict": "Full",
+      "substantive_evidence_defects": [],
+      "efficiency_caveats": [],
+      "style_caveats": [],
+      "recommended_mask_turns_0based": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "double_subpage_justified": null,
+      "rationale": "Every turn aligns with visible V2.2 observations. Selected product 632020339932 matches 阴影粉饼 (title confirms 发际线粉饼/侧影/鼻影/阴影粉) at fixed price 59元 (closest to ~60元), and '01#棕黑色【4g】' exactly satisfies the explicit color requirement and persona 4g clue before direct purchase."
+    },
+    {
+      "case_id": "hist_a32_nt1_05",
+      "verdict": "Full",
+      "substantive_evidence_defects": [],
+      "efficiency_caveats": [],
+      "style_caveats": [],
+      "recommended_mask_turns_0based": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "double_subpage_justified": null,
+      "rationale": "Appropriately uses persona recent searches (绝缘玻璃纤维零件, 加工定制零件) to disambiguate the vague instruction ('形状比较少见的零件', ~10元). Product 933998240182 explicitly supports 非标零件异形件加工定制 at fixed price 10元; Turn 2 soundly selects '玻纤零件加工定制' over '其他定制联系客服', followed by direct buy now."
+    },
+    {
+      "case_id": "hist_a32_nt1_06",
+      "verdict": "Full",
+      "substantive_evidence_defects": [],
+      "efficiency_caveats": [],
+      "style_caveats": [
+        "Turn 3 briefly groups persona preferences ('通关测评和直播辅导') with '精讲网课' under '核心需求', though Turn 2 already accurately distinguished explicit requirement from persona preferences and the selected SKU visibly includes all three."
+      ],
+      "recommended_mask_turns_0based": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "double_subpage_justified": null,
+      "rationale": "Well-grounded non-top1 selection (#3, 805863822854, skipping #1 一级造价师). Turn 1 transparently reconciles single-subject 法规 with the user's recent search ('法规科目习题网课'); Turn 2 selects '通关班（精讲班+通关测评+框架领航直播）' over '云题库' because only 通关班 explicitly includes 精讲班 alongside persona-preferred features. No price misstatement or redundancy."
+    },
+    {
+      "case_id": "hist_a32_nt1_07",
+      "verdict": "Full",
+      "substantive_evidence_defects": [],
+      "efficiency_caveats": [],
+      "style_caveats": [],
+      "recommended_mask_turns_0based": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "double_subpage_justified": null,
+      "rationale": "Strong non-top1 selection (#7, 917097974810) matching explicit age 1-6岁, 手推车, and fixed price 698元 (~700元) plus persona cues. Turn 2 accurately disambiguates among 22 variants to pick '白色新可比兔钛空轮+遮阳帘+餐盘+离合+折叠旋转', satisfying explicit 白色 and all recent-search preferences before immediate purchase."
+    },
+    {
+      "case_id": "hist_a32_nt1_08",
+      "verdict": "Full",
+      "substantive_evidence_defects": [],
+      "efficiency_caveats": [],
+      "style_caveats": [
+        "Turn 0 packs many persona attributes plus '2400元' into a long search string, though it cleanly retrieved the best match in a single search turn."
+      ],
+      "recommended_mask_turns_0based": [],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "double_subpage_justified": null,
+      "rationale": "All 4 turns are well-grounded and disciplined. Selected FOX36 fork (848297464804) matches 越野骑行, 山地车前叉, and fixed price 2400元 exactly. Turn 2 selects '27.5寸 160行程 桶轴110乘15 锥管' aligned with visible title and recent searches, and Turn 3 accurately cites only confirmed visible specs without fabricating unverified soft attributes (e.g., 锁死/快速回弹)."
+    }
+  ]
+}

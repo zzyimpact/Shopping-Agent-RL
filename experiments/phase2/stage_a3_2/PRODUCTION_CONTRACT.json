@@ -1,0 +1,117 @@
+{
+  "schema_version": "stage-a3_2-production-contract-v1",
+  "status": "APPROVED_FOR_EXECUTION_STOP_AT_A3_2_REVIEW_GATE",
+  "approved_date": "2026-12-19",
+  "baseline_git_head": "76545d3299b9486da956281bc1672cfd366c255d",
+  "authoritative_plan_doc": "docs/phase2/STAGE_A3_2_APPROVED_PRODUCTION_PLAN.md",
+  "original_proposal_doc": "docs/phase2/STAGE_A3_2_AND_A4B_RESEARCH_DESIGN_PROPOSAL.md",
+  "governance_registry_sha256": "ffcd13ebe355bcfef440572552125a0f4fbc8308f74b608955e722bc2330a889",
+  "frozen_harness_v22_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+  "resource_authorization": {
+    "local_apple_gpu_mlx": true,
+    "local_cpu": true,
+    "subscription_subagents_teacher_and_auditor": true,
+    "google_colab_gpu": false,
+    "paid_external_teacher_api": false,
+    "a4b_training_authorized": false,
+    "dev_sp_256_eval_authorized": false,
+    "test_or_fresh_holdout_access": false
+  },
+  "student_rollout_contract": {
+    "student_model_label": "E1",
+    "student_model_path": "/Users/zzy/Desktop/Coding/shop-rl/wp6-local-models/qwen3-8b-e1-mlx-q8",
+    "quantization": "mlx_8bit_gs64",
+    "protocol_version": "v2",
+    "env_seed": 1,
+    "k_per_task": 1,
+    "max_action_steps": 30,
+    "hard_cap_new_rollouts": 450,
+    "extra_60_microbatch_prohibited": true,
+    "primary_360": {
+      "manifest_path": "experiments/phase2/stage_a3_2/manifests/a32_primary_360_manifest.json",
+      "sha256": "cb8cd98b1496eb9e0761a0a6f2c4e280ecdf478460b074a5fa030e35206874c1",
+      "n_tasks": 360,
+      "unique_title_clusters": 360,
+      "base_sampling_seed": 3001
+    },
+    "reserve_90": {
+      "manifest_path": "experiments/phase2/stage_a3_2/manifests/a32_reserve_90_manifest.json",
+      "sha256": "79610433dacaedf81af9330a236a109e2151b91eb47c97b73156fe4856d0b1c4",
+      "n_tasks": 90,
+      "unique_title_clusters": 90,
+      "base_sampling_seed": 3501,
+      "trigger_conditions": [
+        "clean_abg_candidates_lt_116",
+        "key_subbucket_shortfall_B1_B2_A_G",
+        "c_control_shortfall",
+        "dedup_or_prereview_quota_shortfall"
+      ]
+    }
+  },
+  "teacher_production_contract": {
+    "exclusivity_rule": "1_task_1_primary_branch_1_primary_teacher_attempt_max_1_train_record",
+    "a31_backup_reserves_eligible": 8,
+    "primary_attempt_quota": {
+      "B": {"B1_delta": 38, "B2_delta": 14, "B_Exit_alpha": 8, "total": 60},
+      "A": {"A_Prevention_alpha": 24, "A_Prevention_delta": 10, "total": 34},
+      "G": {"G_gamma": 22, "total": 22},
+      "C": {"C_alpha": 9, "C_delta": 5, "total": 14},
+      "totals": {"alpha": 41, "delta_incl_gamma": 89, "gamma": 22, "primary_total": 130}
+    },
+    "batch_schedule": {
+      "batch_0_calibration": {
+        "B1_delta": 6,
+        "B2_delta": 2,
+        "B_Exit_alpha": 2,
+        "A_Prevention_alpha": 4,
+        "A_Prevention_delta": 1,
+        "G_gamma": 3,
+        "C_Control_alpha": 1,
+        "C_Control_delta": 1,
+        "total": 20,
+        "mandatory_pause_and_audit": true,
+        "calibration_reference_gates": {
+          "real_oob_reads": 0,
+          "obs_bundle_integrity_verified_rate": 1.0,
+          "delta_gamma_end_success_ref": 0.65,
+          "alpha_qualified_ref": 0.85,
+          "unmasked_delta_double_subpage_alert_ref": 0.20
+        }
+      },
+      "batch_1": 55,
+      "batch_2": 55
+    },
+    "conditional_adjustments": {
+      "g_shortfall_reallocation": "keep_all_qualified_G_reallocate_remainder_1_to_1_to_B1_and_A",
+      "b_supplement_max_extra_delta_attempts": 15,
+      "b_supplement_trigger": "B_qualified_near_or_below_32_or_low_genuine_wrong_item_exit_turns",
+      "hard_cap_total_teacher_attempts": 145
+    },
+    "review_gate_reference_floors": {
+      "new_qualified_teacher_total": {"target": 101, "floor": 90},
+      "B": {"target": 41, "floor": 32},
+      "A": {"target": 30, "floor": 25},
+      "G": {"target": 17, "floor": 12},
+      "C": {"target": 13, "floor": 10},
+      "genuine_wrong_item_exit_supervised_turns": {"target": 30, "floor": 25}
+    }
+  },
+  "scarce_historical_anchor_contract": {
+    "manifest_path": "experiments/phase2/stage_a3_2/manifests/a32_scarce_hist_30_candidates.json",
+    "sha256": "69a9ea645e208d1113168af75f1ec6d427d13e62b402bb65e9af155148ca9334",
+    "pre_frozen_ordered_candidates": {"multi_product_backtrack": 22, "non_top1_straight_direct": 8, "total": 30},
+    "selection_caps": {"multi_product_backtrack": 15, "non_top1_straight_direct": 5, "total": 20},
+    "stop_when_target_reached": true,
+    "never_lower_semantic_gate_to_fill_quota": true
+  },
+  "target_training_view": {
+    "name": "View-A4b-Primary",
+    "base_view": "View3-A4a-rev1",
+    "base_unique_tasks": 119,
+    "base_supervised_turns": 484,
+    "base_supervised_tokens": 43221,
+    "exclude_pre_cli_v2_a2_delta": true,
+    "exclude_heldout_19": true
+  },
+  "stop_gate": "STAGE_A3_2_REVIEW_GATE"
+}

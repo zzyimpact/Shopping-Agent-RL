@@ -1,0 +1,578 @@
+{
+  "schema_version": "stage-a3_2-wp0-audit-and-revised-forecast-v1",
+  "governance_registry_sha256": "ffcd13ebe355bcfef440572552125a0f4fbc8308f74b608955e722bc2330a889",
+  "excluded_history_summary": {
+    "total_excluded_task_ids": 267,
+    "total_excluded_title_clusters": 267,
+    "heldout19_task_count": 19,
+    "heldout19_cluster_count": 19,
+    "exclusion_filter_counts": {
+      "quality_flag:truly_underspecified_official_persona": 142,
+      "not_v1_structurally_clean": 164,
+      "already_probed_or_in_pool_or_heldout19_or_reserve8": 267,
+      "shares_excluded_title_cluster": 3
+    }
+  },
+  "a31_8_backup_reserves_reverification": {
+    "governance_violation_count": 0,
+    "any_overlap_with_view3_a4a": false,
+    "any_overlap_with_heldout19": false,
+    "entries": [
+      {
+        "task_id": "693457110723",
+        "source": "a31_prep_150",
+        "fail_mechanism": "target_reached_option_error",
+        "review_disposition": "backup_reserve_C",
+        "reason": "C类有效备选(前缀较长达16步重复搜)，留作同类别替换备份。",
+        "sft_pool": "teacher_failed_598",
+        "title_cluster_id": "tc_be69aa598b",
+        "overlap_with_view3_a4a_task": false,
+        "overlap_with_view3_a4a_cluster": false,
+        "overlap_with_heldout19_task": false,
+        "overlap_with_heldout19_cluster": false
+      },
+      {
+        "task_id": "896758670206",
+        "source": "a31_prep_150",
+        "fail_mechanism": "recalled_but_timeout_or_loop",
+        "review_disposition": "backup_reserve_A",
+        "reason": "A类已召回循环超时备选，留作A类替换备份。",
+        "sft_pool": "teacher_failed_598",
+        "title_cluster_id": "tc_3776609221",
+        "overlap_with_view3_a4a_task": false,
+        "overlap_with_view3_a4a_cluster": false,
+        "overlap_with_heldout19_task": false,
+        "overlap_with_heldout19_cluster": false
+      },
+      {
+        "task_id": "912092693355",
+        "source": "a31_prep_150",
+        "fail_mechanism": "target_reached_option_error",
+        "review_disposition": "backup_reserve_C",
+        "reason": "C类单值规格组'烘培馅料'漏选备选，留作C类替换备份。",
+        "sft_pool": "teacher_failed_598",
+        "title_cluster_id": "tc_2702252e8a",
+        "overlap_with_view3_a4a_task": false,
+        "overlap_with_view3_a4a_cluster": false,
+        "overlap_with_heldout19_task": false,
+        "overlap_with_heldout19_cluster": false
+      },
+      {
+        "task_id": "922511068976",
+        "source": "a31_prep_150",
+        "fail_mechanism": "wrong_product_search_recall_miss",
+        "review_disposition": "backup_reserve_G_or_Control",
+        "reason": "T3学生< prev出1599元错包为合理动作，T2/T5可作G类改写备选。",
+        "sft_pool": "teacher_failed_598",
+        "title_cluster_id": "tc_bcc11478e2",
+        "overlap_with_view3_a4a_task": false,
+        "overlap_with_view3_a4a_cluster": false,
+        "overlap_with_heldout19_task": false,
+        "overlap_with_heldout19_cluster": false
+      },
+      {
+        "task_id": "922823242136",
+        "source": "a31_prep_150",
+        "fail_mechanism": "target_reached_option_error",
+        "review_disposition": "backup_reserve_C",
+        "reason": "C类单值规格组'4.5g'漏选备选，留作C类替换备份。",
+        "sft_pool": "teacher_failed_598",
+        "title_cluster_id": "tc_9ca6fa5b84",
+        "overlap_with_view3_a4a_task": false,
+        "overlap_with_view3_a4a_cluster": false,
+        "overlap_with_heldout19_task": false,
+        "overlap_with_heldout19_cluster": false
+      },
+      {
+        "task_id": "924708164720",
+        "source": "a31_prep_150",
+        "fail_mechanism": "wrong_product_search_recall_miss",
+        "review_disposition": "backup_reserve_G",
+        "reason": "G类移动电源查询改写备选，留作G类替换备份。",
+        "sft_pool": "teacher_failed_598",
+        "title_cluster_id": "tc_7193ed02b1",
+        "overlap_with_view3_a4a_task": false,
+        "overlap_with_view3_a4a_cluster": false,
+        "overlap_with_heldout19_task": false,
+        "overlap_with_heldout19_cluster": false
+      },
+      {
+        "task_id": "937559870099",
+        "source": "a31_prep_150",
+        "fail_mechanism": "target_reached_option_error",
+        "review_disposition": "backup_unselected",
+        "reason": "同类别名额已满，留作未选中备选。",
+        "sft_pool": "frozen_sft_2659",
+        "title_cluster_id": "tc_384933a1a5",
+        "overlap_with_view3_a4a_task": false,
+        "overlap_with_view3_a4a_cluster": false,
+        "overlap_with_heldout19_task": false,
+        "overlap_with_heldout19_cluster": false
+      },
+      {
+        "task_id": "694419041938",
+        "source": "a1_rem18_E0_k1",
+        "fail_mechanism": "search_recall_deficit_timeout",
+        "review_disposition": "backup_reserve_G",
+        "reason": "A1 E0 29步召回失败备选，留作G类替换备份。",
+        "sft_pool": "teacher_failed_598",
+        "title_cluster_id": "tc_5ac52010d5",
+        "overlap_with_view3_a4a_task": false,
+        "overlap_with_view3_a4a_cluster": false,
+        "overlap_with_heldout19_task": false,
+        "overlap_with_heldout19_cluster": false
+      }
+    ]
+  },
+  "clean_unprobed_pool_before_selection": {
+    "total_raw_clean_tasks": 2646,
+    "total_unique_title_clusters": 2639,
+    "by_stratum": {
+      "tf598_le5_single_opt": {
+        "raw_clean_tasks": 190,
+        "unique_title_clusters": 190,
+        "kw0_ge2_or_none_tasks": 80
+      },
+      "tf598_le5_multi_opt": {
+        "raw_clean_tasks": 106,
+        "unique_title_clusters": 106,
+        "kw0_ge2_or_none_tasks": 33
+      },
+      "reserve52_and_gate14": {
+        "raw_clean_tasks": 20,
+        "unique_title_clusters": 20,
+        "kw0_ge2_or_none_tasks": 5
+      },
+      "frozen_sft_single_opt": {
+        "raw_clean_tasks": 1895,
+        "unique_title_clusters": 1889,
+        "kw0_ge2_or_none_tasks": 523
+      },
+      "frozen_sft_multi_opt": {
+        "raw_clean_tasks": 406,
+        "unique_title_clusters": 406,
+        "kw0_ge2_or_none_tasks": 106
+      }
+    }
+  },
+  "backfill_notes": [],
+  "frozen_manifests": {
+    "primary_360": {
+      "path": "experiments/phase2/stage_a3_2/manifests/a32_primary_360_manifest.json",
+      "sha256": "cb8cd98b1496eb9e0761a0a6f2c4e280ecdf478460b074a5fa030e35206874c1",
+      "summary": {
+        "total_tasks": 360,
+        "unique_task_ids": 360,
+        "unique_title_clusters": 360,
+        "strata_counts": {
+          "tf598_le5_single_opt": 160,
+          "tf598_le5_multi_opt": 50,
+          "reserve52_and_gate14": 20,
+          "frozen_sft_single_opt": 110,
+          "frozen_sft_multi_opt": 20
+        },
+        "domain_counts": {
+          "家用电器数码": 48,
+          "休闲娱乐文教": 46,
+          "美妆个护健康": 52,
+          "服饰鞋包饰品": 40,
+          "生产材料农用品": 54,
+          "家居家装": 54,
+          "食品饮品": 25,
+          "运动户外交通": 21,
+          "母婴儿童": 20
+        },
+        "sft_pool_counts": {
+          "teacher_failed_598": 210,
+          "reserve_52": 18,
+          "frozen_sft_2659": 130,
+          "gate_rejected_14": 2
+        },
+        "feature_summary": {
+          "in_frozen_sft": 130,
+          "not_in_frozen_sft": 230,
+          "in_grpo_u50": 27,
+          "is_multi_opt": 71,
+          "opt_exceeds_budget": 98,
+          "has_single_val_group": 97,
+          "any_persona_only_opt": 173,
+          "blind_kw0_rank_1": 158,
+          "blind_kw0_rank_2_to_5": 125,
+          "blind_kw0_rank_ge6_or_none": 77
+        }
+      }
+    },
+    "reserve_90": {
+      "path": "experiments/phase2/stage_a3_2/manifests/a32_reserve_90_manifest.json",
+      "sha256": "79610433dacaedf81af9330a236a109e2151b91eb47c97b73156fe4856d0b1c4",
+      "summary": {
+        "total_tasks": 90,
+        "unique_task_ids": 90,
+        "unique_title_clusters": 90,
+        "strata_counts": {
+          "tf598_le5_single_opt": 25,
+          "tf598_le5_multi_opt": 15,
+          "frozen_sft_single_opt": 40,
+          "frozen_sft_multi_opt": 10
+        },
+        "domain_counts": {
+          "美妆个护健康": 9,
+          "家居家装": 21,
+          "休闲娱乐文教": 11,
+          "母婴儿童": 5,
+          "食品饮品": 6,
+          "服饰鞋包饰品": 9,
+          "家用电器数码": 16,
+          "运动户外交通": 5,
+          "生产材料农用品": 8
+        },
+        "sft_pool_counts": {
+          "teacher_failed_598": 40,
+          "frozen_sft_2659": 50
+        },
+        "feature_summary": {
+          "in_frozen_sft": 50,
+          "not_in_frozen_sft": 40,
+          "in_grpo_u50": 13,
+          "is_multi_opt": 25,
+          "opt_exceeds_budget": 21,
+          "has_single_val_group": 32,
+          "any_persona_only_opt": 39,
+          "blind_kw0_rank_1": 32,
+          "blind_kw0_rank_2_to_5": 48,
+          "blind_kw0_rank_ge6_or_none": 10
+        }
+      }
+    },
+    "scarce_hist_30": {
+      "path": "experiments/phase2/stage_a3_2/manifests/a32_scarce_hist_30_candidates.json",
+      "sha256": "69a9ea645e208d1113168af75f1ec6d427d13e62b402bb65e9af155148ca9334",
+      "multi_product_22_count": 22,
+      "non_top1_straight_8_count": 8
+    }
+  },
+  "revised_supply_forecasts_wp0_sec1_1": {
+    "note": "Forecasts ONLY — NOT obtained candidate counts. Explicitly separates pure historical observed A3.1-Prep rates vs hard-retrieval stratified assumptions.",
+    "forecast_A_pure_historical_observed_rates": {
+      "by_stratum": [
+        {
+          "stratum": "frozen_sft_multi_opt",
+          "primary_n": 20,
+          "reserve_n": 10,
+          "abg_rate": 0.15,
+          "c_rate": 0.3,
+          "primary_exp_abg": 3.0,
+          "reserve_exp_abg": 1.5
+        },
+        {
+          "stratum": "frozen_sft_single_opt",
+          "primary_n": 110,
+          "reserve_n": 40,
+          "abg_rate": 0.225,
+          "c_rate": 0.025,
+          "primary_exp_abg": 24.75,
+          "reserve_exp_abg": 9.0
+        },
+        {
+          "stratum": "reserve52_and_gate14",
+          "primary_n": 20,
+          "reserve_n": 0,
+          "abg_rate": 0.25,
+          "c_rate": 0.083,
+          "primary_exp_abg": 5.0,
+          "reserve_exp_abg": 0.0
+        },
+        {
+          "stratum": "tf598_le5_multi_opt",
+          "primary_n": 50,
+          "reserve_n": 15,
+          "abg_rate": 0.318,
+          "c_rate": 0.455,
+          "primary_exp_abg": 15.9,
+          "reserve_exp_abg": 4.77
+        },
+        {
+          "stratum": "tf598_le5_single_opt",
+          "primary_n": 160,
+          "reserve_n": 25,
+          "abg_rate": 0.444,
+          "c_rate": 0.167,
+          "primary_exp_abg": 71.04,
+          "reserve_exp_abg": 11.1
+        }
+      ],
+      "primary_360_raw_abg": 119.69,
+      "primary_360_raw_c": 59.88,
+      "primary_360_clean_abg_plus_4_reserves_at_78pct": 97.36,
+      "reserve_90_raw_abg": 26.37,
+      "reserve_90_raw_c": 15.0,
+      "full_450_raw_abg": 146.06,
+      "full_450_clean_abg_plus_4_reserves_at_77_6pct": 117.34,
+      "full_450_clean_abg_plus_4_reserves_at_78pct": 117.93,
+      "full_450_clean_c_plus_4_reserves_at_78pct": 62.41
+    },
+    "forecast_B_hard_retrieval_stratified_assumption": {
+      "by_stratum": [
+        {
+          "stratum": "frozen_sft_multi_opt",
+          "primary_n": 20,
+          "reserve_n": 10,
+          "abg_rate": 0.15,
+          "c_rate": 0.3,
+          "primary_exp_abg": 3.0,
+          "reserve_exp_abg": 1.5
+        },
+        {
+          "stratum": "frozen_sft_single_opt",
+          "primary_n": 110,
+          "reserve_n": 40,
+          "abg_rate": 0.28,
+          "c_rate": 0.03,
+          "primary_exp_abg": 30.8,
+          "reserve_exp_abg": 11.2
+        },
+        {
+          "stratum": "reserve52_and_gate14",
+          "primary_n": 20,
+          "reserve_n": 0,
+          "abg_rate": 0.25,
+          "c_rate": 0.083,
+          "primary_exp_abg": 5.0,
+          "reserve_exp_abg": 0.0
+        },
+        {
+          "stratum": "tf598_le5_multi_opt",
+          "primary_n": 50,
+          "reserve_n": 15,
+          "abg_rate": 0.318,
+          "c_rate": 0.455,
+          "primary_exp_abg": 15.9,
+          "reserve_exp_abg": 4.77
+        },
+        {
+          "stratum": "tf598_le5_single_opt",
+          "primary_n": 160,
+          "reserve_n": 25,
+          "abg_rate": 0.444,
+          "c_rate": 0.167,
+          "primary_exp_abg": 71.04,
+          "reserve_exp_abg": 11.1
+        }
+      ],
+      "primary_360_raw_abg": 125.74,
+      "primary_360_raw_c": 60.43,
+      "primary_360_clean_abg_plus_4_reserves_at_78pct": 102.08,
+      "reserve_90_raw_abg": 28.57,
+      "reserve_90_raw_c": 15.2,
+      "full_450_raw_abg": 154.31,
+      "full_450_clean_abg_plus_4_reserves_at_77_6pct": 123.74,
+      "full_450_clean_abg_plus_4_reserves_at_78pct": 124.36,
+      "full_450_clean_c_plus_4_reserves_at_78pct": 62.99
+    }
+  },
+  "view3_a4a_rev1_fine_action_taxonomy_wp0_sec1_3": {
+    "total_records": 119,
+    "total_supervised_turns": 484,
+    "total_masked_turns": 183,
+    "supervised_by_action_class": {
+      "option_selection": {
+        "count": 136,
+        "pct": 28.1
+      },
+      "purchase_closure": {
+        "count": 96,
+        "pct": 19.83
+      },
+      "list_initial_selection": {
+        "count": 85,
+        "pct": 17.56
+      },
+      "query_initial_search": {
+        "count": 68,
+        "pct": 14.05
+      },
+      "query_rewrite_effective": {
+        "count": 24,
+        "pct": 4.96
+      },
+      "subpage_inspection_click": {
+        "count": 19,
+        "pct": 3.93
+      },
+      "list_reselection_after_exit": {
+        "count": 14,
+        "pct": 2.89
+      },
+      "list_back_to_search_for_rewrite": {
+        "count": 14,
+        "pct": 2.89
+      },
+      "return_from_subpage_to_detail": {
+        "count": 12,
+        "pct": 2.48
+      },
+      "exit_mismatched_item_to_list": {
+        "count": 6,
+        "pct": 1.24
+      },
+      "exit_mismatched_item_to_search": {
+        "count": 5,
+        "pct": 1.03
+      },
+      "exit_subpage_to_search": {
+        "count": 3,
+        "pct": 0.62
+      },
+      "pagination_click": {
+        "count": 2,
+        "pct": 0.41
+      }
+    },
+    "masked_by_action_class": {
+      "query_initial_search": 51,
+      "list_initial_selection": 34,
+      "subpage_inspection_click": 27,
+      "return_from_subpage_to_detail": 26,
+      "option_selection": 22,
+      "list_reselection_after_exit": 6,
+      "purchase_closure": 5,
+      "exit_subpage_to_search": 4,
+      "query_rewrite_effective": 4,
+      "list_back_to_search_for_rewrite": 2,
+      "exit_mismatched_item_to_list": 2
+    },
+    "supervised_by_origin": {
+      "historical_tier1_v22_reprojected": {
+        "option_selection": 89,
+        "query_initial_search": 68,
+        "purchase_closure": 67,
+        "list_initial_selection": 64,
+        "subpage_inspection_click": 9,
+        "query_rewrite_effective": 9,
+        "return_from_subpage_to_detail": 6,
+        "list_back_to_search_for_rewrite": 4,
+        "pagination_click": 2,
+        "exit_subpage_to_search": 2,
+        "list_reselection_after_exit": 2,
+        "exit_mismatched_item_to_search": 2
+      },
+      "teacher_alpha": {
+        "option_selection": 9,
+        "list_initial_selection": 8,
+        "subpage_inspection_click": 1
+      },
+      "teacher_delta": {
+        "option_selection": 28,
+        "purchase_closure": 23,
+        "list_reselection_after_exit": 12,
+        "query_rewrite_effective": 7,
+        "exit_mismatched_item_to_list": 6,
+        "list_initial_selection": 5,
+        "subpage_inspection_click": 4,
+        "exit_mismatched_item_to_search": 3,
+        "return_from_subpage_to_detail": 2,
+        "list_back_to_search_for_rewrite": 2,
+        "exit_subpage_to_search": 1
+      },
+      "teacher_delta_gamma": {
+        "option_selection": 10,
+        "list_back_to_search_for_rewrite": 8,
+        "query_rewrite_effective": 8,
+        "list_initial_selection": 8,
+        "purchase_closure": 6,
+        "subpage_inspection_click": 5,
+        "return_from_subpage_to_detail": 4
+      }
+    },
+    "supervised_item_exit_turn_details": [
+      {
+        "record_id": "sftv2_a31_delta_case_a31_003",
+        "task_id": "692829827282",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a31_delta_case_a31_003",
+        "task_id": "692829827282",
+        "data_origin": "teacher_delta",
+        "turn_index": 4,
+        "action_class": "exit_mismatched_item_to_search",
+        "action": "click[back to search]"
+      },
+      {
+        "record_id": "sftv2_a31_delta_case_a31_021",
+        "task_id": "941584092683",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a31_delta_case_a31_029",
+        "task_id": "682413253916",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a31_delta_case_a31_039",
+        "task_id": "944402973423",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a31_delta_case_a31_040",
+        "task_id": "903032084390",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a31_delta_case_a31_049",
+        "task_id": "851940637066",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_list",
+        "action": "click[< prev]"
+      },
+      {
+        "record_id": "sftv2_a31_delta_case_a31_054",
+        "task_id": "846368289986",
+        "data_origin": "teacher_delta",
+        "turn_index": 4,
+        "action_class": "exit_mismatched_item_to_search",
+        "action": "click[back to search]"
+      },
+      {
+        "record_id": "sftv2_a31_delta_case_a31_060",
+        "task_id": "936219512648",
+        "data_origin": "teacher_delta",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_search",
+        "action": "click[back to search]"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_040",
+        "task_id": "710304047492",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "turn_index": 2,
+        "action_class": "exit_mismatched_item_to_search",
+        "action": "click[back to search]"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_040",
+        "task_id": "710304047492",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "turn_index": 5,
+        "action_class": "exit_mismatched_item_to_search",
+        "action": "click[back to search]"
+      }
+    ]
+  }
+}

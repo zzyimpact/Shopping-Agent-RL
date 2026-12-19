@@ -51,6 +51,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p.add_argument("--assistant-prefix-mode", choices=ALLOWED_ASSISTANT_PREFIX_MODES, default="empty_think_all_turns")
     p.add_argument("--num-train-epochs", type=float, default=2.0)
     p.add_argument("--learning-rate", type=float, default=1e-5)
+    p.add_argument("--warmup-ratio", type=float, default=0.0)
     p.add_argument("--max-length", type=int, default=32768)
     p.add_argument("--per-device-train-batch-size", type=int, default=1)
     p.add_argument("--gradient-accumulation-steps", type=int, default=32)
@@ -136,6 +137,7 @@ def main(argv: list[str] | None = None) -> None:
         assistant_prefix_mode=args.assistant_prefix_mode,
         num_train_epochs=args.num_train_epochs,
         learning_rate=args.learning_rate,
+        warmup_ratio=args.warmup_ratio,
         effective_batch_size=args.effective_batch_size,
         per_device_train_batch_size=args.per_device_train_batch_size,
         gradient_accumulation_steps=args.gradient_accumulation_steps,

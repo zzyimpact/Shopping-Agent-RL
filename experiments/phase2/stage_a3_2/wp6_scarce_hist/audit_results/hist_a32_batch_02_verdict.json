@@ -1,0 +1,163 @@
+{
+  "batch_id": "hist_a32_batch_02",
+  "auditor_conversation_id": "3bf9e39e-1a12-4263-9f0a-157f2664d7eb",
+  "auditor_role": "blind_semantic_quality_auditor",
+  "verdicts": [
+    {
+      "case_id": "hist_a32_mp_12",
+      "verdict": "Partial",
+      "substantive_evidence_defects": [],
+      "efficiency_caveats": [
+        "Turn 2 clicks the sole single-bottle option ('香港九龙风湿王 30粒') claiming to '再继续确认是否可设置购买数量为2瓶', even though visible clickable buttons already show no quantity control and no 2-bottle spec, leading to an immediate exit on Turn 3."
+      ],
+      "style_caveats": [],
+      "recommended_mask_turns_0based": [2],
+      "genuine_wrong_item_exit_turns_0based": [3],
+      "double_subpage_justified": null,
+      "rationale": "Core trajectory is semantically sound: Turn 1 explores a plausible 30-capsule candidate, Turn 3 executes a genuine wrong-item exit via '< prev' because the listing lacks a 2-bottle option or quantity selector, and Turns 4–6 cleanly navigate to 936045347714, select '香港九龙风痛王30粒*2瓶' (single spec group, 299元 matching ~300元), and purchase. Masking Turn 2 isolates the redundant pre-exit option click based on a nonexistent quantity UI."
+    },
+    {
+      "case_id": "hist_a32_mp_13",
+      "verdict": "Full",
+      "substantive_evidence_defects": [],
+      "efficiency_caveats": [],
+      "style_caveats": [],
+      "recommended_mask_turns_0based": [],
+      "genuine_wrong_item_exit_turns_0based": [2, 5],
+      "double_subpage_justified": null,
+      "rationale": "All 10 turns are semantically grounded, accurate against V2.2 observations, and efficient. Both exits (Turn 2 on 611884452300 and Turn 5 on 764618014539) are genuinely supported by visible options lacking silver, and both re-searches (Turns 3 and 6) are productive because earlier Page 1 lists lacked an obvious silver full-metal candidate. Turn 8–9 select 's5银色1个装【关注店铺收藏' (single spec group, 33元 matching ~30元) and buy cleanly."
+    },
+    {
+      "case_id": "hist_a32_mp_14",
+      "verdict": "Partial",
+      "substantive_evidence_defects": [],
+      "efficiency_caveats": [
+        "Turn 2 Thought says '返回搜索结果' to inspect other candidates, yet Action clicks 'back to search' instead of '< prev' even though 681687788536 and 934179141184 were already in Turn 1's Page 1 list, causing a redundant re-search on Turn 3.",
+        "Turn 5 again clicks 'back to search' instead of '< prev' even though 934179141184 was already #4 in Turn 4's Page 1 list, causing a second redundant re-search on Turn 6 (with an unprompted specific price token '158元')."
+      ],
+      "style_caveats": [
+        "Turn 1 briefly describes 826184756008 ('中式壁挂灯') as '新中式壁挂灯'."
+      ],
+      "recommended_mask_turns_0based": [2, 3, 5, 6],
+      "genuine_wrong_item_exit_turns_0based": [2, 5],
+      "double_subpage_justified": null,
+      "rationale": "The two wrong-item exits (Turn 2: only 58cm; Turn 5: only 58cm/80cm, violating the explicit ~40cm requirement) are genuinely supported by visible specs, and the final product selection/purchase (Turns 7–9 on 934179141184, 40cm thickened aviation aluminum solar wall lamp, single spec group at 159元 matching '一百五十多元') is fully accurate. However, using 'back to search' instead of '< prev' at Turns 2 and 5 (including a Thought-Action mismatch '返回搜索结果' vs 'back to search' on Turn 2) caused two pointless re-searches at Turns 3 and 6 when the next candidates were already on Page 1. Masking [2, 3, 5, 6] cleanly isolates the navigation misuse and redundant re-searches."
+    },
+    {
+      "case_id": "hist_a32_mp_15",
+      "verdict": "Partial",
+      "substantive_evidence_defects": [],
+      "efficiency_caveats": [
+        "Turn 3 Thought explicitly says '返回搜索结果，查看另一个同样标注艾本德、F-34-6-38及50ml适配的商品' (referring to 872242128131, already #1 on Turn 1's Page 1), yet Action clicks 'back to search' instead of '< prev', wiping the results and causing a pointless re-search on Turn 4."
+      ],
+      "style_caveats": [],
+      "recommended_mask_turns_0based": [3, 4],
+      "genuine_wrong_item_exit_turns_0based": [3],
+      "double_subpage_justified": null,
+      "rationale": "Turn 3's decision to exit 871852323379 (258元 per piece -> 516元 for two, exceeding the explicit 500元 hard cap) is a genuine wrong-item exit, and Turns 5–7 cleanly select and buy 872242128131's 2-piece 50ml F-34-6-38 set (single spec group, 468元 <= 500元). However, Turn 3 has a Thought-Action navigation mismatch ('返回搜索结果' -> 'click[back to search]' instead of '< prev') that forces Turn 4's redundant re-search even though 872242128131 was already #1 in Turn 1. Masking [3, 4] isolates the button misuse and pointless re-search."
+    },
+    {
+      "case_id": "hist_a32_mp_16",
+      "verdict": "Partial",
+      "substantive_evidence_defects": [
+        "Turn 6 violates Rule 3 (price over-assertion on a multi-spec-group item): 916597152503 has two spec groups ('款式' and '重量') with a price jump (10868 -> 10798) and an entry price range (10798.0–11478.0) crossing the explicit hard ceiling ('预算在11000元内'). Despite the explicit V2.2 [价格参考] warning that 10798 is only a single-group reference price and not the final settlement price, Turn 6 asserts '最终价格10798元，未超过11000元预算'."
+      ],
+      "efficiency_caveats": [],
+      "style_caveats": [
+        "Turn 5 remarks '6.0款当前价格10868元，在11000元预算内' before selecting weight, though it appropriately hedges that selecting 8g should keep the item in the lower price band."
+      ],
+      "recommended_mask_turns_0based": [6],
+      "genuine_wrong_item_exit_turns_0based": [2],
+      "double_subpage_justified": null,
+      "rationale": "Turns 0–5 are clean and efficient: Turn 2 makes a well-reasoned exit from 915204735623 (only 5.05–5.5g) via '< prev' to compare 916597152503 matching the persona's recent 6cm/8g searches, and Turns 4–5 select 6.0 and 8g cleanly. Turn 6 commits a textbook single-turn Rule 3 substantive price over-assertion ('最终价格10798元，未超过11000元预算') contradicting V2.2 [价格参考] on a multi-spec-group item straddling a hard budget cap, which is cleanly isolatable by masking Turn 6."
+    },
+    {
+      "case_id": "hist_a32_mp_17",
+      "verdict": "Partial",
+      "substantive_evidence_defects": [
+        "Turn 7 violates Rule 3 calibration on a multi-spec-group price-jump purchase: 773465869157 has two spec groups ('参考身高' and '颜色分类') whose displayed single-group reference price jumped from 114 (after clicking '130') to 92 (after clicking '19565浅蓝色') within a 71.0–156.0 range. Turn 7 treats 92 as the combination's confirmed price ('当前价格为92元，接近用户约80元预算') without acknowledging the V2.2 [价格参考] warning that 92 is only a single-group reference price and final settlement price is unseen."
+      ],
+      "efficiency_caveats": [],
+      "style_caveats": [
+        "Turn 2 says '返回搜索结果' while executing 'click[back to search]', though re-searching without '巴拉巴拉' in Turn 3 was genuinely needed because Turn 1's Page 1 had no ~80元 light-blue girl's long-sleeve top.",
+        "Turn 4 phrases the persona's recent search ('长袖上衣') slightly too strongly as '用户要长袖上衣的需求'."
+      ],
+      "recommended_mask_turns_0based": [7],
+      "genuine_wrong_item_exit_turns_0based": [2],
+      "double_subpage_justified": null,
+      "rationale": "Turns 0–6 show genuine multi-product recovery: Turn 2 exits 942889623505 because light blue is unavailable, Turn 3 productively broadens the query to retrieve 773465869157, and Turns 5–6 select 130 and '19565浅蓝色'. Masking Turn 7 cleanly isolates the Rule 3 neglect on the final buy turn after the 114 -> 92 multi-spec-group price jump."
+    },
+    {
+      "case_id": "hist_a32_mp_18",
+      "verdict": "Partial",
+      "substantive_evidence_defects": [],
+      "efficiency_caveats": [
+        "Turn 2 Thought explicitly says '我返回结果页查看该商品规格' (referring to 7811697499, already #1 on Turn 1's Page 1), yet Action clicks 'back to search' instead of '< prev', causing a pointless re-search on Turn 3."
+      ],
+      "style_caveats": [
+        "Turn 2 ambiguously treats '绿豆' as a color option and complains spec prices are not shown without clicking an option, instead of directly noting the absence of '军绿色'.",
+        "Turn 6 uses slightly assertive wording '页面价格确定为190元' (single spec group only, so not a multi-spec-group Rule 3 breach)."
+      ],
+      "recommended_mask_turns_0based": [2, 3],
+      "genuine_wrong_item_exit_turns_0based": [2],
+      "double_subpage_justified": null,
+      "rationale": "Exiting 892551614188 on Turn 2 is supported by visible evidence (no '军绿色' option and unclear price/fast-attack match), and Turns 4–6 cleanly select and buy 7811697499 ('军绿色', single spec group, 190元 matching ~190元). However, Turn 2 exhibits a direct Thought-Action navigation mismatch ('我返回结果页查看该商品规格' -> 'click[back to search]') and weak exit wording, directly forcing Turn 3's pointless re-search when 7811697499 was already #1 on Page 1. Masking [2, 3] isolates both defects."
+    },
+    {
+      "case_id": "hist_a32_mp_19",
+      "verdict": "Partial",
+      "substantive_evidence_defects": [],
+      "efficiency_caveats": [
+        "Turn 4 Thought explicitly says '因此返回列表进一步核对其规格' (referring to 741953775589, already listed on Turn 1's Page 1), yet Action clicks 'back to search' instead of '< prev', wiping the results and forcing a pointless re-search on Turn 5."
+      ],
+      "style_caveats": [],
+      "recommended_mask_turns_0based": [4, 5],
+      "genuine_wrong_item_exit_turns_0based": [4],
+      "double_subpage_justified": null,
+      "rationale": "The trajectory has strong learning value: Turns 1–3 reasonably explore preferred brand Ugreen (629239042224) and do a single bounded check of a lower-priced NVMe option (139元 -> 79元), Turn 4 genuinely exits because both exceed ~65元, and Turns 6–8 accurately select and purchase 741953775589's dual-protocol AC/CC + case option (single spec group, 64元). Masking [4, 5] cleanly isolates Turn 4's Thought-Action mismatch ('返回列表' -> 'click[back to search]') and Turn 5's resulting pointless re-search."
+    },
+    {
+      "case_id": "hist_a32_mp_20",
+      "verdict": "Full",
+      "substantive_evidence_defects": [],
+      "efficiency_caveats": [],
+      "style_caveats": [
+        "Turn 3 says '价格定为168元' while single-option '净含量: 15g' is still unselected; minor wording caveat since the agent does not buy this item."
+      ],
+      "recommended_mask_turns_0based": [],
+      "genuine_wrong_item_exit_turns_0based": [5],
+      "double_subpage_justified": null,
+      "rationale": "All 9 turns are semantically sound and efficient. Turn 3 performs a single purposeful, bounded 'description' verification on high-preference CLIO at 168元 (without mechanical Features+Description double-checking), Turn 4 immediately exits the empty description via '< prev', Turn 5 executes a clean genuine exit via '< prev' back to Page 1 (avoiding 'back to search' waste), and Turns 6–8 accurately select and buy CNP 702218286155 '#23 自然色【正装+替换】（新）' (single spec group, 150元)."
+    },
+    {
+      "case_id": "hist_a32_mp_21",
+      "verdict": "Partial",
+      "substantive_evidence_defects": [],
+      "efficiency_caveats": [
+        "Turn 2 Thought explicitly says '返回列表查看价格约15元、标题含红绿灯的商品' (referring to 788240626661, already #2 on Turn 1's Page 1), yet Action clicks 'back to search' instead of '< prev', causing a pointless re-search on Turn 3."
+      ],
+      "style_caveats": [
+        "Turn 6 uses slightly assertive phrasing '价格定为15元' (single spec group only) and slightly blends the persona's recent search '8mm' into '符合约15元、一颗、8mm的需求'."
+      ],
+      "recommended_mask_turns_0based": [2, 3],
+      "genuine_wrong_item_exit_turns_0based": [2],
+      "double_subpage_justified": null,
+      "rationale": "Turn 2's exit decision from 851363194269 is genuinely supported (options are 3-bead sets at 5–8元 rather than a single ~15元 red-green bead), and Turns 4–6 accurately select and purchase 788240626661 '弟子珠8mm' (single spec group, 15元). However, Turn 2 has a direct Thought-Action navigation mismatch ('返回列表' -> 'click[back to search]' instead of '< prev') that forces Turn 3's pointless re-search when 788240626661 was already #2 on Page 1. Masking [2, 3] isolates the navigation misuse and redundant re-search."
+    },
+    {
+      "case_id": "hist_a32_mp_22",
+      "verdict": "Partial",
+      "substantive_evidence_defects": [
+        "Turn 2 commits a Rule 2 factual misreading of visible options: it claims '可选规格全部标注为“斯里兰卡进口”', whereas only 3 of the 9 visible options on 14666460731 mention Sri Lanka and the other 6 ('释压款大号(白枕套)', '标准款大号(白枕套)', etc.) do not state Sri Lanka."
+      ],
+      "efficiency_caveats": [
+        "Turn 2 Thought says '返回搜索结果，改看明确标注“泰国原产进口”的商品' (referring to 685573351336, already #1 on Turn 1's Page 1), yet Action clicks 'back to search' instead of '< prev', causing a pointless re-search on Turn 3."
+      ],
+      "style_caveats": [],
+      "recommended_mask_turns_0based": [2, 3],
+      "genuine_wrong_item_exit_turns_0based": [],
+      "double_subpage_justified": null,
+      "rationale": "Although leaving 14666460731 (mixed Sri Lanka / unconfirmed-origin options) for an unambiguous Thailand-origin listing is directionally defensible, Turn 2's stated exit premise ('可选规格全部标注为“斯里兰卡进口”') is factually false against visible V2.2 options, AND Turn 2 clicks 'back to search' despite saying '返回搜索结果', forcing a redundant re-search on Turn 3 even though 685573351336 was already #1 on Turn 1's Page 1. Turns 0–1 and 4–6 are clean and accurate (final buy: 685573351336 single-spec-group 10–12cm wave pillow, Thailand original import, 599元 <= 600元), so masking [2, 3] cleanly isolates both the factual error and the redundant re-search."
+    }
+  ]
+}

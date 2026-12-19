@@ -1,12 +1,12 @@
-# Phase II 统一工程状态与跨会话接管总入口（Stage A4a Completed · Stopped at Stage A4a Review Gate）
+# Phase II 统一工程状态与跨会话接管总入口（Stage A4a Completed & A3.2/A4b Research Design Submitted · Waiting for Cross-Review）
 
-> **权威接管说明**：Phase II 唯一活跃主线为 **`main`**，本机默认工作目录为 **`/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL`**。**Stage A4a（受控 SFT-V2 训练与诊断评测，WP-A4a.0-1 至 WP-A4a.2）已全部完成落档**：完成 `View 3 → View3-A4a-rev1` 非破坏性训练前修订（18/119 条修订、新增掩码 60 轮，`case_a31_008` T10 升级 `substantive_evidence` 掩码，δ 子页点击+返回轮占比由 `32.67% → 10.56%`，119 独立题 / 484 监督轮 / 43,221 监督 Token，0 违规 / 0 截断）与 A3.1 全部 75 子代理脱敏转录索引补齐；完成预训练合同冻结、SFT-V2 最小配置化补齐（18/18 专项单测通过）及 Colab NVIDIA L4 12 项真实 GPU 预检（无损 `activation_offloading=True`、零精度降级、零截断、保存重载 `max_abs_diff=0.0`）；完成 `E1-A4a-Continue-v1` 30 步正式受控 `adapter_continue` 训练（2 epochs, eff_bs=8, lr=1e-5, `loss=1.1968`, `base_weights_unchanged=true`, 288/288 LoRA 更新 `delta_L2=0.3502`，全量 Pre/Ep1/Ep2 诊断 NLL 确认有效学习，累计消耗 `3.22 CU` / 余额 `996.26 CU` / 0 活跃会话）；完成本地 Apple M5 Pro MLX 8-bit 转换及 2 模型 × 2 预先冻结独立种子（共 1,024 轨，0 基础设施错误）严格配对 `Dev-SP-256 v1.1` V2.2 诊断评测——总体 `R_succ` 双种子同正（S1 `60.55%→60.94% (+0.39 pp)`，S2 `61.33%→64.06% (+2.73 pp)`，联合 2-Seed `+1.56 pp`, 聚类 95% CI `[-2.54, +5.47]`，尚未达统计显著），但固定多规格切片录得双种子强一致统计显著跃升（`multi_opt n=62: 41.94%→55.65%, +13.71 pp`, 95% CI `[+5.65, +22.58]`；`single_val_opt n=64: +7.81 pp`），且无子页过度探索、无效率退化、无灾难性遗忘（A/B 错品恢复尚未撬动）。Phase I 冻结合同、Harness V2.2 评测脚本与全部 A1/A2/A3.0/A3.1 原生资产保持只读未改。**现严格停止于 Stage A4a Review Gate，等待负责人审阅并裁决是否启动定向 Stage A3.2 扩量与后续 A4b 对照训练，不自行启动任何后续训练或扩量。**
+> **权威接管说明**：Phase II 唯一活跃主线为 **`main`**，本机默认工作目录为 **`/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL`**。在 **Stage A4a（受控 SFT-V2 训练与诊断评测）** 完成落档基础上，已完成 **Stage A3.2 & A4b 独立研究方案设计轮**（[`docs/phase2/STAGE_A3_2_AND_A4B_RESEARCH_DESIGN_PROPOSAL.md`](../../docs/phase2/STAGE_A3_2_AND_A4B_RESEARCH_DESIGN_PROPOSAL.md)，零新增 GPU 训练/评测、零新增 Teacher/审核生产），并按 WP-Design-7 完成两项非破坏性溯源与统计精确校准（显式区分生成 NLL 报告的 `a4a-train-l4-v8` [`final=8acf615b..., loss=1.1974`] 与生成持久化/MLX 评测模型的 `a4a-train-l4-export` [`final=0607a22c..., loss=1.1968`]；精确拆分 `a4a_s2` 2 例 `loop_aborted` 为 1 例同值重复点击耗尽 `732389748473` + 1 例交替搜索耗尽 `897652516665`，分离 M4 防环拦截与原始无效动作统计）。Phase I 冻结合同、Harness V2.2 评测脚本与全部 A1–A4a 原生资产保持只读未改。**现严格停止，等待负责人及讨论助手完成交叉审议并下达正式执行裁决。**
 
 | 字段 | 当前状态 |
 |---|---|
 | **更新时间** | 2026-12-19 CST (+08:00) |
-| **当前阶段** | **Phase II — Stage A4a Completed (Controlled SFT-V2 Training & Diagnostic Evaluation)** |
-| **状态** | **STOPPED AT STAGE A4a REVIEW GATE（等待负责人与讨论助手审阅并裁决 Stage A3.2 定向扩量与 A4b 起点对照方案，不自行启动扩量或训练）** |
+| **当前阶段** | **Phase II — Stage A4a Completed · A3.2 & A4b Independent Research Design Proposal Submitted** |
+| **状态** | **STOPPED FOR A3.2 & A4b CROSS-REVIEW（已提交 [`STAGE_A3_2_AND_A4B_RESEARCH_DESIGN_PROPOSAL.md`](../../docs/phase2/STAGE_A3_2_AND_A4B_RESEARCH_DESIGN_PROPOSAL.md)，等待负责人交叉审议裁决，不自行启动数据生产或 GPU 训练）** |
 | **唯一活跃项目目录** | `/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL` |
 | **唯一活跃开发分支** | `main`（本地提交领先 `origin/main`，按规范维护本地版本记录） |
 | **Harness V2.2 冻结版本** | `v2.2-v2_default`（代码冻结 commit：`c31475b`，评测执行代码基线：`438607e` / tag `phase2-harness-v2.2`，`harness_config_sha256`：`7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9`） |
@@ -19,15 +19,16 @@
 
 ## 零-F、Phase II Stage A4a 受控 SFT-V2 训练与诊断评测完成摘要（2026-12-19）
 
-- **权威主报告**（含全部 15 项研究问题解答、Colab 计费与依赖实录、双种子配对统计与 A/B/C/G 行为拆解）：[`docs/phase2/STAGE_A4A_CONTROLLED_TRAINING_REPORT.md`](../../docs/phase2/STAGE_A4A_CONTROLLED_TRAINING_REPORT.md)
+- **A3.2 & A4b 独立研究设计方案（最新待审议主文档）**：[`docs/phase2/STAGE_A3_2_AND_A4B_RESEARCH_DESIGN_PROPOSAL.md`](../../docs/phase2/STAGE_A3_2_AND_A4B_RESEARCH_DESIGN_PROPOSAL.md)（支撑统计见 [`experiments/phase2/stage_a3_2_a4b_design/`](../../experiments/phase2/stage_a3_2_a4b_design/)）
+- **Stage A4a 权威主报告（Rev 1.1 含 WP-Design-7 溯源与 M4 统计小修）**：[`docs/phase2/STAGE_A4A_CONTROLLED_TRAINING_REPORT.md`](../../docs/phase2/STAGE_A4A_CONTROLLED_TRAINING_REPORT.md)
 - **A3.2 / A4b 决策备忘录**：[`experiments/phase2/stage_a4a/A3_2_AND_NEXT_STAGE_DECISION_MEMO.md`](../../experiments/phase2/stage_a4a/A3_2_AND_NEXT_STAGE_DECISION_MEMO.md)
 - **结构化产物索引**：[`experiments/phase2/stage_a4a/README.md`](../../experiments/phase2/stage_a4a/README.md)
 - **核心成果摘要**：
   - **WP-A4a.0-1 (`View3-A4a-rev1` 与 A3.1 证据补充)**：定向修订 `18/119` 条样本（`case_a31_008` T10 升级 `substantive_evidence` 掩码 + 17 条 `efficiency` 冗余/绕路/Control 偏离轮次掩码，共新增掩码 `60` 轮）；最终 `119` 独立题 / `68 full + 51 partial` / `484` 有效监督轮 / `43,221` 有效监督 Token（δ 子页+返回轮占比 `32.67% → 10.56%`，`0` 违规 / `0` 截断）；补充 A3.1 `75/75` 子代理本地转录留存脱敏索引（`0` 凭证命中）及三层 SHA-256 校验区分。
-  - **WP-A4a.0-2 & WP-A4a.1 (Colab GPU 12 项预检与正式受控训练)**：预训练冻结实验合同与双评测种子表；补齐 `sft_v2.py`/`train_sft_v2.py` 最小配置（`18/18` 单测通过）；经纯 CPU 冒烟后，在 Colab **NVIDIA L4 (22.03 GiB, 原生 BF16, 无损 `activation_offloading=True`)** 上通过 12 项预检（峰值 `20.1 GB`，重载 `max_abs_diff=0.0`）并完成 `E1-A4a-Continue-v1` 30 步正式训练（`loss=1.1968`, `base_weights_unchanged=true`, `288/288` LoRA 更新 `delta_L2=0.3502`, Epoch 1/2/Final 持久化至私有 HF 仓 `zzyimpact/shop-rl`；诊断 NLL 证实 `View3` `1.2224 → 1.1910`、未入训 19 例 Thought `1.5705 → 1.5182` / Action 持平）。Colab 共分配 8 次 L4，累计 `3.22 CU`（余额 `996.26 CU`，活跃会话 `0`）。
+  - **WP-A4a.0-2 & WP-A4a.1 (Colab GPU 12 项预检与正式受控训练)**：预训练冻结实验合同与双评测种子表；补齐 `sft_v2.py`/`train_sft_v2.py` 最小配置（`19/19` 单测通过）；经纯 CPU 冒烟后，在 Colab **NVIDIA L4 (22.03 GiB, 原生 BF16, 无损 `activation_offloading=True`)** 上通过 12 项预检（峰值 `20.1 GB`，重载 `max_abs_diff=0.0`）并完成 `E1-A4a-Continue-v1` 30 步正式导出训练（`a4a-train-l4-export`: `loss=1.1968`, `base_weights_unchanged=true`, `288/288` LoRA 更新 `delta_L2=0.3502`, Epoch 1/2/Final [`0607a22c...`] 持久化至私有 HF 仓 `zzyimpact/shop-rl`；同配置同种子前序运行 `a4a-train-l4-v8` [`8acf615b..., loss=1.1974`] 生成的诊断 NLL 证实 `View3` `1.2224 → 1.1910`、未入训 19 例 Thought `1.5705 → 1.5182` / Action 持平）。Colab 共分配 8 次 L4，累计 `3.22 CU`（余额 `996.26 CU`，活跃会话 `0`）。
   - **WP-A4a.2 (本地 MLX 8-bit 转换与双种子配对 Dev-SP-256 评测)**：转换 `qwen3-8b-e1-a4a-continue-v1-mlx-q8`（`8.116 GiB`, 与冻结 E1 量化口径完全一致），完成 2 模型 × 2 种子 `1,024` 轨评测（`0` 基础设施错误）：
     - 主指标 `R_succ`：Schedule 1 (`base_seed=1`) `60.55% → 60.94% (+0.39 pp, p=1.0)`；Schedule 2 (`base_seed=1001`) `61.33% → 64.06% (+2.73 pp, p=0.427)`；联合 2-Seed 按题聚类均值 **`60.94% → 62.50% (+1.56 pp, 95% CI [-2.54, +5.47])`**（E1 自身跨种子翻转率 `28.12%`）。
-    - 核心机制拆解：固定多规格切片 `multi_opt (n=62)` 显著跃升 **`+13.71 pp` (`41.94% → 55.65%`, 95% CI `[+5.65, +22.58]`)**，`has_single_value_option_group (n=64)` 双种子均 **`+7.81 pp`**，`opt_exceeds_budget (n=79)` 双种子均 **`+5.06 pp`**；A/B 错品购买（`21.9–25.8%`）与回退恢复尚未撬动；无过度子页查验、无效率退化、无灾难性遗忘（仅 M4 同值重复点击小幅增加 `1→4` / `0→10` 需持续观察）。
+    - 核心机制拆解：固定多规格切片 `multi_opt (n=62)` 显著跃升 **`+13.71 pp` (`41.94% → 55.65%`, 95% CI `[+5.65, +22.58]`)**，`has_single_value_option_group (n=64)` 双种子均 **`+7.81 pp`**，`opt_exceeds_budget (n=79)` 双种子均 **`+5.06 pp`**；A/B 错品购买（`21.9–25.8%`）与回退恢复尚未撬动；无过度子页查验、无效率退化、无灾难性遗忘（M4 同值重复点击在 3 道题上小幅增加 `1→4` / `0→10`，S2 2 例 `loop_aborted` 精确拆分为 1 例同值重击耗尽 + 1 例交替搜索耗尽）。
 - **双交付审阅压缩包**：`/Users/zzy/Desktop/Coding/shop-rl/Phase2-StageA4a-Review.zip` 与 `/Users/zzy/Desktop/Coding/shop-rl/Phase2-StageA4a-Native-Traces.zip`
 
 ---

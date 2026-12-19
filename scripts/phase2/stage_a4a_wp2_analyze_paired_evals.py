@@ -145,7 +145,11 @@ def extract_episode_behavior(
     m1_norm = 0
     m4_repeat_search = 0
     m4_alt_search = 0
-    invalid_actions = 0
+    m4_redundant_reclick = 0
+    m4_soft_invalid_recovery = 0
+    m4_budget_exhausted = 0
+    loop_abort_reason = None
+    action_valid_false_all_local_blocks = 0
 
     first_search_page_asins: list[str] | None = None
     first_search_target_visible = False
@@ -173,13 +177,31 @@ def extract_episode_behavior(
             interventions += 1
             if cat == "m1_format_normalization":
                 m1_norm += 1
-            if "alternating" in reason or hi == "blocked_repeat_search":
-                if "alternating" in reason:
+            elif cat == "m4_local_invalid_recovery":
+                m4_soft_invalid_recovery += 1
+            elif cat == "m4_local_loop_guard":
+                if hi == "blocked_redundant_reclick":
+                    m4_redundant_reclick += 1
+                elif "alternating" in reason:
                     m4_alt_search += 1
                 else:
                     m4_repeat_search += 1
+            elif cat == "m4_budget_exhausted":
+                m4_budget_exhausted += 1
+                if hi == "blocked_redundant_reclick_exhausted":
+                    m4_redundant_reclick += 1
+                    loop_abort_reason = "redundant_reclick_budget_exhausted"
+                elif hi == "blocked_repeat_search_exhausted":
+                    if "alternating" in reason:
+                        m4_alt_search += 1
+                        loop_abort_reason = "alternating_search_budget_exhausted"
+                    else:
+                        m4_repeat_search += 1
+                        loop_abort_reason = "repeat_search_budget_exhausted"
+                elif hi == "soft_invalid_recovery_exhausted":
+                    m4_soft_invalid_recovery += 1
         if t.get("action_valid") is False:
-            invalid_actions += 1
+            action_valid_false_all_local_blocks += 1
 
         if not sent_to_env:
             continue
@@ -299,7 +321,11 @@ def extract_episode_behavior(
         "m1_norm": m1_norm,
         "m4_repeat_search": m4_repeat_search,
         "m4_alt_search": m4_alt_search,
-        "invalid_actions": invalid_actions,
+        "m4_redundant_reclick": m4_redundant_reclick,
+        "m4_soft_invalid_recovery": m4_soft_invalid_recovery,
+        "m4_budget_exhausted": m4_budget_exhausted,
+        "loop_abort_reason": loop_abort_reason,
+        "action_valid_false_all_local_blocks": action_valid_false_all_local_blocks,
         # Hidden-target / diagnostic mechanism metrics
         "first_search_target_visible": first_search_target_visible,
         "first_search_target_rank": first_search_target_rank,
@@ -435,13 +461,18 @@ def summarize_behavior(beh_map: dict[str, dict[str, Any]], task_ids: list[str], 
             "status_counts": dict(Counter(r["status"] for r in rows)),
             "max_steps_count": sum(1 for r in rows if r["status"] == "max_steps"),
             "loop_aborted_count": sum(1 for r in rows if r["status"] == "loop_aborted"),
+            "loop_aborted_by_reason": dict(Counter(str(r["loop_abort_reason"]) for r in rows if r["status"] == "loop_aborted")),
             "context_limit_count": sum(1 for r in rows if r["status"] == "context_limit"),
             "invalid_action_exhausted_count": sum(1 for r in rows if r["status"] == "invalid_action_exhausted"),
             "total_interventions": sum(r["interventions"] for r in rows),
             "total_m1_normalizations": sum(r["m1_norm"] for r in rows),
             "total_m4_repeat_search": sum(r["m4_repeat_search"] for r in rows),
             "total_m4_alternating_search": sum(r["m4_alt_search"] for r in rows),
-            "total_invalid_actions": sum(r["invalid_actions"] for r in rows),
+            "total_m4_redundant_reclick": sum(r["m4_redundant_reclick"] for r in rows),
+            "episodes_with_m4_redundant_reclick": sum(1 for r in rows if r["m4_redundant_reclick"] > 0),
+            "total_m4_raw_invalid_or_unmatched_turns": sum(r["m4_soft_invalid_recovery"] for r in rows),
+            "total_m4_budget_exhausted_terminations": sum(r["m4_budget_exhausted"] for r in rows),
+            "total_action_valid_false_turns_including_loop_guards": sum(r["action_valid_false_all_local_blocks"] for r in rows),
             "first_click_rank_on_p1": dist_stats([float(x) for x in ranks], 2),
             "multi_item_exploration_rate": rate([r["multi_item_explore"] for r in rows]),
             "mean_unique_items_clicked": round(sum(r["num_unique_items"] for r in rows) / n, 3),

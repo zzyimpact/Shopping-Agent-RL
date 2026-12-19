@@ -27,7 +27,8 @@
 | `training/optimizer_steps.jsonl` | 正式导出运行逐 optimizer step（1..30）结构化遥测日志 |
 | `training/optimizer_steps_v8_nll_run.jsonl` | `v8` 运行逐 optimizer step（1..30）结构化遥测日志 |
 | `training/colab_train.log` | 正式导出运行完整原生训练日志 |
-| `training/diagnostic_nll_report.json` | §3.3 定向监督 NLL 诊断（View3-A4a-rev1 与 19 例未入训合法训练侧，按来源/能力/Thought/Action 拆解） |
+| `training/diagnostic_nll_report.json` | §3.3 定向监督 NLL 诊断（由 `a4a-train-l4-v8` [`final=8acf615b...`] 生成，覆盖 View3-A4a-rev1 与 19 例未入训合法训练侧，按来源/能力/Thought/Action 拆解） |
+| `training/nll_and_formal_run_provenance_binding.json` | WP-Design-7 非破坏性溯源绑定文件：显式对照 `a4a-train-l4-v8`（产生 NLL 报告）与 `a4a-train-l4-export`（产生持久化及 MLX 评测权重 `0607a22c...`） |
 | `training/artifact_manifest.json` | 私有 HF 仓 `zzyimpact/shop-rl` 持久化 Checkpoint 与最终 Adapter 文件哈希清单 |
 | `training/colab_gpu_billing_and_env_manifest.json` | 完整 Colab GPU 8 次启动计费台账（3.22 CU 消耗 / 996.26 CU 剩余 / 0 活跃会话）、依赖版本与持久化模型路径哈希 |
 | `training/mlx_conversion_identity.json` | 本地 Apple M5 Pro MLX 8-bit (`q_bits=8, q_group_size=64`) 转换与身份核验记录 |

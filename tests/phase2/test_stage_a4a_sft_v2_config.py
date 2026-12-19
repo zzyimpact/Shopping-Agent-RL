@@ -144,3 +144,60 @@ def test_view3_a4a_rev1_manifest_passes_formal_gate():
     assert all(ex057.turn_loss_mask[t] is False for t in (5, 6, 7, 8))
     ex014 = next(e for e in examples if e.record_id == "sftv2_a31_delta_case_a31_014")
     assert all(ex014.turn_loss_mask[t] is False for t in (5, 6, 7, 8, 9))
+
+
+def test_wp_design7_m4_intervention_and_loop_abort_disaggregation():
+    import stage_a4a_wp2_analyze_paired_evals as ana
+
+    ep = {
+        "task_id": "732389748473",
+        "status": "loop_aborted",
+        "steps": 3,
+        "actions": ["search[近视镜]", "click[678055222623]", "click[1.60]"],
+        "reward_metrics": {"r_succ": 0.0},
+    }
+    turns = [
+        {
+            "executed_action": 'search["近视镜"]',
+            "sent_to_env": True,
+            "action_valid": True,
+            "harness_intervention": "normalized_quotes_ws",
+            "intervention_category": "m1_format_normalization",
+            "intervention_reason": "exact_stripped_quotes",
+            "post_step_available_actions": {"clickables": ["678055222623"]},
+        },
+        {
+            "executed_action": "click[bad_opt]",
+            "sent_to_env": False,
+            "action_valid": False,
+            "harness_intervention": "soft_invalid_recovery",
+            "intervention_category": "m4_local_invalid_recovery",
+            "intervention_reason": "unmatched_click",
+        },
+        {
+            "executed_action": "click[1.60]",
+            "sent_to_env": False,
+            "action_valid": False,
+            "harness_intervention": "blocked_redundant_reclick",
+            "intervention_category": "m4_local_loop_guard",
+            "intervention_reason": "already_selected:镜片折射率",
+        },
+        {
+            "executed_action": "click[1.60]",
+            "sent_to_env": False,
+            "action_valid": False,
+            "harness_intervention": "blocked_redundant_reclick_exhausted",
+            "intervention_category": "m4_budget_exhausted",
+            "intervention_reason": "redundant_reclick_budget_exhausted",
+        },
+    ]
+    beh = ana.extract_episode_behavior(ep, turns, [])
+    assert beh["interventions"] == 4
+    assert beh["m1_norm"] == 1
+    assert beh["m4_soft_invalid_recovery"] == 1
+    assert beh["m4_redundant_reclick"] == 2
+    assert beh["m4_alt_search"] == 0
+    assert beh["m4_budget_exhausted"] == 1
+    assert beh["loop_abort_reason"] == "redundant_reclick_budget_exhausted"
+    assert beh["action_valid_false_all_local_blocks"] == 3
+

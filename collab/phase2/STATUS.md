@@ -1,12 +1,12 @@
-# Phase II 统一工程状态与跨会话接管总入口（Stage A3.2 Completed · Stopped at Stage A3.2 Review Gate）
+# Phase II 统一工程状态与跨会话接管总入口（Stage A4b Completed · Stopped at Stage A4b Review Gate）
 
-> **权威接管说明**：Phase II 唯一活跃主线为 **`main`**，本机默认工作目录为 **`/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL`**。已完成 **Stage A3.2 定向纠偏数据扩量与 A4b 训练视图准备**（权威主报告 [`docs/phase2/STAGE_A3_2_PRODUCTION_REPORT.md`](../../docs/phase2/STAGE_A3_2_PRODUCTION_REPORT.md)，批准方案 [`docs/phase2/STAGE_A3_2_APPROVED_PRODUCTION_PLAN.md`](../../docs/phase2/STAGE_A3_2_APPROVED_PRODUCTION_PLAN.md)，Review Gate 决策备忘录 [`experiments/phase2/stage_a3_2/A3_2_REVIEW_GATE_DECISION_MEMO.md`](../../experiments/phase2/stage_a3_2/A3_2_REVIEW_GATE_DECISION_MEMO.md)）：完成 `450/450` 冻结 `E1` MLX 学生 rollout（`Primary-360` + 依 §2.3 启用的 `Reserve-90`）、`130/130` 互斥主 Teacher 生产（`109/130 = 83.85%` 合格：`B=48, A=31, G=16, C=14`，未动用 §8.2 条件补充）、`30→20` 稀缺历史锚定审计、全量 `149/149` 子代理隔离核验（`real_oob_reads = 0`）与 `16` 例二次盲审一致性复核（`15/16 = 93.75%`，分歧项 `case_a32_007` 采纳更严 `excluded`），建成 **`View-A4b-Primary`（`248` 独立任务 / `990` 监督轮 / `98,221` 监督 Token，历史锚定 `31.43%`，`exit_mismatched_item_to_list` `6→50` 轮 `8.33×`，零违规零截断）**，并完成 A4b 精确合同草案（`M1` 与 `M2` 严格 1:1 对齐 `93` optimizer steps）。本轮**零 Colab GPU、零 A4b 训练、零 Dev/TEST 评测、零付费 API**；Phase I 冻结合同、Harness V2.2 与全部 A1–A4a 原生资产只读未改。**现严格停止于 Stage A3.2 Review Gate，等待项目负责人裁决。**
+> **权威接管说明**：Phase II 唯一活跃主线为 **`main`**，本机默认工作目录为 **`/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL`**。已完成 **Stage A4b 受控纠偏 SFT 训练与配对行为评测**（权威主报告 [`docs/phase2/STAGE_A4B_CONTROLLED_TRAINING_REPORT.md`](../../docs/phase2/STAGE_A4B_CONTROLLED_TRAINING_REPORT.md)，正式执行方案 [`docs/phase2/STAGE_A4B_APPROVED_EXPERIMENT_PLAN.md`](../../docs/phase2/STAGE_A4B_APPROVED_EXPERIMENT_PLAN.md)，Review Gate 决策备忘录 [`experiments/phase2/stage_a4b/STAGE_A4B_REVIEW_GATE_DECISION_MEMO.md`](../../experiments/phase2/stage_a4b/STAGE_A4B_REVIEW_GATE_DECISION_MEMO.md)）：完成 Stage A3.2 有限质量修订与关门（`case_a32_084` T6 局部 Turn-Mask、`case_a32_111/113/130` 独立盲审保留 `Full`、勘误 `117+9+4` 与 `27/990=2.73%`，正式批准 **`View-A4b-Primary-rev1`** `248` 题 / `989` 轮 / `98,022` 监督 tok）；捕获并根治底层框架缺陷 **`INC-A4b-001`**（`trl==1.12.0` 异步 `OffloadActivations` 在 Qwen3-8B BF16 CUDA 下致反向梯度失真 `cos=0.3921`，永久替换为 PyTorch 同步 `save_on_cpu` + fail-closed `[GRAD-PARITY-CHECK]`）；完成无损 **M1**（`d7378329...`）与 **M2**（`f751ced7...`）严格 93 步同源训练、100% HF 回读持久化验真及四模型公共 267 题 NLL 诊断（完全未见 `Heldout-19`：`E1 1.4250 → A4a 1.3782 → M2 1.2506 → M1 1.2302`）；完成本地 Apple M5 Pro MLX 8-bit **M1 双种子 512 轨零错评测**（M2 双种子行为评测依负责人 2026-12-20 裁决本轮暂缓，远程 Colab GPU 活跃实例为 `0`）。诚实负结果：M1 虽将最终错品购买率腰斩（`24.41% → 12.30%`）、明确语义错配退出率拉升 `+29.1 pp`（`50.3% → 79.4%`），但因 68.5% 高纠错占比 + 93 步高剂量离线 SFT 引发过度谨慎与三大停滞循环（`max_steps` 暴涨至 `40.5/256`、子页重击死循环 `309` 次、到达正确目标却未买 `32` 轨），双种子 `R_succ` 降至 **`58.01%`**（vs E1 `-2.93 pp`, 95% CI `[-7.81, +2.15]`；vs A4a `-4.49 pp`, 95% CI `[-8.79, -0.20]` 显著下降）。不推荐升格 M1，亦不建议立即启动 M3。**现严格停止于 Stage A4b Review Gate，等待项目负责人裁决。**
 
 | 字段 | 当前状态 |
 |---|---|
 | **更新时间** | 2026-12-20 CST (+08:00) |
-| **当前阶段** | **Phase II — Stage A3.2 Completed · A4b Dataset (`View-A4b-Primary`, N=248) Ready for Review Gate** |
-| **状态** | **STOPPED AT STAGE A3.2 REVIEW GATE（等待负责人审批 `View-A4b-Primary` 及 Stage A4b `M1`/`M2` 训练评测授权，不自行启动 GPU 训练或评测）** |
+| **当前阶段** | **Phase II — Stage A4b Completed · Stopped at Stage A4b Review Gate** |
+| **状态** | **STOPPED AT STAGE A4b REVIEW GATE（等待负责人裁决下一阶段路线：轻量低剂量校准/Harness M4 子页拦截 vs 转入 Stage C On-Policy GRPO，严禁自行启动 M3、进一步训练或 TEST/Fresh Holdout 评测）** |
 | **唯一活跃项目目录** | `/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL` |
 | **唯一活跃开发分支** | `main`（本地提交领先 `origin/main`，按规范维护本地版本记录） |
 | **Harness V2.2 冻结版本** | `v2.2-v2_default`（代码冻结 commit：`c31475b`，评测执行代码基线：`438607e` / tag `phase2-harness-v2.2`，`harness_config_sha256`：`7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9`） |
@@ -14,6 +14,21 @@
 | **CPU ShopSim + Lucene 环境** | `/Users/zzy/Desktop/Coding/shop-rl/.venv-shopsim-cpu/bin/python`（配套 OpenJDK 17） |
 | **Apple GPU MLX 推理环境** | `/Users/zzy/Desktop/Coding/shop-rl/.venv-mlx-gpu/bin/python`（`mlx 0.32.5`, `mlx-lm 0.32.2`, Apple M5 Pro 24 GB） |
 | **图表与统计 CPU 环境** | `/Users/zzy/Desktop/Coding/shop-rl/.venv-retrospective-cpu/bin/python` |
+
+---
+
+## 零-H、Phase II Stage A4b 受控纠偏 SFT 训练与配对行为评测完成摘要（2026-12-20）
+
+- **权威研究主报告（完整回答 Q1–Q25）**：[`docs/phase2/STAGE_A4B_CONTROLLED_TRAINING_REPORT.md`](../../docs/phase2/STAGE_A4B_CONTROLLED_TRAINING_REPORT.md)
+- **正式批准执行方案与机器可读合同**：[`docs/phase2/STAGE_A4B_APPROVED_EXPERIMENT_PLAN.md`](../../docs/phase2/STAGE_A4B_APPROVED_EXPERIMENT_PLAN.md) · [`experiments/phase2/stage_a4b/A4B_APPROVED_EXPERIMENT_CONTRACT.json`](../../experiments/phase2/stage_a4b/A4B_APPROVED_EXPERIMENT_CONTRACT.json)
+- **Stage A3.2 质量修订与关门报告**：[`docs/phase2/STAGE_A3_2_QUALITY_REVISION_AND_GATE_CLOSEOUT.md`](../../docs/phase2/STAGE_A3_2_QUALITY_REVISION_AND_GATE_CLOSEOUT.md)
+- **Review Gate 决策备忘录与产物索引**：[`experiments/phase2/stage_a4b/STAGE_A4B_REVIEW_GATE_DECISION_MEMO.md`](../../experiments/phase2/stage_a4b/STAGE_A4B_REVIEW_GATE_DECISION_MEMO.md) · [`experiments/phase2/stage_a4b/README.md`](../../experiments/phase2/stage_a4b/README.md)
+- **核心实证数据**：
+  - **WP-A4b.1（`View-A4b-Primary-rev1` 正式批准）**：`case_a32_084` T6 局部 Turn-Mask（`substantive_evidence`），`case_a32_111/113/130` 保留 `Full`；`248` 题 / `989` 监督轮 / `98,022` 监督 Token（3 Ep `294,066`），三模板真机 CPU dry-run 零违规零截断。
+  - **WP-A4b.3（`INC-A4b-001` 修复与无损训练）**：实证捕获 `trl==1.12.0` 异步 `OffloadActivations` 梯度失真（`cos=0.3921`，归档失效 run `a4b_m1_formal_l4_v2`），永久切换为 PyTorch 同步 `save_on_cpu` + `[GRAD-PARITY-CHECK]`；无损 M1（`d7378329...`, `loss=1.1269`, `‖ΔW‖=1.278`）与 M2（`f751ced7...`, `loss=1.1105`, `‖ΔW‖=1.296`）严格对齐 `93` 步并 100% 完成 HF 回读持久化验真；本轮 Colab GPU 共 `9` 次（8 L4 + 1 T4）、累计 `6h 33m 05s`、消耗 `16.56 CU`、剩余 `979.70 CU`、活跃会话 `0`。
+  - **四模型公共 267 题 NLL**：`Heldout-19` `E1 1.4250 → A4a 1.3782 → M2 1.2506 → M1 1.2302`；M1 在全部新增 A/B/C/G 纠错桶均优于 M2，零 EOS 退化。
+  - **双种子 `Dev-SP-256 v1.1` 配对行为评测（`E1`/`A4a`/`M1` 1,536 轨零错；M2 评测依裁决暂缓）**：`E1 60.94%` / `A4a 62.50%` / `M1 58.01%`（`M1 vs E1: -2.93 pp`, CI `[-7.81, +2.15]`; `M1 vs A4a: -4.49 pp`, CI `[-8.79, -0.20]`；`single_opt -5.93 pp`, `multi_opt +6.45 pp` vs E1）；错品购买率腰斩（`24.41% → 12.30%`）、明确错配退出 `50.3% → 79.4%`，但非购买停滞循环暴涨 3.5×（`54.0/256`, `max_steps 40.5/256`, 重复子页点击 `9.4×`, 目标放弃 `9.44%`, `E1双胜→M1双败=9` 触发警戒）。
+- **双交付审阅压缩包**：`/Users/zzy/Desktop/Coding/shop-rl/Phase2-StageA4b-Review.zip` 与 `/Users/zzy/Desktop/Coding/shop-rl/Phase2-StageA4b-Native-Traces.zip`
 
 ---
 

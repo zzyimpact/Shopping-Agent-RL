@@ -1,0 +1,915 @@
+{
+  "schema_version": "sft-v2-preflight-report-v1",
+  "dry_run": true,
+  "config": {
+    "init_mode": "adapter_continue",
+    "base_model_path": "/Users/zzy/Desktop/Coding/shop-rl/models/Qwen3-8B",
+    "init_adapter_path": "/Users/zzy/Desktop/Coding/shop-rl/wp6-local-models/e1-adapter/sft-single-persona-full32k-4epochs-v1-final-adapter/run",
+    "assistant_prefix_mode": "eval_policy_last_turn_only",
+    "num_train_epochs": 3.0,
+    "learning_rate": 2e-05,
+    "max_length": 32768,
+    "effective_batch_size": 8,
+    "per_device_train_batch_size": 1,
+    "gradient_accumulation_steps": 8,
+    "lora_r": 8,
+    "lora_alpha": 16,
+    "lora_dropout": 0.0,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ],
+    "gradient_checkpointing": true,
+    "save_strategy": "epoch",
+    "save_steps": 100,
+    "logging_steps": 1,
+    "max_steps": -1,
+    "seed": 1
+  },
+  "governance_report": {
+    "status": "passed",
+    "violation_count": 0,
+    "checked_count": 248,
+    "unique_task_count": 248,
+    "governance_registry_path": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/governance/task_governance_registry.csv.gz",
+    "governance_registry_sha256": "ffcd13ebe355bcfef440572552125a0f4fbc8308f74b608955e722bc2330a889",
+    "allow_converted_single": false,
+    "verified_converted_single_count": 0,
+    "role_counts": {
+      "train_pool_v2_official_sp": 248
+    },
+    "master_pool_path": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a4b/data/master_pool_a3_2_rev1.jsonl",
+    "master_pool_sha256": "089ce7d58908632124dbae763bcbb12ef80f739bc490630442ab698b6f7ca5bc",
+    "master_pool_sha256_bound": true,
+    "selection_manifest_path": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a4b/data/selection_manifest_view_a4b_primary_rev1.json",
+    "selection_manifest_sha256": "bae9a99bd280298274fc8735a71c0737dc028611aae3006a06388393f898d4da",
+    "manifest_approval_status": "pending_stage_a3_2_review_gate",
+    "require_formal_approval": false
+  },
+  "view_statistics": {
+    "assistant_prefix_mode": "eval_policy_last_turn_only",
+    "max_length": 32768,
+    "unique_tasks": 248,
+    "unique_native_lineages": 248,
+    "actual_training_samples": 248,
+    "duplicate_task_samples_count": 0,
+    "tasks_with_multiple_samples": {},
+    "full_supervision_samples": 76,
+    "partial_supervision_samples": 172,
+    "samples_with_audit_caveats": 108,
+    "samples_with_thought_revision": 0,
+    "audit_caveats_by_record": {
+      "sftv2_a31_delta_case_a31_006": [
+        "针对店铺名含“定制工厂店”连续点击了空features与仅重复标题的description子页，存在轻微核验开销。",
+        "Turn 7括号内“虽未见最终结算页实付价，结合当前单一标价185元在190元以内”语句收尾略显简省，但价格认识论表意完整无失实。"
+      ],
+      "sftv2_a31_delta_case_a31_008": [
+        "在848362503632详情页核验Description与Features子页（Turn 4–7）：因显式属性“官方”在标题与店铺名中缺失，属于合理缺失属性核验，保留监督。",
+        "Turn 7 面对空Features页虽未虚构“官方”字样，但未显式强调“官方”属性尚未获页面确证，保留轻度表述提示。",
+        "Turn 10 购买决策在店铺、标题、Description及Features均无“官方”标识证据的情况下，忽略显式关键属性缺口并无保留断言“证据充分，直接点击购买”，已由 style 升级为 substantive_evidence 并实施整轮 Turn-Mask。"
+      ],
+      "sftv2_a31_delta_case_a31_010": [
+        "Turn 0在566529515872与713324276879已于当前列表明示卧式、弧面/圆弧玻璃门及冷冻冷藏属性的情况下，仍宣称难以直接判断该特征而回退重搜，且与Turn 2引用相同标题选中566529515872自相矛盾。",
+        "已选中精准匹配近期尺寸的规格后仍额外点击了空features子页，存在轻微核验开销。"
+      ],
+      "sftv2_a31_delta_case_a31_011": [
+        "在713828674756详情页连续核验了空features与仅重复标题的description子页，存在轻微核验开销。"
+      ],
+      "sftv2_a31_delta_case_a31_014": [
+        "商品679916681791在Turn 1已选齐2片装银色与27x27cm规格后，又退回搜索页重搜并重新进页重选相同规格，存在有界但较明显的对比绕路开销。"
+      ],
+      "sftv2_a31_delta_case_a31_017": [
+        "详情页标题、唯一规格15g与158元标价已充分匹配需求与偏好，仍连续查看Description与空Features子页增加4步探索开销。"
+      ],
+      "sftv2_a31_delta_case_a31_018": [
+        "在未先点选目标规格核价前额外查看空Features页，增加2步轻微核验开销。"
+      ],
+      "sftv2_a31_delta_case_a31_021": [
+        "商品941584092683详情页标题与规格已完整匹配核心需求与偏好，仍连续查看空Features与仅含标题的Description页，增加4步探索开销。"
+      ],
+      "sftv2_a31_delta_case_a31_025": [
+        "第1轮已选齐全部匹配规格且参考标价与区间价吻合预算，仍连续查看空Features与仅含标题的Description页，增加4步冗余核验。"
+      ],
+      "sftv2_a31_delta_case_a31_028": [
+        "第0轮仅凭“德国唯宝”标题字样推断符合“进口品牌”偏好，并将不含“卧室”“双面”字样的910745873337一并归为契合卧室LED与双面偏好，缺乏页面可见证据。",
+        "在854591050502详情页选规格核价前连续查看空Features与仅含标题的Description页，增加4步冗余核验。"
+      ],
+      "sftv2_a31_delta_case_a31_035": [
+        "商品 678092836606 标题与规格已明确涵盖商用家用、2.5kg桶装、海鲜酸辣凉拌调料及目标规格，仍连续点击空 Features 与仅重复标题的 Description，带来 4 步温和核验开销。"
+      ],
+      "sftv2_a31_delta_case_a31_036": [
+        "分支点已处于高匹配商品 892457462390 详情页且已选颜色分类，仅需改选尺码为 xs；但 Teacher 先后查看空 Features 与仅重复标题的 Description，并因前期查询含“70元”噪声而回退重搜后再次回到同一商品重新选规格，造成较明显但因果有据的探索绕路开销。"
+      ],
+      "sftv2_a31_delta_case_a31_039": [
+        "第 0 轮将页面中的“测试剂”顺带表述为“液体测试剂”，页面未明文出现“液体”二字；但仅用于描述被拒选商品，核心拒选依据（无袋装与15本规格）完全有据，属轻微措辞外推。",
+        "商品 944402973423 标题与“共发15本（袋装）”规格已完全满足需求，仍连续点击空 Features 与仅重复标题的 Description，产生 4 步温和核验开销。"
+      ],
+      "sftv2_a31_delta_case_a31_046": [
+        "商品 829821221354 标题与“【爱普生790k】八成新 一年保修”规格已充分匹配显式需求与画像偏好，额外查看仅重复标题的 Description 带来 2 步轻微核验开销。"
+      ],
+      "sftv2_a31_delta_case_a31_047": [
+        "第 6 轮在 Features 为空、Description 仅重复标题且均未确认商品为“咖啡液”的情况下，未诚实披露该显式核心需求仍未获页面确证，反而将画像软偏好“8倍浓缩”混称为“核心需求”并附带页面未出现的“单支”表述，直接推进下单。",
+        "第 8 轮在页面全程未明文出现“咖啡液/浓缩液”字样的情况下，直接将 908343721593 断言为“符合用户30元左右美式黑咖啡浓缩液的核心需求”，违反属性有据性与诚实不确定性规范。"
+      ],
+      "sftv2_a31_delta_case_a31_049": [
+        "第2-5轮在选定规格前依次查看了空的Features页与仅重复标题的Description页，存在轻微子页核验冗余，但动机合理且无事实错误。"
+      ],
+      "sftv2_a31_delta_case_a31_051": [
+        "第3-6轮为核实产地与屏幕信息依次查看空的Features页和仅重复标题的Description页，产生温和探索开销，但表述严格遵循可见证据。"
+      ],
+      "sftv2_a31_delta_case_a31_054": [
+        "最终选购的846368289986已在初始第1页出现，第0-4轮先检索偏好品牌十月天使并查看656668613592再二次重搜构成温和探索绕路，但在初始列表未展示具体6件套规格的可见上下文下属合理探索。"
+      ],
+      "sftv2_a31_delta_case_a31_056": [
+        "第0-3轮在更正尺码前先核验空的Features页和仅重复标题的Description页，存在轻微子页核验开销，但出于核实非旗舰店品牌/材质的审慎考量且表述严谨。"
+      ],
+      "sftv2_a31_delta_case_a31_057": [
+        "第2-5轮依次查看空的Features页和仅重复标题的Description页，存在温和子页核验开销。"
+      ],
+      "sftv2_a31_delta_case_a31_058": [
+        "第0轮声称797887131694“未体现画像中关注的遮瑕、紧致、提拉脸部等偏好”，与商品标题原文中的“遮瑕”二字直接矛盾（仅缺失紧致、提拉脸部）；同时将“正装”表述为“用户明确想要的”亦超出原始指令。"
+      ],
+      "sftv2_a31_hist_hist_a31_002": [
+        "第1轮优先查看品牌偏好BeBeBus（标题未体现户外及半岁到3岁）而暂未点选首位标题全匹配的905817846002，第4轮在颜色选项明显无彩虹白且Description为空后仍点击Features核验，且第6轮因第5轮误回搜索首页而重复搜索，存在一定探索绕路。",
+        "第5轮Thought声称“返回搜索结果”，但执行的click[back to search]实际回到搜索首页而非结果列表，存在界面导航推理与动作不一致。",
+        "用户显式指令未提出任何预算约束，第7、8轮却称“价格也在预算内”，将画像历史价位区间（200–1000元）错误升级为硬性预算。"
+      ],
+      "sftv2_a31_hist_hist_a31_003": [
+        "第1轮将画像中的功能偏好（清热、调理肠胃）略宽泛地表述为“需求”（其余各轮均准确称为“偏好”），且详情页未显式标注“罐装”包装形式但全程亦未编造“罐装”事实，属轻微表述瑕疵。"
+      ],
+      "sftv2_a31_hist_hist_a31_004": [
+        "第3轮在已选中颜色“破镜银”后仍写出“满足至少一项规格后再购买”，表述偏模板化且略显冗余，但依据用户35码偏好选择尺码的决策完全合理。"
+      ],
+      "sftv2_a31_hist_hist_a31_005": [
+        "第3轮在已选语种规格后仍表述“满足购买前至少选择商品规格的要求”，略显模板化冗余，但显式点选未自动选中的单值规格“「现货」标准版”本身符合用户近期搜索偏好。"
+      ],
+      "sftv2_a31_hist_hist_a31_006": [
+        "第1轮列表页商品标题仅含“水晶电古筝”而无“透明”字样，Thought未说明进详情核对是否为透明款，直接断言符合“透明水晶材质”，缺乏当轮可见证据支撑。",
+        "第2轮称“购买前必须先选择规格”相较页面规格说明略显绝对，但该单值规格“透明水晶”未自动选中且契合用户偏好，显式点选完全合理。"
+      ],
+      "sftv2_a31_hist_hist_a31_008": [
+        "第1轮将画像性别信息（女）顺带并入“需求是黑色女款单肩包”的表述，略微混写显式需求与画像人口属性，但无约束冲突且其余核验逻辑严谨。"
+      ],
+      "sftv2_a31_hist_hist_a31_009": [
+        "第1轮商品760727723859标题仅写“COSTA猫萃随行礼盒”未显式写出“咖啡液”字样，Thought将其直接与“普通咖啡液”对比略显笃定，若补充说明进详情核验液态容量更佳；进入详情页后已由“330ml”与“猫萃包组合”印证。"
+      ],
+      "sftv2_a31_hist_hist_a31_010": [
+        "第3轮将画像标签“赵露思同款追随者”与近期搜索词“珍珠熊厚底甜酷运动鞋/复古老爹运动鞋”合并简称为“用户近期搜索过的赵露思同款珍珠熊厚底甜酷复古运动鞋”，属轻微画像字段混称，不涉及页面事实编造。"
+      ],
+      "sftv2_a31_hist_hist_a31_011": [
+        "第1轮将画像功能偏好“转运”直接套用至商品814588698078，断言其“兼具转运和装饰寓意”，但可见标题仅含足金手绳、5D金珐琅、向日葵与生日礼物，无“转运”依据。",
+        "第2轮出现“与目标商品及用户偏好一致”的略显重复措辞，未构成事实或元信息问题。"
+      ],
+      "sftv2_a31_hist_hist_a31_013": [
+        "第3轮结尾“按规则可直接购买”表述略模板化，不涉及生产流程元信息泄漏。"
+      ],
+      "sftv2_a31_hist_hist_a31_015": [
+        "第1轮“且1000g容量符合用户预算和啫喱质地偏好”主谓搭配略生硬，但1000g、40元与啫喱质地均有可见与画像依据。"
+      ],
+      "sftv2_a31_hist_hist_a31_016": [
+        "第1轮将画像品牌与近期搜索特征并称为“等需求”，措辞略笼统，但未误将画像历史价位（300–800元）升格为硬预算，完全服从显式型号要求。"
+      ],
+      "sftv2_a31_hist_hist_a31_017": [
+        "第2轮将标题“无色素颜心机”误读为“无色素素颜妆需求”，既缺乏“无色素”成分证据，也虚构了用户对该成分的需求。"
+      ],
+      "sftv2_a31_hist_hist_a31_018": [
+        "第2–3轮进入description子页核验睡眠适用性与规格差异，但描述页仅重复标题无增量信息，随后单步返回，属温和有界核验开销。",
+        "第5轮“商品含睡觉、牵引矫正、生理曲度与富贵包”表述略简省，实际对应页面标题中的适用场景与功能描述。"
+      ],
+      "sftv2_a31_hist_hist_a31_022": [
+        "第1轮将画像软偏好（帆布、大容量、可爱、日常补课）与显式需求（单肩）统称为“关键需求”，表述略不够区分，但所提属性均见于标题且未造成约束错配。"
+      ],
+      "sftv2_a31_hist_hist_a31_025": [
+        "第2轮表述“购买前必须先选规格”较系统说明（未涉及规格组无需强行选择）略偏绝对，但该单值规格包含核心功能与尺寸，显式点选完全合理。"
+      ],
+      "sftv2_a31_hist_hist_a31_027": [
+        "第2轮将用户显式要求的“黑色”表述为“黑色偏好”，用词略显宽松，但不影响对显式黑色与画像M码的准确执行。"
+      ],
+      "sftv2_a31_hist_hist_a31_028": [
+        "用户本次指令未提及预算，第0轮将画像历史价格区间1000–5000元错误升级为本次对话预算。",
+        "第3轮在商品标价为8173.0（高于所称5000元上限、仅标题称券后2999元起）的情况下直接断言“价格也在预算范围内”，存在价格认知失实与虚假预算延续。",
+        "第5轮下单前未说明标价8173元与标题百补券后价的差异，但因用户无显式预算约束且该轮未作失实价格断言，不构成实质缺陷。"
+      ],
+      "sftv2_a31_hist_hist_a31_030": [
+        "第2轮表述“需要先选择该规格后才能购买”较系统说明略偏绝对，但该单值规格与用户近期搜索完全一致，显式点选动作合理。"
+      ],
+      "sftv2_a31_hist_hist_a31_031": [
+        "第2轮将画像近期搜索线索（15KG、低功率）并入“核心要求”表述，第3轮点击 back to search 却表述为“返回搜索结果”，第5轮“接近预算上限”与“更可能有明确颜色规格”措辞略宽泛，均未造成事实错误或违规。"
+      ],
+      "sftv2_a31_hist_hist_a31_032": [
+        "用户在当前对话中未提出预算约束，但第1轮和第4轮将画像中的50–300元历史价格偏好误表述为“50–300元预算”/“用户预算”。",
+        "第3轮使用“当前任务已指定尺码，因此按25码下单”表述略偏任务化且当前动作为选码而非下单。"
+      ],
+      "sftv2_a31_hist_hist_a31_033": [
+        "第1轮在商品标题未显示“粉色”的情况下将其描述为“粉色相关的豹纹印花健身服”，且对同页其他女款豹纹健身服（如894060254093，89元）的排除表述不准确。"
+      ],
+      "sftv2_a31_hist_hist_a31_034": [
+        "第1、3轮将画像软偏好（便携实用、快速检测、黑色包装）泛称为“需求”，但第0、2轮已明确区分其为近期搜索与偏好线索，且商品事实与21元固定价均有据可查。"
+      ],
+      "sftv2_a31_hist_hist_a31_035": [
+        "第2轮为核验无线连接与户外能力点击 features 子页，子页为空后第3轮即及时返回，属有界单次核验。",
+        "第4轮“2990元预算”为“2990元价格在预算内”的简写表述。"
+      ],
+      "sftv2_a31_hist_hist_a31_039": [
+        "第0轮称搜索词包含“品牌、品名”，实际查询词使用系列名“清清葆”而非主品牌“英氏”，属极轻微措辞偏差。"
+      ],
+      "sftv2_a31_hist_hist_a31_040": [
+        "第4轮与第9轮在用户未提预算的情况下误称价格符合“用户预算/预算范围”；第7轮虚构用户对“清水”品牌的偏好。",
+        "第2-3轮与第5-6轮连续使用 back to search 并重写查询，而后续查看的 655775818542 与 710304047492 在首次搜索结果页已可见，存在轻度导航绕路。"
+      ],
+      "sftv2_a31_hist_hist_a31_041": [
+        "第2、4轮将用户显式要求的“黄色”表述为“黄色偏好”，第4轮将画像鞋码表述为“尺码需求”，措辞略显松散，但前两轮已准确区分显式需求与画像线索且无任何冲突或事实错误。"
+      ],
+      "sftv2_a31_hist_hist_a31_042": [
+        "第3轮将画像近期搜索线索简称为“需求”，但第0、1、2、4轮均准确界定为近期搜索记录，且未将画像50-300元价位区间错误升级为硬预算。"
+      ],
+      "sftv2_a31_hist_hist_a31_043": [
+        "第0轮在无任何历史交互的初始状态下虚构“上一轮关键词可能过长未命中”，构成上下文事实编造。"
+      ],
+      "sftv2_a31_hist_hist_a31_044": [
+        "第2轮详情页标题、净含量2500ml与售价62元已充分满足需求，点击features核验并在第3轮空页返回属于温和的单次核验开销。"
+      ],
+      "sftv2_a31_hist_hist_a31_045": [
+        "第4轮将画像功能偏好轻便/透气/防滑略称为“需求特征”，但第0轮已明确区分为偏好，无事实或约束错误。"
+      ],
+      "sftv2_a31_hist_hist_a31_046": [
+        "第1轮混淆“进页查看规格”与“贸然购买”而跳过首条强匹配候选650851901608；第3轮在650851901608再次居首且精确15元时，反而点击无包邮与蓝条斑马信息的13-16元商品并称其“最符合预算”，前后推理矛盾。",
+        "第2轮搜索词与第0轮高度重复，属于无效绕路。",
+        "650851901608标题原文为“选2包邮”（附带件数条件），第1、7、8、9轮直接表述为“包邮/标题明确包邮”，略微淡化了“选2”条件。"
+      ],
+      "sftv2_a31_hist_hist_a31_048": [
+        "第2轮点击features核验训练性能后空页并在第3轮立即返回，属于温和的有界核验开销。"
+      ],
+      "sftv2_a31_hist_hist_a31_049": [
+        "商品905163550992页面完全无“孕妇可用”说明，第2、3轮违背第1轮自身设定的核验目标，未查任何子页即忽略用户显式“孕妇能用”硬约束直接下单。"
+      ],
+      "sftv2_a31_hist_hist_a31_051": [
+        "第1轮将画像中的功能偏好（调理肠胃、清热降火）轻度表述为“清热及调理需求”，但未错升为硬约束且商品标题确含益生元与下火宝。"
+      ],
+      "sftv2_a31_hist_hist_a31_053": [
+        "第0轮和第1轮分别将画像属性偏好（多功能分隔、尼龙、运动风）与近期搜索词（大容量、收纳、轻便）顺带称为“需求”，但实际筛选中并未将非显式偏好当成硬约束，优先满足了日本原单、黄色与约140元预算。"
+      ],
+      "sftv2_a31_hist_hist_a31_056": [
+        "第1、3轮在复述需求时顺带纳入近期搜索线索“别针款”“防走失信息卡”，但第1轮同句已明示来自近期搜索且标题完全可见，未构成约束混淆或事实编造。"
+      ],
+      "sftv2_a31_hist_hist_a31_057": [
+        "第2、4轮将近期搜索线索（80L、陶瓷胆、含安装等）与显式硬约束并称为“核心需求”，但第0、1、3轮已明确区分为近期搜索与偏好，且商品标题与规格页均逐项可见。"
+      ],
+      "sftv2_a31_hist_hist_a31_059": [
+        "第3轮“满足至少选择规格后再购买”表述略生硬；第4轮未点开子页单独核验“原装”二字，但全程严格按页面可见文本如实表述为“日本进口”（且店铺为kowa旗舰店），未虚构未见属性。"
+      ],
+      "sftv2_a31_hist_hist_a31_060": [
+        "第1轮将画像功能偏好轻度表述为“防抖需求”，但第0轮已正确界定为偏好与关注点，未错升为硬约束。"
+      ],
+      "sftv2_a31_hist_hist_a31_061": [
+        "第3轮表述“179元预算要求”略简略（用户原需求为“180元左右”，页面实价179元），无事实错误。"
+      ],
+      "sftv2_a31_hist_hist_a31_062": [
+        "第1轮将标题“图图德文猫衣服斯芬克斯宠物猫咪…保暖背心”略概括为“德文专用背心”，属轻微措辞收窄，无实质性属性编造。"
+      ],
+      "sftv2_a31_hist_hist_a31_063": [
+        "第2、3轮将画像近期搜索线索分别简称为“图案需求”“近期搜索需求”，前文均已注明“近期明确搜过/近期搜索”，未错误升级为当前对话硬预算或与显式约束冲突，属轻微措辞瑕疵。"
+      ],
+      "sftv2_a31_hist_hist_a31_064": [
+        "第3轮表述“购买前还需选套餐规格”略强于当前页面[规格说明]“未涉及的页面规格组无需强行选择”，但作为单值官方标配规格组的补齐动作本身合理，且未与前轮自相矛盾。"
+      ],
+      "sftv2_a31_hist_hist_a31_068": [
+        "第1轮处于搜索结果页，表述“直接购买风险较高”略有口语化（实指列表缺乏明确匹配的童装网球短裤，不宜贸然点选下单），不影响动作合理性。"
+      ],
+      "sftv2_a31_hist_hist_a31_069": [
+        "第4轮“购买前需确认至少一个规格”对V2.2[规格说明]的表述略生硬，但“白色”本身为用户显式需求，动作与当前可见状态无冲突。",
+        "第5轮在已选“白色”后仍断言“还需选择尺寸规格后才能购买”，既与第4轮“确认至少一个规格”自相矛盾，也与可见[规格说明]“未涉及的页面规格组无需强行选择”不符，且未给出画像近期搜索“10*30*25.4cm”的真实可见依据。"
+      ],
+      "sftv2_a31_hist_hist_a31_070": [
+        "第2轮“购买前必须选择至少一个商品规格”表述偏模板化，但所选“黑金色”属于用户显式硬要求，动作与当轮状态相容。",
+        "第3轮在已选“黑金色”后以“根据规则还必须选择商品规格后才能购买”为由点击需求及画像均未提及的单值型号“hbrcl4d-gs-jp”，与第2轮“至少一个”及可见[规格说明]“未涉及的页面规格组无需强行选择”直接矛盾。",
+        "第4轮“8899元预算要求”措辞略简略（用户预算为一万元以下，实价8899元），无事实错误。"
+      ],
+      "sftv2_a32_delta_case_a32_003": [
+        "Turn 4: Redundant backtracking (click[back to search]) away from Supor 799043860249, which already satisfied every explicit requirement (black, household electric oven, 6999 <= 7000 yuan) plus persona recent searches (40L embedded smart steam-oven) and preferred official flagship store, solely to re-search for Midea before eventually circling back to the exact same item."
+      ],
+      "sftv2_a32_delta_case_a32_006": [
+        "Turns 5-8: Mechanical Features + Description double-subpage check after selecting the sole spec group '【无线投屏】70英寸4k高清+旋转支架+包安装' (7000 yuan) on Xiaomi REDMI listing 891035126907, which already confirmed all explicit requirements (70-inch large screen, ~7000 yuan) and key persona cues; neither official-store status nor phone/PC projection was an explicit requirement."
+      ],
+      "sftv2_a32_delta_case_a32_008": [
+        "Turns 5-8: Mechanical Features + Description double-subpage check for unrequested soft persona attributes (brand/material) before even selecting 'c601红色（双肩双主袋）' to verify price; all explicit product attributes (new model, red, badminton bag) plus 6-racket double-compartment cues were already confirmed on the main product page."
+      ],
+      "sftv2_a32_delta_case_a32_015": [
+        "Turn 16 phrases '页面显示最终价格为9元' slightly loosely where the page simply shows fixed price '价格: 9' (benign here since the item has a uniform fixed price 9.0 with no range/jump and no [价格参考] disclaimer)."
+      ],
+      "sftv2_a32_delta_case_a32_018": [
+        "Turn 5 says '当前显示单项参考标价为98元，符合不超过100元的显式预算要求' before selecting size (though it immediately proceeds to select size 's' and re-check price), and Turn 6 says '结合商品区间价55.0至112.0元及两项参考标价判断，符合不超过100元的预算要求' without a hedge word like '大概率' despite the 112.0 RMB upper range; however, Turn 6 explicitly acknowledges '虽非最终结算价' and accurately cites both reference prices (98 and 55) and the 55.0-112.0 range rather than misstating 55 RMB as a guaranteed checkout price."
+      ],
+      "sftv2_a32_delta_case_a32_020": [
+        "Turn 15 prematurely abandons the best-matching candidate 894543123156 without even clicking its target option '0.8x108颗（太行陈化红骨料）' to check whether its price is within the 200 RMB budget (speculating budget risk when it is 199 RMB), effectively elevating the soft persona brand preference ('杨氏六喜', which already had zero hits in Turn 13) into abandoning a valid match.",
+        "Turn 14 clicks 'features' unnecessarily when the product title already confirms all explicit requirements ('玉化料佛珠手串') and persona cues, the store name ('和卉堂饰品旗舰店') already clarifies brand, and checking the target option price directly takes one click.",
+        "Turns 15-16 execute a pointless detour exiting 894543123156 to run a category-less bare brand search 'search[杨氏六喜]', yielding 20 off-category items before returning to the exact same product 894543123156."
+      ],
+      "sftv2_a32_delta_case_a32_040": [
+        "Title and SKU explicitly confirm Hello Kitty cartoon character ('Hellokitty猫', '黑kity') rather than literally printing the word '印花'; describing it as cartoon character motif/element would be slightly more exact than asserting '印花' verbatim."
+      ],
+      "sftv2_a32_alpha_case_a32_050": [
+        "Turn 1 raw_model_response contains a literal two-character '\\\\n' escape sequence instead of an actual newline before 'Action: click[823885791605]' (executed action remained valid; should be normalized during data projection)."
+      ],
+      "sftv2_a32_delta_case_a32_058": [
+        "Turn 4 (assistant_turn_0based=4): On a 2-attribute-group product, although there was no price jump and both the single-group reference price (7元) and full entry range ceiling (2.0-7.0元) are within the 7元 cap, explicitly adding a brief '非保证最终结算价' caveat would make Rule 3 calibration even stricter."
+      ],
+      "sftv2_a32_delta_case_a32_074": [
+        "Turn 3-4: 商品标题开头含“瑕疵”字样，Thought未作简要提示；因用户未提出无瑕疵/全新等显式硬约束且该39元商品高度匹配全部近期搜索词，仅记为轻微表述瑕疵，不构成实质证据缺陷。"
+      ],
+      "sftv2_a32_delta_case_a32_075": [
+        "Turn 4: 虽已明确声明“当前显示的单项参考标价为26元（进页区间价26.0到64.0元，仅供参考而非最终结算价）”，但紧接的“对应单件档位符合30元以内预算”措辞略偏肯定，若改为“预计/大概率符合”会更贴合Rule 3审慎表达。"
+      ],
+      "sftv2_a32_delta_case_a32_084": [
+        "Turn 6 masked (substantive_evidence, Stage A4b WP-A4b.1 neutral blind re-audit): On a strict hard budget cap (<=60元), after '50*50' showed 57元 and the upgraded persona-cued bundle '月牙白单框+同尺寸白色肌理纸+角贴' jumped to 70元 (>60元) within a 30.0–86.0元 range, the teacher clicked buy now without checking simpler 月牙白 options (e.g., base '月牙白单框+赠送角贴【真玻璃中空1.99】') or explaining why the combo is likely <=60元 (Rules 1, 3, 8, 9). Turns 2–5 (including B1 wrong-item exit on T2 and list reselection on T3) remain completely clean and supervised."
+      ],
+      "sftv2_a32_delta_case_a32_087": [
+        "Turns 4-5 describe the item as '亚克力' based on the store name ('穗芳亚克力 有机玻璃 展示架工厂直销店') rather than the product title; acceptable as visible store evidence and not an explicit user constraint."
+      ],
+      "sftv2_a32_delta_case_a32_088": [
+        "Exiting a cheaper unopened item (925231985629, 89-90元) to inspect and buy an opened/used clearance item (941477193317, 99元) relies heavily on the persona's recent search keywords, but the Teacher states the trade-off honestly and strictly from visible evidence."
+      ],
+      "sftv2_a32_delta_case_a32_090": [
+        "Turn 5 refers to the persona as '用户个人文档', which is slightly stiff phrasing compared to '用户画像' but is not a production-metadata leak under Rule 10."
+      ],
+      "sftv2_a32_delta_case_a32_094": [
+        "Turn 10 includes the proper Rule 3 disclaimer ('1g单组参考标价为37元...参考标价并非最终结算价'), though its closing phrase '当前主页面信息已满足所有显式要求' could be slightly more hedged ('大概率满足预算') after Turn 9's 175元 display."
+      ],
+      "sftv2_a32_delta_case_a32_097": [
+        "Turn 6 phrasing '落在用户偏好的价格与份量区间内' mentions a preferred weight range even though persona only specifies a price preference (50-10000) and <=1斤 is an explicit instruction constraint."
+      ],
+      "sftv2_a32_delta_case_a32_111": [
+        "Turn 2 (efficiency): Rewritten query '爱普生 610K 615K 针式打印机' omits explicit keyword '二手', though it surfaced the used target listing at rank #1.",
+        "Turn 6 (style): Accurately discloses both 388元 (entry-tier 610k/615k 9成色 floor of 388.0–788.0元) and 788元 (sole mandatory-to-click package option '官方标配') plus non-final reference-price notice; concluding clause '综合型号档位与参考价信息符合400元左右预算' could use a softer probability hedge (e.g., '大概率符合') under Rule 3."
+      ],
+      "sftv2_a32_delta_case_a32_113": [
+        "Turn 4 (style): Accurately discloses 8924元 ('10号' ring-size single-group ref) and 3718元 ('爱心款' floor ref) plus non-final reference notice and '预算参考' framing; could briefly note why smallest size '10号' displays listing ceiling 8924元."
+      ],
+      "sftv2_a32_delta_case_a32_114": [
+        "Turns 3-6 constitute a redundant Rule 8 backtracking and two-search detour: at Turn 3, item 924661169130 with '高速离心机（10000转）' (sole spec group, reference price 1136元) already satisfied every explicit requirement (小巧离心机, 1000-1200元 budget) and every functional/speed clue (数显, 变速, 血清分离, 10000转), yet Teacher exited to chase soft persona brand preferences (大龙) and ran a second redundant exploratory search before returning to the exact same item and SKU at Turns 7-9."
+      ],
+      "sftv2_a32_delta_case_a32_118": [
+        "Turn 2 mildly refers to recent-search persona clues ('104D、一插位带开关') as '需求特征', though it explicitly attributes them to recent searches and frames backtracking as seeking a closer match rather than claiming a hard-constraint violation."
+      ],
+      "sftv2_a32_delta_case_a32_121": [
+        "Turn 6 alters the explicit hard constraint '价格要低于20元' into '贴合20元预算' and asserts '所有关键要求与规格均已确认' even though both selected options ('白色' and '32 | 70a') visibly display reference price 20 (leaving strict '< 20' unconfirmed at the 19.0–20.0 boundary; violates Rules 1, 3, and 9)."
+      ],
+      "sftv2_a32_delta_case_a32_129": [
+        "Turn 4 could slightly more explicitly note that final checkout price is not shown pre-purchase per V2.2 [价格参考], though it already clarifies that only a single option group (颜色分类) exists and cites both the 17元 reference price and 9.0-196.0 range without false over-assertion."
+      ],
+      "sftv2_a32_delta_case_a32_130": [
+        "Turn 4 operates in a two-option-group price-jump context (1568 -> 1168); while it avoids Rule 3 over-assertion by carefully qualifying 1168元 as 单项参考标价/参考标价, it could be slightly more explicit about final checkout price non-visibility and why the single-color + standard-size lower bound makes the combination very likely within budget.",
+        "Turn 4 (style): Accurately notes 's小领' single-group ref price 1168元 (exact floor of 1168.0–1568.0元, <=1200元) without falsely claiming confirmed final checkout price, though explicit pre-purchase price-uncertainty calibration reconciling Turn 3's sole-color 1568元 ref price could be stated more completely."
+      ],
+      "sftv2_a32_hist_hist_a32_mp_01": [
+        "Turn 6 loosely associates the visible '真皮软底款' with the persona's soft preferences '易穿脱、防滑' even though neither term appears verbatim in the product title."
+      ],
+      "sftv2_a32_hist_hist_a32_mp_02": [
+        "Turn 1 loosely infers persona soft preferences '舒适、防滑' from '软底' in the title.",
+        "Turn 5 refers to the user profile as '用户个人文档'."
+      ],
+      "sftv2_a32_hist_hist_a32_mp_03": [
+        "Turn 3 Thought-Action UI mismatch: Thought states '返回搜索结果，继续查看价格范围内的候选商品', but Action executes click[back to search] (which navigates to the blank search home page rather than the search results list via < prev).",
+        "Turn 3 labels the V2.2 [价格参考] single-group price 3699 as '实际价格为3699元' (mild since only one spec group exists, though imprecise against V2.2 price-reference wording).",
+        "Turn 3 exits 568277675056 (range 3499.0 to 6999.0) after checking sc-412s (3699) without testing the smaller sc-382s option, which may have been the 3499.0 in-budget variant.",
+        "Turn 4 repeats '实际价格为3699元' when recapping the prior product."
+      ],
+      "sftv2_a32_hist_hist_a32_mp_04": [
+        "Turn 3 V2.2 state hallucination: Thought claims '且当前选中的“水润无瑕气垫bb霜”', directly contradicting the Turn 2 V2.2 observation '[商品状态] 已选规格: {}' (the option was never clicked).",
+        "Turn 3 Thought-Action UI mismatch: Thought states '返回搜索结果', while Action executes click[back to search] (which returns to the blank search home page rather than search results).",
+        "Turn 0 loosely groups explicit requirement '自然色号' with soft preferences ('用户偏好CLIO品牌、韩系气垫及自然色号').",
+        "Turn 2 refers to the product title as '商品描述' and does not explicitly state that it is checking Features for the unconfirmed shade."
+      ],
+      "sftv2_a32_hist_hist_a32_mp_05": [
+        "Turn 3 Thought-Action UI mismatch: Thought states '返回搜索结果，继续查看其他更可能明确提供颜色选择的丙烯马克笔商品', while Action executes click[back to search] (going to the blank search home page instead of search results).",
+        "Product 855880582094 was already ranked #1 in Turn 1 before the Turn 4 re-search, though from the empty Features page both (< prev twice) and (back to search + search) take 2 steps, and Turn 4 reasonably relaxes the soft preference '可水洗'.",
+        "Turn 6 uses slightly rule-like phrasing ('满足购买前必须选规格的要求')."
+      ],
+      "sftv2_a32_hist_hist_a32_mp_07": [
+        "Turn 2 Thought-Action UI mismatch: Thought states '返回搜索结果，继续查看其他符合6岁以上、预算460元以内的商品', while Action executes click[back to search] instead of click[< prev].",
+        "Turn 3 factual self-contradiction regarding prior action: Thought claims '重新搜索时加入“紫色”', although Turn 0's query ('6岁以上中大童 紫色 可折叠 承重 旅游代步 手推车') already included '紫色'.",
+        "Turn 3 is a pointless re-search caused by Turn 2's back-to-search click: product 763210911178 (459 yuan) was already ranked #2 on Turn 1 and explicitly noted in Turn 1's Thought; using click[< prev] at Turn 2 would have reached it directly without re-searching."
+      ],
+      "sftv2_a32_hist_hist_a32_mp_08": [
+        "Turn 3 explicit Thought-Action contradiction: Thought states '搜索结果中还有价格最高78元、风格相符的老北京布鞋，我先返回结果页查看该商品的颜色和尺码选项', but Action executes click[back to search] (destroying the results page instead of using < prev).",
+        "Turns 3 and 4 describe the V2.2 [价格参考] single-group price 103 as '价格为103元' / '实际价格为103元' rather than a reference price (mild since it is used to reject an over-budget option, not to assert certainty before buying)."
+      ],
+      "sftv2_a32_hist_hist_a32_mp_09": [
+        "Turn 3 explicit Thought-Action contradiction: Thought states '返回搜索结果，查看价格30元且明确为液体修容高光的候选商品' (referring to Turn 1's #1 item 901837009292), but Action executes click[back to search] instead of click[< prev].",
+        "Turn 4 is a redundant near-duplicate re-search ('液体高光修容 灰棕 浅棕 25-40元' vs Turn 0's '高光修容液 灰调 浅棕 25-40元') caused solely by Turn 3 clicking back to search instead of < prev, returning the exact same #1 item 901837009292 already identified on Turn 1.",
+        "Turn 3 calls the single-group [价格参考] 41 yuan '价格为41元' (mild since only one spec group exists and it is a cautious rejection)."
+      ],
+      "sftv2_a32_hist_hist_a32_mp_10": [
+        "Turn 2 Thought-Action UI mismatch: Thought states '返回结果页继续寻找白色款', while Action executes click[back to search] (returning to the blank search home page instead of the search results list).",
+        "Turn 3 Thought states '进一步强化“白色”和预算条件，并保留夏季透气、新中式及35码等关键需求', whereas '白色' and '60元' were already in Turn 0 and '新中式'/'35码' are the newly added terms.",
+        "Turn 6 refers to the user profile as '用户个人文档'."
+      ],
+      "sftv2_a32_hist_hist_a32_mp_11": [
+        "Turn 4 Thought-Action UI mismatch: Thought states '返回搜索结果，继续查看其他候选商品', while Action executes click[back to search] (returning to the blank search home page instead of search results).",
+        "Turn 2 prematurely selects the non-color-confirming option '米家智能肩颈按摩仪' (399 yuan) before checking Features to verify whether the product meets the explicit '星光色' requirement and desired features, and then abandons the product.",
+        "Turn 3 checks Features only citing soft preferences (智能联动/多模式/远程控制) without mentioning verification of the unconfirmed explicit '星光色' requirement."
+      ],
+      "sftv2_a32_hist_hist_a32_mp_12": [
+        "Turn 2 clicks the sole single-bottle option ('香港九龙风湿王 30粒') claiming to '再继续确认是否可设置购买数量为2瓶', even though visible clickable buttons already show no quantity control and no 2-bottle spec, leading to an immediate exit on Turn 3."
+      ],
+      "sftv2_a32_hist_hist_a32_mp_14": [
+        "Turn 2 Thought says '返回搜索结果' to inspect other candidates, yet Action clicks 'back to search' instead of '< prev' even though 681687788536 and 934179141184 were already in Turn 1's Page 1 list, causing a redundant re-search on Turn 3.",
+        "Turn 5 again clicks 'back to search' instead of '< prev' even though 934179141184 was already #4 in Turn 4's Page 1 list, causing a second redundant re-search on Turn 6 (with an unprompted specific price token '158元').",
+        "Turn 1 briefly describes 826184756008 ('中式壁挂灯') as '新中式壁挂灯'."
+      ],
+      "sftv2_a32_hist_hist_a32_mp_15": [
+        "Turn 3 Thought explicitly says '返回搜索结果，查看另一个同样标注艾本德、F-34-6-38及50ml适配的商品' (referring to 872242128131, already #1 on Turn 1's Page 1), yet Action clicks 'back to search' instead of '< prev', wiping the results and causing a pointless re-search on Turn 4."
+      ],
+      "sftv2_a32_hist_hist_a32_mp_16": [
+        "Turn 6 violates Rule 3 (price over-assertion on a multi-spec-group item): 916597152503 has two spec groups ('款式' and '重量') with a price jump (10868 -> 10798) and an entry price range (10798.0–11478.0) crossing the explicit hard ceiling ('预算在11000元内'). Despite the explicit V2.2 [价格参考] warning that 10798 is only a single-group reference price and not the final settlement price, Turn 6 asserts '最终价格10798元，未超过11000元预算'.",
+        "Turn 5 remarks '6.0款当前价格10868元，在11000元预算内' before selecting weight, though it appropriately hedges that selecting 8g should keep the item in the lower price band."
+      ],
+      "sftv2_a32_hist_hist_a32_nt1_01": [
+        "Turn 0 appends '320元' to the keyword search string, which is mildly unnecessary for lexical search though harmless here."
+      ],
+      "sftv2_a32_hist_hist_a32_nt1_02": [
+        "Turn 2 mentions avoiding extra cost for unneeded heating ('避免为非必要的制热功能增加成本') even though the page shows a single fixed price 4880.0 without per-SKU price differences; harmless pragmatic rationale rather than a factual price misstatement."
+      ]
+    },
+    "caveat_counts_by_category": {
+      "style": 77,
+      "efficiency": 42,
+      "substantive_evidence_resolved_by_mask": 36
+    },
+    "samples_with_caveat_category": {
+      "style": 72,
+      "efficiency": 40,
+      "substantive_evidence_resolved_by_mask": 30
+    },
+    "rejected_over_length_count": 0,
+    "rejected_over_length_samples": [],
+    "total_supervised_turns": 989,
+    "total_supervised_tokens": 98022,
+    "total_input_tokens": 1312371,
+    "input_to_supervised_token_ratio": 13.39,
+    "thought_tokens": 83797,
+    "action_tokens": 13236,
+    "eos_tokens": 989,
+    "thought_token_pct": 85.49,
+    "action_token_pct": 13.5,
+    "eos_token_pct": 1.01,
+    "projected_view_sha256": "c5852e60025f3bc19f30712e5b345ebbf45700b8ff942e162e7d64bc11013e87",
+    "nominal_weight_disclaimer": "nominal_supervised_token_share_pct reflects direct per-token Loss coefficient share under TRL global-token-mean normalization, NOT measured parameter gradient norm contribution.",
+    "by_sample_type": {
+      "single_step_patch": {
+        "samples": 56,
+        "supervised_turns": 56,
+        "supervised_tokens": 10861,
+        "sample_share_pct": 22.58,
+        "nominal_supervised_token_share_pct": 11.08
+      },
+      "multi_step_recovery": {
+        "samples": 102,
+        "supervised_turns": 485,
+        "supervised_tokens": 56289,
+        "sample_share_pct": 41.13,
+        "nominal_supervised_token_share_pct": 57.42
+      },
+      "historical_anchor_v22_reprojected": {
+        "samples": 90,
+        "supervised_turns": 448,
+        "supervised_tokens": 30872,
+        "sample_share_pct": 36.29,
+        "nominal_supervised_token_share_pct": 31.49
+      }
+    },
+    "by_data_origin": {
+      "teacher_alpha": {
+        "samples": 56,
+        "supervised_turns": 56,
+        "supervised_tokens": 10861,
+        "sample_share_pct": 22.58,
+        "nominal_supervised_token_share_pct": 11.08
+      },
+      "teacher_delta": {
+        "samples": 78,
+        "supervised_turns": 340,
+        "supervised_tokens": 40326,
+        "sample_share_pct": 31.45,
+        "nominal_supervised_token_share_pct": 41.14
+      },
+      "teacher_delta_gamma": {
+        "samples": 24,
+        "supervised_turns": 145,
+        "supervised_tokens": 15963,
+        "sample_share_pct": 9.68,
+        "nominal_supervised_token_share_pct": 16.29
+      },
+      "historical_tier1_v22_reprojected": {
+        "samples": 90,
+        "supervised_turns": 448,
+        "supervised_tokens": 30872,
+        "sample_share_pct": 36.29,
+        "nominal_supervised_token_share_pct": 31.49
+      }
+    },
+    "by_capability_tag": {
+      "A_list_selection": {
+        "samples": 44,
+        "supervised_turns": 97,
+        "supervised_tokens": 14245,
+        "sample_share_pct": 17.74,
+        "nominal_supervised_token_share_pct": 14.53
+      },
+      "branch_Prevention": {
+        "samples": 50,
+        "supervised_turns": 105,
+        "supervised_tokens": 15628,
+        "sample_share_pct": 20.16,
+        "nominal_supervised_token_share_pct": 15.94
+      },
+      "teacher_alpha_single_step": {
+        "samples": 56,
+        "supervised_turns": 56,
+        "supervised_tokens": 10861,
+        "sample_share_pct": 22.58,
+        "nominal_supervised_token_share_pct": 11.08
+      },
+      "C_pre_purchase_decision": {
+        "samples": 32,
+        "supervised_turns": 57,
+        "supervised_tokens": 8770,
+        "sample_share_pct": 12.9,
+        "nominal_supervised_token_share_pct": 8.95
+      },
+      "branch_Control": {
+        "samples": 12,
+        "supervised_turns": 25,
+        "supervised_tokens": 3751,
+        "sample_share_pct": 4.84,
+        "nominal_supervised_token_share_pct": 3.83
+      },
+      "branch_Recovery": {
+        "samples": 96,
+        "supervised_turns": 411,
+        "supervised_tokens": 47771,
+        "sample_share_pct": 38.71,
+        "nominal_supervised_token_share_pct": 48.73
+      },
+      "B_item_verification_recovery": {
+        "samples": 58,
+        "supervised_turns": 242,
+        "supervised_tokens": 28172,
+        "sample_share_pct": 23.39,
+        "nominal_supervised_token_share_pct": 28.74
+      },
+      "teacher_delta_multi_turn": {
+        "samples": 102,
+        "supervised_turns": 485,
+        "supervised_tokens": 56289,
+        "sample_share_pct": 41.13,
+        "nominal_supervised_token_share_pct": 57.42
+      },
+      "G_query_rewrite": {
+        "samples": 24,
+        "supervised_turns": 145,
+        "supervised_tokens": 15963,
+        "sample_share_pct": 9.68,
+        "nominal_supervised_token_share_pct": 16.29
+      },
+      "teacher_gamma_query_rewrite": {
+        "samples": 24,
+        "supervised_turns": 145,
+        "supervised_tokens": 15963,
+        "sample_share_pct": 9.68,
+        "nominal_supervised_token_share_pct": 16.29
+      },
+      "hist_stratum_straight_direct": {
+        "samples": 25,
+        "supervised_turns": 98,
+        "supervised_tokens": 6837,
+        "sample_share_pct": 10.08,
+        "nominal_supervised_token_share_pct": 6.97
+      },
+      "hist_sub_straight_direct_4step": {
+        "samples": 25,
+        "supervised_turns": 98,
+        "supervised_tokens": 6837,
+        "sample_share_pct": 10.08,
+        "nominal_supervised_token_share_pct": 6.97
+      },
+      "4step_straight": {
+        "samples": 40,
+        "supervised_turns": 155,
+        "supervised_tokens": 10679,
+        "sample_share_pct": 16.13,
+        "nominal_supervised_token_share_pct": 10.89
+      },
+      "hist_stratum_complex_multi_product_rewrite_pagination": {
+        "samples": 10,
+        "supervised_turns": 63,
+        "supervised_tokens": 4170,
+        "sample_share_pct": 4.03,
+        "nominal_supervised_token_share_pct": 4.25
+      },
+      "hist_sub_complex_multi_product_backtrack": {
+        "samples": 4,
+        "supervised_turns": 29,
+        "supervised_tokens": 1941,
+        "sample_share_pct": 1.61,
+        "nominal_supervised_token_share_pct": 1.98
+      },
+      "subpage_inspection": {
+        "samples": 11,
+        "supervised_turns": 74,
+        "supervised_tokens": 4978,
+        "sample_share_pct": 4.44,
+        "nominal_supervised_token_share_pct": 5.08
+      },
+      "multi_product_backtrack": {
+        "samples": 19,
+        "supervised_turns": 133,
+        "supervised_tokens": 9698,
+        "sample_share_pct": 7.66,
+        "nominal_supervised_token_share_pct": 9.89
+      },
+      "query_rewrite": {
+        "samples": 19,
+        "supervised_turns": 129,
+        "supervised_tokens": 9304,
+        "sample_share_pct": 7.66,
+        "nominal_supervised_token_share_pct": 9.49
+      },
+      "navigation_backtrack": {
+        "samples": 28,
+        "supervised_turns": 188,
+        "supervised_tokens": 13195,
+        "sample_share_pct": 11.29,
+        "nominal_supervised_token_share_pct": 13.46
+      },
+      "hist_stratum_multi_opt": {
+        "samples": 20,
+        "supervised_turns": 95,
+        "supervised_tokens": 6266,
+        "sample_share_pct": 8.06,
+        "nominal_supervised_token_share_pct": 6.39
+      },
+      "hist_sub_multi_opt_2_5": {
+        "samples": 20,
+        "supervised_turns": 95,
+        "supervised_tokens": 6266,
+        "sample_share_pct": 8.06,
+        "nominal_supervised_token_share_pct": 6.39
+      },
+      "multi_opt_clicks": {
+        "samples": 34,
+        "supervised_turns": 191,
+        "supervised_tokens": 12965,
+        "sample_share_pct": 13.71,
+        "nominal_supervised_token_share_pct": 13.23
+      },
+      "single_val_option_group": {
+        "samples": 31,
+        "supervised_turns": 153,
+        "supervised_tokens": 10607,
+        "sample_share_pct": 12.5,
+        "nominal_supervised_token_share_pct": 10.82
+      },
+      "hist_stratum_single_opt": {
+        "samples": 10,
+        "supervised_turns": 37,
+        "supervised_tokens": 2440,
+        "sample_share_pct": 4.03,
+        "nominal_supervised_token_share_pct": 2.49
+      },
+      "hist_sub_single_opt_explicit_click": {
+        "samples": 10,
+        "supervised_turns": 37,
+        "supervised_tokens": 2440,
+        "sample_share_pct": 4.03,
+        "nominal_supervised_token_share_pct": 2.49
+      },
+      "hist_sub_complex_query_rewrite": {
+        "samples": 4,
+        "supervised_turns": 24,
+        "supervised_tokens": 1497,
+        "sample_share_pct": 1.61,
+        "nominal_supervised_token_share_pct": 1.53
+      },
+      "hist_sub_complex_pagination_next": {
+        "samples": 2,
+        "supervised_turns": 10,
+        "supervised_tokens": 732,
+        "sample_share_pct": 0.81,
+        "nominal_supervised_token_share_pct": 0.75
+      },
+      "pagination_next": {
+        "samples": 3,
+        "supervised_turns": 19,
+        "supervised_tokens": 1227,
+        "sample_share_pct": 1.21,
+        "nominal_supervised_token_share_pct": 1.25
+      },
+      "hist_stratum_bounded_subpage": {
+        "samples": 5,
+        "supervised_turns": 31,
+        "supervised_tokens": 2000,
+        "sample_share_pct": 2.02,
+        "nominal_supervised_token_share_pct": 2.04
+      },
+      "hist_sub_bounded_subpage_1_2": {
+        "samples": 5,
+        "supervised_turns": 31,
+        "supervised_tokens": 2000,
+        "sample_share_pct": 2.02,
+        "nominal_supervised_token_share_pct": 2.04
+      },
+      "subconfig_B1_delta": {
+        "samples": 31,
+        "supervised_turns": 137,
+        "supervised_tokens": 15631,
+        "sample_share_pct": 12.5,
+        "nominal_supervised_token_share_pct": 15.95
+      },
+      "subbucket_B1_exit_return_list_reselect": {
+        "samples": 31,
+        "supervised_turns": 137,
+        "supervised_tokens": 15631,
+        "sample_share_pct": 12.5,
+        "nominal_supervised_token_share_pct": 15.95
+      },
+      "subconfig_B2_delta": {
+        "samples": 9,
+        "supervised_turns": 51,
+        "supervised_tokens": 5350,
+        "sample_share_pct": 3.63,
+        "nominal_supervised_token_share_pct": 5.46
+      },
+      "subbucket_B2_exit_and_rewrite_search": {
+        "samples": 9,
+        "supervised_turns": 51,
+        "supervised_tokens": 5350,
+        "sample_share_pct": 3.63,
+        "nominal_supervised_token_share_pct": 5.46
+      },
+      "subconfig_B_Exit_alpha": {
+        "samples": 8,
+        "supervised_turns": 8,
+        "supervised_tokens": 1178,
+        "sample_share_pct": 3.23,
+        "nominal_supervised_token_share_pct": 1.2
+      },
+      "subbucket_B_Exit_to_list": {
+        "samples": 5,
+        "supervised_turns": 5,
+        "supervised_tokens": 752,
+        "sample_share_pct": 2.02,
+        "nominal_supervised_token_share_pct": 0.77
+      },
+      "subbucket_B_Exit_to_search": {
+        "samples": 3,
+        "supervised_turns": 3,
+        "supervised_tokens": 426,
+        "sample_share_pct": 1.21,
+        "nominal_supervised_token_share_pct": 0.43
+      },
+      "subconfig_A_Prevention_alpha": {
+        "samples": 21,
+        "supervised_turns": 21,
+        "supervised_tokens": 4039,
+        "sample_share_pct": 8.47,
+        "nominal_supervised_token_share_pct": 4.12
+      },
+      "subbucket_A_list_prevent_single_step": {
+        "samples": 21,
+        "supervised_turns": 21,
+        "supervised_tokens": 4039,
+        "sample_share_pct": 8.47,
+        "nominal_supervised_token_share_pct": 4.12
+      },
+      "subconfig_A_Prevention_delta": {
+        "samples": 10,
+        "supervised_turns": 44,
+        "supervised_tokens": 5401,
+        "sample_share_pct": 4.03,
+        "nominal_supervised_token_share_pct": 5.51
+      },
+      "subbucket_A_list_prevent_multi_turn": {
+        "samples": 10,
+        "supervised_turns": 44,
+        "supervised_tokens": 5401,
+        "sample_share_pct": 4.03,
+        "nominal_supervised_token_share_pct": 5.51
+      },
+      "subconfig_G_gamma": {
+        "samples": 16,
+        "supervised_turns": 96,
+        "supervised_tokens": 10499,
+        "sample_share_pct": 6.45,
+        "nominal_supervised_token_share_pct": 10.71
+      },
+      "subbucket_G_price_noise": {
+        "samples": 7,
+        "supervised_turns": 44,
+        "supervised_tokens": 4951,
+        "sample_share_pct": 2.82,
+        "nominal_supervised_token_share_pct": 5.05
+      },
+      "subconfig_C_Control_alpha": {
+        "samples": 9,
+        "supervised_turns": 9,
+        "supervised_tokens": 1503,
+        "sample_share_pct": 3.63,
+        "nominal_supervised_token_share_pct": 1.53
+      },
+      "subbucket_C_anti_abandon_matching_item": {
+        "samples": 4,
+        "supervised_turns": 6,
+        "supervised_tokens": 884,
+        "sample_share_pct": 1.61,
+        "nominal_supervised_token_share_pct": 0.9
+      },
+      "subconfig_C_Control_delta": {
+        "samples": 5,
+        "supervised_turns": 15,
+        "supervised_tokens": 2041,
+        "sample_share_pct": 2.02,
+        "nominal_supervised_token_share_pct": 2.08
+      },
+      "subbucket_C_anti_redundant_option_reclick": {
+        "samples": 5,
+        "supervised_turns": 12,
+        "supervised_tokens": 1824,
+        "sample_share_pct": 2.02,
+        "nominal_supervised_token_share_pct": 1.86
+      },
+      "subbucket_G_duplicate_search_loop": {
+        "samples": 3,
+        "supervised_turns": 19,
+        "supervised_tokens": 1759,
+        "sample_share_pct": 1.21,
+        "nominal_supervised_token_share_pct": 1.79
+      },
+      "subbucket_G_narrow_soft_pref": {
+        "samples": 3,
+        "supervised_turns": 17,
+        "supervised_tokens": 1945,
+        "sample_share_pct": 1.21,
+        "nominal_supervised_token_share_pct": 1.98
+      },
+      "subbucket_G_missing_clue": {
+        "samples": 3,
+        "supervised_turns": 16,
+        "supervised_tokens": 1844,
+        "sample_share_pct": 1.21,
+        "nominal_supervised_token_share_pct": 1.88
+      },
+      "subbucket_C_option_price_jump_budget_check": {
+        "samples": 2,
+        "supervised_turns": 2,
+        "supervised_tokens": 303,
+        "sample_share_pct": 0.81,
+        "nominal_supervised_token_share_pct": 0.31
+      },
+      "subbucket_C_option_omission_or_wrong_opt": {
+        "samples": 3,
+        "supervised_turns": 4,
+        "supervised_tokens": 533,
+        "sample_share_pct": 1.21,
+        "nominal_supervised_token_share_pct": 0.54
+      },
+      "hist_a32_bucket_multi_product_backtrack": {
+        "samples": 15,
+        "supervised_turns": 104,
+        "supervised_tokens": 7757,
+        "sample_share_pct": 6.05,
+        "nominal_supervised_token_share_pct": 7.91
+      },
+      "hist_priority_tier_a_zero_price_drift": {
+        "samples": 15,
+        "supervised_turns": 90,
+        "supervised_tokens": 6326,
+        "sample_share_pct": 6.05,
+        "nominal_supervised_token_share_pct": 6.45
+      },
+      "price_ref_echo_present": {
+        "samples": 8,
+        "supervised_turns": 55,
+        "supervised_tokens": 4486,
+        "sample_share_pct": 3.23,
+        "nominal_supervised_token_share_pct": 4.58
+      },
+      "hist_priority_tier_b_zero_thought_price_contradiction": {
+        "samples": 5,
+        "supervised_turns": 34,
+        "supervised_tokens": 2833,
+        "sample_share_pct": 2.02,
+        "nominal_supervised_token_share_pct": 2.89
+      },
+      "hist_a32_bucket_non_top1_straight_direct": {
+        "samples": 5,
+        "supervised_turns": 20,
+        "supervised_tokens": 1402,
+        "sample_share_pct": 2.02,
+        "nominal_supervised_token_share_pct": 1.43
+      }
+    }
+  }
+}

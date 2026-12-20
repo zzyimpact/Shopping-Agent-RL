@@ -354,6 +354,13 @@ def build_sft_v2_trainer(
                 fh.write(json.dumps(record, ensure_ascii=False) + "\n")
 
     use_gc = bool(config.gradient_checkpointing and (not use_cpu))
+    use_sync_offload = bool(config.activation_offloading and (not use_cpu))
+    # CRITICAL LOSSLESS INVARIANT (INC-A4b-001):
+    # TRL 1.12.0's built-in async-stream `OffloadActivations` (`activation_offloading=True`)
+    # silently corrupts BF16 backward gradients on Qwen3-8B CUDA when paired with
+    # `gradient_checkpointing(use_reentrant=False)` (cos_sim=0.3921 vs exact PyTorch CE).
+    # We therefore ALWAYS disable TRL's async activation_offloading and, when offloading is
+    # requested on GPU, attach PyTorch's synchronous `torch.autograd.graph.save_on_cpu`.
     sft_args = SFTConfig(
         output_dir=str(config.output_dir / "checkpoints"),
         num_train_epochs=config.num_train_epochs,
@@ -369,7 +376,7 @@ def build_sft_v2_trainer(
         dataloader_pin_memory=not use_cpu,
         gradient_checkpointing=use_gc,
         gradient_checkpointing_kwargs={"use_reentrant": False} if use_gc else None,
-        activation_offloading=bool(config.activation_offloading and (not use_cpu)),
+        activation_offloading=False,
         remove_unused_columns=False,
         assistant_only_loss=False,
         completion_only_loss=False,
@@ -382,6 +389,7 @@ def build_sft_v2_trainer(
         save_steps=config.save_steps,
         logging_steps=config.logging_steps,
         optim="adamw_torch",
+        lr_scheduler_type="linear",
         warmup_ratio=config.warmup_ratio,
         max_grad_norm=1.0,
     )
@@ -396,12 +404,26 @@ def build_sft_v2_trainer(
         peft_config=peft_cfg,
         callbacks=all_callbacks,
     )
+    if use_sync_offload:
+        trainer.maybe_activation_offload_context = torch.autograd.graph.save_on_cpu(pin_memory=True)
     init_report["trainer_class"] = type(trainer).__name__
     init_report["model_accepts_loss_kwargs"] = bool(getattr(trainer, "model_accepts_loss_kwargs", False))
     init_report["save_strategy"] = config.save_strategy
     init_report["logging_steps"] = config.logging_steps
     init_report["max_steps"] = config.max_steps
-    init_report["activation_offloading"] = bool(config.activation_offloading and (not use_cpu))
+    def _enum_str(val: Any, default: str) -> str:
+        if val is None:
+            return default
+        return str(getattr(val, "value", val))
+
+    init_report["activation_offloading"] = use_sync_offload
+    init_report["activation_offloading_backend"] = (
+        "pytorch_sync_save_on_cpu" if use_sync_offload else "disabled"
+    )
+    init_report["trl_async_activation_offloading"] = False
     init_report["warmup_ratio"] = float(config.warmup_ratio)
-    init_report["trl_loss_type"] = str(getattr(trainer.args, "loss_type", None) or "chunked_nll_default")
+    init_report["lr_scheduler_type"] = _enum_str(getattr(trainer.args, "lr_scheduler_type", None), "linear")
+    init_report["optim"] = _enum_str(getattr(trainer.args, "optim", None), "adamw_torch")
+    init_report["max_grad_norm"] = float(getattr(trainer.args, "max_grad_norm", 1.0))
+    init_report["trl_loss_type"] = _enum_str(getattr(trainer.args, "loss_type", None), "chunked_nll_default")
     return trainer, init_report

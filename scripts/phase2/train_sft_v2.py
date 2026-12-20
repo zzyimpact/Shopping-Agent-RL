@@ -66,6 +66,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p.add_argument("--max-steps", type=int, default=-1)
     p.add_argument("--seed", type=int, default=1)
     p.add_argument("--no-gradient-checkpointing", action="store_true")
+    p.add_argument("--activation-offloading", action="store_true")
     p.add_argument("--allow-duplicate-lineage", action="store_true")
     p.add_argument("--allow-converted-single", action="store_true")
     p.add_argument("--fail-on-over-length", action="store_true")
@@ -147,6 +148,7 @@ def main(argv: list[str] | None = None) -> None:
         lora_dropout=args.lora_dropout,
         target_modules=tuple(x.strip() for x in args.target_modules.split(",") if x.strip()),
         gradient_checkpointing=not bool(args.no_gradient_checkpointing),
+        activation_offloading=bool(args.activation_offloading),
         save_strategy=args.save_strategy,
         save_steps=args.save_steps,
         logging_steps=args.logging_steps,
@@ -185,6 +187,10 @@ def main(argv: list[str] | None = None) -> None:
             "assistant_prefix_mode": spec.assistant_prefix_mode,
             "num_train_epochs": spec.num_train_epochs,
             "learning_rate": spec.learning_rate,
+            "warmup_ratio": spec.warmup_ratio,
+            "lr_scheduler_type": "linear",
+            "optim": "adamw_torch",
+            "max_grad_norm": 1.0,
             "max_length": spec.max_length,
             "effective_batch_size": spec.effective_batch_size,
             "per_device_train_batch_size": spec.per_device_train_batch_size,
@@ -194,6 +200,7 @@ def main(argv: list[str] | None = None) -> None:
             "lora_dropout": spec.lora_dropout,
             "target_modules": list(spec.target_modules),
             "gradient_checkpointing": spec.gradient_checkpointing,
+            "activation_offloading": spec.activation_offloading,
             "save_strategy": spec.save_strategy,
             "save_steps": spec.save_steps,
             "logging_steps": spec.logging_steps,

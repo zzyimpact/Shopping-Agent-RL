@@ -1,0 +1,67 @@
+{
+  "schema_version": "stage-a4b-retrain-incident-report-v1",
+  "contract_reference": "WP-A4b.3.4",
+  "incident_id": "INC-A4b-001-TRL-OFFLOAD-GRAD-CORRUPTION",
+  "affected_model_key": "m1",
+  "affected_model_name": "E1-A4b-Continue-Primary",
+  "invalidated_run_id": "a4b_m1_formal_l4_v2",
+  "invalidated_hf_prefix": "stage_a4b/m1_formal",
+  "invalidated_final_adapter_sha256": "0635108572131a09390cb4bfe5015f7fa117849a40d4e8af73a5a17fb190117d",
+  "invalidated_hf_commit_oid": "cf06721f5eba561fc60e9d650c7fb8c6277cabac",
+  "completed_optimizer_steps": 93,
+  "gpu_type": "NVIDIA L4 (22.03 GB)",
+  "cu_consumed": 4.94,
+  "failure_stage": "Silent backward gradient corruption during training caused by TRL 1.12.0 async-stream OffloadActivations (activation_offloading=True) interacting with gradient_checkpointing(use_reentrant=False) on Qwen3-8B BF16 CUDA (torch 2.14.1+cu130).",
+  "empirical_symptoms": {
+    "train_loss_trajectory": {
+      "epoch1_steps_1_31_mean": 1.2082,
+      "epoch2_steps_32_62_mean": 1.2521,
+      "epoch3_steps_63_93_mean": 1.3375,
+      "overall_training_loss": 1.265823
+    },
+    "post_train_common267_nll_degradation": {
+      "view3_119": {"e1_orig": 1.222411, "invalidated_m1": 1.342920, "delta": "+0.120509"},
+      "a32_new_129": {"e1_orig": 1.249495, "invalidated_m1": 1.357566, "delta": "+0.108071"},
+      "heldout_19": {"e1_orig": 1.425014, "invalidated_m1": 1.547451, "delta": "+0.122437"},
+      "eos_nll_explosion": {"e1_orig": 0.000020, "invalidated_m1": 0.064109, "ratio": "3205x"},
+      "records_worsened": "248/267"
+    },
+    "checkpoint_persistence_status": "SUCCESSFUL (hf_readback_verified=true, local_reload_max_abs_diff=0.0); failure was NOT a persistence failure."
+  },
+  "root_cause_diagnostic_proof": {
+    "diagnostic_session": "a4b-diag-l4-v2 (L4, 9m52s, 0.19 CU)",
+    "model_and_data": "Real Qwen3-8B BF16 + untouched Phase I E1 adapter (7669546d...) on 4 real View-A4b-Primary-rev1 samples (2806-3824 tok)",
+    "exact_pytorch_ref_ce_gc_no_offload": {"loss": 1.314170, "grad_l2": 0.858031},
+    "trl_chunked_nll_gc_no_offload": {
+      "loss": 1.314170,
+      "grad_l2": 0.857204,
+      "cos_sim_vs_ref": 1.0000,
+      "max_abs_diff_vs_ref": 0.000221,
+      "verdict": "LOSSLESS"
+    },
+    "trl_chunked_nll_gc_with_trl_offload": {
+      "loss": 1.314170,
+      "grad_l2": 0.999546,
+      "cos_sim_vs_ref": 0.392146,
+      "max_abs_diff_vs_ref": 0.0951,
+      "verdict": "SEVERELY_CORRUPTED (430x max_abs_diff; violates lossless engineering contract)"
+    },
+    "mem_check_ruled_out": "cos_sim_vs_ref remained 0.392218 before and after [MEM-CHECK]; pure-CPU & FP32 T4 checks also ruled out chunked_nll math."
+  },
+  "checkpoint_recoverability_and_why_resume_impossible": {
+    "can_resume": false,
+    "reason": "All 93 optimizer steps (including step_031, step_062, step_093) were updated using corrupted gradients (cos_sim=0.3921 vs true gradient from step 1 onward). Resuming from any intermediate checkpoint preserves corrupted weights and corrupted Adam first/second moments."
+  },
+  "salvage_actions_taken": [
+    "Preserved invalidated M1 checkpoints, logs, and NLL outputs both on HF (stage_a4b/m1_formal) and locally under experiments/phase2/stage_a4b/training/invalidated_m1_trl_offload_bug/ for complete provenance audit.",
+    "Reused persisted common-267 E1 & A4a baseline NLLs (stage_a4b/baselines/nll_baselines_e1_and_a4a.json) without recomputation.",
+    "Blocked conversion of invalidated M1 weights to MLX and prevented wasted local 512-rollout evaluation."
+  ],
+  "corrective_engineering_fix": [
+    "Permanently disabled TRL 1.12.0 async OffloadActivations in src/training/sft_v2.py (always sets SFTConfig.activation_offloading=False).",
+    "Primary training hardware upgraded to lossless high-VRAM GPU (Colab A100 40GB, activation_offloading=False, verified cos_sim=1.0000); fallback for <35GB GPUs uses synchronous torch.autograd.graph.save_on_cpu(pin_memory=True).",
+    "Added mandatory fail-closed pre-training [GRAD-PARITY-CHECK] on real Qwen3-8B BF16 asserting cos_sim(g_active, g_exact_ref) >= 0.9995 and |loss_diff| < 1e-4 before step 1.",
+    "Formal lossless M1 and M2 runs isolated under clean HF prefixes stage_a4b/m1_formal_v2 and stage_a4b/m2_formal_v2."
+  ],
+  "retroactive_scientific_note_on_stage_a4a": "Stage A4a (30 steps, lr=1e-5, L4, trl==1.12.0 with activation_offloading=True) ran under the same TRL offload implementation; because A4a took only 30 small steps (||dW||=0.35), the +0.39 true-gradient projection slightly lowered overall NLL (1.2224->1.1905) while the orthogonal corruption component already elevated EOS NLL 7.4x (0.000020->0.000147). A4a's frozen weights and Dev-SP-256 trajectories are preserved untouched as historical baseline per contract, and this engineering caveat is explicitly documented in the Stage A4b report."
+}

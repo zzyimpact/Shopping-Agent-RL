@@ -1,0 +1,123 @@
+{
+  "schema_version": "sft-v2-train-summary-a4b-v1",
+  "run_id": "a4b_m2_formal_l4_lossless_v2",
+  "model_key": "m2",
+  "research_model_name": "E1-A4b-BudgetControl-View3",
+  "versions": {
+    "python": "3.13.18",
+    "torch": "2.14.1+cu130",
+    "torch_cuda_version": "13.0",
+    "cuda_available": true,
+    "disk_free_gib": 235.48,
+    "disk_total_gib": 235.68,
+    "gpu_name": "NVIDIA L4",
+    "gpu_total_memory_gib": 22.03,
+    "bf16_supported": true,
+    "transformers": "4.57.6",
+    "trl": "1.12.0",
+    "peft": "0.19.1",
+    "accelerate": "1.15.0",
+    "datasets": "4.8.5",
+    "huggingface_hub": "0.36.2",
+    "safetensors": "0.8.0"
+  },
+  "global_step": 93,
+  "training_loss": 1.1104852858410086,
+  "metrics": {
+    "train_runtime": 5351.4428,
+    "train_samples_per_second": 0.139,
+    "train_steps_per_second": 0.017,
+    "total_flos": 1.5621150820509696e+17,
+    "train_loss": 1.1104852858410086,
+    "epoch": 6.201680672268908
+  },
+  "total_samples_consumed": 738,
+  "total_supervised_tokens_consumed": 267522,
+  "total_input_tokens_consumed": 3436510,
+  "warmup_steps_observed": 6,
+  "peak_lr_observed": 2e-05,
+  "final_lr_observed": 2.2727272727272729e-07,
+  "train_wall_time_s": 5352.037,
+  "cuda_max_memory_allocated_mb": 20799.86,
+  "base_weights_unchanged": true,
+  "pre_train_base_sample_sha256": "8ca1a7b2f4b57d714a426bbc2804405273f840c68b7ba8831ceb7a3896d313ea",
+  "post_train_base_sample_sha256": "8ca1a7b2f4b57d714a426bbc2804405273f840c68b7ba8831ceb7a3896d313ea",
+  "lora_weights_updated": true,
+  "pre_train_lora_exact_sha256": "73188e527bc27c24b956423f2724d51d3df5640e80560713031fa328974eb9d9",
+  "post_train_lora_exact_sha256": "6f2f90c9237d6d3a157b0cfdebd9be7b2fba8e1295fe671fb8ab9bc95367bda6",
+  "pre_train_lora_l2_norm": 19.852876,
+  "post_train_lora_l2_norm": 19.994817,
+  "lora_delta_l2_norm": 1.296041,
+  "lora_delta_max_abs": 0.00111019,
+  "lora_tensors_changed": 288,
+  "lora_tensors_total": 288,
+  "local_reload_max_abs_diff": 0.0,
+  "final_adapter_model_sha256": "f751ced7ec1ce2b39665d70e5ba4cf8ccd41c76f861074e0fbb20730ac607fc9",
+  "final_adapter_config_sha256": "6d7523addf5f7c55c543d286ab95b9eb0378b7d4bfb5e423ec8148bc3ef9c231",
+  "hf_readback_verified": true,
+  "grad_parity_check": {
+    "sample_record_id": "sftv2_a31_hist_hist_a31_049",
+    "sample_tokens": 2592,
+    "activation_offloading_backend": "pytorch_sync_save_on_cpu",
+    "ref_loss": 1.080717,
+    "active_loss": 1.080717,
+    "abs_loss_diff": 0.0,
+    "ref_grad_l2": 1.203866,
+    "active_grad_l2": 1.203807,
+    "grad_cosine_similarity": 1.001246,
+    "grad_max_abs_diff": 0.000854,
+    "passed": true
+  },
+  "mem_check_peak_mb": 20711.37,
+  "epoch_backups": [
+    {
+      "global_step": 15,
+      "epoch": 1.0,
+      "remote_dir": "stage_a4b/m2_formal_v2/checkpoints/step_015",
+      "adapter_sha256": "327810f8cd34b9f906e2ef3475c6d7a9e07999f400ae2ff374acb451301c9647",
+      "hf_commit_oid": "2b1a6381ce4e317f8dd949487f974eecc6f409b2"
+    },
+    {
+      "global_step": 30,
+      "epoch": 2.0,
+      "remote_dir": "stage_a4b/m2_formal_v2/checkpoints/step_030",
+      "adapter_sha256": "1d2c9abcc4ce1e0aa3fea3a3e75dfd5c1e8982b24aa3b6cc398cb8ebdd8a3c20",
+      "hf_commit_oid": "6bba5823752df1021324afecd15907b20a77ba5d"
+    },
+    {
+      "global_step": 45,
+      "epoch": 3.0,
+      "remote_dir": "stage_a4b/m2_formal_v2/checkpoints/step_045",
+      "adapter_sha256": "953ec318e9a7935de2b7b5e56707ae3355a8c3a30141c8b9bab0eaa04f3e2c39",
+      "hf_commit_oid": "ffbd2748ced8344afe5049e0688c0b49af24dd49"
+    },
+    {
+      "global_step": 60,
+      "epoch": 4.0,
+      "remote_dir": "stage_a4b/m2_formal_v2/checkpoints/step_060",
+      "adapter_sha256": "4bb3460a92b0e2f82a8541c87e0eedc4f8caf41f67614b98d755eaf901113dff",
+      "hf_commit_oid": "d971de0004dd3e4efccfa0948eb495ea0b390898"
+    },
+    {
+      "global_step": 75,
+      "epoch": 5.0,
+      "remote_dir": "stage_a4b/m2_formal_v2/checkpoints/step_075",
+      "adapter_sha256": "f8d2aa4d5e36788e9e7f522a45398290601e9a8463d79c09c8a31d82a361e02f",
+      "hf_commit_oid": "478fbc9139685c50400d48261292cbdb1f27b342"
+    },
+    {
+      "global_step": 90,
+      "epoch": 6.0,
+      "remote_dir": "stage_a4b/m2_formal_v2/checkpoints/step_090",
+      "adapter_sha256": "3b7fdf792855197cc2e42084dcc43af565de8a71dd9abcddeb5733de3b53dbef",
+      "hf_commit_oid": "e9836619f60deecccc4a39beef7109a7ea3b79cf"
+    },
+    {
+      "global_step": 93,
+      "epoch": 6.2017,
+      "remote_dir": "stage_a4b/m2_formal_v2/checkpoints/step_093",
+      "adapter_sha256": "f751ced7ec1ce2b39665d70e5ba4cf8ccd41c76f861074e0fbb20730ac607fc9",
+      "hf_commit_oid": "45080e6eeede4654adbbe6c9a2d03632e4419302"
+    }
+  ]
+}

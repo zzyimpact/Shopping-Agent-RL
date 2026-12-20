@@ -1,0 +1,29 @@
+{
+  "schema_version": "stage-a4b-delivery-zips-manifest-v1",
+  "review_zip": {
+    "filename": "Phase2-StageA4b-Review.zip",
+    "absolute_path": "/Users/zzy/Desktop/Coding/shop-rl/Phase2-StageA4b-Review.zip",
+    "size_bytes": 469824,
+    "size_mb": 0.448,
+    "file_count": 66,
+    "uncompressed_bytes": 2261130,
+    "uncompressed_mb": 2.156,
+    "sha256": "db8973b68bbbb13620b5eba378e634672a93e6aafebbb34c94b71b12ead6ef5f",
+    "testzip_ok": true,
+    "full_extract_verified": true,
+    "secret_scan_hits": 0
+  },
+  "native_traces_zip": {
+    "filename": "Phase2-StageA4b-Native-Traces.zip",
+    "absolute_path": "/Users/zzy/Desktop/Coding/shop-rl/Phase2-StageA4b-Native-Traces.zip",
+    "size_bytes": 4520333,
+    "size_mb": 4.311,
+    "file_count": 74,
+    "uncompressed_bytes": 61582862,
+    "uncompressed_mb": 58.73,
+    "sha256": "75cb75b8499bba74cff59633bcdc37c13ec9b8d692a5b9c6b64d7bd4001835d6",
+    "testzip_ok": true,
+    "full_extract_verified": true,
+    "secret_scan_hits": 0
+  }
+}

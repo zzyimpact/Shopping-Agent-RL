@@ -223,11 +223,11 @@ def evaluate_policy(*, policy: Any, scenario: str, task_ids: Iterable[str], env_
                     base_seed: int = 1, start_index: int = 0,
                     harness_factory: Any = None,
                     run_identity: Mapping[str, Any] | None = None,
-                    sampling_seed_strategy: str = SAMPLING_SEED_STRATEGY,
                     thermal_rest_interval_s: float | None = None,
                     thermal_rest_duration_s: float | None = None,
                     sleep_fn: Any = time.sleep,
-                    clock_fn: Any = time.monotonic) -> dict[str, Any]:
+                    clock_fn: Any = time.monotonic,
+                    sampling_seed_strategy: str = SAMPLING_SEED_STRATEGY) -> dict[str, Any]:
     """start_index>0 只跑 tasks[start_index:]（分片），题号与种子仍按完整清单计。"""
     from env.teacher_env_client import TeacherEnvError
     tasks = list(map(str, task_ids))

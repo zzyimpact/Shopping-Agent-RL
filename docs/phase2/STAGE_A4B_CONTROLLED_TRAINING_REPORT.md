@@ -292,3 +292,13 @@
      - **全阶段累计 GPU 时长**：**`14h 03m 46s`**（`L4: 14h 02m 32s` + `T4: 1m 14s`）；
   4. **消耗的计算单元**：本次新增 **`19.96 CU`**；全 Stage A4b 累计消耗 **`36.52 CU`**（`996.26 - 959.74 = 36.52 CU`）；
   5. **目前剩余的计算单元**：**`959.74 CU`**（经 `colab sessions && colab usage` 确认：`Active assignments: 0`，`Usage rate: 0.00/hr`）。
+
+---
+
+## 8. 勘误与边界修订记录（Stage A4c WP-A4c.7 非破坏性增补，2026-12-21）
+
+完整只读审计数据与修订说明见 [`experiments/phase2/stage_a4c/a4b_errata/STAGE_A4B_REV1_4_ERRATA.md`](../../experiments/phase2/stage_a4c/a4b_errata/STAGE_A4B_REV1_4_ERRATA.md) 与 [`price_noise_source_audit.json`](../../experiments/phase2/stage_a4c/a4b_errata/price_noise_source_audit.json)。以下修订均不改变任何冻结数据、权重或原生评测指标：
+
+1. **因果解释边界收紧**：上文关于 M2 的归因应严格界定为“**Stage A3.2 新增纠错数据并非发生严重策略退化的必要条件**；高训练剂量及共同训练因素值得优先验证”，**不得**解释为“M2 已彻底证明高剂量 SFT 是唯一根因”（`M2 vs A4a` 联合存在步数、LR 调度与梯度实现差异；`M2-Final` 含 310 轨 Colab L4 FP8 混合后端，未证明与 MLX 8-bit 严格等价；`M1 vs M2` 无显著差异不等同于通过统计学等效性检验）。
+2. **价格噪声来源与分母口径纠正**：按同一正则规则 `PRICE_NOISE_RE` 对 `View-A4b-Primary-rev1` 只读复算确认为——全部未掩码搜索监督匹配 **`64/150 (42.67%)`**（旧 Teacher `0/15`、旧历史锚定 `41/77`、新 Teacher `1/30` [实为 `case_a32_122` 重量规格 `25-45kg` 误匹配]、新历史锚定 `22/28`），首次搜索监督匹配 **`54/88 (61.36%)`**（旧历史 `37/68` + 新历史 `17/20`，Teacher `0`）。因此：① 不可将全搜索 `42.67%` 与评测首搜 `41.4%` 称为“1:1 复刻”；② 绝大部分价格词匹配源于**历史锚定**而非 Teacher 纠错数据（纠正上文误称“源头均为 Teacher 提示风格”）；③ 正则仅为代理指标；④ 不应未经清洗便建议整体提高历史锚定来源占比。
+3. **M2 `step_030` 哈希前缀笔误勘正**：第 0 节与第 6 节中提及的无损 M2 `step_030` 适配器 SHA-256 前缀应为 **`1d2c9abc...`**（完整 `1d2c9abcc4ce1e0aa3fea3a3e75dfd5c1e8982b24aa3b6cc398cb8ebdd8a3c20`，见 `m2/sft_v2_train_summary.json` 与 HF commit `6bba582375`），原文本 `598c4435...` 属笔误。

@@ -380,9 +380,9 @@ def main(argv=None) -> int:
                               base_seed=config["base_seed"], start_index=config.get("start_index", 0),
                               harness_factory=harness_factory,
                               run_identity=run_id_meta,
-                              sampling_seed_strategy=config["sampling_seed_strategy"],
                               thermal_rest_interval_s=thermal_rest_interval_s,
-                              thermal_rest_duration_s=thermal_rest_duration_s)
+                              thermal_rest_duration_s=thermal_rest_duration_s,
+                              sampling_seed_strategy=config["sampling_seed_strategy"])
     append_metrics(root / "metrics.jsonl", {"event": "eval", **summary})
     print(json.dumps({"event": "summary", **summary}, ensure_ascii=False), flush=True)
     return 0

@@ -1,0 +1,130 @@
+{
+  "view_a4b_primary_rev1": {
+    "view_name": "View-A4b-Primary-rev1 (M1, N=248)",
+    "n_records": 248,
+    "all_supervised_search": {
+      "noisy": 64,
+      "total": 150,
+      "pct": 42.67
+    },
+    "first_supervised_search": {
+      "noisy": 54,
+      "total": 88,
+      "pct": 61.36
+    },
+    "by_source": {
+      "old_hist_anchor": {
+        "all_search": 77,
+        "all_noisy": 41,
+        "first_search": 68,
+        "first_noisy": 37,
+        "examples": [
+          {
+            "record_id": "sftv2_a31_hist_hist_a31_053",
+            "query": "日本原单 Yonex 黄色 羽毛球包 多功能 尼龙 140元",
+            "is_first": true
+          },
+          {
+            "record_id": "sftv2_a31_hist_hist_a31_029",
+            "query": "乒乓球底板 高爆发力 芳碳 横拍 Butterfly DHS 540元",
+            "is_first": true
+          },
+          {
+            "record_id": "sftv2_a31_hist_hist_a31_010",
+            "query": "黑白配色 运动鞋 700元左右",
+            "is_first": true
+          }
+        ]
+      },
+      "new_teacher": {
+        "all_search": 30,
+        "all_noisy": 1,
+        "first_search": 0,
+        "first_noisy": 0,
+        "examples": [
+          {
+            "record_id": "sftv2_a32_delta_case_a32_122",
+            "query": "双段调速 液压缓冲 闭门器 弹簧 不定位 25-45kg",
+            "is_first": false
+          }
+        ]
+      },
+      "old_teacher": {
+        "all_search": 15,
+        "all_noisy": 0,
+        "first_search": 0,
+        "first_noisy": 0,
+        "examples": []
+      },
+      "new_hist_anchor": {
+        "all_search": 28,
+        "all_noisy": 22,
+        "first_search": 20,
+        "first_noisy": 17,
+        "examples": [
+          {
+            "record_id": "sftv2_a32_hist_hist_a32_nt1_04",
+            "query": "棕黑色 阴影粉饼 60元左右",
+            "is_first": true
+          },
+          {
+            "record_id": "sftv2_a32_hist_hist_a32_nt1_05",
+            "query": "异形绝缘玻璃纤维零件 10元",
+            "is_first": true
+          },
+          {
+            "record_id": "sftv2_a32_hist_hist_a32_nt1_01",
+            "query": "黑色 自动闭门器 液压缓冲 定位型 60-80KG 320元",
+            "is_first": true
+          }
+        ]
+      }
+    }
+  },
+  "view3_a4a_rev1": {
+    "view_name": "View3-A4a-rev1 (M2/A4a, N=119)",
+    "n_records": 119,
+    "all_supervised_search": {
+      "noisy": 41,
+      "total": 92,
+      "pct": 44.57
+    },
+    "first_supervised_search": {
+      "noisy": 37,
+      "total": 68,
+      "pct": 54.41
+    },
+    "by_source": {
+      "old_hist_anchor": {
+        "all_search": 77,
+        "all_noisy": 41,
+        "first_search": 68,
+        "first_noisy": 37,
+        "examples": [
+          {
+            "record_id": "sftv2_a31_hist_hist_a31_053",
+            "query": "日本原单 Yonex 黄色 羽毛球包 多功能 尼龙 140元",
+            "is_first": true
+          },
+          {
+            "record_id": "sftv2_a31_hist_hist_a31_029",
+            "query": "乒乓球底板 高爆发力 芳碳 横拍 Butterfly DHS 540元",
+            "is_first": true
+          },
+          {
+            "record_id": "sftv2_a31_hist_hist_a31_010",
+            "query": "黑白配色 运动鞋 700元左右",
+            "is_first": true
+          }
+        ]
+      },
+      "old_teacher": {
+        "all_search": 15,
+        "all_noisy": 0,
+        "first_search": 0,
+        "first_noisy": 0,
+        "examples": []
+      }
+    }
+  }
+}

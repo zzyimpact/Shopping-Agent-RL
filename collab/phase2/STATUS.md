@@ -1,12 +1,12 @@
-# Phase II 统一工程状态与跨会话接管总入口（Stage A4b Completed · Stopped at Stage A4b Review Gate）
+# Phase II 统一工程状态与跨会话接管总入口（Stage A4c Completed · Stopped at Stage A4c Review Gate）
 
-> **权威接管说明**：Phase II 唯一活跃主线为 **`main`**，本机默认工作目录为 **`/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL`**。已完成 **Stage A4b 受控纠偏 SFT 训练与完整四模型（`E1`/`A4a`/`M1`/`M2`）双种子配对行为评测（Rev 1.4）**（权威主报告 [`docs/phase2/STAGE_A4B_CONTROLLED_TRAINING_REPORT.md`](../../docs/phase2/STAGE_A4B_CONTROLLED_TRAINING_REPORT.md)，正式执行方案 [`docs/phase2/STAGE_A4B_APPROVED_EXPERIMENT_PLAN.md`](../../docs/phase2/STAGE_A4B_APPROVED_EXPERIMENT_PLAN.md)，Review Gate 决策备忘录 [`experiments/phase2/stage_a4b/STAGE_A4B_REVIEW_GATE_DECISION_MEMO.md`](../../experiments/phase2/stage_a4b/STAGE_A4B_REVIEW_GATE_DECISION_MEMO.md)）：完成 Stage A3.2 有限质量修订与关门（正式批准 **`View-A4b-Primary-rev1`** `248` 题 / `989` 轮 / `98,022` 监督 tok）；捕获并根治底层框架缺陷 **`INC-A4b-001`**（`trl==1.12.0` 异步 `OffloadActivations` 致反向梯度失真 `cos=0.3921`，永久替换为 PyTorch 同步 `save_on_cpu` + fail-closed `[GRAD-PARITY-CHECK]`）；完成无损 **M1**（`d7378329...`）与 **M2**（`f751ced7...`）严格 93 步同源训练、100% HF 回读持久化验真及四模型公共 267 题 NLL 诊断（`Heldout-19`：`E1 1.4250 → A4a 1.3782 → M2 1.2506 → M1 1.2302`）；完成 **M1** 本地 Apple M5 Pro MLX 8-bit 512 轨零错评测与 **M2** 混合 8-bit 512 轨零错评测（依负责人 2026-12-21 指示：S1 `0..201` 本地 MLX 8-bit + 剩余 310 轨 [S1 `202..255` & S2 `0..255`] 单卡 Colab L4 FP8 8-bit；远程 Colab GPU 活跃实例为 `0`）。**四模型（2,048 轨）决定性因果分离**：`E1 60.94%` / `A4a 62.50%` / `M1 58.01%` / `M2 58.40%`（`M1 vs M2: -0.39 pp`, CI `[-5.08, +4.10]` 打平；`M2 vs A4a: -4.10 pp`；`M1 vs A4a: -4.49 pp` 显著下降；`single_opt` M1 `-5.93 pp` / M2 `-6.96 pp` 双双显著跌落）。使用相同旧 119 题数据的 M2 仅升至 93 步 / `lr=2e-5` 即独自诱发与 M1 一致甚至更重的停滞崩溃（非购买终止 `22.66%` vs M1 `21.09%` vs A4a `5.27%`、`max_steps 41.5` vs `40.5`、`loop_aborted 8.5` vs `3.5`、错品买率同步腰斩 `12.3% / 12.9%`），**直接确证第一主因为高剂量离线纠偏 SFT 先验过矫正（而非 A3.2 数据独有缺陷或 LoRA 容量不足）**。不推荐升格 M1/M2，并建议否决立即启动 M3。**现严格停止于 Stage A4b Review Gate，等待项目负责人裁决。**
+> **权威接管说明**：Phase II 唯一活跃主线为 **`main`**，本机默认工作目录为 **`/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL`**。已完成 **Stage A4c 训练剂量校准（SFT Dose Calibration）**（权威主报告 [`docs/phase2/STAGE_A4C_SFT_DOSE_CALIBRATION_REPORT.md`](../../docs/phase2/STAGE_A4C_SFT_DOSE_CALIBRATION_REPORT.md)，正式执行方案 [`docs/phase2/STAGE_A4C_APPROVED_EXPERIMENT_PLAN.md`](../../docs/phase2/STAGE_A4C_APPROVED_EXPERIMENT_PLAN.md)，Review Gate 决策备忘录 [`experiments/phase2/stage_a4c/STAGE_A4C_REVIEW_GATE_DECISION_MEMO.md`](../../experiments/phase2/stage_a4c/STAGE_A4C_REVIEW_GATE_DECISION_MEMO.md)）：零重训、零 Colab GPU 启动，从私有 HF 仓验真拉取无损中间检查点 **`M1-31`**（`f63efa7f...`, `step=31`, `‖ΔW‖₂=0.7848`, `∑lr 52.3%`）与 **`M2-30`**（`1d2c9abc...`, `step=30`, `‖ΔW‖₂=0.7647`, `∑lr 50.7%`）并转换本地 MLX 8-bit (`gs=64`)；启用强制 30m/5m GPU 散热休息机制串行完成 Schedule 1 共 **`512/512`** 轨（`0` 错、`0` 散热告警）。六模型 Schedule 1 剂量矩阵（全 256 题：`E1 60.55%` / `A4a 60.94%` / `M1-31 57.42%` / `M2-30 59.38%` / `M1-Final 60.55%` / `M2-Final 56.64%`；严格同 MLX-202 子集：`M2-30 58.91% vs M2-Final 55.94% [+2.97 pp]`）揭示核心规律：**离线纠偏 SFT 在全部剂量谱上呈现“错品购买失败率 ↓ ↔ 未购买终止率 ↑”近 1:1 守恒置换**（`M1-31`/`M2-30` 在 30–31 步高 LR 截断处已达 `16.4%–16.8%` 未购买率），不建议追加 Schedule 2，不锁定 `theta_A`，不启动 M3，推荐收束 Stage A 并转入 **Stage C On-Policy GRPO**。同步完成 WP-A4c.7 对 Stage A4b Rev 1.4 的有限勘误（价格噪声正则 `63/64` 源于历史锚定、新旧 Teacher 为 `0/45`）。**现严格停止于 Stage A4c Review Gate，等待项目负责人裁决。**
 
 | 字段 | 当前状态 |
 |---|---|
 | **更新时间** | 2026-12-21 CST (+08:00) |
-| **当前阶段** | **Phase II — Stage A4b Completed · Stopped at Stage A4b Review Gate** |
-| **状态** | **STOPPED AT STAGE A4b REVIEW GATE（等待负责人裁决下一阶段路线：轻量低剂量校准/Harness M4 子页拦截 vs 转入 Stage C On-Policy GRPO，严禁自行启动 M3、进一步训练或 TEST/Fresh Holdout 评测）** |
+| **当前阶段** | **Phase II — Stage A4c Completed · Stopped at Stage A4c Review Gate** |
+| **状态** | **STOPPED AT STAGE A4c REVIEW GATE（等待负责人裁决下一阶段路线：推荐转入 Stage C On-Policy GRPO vs 单次真正低剂量无损 SFT 验证；严禁自行追加 Schedule 2、启动训练/M3 或接触 TEST/Fresh Holdout）** |
 | **唯一活跃项目目录** | `/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL` |
 | **唯一活跃开发分支** | `main`（本地提交领先 `origin/main`，按规范维护本地版本记录） |
 | **Harness V2.2 冻结版本** | `v2.2-v2_default`（代码冻结 commit：`c31475b`，评测执行代码基线：`438607e` / tag `phase2-harness-v2.2`，`harness_config_sha256`：`7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9`） |
@@ -14,6 +14,19 @@
 | **CPU ShopSim + Lucene 环境** | `/Users/zzy/Desktop/Coding/shop-rl/.venv-shopsim-cpu/bin/python`（配套 OpenJDK 17） |
 | **Apple GPU MLX 推理环境** | `/Users/zzy/Desktop/Coding/shop-rl/.venv-mlx-gpu/bin/python`（`mlx 0.32.5`, `mlx-lm 0.32.2`, Apple M5 Pro 24 GB） |
 | **图表与统计 CPU 环境** | `/Users/zzy/Desktop/Coding/shop-rl/.venv-retrospective-cpu/bin/python` |
+
+---
+
+## 零-I、Phase II Stage A4c 训练剂量校准（M1-31 & M2-30）完成摘要（2026-12-21）
+
+- **权威研究主报告（完整回答 Q1–Q16）**：[`docs/phase2/STAGE_A4C_SFT_DOSE_CALIBRATION_REPORT.md`](../../docs/phase2/STAGE_A4C_SFT_DOSE_CALIBRATION_REPORT.md)
+- **正式批准执行方案与机器可读合同**：[`docs/phase2/STAGE_A4C_APPROVED_EXPERIMENT_PLAN.md`](../../docs/phase2/STAGE_A4C_APPROVED_EXPERIMENT_PLAN.md) · [`experiments/phase2/stage_a4c/A4C_APPROVED_EXPERIMENT_CONTRACT.json`](../../experiments/phase2/stage_a4c/A4C_APPROVED_EXPERIMENT_CONTRACT.json)
+- **Review Gate 决策备忘录、A4b 勘误与产物索引**：[`experiments/phase2/stage_a4c/STAGE_A4C_REVIEW_GATE_DECISION_MEMO.md`](../../experiments/phase2/stage_a4c/STAGE_A4C_REVIEW_GATE_DECISION_MEMO.md) · [`experiments/phase2/stage_a4c/a4b_errata/STAGE_A4B_REV1_4_ERRATA.md`](../../experiments/phase2/stage_a4c/a4b_errata/STAGE_A4B_REV1_4_ERRATA.md) · [`experiments/phase2/stage_a4c/README.md`](../../experiments/phase2/stage_a4c/README.md)
+- **核心实证数据**：
+  - **权重验真与剂量（0 新训练 / 0 Colab GPU）**：`M1-31`（`f63efa7f...`, `step=31`, `ep=1.0`, `‖ΔW‖₂=0.7848`, `∑lr 52.3%`）与 `M2-30`（`1d2c9abc...`, `step=30`, `ep=2.0`, `‖ΔW‖₂=0.7647`, `∑lr 50.7%`）均已吸收约 51%–52% 的 93 步累计 LR 与 A4a 的 `2.2×` 参数位移。
+  - **WP-A4c.3 散热休息评测（`512/512` 轨零错）**：每模型 30m 活跃 / 5m 冷却各休息 4 次（各 `20m`）+ 模型间冷却 `5m 24s`，有效 GPU `4h 35m 27s`、总墙钟 `5h 20m 58s`，零散热告警。
+  - **六模型 Schedule 1 结论**：全 256 题 `E1 60.55%` / `A4a 60.94%` / `M1-31 57.42%` / `M2-30 59.38%` / `M1-Final 60.55%` / `M2-Final 56.64%`；严格同 MLX-202 子集 `M2-30 58.91% vs M2-Final 55.94% (+2.97 pp)`；非目标错买失败率与未购买终止率呈近 1:1 守恒置换（`30.5%–35.9%`），证明 30–31 步已形成显著停滞副作用；不建议追加 Schedule 2，推荐转入 Stage C On-Policy GRPO。
+- **双交付审阅压缩包**：`/Users/zzy/Desktop/Coding/shop-rl/Phase2-StageA4c-Review.zip` 与 `/Users/zzy/Desktop/Coding/shop-rl/Phase2-StageA4c-Native-Traces.zip`
 
 ---
 

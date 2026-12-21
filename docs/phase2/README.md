@@ -1,6 +1,6 @@
 # Shopping-Agent-RL — Phase II 工程与研究文档索引
 
-**当前阶段：Stage A4b Completed (Rev 1.4 · Complete 4-Model `E1`/`A4a`/`M1`/`M2` 2,048-Trajectory Dual-Seed Eval) · Stopped at Stage A4b Review Gate (`main`)**  
+**当前阶段：Stage A4c Completed (SFT Dose Calibration: `M1-31` & `M2-30` Local MLX 8-bit Schedule 1 Eval) · Stopped at Stage A4c Review Gate (`main`)**  
 **权威状态与接管入口**：[`collab/phase2/STATUS.md`](../../collab/phase2/STATUS.md) · [`collab/phase2/README.md`](../../collab/phase2/README.md)
 
 本目录承载 Phase II（Data-centric AI 与 Agent Evaluation）的总体路线、数据治理与任务生产规范、Harness V2 工程实现与 WP6 真实模型研究报告。文档随工程进展维护，不覆盖 Phase I 冻结合同与历史只读快照。
@@ -18,7 +18,9 @@
 
 ## 2. Harness V2、WP6、V2.2 全量基线与 Stage A1–A4b 实证研究报告
 
-1. [`STAGE_A4B_CONTROLLED_TRAINING_REPORT.md`](STAGE_A4B_CONTROLLED_TRAINING_REPORT.md)：**最新权威主报告（Rev 1.4 · 四模型完整版：Stage A4b Controlled Corrective SFT & Paired Behavioral Evaluation）** — WP-A4b.1 Stage A3.2 质量修订与关门（`View-A4b-Primary-rev1` 248 题 / 989 监督轮 / 98,022 监督 tok）、`INC-A4b-001`（TRL 1.12.0 异步 Offload 梯度失真 `cos=0.3921`）根因定位与 PyTorch 同步 `save_on_cpu` 无损修复、无损 M1（`d7378329...`）与 M2（`f751ced7...`）严格 93 步训练与 100% 单次运行 HF 持久化绑定、四模型公共 267 题 Thought/Action/EOS NLL 诊断、完整四模型 × 双种子（`E1`/`A4a`/`M1`/`M2` 共 **2,048 轨**，含 M2 S1 `0..201` 本地 MLX 8-bit + 剩余 310 轨 Colab L4 FP8 8-bit 完整披露）配对统计与深度 A/B/G/C 行为机制因果分离（证实 M1 `58.01%` 与 M2 `58.40%` 均因 93 步 `lr=2e-5` 高剂量离线纠偏 SFT 发生先验过矫正停滞）、全部 25 项研究问题（Q1–Q25）解答及 Stage A4b Review Gate 路线建议。
+1. [`STAGE_A4C_SFT_DOSE_CALIBRATION_REPORT.md`](STAGE_A4C_SFT_DOSE_CALIBRATION_REPORT.md)：**最新权威主报告（Stage A4c: SFT Dose Calibration）** — 零重训拉取并验真无损 `M1-31`（`f63efa7f...`, `‖ΔW‖₂=0.7848`）与 `M2-30`（`1d2c9abc...`, `‖ΔW‖₂=0.7647`），按 30m/5m 本地 GPU 散热休息规范完成 Schedule 1 新增 512 轨零错评测，构建六模型 Schedule 1 剂量矩阵（全 256 题 + 前 202 题严格同 MLX-8bit 子集），揭示离线纠偏 SFT“错品买率 ↓ ↔ 未购买率 ↑”近 1:1 守恒置换现象，同步完成对 Stage A4b Rev 1.4 的有限口径与价格噪声来源勘误（WP-A4c.7），完整回答 Q1–Q16 并给出 Stage A4c Review Gate 建议。
+2. [`STAGE_A4C_APPROVED_EXPERIMENT_PLAN.md`](STAGE_A4C_APPROVED_EXPERIMENT_PLAN.md)：**Stage A4c 正式批准执行方案**（含 WP-A4c.2 中间权重剂量核验与 WP-A4c.3 本地 GPU 散热休息规范）。
+3. [`STAGE_A4B_CONTROLLED_TRAINING_REPORT.md`](STAGE_A4B_CONTROLLED_TRAINING_REPORT.md)：**Stage A4b 权威主报告（Rev 1.4 含 WP-A4c.7 第 8 节勘误）** — WP-A4b.1 Stage A3.2 质量修订与关门（`View-A4b-Primary-rev1` 248 题 / 989 监督轮 / 98,022 监督 tok）、`INC-A4b-001`（TRL 1.12.0 异步 Offload 梯度失真 `cos=0.3921`）根因定位与 PyTorch 同步 `save_on_cpu` 无损修复、无损 M1（`d7378329...`）与 M2（`f751ced7...`）严格 93 步训练与 100% 单次运行 HF 持久化绑定、四模型公共 267 题 Thought/Action/EOS NLL 诊断、完整四模型 × 双种子（`E1`/`A4a`/`M1`/`M2` 共 **2,048 轨**，含 M2 S1 `0..201` 本地 MLX 8-bit + 剩余 310 轨 Colab L4 FP8 8-bit 完整披露）配对统计与深度 A/B/G/C 行为机制分析、全部 25 项研究问题（Q1–Q25）解答及 Stage A4b Review Gate 路线建议。
 2. [`STAGE_A4B_APPROVED_EXPERIMENT_PLAN.md`](STAGE_A4B_APPROVED_EXPERIMENT_PLAN.md)：**Stage A4b 正式批准实验方案**（含 Rev 1.1 无损修订与 Rev 1.2–1.4 评测后端执行裁决）。
 3. [`STAGE_A3_2_QUALITY_REVISION_AND_GATE_CLOSEOUT.md`](STAGE_A3_2_QUALITY_REVISION_AND_GATE_CLOSEOUT.md)：**Stage A3.2 有限质量修订与关门报告**（`case_a32_084` T6 局部掩码、`case_a32_111/113/130` 独立盲审结论、统计口径勘误与 `View-A4b-Primary-rev1` 正式批准）。
 4. [`STAGE_A3_2_PRODUCTION_REPORT.md`](STAGE_A3_2_PRODUCTION_REPORT.md)：**Stage A3.2 生产主报告（Rev 1.1 含 WP-A4b.1 勘误表）** — 450 题冻结 `E1` MLX 学生 rollout（Primary-360 + 依 §2.3 启用的 Reserve-90）、130 例一题一主分支互斥 Teacher 生产（Batch-0 校准压降双子页率 `30.77%→5.26%/2.63%`，总合格 `109/130 [B=48, A=31, G=16, C=14]`，16 例二次盲审 `93.75%` 一致并采纳 `case_a32_007` 剔除裁决）、`30→20` 稀缺历史锚定、全量 149 路子代理零越界隔离索引、`View-A4b-Primary` 三模板真实 Qwen3-8B CPU dry-run、A4b 精确 93-step 合同草案及全部 22 项研究问题（Q1–Q22）解答。

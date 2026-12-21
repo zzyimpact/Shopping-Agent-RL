@@ -80,7 +80,7 @@ def find_e1_adapter_path() -> Path:
         try:
             if sha256_file(p) == "7669546df261ca3bb1012ba466c746c133580f29d7ca8e2d5cde7c960944f0fe":
                 return p
-        except Exception:
+        except OSError:
             continue
     raise FileNotFoundError("Could not locate frozen Phase I E1 adapter_model.safetensors (sha256=7669546d...)")
 

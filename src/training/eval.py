@@ -6,6 +6,8 @@ from collections import Counter
 from dataclasses import asdict
 import json
 from pathlib import Path
+import subprocess
+import sys
 import time
 from typing import Any, Iterable, Mapping
 
@@ -190,13 +192,42 @@ def evaluation_summary(rows, *, scenario, reward_alpha, expected, invocation_s, 
             "metrics": means, "status_counts": dict(statuses), "diagnostics": diagnostics}
 
 
+def _probe_thermal_status() -> str | None:
+    """Best-effort non-invasive macOS thermal pressure snapshot; never alters system settings."""
+    if sys.platform != "darwin":
+        return None
+    try:
+        res = subprocess.run(
+            ["pmset", "-g", "therm"],
+            capture_output=True,
+            text=True,
+            timeout=5,
+            check=False,
+        )
+        lines = [ln.strip() for ln in (res.stdout or "").splitlines() if ln.strip()]
+        return " | ".join(lines) if lines else None
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+
+def _clear_mlx_idle_cache() -> None:
+    mx = sys.modules.get("mlx.core")
+    clear_fn = getattr(mx, "clear_cache", None) if mx is not None else None
+    if callable(clear_fn):
+        clear_fn()
+
+
 def evaluate_policy(*, policy: Any, scenario: str, task_ids: Iterable[str], env_factory: Any,
                     reward_alpha: float = 1.0, max_action_steps: int = 30,
                     output_dir: str | Path | None = None, resume: bool = False,
                     base_seed: int = 1, start_index: int = 0,
                     harness_factory: Any = None,
                     run_identity: Mapping[str, Any] | None = None,
-                    sampling_seed_strategy: str = SAMPLING_SEED_STRATEGY) -> dict[str, Any]:
+                    sampling_seed_strategy: str = SAMPLING_SEED_STRATEGY,
+                    thermal_rest_interval_s: float | None = None,
+                    thermal_rest_duration_s: float | None = None,
+                    sleep_fn: Any = time.sleep,
+                    clock_fn: Any = time.monotonic) -> dict[str, Any]:
     """start_index>0 只跑 tasks[start_index:]（分片），题号与种子仍按完整清单计。"""
     from env.teacher_env_client import TeacherEnvError
     tasks = list(map(str, task_ids))
@@ -267,7 +298,23 @@ def evaluate_policy(*, policy: Any, scenario: str, task_ids: Iterable[str], env_
     runner = AgentRollout(policy=observed, env_factory=env_factory, scenario=scenario,
                           reward_alpha=reward_alpha, max_action_steps=max_action_steps,
                           harness_factory=harness_factory)
-    started = time.monotonic()
+    started = clock_fn()
+    thermal_rest_enabled = (
+        thermal_rest_interval_s is not None
+        and thermal_rest_interval_s > 0
+        and thermal_rest_duration_s is not None
+        and thermal_rest_duration_s > 0
+    )
+    active_segment_start = started
+    cumulative_rest_s = 0.0
+    rest_events: list[dict[str, Any]] = []
+    if path and resume and (path / "thermal_rest_log.jsonl").exists():
+        for ln in (path / "thermal_rest_log.jsonl").read_text(encoding="utf-8").splitlines():
+            if ln.strip():
+                rec = json.loads(ln)
+                if rec.get("event") == "thermal_rest_end":
+                    rest_events.append(rec)
+                    cumulative_rest_s += float(rec.get("actual_rest_s", 0.0))
     current_task = None
 
     if path:
@@ -303,9 +350,33 @@ def evaluate_policy(*, policy: Any, scenario: str, task_ids: Iterable[str], env_
         )
 
     def save_summary():
+        total_invocation_s = clock_fn() - started
         result = evaluation_summary(rows, scenario=scenario, reward_alpha=reward_alpha,
                                     expected=len(tasks) - start_index,
-                                    invocation_s=time.monotonic() - started, errors=errors)
+                                    invocation_s=total_invocation_s, errors=errors)
+        if thermal_rest_enabled:
+            session_rest_s = sum(float(ev.get("actual_rest_s", 0.0)) for ev in rest_events if ev.get("in_current_process"))
+            thermal_meta = {
+                "enabled": True,
+                "configured_interval_s": float(thermal_rest_interval_s),
+                "configured_duration_s": float(thermal_rest_duration_s),
+                "rest_count": len(rest_events),
+                "cumulative_rest_s": round(cumulative_rest_s, 3),
+                "active_eval_wall_s": round(sum(float(r.get("wall_time_s", 0.0)) for r in rows), 3),
+                "session_wall_with_rest_s": round(total_invocation_s, 3),
+                "session_active_without_rest_s": round(max(0.0, total_invocation_s - session_rest_s), 3),
+                "total_wall_with_rest_s": round(
+                    sum(float(r.get("wall_time_s", 0.0)) for r in rows) + cumulative_rest_s, 3
+                ),
+            }
+            result["thermal_rest"] = thermal_meta
+            if path:
+                ts_tmp = path / "thermal_rest_summary.json.tmp"
+                ts_tmp.write_text(
+                    json.dumps({**thermal_meta, "rest_events": rest_events}, ensure_ascii=False, indent=2) + "\n",
+                    encoding="utf-8",
+                )
+                ts_tmp.replace(path / "thermal_rest_summary.json")
         if start_index:
             result["start_index"] = start_index
         if path:
@@ -351,6 +422,54 @@ def evaluate_policy(*, policy: Any, scenario: str, task_ids: Iterable[str], env_
             save_summary()
             print(json.dumps({"event": "task_complete", "index": len(rows), "total": len(tasks),
                               **row}, ensure_ascii=False), flush=True)
+            if thermal_rest_enabled and (manifest_index + 1) < len(tasks):
+                active_elapsed = clock_fn() - active_segment_start
+                if active_elapsed >= float(thermal_rest_interval_s):
+                    rest_idx = len(rest_events) + 1
+                    _clear_mlx_idle_cache()
+                    therm_before = _probe_thermal_status()
+                    start_ev = {
+                        "event": "thermal_rest_start",
+                        "rest_index": rest_idx,
+                        "completed_episodes": len(rows),
+                        "last_completed_manifest_index": manifest_index,
+                        "last_completed_task_id": current_task,
+                        "active_since_last_rest_s": round(active_elapsed, 3),
+                        "planned_rest_s": float(thermal_rest_duration_s),
+                        "wall_timestamp_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                        "thermal_status_before": therm_before,
+                    }
+                    if path:
+                        append_metrics(path / "thermal_rest_log.jsonl", start_ev)
+                    print(json.dumps(start_ev, ensure_ascii=False), flush=True)
+                    t_rest0 = clock_fn()
+                    sleep_fn(float(thermal_rest_duration_s))
+                    actual_rest = clock_fn() - t_rest0
+                    if actual_rest <= 0.0:
+                        actual_rest = float(thermal_rest_duration_s)
+                    cumulative_rest_s += actual_rest
+                    therm_after = _probe_thermal_status()
+                    end_ev = {
+                        "event": "thermal_rest_end",
+                        "rest_index": rest_idx,
+                        "completed_episodes": len(rows),
+                        "last_completed_manifest_index": manifest_index,
+                        "last_completed_task_id": current_task,
+                        "active_since_last_rest_s": round(active_elapsed, 3),
+                        "planned_rest_s": float(thermal_rest_duration_s),
+                        "actual_rest_s": round(actual_rest, 3),
+                        "cumulative_rest_s": round(cumulative_rest_s, 3),
+                        "wall_timestamp_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                        "thermal_status_before": therm_before,
+                        "thermal_status_after": therm_after,
+                        "in_current_process": True,
+                    }
+                    rest_events.append(end_ev)
+                    if path:
+                        append_metrics(path / "thermal_rest_log.jsonl", end_ev)
+                    print(json.dumps(end_ev, ensure_ascii=False), flush=True)
+                    active_segment_start = clock_fn()
+                    save_summary()
     except (Exception, KeyboardInterrupt) as exc:
         event = "interrupted" if isinstance(exc, KeyboardInterrupt) else (
             "infrastructure_error" if isinstance(exc, TeacherEnvError) else "error")

@@ -61,6 +61,10 @@ def parse_config(argv=None):
                         help="inference backend (default omitted = torch CUDA; mlx = Apple Silicon Metal GPU for Phase II local Dev)")
     parser.add_argument("--disable-prefix-cache", action="store_true", default=None,
                         help="disable MLX incremental prefix KV-cache reuse across turns")
+    parser.add_argument("--thermal-rest-interval-s", type=float, default=None,
+                        help="optional monotonic GPU active interval (seconds) between complete episodes before thermal rest")
+    parser.add_argument("--thermal-rest-duration-s", type=float, default=None,
+                        help="optional GPU cool-down rest duration (seconds) when thermal rest triggers")
     reward = parser.add_mutually_exclusive_group()
     reward.add_argument("--reward", choices=("strict", "loose"))
     reward.add_argument("--alpha", type=float)
@@ -276,6 +280,8 @@ def main(argv=None) -> int:
     restore_sigint()
     config = parse_config(argv)
     resume, dry_run = config.pop("resume"), config.pop("dry_run")
+    thermal_rest_interval_s = config.pop("thermal_rest_interval_s", None)
+    thermal_rest_duration_s = config.pop("thermal_rest_duration_s", None)
     reject_invalidated_run(config["output_dir"])
     task_ids, inputs = validate_inputs(config)
     if dry_run:
@@ -374,7 +380,9 @@ def main(argv=None) -> int:
                               base_seed=config["base_seed"], start_index=config.get("start_index", 0),
                               harness_factory=harness_factory,
                               run_identity=run_id_meta,
-                              sampling_seed_strategy=config["sampling_seed_strategy"])
+                              sampling_seed_strategy=config["sampling_seed_strategy"],
+                              thermal_rest_interval_s=thermal_rest_interval_s,
+                              thermal_rest_duration_s=thermal_rest_duration_s)
     append_metrics(root / "metrics.jsonl", {"event": "eval", **summary})
     print(json.dumps({"event": "summary", **summary}, ensure_ascii=False), flush=True)
     return 0

@@ -247,5 +247,49 @@
       "failure_cause": "CUDA OOM on long-context episode 828069368411 under unmerged BF16 + uncached prefill on 22.03 GB L4 (A100/H100/G4 all returned HTTP 503); ~93s/ep raw throughput.",
       "disposition": "Archived on HF (stage_a4b/m2_eval_colab/dev256_sched1_m2_budget_ctrl) for provenance audit only; strictly excluded from formal paired behavioral statistics."
     }
+  },
+  "evaluation_backend_amendment_rev1_4": {
+    "date": "2026-12-21",
+    "authorized_by": "project_lead_directive",
+    "supersedes": "evaluation_scope_amendment_rev1_3",
+    "decision": "Complete full M2 (E1-A4b-BudgetControl-View3) dual-seed Dev-SP-256 v1.1 evaluation (512 rollouts total) with explicit mixed 8-bit execution: Schedule 1 manifest_index 0..201 (202 rollouts) preserved from clean local Apple M5 Pro MLX 8-bit run (interrupted at 202/256 by an unexpected server restart), and remaining 310 rollouts (Schedule 1 manifest_index 202..255 = 54 rollouts + Schedule 2 manifest_index 0..255 = 256 rollouts) executed on a single Colab NVIDIA L4 GPU using native Ada Lovelace FP8 8-bit (rowwise_scaled_mm torch.float8_e4m3fn, incremental DynamicCache prefix caching, 8.803 GB VRAM, 0 OOM, 0 infrastructure errors). All 4 models x 2 seeds = 2,048 trajectories complete.",
+    "invariant_preserved": [
+      "Exact verified M2 lossless final adapter SHA-256 = f751ced7ec1ce2b39665d70e5ba4cf8ccd41c76f861074e0fbb20730ac607fc9 on both local MLX 8-bit and Colab L4 FP8 8-bit",
+      "Dev-SP-256 v1.1 manifest SHA-256 = 48b4ca7832826e447962824097e5f9756d4286a58be4edcd70ef28edfa50b424",
+      "Harness V2.2 preset v2_default SHA-256 = 7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+      "ShopSimulator V2.2 protocol v2, train_seed=1, catalog SHA-256 = 449f600b1c9ac03be39ad0a0753746657d9c77eac494c00dfbd89d6b63692bab",
+      "Generation contract: temperature=0.7, top_p=0.8, top_k=20, min_p=0.0, max_new_tokens=512, max_context_tokens=32768, enable_thinking=false, max_action_steps=30",
+      "Seed Schedules 1 (base_seed=1, episode_seed=1..256) and 2 (base_seed=1001, episode_seed=1001..1256)"
+    ],
+    "completed_m2_eval_runs": {
+      "sched1_shard0_local_mlx8bit": {
+        "manifest_index_range": [0, 201],
+        "episodes": 202,
+        "r_succ_pct": 55.94,
+        "backend": "Apple M5 Pro MLX 8-bit (q_bits=8, gs=64)"
+      },
+      "sched1_shard1_colab_l4_fp8": {
+        "manifest_index_range": [202, 255],
+        "episodes": 54,
+        "r_succ_pct": 59.26,
+        "run_id": "a4b_m2_eval_l4_fp8_v3",
+        "backend": "Colab NVIDIA L4 FP8 8-bit (rowwise_scaled_mm torch.float8_e4m3fn)"
+      },
+      "sched1_merged": {
+        "episodes": 256,
+        "r_succ_pct": 56.64,
+        "episodes_sha256": "be2c2c85e7fec2c9b35a59a6d92ab3bc7f63db6207db481ab2402330be4694bb",
+        "infrastructure_errors": 0
+      },
+      "sched2_colab_l4_fp8": {
+        "manifest_index_range": [0, 255],
+        "episodes": 256,
+        "r_succ_pct": 60.16,
+        "run_id": "a4b_m2_eval_l4_fp8_v3",
+        "episodes_sha256": "b9fc2cab068f2e9d073e33d8809bf0fd4efd3500c3c4f42f7734e380ce622b43",
+        "infrastructure_errors": 0
+      }
+    },
+    "cross_backend_caveat": "E1, A4a, M1 (1,536 rollouts) and M2 Schedule 1 [0..201] (202 rollouts) ran on local Apple M5 Pro MLX 8-bit (q_bits=8, gs=64), whereas M2 Schedule 1 [202..255] (54 rollouts) and M2 Schedule 2 [0..255] (256 rollouts) ran on Colab NVIDIA L4 FP8 8-bit (torch.float8_e4m3fn rowwise_scaled_mm, probe_cos_sim=0.99935). Cross-backend sanity checks on [0..201] vs [202..255] show highly consistent non-buy/max_steps/intervention behavior across MLX 8-bit and L4 FP8 8-bit, while the mixed backend/quantization/RNG boundary is explicitly disclosed in all M2 comparisons."
   }
 }

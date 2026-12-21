@@ -197,6 +197,8 @@ def main() -> int:
                 "scripts/phase2/stage_a4b_wp7_analyze_4models_paired.py",
                 "scripts/phase2/stage_a4b_pack_colab_eval_bundle.py",
                 "scripts/phase2/colab_a4b_m2_eval_runner.py",
+                "scripts/phase2/colab_a4b_m2_fp8_eval_runner.py",
+                "scripts/phase2/stage_a4b_merge_m2_evals.py",
                 "scripts/phase2/stage_a4b_build_delivery_zips.py",
                 "tests/phase2/test_stage_a4b_runtime_contract.py",
             ):
@@ -212,9 +214,20 @@ def main() -> int:
             NATIVE_ZIP.unlink()
         nat_added: set[str] = set()
         with zipfile.ZipFile(NATIVE_ZIP, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
-            # 512 new native M1 trajectories (Schedule 1 + Schedule 2)
+            # 1,024 new native M1 + M2 trajectories (Schedule 1 + Schedule 2 each)
+            # Note: For M2 Schedule 1, include BOTH raw native shards (0..201 local MLX 8-bit + 202..255 Colab L4 FP8 8-bit)
+            # AND the deterministic merged 256/256 directory for full audit transparency.
             add_dir(zf, RUNS_ROOT / "dev256_sched1_m1_primary", "native_eval_runs/dev256_sched1_m1_primary", nat_added)
             add_dir(zf, RUNS_ROOT / "dev256_sched2_m1_primary", "native_eval_runs/dev256_sched2_m1_primary", nat_added)
+            add_dir(zf, RUNS_ROOT / "dev256_sched1_m2_budget_ctrl_merged", "native_eval_runs/dev256_sched1_m2_budget_ctrl_merged", nat_added)
+            add_dir(zf, RUNS_ROOT / "dev256_sched1_m2_budget_ctrl", "native_eval_runs/m2_sched1_raw_shards/shard0_mlx8bit_0_201", nat_added)
+            add_dir(
+                zf,
+                RUNS_ROOT / "colab_fp8_m2/stage_a4b/m2_eval_colab_fp8/dev256_sched1_m2_colab_fp8_shard202",
+                "native_eval_runs/m2_sched1_raw_shards/shard1_colab_l4_fp8_202_255",
+                nat_added,
+            )
+            add_dir(zf, RUNS_ROOT / "dev256_sched2_m2_budget_ctrl", "native_eval_runs/dev256_sched2_m2_budget_ctrl", nat_added)
 
             # Task manifest & evaluation configs
             for rel in (
@@ -232,13 +245,15 @@ def main() -> int:
             add_dir(zf, STAGE_DIR / "eval_analysis", "paired_analysis_evidence", nat_added)
             add_dir(zf, STAGE_DIR / "a3_2_revision", "a3_2_quality_revision", nat_added)
 
-            # Remote Colab session logs (smoke, invalidated M1, lossless M1/M2, aborted M2 L4 attempt)
+            # Remote Colab session logs (smoke, invalidated M1, lossless M1/M2, aborted M2 BF16 L4 attempt, M2 L4 FP8 eval)
             for log_name in (
                 "smoke_v2_cpu.log",
                 "m1_l4_lossless_train.log",
                 "m2_l4_lossless_train.log",
                 "m2_eval_cpu_smoke4.log",
                 "m2_eval_l4_s1.log",
+                "m2_eval_l4_fp8_v3.log",
+                "m2_colab_fp8_eval_meta.json",
             ):
                 lp = RUNS_ROOT / log_name
                 if lp.is_file():

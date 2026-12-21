@@ -44,7 +44,7 @@ RUN_DIRS = {
     "a4a_s2": WORKSPACE_ROOT / "phase2-stage-a4a-runs/dev256_sched2_e1_a4a_v1/eval",
     "m1_s1": WORKSPACE_ROOT / "phase2-stage-a4b-runs/dev256_sched1_m1_primary/eval",
     "m1_s2": WORKSPACE_ROOT / "phase2-stage-a4b-runs/dev256_sched2_m1_primary/eval",
-    "m2_s1": WORKSPACE_ROOT / "phase2-stage-a4b-runs/dev256_sched1_m2_budget_ctrl/eval",
+    "m2_s1": WORKSPACE_ROOT / "phase2-stage-a4b-runs/dev256_sched1_m2_budget_ctrl_merged/eval",
     "m2_s2": WORKSPACE_ROOT / "phase2-stage-a4b-runs/dev256_sched2_m2_budget_ctrl/eval",
 }
 

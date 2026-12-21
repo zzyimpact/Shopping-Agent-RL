@@ -25,8 +25,27 @@
   "hf_readback_verified": true,
   "nll_bound_exact_adapter_sha256": "f751ced7ec1ce2b39665d70e5ba4cf8ccd41c76f861074e0fbb20730ac607fc9",
   "local_final_adapter_dir": "/Users/zzy/Desktop/Coding/shop-rl/phase2-stage-a4b-runs/hf_download_m2/stage_a4b/m2_formal_v2/checkpoints/final",
-  "mlx_conversion_status": "NOT_EXECUTED_PER_PROJECT_LEAD_DIRECTIVE",
-  "mlx_model_dir": null,
-  "behavioral_eval_status": "DEFERRED_BY_PROJECT_LEAD_DIRECTIVE",
-  "behavioral_eval_note": "M2 full dual-seed Dev-SP-256 behavioral evaluation deferred by Project Lead (2026-12-20, neither local MLX nor Colab GPU executed). An aborted initial Colab L4 BF16 attempt (a4b-m2-eval-l4-s1, 11/256 episodes before L4 22.03GB CUDA OOM on task 828069368411) is archived on HF under stage_a4b/m2_eval_colab/dev256_sched1_m2_budget_ctrl as an incomplete infrastructure record and strictly excluded from formal paired statistics."
+  "mlx_model_dir": "/Users/zzy/Desktop/Coding/shop-rl/wp6-local-models/qwen3-8b-e1-a4b-m2-mlx-q8",
+  "mlx_quantization": {
+    "q_bits": 8,
+    "q_group_size": 64
+  },
+  "mlx_config_sha256": "c5e63de2b2d56c1db01874a8560bac5c2c5b81f9c3f20d62ad64ad7b605e13e0",
+  "mlx_index_sha256": "7a67741321e7e11d1c7ad8815ea70fd8146d10713b30fa73a61c3693e094f6b2",
+  "mlx_shard1_sha256": "4f175e6643a7bfab3bab96822ad7cb20843e00bd4f5fbb7053121dde2b0df1e6",
+  "mlx_differs_from_e1": true,
+  "eval_provenance_rev1_4": {
+    "directive": "Project Lead directive (2026-12-21): Schedule 1 manifest_index 0..201 ran locally on Apple M5 Pro MLX 8-bit before unexpected server restart; remaining 310 rollouts (Schedule 1 202..255 + Schedule 2 0..255) executed on single Colab NVIDIA L4 GPU in FP8 8-bit (rowwise_scaled_mm torch.float8_e4m3fn, probe_cos_sim=0.99935, prefix_cache_logit_cos_sim=0.997531).",
+    "colab_fp8_run_id": "a4b_m2_eval_l4_fp8_v3",
+    "colab_fp8_adapter_sha256_verified": "f751ced7ec1ce2b39665d70e5ba4cf8ccd41c76f861074e0fbb20730ac607fc9",
+    "hf_eval_persisted_prefix": "stage_a4b/m2_eval_colab_fp8/",
+    "sched1_shard0_mlx8bit_dir": "/Users/zzy/Desktop/Coding/shop-rl/phase2-stage-a4b-runs/dev256_sched1_m2_budget_ctrl/eval",
+    "sched1_shard1_colab_fp8_dir": "/Users/zzy/Desktop/Coding/shop-rl/phase2-stage-a4b-runs/colab_fp8_m2/stage_a4b/m2_eval_colab_fp8/dev256_sched1_m2_colab_fp8_shard202/eval",
+    "sched1_merged_dir": "/Users/zzy/Desktop/Coding/shop-rl/phase2-stage-a4b-runs/dev256_sched1_m2_budget_ctrl_merged/eval",
+    "sched1_merged_episodes_sha256": "be2c2c85e7fec2c9b35a59a6d92ab3bc7f63db6207db481ab2402330be4694bb",
+    "sched2_colab_fp8_dir": "/Users/zzy/Desktop/Coding/shop-rl/phase2-stage-a4b-runs/dev256_sched2_m2_budget_ctrl/eval",
+    "sched2_episodes_sha256": "b9fc2cab068f2e9d073e33d8809bf0fd4efd3500c3c4f42f7734e380ce622b43",
+    "total_episodes": 512,
+    "infrastructure_errors": 0
+  }
 }

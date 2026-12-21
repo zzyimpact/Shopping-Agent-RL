@@ -1,0 +1,1523 @@
+{
+  "schema_version": "phase2-eval-v2-report-v1.3",
+  "baseline": {
+    "label": "M2-BudgetCtrl-sched1",
+    "source_path": "/Users/zzy/Desktop/Coding/shop-rl/phase2-stage-a4b-runs/dev256_sched1_m2_budget_ctrl_merged/eval",
+    "trace_provenance": "native",
+    "identity": {
+      "trace_provenance": "native",
+      "scenario": "single_persona",
+      "reward_alpha": 1.0,
+      "max_action_steps": 30,
+      "effective_max_generation_turns": 30,
+      "base_seed": 1,
+      "start_index": 0,
+      "task_count": 256,
+      "harness": {
+        "harness_version": "v2.2-v2_default",
+        "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+        "interface_version": "harness-interface-v1",
+        "protocol_mode": "v2"
+      },
+      "harness_config": {
+        "preset_name": "v2_default",
+        "harness_version": "v2.2",
+        "protocol_mode": "v2",
+        "enable_m1_normalizer": true,
+        "enable_m2_state_tracker": true,
+        "enable_m3_state_echo": true,
+        "enable_m3_price_anchor": true,
+        "enable_m4_loop_guard": true,
+        "enable_m4_redundant_reclick_guard": true,
+        "redundant_reclick_mode": "block_all_redundant",
+        "option_oscillation_mode": "off",
+        "oscillation_revisit_limit": 3,
+        "repeat_search_limit": 2,
+        "enable_m4_alternating_search_guard": true,
+        "alternating_search_limit": 2,
+        "enable_m4_soft_invalid_recovery": true,
+        "max_total_turns": 30,
+        "max_consecutive_interventions": 3,
+        "max_total_interventions": 6,
+        "buy_guard_mode": "off",
+        "min_remaining_turns_for_buy_remind": 2
+      },
+      "task_manifest": "experiments/phase2/dev_sp_256/dev_sp_256_v1.1.jsonl",
+      "task_manifest_sha256": "48b4ca7832826e447962824097e5f9756d4286a58be4edcd70ef28edfa50b424",
+      "model_path": "/Users/zzy/Desktop/Coding/shop-rl/wp6-local-models/qwen3-8b-e1-a4b-m2-mlx-q8",
+      "adapter_path": null,
+      "inference_backend": {
+        "backend": "mixed_8bit_shards (mlx-lm-8bit[0..201] + colab-l4-fp8-8bit[202..255])",
+        "project_lead_directive": "Schedule 1 manifest_index 0..201 completed locally on Apple M5 Pro MLX 8-bit before unexpected server restart; per Project Lead directive (2026-12-21), remaining 54 tasks (202..255) were completed on Colab NVIDIA L4 FP8 8-bit.",
+        "shard_0_mlx_8bit": {
+          "manifest_index_range": [
+            0,
+            201
+          ],
+          "source_dir": "/Users/zzy/Desktop/Coding/shop-rl/phase2-stage-a4b-runs/dev256_sched1_m2_budget_ctrl/eval",
+          "episodes_jsonl_sha256": "f293aec2b7ff0d9603a710a70cea11dbe2432c3f1ba2ae85c51f723ac564515d",
+          "inference_backend": {
+            "backend": "mlx-lm",
+            "device": "Device(gpu, 0)",
+            "device_info": {
+              "resource_limit": 499000,
+              "max_buffer_length": 14302248960,
+              "architecture": "applegpu_g17s",
+              "memory_size": 25769803776,
+              "max_recommended_working_set_size": 19069665280,
+              "device_name": "Apple M5 Pro"
+            },
+            "mlx_version": "0.32.5",
+            "mlx_lm_version": "0.32.2",
+            "model_load_s": 1.406,
+            "active_memory_gb_after_load": 8.703,
+            "enable_prefix_cache": true,
+            "conversion_identity": {
+              "schema_version": "wp6-mlx-conversion-v1",
+              "base_model_path": "/Users/zzy/Desktop/Coding/shop-rl/models/Qwen3-8B",
+              "adapter_dir": "/Users/zzy/Desktop/Coding/shop-rl/phase2-stage-a4b-runs/hf_download_m2/stage_a4b/m2_formal_v2/checkpoints/final",
+              "mlx_path": "/Users/zzy/Desktop/Coding/shop-rl/wp6-local-models/qwen3-8b-e1-a4b-m2-mlx-q8",
+              "quantized": true,
+              "q_bits": 8,
+              "q_group_size": 64,
+              "mlx_version": "0.32.5",
+              "mlx_lm_version": "0.32.2",
+              "device_info": {
+                "resource_limit": 499000,
+                "max_buffer_length": 14302248960,
+                "architecture": "applegpu_g17s",
+                "memory_size": 25769803776,
+                "max_recommended_working_set_size": 19069665280,
+                "device_name": "Apple M5 Pro"
+              },
+              "convert_elapsed_s": 4.65,
+              "total_output_bytes": 8714555518,
+              "total_output_gib": 8.116,
+              "merge_info": {
+                "merge_elapsed_s": 6.96,
+                "lora_r": 8,
+                "lora_alpha": 16.0,
+                "lora_scaling": 2.0,
+                "lora_target_weights_merged": 144,
+                "lora_delta_l2_min": 0.063927,
+                "lora_delta_l2_mean": 0.156215,
+                "lora_delta_l2_max": 0.316503,
+                "base_index_sha256": "f9fdbcb91c23971c13ec5d5f2573d2349e8f61f2f049371ec699281748fdb1bc",
+                "adapter_model_sha256": "f751ced7ec1ce2b39665d70e5ba4cf8ccd41c76f861074e0fbb20730ac607fc9",
+                "adapter_config_sha256": "6d7523addf5f7c55c543d286ab95b9eb0378b7d4bfb5e423ec8148bc3ef9c231"
+              },
+              "mlx_index_sha256": "7a67741321e7e11d1c7ad8815ea70fd8146d10713b30fa73a61c3693e094f6b2",
+              "mlx_config_sha256": "c5e63de2b2d56c1db01874a8560bac5c2c5b81f9c3f20d62ad64ad7b605e13e0"
+            }
+          }
+        },
+        "shard_1_colab_l4_fp8": {
+          "manifest_index_range": [
+            202,
+            255
+          ],
+          "source_dir": "/Users/zzy/Desktop/Coding/shop-rl/phase2-stage-a4b-runs/colab_fp8_m2/stage_a4b/m2_eval_colab_fp8/dev256_sched1_m2_colab_fp8_shard202/eval",
+          "episodes_jsonl_sha256": "71956cd4cdcdbe6271eb06018b43a4cd0fd1a9fa52f4c3112a51921857c7c883",
+          "inference_backend": {
+            "backend": "torch-cuda-fp8-e4m3-prefix-cache",
+            "hardware": "NVIDIA L4",
+            "compute_capability": "8.9",
+            "fp8_quantization": {
+              "fp8_mode": "rowwise_scaled_mm",
+              "fp8_dtype": "torch.float8_e4m3fn",
+              "quantized_linear_layers": 252,
+              "embed_and_lm_head_dtype": "bfloat16",
+              "probe_cos_sim_m1": 0.99935,
+              "probe_cos_sim_m17": 0.999323,
+              "quantize_and_load_s": 22.14,
+              "vram_allocated_gb_after_load": 8.803
+            },
+            "parity_and_bench": {
+              "prefix_lcp_tokens": 25,
+              "prefix_cache_logit_cos_sim": 0.997531,
+              "prefix_cache_logit_max_diff": 1.25,
+              "prefix_cache_top1_match": true,
+              "bench_tokens": 25,
+              "bench_tok_per_s": 9.93,
+              "sample_output": "Thought: 选择价格实惠的黑色跑步鞋\nAction: click[12345678]"
+            },
+            "enable_prefix_cache": true
+          }
+        }
+      },
+      "generation_config": {
+        "max_new_tokens": 512,
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0.0,
+        "do_sample": true,
+        "max_context_tokens": 32768,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "diagnostic_only": true,
+      "merge_into_formal_results": false,
+      "env_protocol_version": "v2",
+      "env_action_parser_version": "outer-boundary-v2",
+      "env_rng_mode": "train_seed_rng",
+      "env_train_rng": {
+        "formal_eval_seed": 1,
+        "strategy": "test_runtime_task_session_sha256_v1"
+      },
+      "env_evaluation_rng": null,
+      "env_single_threaded": true,
+      "env_catalog_sha256": "449f600b1c9ac03be39ad0a0753746657d9c77eac494c00dfbd89d6b63692bab",
+      "env_custom_manifest_sha256": "48b4ca7832826e447962824097e5f9756d4286a58be4edcd70ef28edfa50b424",
+      "env_dev_overlay_count": 256,
+      "env_dev_overlay_file_sha256": "48b4ca7832826e447962824097e5f9756d4286a58be4edcd70ef28edfa50b424",
+      "env_dev_overlay_task_ids_sha256": "73265b788293f3b8c1d7d7e57f7601b2e90236d73e158ba61348222aad497fa7",
+      "env_dev_overlay_visible_content_sha256": "dd11a955881fe6ad9b6015dc85786eae5724536d220fcef42f5e11785c55493d",
+      "env_dev_overlay_gt_fingerprints_sha256": "8b65d9aef27c0b86bdb27ab4433c9b80758a4a88a959aadfbc0074a96d754277",
+      "env_source_fingerprint": "unknown",
+      "m2_adapter_model_sha256": "f751ced7ec1ce2b39665d70e5ba4cf8ccd41c76f861074e0fbb20730ac607fc9"
+    },
+    "episodes": 256,
+    "has_turn_observations": true,
+    "terminal_metrics": {
+      "r_loose": 0.6861,
+      "r_strict": 0.5915,
+      "r_succ": 0.5664,
+      "r_finish": 0.7891,
+      "r_category": 0.7852,
+      "r_attribute": 0.7004,
+      "r_option": 0.5957,
+      "r_price": 0.7578
+    },
+    "status_counts": {
+      "context_limit": 2,
+      "invalid_action_exhausted": 5,
+      "loop_aborted": 3,
+      "max_steps": 44,
+      "success": 145,
+      "terminal_unsuccessful": 57
+    },
+    "taxonomy_schema": "coarse_11_public_fields",
+    "taxonomy_note": "Uses the 11-class public-field error_taxonomy (with V2 terminations mapped into invalid_action/step_limit_loop), distinct from the Phase I retrospective 18-class MECE tree.",
+    "taxonomy_primary_counts": {
+      "success": 145,
+      "wrong_category": 2,
+      "attribute_mismatch": 34,
+      "option_mismatch": 21,
+      "over_budget": 0,
+      "other_unsuccessful": 0,
+      "format_error": 0,
+      "invalid_action": 5,
+      "context_limit": 2,
+      "step_limit_loop": 47,
+      "step_limit_wander": 0
+    },
+    "taxonomy_primary_rates": {
+      "success": 0.5664,
+      "wrong_category": 0.0078,
+      "attribute_mismatch": 0.1328,
+      "option_mismatch": 0.082,
+      "over_budget": 0.0,
+      "other_unsuccessful": 0.0,
+      "format_error": 0.0,
+      "invalid_action": 0.0195,
+      "context_limit": 0.0078,
+      "step_limit_loop": 0.1836,
+      "step_limit_wander": 0.0
+    },
+    "process_metrics": {
+      "search_attempted_rate": {
+        "numerator": 256,
+        "denominator": 256,
+        "rate": 1.0,
+        "status": "ok"
+      },
+      "nominal_target_click_rate": {
+        "numerator": 181,
+        "denominator": 256,
+        "rate": 0.707,
+        "status": "ok"
+      },
+      "target_reach_rate": {
+        "numerator": 181,
+        "denominator": 256,
+        "rate": 0.707,
+        "status": "ok"
+      },
+      "p_succ_given_reached_target": {
+        "numerator": 145,
+        "denominator": 181,
+        "rate": 0.8011,
+        "status": "ok"
+      },
+      "backtrack_rate_given_wrong_first_click": {
+        "numerator": 14,
+        "denominator": 59,
+        "rate": 0.2373,
+        "status": "ok"
+      },
+      "recovery_rate_given_wrong_first_click": {
+        "numerator": 3,
+        "denominator": 59,
+        "rate": 0.0508,
+        "status": "ok"
+      },
+      "subpage_visit_rate": {
+        "numerator": 32,
+        "denominator": 256,
+        "rate": 0.125,
+        "status": "ok"
+      },
+      "subpage_death_rate": {
+        "numerator": 0,
+        "denominator": 32,
+        "rate": 0.0,
+        "status": "ok"
+      },
+      "multi_group_completion_rate": {
+        "numerator": 31,
+        "denominator": 41,
+        "rate": 0.7561,
+        "status": "ok"
+      },
+      "multi_group_correct_rate": {
+        "numerator": 29,
+        "denominator": 41,
+        "rate": 0.7073,
+        "status": "ok"
+      },
+      "looping_rate": {
+        "numerator": 60,
+        "denominator": 256,
+        "rate": 0.2344,
+        "status": "ok"
+      },
+      "invalid_action_rate": {
+        "numerator": 5,
+        "denominator": 256,
+        "rate": 0.0195,
+        "status": "ok",
+        "unit": "episodes"
+      },
+      "malformed_action_rate": {
+        "numerator": 0,
+        "denominator": 256,
+        "rate": 0.0,
+        "status": "ok",
+        "unit": "episodes"
+      },
+      "loop_aborted_rate": {
+        "numerator": 3,
+        "denominator": 256,
+        "rate": 0.0117,
+        "status": "ok",
+        "unit": "episodes"
+      },
+      "server_state_uncertain_rate": {
+        "numerator": 0,
+        "denominator": 256,
+        "rate": 0.0,
+        "status": "ok",
+        "unit": "episodes"
+      },
+      "context_limit_rate": {
+        "numerator": 2,
+        "denominator": 256,
+        "rate": 0.0078,
+        "status": "ok",
+        "unit": "episodes"
+      },
+      "mean_steps": 9.148,
+      "mean_generation_turns": 9.711
+    },
+    "harness_audit": {
+      "harness_versions_seen": [
+        "v2.2-v2_default"
+      ],
+      "total_interventions": 145,
+      "total_local_interventions": 136,
+      "total_normalized_actions": 1,
+      "by_intervention_category": {
+        "m1_format_normalization": 1,
+        "m4_budget_exhausted": 8,
+        "m4_local_invalid_recovery": 40,
+        "m4_local_loop_guard": 96
+      },
+      "by_intervention_type": {
+        "blocked_redundant_reclick": 3,
+        "blocked_repeat_search": 93,
+        "blocked_repeat_search_exhausted": 3,
+        "normalized_fullwidth_bracket": 1,
+        "soft_invalid_recovery": 40,
+        "soft_invalid_recovery_exhausted": 5
+      },
+      "episodes_with_intervention": 46,
+      "raw_vs_executed_diff_turns": 145,
+      "turns_with_modified_observation": 1025,
+      "recovered_after_intervention_episodes": 7,
+      "v2_termination_counts": {
+        "invalid_action_exhausted": 5,
+        "loop_aborted": 3
+      },
+      "causality_note": "Post-intervention success is descriptive only; causal attribution requires same-task controlled A/B comparison."
+    },
+    "four_layer_audit": {
+      "model_raw_behavior": {
+        "status": "ok",
+        "total_classified_turns": 2488,
+        "raw_model_error_turn_rate": {
+          "numerator": 46,
+          "denominator": 2488,
+          "rate": 0.0185,
+          "status": "ok",
+          "unit": "turns"
+        },
+        "episodes_with_raw_model_error_rate": {
+          "numerator": 21,
+          "denominator": 256,
+          "rate": 0.082,
+          "status": "ok",
+          "unit": "episodes"
+        },
+        "by_raw_action_class": {
+          "context_limit_truncated": 2,
+          "model_format_repairable": 1,
+          "model_format_unparseable": 17,
+          "model_invalid_action": 28,
+          "valid_but_loop_repeat": 96,
+          "valid_but_redundant_reclick": 3,
+          "valid_exact": 2341
+        },
+        "uniform_classifier_status": "ok",
+        "uniform_raw_model_error_turn_rate": {
+          "numerator": 46,
+          "denominator": 2486,
+          "rate": 0.0185,
+          "status": "ok",
+          "unit": "turns"
+        },
+        "uniform_episodes_with_raw_model_error_rate": {
+          "numerator": 21,
+          "denominator": 256,
+          "rate": 0.082,
+          "status": "ok",
+          "unit": "episodes"
+        },
+        "by_uniform_raw_action_class": {
+          "model_format_repairable": 1,
+          "model_format_unparseable": 17,
+          "model_invalid_action": 28,
+          "valid_exact": 2440
+        },
+        "env_parser_bug_bracket_turns": 0,
+        "redundant_reclick_turns": 3,
+        "loop_repeat_turns": 96,
+        "valid_buy_with_unselected_turns": 0,
+        "server_rejected_valid_action_turns": 0,
+        "classification_note": "Excludes upstream V1 bracket-parser defects (`valid_env_parser_bug_bracket`), valid purchases reminded by M5 (`valid_buy_with_unselected_groups`), and valid actions rejected by server (`server_rejected_valid_action_turns`) from raw model errors. `uniform_*` applies the exact same stateless read-only classifier across V1 and V2."
+      },
+      "harness_interventions": {
+        "total_interventions": 145,
+        "by_intervention_category": {
+          "m1_format_normalization": 1,
+          "m4_budget_exhausted": 8,
+          "m4_local_invalid_recovery": 40,
+          "m4_local_loop_guard": 96
+        },
+        "by_intervention_type": {
+          "blocked_redundant_reclick": 3,
+          "blocked_repeat_search": 93,
+          "blocked_repeat_search_exhausted": 3,
+          "normalized_fullwidth_bracket": 1,
+          "soft_invalid_recovery": 40,
+          "soft_invalid_recovery_exhausted": 5
+        },
+        "episodes_with_intervention": {
+          "numerator": 46,
+          "denominator": 256,
+          "rate": 0.1797,
+          "status": "ok",
+          "unit": "episodes"
+        }
+      },
+      "model_recovery_dynamics": {
+        "status": "ok",
+        "m4_recovery_opportunities": 136,
+        "m4_next_turn_raw_valid_rate": {
+          "numerator": 113,
+          "denominator": 136,
+          "rate": 0.8309,
+          "status": "ok",
+          "unit": "recovery_turns"
+        },
+        "m4_next_turn_executable_after_m1_rate": {
+          "numerator": 113,
+          "denominator": 136,
+          "rate": 0.8309,
+          "status": "ok",
+          "unit": "recovery_turns"
+        },
+        "m4_next_turn_valid_action_rate": {
+          "numerator": 113,
+          "denominator": 136,
+          "rate": 0.8309,
+          "status": "ok",
+          "unit": "recovery_turns"
+        },
+        "m4_next_turn_env_accepted_rate": {
+          "numerator": 113,
+          "denominator": 136,
+          "rate": 0.8309,
+          "status": "ok",
+          "unit": "recovery_turns"
+        },
+        "m4_next_turn_env_progress_rate": {
+          "numerator": 113,
+          "denominator": 136,
+          "rate": 0.8309,
+          "status": "ok",
+          "unit": "recovery_turns"
+        },
+        "m4_next_turn_obs_changed_rate": {
+          "numerator": 113,
+          "denominator": 136,
+          "rate": 0.8309,
+          "status": "ok",
+          "unit": "recovery_turns"
+        },
+        "m4_next_turn_repeat_raw_error_rate": {
+          "numerator": 10,
+          "denominator": 136,
+          "rate": 0.0735,
+          "status": "ok",
+          "unit": "recovery_turns"
+        },
+        "m4_next_turn_reintercepted_rate": {
+          "numerator": 20,
+          "denominator": 136,
+          "rate": 0.1471,
+          "status": "ok",
+          "unit": "recovery_turns"
+        },
+        "m4_next_turn_repeat_error_rate": {
+          "numerator": 20,
+          "denominator": 136,
+          "rate": 0.1471,
+          "status": "ok",
+          "unit": "recovery_turns"
+        },
+        "m4_episodes_with_recovery_eventually_succeeded": 6,
+        "m5_buy_remind_opportunities": 0,
+        "m5_next_turn_env_accepted_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "status": "empty_denominator",
+          "unit": "remind_turns"
+        },
+        "m5_next_turn_env_progress_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "status": "empty_denominator",
+          "unit": "remind_turns"
+        },
+        "budget_exhaustion_abort_rate": {
+          "numerator": 8,
+          "denominator": 256,
+          "rate": 0.0312,
+          "status": "ok",
+          "unit": "episodes"
+        },
+        "server_unsafe_abort_rate": {
+          "numerator": 0,
+          "denominator": 256,
+          "rate": 0.0,
+          "status": "ok",
+          "unit": "episodes"
+        },
+        "causality_note": "`m4_next_turn_raw_valid_rate` excludes M1 format repairs (`m4_next_turn_executable_after_m1_rate` / legacy `m4_next_turn_valid_action_rate` includes them); `m4_next_turn_env_accepted_rate` (legacy `m4_next_turn_env_progress_rate`) measures server acceptance (`action_valid=True`), while `m4_next_turn_obs_changed_rate` checks actual raw observation change; `m4_next_turn_repeat_raw_error_rate` separates raw model errors from valid actions re-intercepted by loop guard (`m4_next_turn_reintercepted_rate`)."
+      },
+      "system_outcomes_and_cost": {
+        "system_success_rate": {
+          "numerator": 145,
+          "denominator": 256,
+          "rate": 0.5664,
+          "status": "ok",
+          "unit": "episodes"
+        },
+        "system_invalid_termination_rate": {
+          "numerator": 5,
+          "denominator": 256,
+          "rate": 0.0195,
+          "status": "ok",
+          "unit": "episodes"
+        },
+        "system_malformed_termination_rate": {
+          "numerator": 0,
+          "denominator": 256,
+          "rate": 0.0,
+          "status": "ok",
+          "unit": "episodes"
+        },
+        "system_loop_abort_rate": {
+          "numerator": 3,
+          "denominator": 256,
+          "rate": 0.0117,
+          "status": "ok",
+          "unit": "episodes"
+        },
+        "system_server_unsafe_abort_rate": {
+          "numerator": 0,
+          "denominator": 256,
+          "rate": 0.0,
+          "status": "ok",
+          "unit": "episodes"
+        },
+        "mean_generation_turns": 9.711,
+        "mean_env_steps": 9.148,
+        "mean_non_env_generation_turns": 0.563,
+        "mean_extra_recovery_turns": 0.563,
+        "metric_note": "`system_invalid_termination_rate` (and legacy `invalid_action_rate`) measures episode-level termination due to invalid actions, NOT the model's raw invalid-action generation rate. `mean_non_env_generation_turns` (legacy alias `mean_extra_recovery_turns`) is the observed difference `mean_generation_turns - mean_env_steps` (local/intercepted turns), NOT a counterfactual causal extra-cost estimate relative to V1."
+      }
+    },
+    "capability_slices": {
+      "option_complexity": {
+        "single_opt": {
+          "n": 194,
+          "r_succ": 0.5979,
+          "r_finish": 0.7887,
+          "r_option": 0.6031,
+          "r_attribute": 0.6993
+        },
+        "multi_opt": {
+          "n": 62,
+          "r_succ": 0.4677,
+          "r_finish": 0.7903,
+          "r_option": 0.5726,
+          "r_attribute": 0.704
+        }
+      },
+      "price_jump_risk": {
+        "opt_exceeds_budget": {
+          "n": 79,
+          "r_succ": 0.4684,
+          "r_finish": 0.8101,
+          "r_option": 0.5295,
+          "r_attribute": 0.6934
+        },
+        "within_budget": {
+          "n": 177,
+          "r_succ": 0.6102,
+          "r_finish": 0.7797,
+          "r_option": 0.6252,
+          "r_attribute": 0.7035
+        }
+      },
+      "price_jump_risk_p1_aligned": {
+        "opt_exceeds_budget_102pct": {
+          "n": 68,
+          "r_succ": 0.4118,
+          "r_finish": 0.8088,
+          "r_option": 0.4828,
+          "r_attribute": 0.6733
+        },
+        "within_budget_102pct": {
+          "n": 188,
+          "r_succ": 0.6223,
+          "r_finish": 0.7819,
+          "r_option": 0.6365,
+          "r_attribute": 0.7102
+        }
+      },
+      "domain_zh": {
+        "休闲娱乐文教": {
+          "n": 32,
+          "r_succ": 0.5938,
+          "r_finish": 0.7812,
+          "r_option": 0.6094,
+          "r_attribute": 0.6665
+        },
+        "家居家装": {
+          "n": 40,
+          "r_succ": 0.4,
+          "r_finish": 0.75,
+          "r_option": 0.45,
+          "r_attribute": 0.6179
+        },
+        "家用电器数码": {
+          "n": 29,
+          "r_succ": 0.6897,
+          "r_finish": 0.7931,
+          "r_option": 0.6897,
+          "r_attribute": 0.7672
+        },
+        "服饰鞋包饰品": {
+          "n": 30,
+          "r_succ": 0.6333,
+          "r_finish": 0.8,
+          "r_option": 0.6833,
+          "r_attribute": 0.7035
+        },
+        "母婴儿童": {
+          "n": 18,
+          "r_succ": 0.5556,
+          "r_finish": 0.7222,
+          "r_option": 0.5556,
+          "r_attribute": 0.6806
+        },
+        "生产材料农用品": {
+          "n": 33,
+          "r_succ": 0.4545,
+          "r_finish": 0.6364,
+          "r_option": 0.4899,
+          "r_attribute": 0.5818
+        },
+        "美妆个护健康": {
+          "n": 33,
+          "r_succ": 0.697,
+          "r_finish": 0.9394,
+          "r_option": 0.7374,
+          "r_attribute": 0.8748
+        },
+        "运动户外交通": {
+          "n": 20,
+          "r_succ": 0.65,
+          "r_finish": 0.95,
+          "r_option": 0.675,
+          "r_attribute": 0.8395
+        },
+        "食品饮品": {
+          "n": 21,
+          "r_succ": 0.4762,
+          "r_finish": 0.7619,
+          "r_option": 0.5,
+          "r_attribute": 0.6095
+        }
+      }
+    },
+    "slice_definitions": {
+      "price_jump_risk": "task_governance definition: substring-fallback option-price match & any goal option price > verbal_budget (no tolerance)",
+      "price_jump_risk_p1_aligned": "Phase I retrospective definition: exact option-price match & max(goal_opt_prices) > stated_budget * 1.02"
+    }
+  },
+  "candidate": {
+    "label": "M1-Primary-sched1",
+    "source_path": "/Users/zzy/Desktop/Coding/shop-rl/phase2-stage-a4b-runs/dev256_sched1_m1_primary/eval",
+    "trace_provenance": "native",
+    "identity": {
+      "trace_provenance": "native",
+      "scenario": "single_persona",
+      "reward_alpha": 1.0,
+      "max_action_steps": 30,
+      "effective_max_generation_turns": 30,
+      "base_seed": 1,
+      "start_index": 0,
+      "task_count": 256,
+      "harness": {
+        "harness_version": "v2.2-v2_default",
+        "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+        "interface_version": "harness-interface-v1",
+        "protocol_mode": "v2"
+      },
+      "harness_config": {
+        "preset_name": "v2_default",
+        "harness_version": "v2.2",
+        "protocol_mode": "v2",
+        "enable_m1_normalizer": true,
+        "enable_m2_state_tracker": true,
+        "enable_m3_state_echo": true,
+        "enable_m3_price_anchor": true,
+        "enable_m4_loop_guard": true,
+        "enable_m4_redundant_reclick_guard": true,
+        "redundant_reclick_mode": "block_all_redundant",
+        "option_oscillation_mode": "off",
+        "oscillation_revisit_limit": 3,
+        "repeat_search_limit": 2,
+        "enable_m4_alternating_search_guard": true,
+        "alternating_search_limit": 2,
+        "enable_m4_soft_invalid_recovery": true,
+        "max_total_turns": 30,
+        "max_consecutive_interventions": 3,
+        "max_total_interventions": 6,
+        "buy_guard_mode": "off",
+        "min_remaining_turns_for_buy_remind": 2
+      },
+      "task_manifest": "experiments/phase2/dev_sp_256/dev_sp_256_v1.1.jsonl",
+      "task_manifest_sha256": "48b4ca7832826e447962824097e5f9756d4286a58be4edcd70ef28edfa50b424",
+      "model_path": "/Users/zzy/Desktop/Coding/shop-rl/wp6-local-models/qwen3-8b-e1-a4b-m1-mlx-q8",
+      "adapter_path": null,
+      "inference_backend": {
+        "backend": "mlx-lm",
+        "device": "Device(gpu, 0)",
+        "device_info": {
+          "resource_limit": 499000,
+          "max_buffer_length": 14302248960,
+          "architecture": "applegpu_g17s",
+          "memory_size": 25769803776,
+          "max_recommended_working_set_size": 19069665280,
+          "device_name": "Apple M5 Pro"
+        },
+        "mlx_version": "0.32.5",
+        "mlx_lm_version": "0.32.2",
+        "model_load_s": 1.401,
+        "active_memory_gb_after_load": 8.703,
+        "enable_prefix_cache": true,
+        "conversion_identity": {
+          "schema_version": "wp6-mlx-conversion-v1",
+          "base_model_path": "/Users/zzy/Desktop/Coding/shop-rl/models/Qwen3-8B",
+          "adapter_dir": "/Users/zzy/Desktop/Coding/shop-rl/phase2-stage-a4b-runs/hf_download_m1/stage_a4b/m1_formal_v2/checkpoints/final",
+          "mlx_path": "/Users/zzy/Desktop/Coding/shop-rl/wp6-local-models/qwen3-8b-e1-a4b-m1-mlx-q8",
+          "quantized": true,
+          "q_bits": 8,
+          "q_group_size": 64,
+          "mlx_version": "0.32.5",
+          "mlx_lm_version": "0.32.2",
+          "device_info": {
+            "resource_limit": 499000,
+            "max_buffer_length": 14302248960,
+            "architecture": "applegpu_g17s",
+            "memory_size": 25769803776,
+            "max_recommended_working_set_size": 19069665280,
+            "device_name": "Apple M5 Pro"
+          },
+          "convert_elapsed_s": 4.7,
+          "total_output_bytes": 8714555518,
+          "total_output_gib": 8.116,
+          "merge_info": {
+            "merge_elapsed_s": 6.5,
+            "lora_r": 8,
+            "lora_alpha": 16.0,
+            "lora_scaling": 2.0,
+            "lora_target_weights_merged": 144,
+            "lora_delta_l2_min": 0.06201,
+            "lora_delta_l2_mean": 0.154927,
+            "lora_delta_l2_max": 0.315472,
+            "base_index_sha256": "f9fdbcb91c23971c13ec5d5f2573d2349e8f61f2f049371ec699281748fdb1bc",
+            "adapter_model_sha256": "d7378329bdf257ab33aaeaa26b61b6b6f4124e8f48d49dee1c099490ae9fbe19",
+            "adapter_config_sha256": "5dd9524d11bb1ba2d8ec57a172583e7524a7cb0b37a4734c33a7ee8e37887aff"
+          },
+          "mlx_index_sha256": "7a67741321e7e11d1c7ad8815ea70fd8146d10713b30fa73a61c3693e094f6b2",
+          "mlx_config_sha256": "c5e63de2b2d56c1db01874a8560bac5c2c5b81f9c3f20d62ad64ad7b605e13e0"
+        }
+      },
+      "generation_config": {
+        "max_new_tokens": 512,
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0.0,
+        "do_sample": true,
+        "max_context_tokens": 32768,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "diagnostic_only": true,
+      "merge_into_formal_results": false,
+      "env_protocol_version": "v2",
+      "env_action_parser_version": "outer-boundary-v2",
+      "env_rng_mode": "train_seed_rng",
+      "env_train_rng": {
+        "formal_eval_seed": 1,
+        "strategy": "test_runtime_task_session_sha256_v1"
+      },
+      "env_evaluation_rng": null,
+      "env_single_threaded": true,
+      "env_catalog_sha256": "449f600b1c9ac03be39ad0a0753746657d9c77eac494c00dfbd89d6b63692bab",
+      "env_custom_manifest_sha256": "48b4ca7832826e447962824097e5f9756d4286a58be4edcd70ef28edfa50b424",
+      "env_dev_overlay_count": 256,
+      "env_dev_overlay_file_sha256": "48b4ca7832826e447962824097e5f9756d4286a58be4edcd70ef28edfa50b424",
+      "env_dev_overlay_task_ids_sha256": "73265b788293f3b8c1d7d7e57f7601b2e90236d73e158ba61348222aad497fa7",
+      "env_dev_overlay_visible_content_sha256": "dd11a955881fe6ad9b6015dc85786eae5724536d220fcef42f5e11785c55493d",
+      "env_dev_overlay_gt_fingerprints_sha256": "8b65d9aef27c0b86bdb27ab4433c9b80758a4a88a959aadfbc0074a96d754277",
+      "env_source_fingerprint": "unknown"
+    },
+    "episodes": 256,
+    "has_turn_observations": true,
+    "terminal_metrics": {
+      "r_loose": 0.7159,
+      "r_strict": 0.6295,
+      "r_succ": 0.6055,
+      "r_finish": 0.7891,
+      "r_category": 0.7891,
+      "r_attribute": 0.723,
+      "r_option": 0.638,
+      "r_price": 0.7812
+    },
+    "status_counts": {
+      "context_limit": 6,
+      "invalid_action_exhausted": 5,
+      "loop_aborted": 5,
+      "max_steps": 38,
+      "success": 155,
+      "terminal_unsuccessful": 47
+    },
+    "taxonomy_schema": "coarse_11_public_fields",
+    "taxonomy_note": "Uses the 11-class public-field error_taxonomy (with V2 terminations mapped into invalid_action/step_limit_loop), distinct from the Phase I retrospective 18-class MECE tree.",
+    "taxonomy_primary_counts": {
+      "success": 155,
+      "wrong_category": 0,
+      "attribute_mismatch": 26,
+      "option_mismatch": 21,
+      "over_budget": 0,
+      "other_unsuccessful": 0,
+      "format_error": 0,
+      "invalid_action": 5,
+      "context_limit": 6,
+      "step_limit_loop": 43,
+      "step_limit_wander": 0
+    },
+    "taxonomy_primary_rates": {
+      "success": 0.6055,
+      "wrong_category": 0.0,
+      "attribute_mismatch": 0.1016,
+      "option_mismatch": 0.082,
+      "over_budget": 0.0,
+      "other_unsuccessful": 0.0,
+      "format_error": 0.0,
+      "invalid_action": 0.0195,
+      "context_limit": 0.0234,
+      "step_limit_loop": 0.168,
+      "step_limit_wander": 0.0
+    },
+    "process_metrics": {
+      "search_attempted_rate": {
+        "numerator": 256,
+        "denominator": 256,
+        "rate": 1.0,
+        "status": "ok"
+      },
+      "nominal_target_click_rate": {
+        "numerator": 187,
+        "denominator": 256,
+        "rate": 0.7305,
+        "status": "ok"
+      },
+      "target_reach_rate": {
+        "numerator": 188,
+        "denominator": 256,
+        "rate": 0.7344,
+        "status": "ok"
+      },
+      "p_succ_given_reached_target": {
+        "numerator": 155,
+        "denominator": 188,
+        "rate": 0.8245,
+        "status": "ok"
+      },
+      "backtrack_rate_given_wrong_first_click": {
+        "numerator": 16,
+        "denominator": 55,
+        "rate": 0.2909,
+        "status": "ok"
+      },
+      "recovery_rate_given_wrong_first_click": {
+        "numerator": 5,
+        "denominator": 55,
+        "rate": 0.0909,
+        "status": "ok"
+      },
+      "subpage_visit_rate": {
+        "numerator": 27,
+        "denominator": 256,
+        "rate": 0.1055,
+        "status": "ok"
+      },
+      "subpage_death_rate": {
+        "numerator": 0,
+        "denominator": 27,
+        "rate": 0.0,
+        "status": "ok"
+      },
+      "multi_group_completion_rate": {
+        "numerator": 32,
+        "denominator": 40,
+        "rate": 0.8,
+        "status": "ok"
+      },
+      "multi_group_correct_rate": {
+        "numerator": 30,
+        "denominator": 40,
+        "rate": 0.75,
+        "status": "ok"
+      },
+      "looping_rate": {
+        "numerator": 56,
+        "denominator": 256,
+        "rate": 0.2188,
+        "status": "ok"
+      },
+      "invalid_action_rate": {
+        "numerator": 5,
+        "denominator": 256,
+        "rate": 0.0195,
+        "status": "ok",
+        "unit": "episodes"
+      },
+      "malformed_action_rate": {
+        "numerator": 0,
+        "denominator": 256,
+        "rate": 0.0,
+        "status": "ok",
+        "unit": "episodes"
+      },
+      "loop_aborted_rate": {
+        "numerator": 5,
+        "denominator": 256,
+        "rate": 0.0195,
+        "status": "ok",
+        "unit": "episodes"
+      },
+      "server_state_uncertain_rate": {
+        "numerator": 0,
+        "denominator": 256,
+        "rate": 0.0,
+        "status": "ok",
+        "unit": "episodes"
+      },
+      "context_limit_rate": {
+        "numerator": 6,
+        "denominator": 256,
+        "rate": 0.0234,
+        "status": "ok",
+        "unit": "episodes"
+      },
+      "mean_steps": 8.82,
+      "mean_generation_turns": 9.246
+    },
+    "harness_audit": {
+      "harness_versions_seen": [
+        "v2.2-v2_default"
+      ],
+      "total_interventions": 110,
+      "total_local_interventions": 98,
+      "total_normalized_actions": 2,
+      "by_intervention_category": {
+        "m1_format_normalization": 2,
+        "m4_budget_exhausted": 10,
+        "m4_local_invalid_recovery": 35,
+        "m4_local_loop_guard": 63
+      },
+      "by_intervention_type": {
+        "blocked_redundant_reclick": 8,
+        "blocked_redundant_reclick_exhausted": 2,
+        "blocked_repeat_search": 55,
+        "blocked_repeat_search_exhausted": 3,
+        "normalized_fullwidth_bracket": 2,
+        "soft_invalid_recovery": 35,
+        "soft_invalid_recovery_exhausted": 5
+      },
+      "episodes_with_intervention": 40,
+      "raw_vs_executed_diff_turns": 111,
+      "turns_with_modified_observation": 1037,
+      "recovered_after_intervention_episodes": 10,
+      "v2_termination_counts": {
+        "invalid_action_exhausted": 5,
+        "loop_aborted": 5
+      },
+      "causality_note": "Post-intervention success is descriptive only; causal attribution requires same-task controlled A/B comparison."
+    },
+    "four_layer_audit": {
+      "model_raw_behavior": {
+        "status": "ok",
+        "total_classified_turns": 2372,
+        "raw_model_error_turn_rate": {
+          "numerator": 42,
+          "denominator": 2372,
+          "rate": 0.0177,
+          "status": "ok",
+          "unit": "turns"
+        },
+        "episodes_with_raw_model_error_rate": {
+          "numerator": 21,
+          "denominator": 256,
+          "rate": 0.082,
+          "status": "ok",
+          "unit": "episodes"
+        },
+        "by_raw_action_class": {
+          "context_limit_truncated": 6,
+          "model_format_repairable": 2,
+          "model_format_unparseable": 9,
+          "model_invalid_action": 31,
+          "valid_but_loop_repeat": 58,
+          "valid_but_redundant_reclick": 10,
+          "valid_exact": 2256
+        },
+        "uniform_classifier_status": "ok",
+        "uniform_raw_model_error_turn_rate": {
+          "numerator": 42,
+          "denominator": 2366,
+          "rate": 0.0178,
+          "status": "ok",
+          "unit": "turns"
+        },
+        "uniform_episodes_with_raw_model_error_rate": {
+          "numerator": 21,
+          "denominator": 256,
+          "rate": 0.082,
+          "status": "ok",
+          "unit": "episodes"
+        },
+        "by_uniform_raw_action_class": {
+          "model_format_repairable": 2,
+          "model_format_unparseable": 9,
+          "model_invalid_action": 31,
+          "valid_exact": 2324
+        },
+        "env_parser_bug_bracket_turns": 0,
+        "redundant_reclick_turns": 10,
+        "loop_repeat_turns": 58,
+        "valid_buy_with_unselected_turns": 0,
+        "server_rejected_valid_action_turns": 0,
+        "classification_note": "Excludes upstream V1 bracket-parser defects (`valid_env_parser_bug_bracket`), valid purchases reminded by M5 (`valid_buy_with_unselected_groups`), and valid actions rejected by server (`server_rejected_valid_action_turns`) from raw model errors. `uniform_*` applies the exact same stateless read-only classifier across V1 and V2."
+      },
+      "harness_interventions": {
+        "total_interventions": 110,
+        "by_intervention_category": {
+          "m1_format_normalization": 2,
+          "m4_budget_exhausted": 10,
+          "m4_local_invalid_recovery": 35,
+          "m4_local_loop_guard": 63
+        },
+        "by_intervention_type": {
+          "blocked_redundant_reclick": 8,
+          "blocked_redundant_reclick_exhausted": 2,
+          "blocked_repeat_search": 55,
+          "blocked_repeat_search_exhausted": 3,
+          "normalized_fullwidth_bracket": 2,
+          "soft_invalid_recovery": 35,
+          "soft_invalid_recovery_exhausted": 5
+        },
+        "episodes_with_intervention": {
+          "numerator": 40,
+          "denominator": 256,
+          "rate": 0.1562,
+          "status": "ok",
+          "unit": "episodes"
+        }
+      },
+      "model_recovery_dynamics": {
+        "status": "ok",
+        "m4_recovery_opportunities": 98,
+        "m4_next_turn_raw_valid_rate": {
+          "numerator": 69,
+          "denominator": 98,
+          "rate": 0.7041,
+          "status": "ok",
+          "unit": "recovery_turns"
+        },
+        "m4_next_turn_executable_after_m1_rate": {
+          "numerator": 69,
+          "denominator": 98,
+          "rate": 0.7041,
+          "status": "ok",
+          "unit": "recovery_turns"
+        },
+        "m4_next_turn_valid_action_rate": {
+          "numerator": 69,
+          "denominator": 98,
+          "rate": 0.7041,
+          "status": "ok",
+          "unit": "recovery_turns"
+        },
+        "m4_next_turn_env_accepted_rate": {
+          "numerator": 69,
+          "denominator": 98,
+          "rate": 0.7041,
+          "status": "ok",
+          "unit": "recovery_turns"
+        },
+        "m4_next_turn_env_progress_rate": {
+          "numerator": 69,
+          "denominator": 98,
+          "rate": 0.7041,
+          "status": "ok",
+          "unit": "recovery_turns"
+        },
+        "m4_next_turn_obs_changed_rate": {
+          "numerator": 68,
+          "denominator": 98,
+          "rate": 0.6939,
+          "status": "ok",
+          "unit": "recovery_turns"
+        },
+        "m4_next_turn_repeat_raw_error_rate": {
+          "numerator": 9,
+          "denominator": 98,
+          "rate": 0.0918,
+          "status": "ok",
+          "unit": "recovery_turns"
+        },
+        "m4_next_turn_reintercepted_rate": {
+          "numerator": 26,
+          "denominator": 98,
+          "rate": 0.2653,
+          "status": "ok",
+          "unit": "recovery_turns"
+        },
+        "m4_next_turn_repeat_error_rate": {
+          "numerator": 26,
+          "denominator": 98,
+          "rate": 0.2653,
+          "status": "ok",
+          "unit": "recovery_turns"
+        },
+        "m4_episodes_with_recovery_eventually_succeeded": 9,
+        "m5_buy_remind_opportunities": 0,
+        "m5_next_turn_env_accepted_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "status": "empty_denominator",
+          "unit": "remind_turns"
+        },
+        "m5_next_turn_env_progress_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "status": "empty_denominator",
+          "unit": "remind_turns"
+        },
+        "budget_exhaustion_abort_rate": {
+          "numerator": 10,
+          "denominator": 256,
+          "rate": 0.0391,
+          "status": "ok",
+          "unit": "episodes"
+        },
+        "server_unsafe_abort_rate": {
+          "numerator": 0,
+          "denominator": 256,
+          "rate": 0.0,
+          "status": "ok",
+          "unit": "episodes"
+        },
+        "causality_note": "`m4_next_turn_raw_valid_rate` excludes M1 format repairs (`m4_next_turn_executable_after_m1_rate` / legacy `m4_next_turn_valid_action_rate` includes them); `m4_next_turn_env_accepted_rate` (legacy `m4_next_turn_env_progress_rate`) measures server acceptance (`action_valid=True`), while `m4_next_turn_obs_changed_rate` checks actual raw observation change; `m4_next_turn_repeat_raw_error_rate` separates raw model errors from valid actions re-intercepted by loop guard (`m4_next_turn_reintercepted_rate`)."
+      },
+      "system_outcomes_and_cost": {
+        "system_success_rate": {
+          "numerator": 155,
+          "denominator": 256,
+          "rate": 0.6055,
+          "status": "ok",
+          "unit": "episodes"
+        },
+        "system_invalid_termination_rate": {
+          "numerator": 5,
+          "denominator": 256,
+          "rate": 0.0195,
+          "status": "ok",
+          "unit": "episodes"
+        },
+        "system_malformed_termination_rate": {
+          "numerator": 0,
+          "denominator": 256,
+          "rate": 0.0,
+          "status": "ok",
+          "unit": "episodes"
+        },
+        "system_loop_abort_rate": {
+          "numerator": 5,
+          "denominator": 256,
+          "rate": 0.0195,
+          "status": "ok",
+          "unit": "episodes"
+        },
+        "system_server_unsafe_abort_rate": {
+          "numerator": 0,
+          "denominator": 256,
+          "rate": 0.0,
+          "status": "ok",
+          "unit": "episodes"
+        },
+        "mean_generation_turns": 9.246,
+        "mean_env_steps": 8.82,
+        "mean_non_env_generation_turns": 0.426,
+        "mean_extra_recovery_turns": 0.426,
+        "metric_note": "`system_invalid_termination_rate` (and legacy `invalid_action_rate`) measures episode-level termination due to invalid actions, NOT the model's raw invalid-action generation rate. `mean_non_env_generation_turns` (legacy alias `mean_extra_recovery_turns`) is the observed difference `mean_generation_turns - mean_env_steps` (local/intercepted turns), NOT a counterfactual causal extra-cost estimate relative to V1."
+      }
+    },
+    "capability_slices": {
+      "option_complexity": {
+        "single_opt": {
+          "n": 194,
+          "r_succ": 0.6443,
+          "r_finish": 0.8247,
+          "r_option": 0.6649,
+          "r_attribute": 0.7401
+        },
+        "multi_opt": {
+          "n": 62,
+          "r_succ": 0.4839,
+          "r_finish": 0.6774,
+          "r_option": 0.5538,
+          "r_attribute": 0.6694
+        }
+      },
+      "price_jump_risk": {
+        "opt_exceeds_budget": {
+          "n": 79,
+          "r_succ": 0.5316,
+          "r_finish": 0.7595,
+          "r_option": 0.5802,
+          "r_attribute": 0.6922
+        },
+        "within_budget": {
+          "n": 177,
+          "r_succ": 0.6384,
+          "r_finish": 0.8023,
+          "r_option": 0.6638,
+          "r_attribute": 0.7367
+        }
+      },
+      "price_jump_risk_p1_aligned": {
+        "opt_exceeds_budget_102pct": {
+          "n": 68,
+          "r_succ": 0.5147,
+          "r_finish": 0.75,
+          "r_option": 0.5711,
+          "r_attribute": 0.6902
+        },
+        "within_budget_102pct": {
+          "n": 188,
+          "r_succ": 0.6383,
+          "r_finish": 0.8032,
+          "r_option": 0.6622,
+          "r_attribute": 0.7348
+        }
+      },
+      "domain_zh": {
+        "休闲娱乐文教": {
+          "n": 32,
+          "r_succ": 0.5,
+          "r_finish": 0.7188,
+          "r_option": 0.5938,
+          "r_attribute": 0.6204
+        },
+        "家居家装": {
+          "n": 40,
+          "r_succ": 0.525,
+          "r_finish": 0.775,
+          "r_option": 0.5875,
+          "r_attribute": 0.7225
+        },
+        "家用电器数码": {
+          "n": 29,
+          "r_succ": 0.6207,
+          "r_finish": 0.8276,
+          "r_option": 0.6207,
+          "r_attribute": 0.7611
+        },
+        "服饰鞋包饰品": {
+          "n": 30,
+          "r_succ": 0.7,
+          "r_finish": 0.8667,
+          "r_option": 0.7333,
+          "r_attribute": 0.7752
+        },
+        "母婴儿童": {
+          "n": 18,
+          "r_succ": 0.6667,
+          "r_finish": 0.8333,
+          "r_option": 0.6667,
+          "r_attribute": 0.7778
+        },
+        "生产材料农用品": {
+          "n": 33,
+          "r_succ": 0.5455,
+          "r_finish": 0.7273,
+          "r_option": 0.5455,
+          "r_attribute": 0.6263
+        },
+        "美妆个护健康": {
+          "n": 33,
+          "r_succ": 0.697,
+          "r_finish": 0.8182,
+          "r_option": 0.7374,
+          "r_attribute": 0.798
+        },
+        "运动户外交通": {
+          "n": 20,
+          "r_succ": 0.65,
+          "r_finish": 0.8,
+          "r_option": 0.65,
+          "r_attribute": 0.75
+        },
+        "食品饮品": {
+          "n": 21,
+          "r_succ": 0.619,
+          "r_finish": 0.7619,
+          "r_option": 0.6429,
+          "r_attribute": 0.7143
+        }
+      }
+    },
+    "slice_definitions": {
+      "price_jump_risk": "task_governance definition: substring-fallback option-price match & any goal option price > verbal_budget (no tolerance)",
+      "price_jump_risk_p1_aligned": "Phase I retrospective definition: exact option-price match & max(goal_opt_prices) > stated_budget * 1.02"
+    }
+  },
+  "paired_comparison": {
+    "common_tasks": 256,
+    "baseline_only_tasks": 0,
+    "candidate_only_tasks": 0,
+    "terminal_metric_deltas": {
+      "r_loose": 0.0298,
+      "r_strict": 0.038,
+      "r_succ": 0.0391,
+      "r_finish": 0.0,
+      "r_category": 0.0039,
+      "r_attribute": 0.0225,
+      "r_option": 0.0423,
+      "r_price": 0.0234
+    },
+    "r_succ_fixed_count": 39,
+    "r_succ_broken_count": 29,
+    "r_succ_mcnemar_p": 0.27499,
+    "r_succ_bootstrap_95ci": [
+      -0.0234,
+      0.1016
+    ],
+    "shared_finished_conditional": {
+      "common_finished_count": 169,
+      "methodological_note": "Conditioning on r_finish_A == 1 and r_finish_B == 1 mitigates survivorship shift from finish-rate changes, but does NOT eliminate all selection bias; interpret alongside full-set paired deltas.",
+      "metrics": {
+        "r_succ": {
+          "baseline": 0.7515,
+          "candidate": 0.7929,
+          "delta": 0.0414
+        },
+        "r_category": {
+          "baseline": 0.997,
+          "candidate": 1.0,
+          "delta": 0.003
+        },
+        "r_attribute": {
+          "baseline": 0.8955,
+          "candidate": 0.9248,
+          "delta": 0.0293
+        },
+        "r_option": {
+          "baseline": 0.7712,
+          "candidate": 0.8274,
+          "delta": 0.0562
+        },
+        "r_price": {
+          "baseline": 0.9704,
+          "candidate": 0.9941,
+          "delta": 0.0237
+        }
+      }
+    },
+    "taxonomy_transition": {
+      "common_tasks": 256,
+      "fixed": 39,
+      "broken": 29,
+      "matrix": {
+        "attribute_mismatch->attribute_mismatch": 11,
+        "attribute_mismatch->context_limit": 1,
+        "attribute_mismatch->option_mismatch": 3,
+        "attribute_mismatch->step_limit_loop": 5,
+        "attribute_mismatch->success": 14,
+        "context_limit->attribute_mismatch": 1,
+        "context_limit->step_limit_loop": 1,
+        "invalid_action->attribute_mismatch": 1,
+        "invalid_action->step_limit_loop": 1,
+        "invalid_action->success": 3,
+        "option_mismatch->invalid_action": 1,
+        "option_mismatch->option_mismatch": 10,
+        "option_mismatch->step_limit_loop": 7,
+        "option_mismatch->success": 3,
+        "step_limit_loop->attribute_mismatch": 5,
+        "step_limit_loop->context_limit": 2,
+        "step_limit_loop->invalid_action": 2,
+        "step_limit_loop->option_mismatch": 5,
+        "step_limit_loop->step_limit_loop": 15,
+        "step_limit_loop->success": 18,
+        "success->attribute_mismatch": 8,
+        "success->context_limit": 2,
+        "success->invalid_action": 2,
+        "success->option_mismatch": 3,
+        "success->step_limit_loop": 14,
+        "success->success": 116,
+        "wrong_category->context_limit": 1,
+        "wrong_category->success": 1
+      }
+    },
+    "regressed_task_ids": [
+      "599920730998",
+      "641138468407",
+      "647979536545",
+      "673301646615",
+      "699412033778",
+      "719915979132",
+      "722086785729",
+      "724227893835",
+      "734036741429",
+      "736280939822",
+      "740611115597",
+      "759057493364",
+      "766038823771",
+      "870738369013",
+      "871909265581",
+      "889386302538",
+      "890218958711",
+      "907535852053",
+      "909510491515",
+      "910240262271",
+      "918459141365",
+      "922606531114",
+      "923074476451",
+      "923183536996",
+      "924978439036",
+      "925838059590",
+      "934145604399",
+      "943592102498",
+      "945283300261"
+    ],
+    "recovered_task_ids": [
+      "544199524177",
+      "565485386906",
+      "579331391150",
+      "619815960182",
+      "649714847802",
+      "672021524079",
+      "675330080579",
+      "680636956579",
+      "691630498425",
+      "696620019115",
+      "704807079417",
+      "749077778296",
+      "785358970227",
+      "787724238231",
+      "802573567565",
+      "807364153737",
+      "815457457947",
+      "834362879308",
+      "839070150759",
+      "852163258368",
+      "857591819780",
+      "862204127062",
+      "862410613927",
+      "880288558027",
+      "891723786306",
+      "899987259674",
+      "902111942175",
+      "902500097716",
+      "913172309552",
+      "919780419571",
+      "925430609623",
+      "926459491278",
+      "927943404744",
+      "929528243295",
+      "935379874028",
+      "937748723922",
+      "938194201395",
+      "940536162142",
+      "942927624257"
+    ]
+  }
+}

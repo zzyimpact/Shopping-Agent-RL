@@ -1,0 +1,138 @@
+{
+  "schema_version": "stage_a_retrospective_delivery_manifest_v1.0",
+  "generated_at": "2026-12-21T12:10:31.668019+00:00",
+  "consistency_checks": {
+    "data_profile_exact_tokens": {
+      "status": "PASS",
+      "phase1_tokens": 922052,
+      "view3_rev1_tokens": 43221,
+      "view_a4b_rev1_tokens": 98022
+    },
+    "per_task_alignment": {
+      "status": "PASS",
+      "dev256_unique_tasks": 256,
+      "dev256_aligned_trajectories": 2816,
+      "phase1_test1343_tasks": 1343,
+      "overlap_dev256_vs_test1343": 0
+    },
+    "transition_4x4_conservation": {
+      "status": "PASS",
+      "pairs_verified": 19,
+      "flagship_e1_to_m1_s1_wb_to_succ": 26,
+      "flagship_e1_to_m1_s1_succ_to_nb": 23
+    },
+    "capability_matrix_cross_check": {
+      "status": "PASS",
+      "runs_verified": 11
+    },
+    "casebook_integrity": {
+      "status": "PASS",
+      "cases_verified": 15
+    },
+    "figures_and_html": {
+      "status": "PASS",
+      "figures_count": 6,
+      "formats": [
+        "png",
+        "svg",
+        "pdf"
+      ],
+      "interactive_html_bytes": 723540,
+      "fig02_row_index_rows": 256
+    },
+    "authoritative_docs": {
+      "status": "PASS",
+      "count": 6
+    }
+  },
+  "review_zip": {
+    "zip_path": "/Users/zzy/Desktop/Coding/shop-rl/Phase2-StageA-Retrospective-Review.zip",
+    "size_bytes": 6636353,
+    "sha256": "e2d82f0093a6334055276a5e0a06273408b7d8fdf9c744a76eb3b6d8f734583c",
+    "file_count": 39,
+    "crc_testzip": "PASS",
+    "full_extract_verify": "PASS",
+    "secret_scan_hits": 0,
+    "member_sha256": {
+      "STAGE_A_RETROSPECTIVE_EXECUTIVE_SUMMARY.md": "7493712bbba6b067fbd70caac56a5a8a1546652fda7e12ed6d915b137d85f884",
+      "docs/phase2/STAGE_A_COMPREHENSIVE_RETROSPECTIVE_REPORT.md": "a3261e0e858c77b5dac58878ffdec5b08a87453f3212386c500bf0ec6384e9bb",
+      "docs/phase2/README.md": "701474dbeb8c7cb05f55e73ef9858eba0193bb0a1b6397f3b882478879ef01e8",
+      "collab/phase2/STATUS.md": "45220ace4440b57e4089e7f15e1e4628fa29f3a1c527bdb49264aae8779c6c2f",
+      "experiments/phase2/stage_a_retrospective/STAGE_A_NEXT_STEP_ROADMAP_MEMO.md": "1281edbb4b1d26bed95b46c94b2fb880e17d78ddee9dccd23c208e79d89d1eee",
+      "experiments/phase2/stage_a_retrospective/evidence_index.md": "acac0dc1f83a55a6b2260d7609dbfc64797b55490ca47b26c538dd78b7035b27",
+      "experiments/phase2/stage_a_retrospective/evidence_index.json": "190901a7170b613daa05fcd8120aa8d62408f36ff4076fc629bd90d1aee3075c",
+      "experiments/phase2/stage_a_retrospective/README.md": "f6427fda1ae52f3a3feadc41b19f4183f2660f1a2461769e174499f41c22f50b",
+      "experiments/phase2/stage_a_retrospective/capability_analysis/unified_capability_matrix.csv": "a35f044f42c4799147ac779b71652236591cf5f64c7e1a46748e8527932f35f0",
+      "experiments/phase2/stage_a_retrospective/capability_analysis/difficulty_and_slice_breakdown.csv": "2f651939c60a586e8173900129decadc034b89d5eb2ddba221c077d197663a25",
+      "experiments/phase2/stage_a_retrospective/capability_analysis/task_flip_and_4x4_transitions.csv": "a1de048c28483baa3babc37891646b559252f31ca668896a7ba82a6e4c722da7",
+      "experiments/phase2/stage_a_retrospective/data_profile/three_ratios_comparison.csv": "6e4804ee630a35a84dc59355742d935c2613e54be887bff324453a7b9269722b",
+      "experiments/phase2/stage_a_retrospective/data_profile/behavior_chains_supervision.csv": "325f2bb04ac6b1a8bd7889a97021020abcb31e5ad618e3b4e2eb07cc9e4d28e0",
+      "experiments/phase2/stage_a_retrospective/figures/interactive_task_explorer.html": "b29d8ee85c59d63eddef143a1278d798fcfa158fe4a1f0ec6697edbb529d07fa",
+      "experiments/phase2/stage_a_retrospective/figures/chart_source_data/row_index_map_fig02.csv": "661370141325766284b47aa610b4361a7d7a036ce63ed941d8f38d4cfa615ece",
+      "experiments/phase2/stage_a_retrospective/figures/fig01_stage_a_research_lineage.pdf": "7319b8d0944566072cf4545028ea3ddfd6a826ff1a40c91c5f4f46df8b261336",
+      "experiments/phase2/stage_a_retrospective/figures/fig01_stage_a_research_lineage.png": "8ba830bddf709f6906c09e70d4a1aefd04b9eee9b6144d6239c25d3db84b5cd3",
+      "experiments/phase2/stage_a_retrospective/figures/fig01_stage_a_research_lineage.svg": "693cf524096a8cb28dc86c0482dd2797708c2f9e11148300691a279d908c1f35",
+      "experiments/phase2/stage_a_retrospective/figures/fig02_per_task_outcome_matrix_256x11.pdf": "98d46779a6e02e68f47e078c9ca2298103df430ff0f3f373963651d6f0f79b37",
+      "experiments/phase2/stage_a_retrospective/figures/fig02_per_task_outcome_matrix_256x11.png": "e972896b3bdea285c192e2b0b35b798f26d6ab11600b04102b96fd8760554c29",
+      "experiments/phase2/stage_a_retrospective/figures/fig02_per_task_outcome_matrix_256x11.svg": "e599d479f346609956e35912449be5183a1782ddbfbc7af00f1123a031ae683e",
+      "experiments/phase2/stage_a_retrospective/figures/fig03_difficulty_and_slice_comparison.pdf": "cd8ff5dbe65b203a3d68e069cda232725fb3567ef30ebb99753b4eb102086f4b",
+      "experiments/phase2/stage_a_retrospective/figures/fig03_difficulty_and_slice_comparison.png": "d72347bd20e351c7ca3c6d0dc2ac5ec8b094058e19e6b5e378495c882cfc1f61",
+      "experiments/phase2/stage_a_retrospective/figures/fig03_difficulty_and_slice_comparison.svg": "8872c9067e8c462a5aebe19b8250701a0aa5c9a0248725c30d3256e1fe9df084",
+      "experiments/phase2/stage_a_retrospective/figures/fig04_task_flip_and_4x4_transitions.pdf": "e5d1a7f59d609823c023602ed43a571a2576dbc4093b1bdf31114f5cae811972",
+      "experiments/phase2/stage_a_retrospective/figures/fig04_task_flip_and_4x4_transitions.png": "1c81f9643dc8f97d64f5888f1fd156069ddda018fec4b75361645586a69ad53a",
+      "experiments/phase2/stage_a_retrospective/figures/fig04_task_flip_and_4x4_transitions.svg": "9561933f29ed2c67b065bfd55f4f49e4b13d73584f56ba79458a5d77e7a08d18",
+      "experiments/phase2/stage_a_retrospective/figures/fig05_terminal_composition_and_pendulum.pdf": "c23a9d3d947d92054f0e032315c602a4555340f5b77cbe79cbffba1ee8e5e805",
+      "experiments/phase2/stage_a_retrospective/figures/fig05_terminal_composition_and_pendulum.png": "b47dab785a998090b48ef83ef3e44e5b5fd239515ca0e7ad99691c171673af16",
+      "experiments/phase2/stage_a_retrospective/figures/fig05_terminal_composition_and_pendulum.svg": "77a5932c84f370a4357eb69661e6a84478c485e575b3484d7d5eb1ee4ae09730",
+      "experiments/phase2/stage_a_retrospective/figures/fig06_training_data_priors_and_dose_response.pdf": "be8aee6a4cfd5d6dcbdaf5250d4748bc9ab8f467bff96b8ba98af8657cf22854",
+      "experiments/phase2/stage_a_retrospective/figures/fig06_training_data_priors_and_dose_response.png": "3e634572100bb7b18c944067ef9862260e1819cfe7149accc5a0ba99d9ee3bbf",
+      "experiments/phase2/stage_a_retrospective/figures/fig06_training_data_priors_and_dose_response.svg": "7b7a7510b11acb4a327a9b9c9124e2d21cb9659d2bbacb5e22e0a2e3c9414997",
+      "experiments/phase2/stage_a_retrospective/scripts/01_build_training_data_profiles.py": "23af71701bbd90c7ae4e69dd9295f77857f1fe761ac2e2b296f019711ce080ff",
+      "experiments/phase2/stage_a_retrospective/scripts/02_build_per_task_alignment_and_capabilities.py": "7b14b4473d6cd43538e5d6433d109e8b821f2e49af30a59d59f716869367e863",
+      "experiments/phase2/stage_a_retrospective/scripts/03_deep_data_to_behavior_and_casebook.py": "45860849e3a4af151c0cc8538623bc7b64e5a07d55a1b64a11e3f68ffb40e620",
+      "experiments/phase2/stage_a_retrospective/scripts/04_generate_visualizations.py": "bf986480cbea868455b5a6424ef6d91d10f1870382e59a80628776a8e72a9f91",
+      "experiments/phase2/stage_a_retrospective/scripts/05_build_interactive_html.py": "903f72ee492777a80b757f17461f94faebf5b832482dcfd7f5a5d68f991c84b3",
+      "experiments/phase2/stage_a_retrospective/scripts/06_verify_and_build_delivery_zips.py": "562fbc2a9a4f37fba13b51513e485cb7606951f2c9073955158cba209decd8bb"
+    }
+  },
+  "evidence_zip": {
+    "zip_path": "/Users/zzy/Desktop/Coding/shop-rl/Phase2-StageA-Retrospective-Evidence.zip",
+    "size_bytes": 355773,
+    "sha256": "4a97f67d113b6a145b9d3e3f67b9b9c09ca73e23d7a42229316e5c9190261ae4",
+    "file_count": 29,
+    "crc_testzip": "PASS",
+    "full_extract_verify": "PASS",
+    "secret_scan_hits": 0,
+    "member_sha256": {
+      "experiments/phase2/stage_a_retrospective/README.md": "f6427fda1ae52f3a3feadc41b19f4183f2660f1a2461769e174499f41c22f50b",
+      "experiments/phase2/stage_a_retrospective/evidence_index.json": "190901a7170b613daa05fcd8120aa8d62408f36ff4076fc629bd90d1aee3075c",
+      "experiments/phase2/stage_a_retrospective/evidence_index.md": "acac0dc1f83a55a6b2260d7609dbfc64797b55490ca47b26c538dd78b7035b27",
+      "experiments/phase2/stage_a_retrospective/data_profile/behavior_chains_supervision.csv": "325f2bb04ac6b1a8bd7889a97021020abcb31e5ad618e3b4e2eb07cc9e4d28e0",
+      "experiments/phase2/stage_a_retrospective/data_profile/behavior_chains_supervision.json": "640b4a1a8041c93f526d8fb91916241f68f2613eea6ad8e3e6a35d8bc4056fd9",
+      "experiments/phase2/stage_a_retrospective/data_profile/masked_vs_unmasked_context_audit.json": "23398213121a1f75cb3934a370351836ca1f9f5ea59aa987d6e7f60855309f23",
+      "experiments/phase2/stage_a_retrospective/data_profile/three_ratios_comparison.csv": "6e4804ee630a35a84dc59355742d935c2613e54be887bff324453a7b9269722b",
+      "experiments/phase2/stage_a_retrospective/data_profile/three_ratios_comparison.json": "5d597487dfb9541da807c82b6cdff963b9e16fd6c30add62b5750dff660f1993",
+      "experiments/phase2/stage_a_retrospective/data_profile/training_datasets_profile.json": "e09b274c2c0cf75eb07efde70d53164f2f099c00d4d0ebb36a9073e1acbf36cb",
+      "experiments/phase2/stage_a_retrospective/capability_analysis/data_to_behavior_links.json": "a7aef03d3a11c9ae981631b374455522a10534125863ea6d15f46e0de5262eae",
+      "experiments/phase2/stage_a_retrospective/capability_analysis/difficulty_and_slice_breakdown.csv": "2f651939c60a586e8173900129decadc034b89d5eb2ddba221c077d197663a25",
+      "experiments/phase2/stage_a_retrospective/capability_analysis/difficulty_and_slice_breakdown.json": "b0844cda288b765faf68965d72e7e3846f27765bb5d17e865387b1cdafc6d08c",
+      "experiments/phase2/stage_a_retrospective/capability_analysis/per_task_alignment_dev256.csv": "a8e98c36099e2f23fd964392d8613665ebaccfff36d85b1a65e23f1a5c3de48e",
+      "experiments/phase2/stage_a_retrospective/capability_analysis/per_task_alignment_dev256.json": "46235ab898b9c4eada92535049de6eb5d5c49c62046523af2e427188d28d7299",
+      "experiments/phase2/stage_a_retrospective/capability_analysis/per_task_alignment_phase1_test1343_summary.json": "cb2ddda29b624cbcc88f6d8b6a33cc7784b36c665be33c1386af2a4034c428c1",
+      "experiments/phase2/stage_a_retrospective/capability_analysis/representative_trajectories_casebook.json": "db3697399f652a0845b65ea192a6a533f6afb20388d6ea6884d3e8c40c147196",
+      "experiments/phase2/stage_a_retrospective/capability_analysis/task_flip_and_4x4_transitions.csv": "a1de048c28483baa3babc37891646b559252f31ca668896a7ba82a6e4c722da7",
+      "experiments/phase2/stage_a_retrospective/capability_analysis/task_flip_and_4x4_transitions.json": "d9773c3ba4e3738eb3b65086fafab57c231451dfd2a5770307b0c5ba42dab417",
+      "experiments/phase2/stage_a_retrospective/capability_analysis/unified_capability_matrix.csv": "a35f044f42c4799147ac779b71652236591cf5f64c7e1a46748e8527932f35f0",
+      "experiments/phase2/stage_a_retrospective/capability_analysis/unified_capability_matrix.json": "fddf4884590fa6b9ca6d023ee2120e44e9314855aa4f75c78c440bca44617303",
+      "experiments/phase2/stage_a_retrospective/figures/chart_source_data/chart_source_summary.json": "59783274840ae962a55c1d50a5cb8965c466d52221109c73a5d3315f97272f3b",
+      "experiments/phase2/stage_a_retrospective/figures/chart_source_data/row_index_map_fig02.csv": "661370141325766284b47aa610b4361a7d7a036ce63ed941d8f38d4cfa615ece",
+      "experiments/phase2/stage_a_retrospective/scripts/01_build_training_data_profiles.py": "23af71701bbd90c7ae4e69dd9295f77857f1fe761ac2e2b296f019711ce080ff",
+      "experiments/phase2/stage_a_retrospective/scripts/02_build_per_task_alignment_and_capabilities.py": "7b14b4473d6cd43538e5d6433d109e8b821f2e49af30a59d59f716869367e863",
+      "experiments/phase2/stage_a_retrospective/scripts/03_deep_data_to_behavior_and_casebook.py": "45860849e3a4af151c0cc8538623bc7b64e5a07d55a1b64a11e3f68ffb40e620",
+      "experiments/phase2/stage_a_retrospective/scripts/04_generate_visualizations.py": "bf986480cbea868455b5a6424ef6d91d10f1870382e59a80628776a8e72a9f91",
+      "experiments/phase2/stage_a_retrospective/scripts/05_build_interactive_html.py": "903f72ee492777a80b757f17461f94faebf5b832482dcfd7f5a5d68f991c84b3",
+      "experiments/phase2/stage_a_retrospective/scripts/06_verify_and_build_delivery_zips.py": "562fbc2a9a4f37fba13b51513e485cb7606951f2c9073955158cba209decd8bb",
+      "experiments/phase2/stage_a_retrospective/EVIDENCE_FILE_HASHES.json": "c3b09bbc84348a12de854b2a69d5ded6eacb8189d319adbc53ebd125ed7114ab"
+    }
+  }
+}

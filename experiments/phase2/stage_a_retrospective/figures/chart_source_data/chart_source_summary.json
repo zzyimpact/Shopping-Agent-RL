@@ -1,0 +1,25 @@
+{
+  "figures": [
+    "fig01_stage_a_research_lineage",
+    "fig02_per_task_outcome_matrix_256x11",
+    "fig03_difficulty_and_slice_comparison",
+    "fig04_task_flip_and_4x4_transitions",
+    "fig05_terminal_composition_and_pendulum",
+    "fig06_training_data_priors_and_dose_response"
+  ],
+  "formats": [
+    "svg",
+    "pdf",
+    "png"
+  ],
+  "fig02_row_count": 256,
+  "source_files": [
+    "experiments/phase2/stage_a_retrospective/capability_analysis/per_task_alignment_dev256.json",
+    "experiments/phase2/stage_a_retrospective/capability_analysis/unified_capability_matrix.json",
+    "experiments/phase2/stage_a_retrospective/capability_analysis/task_flip_and_4x4_transitions.json",
+    "experiments/phase2/stage_a_retrospective/capability_analysis/difficulty_and_slice_breakdown.json",
+    "experiments/phase2/stage_a_retrospective/capability_analysis/data_to_behavior_links.json",
+    "experiments/phase2/stage_a_retrospective/data_profile/training_datasets_profile.json",
+    "experiments/phase2/stage_a_retrospective/data_profile/three_ratios_comparison.json"
+  ]
+}

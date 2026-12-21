@@ -1,0 +1,5 @@
+dataset,n_records,sup_turns,sup_tokens,thought_tok_pct,action_tok_pct,recs_with_sup_buy_pct,recs_without_sup_buy_pct,recs_straight_4step_pct,recs_with_sup_exit_pct,recs_with_sup_exit_no_buy_pct,pd_buy_pct_of_non_opt,pd_exit_pct_of_non_opt,pd_subpage_pct_of_non_opt,buy_to_exit_ratio,buy_to_nonbuy_nav_ratio,init_search_sem_price_noise_pct,thought_caution_mismatch_pct,thought_exit_intent_pct,thought_decisive_buy_pct
+Phase1-Frozen-2659,2659,12570,922052,77.82,20.82,100.0,0.0,70.7,2.86,0.0,90.17,2.78,7.05,32.427,9.169,51.97,4.05,2.43,20.54
+Stage-A3.1-View3-Orig,119,544,47915,83.47,15.39,81.51,18.49,26.05,11.76,0.84,63.4,7.19,29.41,8.818,1.732,54.41,4.41,7.35,20.59
+Stage-A4a-View3-rev1,119,484,43221,82.98,15.9,80.67,19.33,26.05,10.08,0.84,76.19,8.73,15.08,8.727,3.2,54.41,4.13,7.64,20.87
+Stage-A4b-Primary-rev1,248,989,98022,84.48,14.51,74.19,25.81,14.52,28.23,4.44,65.02,25.44,9.54,2.556,1.859,61.36,5.66,12.23,20.32

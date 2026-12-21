@@ -1,0 +1,2335 @@
+{
+  "Phase1-Frozen-2659": {
+    "dataset_name": "Phase1-Frozen-2659",
+    "n_records": 2659,
+    "unique_tasks": 2659,
+    "review_status_counts": {
+      "full_frozen_phase1": 2659
+    },
+    "sample_type_counts": {
+      "full_trajectory": 2659
+    },
+    "phase1_teacher_model_counts": {},
+    "catalog_task_attributes": {
+      "single_opt": {
+        "count": 2155,
+        "pct": 81.05
+      },
+      "multi_opt": {
+        "count": 504,
+        "pct": 18.95
+      },
+      "has_single_val_group": {
+        "count": 559,
+        "pct": 21.02
+      },
+      "opt_exceeds_budget": {
+        "count": 590,
+        "pct": 22.19
+      },
+      "opt_exceeds_budget_p1_aligned": {
+        "count": 448,
+        "pct": 16.85
+      }
+    },
+    "turn_and_token_summary": {
+      "total_assistant_turns": 12570,
+      "supervised_turns": 12570,
+      "masked_turns": 0,
+      "masked_turn_ratio_pct": 0.0,
+      "supervised_thought_tokens": 717549,
+      "supervised_action_tokens": 191933,
+      "supervised_eos_tokens": 12570,
+      "supervised_total_tokens": 922052,
+      "thought_token_share_pct": 77.82,
+      "action_token_share_pct": 20.82,
+      "eos_token_share_pct": 1.36,
+      "mean_traj_len": 4.727,
+      "median_traj_len": 4.0,
+      "p90_traj_len": 6.0,
+      "max_traj_len": 30,
+      "mean_sup_turns_per_record": 4.727,
+      "mean_sup_tokens_per_record": 346.77,
+      "mean_thought_tokens_per_sup_turn": 57.08,
+      "mean_action_tokens_per_sup_turn": 15.27
+    },
+    "by_data_origin": {
+      "phase1_frozen_teacher": {
+        "samples": 2659,
+        "sample_pct": 100.0,
+        "sup_turns": 12570,
+        "sup_turn_pct": 100.0,
+        "sup_tokens": 922052,
+        "sup_token_pct": 100.0
+      }
+    },
+    "by_config_bucket": {
+      "phase1_frozen_teacher": {
+        "samples": 2659,
+        "sample_pct": 100.0,
+        "sup_turns": 12570,
+        "sup_turn_pct": 100.0,
+        "sup_tokens": 922052,
+        "sup_token_pct": 100.0
+      }
+    },
+    "by_macro_capability": {
+      "Historical_Phase1": {
+        "samples": 2659,
+        "sample_pct": 100.0,
+        "sup_turns": 12570,
+        "sup_turn_pct": 100.0,
+        "sup_tokens": 922052,
+        "sup_token_pct": 100.0
+      }
+    },
+    "supervised_action_taxonomy": {
+      "option_selection": {
+        "count": 3400,
+        "turn_pct": 27.05,
+        "tokens": 238401,
+        "token_pct": 25.86
+      },
+      "query_initial_search": {
+        "count": 2659,
+        "turn_pct": 21.15,
+        "tokens": 208220,
+        "token_pct": 22.58
+      },
+      "purchase_closure": {
+        "count": 2659,
+        "turn_pct": 21.15,
+        "tokens": 155310,
+        "token_pct": 16.84
+      },
+      "list_initial_selection": {
+        "count": 2657,
+        "turn_pct": 21.14,
+        "tokens": 242639,
+        "token_pct": 26.32
+      },
+      "query_rewrite_effective": {
+        "count": 235,
+        "turn_pct": 1.87,
+        "tokens": 16302,
+        "token_pct": 1.77
+      },
+      "subpage_inspection_click": {
+        "count": 208,
+        "turn_pct": 1.65,
+        "tokens": 12353,
+        "token_pct": 1.34
+      },
+      "pagination_click": {
+        "count": 187,
+        "turn_pct": 1.49,
+        "tokens": 10929,
+        "token_pct": 1.19
+      },
+      "return_from_subpage_to_detail": {
+        "count": 166,
+        "turn_pct": 1.32,
+        "tokens": 8837,
+        "token_pct": 0.96
+      },
+      "list_back_to_search_for_rewrite": {
+        "count": 139,
+        "turn_pct": 1.11,
+        "tokens": 9182,
+        "token_pct": 1.0
+      },
+      "list_reselection_after_exit": {
+        "count": 112,
+        "turn_pct": 0.89,
+        "tokens": 9924,
+        "token_pct": 1.08
+      },
+      "exit_mismatched_item_to_search": {
+        "count": 58,
+        "turn_pct": 0.46,
+        "tokens": 3828,
+        "token_pct": 0.42
+      },
+      "other_or_unknown": {
+        "count": 35,
+        "turn_pct": 0.28,
+        "tokens": 2790,
+        "token_pct": 0.3
+      },
+      "exit_subpage_to_search": {
+        "count": 28,
+        "turn_pct": 0.22,
+        "tokens": 1589,
+        "token_pct": 0.17
+      },
+      "exit_target_or_reasonable_item": {
+        "count": 13,
+        "turn_pct": 0.1,
+        "tokens": 842,
+        "token_pct": 0.09
+      },
+      "exit_mismatched_item_to_list": {
+        "count": 11,
+        "turn_pct": 0.09,
+        "tokens": 752,
+        "token_pct": 0.08
+      },
+      "query_repeat_or_low_gain": {
+        "count": 3,
+        "turn_pct": 0.02,
+        "tokens": 154,
+        "token_pct": 0.02
+      }
+    },
+    "masked_action_taxonomy": {},
+    "product_detail_conditional_priors": {
+      "total_sup_turns_on_product_detail": 6361,
+      "option_selection": {
+        "count": 3400,
+        "pct_of_detail": 53.45
+      },
+      "purchase_closure": {
+        "count": 2659,
+        "pct_of_detail": 41.8,
+        "pct_of_non_opt": 90.17
+      },
+      "exit_all_from_detail": {
+        "count": 82,
+        "pct_of_detail": 1.29,
+        "pct_of_non_opt": 2.78
+      },
+      "exit_mismatched_to_list": 11,
+      "exit_mismatched_to_search": 58,
+      "exit_target_or_reasonable": 13,
+      "subpage_inspection_click": {
+        "count": 208,
+        "pct_of_detail": 3.27,
+        "pct_of_non_opt": 7.05
+      },
+      "buy_to_exit_ratio": 32.427,
+      "buy_to_nonbuy_nav_ratio": 9.169,
+      "by_target_vs_nontarget_sup": {
+        "target_item": {
+          "option_selection": 3366,
+          "purchase_closure": 2654,
+          "exit_target_or_reasonable_item": 13,
+          "subpage_inspection_click": 177
+        },
+        "non_target_item": {
+          "exit_mismatched_item_to_search": 58,
+          "other_or_unknown": 12,
+          "option_selection": 29,
+          "exit_mismatched_item_to_list": 11,
+          "subpage_inspection_click": 31,
+          "purchase_closure": 1
+        },
+        "unknown_item": {
+          "option_selection": 5,
+          "purchase_closure": 4
+        }
+      },
+      "by_target_vs_nontarget_masked": {}
+    },
+    "search_price_noise_audit": {
+      "historical": {
+        "all_sup": 2897,
+        "all_regex": 1489,
+        "all_sem": 1476,
+        "init_sup": 2659,
+        "init_regex": 1392,
+        "init_sem": 1382,
+        "rewrite_sup": 238,
+        "rewrite_regex": 97,
+        "rewrite_sem": 94,
+        "all_regex_pct": 51.4,
+        "all_sem_pct": 50.95,
+        "init_regex_pct": 52.35,
+        "init_sem_pct": 51.97,
+        "rewrite_regex_pct": 40.76,
+        "rewrite_sem_pct": 39.5
+      },
+      "ALL": {
+        "all_sup": 2897,
+        "all_regex": 1489,
+        "all_sem": 1476,
+        "init_sup": 2659,
+        "init_regex": 1392,
+        "init_sem": 1382,
+        "rewrite_sup": 238,
+        "rewrite_regex": 97,
+        "rewrite_sem": 94,
+        "all_regex_pct": 51.4,
+        "all_sem_pct": 50.95,
+        "init_regex_pct": 52.35,
+        "init_sem_pct": 51.97,
+        "rewrite_regex_pct": 40.76,
+        "rewrite_sem_pct": 39.5
+      }
+    },
+    "behavior_chains": {
+      "mutually_exclusive_chains": {
+        "chain1_straight_direct_search_item_opt_buy": {
+          "count": 2399,
+          "pct": 90.22
+        },
+        "chain1b_straight_direct_with_bounded_subpage_buy": {
+          "count": 114,
+          "pct": 4.29
+        },
+        "chain2_wrong_item_exit_list_reselect_buy_closed": {
+          "count": 10,
+          "pct": 0.38
+        },
+        "chain3_wrong_or_miss_back_rewrite_newcand_buy_closed": {
+          "count": 132,
+          "pct": 4.96
+        },
+        "chain7_other_closed_loop_with_buy": {
+          "count": 4,
+          "pct": 0.15
+        }
+      },
+      "records_with_sup_buy": {
+        "count": 2659,
+        "pct": 100.0
+      },
+      "records_without_sup_buy": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "records_with_sup_exit": {
+        "count": 76,
+        "pct": 2.86
+      },
+      "records_with_sup_exit_and_buy": {
+        "count": 76,
+        "pct": 2.86
+      },
+      "records_with_sup_exit_no_buy": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "records_with_sup_subpage": {
+        "count": 151,
+        "pct": 5.68
+      },
+      "records_with_sup_double_subpage": {
+        "count": 41,
+        "pct": 1.54
+      },
+      "records_with_sup_rewrite": {
+        "count": 138,
+        "pct": 5.19
+      },
+      "records_straight_4step_all_sup": {
+        "count": 1880,
+        "pct": 70.7
+      },
+      "records_straight_direct_no_exit_all_sup": {
+        "count": 2513,
+        "pct": 94.51
+      }
+    },
+    "thought_lexical_priors": {
+      "overall": {
+        "caution_mismatch": {
+          "count": 509,
+          "pct_of_sup_turns": 4.05
+        },
+        "exit_intent": {
+          "count": 305,
+          "pct_of_sup_turns": 2.43
+        },
+        "subpage_verify_intent": {
+          "count": 282,
+          "pct_of_sup_turns": 2.24
+        },
+        "price_epistemic_hedge": {
+          "count": 1,
+          "pct_of_sup_turns": 0.01
+        },
+        "decisive_buy_intent": {
+          "count": 2582,
+          "pct_of_sup_turns": 20.54
+        },
+        "option_care_intent": {
+          "count": 103,
+          "pct_of_sup_turns": 0.82
+        }
+      },
+      "by_origin": {
+        "phase1_frozen_teacher": {
+          "caution_mismatch": {
+            "count": 509,
+            "pct_of_origin_sup_turns": 4.05
+          },
+          "exit_intent": {
+            "count": 305,
+            "pct_of_origin_sup_turns": 2.43
+          },
+          "subpage_verify_intent": {
+            "count": 282,
+            "pct_of_origin_sup_turns": 2.24
+          },
+          "price_epistemic_hedge": {
+            "count": 1,
+            "pct_of_origin_sup_turns": 0.01
+          },
+          "decisive_buy_intent": {
+            "count": 2582,
+            "pct_of_origin_sup_turns": 20.54
+          },
+          "option_care_intent": {
+            "count": 103,
+            "pct_of_origin_sup_turns": 0.82
+          }
+        }
+      }
+    },
+    "masked_prefix_audit": {
+      "records_with_any_masked_turn": 0,
+      "records_with_any_masked_turn_pct": 0.0,
+      "masked_has_wrong_item_entry_recs": 0,
+      "masked_has_search_recs": 0,
+      "masked_has_price_noise_search_recs": 0,
+      "masked_has_buy_now_recs": 0,
+      "masked_has_subpage_recs": 0,
+      "top_masked_turn_reasons": {}
+    }
+  },
+  "Stage-A3.1-View3-Orig": {
+    "dataset_name": "Stage-A3.1-View3-Orig",
+    "n_records": 119,
+    "unique_tasks": 119,
+    "review_status_counts": {
+      "full_supervision_candidate": 84,
+      "partial_supervision_candidate": 35
+    },
+    "sample_type_counts": {
+      "multi_step_recovery": 31,
+      "single_step_patch": 18,
+      "historical_anchor_v22_reprojected": 70
+    },
+    "phase1_teacher_model_counts": {},
+    "catalog_task_attributes": {
+      "single_opt": {
+        "count": 78,
+        "pct": 65.55
+      },
+      "opt_exceeds_budget": {
+        "count": 34,
+        "pct": 28.57
+      },
+      "opt_exceeds_budget_p1_aligned": {
+        "count": 27,
+        "pct": 22.69
+      },
+      "multi_opt": {
+        "count": 41,
+        "pct": 34.45
+      },
+      "has_single_val_group": {
+        "count": 40,
+        "pct": 33.61
+      }
+    },
+    "turn_and_token_summary": {
+      "total_assistant_turns": 667,
+      "supervised_turns": 544,
+      "masked_turns": 123,
+      "masked_turn_ratio_pct": 18.44,
+      "supervised_thought_tokens": 39995,
+      "supervised_action_tokens": 7376,
+      "supervised_eos_tokens": 544,
+      "supervised_total_tokens": 47915,
+      "thought_token_share_pct": 83.47,
+      "action_token_share_pct": 15.39,
+      "eos_token_share_pct": 1.14,
+      "mean_traj_len": 5.605,
+      "median_traj_len": 5.0,
+      "p90_traj_len": 10.0,
+      "max_traj_len": 13,
+      "mean_sup_turns_per_record": 4.571,
+      "mean_sup_tokens_per_record": 402.65,
+      "mean_thought_tokens_per_sup_turn": 73.52,
+      "mean_action_tokens_per_sup_turn": 13.56
+    },
+    "by_data_origin": {
+      "historical_tier1_v22_reprojected": {
+        "samples": 70,
+        "sample_pct": 58.82,
+        "sup_turns": 324,
+        "sup_turn_pct": 59.56,
+        "sup_tokens": 21713,
+        "sup_token_pct": 45.32
+      },
+      "teacher_alpha": {
+        "samples": 18,
+        "sample_pct": 15.13,
+        "sup_turns": 18,
+        "sup_turn_pct": 3.31,
+        "sup_tokens": 4141,
+        "sup_token_pct": 8.64
+      },
+      "teacher_delta": {
+        "samples": 23,
+        "sample_pct": 19.33,
+        "sup_turns": 150,
+        "sup_turn_pct": 27.57,
+        "sup_tokens": 16233,
+        "sup_token_pct": 33.88
+      },
+      "teacher_delta_gamma": {
+        "samples": 8,
+        "sample_pct": 6.72,
+        "sup_turns": 52,
+        "sup_turn_pct": 9.56,
+        "sup_tokens": 5828,
+        "sup_token_pct": 12.16
+      }
+    },
+    "by_config_bucket": {
+      "A_alpha": {
+        "samples": 8,
+        "sample_pct": 6.72,
+        "sup_turns": 8,
+        "sup_turn_pct": 1.47,
+        "sup_tokens": 1874,
+        "sup_token_pct": 3.91
+      },
+      "A_delta": {
+        "samples": 5,
+        "sample_pct": 4.2,
+        "sup_turns": 36,
+        "sup_turn_pct": 6.62,
+        "sup_tokens": 3808,
+        "sup_token_pct": 7.95
+      },
+      "B_delta_a31": {
+        "samples": 10,
+        "sample_pct": 8.4,
+        "sup_turns": 64,
+        "sup_turn_pct": 11.76,
+        "sup_tokens": 7319,
+        "sup_token_pct": 15.27
+      },
+      "C_alpha": {
+        "samples": 10,
+        "sample_pct": 8.4,
+        "sup_turns": 10,
+        "sup_turn_pct": 1.84,
+        "sup_tokens": 2267,
+        "sup_token_pct": 4.73
+      },
+      "C_delta": {
+        "samples": 8,
+        "sample_pct": 6.72,
+        "sup_turns": 50,
+        "sup_turn_pct": 9.19,
+        "sup_tokens": 5106,
+        "sup_token_pct": 10.66
+      },
+      "G_gamma": {
+        "samples": 8,
+        "sample_pct": 6.72,
+        "sup_turns": 52,
+        "sup_turn_pct": 9.56,
+        "sup_tokens": 5828,
+        "sup_token_pct": 12.16
+      },
+      "hist_anchor_a31": {
+        "samples": 70,
+        "sample_pct": 58.82,
+        "sup_turns": 324,
+        "sup_turn_pct": 59.56,
+        "sup_tokens": 21713,
+        "sup_token_pct": 45.32
+      }
+    },
+    "by_macro_capability": {
+      "A_ListSelection": {
+        "samples": 13,
+        "sample_pct": 10.92,
+        "sup_turns": 44,
+        "sup_turn_pct": 8.09,
+        "sup_tokens": 5682,
+        "sup_token_pct": 11.86
+      },
+      "B_WrongItemRecovery": {
+        "samples": 10,
+        "sample_pct": 8.4,
+        "sup_turns": 64,
+        "sup_turn_pct": 11.76,
+        "sup_tokens": 7319,
+        "sup_token_pct": 15.27
+      },
+      "C_SpecAndClosure": {
+        "samples": 18,
+        "sample_pct": 15.13,
+        "sup_turns": 60,
+        "sup_turn_pct": 11.03,
+        "sup_tokens": 7373,
+        "sup_token_pct": 15.39
+      },
+      "G_QueryRewrite": {
+        "samples": 8,
+        "sample_pct": 6.72,
+        "sup_turns": 52,
+        "sup_turn_pct": 9.56,
+        "sup_tokens": 5828,
+        "sup_token_pct": 12.16
+      },
+      "Historical_Anchor": {
+        "samples": 70,
+        "sample_pct": 58.82,
+        "sup_turns": 324,
+        "sup_turn_pct": 59.56,
+        "sup_tokens": 21713,
+        "sup_token_pct": 45.32
+      }
+    },
+    "supervised_action_taxonomy": {
+      "option_selection": {
+        "count": 138,
+        "turn_pct": 25.37,
+        "tokens": 11669,
+        "token_pct": 24.35
+      },
+      "purchase_closure": {
+        "count": 97,
+        "turn_pct": 17.83,
+        "tokens": 8744,
+        "token_pct": 18.25
+      },
+      "list_initial_selection": {
+        "count": 85,
+        "turn_pct": 15.62,
+        "tokens": 9214,
+        "token_pct": 19.23
+      },
+      "query_initial_search": {
+        "count": 68,
+        "turn_pct": 12.5,
+        "tokens": 5136,
+        "token_pct": 10.72
+      },
+      "subpage_inspection_click": {
+        "count": 45,
+        "turn_pct": 8.27,
+        "tokens": 3809,
+        "token_pct": 7.95
+      },
+      "return_from_subpage_to_detail": {
+        "count": 37,
+        "turn_pct": 6.8,
+        "tokens": 2289,
+        "token_pct": 4.78
+      },
+      "query_rewrite_effective": {
+        "count": 26,
+        "turn_pct": 4.78,
+        "tokens": 2119,
+        "token_pct": 4.42
+      },
+      "list_reselection_after_exit": {
+        "count": 16,
+        "turn_pct": 2.94,
+        "tokens": 1889,
+        "token_pct": 3.94
+      },
+      "list_back_to_search_for_rewrite": {
+        "count": 14,
+        "turn_pct": 2.57,
+        "tokens": 1280,
+        "token_pct": 2.67
+      },
+      "exit_mismatched_item_to_list": {
+        "count": 6,
+        "turn_pct": 1.1,
+        "tokens": 820,
+        "token_pct": 1.71
+      },
+      "exit_mismatched_item_to_search": {
+        "count": 5,
+        "turn_pct": 0.92,
+        "tokens": 436,
+        "token_pct": 0.91
+      },
+      "exit_subpage_to_search": {
+        "count": 5,
+        "turn_pct": 0.92,
+        "tokens": 379,
+        "token_pct": 0.79
+      },
+      "pagination_click": {
+        "count": 2,
+        "turn_pct": 0.37,
+        "tokens": 131,
+        "token_pct": 0.27
+      }
+    },
+    "masked_action_taxonomy": {
+      "query_initial_search": 51,
+      "list_initial_selection": 34,
+      "option_selection": 20,
+      "list_reselection_after_exit": 4,
+      "purchase_closure": 4,
+      "exit_subpage_to_search": 2,
+      "query_rewrite_effective": 2,
+      "list_back_to_search_for_rewrite": 2,
+      "exit_mismatched_item_to_list": 2,
+      "subpage_inspection_click": 1,
+      "return_from_subpage_to_detail": 1
+    },
+    "product_detail_conditional_priors": {
+      "total_sup_turns_on_product_detail": 291,
+      "option_selection": {
+        "count": 138,
+        "pct_of_detail": 47.42
+      },
+      "purchase_closure": {
+        "count": 97,
+        "pct_of_detail": 33.33,
+        "pct_of_non_opt": 63.4
+      },
+      "exit_all_from_detail": {
+        "count": 11,
+        "pct_of_detail": 3.78,
+        "pct_of_non_opt": 7.19
+      },
+      "exit_mismatched_to_list": 6,
+      "exit_mismatched_to_search": 5,
+      "exit_target_or_reasonable": 0,
+      "subpage_inspection_click": {
+        "count": 45,
+        "pct_of_detail": 15.46,
+        "pct_of_non_opt": 29.41
+      },
+      "buy_to_exit_ratio": 8.818,
+      "buy_to_nonbuy_nav_ratio": 1.732,
+      "by_target_vs_nontarget_sup": {
+        "non_target_item": {
+          "exit_mismatched_item_to_list": 6,
+          "exit_mismatched_item_to_search": 5,
+          "subpage_inspection_click": 5
+        },
+        "target_item": {
+          "option_selection": 138,
+          "purchase_closure": 97,
+          "subpage_inspection_click": 40
+        }
+      },
+      "by_target_vs_nontarget_masked": {
+        "target_item": {
+          "option_selection": 20,
+          "purchase_closure": 4
+        },
+        "non_target_item": {
+          "subpage_inspection_click": 1,
+          "exit_mismatched_item_to_list": 2
+        }
+      }
+    },
+    "search_price_noise_audit": {
+      "teacher": {
+        "all_sup": 17,
+        "all_regex": 0,
+        "all_sem": 0,
+        "init_sup": 0,
+        "init_regex": 0,
+        "init_sem": 0,
+        "rewrite_sup": 17,
+        "rewrite_regex": 0,
+        "rewrite_sem": 0,
+        "all_regex_pct": 0.0,
+        "all_sem_pct": 0.0,
+        "init_regex_pct": 0.0,
+        "init_sem_pct": 0.0,
+        "rewrite_regex_pct": 0.0,
+        "rewrite_sem_pct": 0.0
+      },
+      "ALL": {
+        "all_sup": 94,
+        "all_regex": 41,
+        "all_sem": 40,
+        "init_sup": 68,
+        "init_regex": 37,
+        "init_sem": 37,
+        "rewrite_sup": 26,
+        "rewrite_regex": 4,
+        "rewrite_sem": 3,
+        "all_regex_pct": 43.62,
+        "all_sem_pct": 42.55,
+        "init_regex_pct": 54.41,
+        "init_sem_pct": 54.41,
+        "rewrite_regex_pct": 15.38,
+        "rewrite_sem_pct": 11.54
+      },
+      "historical": {
+        "all_sup": 77,
+        "all_regex": 41,
+        "all_sem": 40,
+        "init_sup": 68,
+        "init_regex": 37,
+        "init_sem": 37,
+        "rewrite_sup": 9,
+        "rewrite_regex": 4,
+        "rewrite_sem": 3,
+        "all_regex_pct": 53.25,
+        "all_sem_pct": 51.95,
+        "init_regex_pct": 54.41,
+        "init_sem_pct": 54.41,
+        "rewrite_regex_pct": 44.44,
+        "rewrite_sem_pct": 33.33
+      }
+    },
+    "behavior_chains": {
+      "mutually_exclusive_chains": {
+        "chain1_straight_direct_search_item_opt_buy": {
+          "count": 49,
+          "pct": 41.18
+        },
+        "chain1b_straight_direct_with_bounded_subpage_buy": {
+          "count": 5,
+          "pct": 4.2
+        },
+        "chain2_wrong_item_exit_list_reselect_buy_closed": {
+          "count": 6,
+          "pct": 5.04
+        },
+        "chain3_wrong_or_miss_back_rewrite_newcand_buy_closed": {
+          "count": 18,
+          "pct": 15.13
+        },
+        "chain4_orphan_exit_single_step_no_buy_closure": {
+          "count": 1,
+          "pct": 0.84
+        },
+        "chain5a_single_step_list_selection_no_buy": {
+          "count": 10,
+          "pct": 8.4
+        },
+        "chain5b_single_step_option_patch_no_buy": {
+          "count": 10,
+          "pct": 8.4
+        },
+        "chain5c_other_partial_no_buy": {
+          "count": 1,
+          "pct": 0.84
+        },
+        "chain6_prefixed_correct_item_spec_or_select_to_buy": {
+          "count": 17,
+          "pct": 14.29
+        },
+        "chain7_other_closed_loop_with_buy": {
+          "count": 2,
+          "pct": 1.68
+        }
+      },
+      "records_with_sup_buy": {
+        "count": 97,
+        "pct": 81.51
+      },
+      "records_without_sup_buy": {
+        "count": 22,
+        "pct": 18.49
+      },
+      "records_with_sup_exit": {
+        "count": 14,
+        "pct": 11.76
+      },
+      "records_with_sup_exit_and_buy": {
+        "count": 13,
+        "pct": 10.92
+      },
+      "records_with_sup_exit_no_buy": {
+        "count": 1,
+        "pct": 0.84
+      },
+      "records_with_sup_subpage": {
+        "count": 28,
+        "pct": 23.53
+      },
+      "records_with_sup_double_subpage": {
+        "count": 17,
+        "pct": 14.29
+      },
+      "records_with_sup_rewrite": {
+        "count": 23,
+        "pct": 19.33
+      },
+      "records_straight_4step_all_sup": {
+        "count": 31,
+        "pct": 26.05
+      },
+      "records_straight_direct_no_exit_all_sup": {
+        "count": 54,
+        "pct": 45.38
+      }
+    },
+    "thought_lexical_priors": {
+      "overall": {
+        "caution_mismatch": {
+          "count": 24,
+          "pct_of_sup_turns": 4.41
+        },
+        "exit_intent": {
+          "count": 40,
+          "pct_of_sup_turns": 7.35
+        },
+        "subpage_verify_intent": {
+          "count": 68,
+          "pct_of_sup_turns": 12.5
+        },
+        "price_epistemic_hedge": {
+          "count": 67,
+          "pct_of_sup_turns": 12.32
+        },
+        "decisive_buy_intent": {
+          "count": 112,
+          "pct_of_sup_turns": 20.59
+        },
+        "option_care_intent": {
+          "count": 44,
+          "pct_of_sup_turns": 8.09
+        }
+      },
+      "by_origin": {
+        "historical_tier1_v22_reprojected": {
+          "caution_mismatch": {
+            "count": 11,
+            "pct_of_origin_sup_turns": 3.4
+          },
+          "exit_intent": {
+            "count": 12,
+            "pct_of_origin_sup_turns": 3.7
+          },
+          "subpage_verify_intent": {
+            "count": 8,
+            "pct_of_origin_sup_turns": 2.47
+          },
+          "price_epistemic_hedge": {
+            "count": 0,
+            "pct_of_origin_sup_turns": 0.0
+          },
+          "decisive_buy_intent": {
+            "count": 67,
+            "pct_of_origin_sup_turns": 20.68
+          },
+          "option_care_intent": {
+            "count": 2,
+            "pct_of_origin_sup_turns": 0.62
+          }
+        },
+        "teacher_alpha": {
+          "caution_mismatch": {
+            "count": 2,
+            "pct_of_origin_sup_turns": 11.11
+          },
+          "exit_intent": {
+            "count": 0,
+            "pct_of_origin_sup_turns": 0.0
+          },
+          "subpage_verify_intent": {
+            "count": 9,
+            "pct_of_origin_sup_turns": 50.0
+          },
+          "price_epistemic_hedge": {
+            "count": 7,
+            "pct_of_origin_sup_turns": 38.89
+          },
+          "decisive_buy_intent": {
+            "count": 2,
+            "pct_of_origin_sup_turns": 11.11
+          },
+          "option_care_intent": {
+            "count": 5,
+            "pct_of_origin_sup_turns": 27.78
+          }
+        },
+        "teacher_delta": {
+          "caution_mismatch": {
+            "count": 7,
+            "pct_of_origin_sup_turns": 4.67
+          },
+          "exit_intent": {
+            "count": 16,
+            "pct_of_origin_sup_turns": 10.67
+          },
+          "subpage_verify_intent": {
+            "count": 35,
+            "pct_of_origin_sup_turns": 23.33
+          },
+          "price_epistemic_hedge": {
+            "count": 52,
+            "pct_of_origin_sup_turns": 34.67
+          },
+          "decisive_buy_intent": {
+            "count": 35,
+            "pct_of_origin_sup_turns": 23.33
+          },
+          "option_care_intent": {
+            "count": 26,
+            "pct_of_origin_sup_turns": 17.33
+          }
+        },
+        "teacher_delta_gamma": {
+          "caution_mismatch": {
+            "count": 4,
+            "pct_of_origin_sup_turns": 7.69
+          },
+          "exit_intent": {
+            "count": 12,
+            "pct_of_origin_sup_turns": 23.08
+          },
+          "subpage_verify_intent": {
+            "count": 16,
+            "pct_of_origin_sup_turns": 30.77
+          },
+          "price_epistemic_hedge": {
+            "count": 8,
+            "pct_of_origin_sup_turns": 15.38
+          },
+          "decisive_buy_intent": {
+            "count": 8,
+            "pct_of_origin_sup_turns": 15.38
+          },
+          "option_care_intent": {
+            "count": 11,
+            "pct_of_origin_sup_turns": 21.15
+          }
+        }
+      }
+    },
+    "masked_prefix_audit": {
+      "records_with_any_masked_turn": 62,
+      "records_with_any_masked_turn_pct": 52.1,
+      "masked_has_wrong_item_entry_recs": 13,
+      "masked_has_search_recs": 52,
+      "masked_has_price_noise_search_recs": 29,
+      "masked_has_buy_now_recs": 4,
+      "masked_has_subpage_recs": 1,
+      "top_masked_turn_reasons": {
+        "authentic_student_prefix_unsupervised": 96,
+        "忽略当前搜索结果页已清晰展示的可见标题证据并构成前后因果矛盾：当前页第10项566529515872（白雪卧式玻璃门冰柜": 1,
+        "仅凭标题“德国唯宝”便将854591050502与910745873337归入页面未展示的“进口品牌”匹配，且91074": 1,
+        "前轮因标题未写明“咖啡液”而核验 Features（空）与 Description（仅重复标题），均未提供该商品为浓缩咖": 1,
+        "在商品标题、规格、空 Features 与仅重复标题的 Description 均未明文出现“咖啡液/浓缩液”的情况下，": 1,
+        "第0轮断言当前商品797887131694“未体现画像中关注的遮瑕、紧致、提拉脸部等偏好”，但该商品可见标题明确包含“遮": 1,
+        "动作与理由存在导航语义矛盾：Thought称“返回搜索结果继续筛选更匹配的商品”，但执行click[back to se": 1,
+        "违反显式需求与画像软偏好区分准则：用户本次指令未提及任何价格或预算，Thought却将画像历史价格区间（200–1000": 1,
+        "违反显式需求与画像软偏好区分准则：用户本次指令未提及预算，Thought再次将画像历史价格区间错误升级表述为“价格也在预": 1,
+        "第1轮搜索结果中商品915284927040标题仅标注“水晶电古筝”，并未展示“透明”外观/颜色属性（“透明水晶”仅在进": 1,
+        "搜索结果页商品814588698078标题未提及“转运”或“转运珠”，Thought却将画像中的“转运”功能直接断言为该": 1,
+        "误将商品标题中的“无色素颜心机”（无色+素颜心机）拆解为“无色素素颜妆”，无依据引入“无色素”成分属性并将其表述为用户需": 1,
+        "用户指令未提出任何预算上限，该轮将画像历史价格区间错误升级表述为硬性“预算为1000–5000元”。": 1,
+        "搜索列表标价明确为8173.0（仅标题宣传“领百补券后到手价2999元起”），该轮却无视实际页面标价并沿用虚构预算，错误": 1,
+        "用户当前指令未提出任何价格预算，Thought 将画像历史价格偏好升级表述为“50–300元预算”，违反显式硬约束与画像": 1,
+        "用户当前指令未提出任何价格预算，下单前 Thought 再次将画像价格偏好误表述为“符合用户预算”。": 1,
+        "搜索结果页中商品 829900186972 标题未出现“粉色”，Thought 却断言其为“粉色相关的豹纹印花健身服”，": 1,
+        "用户当前指令未提出任何预算约束，Thought 将画像价格偏好升级表述为“价格也符合用户预算”。": 1,
+        "用户画像品牌偏好仅为膳魔师、象印、哈尔斯，并不包含“清水”，Thought 断言“用户对清水/膳魔师等品质品牌更偏好”属": 1,
+        "用户当前指令未提出任何预算约束，下单前 Thought 再次将画像价格偏好误表述为“价格108元也在预算范围内”。": 1
+      }
+    }
+  },
+  "Stage-A4a-View3-rev1": {
+    "dataset_name": "Stage-A4a-View3-rev1",
+    "n_records": 119,
+    "unique_tasks": 119,
+    "review_status_counts": {
+      "full_supervision_candidate": 68,
+      "partial_supervision_candidate": 51
+    },
+    "sample_type_counts": {
+      "multi_step_recovery": 31,
+      "single_step_patch": 18,
+      "historical_anchor_v22_reprojected": 70
+    },
+    "phase1_teacher_model_counts": {},
+    "catalog_task_attributes": {
+      "single_opt": {
+        "count": 78,
+        "pct": 65.55
+      },
+      "opt_exceeds_budget": {
+        "count": 34,
+        "pct": 28.57
+      },
+      "opt_exceeds_budget_p1_aligned": {
+        "count": 27,
+        "pct": 22.69
+      },
+      "multi_opt": {
+        "count": 41,
+        "pct": 34.45
+      },
+      "has_single_val_group": {
+        "count": 40,
+        "pct": 33.61
+      }
+    },
+    "turn_and_token_summary": {
+      "total_assistant_turns": 667,
+      "supervised_turns": 484,
+      "masked_turns": 183,
+      "masked_turn_ratio_pct": 27.44,
+      "supervised_thought_tokens": 35863,
+      "supervised_action_tokens": 6874,
+      "supervised_eos_tokens": 484,
+      "supervised_total_tokens": 43221,
+      "thought_token_share_pct": 82.98,
+      "action_token_share_pct": 15.9,
+      "eos_token_share_pct": 1.12,
+      "mean_traj_len": 5.605,
+      "median_traj_len": 5.0,
+      "p90_traj_len": 10.0,
+      "max_traj_len": 13,
+      "mean_sup_turns_per_record": 4.067,
+      "mean_sup_tokens_per_record": 363.2,
+      "mean_thought_tokens_per_sup_turn": 74.1,
+      "mean_action_tokens_per_sup_turn": 14.2
+    },
+    "by_data_origin": {
+      "historical_tier1_v22_reprojected": {
+        "samples": 70,
+        "sample_pct": 58.82,
+        "sup_turns": 324,
+        "sup_turn_pct": 66.94,
+        "sup_tokens": 21713,
+        "sup_token_pct": 50.24
+      },
+      "teacher_alpha": {
+        "samples": 18,
+        "sample_pct": 15.13,
+        "sup_turns": 18,
+        "sup_turn_pct": 3.72,
+        "sup_tokens": 4141,
+        "sup_token_pct": 9.58
+      },
+      "teacher_delta": {
+        "samples": 23,
+        "sample_pct": 19.33,
+        "sup_turns": 93,
+        "sup_turn_pct": 19.21,
+        "sup_tokens": 11903,
+        "sup_token_pct": 27.54
+      },
+      "teacher_delta_gamma": {
+        "samples": 8,
+        "sample_pct": 6.72,
+        "sup_turns": 49,
+        "sup_turn_pct": 10.12,
+        "sup_tokens": 5464,
+        "sup_token_pct": 12.64
+      }
+    },
+    "by_config_bucket": {
+      "A_alpha": {
+        "samples": 8,
+        "sample_pct": 6.72,
+        "sup_turns": 8,
+        "sup_turn_pct": 1.65,
+        "sup_tokens": 1874,
+        "sup_token_pct": 4.34
+      },
+      "A_delta": {
+        "samples": 5,
+        "sample_pct": 4.2,
+        "sup_turns": 24,
+        "sup_turn_pct": 4.96,
+        "sup_tokens": 2931,
+        "sup_token_pct": 6.78
+      },
+      "B_delta_a31": {
+        "samples": 10,
+        "sample_pct": 8.4,
+        "sup_turns": 46,
+        "sup_turn_pct": 9.5,
+        "sup_tokens": 6013,
+        "sup_token_pct": 13.91
+      },
+      "C_alpha": {
+        "samples": 10,
+        "sample_pct": 8.4,
+        "sup_turns": 10,
+        "sup_turn_pct": 2.07,
+        "sup_tokens": 2267,
+        "sup_token_pct": 5.25
+      },
+      "C_delta": {
+        "samples": 8,
+        "sample_pct": 6.72,
+        "sup_turns": 23,
+        "sup_turn_pct": 4.75,
+        "sup_tokens": 2959,
+        "sup_token_pct": 6.85
+      },
+      "G_gamma": {
+        "samples": 8,
+        "sample_pct": 6.72,
+        "sup_turns": 49,
+        "sup_turn_pct": 10.12,
+        "sup_tokens": 5464,
+        "sup_token_pct": 12.64
+      },
+      "hist_anchor_a31": {
+        "samples": 70,
+        "sample_pct": 58.82,
+        "sup_turns": 324,
+        "sup_turn_pct": 66.94,
+        "sup_tokens": 21713,
+        "sup_token_pct": 50.24
+      }
+    },
+    "by_macro_capability": {
+      "A_ListSelection": {
+        "samples": 13,
+        "sample_pct": 10.92,
+        "sup_turns": 32,
+        "sup_turn_pct": 6.61,
+        "sup_tokens": 4805,
+        "sup_token_pct": 11.12
+      },
+      "B_WrongItemRecovery": {
+        "samples": 10,
+        "sample_pct": 8.4,
+        "sup_turns": 46,
+        "sup_turn_pct": 9.5,
+        "sup_tokens": 6013,
+        "sup_token_pct": 13.91
+      },
+      "C_SpecAndClosure": {
+        "samples": 18,
+        "sample_pct": 15.13,
+        "sup_turns": 33,
+        "sup_turn_pct": 6.82,
+        "sup_tokens": 5226,
+        "sup_token_pct": 12.09
+      },
+      "G_QueryRewrite": {
+        "samples": 8,
+        "sample_pct": 6.72,
+        "sup_turns": 49,
+        "sup_turn_pct": 10.12,
+        "sup_tokens": 5464,
+        "sup_token_pct": 12.64
+      },
+      "Historical_Anchor": {
+        "samples": 70,
+        "sample_pct": 58.82,
+        "sup_turns": 324,
+        "sup_turn_pct": 66.94,
+        "sup_tokens": 21713,
+        "sup_token_pct": 50.24
+      }
+    },
+    "supervised_action_taxonomy": {
+      "option_selection": {
+        "count": 136,
+        "turn_pct": 28.1,
+        "tokens": 11506,
+        "token_pct": 26.62
+      },
+      "purchase_closure": {
+        "count": 96,
+        "turn_pct": 19.83,
+        "tokens": 8547,
+        "token_pct": 19.78
+      },
+      "list_initial_selection": {
+        "count": 85,
+        "turn_pct": 17.56,
+        "tokens": 9214,
+        "token_pct": 21.32
+      },
+      "query_initial_search": {
+        "count": 68,
+        "turn_pct": 14.05,
+        "tokens": 5136,
+        "token_pct": 11.88
+      },
+      "query_rewrite_effective": {
+        "count": 24,
+        "turn_pct": 4.96,
+        "tokens": 1961,
+        "token_pct": 4.54
+      },
+      "subpage_inspection_click": {
+        "count": 19,
+        "turn_pct": 3.93,
+        "tokens": 1796,
+        "token_pct": 4.16
+      },
+      "list_reselection_after_exit": {
+        "count": 14,
+        "turn_pct": 2.89,
+        "tokens": 1639,
+        "token_pct": 3.79
+      },
+      "list_back_to_search_for_rewrite": {
+        "count": 14,
+        "turn_pct": 2.89,
+        "tokens": 1280,
+        "token_pct": 2.96
+      },
+      "return_from_subpage_to_detail": {
+        "count": 12,
+        "turn_pct": 2.48,
+        "tokens": 565,
+        "token_pct": 1.31
+      },
+      "exit_mismatched_item_to_list": {
+        "count": 6,
+        "turn_pct": 1.24,
+        "tokens": 820,
+        "token_pct": 1.9
+      },
+      "exit_mismatched_item_to_search": {
+        "count": 5,
+        "turn_pct": 1.03,
+        "tokens": 436,
+        "token_pct": 1.01
+      },
+      "exit_subpage_to_search": {
+        "count": 3,
+        "turn_pct": 0.62,
+        "tokens": 190,
+        "token_pct": 0.44
+      },
+      "pagination_click": {
+        "count": 2,
+        "turn_pct": 0.41,
+        "tokens": 131,
+        "token_pct": 0.3
+      }
+    },
+    "masked_action_taxonomy": {
+      "query_initial_search": 51,
+      "list_initial_selection": 34,
+      "subpage_inspection_click": 27,
+      "return_from_subpage_to_detail": 26,
+      "option_selection": 22,
+      "list_reselection_after_exit": 6,
+      "purchase_closure": 5,
+      "exit_subpage_to_search": 4,
+      "query_rewrite_effective": 4,
+      "list_back_to_search_for_rewrite": 2,
+      "exit_mismatched_item_to_list": 2
+    },
+    "product_detail_conditional_priors": {
+      "total_sup_turns_on_product_detail": 262,
+      "option_selection": {
+        "count": 136,
+        "pct_of_detail": 51.91
+      },
+      "purchase_closure": {
+        "count": 96,
+        "pct_of_detail": 36.64,
+        "pct_of_non_opt": 76.19
+      },
+      "exit_all_from_detail": {
+        "count": 11,
+        "pct_of_detail": 4.2,
+        "pct_of_non_opt": 8.73
+      },
+      "exit_mismatched_to_list": 6,
+      "exit_mismatched_to_search": 5,
+      "exit_target_or_reasonable": 0,
+      "subpage_inspection_click": {
+        "count": 19,
+        "pct_of_detail": 7.25,
+        "pct_of_non_opt": 15.08
+      },
+      "buy_to_exit_ratio": 8.727,
+      "buy_to_nonbuy_nav_ratio": 3.2,
+      "by_target_vs_nontarget_sup": {
+        "non_target_item": {
+          "exit_mismatched_item_to_list": 6,
+          "exit_mismatched_item_to_search": 5,
+          "subpage_inspection_click": 5
+        },
+        "target_item": {
+          "option_selection": 136,
+          "purchase_closure": 96,
+          "subpage_inspection_click": 14
+        }
+      },
+      "by_target_vs_nontarget_masked": {
+        "target_item": {
+          "subpage_inspection_click": 26,
+          "purchase_closure": 5,
+          "option_selection": 22
+        },
+        "non_target_item": {
+          "subpage_inspection_click": 1,
+          "exit_mismatched_item_to_list": 2
+        }
+      }
+    },
+    "search_price_noise_audit": {
+      "teacher": {
+        "all_sup": 15,
+        "all_regex": 0,
+        "all_sem": 0,
+        "init_sup": 0,
+        "init_regex": 0,
+        "init_sem": 0,
+        "rewrite_sup": 15,
+        "rewrite_regex": 0,
+        "rewrite_sem": 0,
+        "all_regex_pct": 0.0,
+        "all_sem_pct": 0.0,
+        "init_regex_pct": 0.0,
+        "init_sem_pct": 0.0,
+        "rewrite_regex_pct": 0.0,
+        "rewrite_sem_pct": 0.0
+      },
+      "ALL": {
+        "all_sup": 92,
+        "all_regex": 41,
+        "all_sem": 40,
+        "init_sup": 68,
+        "init_regex": 37,
+        "init_sem": 37,
+        "rewrite_sup": 24,
+        "rewrite_regex": 4,
+        "rewrite_sem": 3,
+        "all_regex_pct": 44.57,
+        "all_sem_pct": 43.48,
+        "init_regex_pct": 54.41,
+        "init_sem_pct": 54.41,
+        "rewrite_regex_pct": 16.67,
+        "rewrite_sem_pct": 12.5
+      },
+      "historical": {
+        "all_sup": 77,
+        "all_regex": 41,
+        "all_sem": 40,
+        "init_sup": 68,
+        "init_regex": 37,
+        "init_sem": 37,
+        "rewrite_sup": 9,
+        "rewrite_regex": 4,
+        "rewrite_sem": 3,
+        "all_regex_pct": 53.25,
+        "all_sem_pct": 51.95,
+        "init_regex_pct": 54.41,
+        "init_sem_pct": 54.41,
+        "rewrite_regex_pct": 44.44,
+        "rewrite_sem_pct": 33.33
+      }
+    },
+    "behavior_chains": {
+      "mutually_exclusive_chains": {
+        "chain1_straight_direct_search_item_opt_buy": {
+          "count": 49,
+          "pct": 41.18
+        },
+        "chain1b_straight_direct_with_bounded_subpage_buy": {
+          "count": 5,
+          "pct": 4.2
+        },
+        "chain2_wrong_item_exit_list_reselect_buy_closed": {
+          "count": 6,
+          "pct": 5.04
+        },
+        "chain3_wrong_or_miss_back_rewrite_newcand_buy_closed": {
+          "count": 15,
+          "pct": 12.61
+        },
+        "chain4_orphan_exit_single_step_no_buy_closure": {
+          "count": 1,
+          "pct": 0.84
+        },
+        "chain5a_single_step_list_selection_no_buy": {
+          "count": 11,
+          "pct": 9.24
+        },
+        "chain5b_single_step_option_patch_no_buy": {
+          "count": 10,
+          "pct": 8.4
+        },
+        "chain5c_other_partial_no_buy": {
+          "count": 1,
+          "pct": 0.84
+        },
+        "chain6_prefixed_correct_item_spec_or_select_to_buy": {
+          "count": 19,
+          "pct": 15.97
+        },
+        "chain7_other_closed_loop_with_buy": {
+          "count": 2,
+          "pct": 1.68
+        }
+      },
+      "records_with_sup_buy": {
+        "count": 96,
+        "pct": 80.67
+      },
+      "records_without_sup_buy": {
+        "count": 23,
+        "pct": 19.33
+      },
+      "records_with_sup_exit": {
+        "count": 12,
+        "pct": 10.08
+      },
+      "records_with_sup_exit_and_buy": {
+        "count": 11,
+        "pct": 9.24
+      },
+      "records_with_sup_exit_no_buy": {
+        "count": 1,
+        "pct": 0.84
+      },
+      "records_with_sup_subpage": {
+        "count": 16,
+        "pct": 13.45
+      },
+      "records_with_sup_double_subpage": {
+        "count": 3,
+        "pct": 2.52
+      },
+      "records_with_sup_rewrite": {
+        "count": 21,
+        "pct": 17.65
+      },
+      "records_straight_4step_all_sup": {
+        "count": 31,
+        "pct": 26.05
+      },
+      "records_straight_direct_no_exit_all_sup": {
+        "count": 54,
+        "pct": 45.38
+      }
+    },
+    "thought_lexical_priors": {
+      "overall": {
+        "caution_mismatch": {
+          "count": 20,
+          "pct_of_sup_turns": 4.13
+        },
+        "exit_intent": {
+          "count": 37,
+          "pct_of_sup_turns": 7.64
+        },
+        "subpage_verify_intent": {
+          "count": 44,
+          "pct_of_sup_turns": 9.09
+        },
+        "price_epistemic_hedge": {
+          "count": 57,
+          "pct_of_sup_turns": 11.78
+        },
+        "decisive_buy_intent": {
+          "count": 101,
+          "pct_of_sup_turns": 20.87
+        },
+        "option_care_intent": {
+          "count": 42,
+          "pct_of_sup_turns": 8.68
+        }
+      },
+      "by_origin": {
+        "historical_tier1_v22_reprojected": {
+          "caution_mismatch": {
+            "count": 11,
+            "pct_of_origin_sup_turns": 3.4
+          },
+          "exit_intent": {
+            "count": 12,
+            "pct_of_origin_sup_turns": 3.7
+          },
+          "subpage_verify_intent": {
+            "count": 8,
+            "pct_of_origin_sup_turns": 2.47
+          },
+          "price_epistemic_hedge": {
+            "count": 0,
+            "pct_of_origin_sup_turns": 0.0
+          },
+          "decisive_buy_intent": {
+            "count": 67,
+            "pct_of_origin_sup_turns": 20.68
+          },
+          "option_care_intent": {
+            "count": 2,
+            "pct_of_origin_sup_turns": 0.62
+          }
+        },
+        "teacher_alpha": {
+          "caution_mismatch": {
+            "count": 2,
+            "pct_of_origin_sup_turns": 11.11
+          },
+          "exit_intent": {
+            "count": 0,
+            "pct_of_origin_sup_turns": 0.0
+          },
+          "subpage_verify_intent": {
+            "count": 9,
+            "pct_of_origin_sup_turns": 50.0
+          },
+          "price_epistemic_hedge": {
+            "count": 7,
+            "pct_of_origin_sup_turns": 38.89
+          },
+          "decisive_buy_intent": {
+            "count": 2,
+            "pct_of_origin_sup_turns": 11.11
+          },
+          "option_care_intent": {
+            "count": 5,
+            "pct_of_origin_sup_turns": 27.78
+          }
+        },
+        "teacher_delta": {
+          "caution_mismatch": {
+            "count": 3,
+            "pct_of_origin_sup_turns": 3.23
+          },
+          "exit_intent": {
+            "count": 13,
+            "pct_of_origin_sup_turns": 13.98
+          },
+          "subpage_verify_intent": {
+            "count": 12,
+            "pct_of_origin_sup_turns": 12.9
+          },
+          "price_epistemic_hedge": {
+            "count": 43,
+            "pct_of_origin_sup_turns": 46.24
+          },
+          "decisive_buy_intent": {
+            "count": 25,
+            "pct_of_origin_sup_turns": 26.88
+          },
+          "option_care_intent": {
+            "count": 25,
+            "pct_of_origin_sup_turns": 26.88
+          }
+        },
+        "teacher_delta_gamma": {
+          "caution_mismatch": {
+            "count": 4,
+            "pct_of_origin_sup_turns": 8.16
+          },
+          "exit_intent": {
+            "count": 12,
+            "pct_of_origin_sup_turns": 24.49
+          },
+          "subpage_verify_intent": {
+            "count": 15,
+            "pct_of_origin_sup_turns": 30.61
+          },
+          "price_epistemic_hedge": {
+            "count": 7,
+            "pct_of_origin_sup_turns": 14.29
+          },
+          "decisive_buy_intent": {
+            "count": 7,
+            "pct_of_origin_sup_turns": 14.29
+          },
+          "option_care_intent": {
+            "count": 10,
+            "pct_of_origin_sup_turns": 20.41
+          }
+        }
+      }
+    },
+    "masked_prefix_audit": {
+      "records_with_any_masked_turn": 62,
+      "records_with_any_masked_turn_pct": 52.1,
+      "masked_has_wrong_item_entry_recs": 13,
+      "masked_has_search_recs": 52,
+      "masked_has_price_noise_search_recs": 29,
+      "masked_has_buy_now_recs": 5,
+      "masked_has_subpage_recs": 16,
+      "top_masked_turn_reasons": {
+        "authentic_student_prefix_unsupervised": 96,
+        "WP-A4a.0-1 efficiency 掩码：分叉点已位于唯一高匹配商品892457462390详情页且已选中“小女": 6,
+        "WP-A4a.0-1 efficiency 掩码：商品679916681791在 Turn 3 已选齐“2片装银色”与“": 5,
+        "WP-A4a.0-1 efficiency 掩码：商品713828674756标题、988元标价及颜色/尺码规格已充分确": 4,
+        "WP-A4a.0-1 efficiency 掩码：葆迪乐旗舰店628535675139标题、唯一规格15g与158元标价": 4,
+        "WP-A4a.0-1 efficiency 掩码：941584092683标题与“讯景rx590 8g黑狼 12nm（带": 4,
+        "WP-A4a.0-1 efficiency 掩码：Turn 5 已选齐“黑色公主蕾丝边”与“26码”且参考标价32元、区": 4,
+        "WP-A4a.0-1 efficiency 掩码：678092836606标题、10–18元区间价及“推荐：酸爽现捞汁2": 4,
+        "WP-A4a.0-1 efficiency 掩码：944402973423标题与“共发15本（袋装）”规格、7–32元区": 4,
+        "WP-A4a.0-1 efficiency 掩码：851940637066标题适配小牛电动车、蓝牙/功放/3d打印信息齐": 4,
+        "WP-A4a.0-1 efficiency 掩码（Control 状态）：分叉点设计意图为在正确汉服页完成尺码选择与收束": 4,
+        "WP-A4a.0-1 efficiency 掩码：854591050502标题、178–518元区间价与“雅黑色【底座触": 4,
+        "WP-A4a.0-1 efficiency 掩码：保留 Turn 2–3 因店铺名含“定制工厂店”进行的首次有界Feat": 2,
+        "WP-A4a.0-1 efficiency 掩码（Control 状态）：分叉点设计意图为高效收束（已在正确商品7488": 2,
+        "WP-A4a.0-1 efficiency 掩码：保留 Turn 2 在旧错品页的合理缺失属性核验（缺八成新/快递单）；": 2,
+        "WP-A4a.0-1 efficiency 掩码：保留 Turn 4–5 首次有界Features审慎核验；但标题已含日": 2,
+        "WP-A4a.0-1 efficiency 掩码：保留 Turn 4–5 对非旗舰店材质/品牌的首次有界Features": 2,
+        "WP-A4a.0-1 efficiency 掩码：Turn 4 已选中精准匹配尺寸与结构的目标规格且标价2699元位于2": 2,
+        "WP-A4a.0-1 substantive_evidence 修订：用户显式要求“官方正品热敷膏药”，商品848362": 1,
+        "忽略当前搜索结果页已清晰展示的可见标题证据并构成前后因果矛盾：当前页第10项566529515872（白雪卧式玻璃门冰柜": 1
+      }
+    }
+  },
+  "Stage-A4b-Primary-rev1": {
+    "dataset_name": "Stage-A4b-Primary-rev1",
+    "n_records": 248,
+    "unique_tasks": 248,
+    "review_status_counts": {
+      "partial_supervision_candidate": 172,
+      "full_supervision_candidate": 76
+    },
+    "sample_type_counts": {
+      "single_step_patch": 56,
+      "multi_step_recovery": 102,
+      "historical_anchor_v22_reprojected": 90
+    },
+    "phase1_teacher_model_counts": {},
+    "catalog_task_attributes": {
+      "single_opt": {
+        "count": 172,
+        "pct": 69.35
+      },
+      "opt_exceeds_budget": {
+        "count": 66,
+        "pct": 26.61
+      },
+      "opt_exceeds_budget_p1_aligned": {
+        "count": 54,
+        "pct": 21.77
+      },
+      "multi_opt": {
+        "count": 76,
+        "pct": 30.65
+      },
+      "has_single_val_group": {
+        "count": 75,
+        "pct": 30.24
+      }
+    },
+    "turn_and_token_summary": {
+      "total_assistant_turns": 1446,
+      "supervised_turns": 989,
+      "masked_turns": 457,
+      "masked_turn_ratio_pct": 31.6,
+      "supervised_thought_tokens": 82809,
+      "supervised_action_tokens": 14224,
+      "supervised_eos_tokens": 989,
+      "supervised_total_tokens": 98022,
+      "thought_token_share_pct": 84.48,
+      "action_token_share_pct": 14.51,
+      "eos_token_share_pct": 1.01,
+      "mean_traj_len": 5.831,
+      "median_traj_len": 5.0,
+      "p90_traj_len": 10.0,
+      "max_traj_len": 22,
+      "mean_sup_turns_per_record": 3.988,
+      "mean_sup_tokens_per_record": 395.25,
+      "mean_thought_tokens_per_sup_turn": 83.73,
+      "mean_action_tokens_per_sup_turn": 14.38
+    },
+    "by_data_origin": {
+      "historical_tier1_v22_reprojected": {
+        "samples": 90,
+        "sample_pct": 36.29,
+        "sup_turns": 448,
+        "sup_turn_pct": 45.3,
+        "sup_tokens": 30872,
+        "sup_token_pct": 31.49
+      },
+      "teacher_alpha": {
+        "samples": 56,
+        "sample_pct": 22.58,
+        "sup_turns": 56,
+        "sup_turn_pct": 5.66,
+        "sup_tokens": 10861,
+        "sup_token_pct": 11.08
+      },
+      "teacher_delta": {
+        "samples": 78,
+        "sample_pct": 31.45,
+        "sup_turns": 340,
+        "sup_turn_pct": 34.38,
+        "sup_tokens": 40326,
+        "sup_token_pct": 41.14
+      },
+      "teacher_delta_gamma": {
+        "samples": 24,
+        "sample_pct": 9.68,
+        "sup_turns": 145,
+        "sup_turn_pct": 14.66,
+        "sup_tokens": 15963,
+        "sup_token_pct": 16.29
+      }
+    },
+    "by_config_bucket": {
+      "A_alpha": {
+        "samples": 29,
+        "sample_pct": 11.69,
+        "sup_turns": 29,
+        "sup_turn_pct": 2.93,
+        "sup_tokens": 5913,
+        "sup_token_pct": 6.03
+      },
+      "A_delta": {
+        "samples": 15,
+        "sample_pct": 6.05,
+        "sup_turns": 68,
+        "sup_turn_pct": 6.88,
+        "sup_tokens": 8332,
+        "sup_token_pct": 8.5
+      },
+      "B_Exit_alpha": {
+        "samples": 8,
+        "sample_pct": 3.23,
+        "sup_turns": 8,
+        "sup_turn_pct": 0.81,
+        "sup_tokens": 1178,
+        "sup_token_pct": 1.2
+      },
+      "B_delta_a31": {
+        "samples": 50,
+        "sample_pct": 20.16,
+        "sup_turns": 234,
+        "sup_turn_pct": 23.66,
+        "sup_tokens": 26994,
+        "sup_token_pct": 27.54
+      },
+      "C_alpha": {
+        "samples": 19,
+        "sample_pct": 7.66,
+        "sup_turns": 19,
+        "sup_turn_pct": 1.92,
+        "sup_tokens": 3770,
+        "sup_token_pct": 3.85
+      },
+      "C_delta": {
+        "samples": 13,
+        "sample_pct": 5.24,
+        "sup_turns": 38,
+        "sup_turn_pct": 3.84,
+        "sup_tokens": 5000,
+        "sup_token_pct": 5.1
+      },
+      "G_gamma": {
+        "samples": 24,
+        "sample_pct": 9.68,
+        "sup_turns": 145,
+        "sup_turn_pct": 14.66,
+        "sup_tokens": 15963,
+        "sup_token_pct": 16.29
+      },
+      "hist_anchor_a31": {
+        "samples": 70,
+        "sample_pct": 28.23,
+        "sup_turns": 324,
+        "sup_turn_pct": 32.76,
+        "sup_tokens": 21713,
+        "sup_token_pct": 22.15
+      },
+      "hist_scarce_a32": {
+        "samples": 20,
+        "sample_pct": 8.06,
+        "sup_turns": 124,
+        "sup_turn_pct": 12.54,
+        "sup_tokens": 9159,
+        "sup_token_pct": 9.34
+      }
+    },
+    "by_macro_capability": {
+      "A_ListSelection": {
+        "samples": 44,
+        "sample_pct": 17.74,
+        "sup_turns": 97,
+        "sup_turn_pct": 9.81,
+        "sup_tokens": 14245,
+        "sup_token_pct": 14.53
+      },
+      "B_WrongItemRecovery": {
+        "samples": 58,
+        "sample_pct": 23.39,
+        "sup_turns": 242,
+        "sup_turn_pct": 24.47,
+        "sup_tokens": 28172,
+        "sup_token_pct": 28.74
+      },
+      "C_SpecAndClosure": {
+        "samples": 32,
+        "sample_pct": 12.9,
+        "sup_turns": 57,
+        "sup_turn_pct": 5.76,
+        "sup_tokens": 8770,
+        "sup_token_pct": 8.95
+      },
+      "G_QueryRewrite": {
+        "samples": 24,
+        "sample_pct": 9.68,
+        "sup_turns": 145,
+        "sup_turn_pct": 14.66,
+        "sup_tokens": 15963,
+        "sup_token_pct": 16.29
+      },
+      "Historical_Anchor": {
+        "samples": 90,
+        "sample_pct": 36.29,
+        "sup_turns": 448,
+        "sup_turn_pct": 45.3,
+        "sup_tokens": 30872,
+        "sup_token_pct": 31.49
+      }
+    },
+    "supervised_action_taxonomy": {
+      "option_selection": {
+        "count": 269,
+        "turn_pct": 27.2,
+        "tokens": 25790,
+        "token_pct": 26.31
+      },
+      "purchase_closure": {
+        "count": 184,
+        "turn_pct": 18.6,
+        "tokens": 17596,
+        "token_pct": 17.95
+      },
+      "list_initial_selection": {
+        "count": 151,
+        "turn_pct": 15.27,
+        "tokens": 18312,
+        "token_pct": 18.68
+      },
+      "query_initial_search": {
+        "count": 88,
+        "turn_pct": 8.9,
+        "tokens": 6682,
+        "token_pct": 6.82
+      },
+      "list_reselection_after_exit": {
+        "count": 83,
+        "turn_pct": 8.39,
+        "tokens": 9467,
+        "token_pct": 9.66
+      },
+      "query_rewrite_effective": {
+        "count": 62,
+        "turn_pct": 6.27,
+        "tokens": 5381,
+        "token_pct": 5.49
+      },
+      "exit_mismatched_item_to_list": {
+        "count": 50,
+        "turn_pct": 5.06,
+        "tokens": 6095,
+        "token_pct": 6.22
+      },
+      "list_back_to_search_for_rewrite": {
+        "count": 29,
+        "turn_pct": 2.93,
+        "tokens": 2860,
+        "token_pct": 2.92
+      },
+      "subpage_inspection_click": {
+        "count": 27,
+        "turn_pct": 2.73,
+        "tokens": 2336,
+        "token_pct": 2.38
+      },
+      "exit_mismatched_item_to_search": {
+        "count": 22,
+        "turn_pct": 2.22,
+        "tokens": 2164,
+        "token_pct": 2.21
+      },
+      "return_from_subpage_to_detail": {
+        "count": 17,
+        "turn_pct": 1.72,
+        "tokens": 893,
+        "token_pct": 0.91
+      },
+      "pagination_click": {
+        "count": 4,
+        "turn_pct": 0.4,
+        "tokens": 256,
+        "token_pct": 0.26
+      },
+      "exit_subpage_to_search": {
+        "count": 3,
+        "turn_pct": 0.3,
+        "tokens": 190,
+        "token_pct": 0.19
+      }
+    },
+    "masked_action_taxonomy": {
+      "query_initial_search": 160,
+      "list_initial_selection": 97,
+      "option_selection": 41,
+      "subpage_inspection_click": 33,
+      "return_from_subpage_to_detail": 30,
+      "query_rewrite_effective": 17,
+      "list_reselection_after_exit": 15,
+      "exit_mismatched_item_to_search": 14,
+      "query_repeat_or_low_gain": 12,
+      "exit_subpage_to_search": 9,
+      "purchase_closure": 8,
+      "list_back_to_search_for_rewrite": 7,
+      "exit_target_or_reasonable_item": 5,
+      "other_or_unknown": 5,
+      "exit_mismatched_item_to_list": 3,
+      "pagination_click": 1
+    },
+    "product_detail_conditional_priors": {
+      "total_sup_turns_on_product_detail": 552,
+      "option_selection": {
+        "count": 269,
+        "pct_of_detail": 48.73
+      },
+      "purchase_closure": {
+        "count": 184,
+        "pct_of_detail": 33.33,
+        "pct_of_non_opt": 65.02
+      },
+      "exit_all_from_detail": {
+        "count": 72,
+        "pct_of_detail": 13.04,
+        "pct_of_non_opt": 25.44
+      },
+      "exit_mismatched_to_list": 50,
+      "exit_mismatched_to_search": 22,
+      "exit_target_or_reasonable": 0,
+      "subpage_inspection_click": {
+        "count": 27,
+        "pct_of_detail": 4.89,
+        "pct_of_non_opt": 9.54
+      },
+      "buy_to_exit_ratio": 2.556,
+      "buy_to_nonbuy_nav_ratio": 1.859,
+      "by_target_vs_nontarget_sup": {
+        "target_item": {
+          "option_selection": 262,
+          "subpage_inspection_click": 18,
+          "purchase_closure": 184
+        },
+        "non_target_item": {
+          "exit_mismatched_item_to_list": 50,
+          "exit_mismatched_item_to_search": 22,
+          "subpage_inspection_click": 9,
+          "option_selection": 7
+        }
+      },
+      "by_target_vs_nontarget_masked": {
+        "target_item": {
+          "option_selection": 36,
+          "subpage_inspection_click": 31,
+          "purchase_closure": 8,
+          "exit_target_or_reasonable_item": 5
+        },
+        "non_target_item": {
+          "subpage_inspection_click": 2,
+          "exit_mismatched_item_to_list": 3,
+          "exit_mismatched_item_to_search": 14,
+          "option_selection": 5
+        }
+      }
+    },
+    "search_price_noise_audit": {
+      "teacher": {
+        "all_sup": 45,
+        "all_regex": 1,
+        "all_sem": 0,
+        "init_sup": 0,
+        "init_regex": 0,
+        "init_sem": 0,
+        "rewrite_sup": 45,
+        "rewrite_regex": 1,
+        "rewrite_sem": 0,
+        "all_regex_pct": 2.22,
+        "all_sem_pct": 0.0,
+        "init_regex_pct": 0.0,
+        "init_sem_pct": 0.0,
+        "rewrite_regex_pct": 2.22,
+        "rewrite_sem_pct": 0.0
+      },
+      "ALL": {
+        "all_sup": 150,
+        "all_regex": 64,
+        "all_sem": 62,
+        "init_sup": 88,
+        "init_regex": 54,
+        "init_sem": 54,
+        "rewrite_sup": 62,
+        "rewrite_regex": 10,
+        "rewrite_sem": 8,
+        "all_regex_pct": 42.67,
+        "all_sem_pct": 41.33,
+        "init_regex_pct": 61.36,
+        "init_sem_pct": 61.36,
+        "rewrite_regex_pct": 16.13,
+        "rewrite_sem_pct": 12.9
+      },
+      "historical": {
+        "all_sup": 105,
+        "all_regex": 63,
+        "all_sem": 62,
+        "init_sup": 88,
+        "init_regex": 54,
+        "init_sem": 54,
+        "rewrite_sup": 17,
+        "rewrite_regex": 9,
+        "rewrite_sem": 8,
+        "all_regex_pct": 60.0,
+        "all_sem_pct": 59.05,
+        "init_regex_pct": 61.36,
+        "init_sem_pct": 61.36,
+        "rewrite_regex_pct": 52.94,
+        "rewrite_sem_pct": 47.06
+      }
+    },
+    "behavior_chains": {
+      "mutually_exclusive_chains": {
+        "chain1_straight_direct_search_item_opt_buy": {
+          "count": 54,
+          "pct": 21.77
+        },
+        "chain1b_straight_direct_with_bounded_subpage_buy": {
+          "count": 5,
+          "pct": 2.02
+        },
+        "chain2_wrong_item_exit_list_reselect_buy_closed": {
+          "count": 41,
+          "pct": 16.53
+        },
+        "chain3_wrong_or_miss_back_rewrite_newcand_buy_closed": {
+          "count": 41,
+          "pct": 16.53
+        },
+        "chain4_orphan_exit_single_step_no_buy_closure": {
+          "count": 11,
+          "pct": 4.44
+        },
+        "chain5a_single_step_list_selection_no_buy": {
+          "count": 33,
+          "pct": 13.31
+        },
+        "chain5b_single_step_option_patch_no_buy": {
+          "count": 19,
+          "pct": 7.66
+        },
+        "chain5c_other_partial_no_buy": {
+          "count": 1,
+          "pct": 0.4
+        },
+        "chain6_prefixed_correct_item_spec_or_select_to_buy": {
+          "count": 35,
+          "pct": 14.11
+        },
+        "chain7_other_closed_loop_with_buy": {
+          "count": 8,
+          "pct": 3.23
+        }
+      },
+      "records_with_sup_buy": {
+        "count": 184,
+        "pct": 74.19
+      },
+      "records_without_sup_buy": {
+        "count": 64,
+        "pct": 25.81
+      },
+      "records_with_sup_exit": {
+        "count": 70,
+        "pct": 28.23
+      },
+      "records_with_sup_exit_and_buy": {
+        "count": 59,
+        "pct": 23.79
+      },
+      "records_with_sup_exit_no_buy": {
+        "count": 11,
+        "pct": 4.44
+      },
+      "records_with_sup_subpage": {
+        "count": 22,
+        "pct": 8.87
+      },
+      "records_with_sup_double_subpage": {
+        "count": 5,
+        "pct": 2.02
+      },
+      "records_with_sup_rewrite": {
+        "count": 57,
+        "pct": 22.98
+      },
+      "records_straight_4step_all_sup": {
+        "count": 36,
+        "pct": 14.52
+      },
+      "records_straight_direct_no_exit_all_sup": {
+        "count": 59,
+        "pct": 23.79
+      }
+    },
+    "thought_lexical_priors": {
+      "overall": {
+        "caution_mismatch": {
+          "count": 56,
+          "pct_of_sup_turns": 5.66
+        },
+        "exit_intent": {
+          "count": 121,
+          "pct_of_sup_turns": 12.23
+        },
+        "subpage_verify_intent": {
+          "count": 116,
+          "pct_of_sup_turns": 11.73
+        },
+        "price_epistemic_hedge": {
+          "count": 145,
+          "pct_of_sup_turns": 14.66
+        },
+        "decisive_buy_intent": {
+          "count": 201,
+          "pct_of_sup_turns": 20.32
+        },
+        "option_care_intent": {
+          "count": 103,
+          "pct_of_sup_turns": 10.41
+        }
+      },
+      "by_origin": {
+        "historical_tier1_v22_reprojected": {
+          "caution_mismatch": {
+            "count": 17,
+            "pct_of_origin_sup_turns": 3.79
+          },
+          "exit_intent": {
+            "count": 18,
+            "pct_of_origin_sup_turns": 4.02
+          },
+          "subpage_verify_intent": {
+            "count": 12,
+            "pct_of_origin_sup_turns": 2.68
+          },
+          "price_epistemic_hedge": {
+            "count": 0,
+            "pct_of_origin_sup_turns": 0.0
+          },
+          "decisive_buy_intent": {
+            "count": 85,
+            "pct_of_origin_sup_turns": 18.97
+          },
+          "option_care_intent": {
+            "count": 3,
+            "pct_of_origin_sup_turns": 0.67
+          }
+        },
+        "teacher_alpha": {
+          "caution_mismatch": {
+            "count": 10,
+            "pct_of_origin_sup_turns": 17.86
+          },
+          "exit_intent": {
+            "count": 7,
+            "pct_of_origin_sup_turns": 12.5
+          },
+          "subpage_verify_intent": {
+            "count": 33,
+            "pct_of_origin_sup_turns": 58.93
+          },
+          "price_epistemic_hedge": {
+            "count": 21,
+            "pct_of_origin_sup_turns": 37.5
+          },
+          "decisive_buy_intent": {
+            "count": 6,
+            "pct_of_origin_sup_turns": 10.71
+          },
+          "option_care_intent": {
+            "count": 10,
+            "pct_of_origin_sup_turns": 17.86
+          }
+        },
+        "teacher_delta": {
+          "caution_mismatch": {
+            "count": 22,
+            "pct_of_origin_sup_turns": 6.47
+          },
+          "exit_intent": {
+            "count": 58,
+            "pct_of_origin_sup_turns": 17.06
+          },
+          "subpage_verify_intent": {
+            "count": 46,
+            "pct_of_origin_sup_turns": 13.53
+          },
+          "price_epistemic_hedge": {
+            "count": 100,
+            "pct_of_origin_sup_turns": 29.41
+          },
+          "decisive_buy_intent": {
+            "count": 87,
+            "pct_of_origin_sup_turns": 25.59
+          },
+          "option_care_intent": {
+            "count": 69,
+            "pct_of_origin_sup_turns": 20.29
+          }
+        },
+        "teacher_delta_gamma": {
+          "caution_mismatch": {
+            "count": 7,
+            "pct_of_origin_sup_turns": 4.83
+          },
+          "exit_intent": {
+            "count": 38,
+            "pct_of_origin_sup_turns": 26.21
+          },
+          "subpage_verify_intent": {
+            "count": 25,
+            "pct_of_origin_sup_turns": 17.24
+          },
+          "price_epistemic_hedge": {
+            "count": 24,
+            "pct_of_origin_sup_turns": 16.55
+          },
+          "decisive_buy_intent": {
+            "count": 23,
+            "pct_of_origin_sup_turns": 15.86
+          },
+          "option_care_intent": {
+            "count": 21,
+            "pct_of_origin_sup_turns": 14.48
+          }
+        }
+      }
+    },
+    "masked_prefix_audit": {
+      "records_with_any_masked_turn": 183,
+      "records_with_any_masked_turn_pct": 73.79,
+      "masked_has_wrong_item_entry_recs": 65,
+      "masked_has_search_recs": 165,
+      "masked_has_price_noise_search_recs": 88,
+      "masked_has_buy_now_recs": 8,
+      "masked_has_subpage_recs": 20,
+      "top_masked_turn_reasons": {
+        "authentic_student_prefix_unsupervised": 333,
+        "blind_audit_turn_mask_localized_defect_or_redundancy": 36,
+        "WP-A4a.0-1 efficiency 掩码：分叉点已位于唯一高匹配商品892457462390详情页且已选中“小女": 6,
+        "WP-A4a.0-1 efficiency 掩码：商品679916681791在 Turn 3 已选齐“2片装银色”与“": 5,
+        "WP-A4a.0-1 efficiency 掩码：商品713828674756标题、988元标价及颜色/尺码规格已充分确": 4,
+        "WP-A4a.0-1 efficiency 掩码：葆迪乐旗舰店628535675139标题、唯一规格15g与158元标价": 4,
+        "WP-A4a.0-1 efficiency 掩码：941584092683标题与“讯景rx590 8g黑狼 12nm（带": 4,
+        "WP-A4a.0-1 efficiency 掩码：Turn 5 已选齐“黑色公主蕾丝边”与“26码”且参考标价32元、区": 4,
+        "WP-A4a.0-1 efficiency 掩码：854591050502标题、178–518元区间价与“雅黑色【底座触": 4,
+        "WP-A4a.0-1 efficiency 掩码：678092836606标题、10–18元区间价及“推荐：酸爽现捞汁2": 4,
+        "WP-A4a.0-1 efficiency 掩码：944402973423标题与“共发15本（袋装）”规格、7–32元区": 4,
+        "WP-A4a.0-1 efficiency 掩码：851940637066标题适配小牛电动车、蓝牙/功放/3d打印信息齐": 4,
+        "WP-A4a.0-1 efficiency 掩码（Control 状态）：分叉点设计意图为在正确汉服页完成尺码选择与收束": 4,
+        "WP-A4a.0-1 efficiency 掩码：保留 Turn 2–3 因店铺名含“定制工厂店”进行的首次有界Feat": 2,
+        "WP-A4a.0-1 efficiency 掩码：Turn 4 已选中精准匹配尺寸与结构的目标规格且标价2699元位于2": 2,
+        "WP-A4a.0-1 efficiency 掩码（Control 状态）：分叉点设计意图为高效收束（已在正确商品7488": 2,
+        "WP-A4a.0-1 efficiency 掩码：保留 Turn 2 在旧错品页的合理缺失属性核验（缺八成新/快递单）；": 2,
+        "WP-A4a.0-1 efficiency 掩码：保留 Turn 4–5 首次有界Features审慎核验；但标题已含日": 2,
+        "WP-A4a.0-1 efficiency 掩码：保留 Turn 4–5 对非旗舰店材质/品牌的首次有界Features": 2,
+        "WP-A4a.0-1 substantive_evidence 修订：用户显式要求“官方正品热敷膏药”，商品848362": 1
+      }
+    }
+  }
+}

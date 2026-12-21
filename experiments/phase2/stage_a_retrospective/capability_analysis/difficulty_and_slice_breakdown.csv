@@ -1,0 +1,40 @@
+group_key,group_label,slice_value,n_tasks,e0_s1_r_succ_pct,e1_s1_r_succ_pct,a4a_s1_r_succ_pct,m1_31_s1_r_succ_pct,m2_30_s1_r_succ_pct,m1_final_s1_r_succ_pct,m2_final_s1_r_succ_pct,e1_s2_r_succ_pct,a4a_s2_r_succ_pct,m1_final_s2_r_succ_pct,m2_final_s2_r_succ_pct
+baseline_difficulty_e0_e1_s1,Baseline Proxy (E0/E1 S1),both_pass,103,100.0,100.0,86.41,82.52,86.41,82.52,82.52,83.5,87.38,77.67,83.5
+baseline_difficulty_e0_e1_s1,Baseline Proxy (E0/E1 S1),e1_only_pass,52,0.0,100.0,67.31,57.69,61.54,65.38,53.85,65.38,71.15,61.54,73.08
+baseline_difficulty_e0_e1_s1,Baseline Proxy (E0/E1 S1),e0_only_pass,29,100.0,0.0,62.07,41.38,51.72,51.72,51.72,58.62,48.28,44.83,34.48
+baseline_difficulty_e0_e1_s1,Baseline Proxy (E0/E1 S1),both_fail,72,0.0,0.0,19.44,27.78,22.22,29.17,23.61,27.78,31.94,23.61,27.78
+baseline_difficulty_e1_2seed,Baseline Proxy (E1 2-Seed),e1_both_seeds_pass,120,71.67,100.0,86.67,78.33,83.33,80.83,73.33,100.0,90.0,77.5,86.67
+baseline_difficulty_e1_2seed,Baseline Proxy (E1 2-Seed),e1_one_seed_pass,72,47.22,48.61,52.78,50.0,51.39,56.94,54.17,51.39,59.72,47.22,45.83
+baseline_difficulty_e1_2seed,Baseline Proxy (E1 2-Seed),e1_both_seeds_fail,64,18.75,0.0,21.88,26.56,23.44,26.56,28.12,0.0,20.31,23.44,26.56
+spec_complexity,Spec Complexity,single_opt,194,55.15,65.46,61.34,62.89,62.37,64.43,59.79,68.56,68.04,57.73,60.31
+spec_complexity,Spec Complexity,multi_opt,62,40.32,45.16,59.68,40.32,50.0,48.39,46.77,38.71,51.61,48.39,59.68
+single_val_group,Single-Value Group,has_single_val_group,64,56.25,56.25,64.06,48.44,60.94,64.06,60.94,56.25,64.06,50.0,60.94
+single_val_group,Single-Value Group,multi_val_only,192,50.0,61.98,59.9,60.42,58.85,59.38,55.21,63.02,64.06,57.29,59.9
+budget_jump,Price Jump Risk,opt_exceeds_budget,79,37.97,49.37,54.43,45.57,43.04,53.16,46.84,54.43,59.49,45.57,50.63
+budget_jump,Price Jump Risk,within_budget,177,57.63,65.54,63.84,62.71,66.67,63.84,61.02,64.41,66.1,59.89,64.41
+budget_jump_p1,Price Jump (P1-Aligned),opt_exceeds_p1,68,39.71,50.0,55.88,39.71,42.65,51.47,41.18,52.94,55.88,42.65,48.53
+budget_jump_p1,Price Jump (P1-Aligned),within_budget_p1,188,55.85,64.36,62.77,63.83,65.43,63.83,62.23,64.36,67.02,60.11,64.36
+explicit_budget,Explicit Budget,has_explicit_budget,241,53.11,61.0,61.83,58.09,59.75,60.58,58.09,61.41,65.15,56.02,60.58
+explicit_budget,Explicit Budget,no_explicit_budget,15,26.67,53.33,46.67,46.67,53.33,60.0,33.33,60.0,46.67,46.67,53.33
+persona_implicit,Persona Implicit Opt,has_implicit_persona_opt,84,55.95,60.71,65.48,53.57,61.9,66.67,58.33,59.52,69.05,57.14,61.9
+persona_implicit,Persona Implicit Opt,no_implicit_persona_opt,172,49.42,60.47,58.72,59.3,58.14,57.56,55.81,62.21,61.63,54.65,59.3
+bm25_difficulty,BM25 Blind Rank,rank_1,172,55.81,66.86,68.6,60.47,63.95,64.53,61.05,63.95,68.6,62.79,66.28
+bm25_difficulty,BM25 Blind Rank,rank_2_to_5,50,44.0,50.0,46.0,52.0,48.0,50.0,46.0,52.0,54.0,36.0,48.0
+bm25_difficulty,BM25 Blind Rank,rank_6_to_20,21,52.38,42.86,52.38,57.14,57.14,57.14,42.86,80.95,66.67,47.62,42.86
+bm25_difficulty,BM25 Blind Rank,not_in_top20,13,23.08,46.15,30.77,38.46,46.15,53.85,61.54,30.77,38.46,46.15,53.85
+e1_s1_posthoc_behavior,Exploratory Post-Hoc (E1 S1 Behavior),0_success,155,66.45,100.0,80.0,74.19,78.06,76.77,72.9,77.42,81.94,72.26,80.0
+e1_s1_posthoc_behavior,Exploratory Post-Hoc (E1 S1 Behavior),1_retrieval_miss,12,25.0,0.0,8.33,33.33,16.67,33.33,25.0,16.67,50.0,8.33,33.33
+e1_s1_posthoc_behavior,Exploratory Post-Hoc (E1 S1 Behavior),2_list_select_wrong_no_exit,46,23.91,0.0,28.26,32.61,28.26,41.3,28.26,39.13,36.96,36.96,26.09
+e1_s1_posthoc_behavior,Exploratory Post-Hoc (E1 S1 Behavior),3_wrong_item_exited_no_recovery,5,40.0,0.0,20.0,40.0,40.0,40.0,20.0,80.0,60.0,40.0,20.0
+e1_s1_posthoc_behavior,Exploratory Post-Hoc (E1 S1 Behavior),4_target_reached_spec_or_price_fail,19,31.58,0.0,36.84,31.58,42.11,31.58,36.84,15.79,31.58,26.32,31.58
+e1_s1_posthoc_behavior,Exploratory Post-Hoc (E1 S1 Behavior),5_target_reached_abandoned_or_loop,8,50.0,0.0,62.5,25.0,25.0,25.0,50.0,37.5,12.5,25.0,37.5
+e1_s1_posthoc_behavior,Exploratory Post-Hoc (E1 S1 Behavior),6_no_progress_loop_or_timeout_nontarget,11,27.27,0.0,45.45,27.27,36.36,27.27,36.36,63.64,36.36,27.27,36.36
+domain_zh,Domain,休闲娱乐文教,32,65.62,56.25,59.38,53.12,65.62,50.0,59.38,59.38,71.88,46.88,56.25
+domain_zh,Domain,家居家装,40,45.0,45.0,65.0,47.5,47.5,52.5,40.0,65.0,55.0,42.5,55.0
+domain_zh,Domain,家用电器数码,29,55.17,65.52,68.97,55.17,62.07,62.07,68.97,65.52,65.52,58.62,58.62
+domain_zh,Domain,服饰鞋包饰品,30,60.0,70.0,63.33,66.67,70.0,70.0,63.33,70.0,76.67,76.67,76.67
+domain_zh,Domain,母婴儿童,18,50.0,61.11,27.78,55.56,44.44,66.67,55.56,50.0,61.11,44.44,55.56
+domain_zh,Domain,生产材料农用品,33,39.39,54.55,48.48,54.55,51.52,54.55,45.45,57.58,51.52,48.48,54.55
+domain_zh,Domain,美妆个护健康,33,45.45,75.76,75.76,63.64,63.64,69.7,69.7,63.64,69.7,57.58,66.67
+domain_zh,Domain,运动户外交通,20,60.0,60.0,70.0,65.0,70.0,65.0,65.0,60.0,60.0,70.0,65.0
+domain_zh,Domain,食品饮品,21,47.62,61.9,57.14,61.9,61.9,61.9,47.62,52.38,66.67,61.9,52.38

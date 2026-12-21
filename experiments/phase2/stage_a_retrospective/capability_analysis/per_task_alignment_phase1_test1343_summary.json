@@ -1,0 +1,116 @@
+{
+  "note": "Read-only historical Phase I Milestone-TEST-1343 (Harness V1, CUDA/Ascend BF16). Strictly disjoint from Phase II Dev-SP-256 v1.1.",
+  "unique_test_tasks": 1343,
+  "overlap_with_dev_sp_256": 0,
+  "models": {
+    "E0": {
+      "n_tasks": 1343,
+      "r_succ_count": 138,
+      "r_succ_pct": 10.28,
+      "r_strict_pct": 11.7,
+      "r_finish_pct": 40.28,
+      "clicked_target_pct": 37.53,
+      "mean_steps": 12.42,
+      "status_counts": {
+        "success": 138,
+        "terminal_unsuccessful": 403,
+        "invalid_action": 395,
+        "max_steps": 328,
+        "context_limit": 57,
+        "malformed_action": 22
+      }
+    },
+    "SFT-25": {
+      "n_tasks": 1343,
+      "r_succ_count": 151,
+      "r_succ_pct": 11.24,
+      "r_strict_pct": 13.38,
+      "r_finish_pct": 41.62,
+      "clicked_target_pct": 41.03,
+      "mean_steps": 12.27,
+      "status_counts": {
+        "max_steps": 335,
+        "invalid_action": 388,
+        "terminal_unsuccessful": 408,
+        "success": 151,
+        "malformed_action": 24,
+        "context_limit": 37
+      }
+    },
+    "SFT-50": {
+      "n_tasks": 1343,
+      "r_succ_count": 196,
+      "r_succ_pct": 14.59,
+      "r_strict_pct": 17.16,
+      "r_finish_pct": 53.46,
+      "clicked_target_pct": 41.7,
+      "mean_steps": 10.39,
+      "status_counts": {
+        "success": 196,
+        "max_steps": 265,
+        "terminal_unsuccessful": 522,
+        "context_limit": 46,
+        "invalid_action": 292,
+        "malformed_action": 22
+      }
+    },
+    "E1": {
+      "n_tasks": 1343,
+      "r_succ_count": 364,
+      "r_succ_pct": 27.1,
+      "r_strict_pct": 31.52,
+      "r_finish_pct": 77.44,
+      "clicked_target_pct": 46.61,
+      "mean_steps": 8.36,
+      "status_counts": {
+        "success": 364,
+        "terminal_unsuccessful": 676,
+        "invalid_action": 63,
+        "max_steps": 182,
+        "context_limit": 42,
+        "malformed_action": 16
+      }
+    },
+    "E2": {
+      "n_tasks": 1343,
+      "r_succ_count": 144,
+      "r_succ_pct": 10.72,
+      "r_strict_pct": 12.76,
+      "r_finish_pct": 42.89,
+      "clicked_target_pct": 42.0,
+      "mean_steps": 11.96,
+      "status_counts": {
+        "invalid_action": 394,
+        "terminal_unsuccessful": 432,
+        "max_steps": 299,
+        "success": 144,
+        "malformed_action": 25,
+        "context_limit": 49
+      }
+    },
+    "E3": {
+      "n_tasks": 1343,
+      "r_succ_count": 379,
+      "r_succ_pct": 28.22,
+      "r_strict_pct": 33.08,
+      "r_finish_pct": 76.62,
+      "clicked_target_pct": 47.88,
+      "mean_steps": 8.48,
+      "status_counts": {
+        "success": 379,
+        "terminal_unsuccessful": 650,
+        "invalid_action": 63,
+        "max_steps": 191,
+        "malformed_action": 23,
+        "context_limit": 37
+      }
+    }
+  },
+  "e0_vs_e1_1343_quadrants": {
+    "n_common": 1343,
+    "both_win": 78,
+    "only_e1": 286,
+    "only_e0": 60,
+    "both_fail": 919
+  }
+}

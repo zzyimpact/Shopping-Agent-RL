@@ -1,6 +1,6 @@
 # Shopping-Agent-RL — Phase II 工程与研究文档索引
 
-**当前阶段：Stage A4c Completed (SFT Dose Calibration: `M1-31` & `M2-30` Local MLX 8-bit Schedule 1 Eval) · Stopped at Stage A4c Review Gate (`main`)**  
+**当前阶段：Stage A Comprehensive Retrospective Completed (Independent Data, Supervision & Behavioral Review) · Stopped at Stage A Comprehensive Retrospective Review Gate (`main`)**  
 **权威状态与接管入口**：[`collab/phase2/STATUS.md`](../../collab/phase2/STATUS.md) · [`collab/phase2/README.md`](../../collab/phase2/README.md)
 
 本目录承载 Phase II（Data-centric AI 与 Agent Evaluation）的总体路线、数据治理与任务生产规范、Harness V2 工程实现与 WP6 真实模型研究报告。文档随工程进展维护，不覆盖 Phase I 冻结合同与历史只读快照。
@@ -16,9 +16,10 @@
 7. [`SFT_V2_ENGINEERING_CONTRACT.md`](SFT_V2_ENGINEERING_CONTRACT.md)：**SFT-V2 正式数据与训练工程合同（Rev 1.1 · Stage A3.0 Hardened）** — CLI v2 文件验真观测交付、精确重放状态分界、三视图严格白名单、Fail-Closed 数据准入门禁、哈希绑定与正式训练授权护栏（取代历史草案 [`SFT_V2_ENGINEERING_CONTRACT_DRAFT.md`](SFT_V2_ENGINEERING_CONTRACT_DRAFT.md)）。
 8. [`TEACHER_SEMANTIC_QUALITY_SPEC.md`](TEACHER_SEMANTIC_QUALITY_SPEC.md)：**Teacher 语义质量与行为规范（Rev 1.0 · Stage A3.0）** — 十一条核心语义准则（含价格参考认知校准、材质边界、画像偏好与硬约束区分、禁元信息泄漏）、五级审核分类与受控修订派生规则。
 
-## 2. Harness V2、WP6、V2.2 全量基线与 Stage A1–A4b 实证研究报告
+## 2. Harness V2、WP6、V2.2 全量基线与 Stage A1–A4c 实证研究与综合回顾报告
 
-1. [`STAGE_A4C_SFT_DOSE_CALIBRATION_REPORT.md`](STAGE_A4C_SFT_DOSE_CALIBRATION_REPORT.md)：**最新权威主报告（Stage A4c: SFT Dose Calibration）** — 零重训拉取并验真无损 `M1-31`（`f63efa7f...`, `‖ΔW‖₂=0.7848`）与 `M2-30`（`1d2c9abc...`, `‖ΔW‖₂=0.7647`），按 30m/5m 本地 GPU 散热休息规范完成 Schedule 1 新增 512 轨零错评测，构建六模型 Schedule 1 剂量矩阵（全 256 题 + 前 202 题严格同 MLX-8bit 子集），揭示离线纠偏 SFT“错品买率 ↓ ↔ 未购买率 ↑”近 1:1 守恒置换现象，同步完成对 Stage A4b Rev 1.4 的有限口径与价格噪声来源勘误（WP-A4c.7），完整回答 Q1–Q16 并给出 Stage A4c Review Gate 建议。
+1. [`STAGE_A_COMPREHENSIVE_RETROSPECTIVE_REPORT.md`](STAGE_A_COMPREHENSIVE_RETROSPECTIVE_REPORT.md)：**最新权威综合研究报告（Stage A Comprehensive Retrospective — Data, Supervision & Behavioral Capability Review）** — 覆盖 Phase I (`TEST-1343`, V1) 至 Phase II Stage A4c (`Dev-SP-256 v1.1`, 7 模型 / 11 运行 / 2,816 轨) 的独立综合复盘：真实 Qwen3-8B Tokenizer 三类数据配比与商品页 `Buy:Exit` 12.7× 坍缩审计、Turn-0 历史锚定首搜价噪盲区及配对题内反证检验、精确 `256×11` 逐题演化热力矩阵与 4×4 双通道正负抵消发现（`E1→M1-Final` 真实救回 26 错买题 vs 23 已胜题反噬）、6 张出版级矢量/高清图表 + 离线交互式逐题浏览器、15 例核验原文轨迹案例集、完整证据索引（EV-01~EV-14）与独立下一阶段路线建议（配套 [`STAGE_A_RETROSPECTIVE_EXECUTIVE_SUMMARY.md`](../../STAGE_A_RETROSPECTIVE_EXECUTIVE_SUMMARY.md) 与 [`experiments/phase2/stage_a_retrospective/STAGE_A_NEXT_STEP_ROADMAP_MEMO.md`](../../experiments/phase2/stage_a_retrospective/STAGE_A_NEXT_STEP_ROADMAP_MEMO.md)）。
+2. [`STAGE_A4C_SFT_DOSE_CALIBRATION_REPORT.md`](STAGE_A4C_SFT_DOSE_CALIBRATION_REPORT.md)：**Stage A4c 主报告（SFT Dose Calibration）** — 零重训拉取并验真无损 `M1-31`（`f63efa7f...`, `‖ΔW‖₂=0.7848`）与 `M2-30`（`1d2c9abc...`, `‖ΔW‖₂=0.7647`），按 30m/5m 本地 GPU 散热休息规范完成 Schedule 1 新增 512 轨零错评测，构建六模型 Schedule 1 剂量矩阵（全 256 题 + 前 202 题严格同 MLX-8bit 子集），揭示离线纠偏 SFT“错品买率 ↓ ↔ 未购买率 ↑”近 1:1 守恒置换现象，同步完成对 Stage A4b Rev 1.4 的有限口径与价格噪声来源勘误（WP-A4c.7），完整回答 Q1–Q16 并给出 Stage A4c Review Gate 建议。
 2. [`STAGE_A4C_APPROVED_EXPERIMENT_PLAN.md`](STAGE_A4C_APPROVED_EXPERIMENT_PLAN.md)：**Stage A4c 正式批准执行方案**（含 WP-A4c.2 中间权重剂量核验与 WP-A4c.3 本地 GPU 散热休息规范）。
 3. [`STAGE_A4B_CONTROLLED_TRAINING_REPORT.md`](STAGE_A4B_CONTROLLED_TRAINING_REPORT.md)：**Stage A4b 权威主报告（Rev 1.4 含 WP-A4c.7 第 8 节勘误）** — WP-A4b.1 Stage A3.2 质量修订与关门（`View-A4b-Primary-rev1` 248 题 / 989 监督轮 / 98,022 监督 tok）、`INC-A4b-001`（TRL 1.12.0 异步 Offload 梯度失真 `cos=0.3921`）根因定位与 PyTorch 同步 `save_on_cpu` 无损修复、无损 M1（`d7378329...`）与 M2（`f751ced7...`）严格 93 步训练与 100% 单次运行 HF 持久化绑定、四模型公共 267 题 Thought/Action/EOS NLL 诊断、完整四模型 × 双种子（`E1`/`A4a`/`M1`/`M2` 共 **2,048 轨**，含 M2 S1 `0..201` 本地 MLX 8-bit + 剩余 310 轨 Colab L4 FP8 8-bit 完整披露）配对统计与深度 A/B/G/C 行为机制分析、全部 25 项研究问题（Q1–Q25）解答及 Stage A4b Review Gate 路线建议。
 2. [`STAGE_A4B_APPROVED_EXPERIMENT_PLAN.md`](STAGE_A4B_APPROVED_EXPERIMENT_PLAN.md)：**Stage A4b 正式批准实验方案**（含 Rev 1.1 无损修订与 Rev 1.2–1.4 评测后端执行裁决）。

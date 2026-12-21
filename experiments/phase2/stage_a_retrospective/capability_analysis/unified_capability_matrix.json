@@ -1,0 +1,5769 @@
+{
+  "dev256_all_11_runs": {
+    "e0_s1": {
+      "run_key": "e0_s1",
+      "model_label": "E0-Base",
+      "schedule": "S1",
+      "base_seed": 1,
+      "backend": "mlx_q8",
+      "eval_dir": "/Users/zzy/Desktop/Coding/shop-rl/phase2-dev256-v2_2-runs/e0-base-dev256-v2_2/eval",
+      "n_tasks": 256,
+      "r_succ_pct": 51.56,
+      "r_succ_count": 132,
+      "r_strict_pct": 54.37,
+      "r_loose_pct": 67.28,
+      "r_finish_pct": 82.03,
+      "r_category_pct": 81.45,
+      "r_att_pct": 69.29,
+      "r_option_pct": 55.4,
+      "r_price_pct": 78.91,
+      "cond_r_succ_given_finish_pct": 62.86,
+      "terminal_4class_counts": {
+        "success": 132,
+        "wrong_item_purchase_failure": 54,
+        "target_item_purchase_failure": 24,
+        "non_buy_termination": 46
+      },
+      "terminal_4class_pct": {
+        "success": 51.56,
+        "wrong_item_purchase_failure": 21.09,
+        "target_item_purchase_failure": 9.38,
+        "non_buy_termination": 17.97
+      },
+      "wrong_buy_plus_non_buy_pct": 39.06,
+      "status_counts": {
+        "success": 132,
+        "terminal_unsuccessful": 78,
+        "max_steps": 39,
+        "context_limit": 5,
+        "loop_aborted": 1,
+        "invalid_action_exhausted": 1
+      },
+      "failure_behavior_counts": {
+        "0_success": 132,
+        "1_retrieval_miss": 13,
+        "2_list_select_wrong_no_exit": 29,
+        "4_target_reached_spec_or_price_fail": 24,
+        "5_target_reached_abandoned_or_loop": 23,
+        "6_no_progress_loop_or_timeout_nontarget": 24,
+        "3_wrong_item_exited_no_recovery": 11
+      },
+      "steps_mean": 9.844,
+      "steps_median": 5.0,
+      "steps_p90": 29.0,
+      "steps_p95": 30.0,
+      "search": {
+        "first_p1_recall_pct": 93.75,
+        "first_search_price_noise_regex_pct": 13.28,
+        "first_search_price_noise_sem_pct": 12.89,
+        "first_search_mean_chars": 15.74,
+        "query_rewrite_episode_pct": 11.72,
+        "query_rewrite_improved_recall_pct": 26.67,
+        "a4b_rewrite_improve_pct": 30.0,
+        "a4b_p1_miss_rewrite_succ_pct": 0.0
+      },
+      "item_selection": {
+        "a_list_wrong_first_click_given_p1_pct": 31.25,
+        "target_reach_pct": 69.53,
+        "wrong_first_click_pct": 35.16,
+        "wrong_item_entry_exit_pct": 66.49,
+        "clear_semantic_mismatch_exit_pct": 79.49,
+        "plausible_nontarget_exit_pct": 63.16,
+        "final_wrong_item_buy_pct": 21.09
+      },
+      "exploration_recovery": {
+        "multi_item_explore_pct": 16.02,
+        "wrong_first_exit_pct": 48.89,
+        "wrong_first_recovery_succ_pct": 11.11,
+        "exit_to_target_rereach_pct": 36.0,
+        "list_reselection_succ_pct": 24.14,
+        "search_loop_episodes": 19
+      },
+      "spec_and_closure": {
+        "target_all_opts_correct_pct": 73.6,
+        "target_decisive_buy_correct_pct": 67.98,
+        "target_purchase_fail_pct": 9.38
+      },
+      "anti_side_effects": {
+        "target_entry_false_exit_pct": 33.91,
+        "target_abandoned_ep_pct": 12.92,
+        "subpage_visit_ep_pct": 32.03,
+        "subpage_total_clicks": 432,
+        "repeat_subpage_clicks": 283,
+        "opt_osc_events": 6,
+        "opt_osc_episodes": 3,
+        "non_buy_termination_pct": 17.97,
+        "max_steps_count": 39,
+        "loop_aborted_count": 1,
+        "context_limit_count": 5,
+        "invalid_exhausted_count": 1,
+        "m1_norm_count": 0,
+        "m4_alt_search_count": 17,
+        "m4_same_opt_count": 0,
+        "m4_raw_invalid_count": 62,
+        "m4_total_count": 98
+      },
+      "raw_a4b_behavior_summary": {
+        "observable_and_efficiency": {
+          "r_succ_pct": 51.56,
+          "steps": {
+            "mean": 9.84,
+            "median": 5.0,
+            "p90": 29.5,
+            "p95": 30.0,
+            "min": 2.0,
+            "max": 30.0
+          },
+          "wall_time_s": {
+            "mean": 48.83,
+            "median": 23.74,
+            "p90": 146.08,
+            "p95": 167.18,
+            "min": 11.64,
+            "max": 232.2
+          },
+          "generated_tokens": {
+            "mean": 1150.8,
+            "median": 620.0,
+            "p90": 3174.5,
+            "p95": 3643.8,
+            "min": 287.0,
+            "max": 4679.0
+          },
+          "thought_chars": {
+            "mean": 1575.2,
+            "median": 832.5,
+            "p90": 4390.5,
+            "p95": 4896.8,
+            "min": 378.0,
+            "max": 6666.0
+          },
+          "action_chars": {
+            "mean": 265.4,
+            "median": 129.5,
+            "p90": 707.5,
+            "p95": 814.0,
+            "min": 73.0,
+            "max": 1146.0
+          },
+          "status_counts": {
+            "success": 132,
+            "terminal_unsuccessful": 78,
+            "max_steps": 39,
+            "context_limit": 5,
+            "loop_aborted": 1,
+            "invalid_action_exhausted": 1
+          },
+          "max_steps_count": 39,
+          "loop_aborted_count": 1,
+          "loop_aborted_by_reason": {
+            "alternating_search_budget_exhausted": 1
+          },
+          "context_limit_count": 5,
+          "invalid_action_exhausted_count": 1,
+          "total_interventions": 98,
+          "total_m1_normalizations": 18,
+          "total_m4_repeat_search": 0,
+          "total_m4_alternating_search": 17,
+          "total_m4_redundant_reclick": 0,
+          "episodes_with_m4_redundant_reclick": 0,
+          "total_m4_raw_invalid_turns": 63,
+          "total_m4_budget_exhausted_terminations": 2,
+          "first_click_rank_on_p1": {
+            "mean": 4.05,
+            "median": 2.0,
+            "p90": 11.0,
+            "p95": 14.75,
+            "min": 1.0,
+            "max": 19.0
+          },
+          "multi_item_exploration_rate": {
+            "count": 41,
+            "denom": 256,
+            "pct": 16.02
+          },
+          "mean_unique_items_clicked": 1.27,
+          "query_rewrite_rate": {
+            "count": 30,
+            "denom": 256,
+            "pct": 11.72
+          },
+          "first_search_price_noise_rate": {
+            "count": 33,
+            "denom": 256,
+            "pct": 12.89
+          },
+          "removed_price_noise_given_noisy_first": {
+            "count": 1,
+            "denom": 33,
+            "pct": 3.03
+          },
+          "any_subpage_visit_rate": {
+            "count": 82,
+            "denom": 256,
+            "pct": 32.03
+          },
+          "both_features_and_desc_rate": {
+            "count": 38,
+            "denom": 256,
+            "pct": 14.84
+          },
+          "total_subpage_clicks": 432,
+          "subpage_no_new_info_clicks": 419,
+          "repeated_same_subpage_clicks": 283
+        },
+        "abgc_state_transition_mechanisms": {
+          "1_target_reach_rate": {
+            "count": 178,
+            "denom": 256,
+            "pct": 69.53
+          },
+          "2_wrong_item_exit_prob_entry_level": {
+            "count": 127,
+            "denom": 191,
+            "pct": 66.49
+          },
+          "2b_wrong_item_exit_to_list_entries": 78,
+          "2c_wrong_item_exit_to_search_entries": 49,
+          "2d_backtrack_given_wrong_first_click_ep_level": {
+            "count": 38,
+            "denom": 90,
+            "pct": 42.22
+          },
+          "3_clear_semantic_mismatch_exit_prob": {
+            "count": 31,
+            "denom": 39,
+            "pct": 79.49
+          },
+          "3b_plausible_same_category_non_target_exit_prob": {
+            "count": 96,
+            "denom": 152,
+            "pct": 63.16
+          },
+          "4_premature_target_exit_prob_entry_level": {
+            "count": 78,
+            "denom": 230,
+            "pct": 33.91
+          },
+          "4b_target_abandonment_given_reached_ep_level": {
+            "count": 23,
+            "denom": 178,
+            "pct": 12.92
+          },
+          "5_target_rereach_given_exited_wrong_item": {
+            "count": 18,
+            "denom": 50,
+            "pct": 36.0
+          },
+          "5b_recovery_success_given_wrong_first_click": {
+            "count": 10,
+            "denom": 90,
+            "pct": 11.11
+          },
+          "6_list_reselection_success_given_exit_to_list_reselected": {
+            "count": 7,
+            "denom": 29,
+            "pct": 24.14
+          },
+          "7a_rewrite_retrieval_improved_given_rewrote": {
+            "count": 9,
+            "denom": 30,
+            "pct": 30.0
+          },
+          "7b_rewrite_target_surfaced_given_p1_miss_rewrote": {
+            "count": 3,
+            "denom": 3,
+            "pct": 100.0
+          },
+          "7c_rewrite_closed_loop_success_given_p1_miss_rewrote": {
+            "count": 0,
+            "denom": 3,
+            "pct": 0.0
+          },
+          "7d_rewrite_rate_given_p1_miss": {
+            "count": 3,
+            "denom": 16,
+            "pct": 18.75
+          },
+          "8_final_wrong_item_purchase_rate": {
+            "count": 54,
+            "denom": 256,
+            "pct": 21.09
+          },
+          "9a_first_search_p1_target_recall": {
+            "count": 240,
+            "denom": 256,
+            "pct": 93.75
+          },
+          "9b_A_error_target_visible_p1_chose_other": {
+            "count": 75,
+            "denom": 240,
+            "pct": 31.25
+          },
+          "C_option_exact_given_reached_target": {
+            "count": 131,
+            "denom": 178,
+            "pct": 73.6
+          },
+          "C_decisive_buy_success_given_reached_target": {
+            "count": 121,
+            "denom": 178,
+            "pct": 67.98
+          },
+          "C_right_item_wrong_option_or_price_rate": {
+            "count": 24,
+            "denom": 256,
+            "pct": 9.38
+          }
+        }
+      }
+    },
+    "e1_s1": {
+      "run_key": "e1_s1",
+      "model_label": "E1-SFT",
+      "schedule": "S1",
+      "base_seed": 1,
+      "backend": "mlx_q8",
+      "eval_dir": "/Users/zzy/Desktop/Coding/shop-rl/phase2-dev256-v2_2-runs/e1-sft-dev256-v2_2/eval",
+      "n_tasks": 256,
+      "r_succ_pct": 60.55,
+      "r_succ_count": 155,
+      "r_strict_pct": 63.34,
+      "r_loose_pct": 76.46,
+      "r_finish_pct": 93.75,
+      "r_category_pct": 92.97,
+      "r_att_pct": 77.31,
+      "r_option_pct": 64.84,
+      "r_price_pct": 87.89,
+      "cond_r_succ_given_finish_pct": 64.58,
+      "terminal_4class_counts": {
+        "success": 155,
+        "wrong_item_purchase_failure": 66,
+        "target_item_purchase_failure": 19,
+        "non_buy_termination": 16
+      },
+      "terminal_4class_pct": {
+        "success": 60.55,
+        "wrong_item_purchase_failure": 25.78,
+        "target_item_purchase_failure": 7.42,
+        "non_buy_termination": 6.25
+      },
+      "wrong_buy_plus_non_buy_pct": 32.03,
+      "status_counts": {
+        "terminal_unsuccessful": 85,
+        "success": 155,
+        "max_steps": 13,
+        "invalid_action_exhausted": 1,
+        "context_limit": 2
+      },
+      "failure_behavior_counts": {
+        "4_target_reached_spec_or_price_fail": 19,
+        "0_success": 155,
+        "1_retrieval_miss": 12,
+        "2_list_select_wrong_no_exit": 46,
+        "6_no_progress_loop_or_timeout_nontarget": 11,
+        "3_wrong_item_exited_no_recovery": 5,
+        "5_target_reached_abandoned_or_loop": 8
+      },
+      "steps_mean": 6.164,
+      "steps_median": 4.0,
+      "steps_p90": 9.0,
+      "steps_p95": 25.0,
+      "search": {
+        "first_p1_recall_pct": 93.75,
+        "first_search_price_noise_regex_pct": 29.3,
+        "first_search_price_noise_sem_pct": 28.91,
+        "first_search_mean_chars": 17.28,
+        "query_rewrite_episode_pct": 8.2,
+        "query_rewrite_improved_recall_pct": 28.57,
+        "a4b_rewrite_improve_pct": 33.33,
+        "a4b_p1_miss_rewrite_succ_pct": 50.0
+      },
+      "item_selection": {
+        "a_list_wrong_first_click_given_p1_pct": 27.08,
+        "target_reach_pct": 70.7,
+        "wrong_first_click_pct": 30.47,
+        "wrong_item_entry_exit_pct": 39.09,
+        "clear_semantic_mismatch_exit_pct": 27.27,
+        "plausible_nontarget_exit_pct": 40.4,
+        "final_wrong_item_buy_pct": 25.78
+      },
+      "exploration_recovery": {
+        "multi_item_explore_pct": 9.38,
+        "wrong_first_exit_pct": 26.92,
+        "wrong_first_recovery_succ_pct": 14.1,
+        "exit_to_target_rereach_pct": 41.67,
+        "list_reselection_succ_pct": 45.45,
+        "search_loop_episodes": 12
+      },
+      "spec_and_closure": {
+        "target_all_opts_correct_pct": 85.08,
+        "target_decisive_buy_correct_pct": 84.53,
+        "target_purchase_fail_pct": 7.42
+      },
+      "anti_side_effects": {
+        "target_entry_false_exit_pct": 13.79,
+        "target_abandoned_ep_pct": 4.42,
+        "subpage_visit_ep_pct": 5.47,
+        "subpage_total_clicks": 43,
+        "repeat_subpage_clicks": 22,
+        "opt_osc_events": 39,
+        "opt_osc_episodes": 4,
+        "non_buy_termination_pct": 6.25,
+        "max_steps_count": 13,
+        "loop_aborted_count": 0,
+        "context_limit_count": 2,
+        "invalid_exhausted_count": 1,
+        "m1_norm_count": 0,
+        "m4_alt_search_count": 29,
+        "m4_same_opt_count": 0,
+        "m4_raw_invalid_count": 20,
+        "m4_total_count": 55
+      },
+      "raw_a4b_behavior_summary": {
+        "observable_and_efficiency": {
+          "r_succ_pct": 60.55,
+          "steps": {
+            "mean": 6.16,
+            "median": 4.0,
+            "p90": 9.0,
+            "p95": 25.0,
+            "min": 3.0,
+            "max": 30.0
+          },
+          "wall_time_s": {
+            "mean": 24.81,
+            "median": 15.38,
+            "p90": 38.82,
+            "p95": 106.71,
+            "min": 9.42,
+            "max": 162.47
+          },
+          "generated_tokens": {
+            "mean": 578.8,
+            "median": 388.5,
+            "p90": 961.5,
+            "p95": 2086.5,
+            "min": 213.0,
+            "max": 3448.0
+          },
+          "thought_chars": {
+            "mean": 720.4,
+            "median": 490.0,
+            "p90": 1210.0,
+            "p95": 2798.5,
+            "min": 258.0,
+            "max": 4469.0
+          },
+          "action_chars": {
+            "mean": 182.1,
+            "median": 114.0,
+            "p90": 249.0,
+            "p95": 758.2,
+            "min": 69.0,
+            "max": 1221.0
+          },
+          "status_counts": {
+            "terminal_unsuccessful": 85,
+            "success": 155,
+            "max_steps": 13,
+            "invalid_action_exhausted": 1,
+            "context_limit": 2
+          },
+          "max_steps_count": 13,
+          "loop_aborted_count": 0,
+          "loop_aborted_by_reason": {},
+          "context_limit_count": 2,
+          "invalid_action_exhausted_count": 1,
+          "total_interventions": 55,
+          "total_m1_normalizations": 4,
+          "total_m4_repeat_search": 0,
+          "total_m4_alternating_search": 29,
+          "total_m4_redundant_reclick": 1,
+          "episodes_with_m4_redundant_reclick": 1,
+          "total_m4_raw_invalid_turns": 21,
+          "total_m4_budget_exhausted_terminations": 1,
+          "first_click_rank_on_p1": {
+            "mean": 3.58,
+            "median": 1.0,
+            "p90": 11.0,
+            "p95": 15.0,
+            "min": 1.0,
+            "max": 20.0
+          },
+          "multi_item_exploration_rate": {
+            "count": 24,
+            "denom": 256,
+            "pct": 9.38
+          },
+          "mean_unique_items_clicked": 1.086,
+          "query_rewrite_rate": {
+            "count": 21,
+            "denom": 256,
+            "pct": 8.2
+          },
+          "first_search_price_noise_rate": {
+            "count": 74,
+            "denom": 256,
+            "pct": 28.91
+          },
+          "removed_price_noise_given_noisy_first": {
+            "count": 1,
+            "denom": 74,
+            "pct": 1.35
+          },
+          "any_subpage_visit_rate": {
+            "count": 14,
+            "denom": 256,
+            "pct": 5.47
+          },
+          "both_features_and_desc_rate": {
+            "count": 4,
+            "denom": 256,
+            "pct": 1.56
+          },
+          "total_subpage_clicks": 43,
+          "subpage_no_new_info_clicks": 43,
+          "repeated_same_subpage_clicks": 22
+        },
+        "abgc_state_transition_mechanisms": {
+          "1_target_reach_rate": {
+            "count": 181,
+            "denom": 256,
+            "pct": 70.7
+          },
+          "2_wrong_item_exit_prob_entry_level": {
+            "count": 43,
+            "denom": 110,
+            "pct": 39.09
+          },
+          "2b_wrong_item_exit_to_list_entries": 15,
+          "2c_wrong_item_exit_to_search_entries": 28,
+          "2d_backtrack_given_wrong_first_click_ep_level": {
+            "count": 21,
+            "denom": 78,
+            "pct": 26.92
+          },
+          "3_clear_semantic_mismatch_exit_prob": {
+            "count": 3,
+            "denom": 11,
+            "pct": 27.27
+          },
+          "3b_plausible_same_category_non_target_exit_prob": {
+            "count": 40,
+            "denom": 99,
+            "pct": 40.4
+          },
+          "4_premature_target_exit_prob_entry_level": {
+            "count": 28,
+            "denom": 203,
+            "pct": 13.79
+          },
+          "4b_target_abandonment_given_reached_ep_level": {
+            "count": 8,
+            "denom": 181,
+            "pct": 4.42
+          },
+          "5_target_rereach_given_exited_wrong_item": {
+            "count": 10,
+            "denom": 24,
+            "pct": 41.67
+          },
+          "5b_recovery_success_given_wrong_first_click": {
+            "count": 11,
+            "denom": 78,
+            "pct": 14.1
+          },
+          "6_list_reselection_success_given_exit_to_list_reselected": {
+            "count": 5,
+            "denom": 11,
+            "pct": 45.45
+          },
+          "7a_rewrite_retrieval_improved_given_rewrote": {
+            "count": 7,
+            "denom": 21,
+            "pct": 33.33
+          },
+          "7b_rewrite_target_surfaced_given_p1_miss_rewrote": {
+            "count": 4,
+            "denom": 4,
+            "pct": 100.0
+          },
+          "7c_rewrite_closed_loop_success_given_p1_miss_rewrote": {
+            "count": 2,
+            "denom": 4,
+            "pct": 50.0
+          },
+          "7d_rewrite_rate_given_p1_miss": {
+            "count": 4,
+            "denom": 16,
+            "pct": 25.0
+          },
+          "8_final_wrong_item_purchase_rate": {
+            "count": 66,
+            "denom": 256,
+            "pct": 25.78
+          },
+          "9a_first_search_p1_target_recall": {
+            "count": 240,
+            "denom": 256,
+            "pct": 93.75
+          },
+          "9b_A_error_target_visible_p1_chose_other": {
+            "count": 65,
+            "denom": 240,
+            "pct": 27.08
+          },
+          "C_option_exact_given_reached_target": {
+            "count": 154,
+            "denom": 181,
+            "pct": 85.08
+          },
+          "C_decisive_buy_success_given_reached_target": {
+            "count": 153,
+            "denom": 181,
+            "pct": 84.53
+          },
+          "C_right_item_wrong_option_or_price_rate": {
+            "count": 19,
+            "denom": 256,
+            "pct": 7.42
+          }
+        }
+      }
+    },
+    "a4a_s1": {
+      "run_key": "a4a_s1",
+      "model_label": "E1-A4a",
+      "schedule": "S1",
+      "base_seed": 1,
+      "backend": "mlx_q8",
+      "eval_dir": "/Users/zzy/Desktop/Coding/shop-rl/phase2-stage-a4a-runs/dev256_sched1_e1_a4a_v1/eval",
+      "n_tasks": 256,
+      "r_succ_pct": 60.94,
+      "r_succ_count": 156,
+      "r_strict_pct": 64.01,
+      "r_loose_pct": 78.34,
+      "r_finish_pct": 95.31,
+      "r_category_pct": 94.14,
+      "r_att_pct": 79.76,
+      "r_option_pct": 64.65,
+      "r_price_pct": 89.84,
+      "cond_r_succ_given_finish_pct": 63.93,
+      "terminal_4class_counts": {
+        "success": 156,
+        "wrong_item_purchase_failure": 66,
+        "target_item_purchase_failure": 22,
+        "non_buy_termination": 12
+      },
+      "terminal_4class_pct": {
+        "success": 60.94,
+        "wrong_item_purchase_failure": 25.78,
+        "target_item_purchase_failure": 8.59,
+        "non_buy_termination": 4.69
+      },
+      "wrong_buy_plus_non_buy_pct": 30.47,
+      "status_counts": {
+        "success": 156,
+        "terminal_unsuccessful": 88,
+        "context_limit": 1,
+        "max_steps": 10,
+        "invalid_action_exhausted": 1
+      },
+      "failure_behavior_counts": {
+        "0_success": 156,
+        "2_list_select_wrong_no_exit": 51,
+        "6_no_progress_loop_or_timeout_nontarget": 9,
+        "1_retrieval_miss": 10,
+        "4_target_reached_spec_or_price_fail": 22,
+        "3_wrong_item_exited_no_recovery": 4,
+        "5_target_reached_abandoned_or_loop": 4
+      },
+      "steps_mean": 5.559,
+      "steps_median": 4.0,
+      "steps_p90": 6.0,
+      "steps_p95": 11.0,
+      "search": {
+        "first_p1_recall_pct": 94.53,
+        "first_search_price_noise_regex_pct": 25.39,
+        "first_search_price_noise_sem_pct": 25.0,
+        "first_search_mean_chars": 16.65,
+        "query_rewrite_episode_pct": 3.12,
+        "query_rewrite_improved_recall_pct": 50.0,
+        "a4b_rewrite_improve_pct": 50.0,
+        "a4b_p1_miss_rewrite_succ_pct": 66.67
+      },
+      "item_selection": {
+        "a_list_wrong_first_click_given_p1_pct": 26.86,
+        "target_reach_pct": 71.09,
+        "wrong_first_click_pct": 29.3,
+        "wrong_item_entry_exit_pct": 42.37,
+        "clear_semantic_mismatch_exit_pct": 64.0,
+        "plausible_nontarget_exit_pct": 36.56,
+        "final_wrong_item_buy_pct": 25.78
+      },
+      "exploration_recovery": {
+        "multi_item_explore_pct": 5.86,
+        "wrong_first_exit_pct": 17.33,
+        "wrong_first_recovery_succ_pct": 5.33,
+        "exit_to_target_rereach_pct": 31.58,
+        "list_reselection_succ_pct": 0.0,
+        "search_loop_episodes": 5
+      },
+      "spec_and_closure": {
+        "target_all_opts_correct_pct": 85.71,
+        "target_decisive_buy_correct_pct": 84.62,
+        "target_purchase_fail_pct": 8.59
+      },
+      "anti_side_effects": {
+        "target_entry_false_exit_pct": 4.84,
+        "target_abandoned_ep_pct": 2.2,
+        "subpage_visit_ep_pct": 4.3,
+        "subpage_total_clicks": 32,
+        "repeat_subpage_clicks": 18,
+        "opt_osc_events": 81,
+        "opt_osc_episodes": 4,
+        "non_buy_termination_pct": 4.69,
+        "max_steps_count": 10,
+        "loop_aborted_count": 0,
+        "context_limit_count": 1,
+        "invalid_exhausted_count": 1,
+        "m1_norm_count": 0,
+        "m4_alt_search_count": 7,
+        "m4_same_opt_count": 0,
+        "m4_raw_invalid_count": 32,
+        "m4_total_count": 55
+      },
+      "raw_a4b_behavior_summary": {
+        "observable_and_efficiency": {
+          "r_succ_pct": 60.94,
+          "steps": {
+            "mean": 5.56,
+            "median": 4.0,
+            "p90": 6.5,
+            "p95": 11.5,
+            "min": 3.0,
+            "max": 30.0
+          },
+          "wall_time_s": {
+            "mean": 21.71,
+            "median": 15.2,
+            "p90": 25.74,
+            "p95": 58.76,
+            "min": 9.59,
+            "max": 188.68
+          },
+          "generated_tokens": {
+            "mean": 497.1,
+            "median": 374.5,
+            "p90": 632.5,
+            "p95": 1246.2,
+            "min": 227.0,
+            "max": 3863.0
+          },
+          "thought_chars": {
+            "mean": 619.0,
+            "median": 464.5,
+            "p90": 837.5,
+            "p95": 1505.5,
+            "min": 256.0,
+            "max": 4459.0
+          },
+          "action_chars": {
+            "mean": 155.2,
+            "median": 114.0,
+            "p90": 192.5,
+            "p95": 414.8,
+            "min": 75.0,
+            "max": 1087.0
+          },
+          "status_counts": {
+            "success": 156,
+            "terminal_unsuccessful": 88,
+            "context_limit": 1,
+            "max_steps": 10,
+            "invalid_action_exhausted": 1
+          },
+          "max_steps_count": 10,
+          "loop_aborted_count": 0,
+          "loop_aborted_by_reason": {},
+          "context_limit_count": 1,
+          "invalid_action_exhausted_count": 1,
+          "total_interventions": 55,
+          "total_m1_normalizations": 11,
+          "total_m4_repeat_search": 0,
+          "total_m4_alternating_search": 7,
+          "total_m4_redundant_reclick": 4,
+          "episodes_with_m4_redundant_reclick": 4,
+          "total_m4_raw_invalid_turns": 33,
+          "total_m4_budget_exhausted_terminations": 1,
+          "first_click_rank_on_p1": {
+            "mean": 3.53,
+            "median": 1.0,
+            "p90": 11.0,
+            "p95": 14.0,
+            "min": 1.0,
+            "max": 20.0
+          },
+          "multi_item_exploration_rate": {
+            "count": 15,
+            "denom": 256,
+            "pct": 5.86
+          },
+          "mean_unique_items_clicked": 1.059,
+          "query_rewrite_rate": {
+            "count": 8,
+            "denom": 256,
+            "pct": 3.12
+          },
+          "first_search_price_noise_rate": {
+            "count": 64,
+            "denom": 256,
+            "pct": 25.0
+          },
+          "removed_price_noise_given_noisy_first": {
+            "count": 0,
+            "denom": 64,
+            "pct": 0.0
+          },
+          "any_subpage_visit_rate": {
+            "count": 11,
+            "denom": 256,
+            "pct": 4.3
+          },
+          "both_features_and_desc_rate": {
+            "count": 1,
+            "denom": 256,
+            "pct": 0.39
+          },
+          "total_subpage_clicks": 32,
+          "subpage_no_new_info_clicks": 32,
+          "repeated_same_subpage_clicks": 18
+        },
+        "abgc_state_transition_mechanisms": {
+          "1_target_reach_rate": {
+            "count": 182,
+            "denom": 256,
+            "pct": 71.09
+          },
+          "2_wrong_item_exit_prob_entry_level": {
+            "count": 50,
+            "denom": 118,
+            "pct": 42.37
+          },
+          "2b_wrong_item_exit_to_list_entries": 21,
+          "2c_wrong_item_exit_to_search_entries": 29,
+          "2d_backtrack_given_wrong_first_click_ep_level": {
+            "count": 15,
+            "denom": 75,
+            "pct": 20.0
+          },
+          "3_clear_semantic_mismatch_exit_prob": {
+            "count": 16,
+            "denom": 25,
+            "pct": 64.0
+          },
+          "3b_plausible_same_category_non_target_exit_prob": {
+            "count": 34,
+            "denom": 93,
+            "pct": 36.56
+          },
+          "4_premature_target_exit_prob_entry_level": {
+            "count": 9,
+            "denom": 186,
+            "pct": 4.84
+          },
+          "4b_target_abandonment_given_reached_ep_level": {
+            "count": 4,
+            "denom": 182,
+            "pct": 2.2
+          },
+          "5_target_rereach_given_exited_wrong_item": {
+            "count": 6,
+            "denom": 19,
+            "pct": 31.58
+          },
+          "5b_recovery_success_given_wrong_first_click": {
+            "count": 4,
+            "denom": 75,
+            "pct": 5.33
+          },
+          "6_list_reselection_success_given_exit_to_list_reselected": {
+            "count": 0,
+            "denom": 8,
+            "pct": 0.0
+          },
+          "7a_rewrite_retrieval_improved_given_rewrote": {
+            "count": 4,
+            "denom": 8,
+            "pct": 50.0
+          },
+          "7b_rewrite_target_surfaced_given_p1_miss_rewrote": {
+            "count": 3,
+            "denom": 3,
+            "pct": 100.0
+          },
+          "7c_rewrite_closed_loop_success_given_p1_miss_rewrote": {
+            "count": 2,
+            "denom": 3,
+            "pct": 66.67
+          },
+          "7d_rewrite_rate_given_p1_miss": {
+            "count": 3,
+            "denom": 14,
+            "pct": 21.43
+          },
+          "8_final_wrong_item_purchase_rate": {
+            "count": 66,
+            "denom": 256,
+            "pct": 25.78
+          },
+          "9a_first_search_p1_target_recall": {
+            "count": 242,
+            "denom": 256,
+            "pct": 94.53
+          },
+          "9b_A_error_target_visible_p1_chose_other": {
+            "count": 65,
+            "denom": 242,
+            "pct": 26.86
+          },
+          "C_option_exact_given_reached_target": {
+            "count": 156,
+            "denom": 182,
+            "pct": 85.71
+          },
+          "C_decisive_buy_success_given_reached_target": {
+            "count": 154,
+            "denom": 182,
+            "pct": 84.62
+          },
+          "C_right_item_wrong_option_or_price_rate": {
+            "count": 22,
+            "denom": 256,
+            "pct": 8.59
+          }
+        }
+      }
+    },
+    "m1_31_s1": {
+      "run_key": "m1_31_s1",
+      "model_label": "M1-31",
+      "schedule": "S1",
+      "base_seed": 1,
+      "backend": "mlx_q8",
+      "eval_dir": "/Users/zzy/Desktop/Coding/shop-rl/phase2-stage-a4c-runs/dev256_sched1_m1_step031/eval",
+      "n_tasks": 256,
+      "r_succ_pct": 57.42,
+      "r_succ_count": 147,
+      "r_strict_pct": 60.54,
+      "r_loose_pct": 71.85,
+      "r_finish_pct": 83.59,
+      "r_category_pct": 83.4,
+      "r_att_pct": 72.93,
+      "r_option_pct": 61.98,
+      "r_price_pct": 82.42,
+      "cond_r_succ_given_finish_pct": 68.69,
+      "terminal_4class_counts": {
+        "success": 147,
+        "wrong_item_purchase_failure": 45,
+        "target_item_purchase_failure": 22,
+        "non_buy_termination": 42
+      },
+      "terminal_4class_pct": {
+        "success": 57.42,
+        "wrong_item_purchase_failure": 17.58,
+        "target_item_purchase_failure": 8.59,
+        "non_buy_termination": 16.41
+      },
+      "wrong_buy_plus_non_buy_pct": 33.98,
+      "status_counts": {
+        "terminal_unsuccessful": 67,
+        "success": 147,
+        "max_steps": 22,
+        "context_limit": 9,
+        "loop_aborted": 7,
+        "invalid_action_exhausted": 4
+      },
+      "failure_behavior_counts": {
+        "4_target_reached_spec_or_price_fail": 22,
+        "0_success": 147,
+        "1_retrieval_miss": 12,
+        "5_target_reached_abandoned_or_loop": 15,
+        "2_list_select_wrong_no_exit": 34,
+        "6_no_progress_loop_or_timeout_nontarget": 25,
+        "3_wrong_item_exited_no_recovery": 1
+      },
+      "steps_mean": 7.574,
+      "steps_median": 4.0,
+      "steps_p90": 25.0,
+      "steps_p95": 28.0,
+      "search": {
+        "first_p1_recall_pct": 93.36,
+        "first_search_price_noise_regex_pct": 32.03,
+        "first_search_price_noise_sem_pct": 31.64,
+        "first_search_mean_chars": 17.25,
+        "query_rewrite_episode_pct": 10.16,
+        "query_rewrite_improved_recall_pct": 34.62,
+        "a4b_rewrite_improve_pct": 34.62,
+        "a4b_p1_miss_rewrite_succ_pct": 28.57
+      },
+      "item_selection": {
+        "a_list_wrong_first_click_given_p1_pct": 20.92,
+        "target_reach_pct": 71.48,
+        "wrong_first_click_pct": 24.22,
+        "wrong_item_entry_exit_pct": 57.72,
+        "clear_semantic_mismatch_exit_pct": 84.62,
+        "plausible_nontarget_exit_pct": 50.52,
+        "final_wrong_item_buy_pct": 17.58
+      },
+      "exploration_recovery": {
+        "multi_item_explore_pct": 5.86,
+        "wrong_first_exit_pct": 24.19,
+        "wrong_first_recovery_succ_pct": 8.06,
+        "exit_to_target_rereach_pct": 42.11,
+        "list_reselection_succ_pct": 27.27,
+        "search_loop_episodes": 25
+      },
+      "spec_and_closure": {
+        "target_all_opts_correct_pct": 79.78,
+        "target_decisive_buy_correct_pct": 79.23,
+        "target_purchase_fail_pct": 8.59
+      },
+      "anti_side_effects": {
+        "target_entry_false_exit_pct": 30.36,
+        "target_abandoned_ep_pct": 8.2,
+        "subpage_visit_ep_pct": 5.47,
+        "subpage_total_clicks": 63,
+        "repeat_subpage_clicks": 30,
+        "opt_osc_events": 16,
+        "opt_osc_episodes": 2,
+        "non_buy_termination_pct": 16.41,
+        "max_steps_count": 22,
+        "loop_aborted_count": 7,
+        "context_limit_count": 9,
+        "invalid_exhausted_count": 4,
+        "m1_norm_count": 0,
+        "m4_alt_search_count": 56,
+        "m4_same_opt_count": 0,
+        "m4_raw_invalid_count": 62,
+        "m4_total_count": 142
+      },
+      "raw_a4b_behavior_summary": {
+        "observable_and_efficiency": {
+          "r_succ_pct": 57.42,
+          "steps": {
+            "mean": 7.57,
+            "median": 4.0,
+            "p90": 25.0,
+            "p95": 28.25,
+            "min": 1.0,
+            "max": 30.0
+          },
+          "wall_time_s": {
+            "mean": 34.44,
+            "median": 17.05,
+            "p90": 110.48,
+            "p95": 153.09,
+            "min": 7.34,
+            "max": 219.74
+          },
+          "generated_tokens": {
+            "mean": 689.6,
+            "median": 382.5,
+            "p90": 2122.0,
+            "p95": 2783.2,
+            "min": 156.0,
+            "max": 3816.0
+          },
+          "thought_chars": {
+            "mean": 842.9,
+            "median": 469.5,
+            "p90": 2499.5,
+            "p95": 3351.5,
+            "min": 172.0,
+            "max": 4972.0
+          },
+          "action_chars": {
+            "mean": 222.1,
+            "median": 117.0,
+            "p90": 690.0,
+            "p95": 825.2,
+            "min": 31.0,
+            "max": 1631.0
+          },
+          "status_counts": {
+            "terminal_unsuccessful": 67,
+            "success": 147,
+            "max_steps": 22,
+            "context_limit": 9,
+            "loop_aborted": 7,
+            "invalid_action_exhausted": 4
+          },
+          "max_steps_count": 22,
+          "loop_aborted_count": 7,
+          "loop_aborted_by_reason": {
+            "alternating_search_budget_exhausted": 6,
+            "redundant_reclick_budget_exhausted": 1
+          },
+          "context_limit_count": 9,
+          "invalid_action_exhausted_count": 4,
+          "total_interventions": 142,
+          "total_m1_normalizations": 13,
+          "total_m4_repeat_search": 0,
+          "total_m4_alternating_search": 56,
+          "total_m4_redundant_reclick": 7,
+          "episodes_with_m4_redundant_reclick": 4,
+          "total_m4_raw_invalid_turns": 66,
+          "total_m4_budget_exhausted_terminations": 11,
+          "first_click_rank_on_p1": {
+            "mean": 3.25,
+            "median": 1.0,
+            "p90": 10.0,
+            "p95": 13.25,
+            "min": 1.0,
+            "max": 20.0
+          },
+          "multi_item_exploration_rate": {
+            "count": 15,
+            "denom": 256,
+            "pct": 5.86
+          },
+          "mean_unique_items_clicked": 1.062,
+          "query_rewrite_rate": {
+            "count": 26,
+            "denom": 256,
+            "pct": 10.16
+          },
+          "first_search_price_noise_rate": {
+            "count": 81,
+            "denom": 256,
+            "pct": 31.64
+          },
+          "removed_price_noise_given_noisy_first": {
+            "count": 1,
+            "denom": 81,
+            "pct": 1.23
+          },
+          "any_subpage_visit_rate": {
+            "count": 14,
+            "denom": 256,
+            "pct": 5.47
+          },
+          "both_features_and_desc_rate": {
+            "count": 6,
+            "denom": 256,
+            "pct": 2.34
+          },
+          "total_subpage_clicks": 63,
+          "subpage_no_new_info_clicks": 61,
+          "repeated_same_subpage_clicks": 35
+        },
+        "abgc_state_transition_mechanisms": {
+          "1_target_reach_rate": {
+            "count": 183,
+            "denom": 256,
+            "pct": 71.48
+          },
+          "2_wrong_item_exit_prob_entry_level": {
+            "count": 71,
+            "denom": 123,
+            "pct": 57.72
+          },
+          "2b_wrong_item_exit_to_list_entries": 42,
+          "2c_wrong_item_exit_to_search_entries": 29,
+          "2d_backtrack_given_wrong_first_click_ep_level": {
+            "count": 14,
+            "denom": 62,
+            "pct": 22.58
+          },
+          "3_clear_semantic_mismatch_exit_prob": {
+            "count": 22,
+            "denom": 26,
+            "pct": 84.62
+          },
+          "3b_plausible_same_category_non_target_exit_prob": {
+            "count": 49,
+            "denom": 97,
+            "pct": 50.52
+          },
+          "4_premature_target_exit_prob_entry_level": {
+            "count": 75,
+            "denom": 247,
+            "pct": 30.36
+          },
+          "4b_target_abandonment_given_reached_ep_level": {
+            "count": 15,
+            "denom": 183,
+            "pct": 8.2
+          },
+          "5_target_rereach_given_exited_wrong_item": {
+            "count": 8,
+            "denom": 19,
+            "pct": 42.11
+          },
+          "5b_recovery_success_given_wrong_first_click": {
+            "count": 5,
+            "denom": 62,
+            "pct": 8.06
+          },
+          "6_list_reselection_success_given_exit_to_list_reselected": {
+            "count": 3,
+            "denom": 11,
+            "pct": 27.27
+          },
+          "7a_rewrite_retrieval_improved_given_rewrote": {
+            "count": 9,
+            "denom": 26,
+            "pct": 34.62
+          },
+          "7b_rewrite_target_surfaced_given_p1_miss_rewrote": {
+            "count": 5,
+            "denom": 7,
+            "pct": 71.43
+          },
+          "7c_rewrite_closed_loop_success_given_p1_miss_rewrote": {
+            "count": 2,
+            "denom": 7,
+            "pct": 28.57
+          },
+          "7d_rewrite_rate_given_p1_miss": {
+            "count": 7,
+            "denom": 17,
+            "pct": 41.18
+          },
+          "8_final_wrong_item_purchase_rate": {
+            "count": 45,
+            "denom": 256,
+            "pct": 17.58
+          },
+          "9a_first_search_p1_target_recall": {
+            "count": 239,
+            "denom": 256,
+            "pct": 93.36
+          },
+          "9b_A_error_target_visible_p1_chose_other": {
+            "count": 50,
+            "denom": 239,
+            "pct": 20.92
+          },
+          "C_option_exact_given_reached_target": {
+            "count": 146,
+            "denom": 183,
+            "pct": 79.78
+          },
+          "C_decisive_buy_success_given_reached_target": {
+            "count": 145,
+            "denom": 183,
+            "pct": 79.23
+          },
+          "C_right_item_wrong_option_or_price_rate": {
+            "count": 22,
+            "denom": 256,
+            "pct": 8.59
+          }
+        }
+      }
+    },
+    "m2_30_s1": {
+      "run_key": "m2_30_s1",
+      "model_label": "M2-30",
+      "schedule": "S1",
+      "base_seed": 1,
+      "backend": "mlx_q8",
+      "eval_dir": "/Users/zzy/Desktop/Coding/shop-rl/phase2-stage-a4c-runs/dev256_sched1_m2_step030/eval",
+      "n_tasks": 256,
+      "r_succ_pct": 59.38,
+      "r_succ_count": 152,
+      "r_strict_pct": 62.68,
+      "r_loose_pct": 72.82,
+      "r_finish_pct": 83.2,
+      "r_category_pct": 83.01,
+      "r_att_pct": 73.69,
+      "r_option_pct": 64.26,
+      "r_price_pct": 80.86,
+      "cond_r_succ_given_finish_pct": 71.36,
+      "terminal_4class_counts": {
+        "success": 152,
+        "wrong_item_purchase_failure": 40,
+        "target_item_purchase_failure": 21,
+        "non_buy_termination": 43
+      },
+      "terminal_4class_pct": {
+        "success": 59.38,
+        "wrong_item_purchase_failure": 15.62,
+        "target_item_purchase_failure": 8.2,
+        "non_buy_termination": 16.8
+      },
+      "wrong_buy_plus_non_buy_pct": 32.42,
+      "status_counts": {
+        "success": 152,
+        "terminal_unsuccessful": 61,
+        "context_limit": 7,
+        "invalid_action_exhausted": 7,
+        "max_steps": 26,
+        "loop_aborted": 3
+      },
+      "failure_behavior_counts": {
+        "0_success": 152,
+        "2_list_select_wrong_no_exit": 29,
+        "4_target_reached_spec_or_price_fail": 21,
+        "1_retrieval_miss": 14,
+        "5_target_reached_abandoned_or_loop": 11,
+        "3_wrong_item_exited_no_recovery": 3,
+        "6_no_progress_loop_or_timeout_nontarget": 26
+      },
+      "steps_mean": 7.586,
+      "steps_median": 4.0,
+      "steps_p90": 26.0,
+      "steps_p95": 30.0,
+      "search": {
+        "first_p1_recall_pct": 94.53,
+        "first_search_price_noise_regex_pct": 34.77,
+        "first_search_price_noise_sem_pct": 33.59,
+        "first_search_mean_chars": 18.02,
+        "query_rewrite_episode_pct": 9.38,
+        "query_rewrite_improved_recall_pct": 12.5,
+        "a4b_rewrite_improve_pct": 16.67,
+        "a4b_p1_miss_rewrite_succ_pct": 0.0
+      },
+      "item_selection": {
+        "a_list_wrong_first_click_given_p1_pct": 20.25,
+        "target_reach_pct": 71.09,
+        "wrong_first_click_pct": 23.44,
+        "wrong_item_entry_exit_pct": 55.12,
+        "clear_semantic_mismatch_exit_pct": 61.11,
+        "plausible_nontarget_exit_pct": 54.13,
+        "final_wrong_item_buy_pct": 15.62
+      },
+      "exploration_recovery": {
+        "multi_item_explore_pct": 5.08,
+        "wrong_first_exit_pct": 20.0,
+        "wrong_first_recovery_succ_pct": 6.67,
+        "exit_to_target_rereach_pct": 20.0,
+        "list_reselection_succ_pct": 0.0,
+        "search_loop_episodes": 21
+      },
+      "spec_and_closure": {
+        "target_all_opts_correct_pct": 82.42,
+        "target_decisive_buy_correct_pct": 82.42,
+        "target_purchase_fail_pct": 8.2
+      },
+      "anti_side_effects": {
+        "target_entry_false_exit_pct": 19.46,
+        "target_abandoned_ep_pct": 6.04,
+        "subpage_visit_ep_pct": 6.25,
+        "subpage_total_clicks": 116,
+        "repeat_subpage_clicks": 97,
+        "opt_osc_events": 86,
+        "opt_osc_episodes": 5,
+        "non_buy_termination_pct": 16.8,
+        "max_steps_count": 26,
+        "loop_aborted_count": 3,
+        "context_limit_count": 7,
+        "invalid_exhausted_count": 7,
+        "m1_norm_count": 0,
+        "m4_alt_search_count": 46,
+        "m4_same_opt_count": 0,
+        "m4_raw_invalid_count": 49,
+        "m4_total_count": 117
+      },
+      "raw_a4b_behavior_summary": {
+        "observable_and_efficiency": {
+          "r_succ_pct": 59.38,
+          "steps": {
+            "mean": 7.59,
+            "median": 4.0,
+            "p90": 26.0,
+            "p95": 30.0,
+            "min": 1.0,
+            "max": 30.0
+          },
+          "wall_time_s": {
+            "mean": 30.12,
+            "median": 14.92,
+            "p90": 100.29,
+            "p95": 124.72,
+            "min": 7.66,
+            "max": 172.79
+          },
+          "generated_tokens": {
+            "mean": 665.2,
+            "median": 373.5,
+            "p90": 1975.0,
+            "p95": 2572.0,
+            "min": 162.0,
+            "max": 3730.0
+          },
+          "thought_chars": {
+            "mean": 806.5,
+            "median": 451.0,
+            "p90": 2322.0,
+            "p95": 3314.8,
+            "min": 190.0,
+            "max": 4761.0
+          },
+          "action_chars": {
+            "mean": 223.9,
+            "median": 115.5,
+            "p90": 713.5,
+            "p95": 858.2,
+            "min": 51.0,
+            "max": 1183.0
+          },
+          "status_counts": {
+            "success": 152,
+            "terminal_unsuccessful": 61,
+            "context_limit": 7,
+            "invalid_action_exhausted": 7,
+            "max_steps": 26,
+            "loop_aborted": 3
+          },
+          "max_steps_count": 26,
+          "loop_aborted_count": 3,
+          "loop_aborted_by_reason": {
+            "alternating_search_budget_exhausted": 3
+          },
+          "context_limit_count": 7,
+          "invalid_action_exhausted_count": 7,
+          "total_interventions": 117,
+          "total_m1_normalizations": 5,
+          "total_m4_repeat_search": 0,
+          "total_m4_alternating_search": 46,
+          "total_m4_redundant_reclick": 9,
+          "episodes_with_m4_redundant_reclick": 4,
+          "total_m4_raw_invalid_turns": 56,
+          "total_m4_budget_exhausted_terminations": 10,
+          "first_click_rank_on_p1": {
+            "mean": 3.19,
+            "median": 1.0,
+            "p90": 9.0,
+            "p95": 14.3,
+            "min": 1.0,
+            "max": 20.0
+          },
+          "multi_item_exploration_rate": {
+            "count": 13,
+            "denom": 256,
+            "pct": 5.08
+          },
+          "mean_unique_items_clicked": 1.012,
+          "query_rewrite_rate": {
+            "count": 24,
+            "denom": 256,
+            "pct": 9.38
+          },
+          "first_search_price_noise_rate": {
+            "count": 89,
+            "denom": 256,
+            "pct": 34.77
+          },
+          "removed_price_noise_given_noisy_first": {
+            "count": 1,
+            "denom": 89,
+            "pct": 1.12
+          },
+          "any_subpage_visit_rate": {
+            "count": 16,
+            "denom": 256,
+            "pct": 6.25
+          },
+          "both_features_and_desc_rate": {
+            "count": 2,
+            "denom": 256,
+            "pct": 0.78
+          },
+          "total_subpage_clicks": 116,
+          "subpage_no_new_info_clicks": 116,
+          "repeated_same_subpage_clicks": 97
+        },
+        "abgc_state_transition_mechanisms": {
+          "1_target_reach_rate": {
+            "count": 182,
+            "denom": 256,
+            "pct": 71.09
+          },
+          "2_wrong_item_exit_prob_entry_level": {
+            "count": 70,
+            "denom": 127,
+            "pct": 55.12
+          },
+          "2b_wrong_item_exit_to_list_entries": 24,
+          "2c_wrong_item_exit_to_search_entries": 46,
+          "2d_backtrack_given_wrong_first_click_ep_level": {
+            "count": 12,
+            "denom": 60,
+            "pct": 20.0
+          },
+          "3_clear_semantic_mismatch_exit_prob": {
+            "count": 11,
+            "denom": 18,
+            "pct": 61.11
+          },
+          "3b_plausible_same_category_non_target_exit_prob": {
+            "count": 59,
+            "denom": 109,
+            "pct": 54.13
+          },
+          "4_premature_target_exit_prob_entry_level": {
+            "count": 43,
+            "denom": 221,
+            "pct": 19.46
+          },
+          "4b_target_abandonment_given_reached_ep_level": {
+            "count": 11,
+            "denom": 182,
+            "pct": 6.04
+          },
+          "5_target_rereach_given_exited_wrong_item": {
+            "count": 3,
+            "denom": 15,
+            "pct": 20.0
+          },
+          "5b_recovery_success_given_wrong_first_click": {
+            "count": 4,
+            "denom": 60,
+            "pct": 6.67
+          },
+          "6_list_reselection_success_given_exit_to_list_reselected": {
+            "count": 0,
+            "denom": 5,
+            "pct": 0.0
+          },
+          "7a_rewrite_retrieval_improved_given_rewrote": {
+            "count": 4,
+            "denom": 24,
+            "pct": 16.67
+          },
+          "7b_rewrite_target_surfaced_given_p1_miss_rewrote": {
+            "count": 0,
+            "denom": 3,
+            "pct": 0.0
+          },
+          "7c_rewrite_closed_loop_success_given_p1_miss_rewrote": {
+            "count": 0,
+            "denom": 3,
+            "pct": 0.0
+          },
+          "7d_rewrite_rate_given_p1_miss": {
+            "count": 3,
+            "denom": 14,
+            "pct": 21.43
+          },
+          "8_final_wrong_item_purchase_rate": {
+            "count": 40,
+            "denom": 256,
+            "pct": 15.62
+          },
+          "9a_first_search_p1_target_recall": {
+            "count": 242,
+            "denom": 256,
+            "pct": 94.53
+          },
+          "9b_A_error_target_visible_p1_chose_other": {
+            "count": 49,
+            "denom": 242,
+            "pct": 20.25
+          },
+          "C_option_exact_given_reached_target": {
+            "count": 150,
+            "denom": 182,
+            "pct": 82.42
+          },
+          "C_decisive_buy_success_given_reached_target": {
+            "count": 150,
+            "denom": 182,
+            "pct": 82.42
+          },
+          "C_right_item_wrong_option_or_price_rate": {
+            "count": 21,
+            "denom": 256,
+            "pct": 8.2
+          }
+        }
+      }
+    },
+    "m1_final_s1": {
+      "run_key": "m1_final_s1",
+      "model_label": "M1-Final",
+      "schedule": "S1",
+      "base_seed": 1,
+      "backend": "mlx_q8",
+      "eval_dir": "/Users/zzy/Desktop/Coding/shop-rl/phase2-stage-a4b-runs/dev256_sched1_m1_primary/eval",
+      "n_tasks": 256,
+      "r_succ_pct": 60.55,
+      "r_succ_count": 155,
+      "r_strict_pct": 62.95,
+      "r_loose_pct": 71.59,
+      "r_finish_pct": 78.91,
+      "r_category_pct": 78.91,
+      "r_att_pct": 72.3,
+      "r_option_pct": 63.8,
+      "r_price_pct": 78.12,
+      "cond_r_succ_given_finish_pct": 76.73,
+      "terminal_4class_counts": {
+        "success": 155,
+        "wrong_item_purchase_failure": 28,
+        "target_item_purchase_failure": 19,
+        "non_buy_termination": 54
+      },
+      "terminal_4class_pct": {
+        "success": 60.55,
+        "wrong_item_purchase_failure": 10.94,
+        "target_item_purchase_failure": 7.42,
+        "non_buy_termination": 21.09
+      },
+      "wrong_buy_plus_non_buy_pct": 32.03,
+      "status_counts": {
+        "success": 155,
+        "max_steps": 38,
+        "terminal_unsuccessful": 47,
+        "invalid_action_exhausted": 5,
+        "context_limit": 6,
+        "loop_aborted": 5
+      },
+      "failure_behavior_counts": {
+        "0_success": 155,
+        "5_target_reached_abandoned_or_loop": 14,
+        "4_target_reached_spec_or_price_fail": 19,
+        "6_no_progress_loop_or_timeout_nontarget": 36,
+        "2_list_select_wrong_no_exit": 22,
+        "1_retrieval_miss": 9,
+        "3_wrong_item_exited_no_recovery": 1
+      },
+      "steps_mean": 8.82,
+      "steps_median": 4.0,
+      "steps_p90": 29.0,
+      "steps_p95": 30.0,
+      "search": {
+        "first_p1_recall_pct": 95.7,
+        "first_search_price_noise_regex_pct": 43.36,
+        "first_search_price_noise_sem_pct": 42.19,
+        "first_search_mean_chars": 19.96,
+        "query_rewrite_episode_pct": 9.38,
+        "query_rewrite_improved_recall_pct": 25.0,
+        "a4b_rewrite_improve_pct": 29.17,
+        "a4b_p1_miss_rewrite_succ_pct": 20.0
+      },
+      "item_selection": {
+        "a_list_wrong_first_click_given_p1_pct": 19.18,
+        "target_reach_pct": 72.66,
+        "wrong_first_click_pct": 21.88,
+        "wrong_item_entry_exit_pct": 71.52,
+        "clear_semantic_mismatch_exit_pct": 89.19,
+        "plausible_nontarget_exit_pct": 66.41,
+        "final_wrong_item_buy_pct": 10.94
+      },
+      "exploration_recovery": {
+        "multi_item_explore_pct": 7.42,
+        "wrong_first_exit_pct": 32.14,
+        "wrong_first_recovery_succ_pct": 10.71,
+        "exit_to_target_rereach_pct": 34.78,
+        "list_reselection_succ_pct": 14.29,
+        "search_loop_episodes": 25
+      },
+      "spec_and_closure": {
+        "target_all_opts_correct_pct": 82.26,
+        "target_decisive_buy_correct_pct": 81.18,
+        "target_purchase_fail_pct": 7.42
+      },
+      "anti_side_effects": {
+        "target_entry_false_exit_pct": 14.29,
+        "target_abandoned_ep_pct": 7.53,
+        "subpage_visit_ep_pct": 10.55,
+        "subpage_total_clicks": 198,
+        "repeat_subpage_clicks": 157,
+        "opt_osc_events": 55,
+        "opt_osc_episodes": 3,
+        "non_buy_termination_pct": 21.09,
+        "max_steps_count": 38,
+        "loop_aborted_count": 5,
+        "context_limit_count": 6,
+        "invalid_exhausted_count": 5,
+        "m1_norm_count": 0,
+        "m4_alt_search_count": 58,
+        "m4_same_opt_count": 0,
+        "m4_raw_invalid_count": 35,
+        "m4_total_count": 110
+      },
+      "raw_a4b_behavior_summary": {
+        "observable_and_efficiency": {
+          "r_succ_pct": 60.55,
+          "steps": {
+            "mean": 8.82,
+            "median": 4.0,
+            "p90": 29.0,
+            "p95": 30.0,
+            "min": 1.0,
+            "max": 30.0
+          },
+          "wall_time_s": {
+            "mean": 37.67,
+            "median": 17.16,
+            "p90": 116.81,
+            "p95": 142.15,
+            "min": 9.62,
+            "max": 218.12
+          },
+          "generated_tokens": {
+            "mean": 798.6,
+            "median": 408.5,
+            "p90": 2347.5,
+            "p95": 2724.0,
+            "min": 206.0,
+            "max": 4824.0
+          },
+          "thought_chars": {
+            "mean": 980.9,
+            "median": 493.5,
+            "p90": 2853.5,
+            "p95": 3438.0,
+            "min": 226.0,
+            "max": 6431.0
+          },
+          "action_chars": {
+            "mean": 252.5,
+            "median": 120.0,
+            "p90": 719.5,
+            "p95": 838.5,
+            "min": 36.0,
+            "max": 1133.0
+          },
+          "status_counts": {
+            "success": 155,
+            "max_steps": 38,
+            "terminal_unsuccessful": 47,
+            "invalid_action_exhausted": 5,
+            "context_limit": 6,
+            "loop_aborted": 5
+          },
+          "max_steps_count": 38,
+          "loop_aborted_count": 5,
+          "loop_aborted_by_reason": {
+            "redundant_reclick_budget_exhausted": 2,
+            "alternating_search_budget_exhausted": 3
+          },
+          "context_limit_count": 6,
+          "invalid_action_exhausted_count": 5,
+          "total_interventions": 110,
+          "total_m1_normalizations": 2,
+          "total_m4_repeat_search": 0,
+          "total_m4_alternating_search": 58,
+          "total_m4_redundant_reclick": 10,
+          "episodes_with_m4_redundant_reclick": 4,
+          "total_m4_raw_invalid_turns": 40,
+          "total_m4_budget_exhausted_terminations": 10,
+          "first_click_rank_on_p1": {
+            "mean": 2.82,
+            "median": 1.0,
+            "p90": 8.0,
+            "p95": 12.0,
+            "min": 1.0,
+            "max": 19.0
+          },
+          "multi_item_exploration_rate": {
+            "count": 19,
+            "denom": 256,
+            "pct": 7.42
+          },
+          "mean_unique_items_clicked": 1.125,
+          "query_rewrite_rate": {
+            "count": 24,
+            "denom": 256,
+            "pct": 9.38
+          },
+          "first_search_price_noise_rate": {
+            "count": 109,
+            "denom": 256,
+            "pct": 42.58
+          },
+          "removed_price_noise_given_noisy_first": {
+            "count": 1,
+            "denom": 109,
+            "pct": 0.92
+          },
+          "any_subpage_visit_rate": {
+            "count": 27,
+            "denom": 256,
+            "pct": 10.55
+          },
+          "both_features_and_desc_rate": {
+            "count": 7,
+            "denom": 256,
+            "pct": 2.73
+          },
+          "total_subpage_clicks": 198,
+          "subpage_no_new_info_clicks": 197,
+          "repeated_same_subpage_clicks": 157
+        },
+        "abgc_state_transition_mechanisms": {
+          "1_target_reach_rate": {
+            "count": 186,
+            "denom": 256,
+            "pct": 72.66
+          },
+          "2_wrong_item_exit_prob_entry_level": {
+            "count": 118,
+            "denom": 165,
+            "pct": 71.52
+          },
+          "2b_wrong_item_exit_to_list_entries": 84,
+          "2c_wrong_item_exit_to_search_entries": 34,
+          "2d_backtrack_given_wrong_first_click_ep_level": {
+            "count": 18,
+            "denom": 56,
+            "pct": 32.14
+          },
+          "3_clear_semantic_mismatch_exit_prob": {
+            "count": 33,
+            "denom": 37,
+            "pct": 89.19
+          },
+          "3b_plausible_same_category_non_target_exit_prob": {
+            "count": 85,
+            "denom": 128,
+            "pct": 66.41
+          },
+          "4_premature_target_exit_prob_entry_level": {
+            "count": 30,
+            "denom": 210,
+            "pct": 14.29
+          },
+          "4b_target_abandonment_given_reached_ep_level": {
+            "count": 14,
+            "denom": 186,
+            "pct": 7.53
+          },
+          "5_target_rereach_given_exited_wrong_item": {
+            "count": 8,
+            "denom": 23,
+            "pct": 34.78
+          },
+          "5b_recovery_success_given_wrong_first_click": {
+            "count": 6,
+            "denom": 56,
+            "pct": 10.71
+          },
+          "6_list_reselection_success_given_exit_to_list_reselected": {
+            "count": 2,
+            "denom": 14,
+            "pct": 14.29
+          },
+          "7a_rewrite_retrieval_improved_given_rewrote": {
+            "count": 7,
+            "denom": 24,
+            "pct": 29.17
+          },
+          "7b_rewrite_target_surfaced_given_p1_miss_rewrote": {
+            "count": 2,
+            "denom": 5,
+            "pct": 40.0
+          },
+          "7c_rewrite_closed_loop_success_given_p1_miss_rewrote": {
+            "count": 1,
+            "denom": 5,
+            "pct": 20.0
+          },
+          "7d_rewrite_rate_given_p1_miss": {
+            "count": 5,
+            "denom": 11,
+            "pct": 45.45
+          },
+          "8_final_wrong_item_purchase_rate": {
+            "count": 28,
+            "denom": 256,
+            "pct": 10.94
+          },
+          "9a_first_search_p1_target_recall": {
+            "count": 245,
+            "denom": 256,
+            "pct": 95.7
+          },
+          "9b_A_error_target_visible_p1_chose_other": {
+            "count": 47,
+            "denom": 245,
+            "pct": 19.18
+          },
+          "C_option_exact_given_reached_target": {
+            "count": 153,
+            "denom": 186,
+            "pct": 82.26
+          },
+          "C_decisive_buy_success_given_reached_target": {
+            "count": 151,
+            "denom": 186,
+            "pct": 81.18
+          },
+          "C_right_item_wrong_option_or_price_rate": {
+            "count": 19,
+            "denom": 256,
+            "pct": 7.42
+          }
+        }
+      }
+    },
+    "m2_final_s1": {
+      "run_key": "m2_final_s1",
+      "model_label": "M2-Final",
+      "schedule": "S1",
+      "base_seed": 1,
+      "backend": "mixed_mlx202_fp8_54",
+      "eval_dir": "/Users/zzy/Desktop/Coding/shop-rl/phase2-stage-a4b-runs/dev256_sched1_m2_budget_ctrl_merged/eval",
+      "n_tasks": 256,
+      "r_succ_pct": 56.64,
+      "r_succ_count": 145,
+      "r_strict_pct": 59.15,
+      "r_loose_pct": 68.61,
+      "r_finish_pct": 78.91,
+      "r_category_pct": 78.52,
+      "r_att_pct": 70.04,
+      "r_option_pct": 59.57,
+      "r_price_pct": 75.78,
+      "cond_r_succ_given_finish_pct": 71.78,
+      "terminal_4class_counts": {
+        "success": 145,
+        "wrong_item_purchase_failure": 38,
+        "target_item_purchase_failure": 19,
+        "non_buy_termination": 54
+      },
+      "terminal_4class_pct": {
+        "success": 56.64,
+        "wrong_item_purchase_failure": 14.84,
+        "target_item_purchase_failure": 7.42,
+        "non_buy_termination": 21.09
+      },
+      "wrong_buy_plus_non_buy_pct": 35.94,
+      "status_counts": {
+        "success": 145,
+        "terminal_unsuccessful": 57,
+        "max_steps": 44,
+        "loop_aborted": 3,
+        "invalid_action_exhausted": 5,
+        "context_limit": 2
+      },
+      "failure_behavior_counts": {
+        "0_success": 145,
+        "4_target_reached_spec_or_price_fail": 19,
+        "6_no_progress_loop_or_timeout_nontarget": 36,
+        "5_target_reached_abandoned_or_loop": 17,
+        "2_list_select_wrong_no_exit": 26,
+        "3_wrong_item_exited_no_recovery": 4,
+        "1_retrieval_miss": 9
+      },
+      "steps_mean": 9.148,
+      "steps_median": 4.0,
+      "steps_p90": 27.0,
+      "steps_p95": 30.0,
+      "search": {
+        "first_p1_recall_pct": 96.09,
+        "first_search_price_noise_regex_pct": 42.19,
+        "first_search_price_noise_sem_pct": 41.41,
+        "first_search_mean_chars": 19.74,
+        "query_rewrite_episode_pct": 14.84,
+        "query_rewrite_improved_recall_pct": 26.32,
+        "a4b_rewrite_improve_pct": 44.74,
+        "a4b_p1_miss_rewrite_succ_pct": 50.0
+      },
+      "item_selection": {
+        "a_list_wrong_first_click_given_p1_pct": 20.33,
+        "target_reach_pct": 70.7,
+        "wrong_first_click_pct": 22.66,
+        "wrong_item_entry_exit_pct": 63.16,
+        "clear_semantic_mismatch_exit_pct": 57.14,
+        "plausible_nontarget_exit_pct": 63.87,
+        "final_wrong_item_buy_pct": 14.84
+      },
+      "exploration_recovery": {
+        "multi_item_explore_pct": 7.03,
+        "wrong_first_exit_pct": 32.76,
+        "wrong_first_recovery_succ_pct": 5.17,
+        "exit_to_target_rereach_pct": 33.33,
+        "list_reselection_succ_pct": 0.0,
+        "search_loop_episodes": 37
+      },
+      "spec_and_closure": {
+        "target_all_opts_correct_pct": 80.11,
+        "target_decisive_buy_correct_pct": 77.9,
+        "target_purchase_fail_pct": 7.42
+      },
+      "anti_side_effects": {
+        "target_entry_false_exit_pct": 24.89,
+        "target_abandoned_ep_pct": 9.39,
+        "subpage_visit_ep_pct": 12.5,
+        "subpage_total_clicks": 162,
+        "repeat_subpage_clicks": 115,
+        "opt_osc_events": 68,
+        "opt_osc_episodes": 3,
+        "non_buy_termination_pct": 21.09,
+        "max_steps_count": 44,
+        "loop_aborted_count": 3,
+        "context_limit_count": 2,
+        "invalid_exhausted_count": 5,
+        "m1_norm_count": 0,
+        "m4_alt_search_count": 96,
+        "m4_same_opt_count": 0,
+        "m4_raw_invalid_count": 40,
+        "m4_total_count": 145
+      },
+      "raw_a4b_behavior_summary": {
+        "observable_and_efficiency": {
+          "r_succ_pct": 56.64,
+          "steps": {
+            "mean": 9.15,
+            "median": 4.0,
+            "p90": 27.0,
+            "p95": 30.0,
+            "min": 1.0,
+            "max": 30.0
+          },
+          "wall_time_s": {
+            "mean": 52.51,
+            "median": 23.47,
+            "p90": 143.05,
+            "p95": 172.04,
+            "min": 9.4,
+            "max": 456.67
+          },
+          "generated_tokens": {
+            "mean": 812.4,
+            "median": 409.0,
+            "p90": 2259.0,
+            "p95": 2872.0,
+            "min": 196.0,
+            "max": 4578.0
+          },
+          "thought_chars": {
+            "mean": 969.4,
+            "median": 488.5,
+            "p90": 2649.0,
+            "p95": 3368.8,
+            "min": 232.0,
+            "max": 5573.0
+          },
+          "action_chars": {
+            "mean": 278.1,
+            "median": 123.0,
+            "p90": 819.0,
+            "p95": 966.0,
+            "min": 76.0,
+            "max": 1435.0
+          },
+          "status_counts": {
+            "success": 145,
+            "terminal_unsuccessful": 57,
+            "max_steps": 44,
+            "loop_aborted": 3,
+            "invalid_action_exhausted": 5,
+            "context_limit": 2
+          },
+          "max_steps_count": 44,
+          "loop_aborted_count": 3,
+          "loop_aborted_by_reason": {
+            "alternating_search_budget_exhausted": 3
+          },
+          "context_limit_count": 2,
+          "invalid_action_exhausted_count": 5,
+          "total_interventions": 145,
+          "total_m1_normalizations": 1,
+          "total_m4_repeat_search": 0,
+          "total_m4_alternating_search": 96,
+          "total_m4_redundant_reclick": 3,
+          "episodes_with_m4_redundant_reclick": 3,
+          "total_m4_raw_invalid_turns": 45,
+          "total_m4_budget_exhausted_terminations": 8,
+          "first_click_rank_on_p1": {
+            "mean": 2.69,
+            "median": 1.0,
+            "p90": 8.0,
+            "p95": 9.55,
+            "min": 1.0,
+            "max": 18.0
+          },
+          "multi_item_exploration_rate": {
+            "count": 18,
+            "denom": 256,
+            "pct": 7.03
+          },
+          "mean_unique_items_clicked": 1.008,
+          "query_rewrite_rate": {
+            "count": 38,
+            "denom": 256,
+            "pct": 14.84
+          },
+          "first_search_price_noise_rate": {
+            "count": 107,
+            "denom": 256,
+            "pct": 41.8
+          },
+          "removed_price_noise_given_noisy_first": {
+            "count": 3,
+            "denom": 107,
+            "pct": 2.8
+          },
+          "any_subpage_visit_rate": {
+            "count": 32,
+            "denom": 256,
+            "pct": 12.5
+          },
+          "both_features_and_desc_rate": {
+            "count": 8,
+            "denom": 256,
+            "pct": 3.12
+          },
+          "total_subpage_clicks": 162,
+          "subpage_no_new_info_clicks": 159,
+          "repeated_same_subpage_clicks": 115
+        },
+        "abgc_state_transition_mechanisms": {
+          "1_target_reach_rate": {
+            "count": 181,
+            "denom": 256,
+            "pct": 70.7
+          },
+          "2_wrong_item_exit_prob_entry_level": {
+            "count": 84,
+            "denom": 133,
+            "pct": 63.16
+          },
+          "2b_wrong_item_exit_to_list_entries": 53,
+          "2c_wrong_item_exit_to_search_entries": 31,
+          "2d_backtrack_given_wrong_first_click_ep_level": {
+            "count": 18,
+            "denom": 58,
+            "pct": 31.03
+          },
+          "3_clear_semantic_mismatch_exit_prob": {
+            "count": 8,
+            "denom": 14,
+            "pct": 57.14
+          },
+          "3b_plausible_same_category_non_target_exit_prob": {
+            "count": 76,
+            "denom": 119,
+            "pct": 63.87
+          },
+          "4_premature_target_exit_prob_entry_level": {
+            "count": 55,
+            "denom": 221,
+            "pct": 24.89
+          },
+          "4b_target_abandonment_given_reached_ep_level": {
+            "count": 17,
+            "denom": 181,
+            "pct": 9.39
+          },
+          "5_target_rereach_given_exited_wrong_item": {
+            "count": 8,
+            "denom": 24,
+            "pct": 33.33
+          },
+          "5b_recovery_success_given_wrong_first_click": {
+            "count": 3,
+            "denom": 58,
+            "pct": 5.17
+          },
+          "6_list_reselection_success_given_exit_to_list_reselected": {
+            "count": 0,
+            "denom": 11,
+            "pct": 0.0
+          },
+          "7a_rewrite_retrieval_improved_given_rewrote": {
+            "count": 17,
+            "denom": 38,
+            "pct": 44.74
+          },
+          "7b_rewrite_target_surfaced_given_p1_miss_rewrote": {
+            "count": 1,
+            "denom": 2,
+            "pct": 50.0
+          },
+          "7c_rewrite_closed_loop_success_given_p1_miss_rewrote": {
+            "count": 1,
+            "denom": 2,
+            "pct": 50.0
+          },
+          "7d_rewrite_rate_given_p1_miss": {
+            "count": 2,
+            "denom": 10,
+            "pct": 20.0
+          },
+          "8_final_wrong_item_purchase_rate": {
+            "count": 38,
+            "denom": 256,
+            "pct": 14.84
+          },
+          "9a_first_search_p1_target_recall": {
+            "count": 246,
+            "denom": 256,
+            "pct": 96.09
+          },
+          "9b_A_error_target_visible_p1_chose_other": {
+            "count": 50,
+            "denom": 246,
+            "pct": 20.33
+          },
+          "C_option_exact_given_reached_target": {
+            "count": 145,
+            "denom": 181,
+            "pct": 80.11
+          },
+          "C_decisive_buy_success_given_reached_target": {
+            "count": 141,
+            "denom": 181,
+            "pct": 77.9
+          },
+          "C_right_item_wrong_option_or_price_rate": {
+            "count": 19,
+            "denom": 256,
+            "pct": 7.42
+          }
+        }
+      }
+    },
+    "e1_s2": {
+      "run_key": "e1_s2",
+      "model_label": "E1-SFT",
+      "schedule": "S2",
+      "base_seed": 1001,
+      "backend": "mlx_q8",
+      "eval_dir": "/Users/zzy/Desktop/Coding/shop-rl/phase2-stage-a4a-runs/dev256_sched2_e1_orig/eval",
+      "n_tasks": 256,
+      "r_succ_pct": 61.33,
+      "r_succ_count": 157,
+      "r_strict_pct": 66.01,
+      "r_loose_pct": 78.72,
+      "r_finish_pct": 94.14,
+      "r_category_pct": 93.55,
+      "r_att_pct": 79.76,
+      "r_option_pct": 67.64,
+      "r_price_pct": 90.23,
+      "cond_r_succ_given_finish_pct": 65.15,
+      "terminal_4class_counts": {
+        "success": 157,
+        "wrong_item_purchase_failure": 59,
+        "target_item_purchase_failure": 25,
+        "non_buy_termination": 15
+      },
+      "terminal_4class_pct": {
+        "success": 61.33,
+        "wrong_item_purchase_failure": 23.05,
+        "target_item_purchase_failure": 9.77,
+        "non_buy_termination": 5.86
+      },
+      "wrong_buy_plus_non_buy_pct": 28.91,
+      "status_counts": {
+        "terminal_unsuccessful": 84,
+        "success": 157,
+        "invalid_action_exhausted": 1,
+        "context_limit": 3,
+        "max_steps": 11
+      },
+      "failure_behavior_counts": {
+        "4_target_reached_spec_or_price_fail": 25,
+        "0_success": 157,
+        "1_retrieval_miss": 13,
+        "2_list_select_wrong_no_exit": 42,
+        "6_no_progress_loop_or_timeout_nontarget": 7,
+        "5_target_reached_abandoned_or_loop": 10,
+        "3_wrong_item_exited_no_recovery": 2
+      },
+      "steps_mean": 5.82,
+      "steps_median": 4.0,
+      "steps_p90": 7.0,
+      "steps_p95": 26.0,
+      "search": {
+        "first_p1_recall_pct": 93.75,
+        "first_search_price_noise_regex_pct": 25.39,
+        "first_search_price_noise_sem_pct": 24.61,
+        "first_search_mean_chars": 16.54,
+        "query_rewrite_episode_pct": 3.91,
+        "query_rewrite_improved_recall_pct": 50.0,
+        "a4b_rewrite_improve_pct": 60.0,
+        "a4b_p1_miss_rewrite_succ_pct": 0.0
+      },
+      "item_selection": {
+        "a_list_wrong_first_click_given_p1_pct": 22.92,
+        "target_reach_pct": 74.22,
+        "wrong_first_click_pct": 26.95,
+        "wrong_item_entry_exit_pct": 54.35,
+        "clear_semantic_mismatch_exit_pct": 73.33,
+        "plausible_nontarget_exit_pct": 52.03,
+        "final_wrong_item_buy_pct": 23.05
+      },
+      "exploration_recovery": {
+        "multi_item_explore_pct": 7.81,
+        "wrong_first_exit_pct": 20.29,
+        "wrong_first_recovery_succ_pct": 11.59,
+        "exit_to_target_rereach_pct": 45.0,
+        "list_reselection_succ_pct": 30.0,
+        "search_loop_episodes": 8
+      },
+      "spec_and_closure": {
+        "target_all_opts_correct_pct": 81.58,
+        "target_decisive_buy_correct_pct": 80.53,
+        "target_purchase_fail_pct": 9.77
+      },
+      "anti_side_effects": {
+        "target_entry_false_exit_pct": 15.81,
+        "target_abandoned_ep_pct": 5.26,
+        "subpage_visit_ep_pct": 3.52,
+        "subpage_total_clicks": 30,
+        "repeat_subpage_clicks": 11,
+        "opt_osc_events": 26,
+        "opt_osc_episodes": 1,
+        "non_buy_termination_pct": 5.86,
+        "max_steps_count": 11,
+        "loop_aborted_count": 0,
+        "context_limit_count": 3,
+        "invalid_exhausted_count": 1,
+        "m1_norm_count": 0,
+        "m4_alt_search_count": 8,
+        "m4_same_opt_count": 0,
+        "m4_raw_invalid_count": 17,
+        "m4_total_count": 34
+      },
+      "raw_a4b_behavior_summary": {
+        "observable_and_efficiency": {
+          "r_succ_pct": 61.33,
+          "steps": {
+            "mean": 5.82,
+            "median": 4.0,
+            "p90": 7.0,
+            "p95": 26.0,
+            "min": 3.0,
+            "max": 30.0
+          },
+          "wall_time_s": {
+            "mean": 24.63,
+            "median": 16.23,
+            "p90": 28.28,
+            "p95": 99.89,
+            "min": 8.45,
+            "max": 170.75
+          },
+          "generated_tokens": {
+            "mean": 540.0,
+            "median": 386.0,
+            "p90": 660.5,
+            "p95": 1972.0,
+            "min": 190.0,
+            "max": 3611.0
+          },
+          "thought_chars": {
+            "mean": 678.9,
+            "median": 481.5,
+            "p90": 832.5,
+            "p95": 2807.2,
+            "min": 244.0,
+            "max": 4101.0
+          },
+          "action_chars": {
+            "mean": 159.3,
+            "median": 112.0,
+            "p90": 195.5,
+            "p95": 676.5,
+            "min": 72.0,
+            "max": 929.0
+          },
+          "status_counts": {
+            "terminal_unsuccessful": 84,
+            "success": 157,
+            "invalid_action_exhausted": 1,
+            "context_limit": 3,
+            "max_steps": 11
+          },
+          "max_steps_count": 11,
+          "loop_aborted_count": 0,
+          "loop_aborted_by_reason": {},
+          "context_limit_count": 3,
+          "invalid_action_exhausted_count": 1,
+          "total_interventions": 34,
+          "total_m1_normalizations": 8,
+          "total_m4_repeat_search": 0,
+          "total_m4_alternating_search": 8,
+          "total_m4_redundant_reclick": 0,
+          "episodes_with_m4_redundant_reclick": 0,
+          "total_m4_raw_invalid_turns": 18,
+          "total_m4_budget_exhausted_terminations": 1,
+          "first_click_rank_on_p1": {
+            "mean": 3.35,
+            "median": 1.0,
+            "p90": 10.0,
+            "p95": 12.0,
+            "min": 1.0,
+            "max": 20.0
+          },
+          "multi_item_exploration_rate": {
+            "count": 20,
+            "denom": 256,
+            "pct": 7.81
+          },
+          "mean_unique_items_clicked": 1.125,
+          "query_rewrite_rate": {
+            "count": 10,
+            "denom": 256,
+            "pct": 3.91
+          },
+          "first_search_price_noise_rate": {
+            "count": 65,
+            "denom": 256,
+            "pct": 25.39
+          },
+          "removed_price_noise_given_noisy_first": {
+            "count": 0,
+            "denom": 65,
+            "pct": 0.0
+          },
+          "any_subpage_visit_rate": {
+            "count": 9,
+            "denom": 256,
+            "pct": 3.52
+          },
+          "both_features_and_desc_rate": {
+            "count": 2,
+            "denom": 256,
+            "pct": 0.78
+          },
+          "total_subpage_clicks": 30,
+          "subpage_no_new_info_clicks": 30,
+          "repeated_same_subpage_clicks": 11
+        },
+        "abgc_state_transition_mechanisms": {
+          "1_target_reach_rate": {
+            "count": 190,
+            "denom": 256,
+            "pct": 74.22
+          },
+          "2_wrong_item_exit_prob_entry_level": {
+            "count": 75,
+            "denom": 138,
+            "pct": 54.35
+          },
+          "2b_wrong_item_exit_to_list_entries": 48,
+          "2c_wrong_item_exit_to_search_entries": 27,
+          "2d_backtrack_given_wrong_first_click_ep_level": {
+            "count": 14,
+            "denom": 69,
+            "pct": 20.29
+          },
+          "3_clear_semantic_mismatch_exit_prob": {
+            "count": 11,
+            "denom": 15,
+            "pct": 73.33
+          },
+          "3b_plausible_same_category_non_target_exit_prob": {
+            "count": 64,
+            "denom": 123,
+            "pct": 52.03
+          },
+          "4_premature_target_exit_prob_entry_level": {
+            "count": 34,
+            "denom": 215,
+            "pct": 15.81
+          },
+          "4b_target_abandonment_given_reached_ep_level": {
+            "count": 10,
+            "denom": 190,
+            "pct": 5.26
+          },
+          "5_target_rereach_given_exited_wrong_item": {
+            "count": 9,
+            "denom": 20,
+            "pct": 45.0
+          },
+          "5b_recovery_success_given_wrong_first_click": {
+            "count": 8,
+            "denom": 69,
+            "pct": 11.59
+          },
+          "6_list_reselection_success_given_exit_to_list_reselected": {
+            "count": 3,
+            "denom": 10,
+            "pct": 30.0
+          },
+          "7a_rewrite_retrieval_improved_given_rewrote": {
+            "count": 6,
+            "denom": 10,
+            "pct": 60.0
+          },
+          "7b_rewrite_target_surfaced_given_p1_miss_rewrote": {
+            "count": 3,
+            "denom": 3,
+            "pct": 100.0
+          },
+          "7c_rewrite_closed_loop_success_given_p1_miss_rewrote": {
+            "count": 0,
+            "denom": 3,
+            "pct": 0.0
+          },
+          "7d_rewrite_rate_given_p1_miss": {
+            "count": 3,
+            "denom": 16,
+            "pct": 18.75
+          },
+          "8_final_wrong_item_purchase_rate": {
+            "count": 59,
+            "denom": 256,
+            "pct": 23.05
+          },
+          "9a_first_search_p1_target_recall": {
+            "count": 240,
+            "denom": 256,
+            "pct": 93.75
+          },
+          "9b_A_error_target_visible_p1_chose_other": {
+            "count": 55,
+            "denom": 240,
+            "pct": 22.92
+          },
+          "C_option_exact_given_reached_target": {
+            "count": 155,
+            "denom": 190,
+            "pct": 81.58
+          },
+          "C_decisive_buy_success_given_reached_target": {
+            "count": 153,
+            "denom": 190,
+            "pct": 80.53
+          },
+          "C_right_item_wrong_option_or_price_rate": {
+            "count": 25,
+            "denom": 256,
+            "pct": 9.77
+          }
+        }
+      }
+    },
+    "a4a_s2": {
+      "run_key": "a4a_s2",
+      "model_label": "E1-A4a",
+      "schedule": "S2",
+      "base_seed": 1001,
+      "backend": "mlx_q8",
+      "eval_dir": "/Users/zzy/Desktop/Coding/shop-rl/phase2-stage-a4a-runs/dev256_sched2_e1_a4a_v1/eval",
+      "n_tasks": 256,
+      "r_succ_pct": 64.06,
+      "r_succ_count": 164,
+      "r_strict_pct": 67.16,
+      "r_loose_pct": 79.84,
+      "r_finish_pct": 94.14,
+      "r_category_pct": 94.14,
+      "r_att_pct": 80.55,
+      "r_option_pct": 68.75,
+      "r_price_pct": 90.62,
+      "cond_r_succ_given_finish_pct": 68.05,
+      "terminal_4class_counts": {
+        "success": 164,
+        "wrong_item_purchase_failure": 56,
+        "target_item_purchase_failure": 21,
+        "non_buy_termination": 15
+      },
+      "terminal_4class_pct": {
+        "success": 64.06,
+        "wrong_item_purchase_failure": 21.88,
+        "target_item_purchase_failure": 8.2,
+        "non_buy_termination": 5.86
+      },
+      "wrong_buy_plus_non_buy_pct": 27.73,
+      "status_counts": {
+        "success": 164,
+        "terminal_unsuccessful": 77,
+        "max_steps": 12,
+        "loop_aborted": 2,
+        "context_limit": 1
+      },
+      "failure_behavior_counts": {
+        "0_success": 164,
+        "4_target_reached_spec_or_price_fail": 21,
+        "2_list_select_wrong_no_exit": 48,
+        "1_retrieval_miss": 6,
+        "6_no_progress_loop_or_timeout_nontarget": 6,
+        "3_wrong_item_exited_no_recovery": 2,
+        "5_target_reached_abandoned_or_loop": 9
+      },
+      "steps_mean": 5.852,
+      "steps_median": 4.0,
+      "steps_p90": 7.0,
+      "steps_p95": 25.0,
+      "search": {
+        "first_p1_recall_pct": 95.31,
+        "first_search_price_noise_regex_pct": 24.22,
+        "first_search_price_noise_sem_pct": 23.83,
+        "first_search_mean_chars": 15.63,
+        "query_rewrite_episode_pct": 6.64,
+        "query_rewrite_improved_recall_pct": 52.94,
+        "a4b_rewrite_improve_pct": 52.94,
+        "a4b_p1_miss_rewrite_succ_pct": 62.5
+      },
+      "item_selection": {
+        "a_list_wrong_first_click_given_p1_pct": 25.82,
+        "target_reach_pct": 74.61,
+        "wrong_first_click_pct": 28.12,
+        "wrong_item_entry_exit_pct": 44.64,
+        "clear_semantic_mismatch_exit_pct": 75.0,
+        "plausible_nontarget_exit_pct": 36.36,
+        "final_wrong_item_buy_pct": 21.88
+      },
+      "exploration_recovery": {
+        "multi_item_explore_pct": 7.81,
+        "wrong_first_exit_pct": 22.22,
+        "wrong_first_recovery_succ_pct": 13.89,
+        "exit_to_target_rereach_pct": 65.0,
+        "list_reselection_succ_pct": 42.86,
+        "search_loop_episodes": 10
+      },
+      "spec_and_closure": {
+        "target_all_opts_correct_pct": 84.82,
+        "target_decisive_buy_correct_pct": 83.77,
+        "target_purchase_fail_pct": 8.2
+      },
+      "anti_side_effects": {
+        "target_entry_false_exit_pct": 16.52,
+        "target_abandoned_ep_pct": 4.71,
+        "subpage_visit_ep_pct": 3.52,
+        "subpage_total_clicks": 45,
+        "repeat_subpage_clicks": 26,
+        "opt_osc_events": 29,
+        "opt_osc_episodes": 2,
+        "non_buy_termination_pct": 5.86,
+        "max_steps_count": 12,
+        "loop_aborted_count": 2,
+        "context_limit_count": 1,
+        "invalid_exhausted_count": 0,
+        "m1_norm_count": 0,
+        "m4_alt_search_count": 7,
+        "m4_same_opt_count": 0,
+        "m4_raw_invalid_count": 11,
+        "m4_total_count": 36
+      },
+      "raw_a4b_behavior_summary": {
+        "observable_and_efficiency": {
+          "r_succ_pct": 64.06,
+          "steps": {
+            "mean": 5.85,
+            "median": 4.0,
+            "p90": 7.0,
+            "p95": 25.0,
+            "min": 3.0,
+            "max": 30.0
+          },
+          "wall_time_s": {
+            "mean": 22.59,
+            "median": 14.92,
+            "p90": 31.47,
+            "p95": 92.99,
+            "min": 8.15,
+            "max": 181.1
+          },
+          "generated_tokens": {
+            "mean": 514.2,
+            "median": 372.0,
+            "p90": 739.5,
+            "p95": 1787.2,
+            "min": 172.0,
+            "max": 3456.0
+          },
+          "thought_chars": {
+            "mean": 640.3,
+            "median": 460.0,
+            "p90": 921.5,
+            "p95": 2374.2,
+            "min": 184.0,
+            "max": 4463.0
+          },
+          "action_chars": {
+            "mean": 159.6,
+            "median": 113.0,
+            "p90": 211.5,
+            "p95": 654.5,
+            "min": 75.0,
+            "max": 1030.0
+          },
+          "status_counts": {
+            "success": 164,
+            "terminal_unsuccessful": 77,
+            "max_steps": 12,
+            "loop_aborted": 2,
+            "context_limit": 1
+          },
+          "max_steps_count": 12,
+          "loop_aborted_count": 2,
+          "loop_aborted_by_reason": {
+            "redundant_reclick_budget_exhausted": 1,
+            "alternating_search_budget_exhausted": 1
+          },
+          "context_limit_count": 1,
+          "invalid_action_exhausted_count": 0,
+          "total_interventions": 36,
+          "total_m1_normalizations": 8,
+          "total_m4_repeat_search": 0,
+          "total_m4_alternating_search": 7,
+          "total_m4_redundant_reclick": 10,
+          "episodes_with_m4_redundant_reclick": 3,
+          "total_m4_raw_invalid_turns": 11,
+          "total_m4_budget_exhausted_terminations": 2,
+          "first_click_rank_on_p1": {
+            "mean": 3.32,
+            "median": 1.0,
+            "p90": 9.3,
+            "p95": 15.3,
+            "min": 1.0,
+            "max": 20.0
+          },
+          "multi_item_exploration_rate": {
+            "count": 20,
+            "denom": 256,
+            "pct": 7.81
+          },
+          "mean_unique_items_clicked": 1.09,
+          "query_rewrite_rate": {
+            "count": 17,
+            "denom": 256,
+            "pct": 6.64
+          },
+          "first_search_price_noise_rate": {
+            "count": 62,
+            "denom": 256,
+            "pct": 24.22
+          },
+          "removed_price_noise_given_noisy_first": {
+            "count": 0,
+            "denom": 62,
+            "pct": 0.0
+          },
+          "any_subpage_visit_rate": {
+            "count": 9,
+            "denom": 256,
+            "pct": 3.52
+          },
+          "both_features_and_desc_rate": {
+            "count": 3,
+            "denom": 256,
+            "pct": 1.17
+          },
+          "total_subpage_clicks": 45,
+          "subpage_no_new_info_clicks": 45,
+          "repeated_same_subpage_clicks": 26
+        },
+        "abgc_state_transition_mechanisms": {
+          "1_target_reach_rate": {
+            "count": 191,
+            "denom": 256,
+            "pct": 74.61
+          },
+          "2_wrong_item_exit_prob_entry_level": {
+            "count": 50,
+            "denom": 112,
+            "pct": 44.64
+          },
+          "2b_wrong_item_exit_to_list_entries": 17,
+          "2c_wrong_item_exit_to_search_entries": 33,
+          "2d_backtrack_given_wrong_first_click_ep_level": {
+            "count": 18,
+            "denom": 72,
+            "pct": 25.0
+          },
+          "3_clear_semantic_mismatch_exit_prob": {
+            "count": 18,
+            "denom": 24,
+            "pct": 75.0
+          },
+          "3b_plausible_same_category_non_target_exit_prob": {
+            "count": 32,
+            "denom": 88,
+            "pct": 36.36
+          },
+          "4_premature_target_exit_prob_entry_level": {
+            "count": 37,
+            "denom": 224,
+            "pct": 16.52
+          },
+          "4b_target_abandonment_given_reached_ep_level": {
+            "count": 9,
+            "denom": 191,
+            "pct": 4.71
+          },
+          "5_target_rereach_given_exited_wrong_item": {
+            "count": 13,
+            "denom": 20,
+            "pct": 65.0
+          },
+          "5b_recovery_success_given_wrong_first_click": {
+            "count": 10,
+            "denom": 72,
+            "pct": 13.89
+          },
+          "6_list_reselection_success_given_exit_to_list_reselected": {
+            "count": 3,
+            "denom": 7,
+            "pct": 42.86
+          },
+          "7a_rewrite_retrieval_improved_given_rewrote": {
+            "count": 9,
+            "denom": 17,
+            "pct": 52.94
+          },
+          "7b_rewrite_target_surfaced_given_p1_miss_rewrote": {
+            "count": 6,
+            "denom": 8,
+            "pct": 75.0
+          },
+          "7c_rewrite_closed_loop_success_given_p1_miss_rewrote": {
+            "count": 5,
+            "denom": 8,
+            "pct": 62.5
+          },
+          "7d_rewrite_rate_given_p1_miss": {
+            "count": 8,
+            "denom": 12,
+            "pct": 66.67
+          },
+          "8_final_wrong_item_purchase_rate": {
+            "count": 57,
+            "denom": 256,
+            "pct": 22.27
+          },
+          "9a_first_search_p1_target_recall": {
+            "count": 244,
+            "denom": 256,
+            "pct": 95.31
+          },
+          "9b_A_error_target_visible_p1_chose_other": {
+            "count": 63,
+            "denom": 244,
+            "pct": 25.82
+          },
+          "C_option_exact_given_reached_target": {
+            "count": 162,
+            "denom": 191,
+            "pct": 84.82
+          },
+          "C_decisive_buy_success_given_reached_target": {
+            "count": 160,
+            "denom": 191,
+            "pct": 83.77
+          },
+          "C_right_item_wrong_option_or_price_rate": {
+            "count": 20,
+            "denom": 256,
+            "pct": 7.81
+          }
+        }
+      }
+    },
+    "m1_final_s2": {
+      "run_key": "m1_final_s2",
+      "model_label": "M1-Final",
+      "schedule": "S2",
+      "base_seed": 1001,
+      "backend": "mlx_q8",
+      "eval_dir": "/Users/zzy/Desktop/Coding/shop-rl/phase2-stage-a4b-runs/dev256_sched2_m1_primary/eval",
+      "n_tasks": 256,
+      "r_succ_pct": 55.47,
+      "r_succ_count": 142,
+      "r_strict_pct": 58.71,
+      "r_loose_pct": 69.14,
+      "r_finish_pct": 78.91,
+      "r_category_pct": 78.52,
+      "r_att_pct": 70.29,
+      "r_option_pct": 59.38,
+      "r_price_pct": 77.73,
+      "cond_r_succ_given_finish_pct": 70.3,
+      "terminal_4class_counts": {
+        "success": 142,
+        "wrong_item_purchase_failure": 35,
+        "target_item_purchase_failure": 25,
+        "non_buy_termination": 54
+      },
+      "terminal_4class_pct": {
+        "success": 55.47,
+        "wrong_item_purchase_failure": 13.67,
+        "target_item_purchase_failure": 9.77,
+        "non_buy_termination": 21.09
+      },
+      "wrong_buy_plus_non_buy_pct": 34.77,
+      "status_counts": {
+        "success": 142,
+        "terminal_unsuccessful": 60,
+        "context_limit": 7,
+        "max_steps": 43,
+        "invalid_action_exhausted": 2,
+        "loop_aborted": 2
+      },
+      "failure_behavior_counts": {
+        "0_success": 142,
+        "4_target_reached_spec_or_price_fail": 25,
+        "1_retrieval_miss": 8,
+        "5_target_reached_abandoned_or_loop": 21,
+        "6_no_progress_loop_or_timeout_nontarget": 33,
+        "2_list_select_wrong_no_exit": 24,
+        "3_wrong_item_exited_no_recovery": 3
+      },
+      "steps_mean": 9.473,
+      "steps_median": 4.0,
+      "steps_p90": 29.0,
+      "steps_p95": 30.0,
+      "search": {
+        "first_p1_recall_pct": 94.53,
+        "first_search_price_noise_regex_pct": 40.62,
+        "first_search_price_noise_sem_pct": 39.84,
+        "first_search_mean_chars": 19.39,
+        "query_rewrite_episode_pct": 12.89,
+        "query_rewrite_improved_recall_pct": 30.3,
+        "a4b_rewrite_improve_pct": 33.33,
+        "a4b_p1_miss_rewrite_succ_pct": 28.57
+      },
+      "item_selection": {
+        "a_list_wrong_first_click_given_p1_pct": 21.49,
+        "target_reach_pct": 72.27,
+        "wrong_first_click_pct": 23.83,
+        "wrong_item_entry_exit_pct": 69.18,
+        "clear_semantic_mismatch_exit_pct": 69.57,
+        "plausible_nontarget_exit_pct": 69.12,
+        "final_wrong_item_buy_pct": 13.67
+      },
+      "exploration_recovery": {
+        "multi_item_explore_pct": 9.38,
+        "wrong_first_exit_pct": 36.07,
+        "wrong_first_recovery_succ_pct": 6.56,
+        "exit_to_target_rereach_pct": 32.26,
+        "list_reselection_succ_pct": 0.0,
+        "search_loop_episodes": 34
+      },
+      "spec_and_closure": {
+        "target_all_opts_correct_pct": 75.68,
+        "target_decisive_buy_correct_pct": 74.05,
+        "target_purchase_fail_pct": 9.77
+      },
+      "anti_side_effects": {
+        "target_entry_false_exit_pct": 26.92,
+        "target_abandoned_ep_pct": 11.35,
+        "subpage_visit_ep_pct": 16.02,
+        "subpage_total_clicks": 221,
+        "repeat_subpage_clicks": 149,
+        "opt_osc_events": 21,
+        "opt_osc_episodes": 1,
+        "non_buy_termination_pct": 21.09,
+        "max_steps_count": 43,
+        "loop_aborted_count": 2,
+        "context_limit_count": 7,
+        "invalid_exhausted_count": 2,
+        "m1_norm_count": 0,
+        "m4_alt_search_count": 62,
+        "m4_same_opt_count": 0,
+        "m4_raw_invalid_count": 23,
+        "m4_total_count": 100
+      },
+      "raw_a4b_behavior_summary": {
+        "observable_and_efficiency": {
+          "r_succ_pct": 55.47,
+          "steps": {
+            "mean": 9.47,
+            "median": 4.0,
+            "p90": 29.0,
+            "p95": 30.0,
+            "min": 1.0,
+            "max": 30.0
+          },
+          "wall_time_s": {
+            "mean": 41.22,
+            "median": 17.66,
+            "p90": 127.59,
+            "p95": 148.2,
+            "min": 8.27,
+            "max": 216.2
+          },
+          "generated_tokens": {
+            "mean": 833.1,
+            "median": 396.0,
+            "p90": 2352.5,
+            "p95": 2758.2,
+            "min": 180.0,
+            "max": 3995.0
+          },
+          "thought_chars": {
+            "mean": 1010.2,
+            "median": 477.5,
+            "p90": 2918.5,
+            "p95": 3307.5,
+            "min": 188.0,
+            "max": 4874.0
+          },
+          "action_chars": {
+            "mean": 280.5,
+            "median": 123.0,
+            "p90": 842.0,
+            "p95": 1006.0,
+            "min": 42.0,
+            "max": 1288.0
+          },
+          "status_counts": {
+            "success": 142,
+            "terminal_unsuccessful": 60,
+            "context_limit": 7,
+            "max_steps": 43,
+            "invalid_action_exhausted": 2,
+            "loop_aborted": 2
+          },
+          "max_steps_count": 43,
+          "loop_aborted_count": 2,
+          "loop_aborted_by_reason": {
+            "redundant_reclick_budget_exhausted": 1,
+            "alternating_search_budget_exhausted": 1
+          },
+          "context_limit_count": 7,
+          "invalid_action_exhausted_count": 2,
+          "total_interventions": 100,
+          "total_m1_normalizations": 5,
+          "total_m4_repeat_search": 0,
+          "total_m4_alternating_search": 62,
+          "total_m4_redundant_reclick": 8,
+          "episodes_with_m4_redundant_reclick": 2,
+          "total_m4_raw_invalid_turns": 25,
+          "total_m4_budget_exhausted_terminations": 4,
+          "first_click_rank_on_p1": {
+            "mean": 3.06,
+            "median": 1.0,
+            "p90": 9.0,
+            "p95": 13.3,
+            "min": 1.0,
+            "max": 20.0
+          },
+          "multi_item_exploration_rate": {
+            "count": 24,
+            "denom": 256,
+            "pct": 9.38
+          },
+          "mean_unique_items_clicked": 1.125,
+          "query_rewrite_rate": {
+            "count": 33,
+            "denom": 256,
+            "pct": 12.89
+          },
+          "first_search_price_noise_rate": {
+            "count": 103,
+            "denom": 256,
+            "pct": 40.23
+          },
+          "removed_price_noise_given_noisy_first": {
+            "count": 0,
+            "denom": 103,
+            "pct": 0.0
+          },
+          "any_subpage_visit_rate": {
+            "count": 41,
+            "denom": 256,
+            "pct": 16.02
+          },
+          "both_features_and_desc_rate": {
+            "count": 10,
+            "denom": 256,
+            "pct": 3.91
+          },
+          "total_subpage_clicks": 221,
+          "subpage_no_new_info_clicks": 219,
+          "repeated_same_subpage_clicks": 152
+        },
+        "abgc_state_transition_mechanisms": {
+          "1_target_reach_rate": {
+            "count": 185,
+            "denom": 256,
+            "pct": 72.27
+          },
+          "2_wrong_item_exit_prob_entry_level": {
+            "count": 110,
+            "denom": 159,
+            "pct": 69.18
+          },
+          "2b_wrong_item_exit_to_list_entries": 49,
+          "2c_wrong_item_exit_to_search_entries": 61,
+          "2d_backtrack_given_wrong_first_click_ep_level": {
+            "count": 21,
+            "denom": 61,
+            "pct": 34.43
+          },
+          "3_clear_semantic_mismatch_exit_prob": {
+            "count": 16,
+            "denom": 23,
+            "pct": 69.57
+          },
+          "3b_plausible_same_category_non_target_exit_prob": {
+            "count": 94,
+            "denom": 136,
+            "pct": 69.12
+          },
+          "4_premature_target_exit_prob_entry_level": {
+            "count": 63,
+            "denom": 234,
+            "pct": 26.92
+          },
+          "4b_target_abandonment_given_reached_ep_level": {
+            "count": 21,
+            "denom": 185,
+            "pct": 11.35
+          },
+          "5_target_rereach_given_exited_wrong_item": {
+            "count": 10,
+            "denom": 31,
+            "pct": 32.26
+          },
+          "5b_recovery_success_given_wrong_first_click": {
+            "count": 4,
+            "denom": 61,
+            "pct": 6.56
+          },
+          "6_list_reselection_success_given_exit_to_list_reselected": {
+            "count": 0,
+            "denom": 14,
+            "pct": 0.0
+          },
+          "7a_rewrite_retrieval_improved_given_rewrote": {
+            "count": 11,
+            "denom": 33,
+            "pct": 33.33
+          },
+          "7b_rewrite_target_surfaced_given_p1_miss_rewrote": {
+            "count": 6,
+            "denom": 7,
+            "pct": 85.71
+          },
+          "7c_rewrite_closed_loop_success_given_p1_miss_rewrote": {
+            "count": 2,
+            "denom": 7,
+            "pct": 28.57
+          },
+          "7d_rewrite_rate_given_p1_miss": {
+            "count": 7,
+            "denom": 14,
+            "pct": 50.0
+          },
+          "8_final_wrong_item_purchase_rate": {
+            "count": 35,
+            "denom": 256,
+            "pct": 13.67
+          },
+          "9a_first_search_p1_target_recall": {
+            "count": 242,
+            "denom": 256,
+            "pct": 94.53
+          },
+          "9b_A_error_target_visible_p1_chose_other": {
+            "count": 52,
+            "denom": 242,
+            "pct": 21.49
+          },
+          "C_option_exact_given_reached_target": {
+            "count": 140,
+            "denom": 185,
+            "pct": 75.68
+          },
+          "C_decisive_buy_success_given_reached_target": {
+            "count": 137,
+            "denom": 185,
+            "pct": 74.05
+          },
+          "C_right_item_wrong_option_or_price_rate": {
+            "count": 25,
+            "denom": 256,
+            "pct": 9.77
+          }
+        }
+      }
+    },
+    "m2_final_s2": {
+      "run_key": "m2_final_s2",
+      "model_label": "M2-Final",
+      "schedule": "S2",
+      "base_seed": 1001,
+      "backend": "colab_l4_fp8",
+      "eval_dir": "/Users/zzy/Desktop/Coding/shop-rl/phase2-stage-a4b-runs/dev256_sched2_m2_budget_ctrl/eval",
+      "n_tasks": 256,
+      "r_succ_pct": 60.16,
+      "r_succ_count": 154,
+      "r_strict_pct": 61.84,
+      "r_loose_pct": 68.7,
+      "r_finish_pct": 75.78,
+      "r_category_pct": 75.59,
+      "r_att_pct": 69.68,
+      "r_option_pct": 62.43,
+      "r_price_pct": 73.83,
+      "cond_r_succ_given_finish_pct": 79.38,
+      "terminal_4class_counts": {
+        "success": 154,
+        "wrong_item_purchase_failure": 28,
+        "target_item_purchase_failure": 12,
+        "non_buy_termination": 62
+      },
+      "terminal_4class_pct": {
+        "success": 60.16,
+        "wrong_item_purchase_failure": 10.94,
+        "target_item_purchase_failure": 4.69,
+        "non_buy_termination": 24.22
+      },
+      "wrong_buy_plus_non_buy_pct": 35.16,
+      "status_counts": {
+        "success": 154,
+        "terminal_unsuccessful": 40,
+        "max_steps": 39,
+        "loop_aborted": 14,
+        "invalid_action_exhausted": 5,
+        "context_limit": 4
+      },
+      "failure_behavior_counts": {
+        "0_success": 154,
+        "4_target_reached_spec_or_price_fail": 12,
+        "6_no_progress_loop_or_timeout_nontarget": 38,
+        "5_target_reached_abandoned_or_loop": 20,
+        "2_list_select_wrong_no_exit": 25,
+        "1_retrieval_miss": 6,
+        "3_wrong_item_exited_no_recovery": 1
+      },
+      "steps_mean": 8.938,
+      "steps_median": 4.0,
+      "steps_p90": 29.0,
+      "steps_p95": 30.0,
+      "search": {
+        "first_p1_recall_pct": 95.7,
+        "first_search_price_noise_regex_pct": 41.41,
+        "first_search_price_noise_sem_pct": 40.62,
+        "first_search_mean_chars": 19.14,
+        "query_rewrite_episode_pct": 12.89,
+        "query_rewrite_improved_recall_pct": 33.33,
+        "a4b_rewrite_improve_pct": 36.36,
+        "a4b_p1_miss_rewrite_succ_pct": 42.86
+      },
+      "item_selection": {
+        "a_list_wrong_first_click_given_p1_pct": 20.0,
+        "target_reach_pct": 71.09,
+        "wrong_first_click_pct": 21.48,
+        "wrong_item_entry_exit_pct": 72.19,
+        "clear_semantic_mismatch_exit_pct": 83.33,
+        "plausible_nontarget_exit_pct": 67.77,
+        "final_wrong_item_buy_pct": 10.94
+      },
+      "exploration_recovery": {
+        "multi_item_explore_pct": 7.42,
+        "wrong_first_exit_pct": 27.27,
+        "wrong_first_recovery_succ_pct": 12.73,
+        "exit_to_target_rereach_pct": 39.13,
+        "list_reselection_succ_pct": 16.67,
+        "search_loop_episodes": 33
+      },
+      "spec_and_closure": {
+        "target_all_opts_correct_pct": 82.42,
+        "target_decisive_buy_correct_pct": 82.42,
+        "target_purchase_fail_pct": 4.69
+      },
+      "anti_side_effects": {
+        "target_entry_false_exit_pct": 28.28,
+        "target_abandoned_ep_pct": 10.99,
+        "subpage_visit_ep_pct": 9.77,
+        "subpage_total_clicks": 180,
+        "repeat_subpage_clicks": 132,
+        "opt_osc_events": 39,
+        "opt_osc_episodes": 2,
+        "non_buy_termination_pct": 24.22,
+        "max_steps_count": 39,
+        "loop_aborted_count": 14,
+        "context_limit_count": 4,
+        "invalid_exhausted_count": 5,
+        "m1_norm_count": 0,
+        "m4_alt_search_count": 103,
+        "m4_same_opt_count": 0,
+        "m4_raw_invalid_count": 37,
+        "m4_total_count": 155
+      },
+      "raw_a4b_behavior_summary": {
+        "observable_and_efficiency": {
+          "r_succ_pct": 60.16,
+          "steps": {
+            "mean": 8.94,
+            "median": 4.0,
+            "p90": 29.0,
+            "p95": 30.0,
+            "min": 1.0,
+            "max": 30.0
+          },
+          "wall_time_s": {
+            "mean": 84.36,
+            "median": 41.46,
+            "p90": 244.14,
+            "p95": 298.0,
+            "min": 20.38,
+            "max": 547.23
+          },
+          "generated_tokens": {
+            "mean": 826.6,
+            "median": 414.0,
+            "p90": 2248.5,
+            "p95": 2823.0,
+            "min": 191.0,
+            "max": 5347.0
+          },
+          "thought_chars": {
+            "mean": 996.6,
+            "median": 500.0,
+            "p90": 2761.5,
+            "p95": 3495.8,
+            "min": 208.0,
+            "max": 6922.0
+          },
+          "action_chars": {
+            "mean": 265.8,
+            "median": 122.0,
+            "p90": 741.0,
+            "p95": 894.8,
+            "min": 87.0,
+            "max": 1119.0
+          },
+          "status_counts": {
+            "success": 154,
+            "terminal_unsuccessful": 40,
+            "max_steps": 39,
+            "loop_aborted": 14,
+            "invalid_action_exhausted": 5,
+            "context_limit": 4
+          },
+          "max_steps_count": 39,
+          "loop_aborted_count": 14,
+          "loop_aborted_by_reason": {
+            "redundant_reclick_budget_exhausted": 2,
+            "alternating_search_budget_exhausted": 12
+          },
+          "context_limit_count": 4,
+          "invalid_action_exhausted_count": 5,
+          "total_interventions": 155,
+          "total_m1_normalizations": 1,
+          "total_m4_repeat_search": 0,
+          "total_m4_alternating_search": 103,
+          "total_m4_redundant_reclick": 9,
+          "episodes_with_m4_redundant_reclick": 3,
+          "total_m4_raw_invalid_turns": 42,
+          "total_m4_budget_exhausted_terminations": 19,
+          "first_click_rank_on_p1": {
+            "mean": 2.77,
+            "median": 1.0,
+            "p90": 7.0,
+            "p95": 10.75,
+            "min": 1.0,
+            "max": 20.0
+          },
+          "multi_item_exploration_rate": {
+            "count": 19,
+            "denom": 256,
+            "pct": 7.42
+          },
+          "mean_unique_items_clicked": 1.039,
+          "query_rewrite_rate": {
+            "count": 33,
+            "denom": 256,
+            "pct": 12.89
+          },
+          "first_search_price_noise_rate": {
+            "count": 106,
+            "denom": 256,
+            "pct": 41.41
+          },
+          "removed_price_noise_given_noisy_first": {
+            "count": 1,
+            "denom": 106,
+            "pct": 0.94
+          },
+          "any_subpage_visit_rate": {
+            "count": 25,
+            "denom": 256,
+            "pct": 9.77
+          },
+          "both_features_and_desc_rate": {
+            "count": 5,
+            "denom": 256,
+            "pct": 1.95
+          },
+          "total_subpage_clicks": 180,
+          "subpage_no_new_info_clicks": 179,
+          "repeated_same_subpage_clicks": 142
+        },
+        "abgc_state_transition_mechanisms": {
+          "1_target_reach_rate": {
+            "count": 182,
+            "denom": 256,
+            "pct": 71.09
+          },
+          "2_wrong_item_exit_prob_entry_level": {
+            "count": 122,
+            "denom": 169,
+            "pct": 72.19
+          },
+          "2b_wrong_item_exit_to_list_entries": 79,
+          "2c_wrong_item_exit_to_search_entries": 43,
+          "2d_backtrack_given_wrong_first_click_ep_level": {
+            "count": 16,
+            "denom": 55,
+            "pct": 29.09
+          },
+          "3_clear_semantic_mismatch_exit_prob": {
+            "count": 40,
+            "denom": 48,
+            "pct": 83.33
+          },
+          "3b_plausible_same_category_non_target_exit_prob": {
+            "count": 82,
+            "denom": 121,
+            "pct": 67.77
+          },
+          "4_premature_target_exit_prob_entry_level": {
+            "count": 69,
+            "denom": 244,
+            "pct": 28.28
+          },
+          "4b_target_abandonment_given_reached_ep_level": {
+            "count": 20,
+            "denom": 182,
+            "pct": 10.99
+          },
+          "5_target_rereach_given_exited_wrong_item": {
+            "count": 9,
+            "denom": 23,
+            "pct": 39.13
+          },
+          "5b_recovery_success_given_wrong_first_click": {
+            "count": 7,
+            "denom": 55,
+            "pct": 12.73
+          },
+          "6_list_reselection_success_given_exit_to_list_reselected": {
+            "count": 2,
+            "denom": 12,
+            "pct": 16.67
+          },
+          "7a_rewrite_retrieval_improved_given_rewrote": {
+            "count": 12,
+            "denom": 33,
+            "pct": 36.36
+          },
+          "7b_rewrite_target_surfaced_given_p1_miss_rewrote": {
+            "count": 5,
+            "denom": 7,
+            "pct": 71.43
+          },
+          "7c_rewrite_closed_loop_success_given_p1_miss_rewrote": {
+            "count": 3,
+            "denom": 7,
+            "pct": 42.86
+          },
+          "7d_rewrite_rate_given_p1_miss": {
+            "count": 7,
+            "denom": 11,
+            "pct": 63.64
+          },
+          "8_final_wrong_item_purchase_rate": {
+            "count": 28,
+            "denom": 256,
+            "pct": 10.94
+          },
+          "9a_first_search_p1_target_recall": {
+            "count": 245,
+            "denom": 256,
+            "pct": 95.7
+          },
+          "9b_A_error_target_visible_p1_chose_other": {
+            "count": 49,
+            "denom": 245,
+            "pct": 20.0
+          },
+          "C_option_exact_given_reached_target": {
+            "count": 150,
+            "denom": 182,
+            "pct": 82.42
+          },
+          "C_decisive_buy_success_given_reached_target": {
+            "count": 150,
+            "denom": 182,
+            "pct": 82.42
+          },
+          "C_right_item_wrong_option_or_price_rate": {
+            "count": 12,
+            "denom": 256,
+            "pct": 4.69
+          }
+        }
+      }
+    }
+  },
+  "dev256_s1_strict_mlx202": {
+    "e0_s1": {
+      "run_key": "e0_s1",
+      "model_label": "E0-Base",
+      "schedule": "S1",
+      "base_seed": 1,
+      "backend": "mlx_q8",
+      "eval_dir": "/Users/zzy/Desktop/Coding/shop-rl/phase2-dev256-v2_2-runs/e0-base-dev256-v2_2/eval",
+      "n_tasks": 202,
+      "r_succ_pct": 51.49,
+      "r_succ_count": 104,
+      "r_strict_pct": 53.95,
+      "r_loose_pct": 67.37,
+      "r_finish_pct": 81.68,
+      "r_category_pct": 81.19,
+      "r_att_pct": 69.64,
+      "r_option_pct": 54.7,
+      "r_price_pct": 78.71,
+      "cond_r_succ_given_finish_pct": 63.03,
+      "terminal_4class_counts": {
+        "success": 104,
+        "wrong_item_purchase_failure": 42,
+        "target_item_purchase_failure": 19,
+        "non_buy_termination": 37
+      },
+      "terminal_4class_pct": {
+        "success": 51.49,
+        "wrong_item_purchase_failure": 20.79,
+        "target_item_purchase_failure": 9.41,
+        "non_buy_termination": 18.32
+      },
+      "wrong_buy_plus_non_buy_pct": 39.11,
+      "status_counts": {
+        "success": 104,
+        "terminal_unsuccessful": 61,
+        "max_steps": 31,
+        "context_limit": 4,
+        "loop_aborted": 1,
+        "invalid_action_exhausted": 1
+      },
+      "failure_behavior_counts": {
+        "0_success": 104,
+        "1_retrieval_miss": 9,
+        "2_list_select_wrong_no_exit": 24,
+        "4_target_reached_spec_or_price_fail": 19,
+        "5_target_reached_abandoned_or_loop": 20,
+        "6_no_progress_loop_or_timeout_nontarget": 18,
+        "3_wrong_item_exited_no_recovery": 8
+      },
+      "steps_mean": 9.965,
+      "steps_median": 5.0,
+      "steps_p90": 29.0,
+      "steps_p95": 30.0,
+      "search": {
+        "first_p1_recall_pct": 94.06,
+        "first_search_price_noise_regex_pct": 13.86,
+        "first_search_price_noise_sem_pct": 13.37,
+        "first_search_mean_chars": 15.6,
+        "query_rewrite_episode_pct": 12.38,
+        "query_rewrite_improved_recall_pct": 28.0,
+        "a4b_rewrite_improve_pct": 32.0,
+        "a4b_p1_miss_rewrite_succ_pct": 0.0
+      },
+      "item_selection": {
+        "a_list_wrong_first_click_given_p1_pct": 31.05,
+        "target_reach_pct": 70.3,
+        "wrong_first_click_pct": 34.65,
+        "wrong_item_entry_exit_pct": 63.77,
+        "clear_semantic_mismatch_exit_pct": 84.38,
+        "plausible_nontarget_exit_pct": 57.55,
+        "final_wrong_item_buy_pct": 20.79
+      },
+      "exploration_recovery": {
+        "multi_item_explore_pct": 16.34,
+        "wrong_first_exit_pct": 47.14,
+        "wrong_first_recovery_succ_pct": 11.43,
+        "exit_to_target_rereach_pct": 40.54,
+        "list_reselection_succ_pct": 30.0,
+        "search_loop_episodes": 16
+      },
+      "spec_and_closure": {
+        "target_all_opts_correct_pct": 72.54,
+        "target_decisive_buy_correct_pct": 66.2,
+        "target_purchase_fail_pct": 9.41
+      },
+      "anti_side_effects": {
+        "target_entry_false_exit_pct": 32.96,
+        "target_abandoned_ep_pct": 14.08,
+        "subpage_visit_ep_pct": 33.66,
+        "subpage_total_clicks": 351,
+        "repeat_subpage_clicks": 226,
+        "opt_osc_events": 6,
+        "opt_osc_episodes": 3,
+        "non_buy_termination_pct": 18.32,
+        "max_steps_count": 31,
+        "loop_aborted_count": 1,
+        "context_limit_count": 4,
+        "invalid_exhausted_count": 1,
+        "m1_norm_count": 0,
+        "m4_alt_search_count": 17,
+        "m4_same_opt_count": 0,
+        "m4_raw_invalid_count": 54,
+        "m4_total_count": 85
+      },
+      "raw_a4b_behavior_summary": {
+        "observable_and_efficiency": {
+          "r_succ_pct": 51.49,
+          "steps": {
+            "mean": 9.97,
+            "median": 5.0,
+            "p90": 29.0,
+            "p95": 30.0,
+            "min": 2.0,
+            "max": 30.0
+          },
+          "wall_time_s": {
+            "mean": 50.63,
+            "median": 23.74,
+            "p90": 148.13,
+            "p95": 168.9,
+            "min": 11.77,
+            "max": 232.2
+          },
+          "generated_tokens": {
+            "mean": 1184.9,
+            "median": 620.0,
+            "p90": 3211.0,
+            "p95": 3755.2,
+            "min": 287.0,
+            "max": 4679.0
+          },
+          "thought_chars": {
+            "mean": 1623.2,
+            "median": 828.0,
+            "p90": 4416.0,
+            "p95": 4952.0,
+            "min": 378.0,
+            "max": 6666.0
+          },
+          "action_chars": {
+            "mean": 269.7,
+            "median": 135.0,
+            "p90": 710.0,
+            "p95": 819.4,
+            "min": 73.0,
+            "max": 1146.0
+          },
+          "status_counts": {
+            "success": 104,
+            "terminal_unsuccessful": 61,
+            "max_steps": 31,
+            "context_limit": 4,
+            "loop_aborted": 1,
+            "invalid_action_exhausted": 1
+          },
+          "max_steps_count": 31,
+          "loop_aborted_count": 1,
+          "loop_aborted_by_reason": {
+            "alternating_search_budget_exhausted": 1
+          },
+          "context_limit_count": 4,
+          "invalid_action_exhausted_count": 1,
+          "total_interventions": 85,
+          "total_m1_normalizations": 13,
+          "total_m4_repeat_search": 0,
+          "total_m4_alternating_search": 17,
+          "total_m4_redundant_reclick": 0,
+          "episodes_with_m4_redundant_reclick": 0,
+          "total_m4_raw_invalid_turns": 55,
+          "total_m4_budget_exhausted_terminations": 2,
+          "first_click_rank_on_p1": {
+            "mean": 4.33,
+            "median": 2.0,
+            "p90": 11.0,
+            "p95": 15.4,
+            "min": 1.0,
+            "max": 19.0
+          },
+          "multi_item_exploration_rate": {
+            "count": 33,
+            "denom": 202,
+            "pct": 16.34
+          },
+          "mean_unique_items_clicked": 1.277,
+          "query_rewrite_rate": {
+            "count": 25,
+            "denom": 202,
+            "pct": 12.38
+          },
+          "first_search_price_noise_rate": {
+            "count": 27,
+            "denom": 202,
+            "pct": 13.37
+          },
+          "removed_price_noise_given_noisy_first": {
+            "count": 1,
+            "denom": 27,
+            "pct": 3.7
+          },
+          "any_subpage_visit_rate": {
+            "count": 68,
+            "denom": 202,
+            "pct": 33.66
+          },
+          "both_features_and_desc_rate": {
+            "count": 30,
+            "denom": 202,
+            "pct": 14.85
+          },
+          "total_subpage_clicks": 351,
+          "subpage_no_new_info_clicks": 338,
+          "repeated_same_subpage_clicks": 226
+        },
+        "abgc_state_transition_mechanisms": {
+          "1_target_reach_rate": {
+            "count": 142,
+            "denom": 202,
+            "pct": 70.3
+          },
+          "2_wrong_item_exit_prob_entry_level": {
+            "count": 88,
+            "denom": 138,
+            "pct": 63.77
+          },
+          "2b_wrong_item_exit_to_list_entries": 49,
+          "2c_wrong_item_exit_to_search_entries": 39,
+          "2d_backtrack_given_wrong_first_click_ep_level": {
+            "count": 31,
+            "denom": 70,
+            "pct": 44.29
+          },
+          "3_clear_semantic_mismatch_exit_prob": {
+            "count": 27,
+            "denom": 32,
+            "pct": 84.38
+          },
+          "3b_plausible_same_category_non_target_exit_prob": {
+            "count": 61,
+            "denom": 106,
+            "pct": 57.55
+          },
+          "4_premature_target_exit_prob_entry_level": {
+            "count": 59,
+            "denom": 179,
+            "pct": 32.96
+          },
+          "4b_target_abandonment_given_reached_ep_level": {
+            "count": 20,
+            "denom": 142,
+            "pct": 14.08
+          },
+          "5_target_rereach_given_exited_wrong_item": {
+            "count": 15,
+            "denom": 37,
+            "pct": 40.54
+          },
+          "5b_recovery_success_given_wrong_first_click": {
+            "count": 8,
+            "denom": 70,
+            "pct": 11.43
+          },
+          "6_list_reselection_success_given_exit_to_list_reselected": {
+            "count": 6,
+            "denom": 20,
+            "pct": 30.0
+          },
+          "7a_rewrite_retrieval_improved_given_rewrote": {
+            "count": 8,
+            "denom": 25,
+            "pct": 32.0
+          },
+          "7b_rewrite_target_surfaced_given_p1_miss_rewrote": {
+            "count": 3,
+            "denom": 3,
+            "pct": 100.0
+          },
+          "7c_rewrite_closed_loop_success_given_p1_miss_rewrote": {
+            "count": 0,
+            "denom": 3,
+            "pct": 0.0
+          },
+          "7d_rewrite_rate_given_p1_miss": {
+            "count": 3,
+            "denom": 12,
+            "pct": 25.0
+          },
+          "8_final_wrong_item_purchase_rate": {
+            "count": 42,
+            "denom": 202,
+            "pct": 20.79
+          },
+          "9a_first_search_p1_target_recall": {
+            "count": 190,
+            "denom": 202,
+            "pct": 94.06
+          },
+          "9b_A_error_target_visible_p1_chose_other": {
+            "count": 59,
+            "denom": 190,
+            "pct": 31.05
+          },
+          "C_option_exact_given_reached_target": {
+            "count": 103,
+            "denom": 142,
+            "pct": 72.54
+          },
+          "C_decisive_buy_success_given_reached_target": {
+            "count": 94,
+            "denom": 142,
+            "pct": 66.2
+          },
+          "C_right_item_wrong_option_or_price_rate": {
+            "count": 19,
+            "denom": 202,
+            "pct": 9.41
+          }
+        }
+      }
+    },
+    "e1_s1": {
+      "run_key": "e1_s1",
+      "model_label": "E1-SFT",
+      "schedule": "S1",
+      "base_seed": 1,
+      "backend": "mlx_q8",
+      "eval_dir": "/Users/zzy/Desktop/Coding/shop-rl/phase2-dev256-v2_2-runs/e1-sft-dev256-v2_2/eval",
+      "n_tasks": 202,
+      "r_succ_pct": 58.91,
+      "r_succ_count": 119,
+      "r_strict_pct": 61.42,
+      "r_loose_pct": 75.41,
+      "r_finish_pct": 94.06,
+      "r_category_pct": 93.56,
+      "r_att_pct": 76.19,
+      "r_option_pct": 62.71,
+      "r_price_pct": 87.62,
+      "cond_r_succ_given_finish_pct": 62.63,
+      "terminal_4class_counts": {
+        "success": 119,
+        "wrong_item_purchase_failure": 56,
+        "target_item_purchase_failure": 15,
+        "non_buy_termination": 12
+      },
+      "terminal_4class_pct": {
+        "success": 58.91,
+        "wrong_item_purchase_failure": 27.72,
+        "target_item_purchase_failure": 7.43,
+        "non_buy_termination": 5.94
+      },
+      "wrong_buy_plus_non_buy_pct": 33.66,
+      "status_counts": {
+        "terminal_unsuccessful": 71,
+        "success": 119,
+        "max_steps": 10,
+        "invalid_action_exhausted": 1,
+        "context_limit": 1
+      },
+      "failure_behavior_counts": {
+        "4_target_reached_spec_or_price_fail": 15,
+        "0_success": 119,
+        "1_retrieval_miss": 11,
+        "2_list_select_wrong_no_exit": 37,
+        "6_no_progress_loop_or_timeout_nontarget": 8,
+        "3_wrong_item_exited_no_recovery": 5,
+        "5_target_reached_abandoned_or_loop": 7
+      },
+      "steps_mean": 6.144,
+      "steps_median": 4.0,
+      "steps_p90": 9.0,
+      "steps_p95": 21.0,
+      "search": {
+        "first_p1_recall_pct": 93.07,
+        "first_search_price_noise_regex_pct": 28.71,
+        "first_search_price_noise_sem_pct": 28.22,
+        "first_search_mean_chars": 17.03,
+        "query_rewrite_episode_pct": 8.42,
+        "query_rewrite_improved_recall_pct": 29.41,
+        "a4b_rewrite_improve_pct": 35.29,
+        "a4b_p1_miss_rewrite_succ_pct": 66.67
+      },
+      "item_selection": {
+        "a_list_wrong_first_click_given_p1_pct": 28.72,
+        "target_reach_pct": 69.31,
+        "wrong_first_click_pct": 32.67,
+        "wrong_item_entry_exit_pct": 42.27,
+        "clear_semantic_mismatch_exit_pct": 33.33,
+        "plausible_nontarget_exit_pct": 43.18,
+        "final_wrong_item_buy_pct": 27.72
+      },
+      "exploration_recovery": {
+        "multi_item_explore_pct": 10.89,
+        "wrong_first_exit_pct": 30.3,
+        "wrong_first_recovery_succ_pct": 15.15,
+        "exit_to_target_rereach_pct": 40.91,
+        "list_reselection_succ_pct": 45.45,
+        "search_loop_episodes": 9
+      },
+      "spec_and_closure": {
+        "target_all_opts_correct_pct": 84.29,
+        "target_decisive_buy_correct_pct": 83.57,
+        "target_purchase_fail_pct": 7.43
+      },
+      "anti_side_effects": {
+        "target_entry_false_exit_pct": 16.67,
+        "target_abandoned_ep_pct": 5.0,
+        "subpage_visit_ep_pct": 5.94,
+        "subpage_total_clicks": 35,
+        "repeat_subpage_clicks": 16,
+        "opt_osc_events": 17,
+        "opt_osc_episodes": 2,
+        "non_buy_termination_pct": 5.94,
+        "max_steps_count": 10,
+        "loop_aborted_count": 0,
+        "context_limit_count": 1,
+        "invalid_exhausted_count": 1,
+        "m1_norm_count": 0,
+        "m4_alt_search_count": 17,
+        "m4_same_opt_count": 0,
+        "m4_raw_invalid_count": 18,
+        "m4_total_count": 37
+      },
+      "raw_a4b_behavior_summary": {
+        "observable_and_efficiency": {
+          "r_succ_pct": 58.91,
+          "steps": {
+            "mean": 6.14,
+            "median": 4.0,
+            "p90": 9.0,
+            "p95": 23.85,
+            "min": 3.0,
+            "max": 30.0
+          },
+          "wall_time_s": {
+            "mean": 24.4,
+            "median": 15.46,
+            "p90": 38.85,
+            "p95": 88.62,
+            "min": 9.42,
+            "max": 159.97
+          },
+          "generated_tokens": {
+            "mean": 574.7,
+            "median": 389.5,
+            "p90": 966.7,
+            "p95": 1971.1,
+            "min": 213.0,
+            "max": 3448.0
+          },
+          "thought_chars": {
+            "mean": 715.2,
+            "median": 495.0,
+            "p90": 1214.0,
+            "p95": 2571.7,
+            "min": 258.0,
+            "max": 4118.0
+          },
+          "action_chars": {
+            "mean": 179.3,
+            "median": 114.0,
+            "p90": 253.0,
+            "p95": 750.1,
+            "min": 69.0,
+            "max": 1221.0
+          },
+          "status_counts": {
+            "terminal_unsuccessful": 71,
+            "success": 119,
+            "max_steps": 10,
+            "invalid_action_exhausted": 1,
+            "context_limit": 1
+          },
+          "max_steps_count": 10,
+          "loop_aborted_count": 0,
+          "loop_aborted_by_reason": {},
+          "context_limit_count": 1,
+          "invalid_action_exhausted_count": 1,
+          "total_interventions": 37,
+          "total_m1_normalizations": 0,
+          "total_m4_repeat_search": 0,
+          "total_m4_alternating_search": 17,
+          "total_m4_redundant_reclick": 1,
+          "episodes_with_m4_redundant_reclick": 1,
+          "total_m4_raw_invalid_turns": 19,
+          "total_m4_budget_exhausted_terminations": 1,
+          "first_click_rank_on_p1": {
+            "mean": 3.77,
+            "median": 1.0,
+            "p90": 11.0,
+            "p95": 15.0,
+            "min": 1.0,
+            "max": 20.0
+          },
+          "multi_item_exploration_rate": {
+            "count": 22,
+            "denom": 202,
+            "pct": 10.89
+          },
+          "mean_unique_items_clicked": 1.109,
+          "query_rewrite_rate": {
+            "count": 17,
+            "denom": 202,
+            "pct": 8.42
+          },
+          "first_search_price_noise_rate": {
+            "count": 58,
+            "denom": 202,
+            "pct": 28.71
+          },
+          "removed_price_noise_given_noisy_first": {
+            "count": 1,
+            "denom": 58,
+            "pct": 1.72
+          },
+          "any_subpage_visit_rate": {
+            "count": 12,
+            "denom": 202,
+            "pct": 5.94
+          },
+          "both_features_and_desc_rate": {
+            "count": 4,
+            "denom": 202,
+            "pct": 1.98
+          },
+          "total_subpage_clicks": 35,
+          "subpage_no_new_info_clicks": 35,
+          "repeated_same_subpage_clicks": 16
+        },
+        "abgc_state_transition_mechanisms": {
+          "1_target_reach_rate": {
+            "count": 140,
+            "denom": 202,
+            "pct": 69.31
+          },
+          "2_wrong_item_exit_prob_entry_level": {
+            "count": 41,
+            "denom": 97,
+            "pct": 42.27
+          },
+          "2b_wrong_item_exit_to_list_entries": 15,
+          "2c_wrong_item_exit_to_search_entries": 26,
+          "2d_backtrack_given_wrong_first_click_ep_level": {
+            "count": 19,
+            "denom": 66,
+            "pct": 28.79
+          },
+          "3_clear_semantic_mismatch_exit_prob": {
+            "count": 3,
+            "denom": 9,
+            "pct": 33.33
+          },
+          "3b_plausible_same_category_non_target_exit_prob": {
+            "count": 38,
+            "denom": 88,
+            "pct": 43.18
+          },
+          "4_premature_target_exit_prob_entry_level": {
+            "count": 27,
+            "denom": 162,
+            "pct": 16.67
+          },
+          "4b_target_abandonment_given_reached_ep_level": {
+            "count": 7,
+            "denom": 140,
+            "pct": 5.0
+          },
+          "5_target_rereach_given_exited_wrong_item": {
+            "count": 9,
+            "denom": 22,
+            "pct": 40.91
+          },
+          "5b_recovery_success_given_wrong_first_click": {
+            "count": 10,
+            "denom": 66,
+            "pct": 15.15
+          },
+          "6_list_reselection_success_given_exit_to_list_reselected": {
+            "count": 5,
+            "denom": 11,
+            "pct": 45.45
+          },
+          "7a_rewrite_retrieval_improved_given_rewrote": {
+            "count": 6,
+            "denom": 17,
+            "pct": 35.29
+          },
+          "7b_rewrite_target_surfaced_given_p1_miss_rewrote": {
+            "count": 3,
+            "denom": 3,
+            "pct": 100.0
+          },
+          "7c_rewrite_closed_loop_success_given_p1_miss_rewrote": {
+            "count": 2,
+            "denom": 3,
+            "pct": 66.67
+          },
+          "7d_rewrite_rate_given_p1_miss": {
+            "count": 3,
+            "denom": 14,
+            "pct": 21.43
+          },
+          "8_final_wrong_item_purchase_rate": {
+            "count": 56,
+            "denom": 202,
+            "pct": 27.72
+          },
+          "9a_first_search_p1_target_recall": {
+            "count": 188,
+            "denom": 202,
+            "pct": 93.07
+          },
+          "9b_A_error_target_visible_p1_chose_other": {
+            "count": 54,
+            "denom": 188,
+            "pct": 28.72
+          },
+          "C_option_exact_given_reached_target": {
+            "count": 118,
+            "denom": 140,
+            "pct": 84.29
+          },
+          "C_decisive_buy_success_given_reached_target": {
+            "count": 117,
+            "denom": 140,
+            "pct": 83.57
+          },
+          "C_right_item_wrong_option_or_price_rate": {
+            "count": 15,
+            "denom": 202,
+            "pct": 7.43
+          }
+        }
+      }
+    },
+    "a4a_s1": {
+      "run_key": "a4a_s1",
+      "model_label": "E1-A4a",
+      "schedule": "S1",
+      "base_seed": 1,
+      "backend": "mlx_q8",
+      "eval_dir": "/Users/zzy/Desktop/Coding/shop-rl/phase2-stage-a4a-runs/dev256_sched1_e1_a4a_v1/eval",
+      "n_tasks": 202,
+      "r_succ_pct": 58.42,
+      "r_succ_count": 118,
+      "r_strict_pct": 61.21,
+      "r_loose_pct": 76.6,
+      "r_finish_pct": 94.55,
+      "r_category_pct": 93.32,
+      "r_att_pct": 78.38,
+      "r_option_pct": 61.96,
+      "r_price_pct": 88.61,
+      "cond_r_succ_given_finish_pct": 61.78,
+      "terminal_4class_counts": {
+        "success": 118,
+        "wrong_item_purchase_failure": 56,
+        "target_item_purchase_failure": 17,
+        "non_buy_termination": 11
+      },
+      "terminal_4class_pct": {
+        "success": 58.42,
+        "wrong_item_purchase_failure": 27.72,
+        "target_item_purchase_failure": 8.42,
+        "non_buy_termination": 5.45
+      },
+      "wrong_buy_plus_non_buy_pct": 33.17,
+      "status_counts": {
+        "success": 118,
+        "terminal_unsuccessful": 73,
+        "context_limit": 1,
+        "max_steps": 9,
+        "invalid_action_exhausted": 1
+      },
+      "failure_behavior_counts": {
+        "0_success": 118,
+        "2_list_select_wrong_no_exit": 42,
+        "6_no_progress_loop_or_timeout_nontarget": 9,
+        "1_retrieval_miss": 9,
+        "4_target_reached_spec_or_price_fail": 17,
+        "3_wrong_item_exited_no_recovery": 4,
+        "5_target_reached_abandoned_or_loop": 3
+      },
+      "steps_mean": 5.767,
+      "steps_median": 4.0,
+      "steps_p90": 7.0,
+      "steps_p95": 13.0,
+      "search": {
+        "first_p1_recall_pct": 94.55,
+        "first_search_price_noise_regex_pct": 26.24,
+        "first_search_price_noise_sem_pct": 25.74,
+        "first_search_mean_chars": 16.42,
+        "query_rewrite_episode_pct": 2.97,
+        "query_rewrite_improved_recall_pct": 50.0,
+        "a4b_rewrite_improve_pct": 50.0,
+        "a4b_p1_miss_rewrite_succ_pct": 50.0
+      },
+      "item_selection": {
+        "a_list_wrong_first_click_given_p1_pct": 29.32,
+        "target_reach_pct": 68.32,
+        "wrong_first_click_pct": 31.68,
+        "wrong_item_entry_exit_pct": 43.69,
+        "clear_semantic_mismatch_exit_pct": 65.22,
+        "plausible_nontarget_exit_pct": 37.5,
+        "final_wrong_item_buy_pct": 27.72
+      },
+      "exploration_recovery": {
+        "multi_item_explore_pct": 5.94,
+        "wrong_first_exit_pct": 20.31,
+        "wrong_first_recovery_succ_pct": 4.69,
+        "exit_to_target_rereach_pct": 25.0,
+        "list_reselection_succ_pct": 0.0,
+        "search_loop_episodes": 5
+      },
+      "spec_and_closure": {
+        "target_all_opts_correct_pct": 85.51,
+        "target_decisive_buy_correct_pct": 84.06,
+        "target_purchase_fail_pct": 8.42
+      },
+      "anti_side_effects": {
+        "target_entry_false_exit_pct": 3.6,
+        "target_abandoned_ep_pct": 2.17,
+        "subpage_visit_ep_pct": 4.46,
+        "subpage_total_clicks": 30,
+        "repeat_subpage_clicks": 18,
+        "opt_osc_events": 81,
+        "opt_osc_episodes": 4,
+        "non_buy_termination_pct": 5.45,
+        "max_steps_count": 9,
+        "loop_aborted_count": 0,
+        "context_limit_count": 1,
+        "invalid_exhausted_count": 1,
+        "m1_norm_count": 0,
+        "m4_alt_search_count": 7,
+        "m4_same_opt_count": 0,
+        "m4_raw_invalid_count": 27,
+        "m4_total_count": 45
+      },
+      "raw_a4b_behavior_summary": {
+        "observable_and_efficiency": {
+          "r_succ_pct": 58.42,
+          "steps": {
+            "mean": 5.77,
+            "median": 4.0,
+            "p90": 7.9,
+            "p95": 13.95,
+            "min": 3.0,
+            "max": 30.0
+          },
+          "wall_time_s": {
+            "mean": 22.56,
+            "median": 15.33,
+            "p90": 28.03,
+            "p95": 69.75,
+            "min": 9.59,
+            "max": 188.68
+          },
+          "generated_tokens": {
+            "mean": 513.9,
+            "median": 375.0,
+            "p90": 711.9,
+            "p95": 1437.5,
+            "min": 227.0,
+            "max": 3863.0
+          },
+          "thought_chars": {
+            "mean": 637.7,
+            "median": 464.5,
+            "p90": 946.0,
+            "p95": 1698.4,
+            "min": 256.0,
+            "max": 4459.0
+          },
+          "action_chars": {
+            "mean": 161.8,
+            "median": 114.0,
+            "p90": 203.3,
+            "p95": 451.1,
+            "min": 76.0,
+            "max": 1087.0
+          },
+          "status_counts": {
+            "success": 118,
+            "terminal_unsuccessful": 73,
+            "context_limit": 1,
+            "max_steps": 9,
+            "invalid_action_exhausted": 1
+          },
+          "max_steps_count": 9,
+          "loop_aborted_count": 0,
+          "loop_aborted_by_reason": {},
+          "context_limit_count": 1,
+          "invalid_action_exhausted_count": 1,
+          "total_interventions": 45,
+          "total_m1_normalizations": 7,
+          "total_m4_repeat_search": 0,
+          "total_m4_alternating_search": 7,
+          "total_m4_redundant_reclick": 3,
+          "episodes_with_m4_redundant_reclick": 3,
+          "total_m4_raw_invalid_turns": 28,
+          "total_m4_budget_exhausted_terminations": 1,
+          "first_click_rank_on_p1": {
+            "mean": 3.68,
+            "median": 1.0,
+            "p90": 11.0,
+            "p95": 14.0,
+            "min": 1.0,
+            "max": 20.0
+          },
+          "multi_item_exploration_rate": {
+            "count": 12,
+            "denom": 202,
+            "pct": 5.94
+          },
+          "mean_unique_items_clicked": 1.05,
+          "query_rewrite_rate": {
+            "count": 6,
+            "denom": 202,
+            "pct": 2.97
+          },
+          "first_search_price_noise_rate": {
+            "count": 52,
+            "denom": 202,
+            "pct": 25.74
+          },
+          "removed_price_noise_given_noisy_first": {
+            "count": 0,
+            "denom": 52,
+            "pct": 0.0
+          },
+          "any_subpage_visit_rate": {
+            "count": 9,
+            "denom": 202,
+            "pct": 4.46
+          },
+          "both_features_and_desc_rate": {
+            "count": 1,
+            "denom": 202,
+            "pct": 0.5
+          },
+          "total_subpage_clicks": 30,
+          "subpage_no_new_info_clicks": 30,
+          "repeated_same_subpage_clicks": 18
+        },
+        "abgc_state_transition_mechanisms": {
+          "1_target_reach_rate": {
+            "count": 138,
+            "denom": 202,
+            "pct": 68.32
+          },
+          "2_wrong_item_exit_prob_entry_level": {
+            "count": 45,
+            "denom": 103,
+            "pct": 43.69
+          },
+          "2b_wrong_item_exit_to_list_entries": 18,
+          "2c_wrong_item_exit_to_search_entries": 27,
+          "2d_backtrack_given_wrong_first_click_ep_level": {
+            "count": 13,
+            "denom": 64,
+            "pct": 20.31
+          },
+          "3_clear_semantic_mismatch_exit_prob": {
+            "count": 15,
+            "denom": 23,
+            "pct": 65.22
+          },
+          "3b_plausible_same_category_non_target_exit_prob": {
+            "count": 30,
+            "denom": 80,
+            "pct": 37.5
+          },
+          "4_premature_target_exit_prob_entry_level": {
+            "count": 5,
+            "denom": 139,
+            "pct": 3.6
+          },
+          "4b_target_abandonment_given_reached_ep_level": {
+            "count": 3,
+            "denom": 138,
+            "pct": 2.17
+          },
+          "5_target_rereach_given_exited_wrong_item": {
+            "count": 4,
+            "denom": 16,
+            "pct": 25.0
+          },
+          "5b_recovery_success_given_wrong_first_click": {
+            "count": 3,
+            "denom": 64,
+            "pct": 4.69
+          },
+          "6_list_reselection_success_given_exit_to_list_reselected": {
+            "count": 0,
+            "denom": 7,
+            "pct": 0.0
+          },
+          "7a_rewrite_retrieval_improved_given_rewrote": {
+            "count": 3,
+            "denom": 6,
+            "pct": 50.0
+          },
+          "7b_rewrite_target_surfaced_given_p1_miss_rewrote": {
+            "count": 2,
+            "denom": 2,
+            "pct": 100.0
+          },
+          "7c_rewrite_closed_loop_success_given_p1_miss_rewrote": {
+            "count": 1,
+            "denom": 2,
+            "pct": 50.0
+          },
+          "7d_rewrite_rate_given_p1_miss": {
+            "count": 2,
+            "denom": 11,
+            "pct": 18.18
+          },
+          "8_final_wrong_item_purchase_rate": {
+            "count": 56,
+            "denom": 202,
+            "pct": 27.72
+          },
+          "9a_first_search_p1_target_recall": {
+            "count": 191,
+            "denom": 202,
+            "pct": 94.55
+          },
+          "9b_A_error_target_visible_p1_chose_other": {
+            "count": 56,
+            "denom": 191,
+            "pct": 29.32
+          },
+          "C_option_exact_given_reached_target": {
+            "count": 118,
+            "denom": 138,
+            "pct": 85.51
+          },
+          "C_decisive_buy_success_given_reached_target": {
+            "count": 116,
+            "denom": 138,
+            "pct": 84.06
+          },
+          "C_right_item_wrong_option_or_price_rate": {
+            "count": 17,
+            "denom": 202,
+            "pct": 8.42
+          }
+        }
+      }
+    },
+    "m1_31_s1": {
+      "run_key": "m1_31_s1",
+      "model_label": "M1-31",
+      "schedule": "S1",
+      "base_seed": 1,
+      "backend": "mlx_q8",
+      "eval_dir": "/Users/zzy/Desktop/Coding/shop-rl/phase2-stage-a4c-runs/dev256_sched1_m1_step031/eval",
+      "n_tasks": 202,
+      "r_succ_pct": 55.45,
+      "r_succ_count": 112,
+      "r_strict_pct": 58.72,
+      "r_loose_pct": 70.75,
+      "r_finish_pct": 83.17,
+      "r_category_pct": 82.92,
+      "r_att_pct": 72.03,
+      "r_option_pct": 60.23,
+      "r_price_pct": 82.18,
+      "cond_r_succ_given_finish_pct": 66.67,
+      "terminal_4class_counts": {
+        "success": 112,
+        "wrong_item_purchase_failure": 37,
+        "target_item_purchase_failure": 19,
+        "non_buy_termination": 34
+      },
+      "terminal_4class_pct": {
+        "success": 55.45,
+        "wrong_item_purchase_failure": 18.32,
+        "target_item_purchase_failure": 9.41,
+        "non_buy_termination": 16.83
+      },
+      "wrong_buy_plus_non_buy_pct": 35.15,
+      "status_counts": {
+        "terminal_unsuccessful": 56,
+        "success": 112,
+        "max_steps": 18,
+        "context_limit": 9,
+        "loop_aborted": 4,
+        "invalid_action_exhausted": 3
+      },
+      "failure_behavior_counts": {
+        "4_target_reached_spec_or_price_fail": 19,
+        "0_success": 112,
+        "1_retrieval_miss": 12,
+        "5_target_reached_abandoned_or_loop": 13,
+        "2_list_select_wrong_no_exit": 26,
+        "6_no_progress_loop_or_timeout_nontarget": 19,
+        "3_wrong_item_exited_no_recovery": 1
+      },
+      "steps_mean": 7.851,
+      "steps_median": 4.0,
+      "steps_p90": 25.0,
+      "steps_p95": 29.0,
+      "search": {
+        "first_p1_recall_pct": 92.08,
+        "first_search_price_noise_regex_pct": 28.71,
+        "first_search_price_noise_sem_pct": 28.22,
+        "first_search_mean_chars": 16.62,
+        "query_rewrite_episode_pct": 9.9,
+        "query_rewrite_improved_recall_pct": 30.0,
+        "a4b_rewrite_improve_pct": 30.0,
+        "a4b_p1_miss_rewrite_succ_pct": 33.33
+      },
+      "item_selection": {
+        "a_list_wrong_first_click_given_p1_pct": 22.04,
+        "target_reach_pct": 70.79,
+        "wrong_first_click_pct": 25.74,
+        "wrong_item_entry_exit_pct": 61.06,
+        "clear_semantic_mismatch_exit_pct": 83.33,
+        "plausible_nontarget_exit_pct": 55.06,
+        "final_wrong_item_buy_pct": 18.32
+      },
+      "exploration_recovery": {
+        "multi_item_explore_pct": 6.93,
+        "wrong_first_exit_pct": 25.0,
+        "wrong_first_recovery_succ_pct": 9.62,
+        "exit_to_target_rereach_pct": 41.18,
+        "list_reselection_succ_pct": 30.0,
+        "search_loop_episodes": 19
+      },
+      "spec_and_closure": {
+        "target_all_opts_correct_pct": 77.62,
+        "target_decisive_buy_correct_pct": 76.92,
+        "target_purchase_fail_pct": 9.41
+      },
+      "anti_side_effects": {
+        "target_entry_false_exit_pct": 33.17,
+        "target_abandoned_ep_pct": 9.09,
+        "subpage_visit_ep_pct": 5.45,
+        "subpage_total_clicks": 53,
+        "repeat_subpage_clicks": 30,
+        "opt_osc_events": 16,
+        "opt_osc_episodes": 2,
+        "non_buy_termination_pct": 16.83,
+        "max_steps_count": 18,
+        "loop_aborted_count": 4,
+        "context_limit_count": 9,
+        "invalid_exhausted_count": 3,
+        "m1_norm_count": 0,
+        "m4_alt_search_count": 37,
+        "m4_same_opt_count": 0,
+        "m4_raw_invalid_count": 38,
+        "m4_total_count": 97
+      },
+      "raw_a4b_behavior_summary": {
+        "observable_and_efficiency": {
+          "r_succ_pct": 55.45,
+          "steps": {
+            "mean": 7.85,
+            "median": 4.0,
+            "p90": 25.9,
+            "p95": 29.0,
+            "min": 1.0,
+            "max": 30.0
+          },
+          "wall_time_s": {
+            "mean": 36.37,
+            "median": 17.35,
+            "p90": 116.59,
+            "p95": 154.44,
+            "min": 8.31,
+            "max": 219.74
+          },
+          "generated_tokens": {
+            "mean": 708.9,
+            "median": 382.0,
+            "p90": 2178.1,
+            "p95": 2845.5,
+            "min": 156.0,
+            "max": 3816.0
+          },
+          "thought_chars": {
+            "mean": 874.3,
+            "median": 463.0,
+            "p90": 2537.9,
+            "p95": 3454.7,
+            "min": 178.0,
+            "max": 4972.0
+          },
+          "action_chars": {
+            "mean": 222.1,
+            "median": 116.0,
+            "p90": 706.4,
+            "p95": 828.7,
+            "min": 31.0,
+            "max": 1022.0
+          },
+          "status_counts": {
+            "terminal_unsuccessful": 56,
+            "success": 112,
+            "max_steps": 18,
+            "context_limit": 9,
+            "loop_aborted": 4,
+            "invalid_action_exhausted": 3
+          },
+          "max_steps_count": 18,
+          "loop_aborted_count": 4,
+          "loop_aborted_by_reason": {
+            "alternating_search_budget_exhausted": 3,
+            "redundant_reclick_budget_exhausted": 1
+          },
+          "context_limit_count": 9,
+          "invalid_action_exhausted_count": 3,
+          "total_interventions": 97,
+          "total_m1_normalizations": 12,
+          "total_m4_repeat_search": 0,
+          "total_m4_alternating_search": 37,
+          "total_m4_redundant_reclick": 7,
+          "episodes_with_m4_redundant_reclick": 4,
+          "total_m4_raw_invalid_turns": 41,
+          "total_m4_budget_exhausted_terminations": 7,
+          "first_click_rank_on_p1": {
+            "mean": 3.28,
+            "median": 1.0,
+            "p90": 10.0,
+            "p95": 13.0,
+            "min": 1.0,
+            "max": 20.0
+          },
+          "multi_item_exploration_rate": {
+            "count": 14,
+            "denom": 202,
+            "pct": 6.93
+          },
+          "mean_unique_items_clicked": 1.099,
+          "query_rewrite_rate": {
+            "count": 20,
+            "denom": 202,
+            "pct": 9.9
+          },
+          "first_search_price_noise_rate": {
+            "count": 57,
+            "denom": 202,
+            "pct": 28.22
+          },
+          "removed_price_noise_given_noisy_first": {
+            "count": 1,
+            "denom": 57,
+            "pct": 1.75
+          },
+          "any_subpage_visit_rate": {
+            "count": 11,
+            "denom": 202,
+            "pct": 5.45
+          },
+          "both_features_and_desc_rate": {
+            "count": 5,
+            "denom": 202,
+            "pct": 2.48
+          },
+          "total_subpage_clicks": 53,
+          "subpage_no_new_info_clicks": 51,
+          "repeated_same_subpage_clicks": 30
+        },
+        "abgc_state_transition_mechanisms": {
+          "1_target_reach_rate": {
+            "count": 143,
+            "denom": 202,
+            "pct": 70.79
+          },
+          "2_wrong_item_exit_prob_entry_level": {
+            "count": 69,
+            "denom": 113,
+            "pct": 61.06
+          },
+          "2b_wrong_item_exit_to_list_entries": 41,
+          "2c_wrong_item_exit_to_search_entries": 28,
+          "2d_backtrack_given_wrong_first_click_ep_level": {
+            "count": 12,
+            "denom": 52,
+            "pct": 23.08
+          },
+          "3_clear_semantic_mismatch_exit_prob": {
+            "count": 20,
+            "denom": 24,
+            "pct": 83.33
+          },
+          "3b_plausible_same_category_non_target_exit_prob": {
+            "count": 49,
+            "denom": 89,
+            "pct": 55.06
+          },
+          "4_premature_target_exit_prob_entry_level": {
+            "count": 66,
+            "denom": 199,
+            "pct": 33.17
+          },
+          "4b_target_abandonment_given_reached_ep_level": {
+            "count": 13,
+            "denom": 143,
+            "pct": 9.09
+          },
+          "5_target_rereach_given_exited_wrong_item": {
+            "count": 7,
+            "denom": 17,
+            "pct": 41.18
+          },
+          "5b_recovery_success_given_wrong_first_click": {
+            "count": 5,
+            "denom": 52,
+            "pct": 9.62
+          },
+          "6_list_reselection_success_given_exit_to_list_reselected": {
+            "count": 3,
+            "denom": 10,
+            "pct": 30.0
+          },
+          "7a_rewrite_retrieval_improved_given_rewrote": {
+            "count": 6,
+            "denom": 20,
+            "pct": 30.0
+          },
+          "7b_rewrite_target_surfaced_given_p1_miss_rewrote": {
+            "count": 4,
+            "denom": 6,
+            "pct": 66.67
+          },
+          "7c_rewrite_closed_loop_success_given_p1_miss_rewrote": {
+            "count": 2,
+            "denom": 6,
+            "pct": 33.33
+          },
+          "7d_rewrite_rate_given_p1_miss": {
+            "count": 6,
+            "denom": 16,
+            "pct": 37.5
+          },
+          "8_final_wrong_item_purchase_rate": {
+            "count": 37,
+            "denom": 202,
+            "pct": 18.32
+          },
+          "9a_first_search_p1_target_recall": {
+            "count": 186,
+            "denom": 202,
+            "pct": 92.08
+          },
+          "9b_A_error_target_visible_p1_chose_other": {
+            "count": 41,
+            "denom": 186,
+            "pct": 22.04
+          },
+          "C_option_exact_given_reached_target": {
+            "count": 111,
+            "denom": 143,
+            "pct": 77.62
+          },
+          "C_decisive_buy_success_given_reached_target": {
+            "count": 110,
+            "denom": 143,
+            "pct": 76.92
+          },
+          "C_right_item_wrong_option_or_price_rate": {
+            "count": 19,
+            "denom": 202,
+            "pct": 9.41
+          }
+        }
+      }
+    },
+    "m2_30_s1": {
+      "run_key": "m2_30_s1",
+      "model_label": "M2-30",
+      "schedule": "S1",
+      "base_seed": 1,
+      "backend": "mlx_q8",
+      "eval_dir": "/Users/zzy/Desktop/Coding/shop-rl/phase2-stage-a4c-runs/dev256_sched1_m2_step030/eval",
+      "n_tasks": 202,
+      "r_succ_pct": 58.91,
+      "r_succ_count": 119,
+      "r_strict_pct": 61.76,
+      "r_loose_pct": 71.65,
+      "r_finish_pct": 82.18,
+      "r_category_pct": 81.93,
+      "r_att_pct": 72.45,
+      "r_option_pct": 63.2,
+      "r_price_pct": 80.2,
+      "cond_r_succ_given_finish_pct": 71.69,
+      "terminal_4class_counts": {
+        "success": 119,
+        "wrong_item_purchase_failure": 32,
+        "target_item_purchase_failure": 15,
+        "non_buy_termination": 36
+      },
+      "terminal_4class_pct": {
+        "success": 58.91,
+        "wrong_item_purchase_failure": 15.84,
+        "target_item_purchase_failure": 7.43,
+        "non_buy_termination": 17.82
+      },
+      "wrong_buy_plus_non_buy_pct": 33.66,
+      "status_counts": {
+        "success": 119,
+        "terminal_unsuccessful": 47,
+        "context_limit": 7,
+        "invalid_action_exhausted": 6,
+        "max_steps": 20,
+        "loop_aborted": 3
+      },
+      "failure_behavior_counts": {
+        "0_success": 119,
+        "2_list_select_wrong_no_exit": 22,
+        "4_target_reached_spec_or_price_fail": 15,
+        "1_retrieval_miss": 12,
+        "5_target_reached_abandoned_or_loop": 10,
+        "3_wrong_item_exited_no_recovery": 3,
+        "6_no_progress_loop_or_timeout_nontarget": 21
+      },
+      "steps_mean": 7.688,
+      "steps_median": 4.0,
+      "steps_p90": 26.0,
+      "steps_p95": 30.0,
+      "search": {
+        "first_p1_recall_pct": 94.06,
+        "first_search_price_noise_regex_pct": 33.17,
+        "first_search_price_noise_sem_pct": 31.68,
+        "first_search_mean_chars": 17.74,
+        "query_rewrite_episode_pct": 8.91,
+        "query_rewrite_improved_recall_pct": 16.67,
+        "a4b_rewrite_improve_pct": 22.22,
+        "a4b_p1_miss_rewrite_succ_pct": 0.0
+      },
+      "item_selection": {
+        "a_list_wrong_first_click_given_p1_pct": 21.05,
+        "target_reach_pct": 70.3,
+        "wrong_first_click_pct": 24.75,
+        "wrong_item_entry_exit_pct": 50.0,
+        "clear_semantic_mismatch_exit_pct": 40.0,
+        "plausible_nontarget_exit_pct": 51.22,
+        "final_wrong_item_buy_pct": 15.84
+      },
+      "exploration_recovery": {
+        "multi_item_explore_pct": 4.95,
+        "wrong_first_exit_pct": 22.0,
+        "wrong_first_recovery_succ_pct": 8.0,
+        "exit_to_target_rereach_pct": 25.0,
+        "list_reselection_succ_pct": 0.0,
+        "search_loop_episodes": 14
+      },
+      "spec_and_closure": {
+        "target_all_opts_correct_pct": 82.39,
+        "target_decisive_buy_correct_pct": 82.39,
+        "target_purchase_fail_pct": 7.43
+      },
+      "anti_side_effects": {
+        "target_entry_false_exit_pct": 23.2,
+        "target_abandoned_ep_pct": 7.04,
+        "subpage_visit_ep_pct": 6.93,
+        "subpage_total_clicks": 108,
+        "repeat_subpage_clicks": 92,
+        "opt_osc_events": 85,
+        "opt_osc_episodes": 4,
+        "non_buy_termination_pct": 17.82,
+        "max_steps_count": 20,
+        "loop_aborted_count": 3,
+        "context_limit_count": 7,
+        "invalid_exhausted_count": 6,
+        "m1_norm_count": 0,
+        "m4_alt_search_count": 35,
+        "m4_same_opt_count": 0,
+        "m4_raw_invalid_count": 45,
+        "m4_total_count": 97
+      },
+      "raw_a4b_behavior_summary": {
+        "observable_and_efficiency": {
+          "r_succ_pct": 58.91,
+          "steps": {
+            "mean": 7.69,
+            "median": 4.0,
+            "p90": 26.0,
+            "p95": 30.0,
+            "min": 1.0,
+            "max": 30.0
+          },
+          "wall_time_s": {
+            "mean": 30.52,
+            "median": 15.1,
+            "p90": 99.8,
+            "p95": 123.86,
+            "min": 7.66,
+            "max": 171.84
+          },
+          "generated_tokens": {
+            "mean": 674.1,
+            "median": 376.0,
+            "p90": 1992.6,
+            "p95": 2543.8,
+            "min": 162.0,
+            "max": 3399.0
+          },
+          "thought_chars": {
+            "mean": 815.3,
+            "median": 455.0,
+            "p90": 2331.9,
+            "p95": 3293.6,
+            "min": 190.0,
+            "max": 4489.0
+          },
+          "action_chars": {
+            "mean": 224.4,
+            "median": 115.5,
+            "p90": 712.8,
+            "p95": 827.2,
+            "min": 51.0,
+            "max": 1183.0
+          },
+          "status_counts": {
+            "success": 119,
+            "terminal_unsuccessful": 47,
+            "context_limit": 7,
+            "invalid_action_exhausted": 6,
+            "max_steps": 20,
+            "loop_aborted": 3
+          },
+          "max_steps_count": 20,
+          "loop_aborted_count": 3,
+          "loop_aborted_by_reason": {
+            "alternating_search_budget_exhausted": 3
+          },
+          "context_limit_count": 7,
+          "invalid_action_exhausted_count": 6,
+          "total_interventions": 97,
+          "total_m1_normalizations": 3,
+          "total_m4_repeat_search": 0,
+          "total_m4_alternating_search": 35,
+          "total_m4_redundant_reclick": 8,
+          "episodes_with_m4_redundant_reclick": 3,
+          "total_m4_raw_invalid_turns": 51,
+          "total_m4_budget_exhausted_terminations": 9,
+          "first_click_rank_on_p1": {
+            "mean": 3.2,
+            "median": 1.0,
+            "p90": 9.0,
+            "p95": 13.3,
+            "min": 1.0,
+            "max": 20.0
+          },
+          "multi_item_exploration_rate": {
+            "count": 10,
+            "denom": 202,
+            "pct": 4.95
+          },
+          "mean_unique_items_clicked": 1.02,
+          "query_rewrite_rate": {
+            "count": 18,
+            "denom": 202,
+            "pct": 8.91
+          },
+          "first_search_price_noise_rate": {
+            "count": 67,
+            "denom": 202,
+            "pct": 33.17
+          },
+          "removed_price_noise_given_noisy_first": {
+            "count": 1,
+            "denom": 67,
+            "pct": 1.49
+          },
+          "any_subpage_visit_rate": {
+            "count": 14,
+            "denom": 202,
+            "pct": 6.93
+          },
+          "both_features_and_desc_rate": {
+            "count": 2,
+            "denom": 202,
+            "pct": 0.99
+          },
+          "total_subpage_clicks": 108,
+          "subpage_no_new_info_clicks": 108,
+          "repeated_same_subpage_clicks": 92
+        },
+        "abgc_state_transition_mechanisms": {
+          "1_target_reach_rate": {
+            "count": 142,
+            "denom": 202,
+            "pct": 70.3
+          },
+          "2_wrong_item_exit_prob_entry_level": {
+            "count": 46,
+            "denom": 92,
+            "pct": 50.0
+          },
+          "2b_wrong_item_exit_to_list_entries": 24,
+          "2c_wrong_item_exit_to_search_entries": 22,
+          "2d_backtrack_given_wrong_first_click_ep_level": {
+            "count": 10,
+            "denom": 50,
+            "pct": 20.0
+          },
+          "3_clear_semantic_mismatch_exit_prob": {
+            "count": 4,
+            "denom": 10,
+            "pct": 40.0
+          },
+          "3b_plausible_same_category_non_target_exit_prob": {
+            "count": 42,
+            "denom": 82,
+            "pct": 51.22
+          },
+          "4_premature_target_exit_prob_entry_level": {
+            "count": 42,
+            "denom": 181,
+            "pct": 23.2
+          },
+          "4b_target_abandonment_given_reached_ep_level": {
+            "count": 10,
+            "denom": 142,
+            "pct": 7.04
+          },
+          "5_target_rereach_given_exited_wrong_item": {
+            "count": 3,
+            "denom": 12,
+            "pct": 25.0
+          },
+          "5b_recovery_success_given_wrong_first_click": {
+            "count": 4,
+            "denom": 50,
+            "pct": 8.0
+          },
+          "6_list_reselection_success_given_exit_to_list_reselected": {
+            "count": 0,
+            "denom": 5,
+            "pct": 0.0
+          },
+          "7a_rewrite_retrieval_improved_given_rewrote": {
+            "count": 4,
+            "denom": 18,
+            "pct": 22.22
+          },
+          "7b_rewrite_target_surfaced_given_p1_miss_rewrote": {
+            "count": 0,
+            "denom": 2,
+            "pct": 0.0
+          },
+          "7c_rewrite_closed_loop_success_given_p1_miss_rewrote": {
+            "count": 0,
+            "denom": 2,
+            "pct": 0.0
+          },
+          "7d_rewrite_rate_given_p1_miss": {
+            "count": 2,
+            "denom": 12,
+            "pct": 16.67
+          },
+          "8_final_wrong_item_purchase_rate": {
+            "count": 32,
+            "denom": 202,
+            "pct": 15.84
+          },
+          "9a_first_search_p1_target_recall": {
+            "count": 190,
+            "denom": 202,
+            "pct": 94.06
+          },
+          "9b_A_error_target_visible_p1_chose_other": {
+            "count": 40,
+            "denom": 190,
+            "pct": 21.05
+          },
+          "C_option_exact_given_reached_target": {
+            "count": 117,
+            "denom": 142,
+            "pct": 82.39
+          },
+          "C_decisive_buy_success_given_reached_target": {
+            "count": 117,
+            "denom": 142,
+            "pct": 82.39
+          },
+          "C_right_item_wrong_option_or_price_rate": {
+            "count": 15,
+            "denom": 202,
+            "pct": 7.43
+          }
+        }
+      }
+    },
+    "m1_final_s1": {
+      "run_key": "m1_final_s1",
+      "model_label": "M1-Final",
+      "schedule": "S1",
+      "base_seed": 1,
+      "backend": "mlx_q8",
+      "eval_dir": "/Users/zzy/Desktop/Coding/shop-rl/phase2-stage-a4b-runs/dev256_sched1_m1_primary/eval",
+      "n_tasks": 202,
+      "r_succ_pct": 62.38,
+      "r_succ_count": 126,
+      "r_strict_pct": 64.09,
+      "r_loose_pct": 72.4,
+      "r_finish_pct": 78.71,
+      "r_category_pct": 78.71,
+      "r_att_pct": 73.12,
+      "r_option_pct": 64.6,
+      "r_price_pct": 78.22,
+      "cond_r_succ_given_finish_pct": 79.25,
+      "terminal_4class_counts": {
+        "success": 126,
+        "wrong_item_purchase_failure": 20,
+        "target_item_purchase_failure": 13,
+        "non_buy_termination": 43
+      },
+      "terminal_4class_pct": {
+        "success": 62.38,
+        "wrong_item_purchase_failure": 9.9,
+        "target_item_purchase_failure": 6.44,
+        "non_buy_termination": 21.29
+      },
+      "wrong_buy_plus_non_buy_pct": 31.19,
+      "status_counts": {
+        "success": 126,
+        "max_steps": 29,
+        "terminal_unsuccessful": 33,
+        "invalid_action_exhausted": 5,
+        "context_limit": 6,
+        "loop_aborted": 3
+      },
+      "failure_behavior_counts": {
+        "0_success": 126,
+        "5_target_reached_abandoned_or_loop": 9,
+        "4_target_reached_spec_or_price_fail": 13,
+        "6_no_progress_loop_or_timeout_nontarget": 30,
+        "2_list_select_wrong_no_exit": 17,
+        "1_retrieval_miss": 6,
+        "3_wrong_item_exited_no_recovery": 1
+      },
+      "steps_mean": 8.822,
+      "steps_median": 4.0,
+      "steps_p90": 29.0,
+      "steps_p95": 30.0,
+      "search": {
+        "first_p1_recall_pct": 96.04,
+        "first_search_price_noise_regex_pct": 43.56,
+        "first_search_price_noise_sem_pct": 42.08,
+        "first_search_mean_chars": 20.34,
+        "query_rewrite_episode_pct": 9.41,
+        "query_rewrite_improved_recall_pct": 26.32,
+        "a4b_rewrite_improve_pct": 31.58,
+        "a4b_p1_miss_rewrite_succ_pct": 25.0
+      },
+      "item_selection": {
+        "a_list_wrong_first_click_given_p1_pct": 20.1,
+        "target_reach_pct": 72.28,
+        "wrong_first_click_pct": 22.28,
+        "wrong_item_entry_exit_pct": 74.83,
+        "clear_semantic_mismatch_exit_pct": 91.67,
+        "plausible_nontarget_exit_pct": 69.37,
+        "final_wrong_item_buy_pct": 9.9
+      },
+      "exploration_recovery": {
+        "multi_item_explore_pct": 8.42,
+        "wrong_first_exit_pct": 37.78,
+        "wrong_first_recovery_succ_pct": 11.11,
+        "exit_to_target_rereach_pct": 28.57,
+        "list_reselection_succ_pct": 8.33,
+        "search_loop_episodes": 20
+      },
+      "spec_and_closure": {
+        "target_all_opts_correct_pct": 84.93,
+        "target_decisive_buy_correct_pct": 83.56,
+        "target_purchase_fail_pct": 6.44
+      },
+      "anti_side_effects": {
+        "target_entry_false_exit_pct": 13.94,
+        "target_abandoned_ep_pct": 6.16,
+        "subpage_visit_ep_pct": 10.4,
+        "subpage_total_clicks": 152,
+        "repeat_subpage_clicks": 119,
+        "opt_osc_events": 19,
+        "opt_osc_episodes": 1,
+        "non_buy_termination_pct": 21.29,
+        "max_steps_count": 29,
+        "loop_aborted_count": 3,
+        "context_limit_count": 6,
+        "invalid_exhausted_count": 5,
+        "m1_norm_count": 0,
+        "m4_alt_search_count": 41,
+        "m4_same_opt_count": 0,
+        "m4_raw_invalid_count": 28,
+        "m4_total_count": 86
+      },
+      "raw_a4b_behavior_summary": {
+        "observable_and_efficiency": {
+          "r_succ_pct": 62.38,
+          "steps": {
+            "mean": 8.82,
+            "median": 4.0,
+            "p90": 29.0,
+            "p95": 30.0,
+            "min": 1.0,
+            "max": 30.0
+          },
+          "wall_time_s": {
+            "mean": 38.03,
+            "median": 16.94,
+            "p90": 115.02,
+            "p95": 142.48,
+            "min": 9.62,
+            "max": 218.12
+          },
+          "generated_tokens": {
+            "mean": 798.8,
+            "median": 405.5,
+            "p90": 2161.3,
+            "p95": 2717.5,
+            "min": 206.0,
+            "max": 4824.0
+          },
+          "thought_chars": {
+            "mean": 977.0,
+            "median": 490.5,
+            "p90": 2609.8,
+            "p95": 3411.8,
+            "min": 226.0,
+            "max": 6431.0
+          },
+          "action_chars": {
+            "mean": 254.3,
+            "median": 120.0,
+            "p90": 719.9,
+            "p95": 839.9,
+            "min": 36.0,
+            "max": 1133.0
+          },
+          "status_counts": {
+            "success": 126,
+            "max_steps": 29,
+            "terminal_unsuccessful": 33,
+            "invalid_action_exhausted": 5,
+            "context_limit": 6,
+            "loop_aborted": 3
+          },
+          "max_steps_count": 29,
+          "loop_aborted_count": 3,
+          "loop_aborted_by_reason": {
+            "redundant_reclick_budget_exhausted": 2,
+            "alternating_search_budget_exhausted": 1
+          },
+          "context_limit_count": 6,
+          "invalid_action_exhausted_count": 5,
+          "total_interventions": 86,
+          "total_m1_normalizations": 2,
+          "total_m4_repeat_search": 0,
+          "total_m4_alternating_search": 41,
+          "total_m4_redundant_reclick": 10,
+          "episodes_with_m4_redundant_reclick": 4,
+          "total_m4_raw_invalid_turns": 33,
+          "total_m4_budget_exhausted_terminations": 8,
+          "first_click_rank_on_p1": {
+            "mean": 2.7,
+            "median": 1.0,
+            "p90": 7.7,
+            "p95": 10.85,
+            "min": 1.0,
+            "max": 19.0
+          },
+          "multi_item_exploration_rate": {
+            "count": 17,
+            "denom": 202,
+            "pct": 8.42
+          },
+          "mean_unique_items_clicked": 1.139,
+          "query_rewrite_rate": {
+            "count": 19,
+            "denom": 202,
+            "pct": 9.41
+          },
+          "first_search_price_noise_rate": {
+            "count": 86,
+            "denom": 202,
+            "pct": 42.57
+          },
+          "removed_price_noise_given_noisy_first": {
+            "count": 0,
+            "denom": 86,
+            "pct": 0.0
+          },
+          "any_subpage_visit_rate": {
+            "count": 21,
+            "denom": 202,
+            "pct": 10.4
+          },
+          "both_features_and_desc_rate": {
+            "count": 6,
+            "denom": 202,
+            "pct": 2.97
+          },
+          "total_subpage_clicks": 152,
+          "subpage_no_new_info_clicks": 151,
+          "repeated_same_subpage_clicks": 119
+        },
+        "abgc_state_transition_mechanisms": {
+          "1_target_reach_rate": {
+            "count": 146,
+            "denom": 202,
+            "pct": 72.28
+          },
+          "2_wrong_item_exit_prob_entry_level": {
+            "count": 110,
+            "denom": 147,
+            "pct": 74.83
+          },
+          "2b_wrong_item_exit_to_list_entries": 76,
+          "2c_wrong_item_exit_to_search_entries": 34,
+          "2d_backtrack_given_wrong_first_click_ep_level": {
+            "count": 16,
+            "denom": 45,
+            "pct": 35.56
+          },
+          "3_clear_semantic_mismatch_exit_prob": {
+            "count": 33,
+            "denom": 36,
+            "pct": 91.67
+          },
+          "3b_plausible_same_category_non_target_exit_prob": {
+            "count": 77,
+            "denom": 111,
+            "pct": 69.37
+          },
+          "4_premature_target_exit_prob_entry_level": {
+            "count": 23,
+            "denom": 165,
+            "pct": 13.94
+          },
+          "4b_target_abandonment_given_reached_ep_level": {
+            "count": 9,
+            "denom": 146,
+            "pct": 6.16
+          },
+          "5_target_rereach_given_exited_wrong_item": {
+            "count": 6,
+            "denom": 21,
+            "pct": 28.57
+          },
+          "5b_recovery_success_given_wrong_first_click": {
+            "count": 5,
+            "denom": 45,
+            "pct": 11.11
+          },
+          "6_list_reselection_success_given_exit_to_list_reselected": {
+            "count": 1,
+            "denom": 12,
+            "pct": 8.33
+          },
+          "7a_rewrite_retrieval_improved_given_rewrote": {
+            "count": 6,
+            "denom": 19,
+            "pct": 31.58
+          },
+          "7b_rewrite_target_surfaced_given_p1_miss_rewrote": {
+            "count": 2,
+            "denom": 4,
+            "pct": 50.0
+          },
+          "7c_rewrite_closed_loop_success_given_p1_miss_rewrote": {
+            "count": 1,
+            "denom": 4,
+            "pct": 25.0
+          },
+          "7d_rewrite_rate_given_p1_miss": {
+            "count": 4,
+            "denom": 8,
+            "pct": 50.0
+          },
+          "8_final_wrong_item_purchase_rate": {
+            "count": 20,
+            "denom": 202,
+            "pct": 9.9
+          },
+          "9a_first_search_p1_target_recall": {
+            "count": 194,
+            "denom": 202,
+            "pct": 96.04
+          },
+          "9b_A_error_target_visible_p1_chose_other": {
+            "count": 39,
+            "denom": 194,
+            "pct": 20.1
+          },
+          "C_option_exact_given_reached_target": {
+            "count": 124,
+            "denom": 146,
+            "pct": 84.93
+          },
+          "C_decisive_buy_success_given_reached_target": {
+            "count": 122,
+            "denom": 146,
+            "pct": 83.56
+          },
+          "C_right_item_wrong_option_or_price_rate": {
+            "count": 13,
+            "denom": 202,
+            "pct": 6.44
+          }
+        }
+      }
+    },
+    "m2_final_s1": {
+      "run_key": "m2_final_s1",
+      "model_label": "M2-Final",
+      "schedule": "S1",
+      "base_seed": 1,
+      "backend": "mixed_mlx202_fp8_54",
+      "eval_dir": "/Users/zzy/Desktop/Coding/shop-rl/phase2-stage-a4b-runs/dev256_sched1_m2_budget_ctrl_merged/eval",
+      "n_tasks": 202,
+      "r_succ_pct": 55.94,
+      "r_succ_count": 113,
+      "r_strict_pct": 58.28,
+      "r_loose_pct": 68.33,
+      "r_finish_pct": 78.71,
+      "r_category_pct": 78.47,
+      "r_att_pct": 69.72,
+      "r_option_pct": 58.5,
+      "r_price_pct": 75.74,
+      "cond_r_succ_given_finish_pct": 71.07,
+      "terminal_4class_counts": {
+        "success": 113,
+        "wrong_item_purchase_failure": 31,
+        "target_item_purchase_failure": 15,
+        "non_buy_termination": 43
+      },
+      "terminal_4class_pct": {
+        "success": 55.94,
+        "wrong_item_purchase_failure": 15.35,
+        "target_item_purchase_failure": 7.43,
+        "non_buy_termination": 21.29
+      },
+      "wrong_buy_plus_non_buy_pct": 36.63,
+      "status_counts": {
+        "success": 113,
+        "terminal_unsuccessful": 46,
+        "max_steps": 36,
+        "loop_aborted": 2,
+        "invalid_action_exhausted": 4,
+        "context_limit": 1
+      },
+      "failure_behavior_counts": {
+        "0_success": 113,
+        "4_target_reached_spec_or_price_fail": 15,
+        "6_no_progress_loop_or_timeout_nontarget": 27,
+        "5_target_reached_abandoned_or_loop": 15,
+        "2_list_select_wrong_no_exit": 22,
+        "3_wrong_item_exited_no_recovery": 3,
+        "1_retrieval_miss": 7
+      },
+      "steps_mean": 9.332,
+      "steps_median": 4.0,
+      "steps_p90": 27.0,
+      "steps_p95": 30.0,
+      "search": {
+        "first_p1_recall_pct": 96.04,
+        "first_search_price_noise_regex_pct": 42.08,
+        "first_search_price_noise_sem_pct": 41.09,
+        "first_search_mean_chars": 19.68,
+        "query_rewrite_episode_pct": 16.34,
+        "query_rewrite_improved_recall_pct": 27.27,
+        "a4b_rewrite_improve_pct": 48.48,
+        "a4b_p1_miss_rewrite_succ_pct": 50.0
+      },
+      "item_selection": {
+        "a_list_wrong_first_click_given_p1_pct": 20.62,
+        "target_reach_pct": 70.79,
+        "wrong_first_click_pct": 22.77,
+        "wrong_item_entry_exit_pct": 51.81,
+        "clear_semantic_mismatch_exit_pct": 28.57,
+        "plausible_nontarget_exit_pct": 53.95,
+        "final_wrong_item_buy_pct": 15.35
+      },
+      "exploration_recovery": {
+        "multi_item_explore_pct": 5.94,
+        "wrong_first_exit_pct": 28.26,
+        "wrong_first_recovery_succ_pct": 4.35,
+        "exit_to_target_rereach_pct": 37.5,
+        "list_reselection_succ_pct": 0.0,
+        "search_loop_episodes": 31
+      },
+      "spec_and_closure": {
+        "target_all_opts_correct_pct": 79.02,
+        "target_decisive_buy_correct_pct": 76.92,
+        "target_purchase_fail_pct": 7.43
+      },
+      "anti_side_effects": {
+        "target_entry_false_exit_pct": 27.78,
+        "target_abandoned_ep_pct": 10.49,
+        "subpage_visit_ep_pct": 11.39,
+        "subpage_total_clicks": 130,
+        "repeat_subpage_clicks": 92,
+        "opt_osc_events": 68,
+        "opt_osc_episodes": 3,
+        "non_buy_termination_pct": 21.29,
+        "max_steps_count": 36,
+        "loop_aborted_count": 2,
+        "context_limit_count": 1,
+        "invalid_exhausted_count": 4,
+        "m1_norm_count": 0,
+        "m4_alt_search_count": 78,
+        "m4_same_opt_count": 0,
+        "m4_raw_invalid_count": 31,
+        "m4_total_count": 116
+      },
+      "raw_a4b_behavior_summary": {
+        "observable_and_efficiency": {
+          "r_succ_pct": 55.94,
+          "steps": {
+            "mean": 9.33,
+            "median": 4.0,
+            "p90": 27.0,
+            "p95": 30.0,
+            "min": 2.0,
+            "max": 30.0
+          },
+          "wall_time_s": {
+            "mean": 44.24,
+            "median": 19.53,
+            "p90": 138.32,
+            "p95": 155.45,
+            "min": 9.4,
+            "max": 218.79
+          },
+          "generated_tokens": {
+            "mean": 813.0,
+            "median": 408.5,
+            "p90": 2311.8,
+            "p95": 2738.7,
+            "min": 196.0,
+            "max": 3682.0
+          },
+          "thought_chars": {
+            "mean": 965.0,
+            "median": 487.5,
+            "p90": 2580.8,
+            "p95": 3315.5,
+            "min": 232.0,
+            "max": 4239.0
+          },
+          "action_chars": {
+            "mean": 285.3,
+            "median": 122.5,
+            "p90": 831.9,
+            "p95": 977.8,
+            "min": 76.0,
+            "max": 1435.0
+          },
+          "status_counts": {
+            "success": 113,
+            "terminal_unsuccessful": 46,
+            "max_steps": 36,
+            "loop_aborted": 2,
+            "invalid_action_exhausted": 4,
+            "context_limit": 1
+          },
+          "max_steps_count": 36,
+          "loop_aborted_count": 2,
+          "loop_aborted_by_reason": {
+            "alternating_search_budget_exhausted": 2
+          },
+          "context_limit_count": 1,
+          "invalid_action_exhausted_count": 4,
+          "total_interventions": 116,
+          "total_m1_normalizations": 1,
+          "total_m4_repeat_search": 0,
+          "total_m4_alternating_search": 78,
+          "total_m4_redundant_reclick": 2,
+          "episodes_with_m4_redundant_reclick": 2,
+          "total_m4_raw_invalid_turns": 35,
+          "total_m4_budget_exhausted_terminations": 6,
+          "first_click_rank_on_p1": {
+            "mean": 2.51,
+            "median": 1.0,
+            "p90": 7.0,
+            "p95": 9.0,
+            "min": 1.0,
+            "max": 18.0
+          },
+          "multi_item_exploration_rate": {
+            "count": 12,
+            "denom": 202,
+            "pct": 5.94
+          },
+          "mean_unique_items_clicked": 0.98,
+          "query_rewrite_rate": {
+            "count": 33,
+            "denom": 202,
+            "pct": 16.34
+          },
+          "first_search_price_noise_rate": {
+            "count": 84,
+            "denom": 202,
+            "pct": 41.58
+          },
+          "removed_price_noise_given_noisy_first": {
+            "count": 3,
+            "denom": 84,
+            "pct": 3.57
+          },
+          "any_subpage_visit_rate": {
+            "count": 23,
+            "denom": 202,
+            "pct": 11.39
+          },
+          "both_features_and_desc_rate": {
+            "count": 8,
+            "denom": 202,
+            "pct": 3.96
+          },
+          "total_subpage_clicks": 130,
+          "subpage_no_new_info_clicks": 127,
+          "repeated_same_subpage_clicks": 92
+        },
+        "abgc_state_transition_mechanisms": {
+          "1_target_reach_rate": {
+            "count": 143,
+            "denom": 202,
+            "pct": 70.79
+          },
+          "2_wrong_item_exit_prob_entry_level": {
+            "count": 43,
+            "denom": 83,
+            "pct": 51.81
+          },
+          "2b_wrong_item_exit_to_list_entries": 26,
+          "2c_wrong_item_exit_to_search_entries": 17,
+          "2d_backtrack_given_wrong_first_click_ep_level": {
+            "count": 13,
+            "denom": 46,
+            "pct": 28.26
+          },
+          "3_clear_semantic_mismatch_exit_prob": {
+            "count": 2,
+            "denom": 7,
+            "pct": 28.57
+          },
+          "3b_plausible_same_category_non_target_exit_prob": {
+            "count": 41,
+            "denom": 76,
+            "pct": 53.95
+          },
+          "4_premature_target_exit_prob_entry_level": {
+            "count": 50,
+            "denom": 180,
+            "pct": 27.78
+          },
+          "4b_target_abandonment_given_reached_ep_level": {
+            "count": 15,
+            "denom": 143,
+            "pct": 10.49
+          },
+          "5_target_rereach_given_exited_wrong_item": {
+            "count": 6,
+            "denom": 16,
+            "pct": 37.5
+          },
+          "5b_recovery_success_given_wrong_first_click": {
+            "count": 2,
+            "denom": 46,
+            "pct": 4.35
+          },
+          "6_list_reselection_success_given_exit_to_list_reselected": {
+            "count": 0,
+            "denom": 7,
+            "pct": 0.0
+          },
+          "7a_rewrite_retrieval_improved_given_rewrote": {
+            "count": 16,
+            "denom": 33,
+            "pct": 48.48
+          },
+          "7b_rewrite_target_surfaced_given_p1_miss_rewrote": {
+            "count": 1,
+            "denom": 2,
+            "pct": 50.0
+          },
+          "7c_rewrite_closed_loop_success_given_p1_miss_rewrote": {
+            "count": 1,
+            "denom": 2,
+            "pct": 50.0
+          },
+          "7d_rewrite_rate_given_p1_miss": {
+            "count": 2,
+            "denom": 8,
+            "pct": 25.0
+          },
+          "8_final_wrong_item_purchase_rate": {
+            "count": 31,
+            "denom": 202,
+            "pct": 15.35
+          },
+          "9a_first_search_p1_target_recall": {
+            "count": 194,
+            "denom": 202,
+            "pct": 96.04
+          },
+          "9b_A_error_target_visible_p1_chose_other": {
+            "count": 40,
+            "denom": 194,
+            "pct": 20.62
+          },
+          "C_option_exact_given_reached_target": {
+            "count": 113,
+            "denom": 143,
+            "pct": 79.02
+          },
+          "C_decisive_buy_success_given_reached_target": {
+            "count": 110,
+            "denom": 143,
+            "pct": 76.92
+          },
+          "C_right_item_wrong_option_or_price_rate": {
+            "count": 15,
+            "denom": 202,
+            "pct": 7.43
+          }
+        }
+      }
+    }
+  },
+  "two_seed_4models_summary": {
+    "E1-SFT": {
+      "two_seed_avg_r_succ_pct": 60.94,
+      "s1_r_succ_pct": 60.55,
+      "s2_r_succ_pct": 61.33,
+      "both_seeds_win": 120,
+      "pass_at_2": 192,
+      "avg_wrong_buy_pct": 24.41,
+      "avg_target_fail_pct": 8.59,
+      "avg_non_buy_pct": 6.05,
+      "avg_steps": 5.99,
+      "avg_price_noise_sem_pct": 26.76,
+      "avg_repeat_subpage": 16.5
+    },
+    "E1-A4a": {
+      "two_seed_avg_r_succ_pct": 62.5,
+      "s1_r_succ_pct": 60.94,
+      "s2_r_succ_pct": 64.06,
+      "both_seeds_win": 124,
+      "pass_at_2": 196,
+      "avg_wrong_buy_pct": 23.83,
+      "avg_target_fail_pct": 8.39,
+      "avg_non_buy_pct": 5.28,
+      "avg_steps": 5.71,
+      "avg_price_noise_sem_pct": 24.41,
+      "avg_repeat_subpage": 22.0
+    },
+    "M1-Final": {
+      "two_seed_avg_r_succ_pct": 58.01,
+      "s1_r_succ_pct": 60.55,
+      "s2_r_succ_pct": 55.47,
+      "both_seeds_win": 116,
+      "pass_at_2": 181,
+      "avg_wrong_buy_pct": 12.3,
+      "avg_target_fail_pct": 8.59,
+      "avg_non_buy_pct": 21.09,
+      "avg_steps": 9.15,
+      "avg_price_noise_sem_pct": 41.02,
+      "avg_repeat_subpage": 153.0
+    },
+    "M2-Final": {
+      "two_seed_avg_r_succ_pct": 58.4,
+      "s1_r_succ_pct": 56.64,
+      "s2_r_succ_pct": 60.16,
+      "both_seeds_win": 109,
+      "pass_at_2": 190,
+      "avg_wrong_buy_pct": 12.89,
+      "avg_target_fail_pct": 6.05,
+      "avg_non_buy_pct": 22.66,
+      "avg_steps": 9.04,
+      "avg_price_noise_sem_pct": 41.02,
+      "avg_repeat_subpage": 123.5
+    }
+  }
+}

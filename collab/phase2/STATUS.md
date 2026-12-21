@@ -1,12 +1,12 @@
-# Phase II 统一工程状态与跨会话接管总入口（Stage A4c Completed · Stopped at Stage A4c Review Gate）
+# Phase II 统一工程状态与跨会话接管总入口（Stage A Comprehensive Retrospective Completed · Stopped at Review Gate）
 
-> **权威接管说明**：Phase II 唯一活跃主线为 **`main`**，本机默认工作目录为 **`/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL`**。已完成 **Stage A4c 训练剂量校准（SFT Dose Calibration）**（权威主报告 [`docs/phase2/STAGE_A4C_SFT_DOSE_CALIBRATION_REPORT.md`](../../docs/phase2/STAGE_A4C_SFT_DOSE_CALIBRATION_REPORT.md)，正式执行方案 [`docs/phase2/STAGE_A4C_APPROVED_EXPERIMENT_PLAN.md`](../../docs/phase2/STAGE_A4C_APPROVED_EXPERIMENT_PLAN.md)，Review Gate 决策备忘录 [`experiments/phase2/stage_a4c/STAGE_A4C_REVIEW_GATE_DECISION_MEMO.md`](../../experiments/phase2/stage_a4c/STAGE_A4C_REVIEW_GATE_DECISION_MEMO.md)）：零重训、零 Colab GPU 启动，从私有 HF 仓验真拉取无损中间检查点 **`M1-31`**（`f63efa7f...`, `step=31`, `‖ΔW‖₂=0.7848`, `∑lr 52.3%`）与 **`M2-30`**（`1d2c9abc...`, `step=30`, `‖ΔW‖₂=0.7647`, `∑lr 50.7%`）并转换本地 MLX 8-bit (`gs=64`)；启用强制 30m/5m GPU 散热休息机制串行完成 Schedule 1 共 **`512/512`** 轨（`0` 错、`0` 散热告警）。六模型 Schedule 1 剂量矩阵（全 256 题：`E1 60.55%` / `A4a 60.94%` / `M1-31 57.42%` / `M2-30 59.38%` / `M1-Final 60.55%` / `M2-Final 56.64%`；严格同 MLX-202 子集：`M2-30 58.91% vs M2-Final 55.94% [+2.97 pp]`）揭示核心规律：**离线纠偏 SFT 在全部剂量谱上呈现“错品购买失败率 ↓ ↔ 未购买终止率 ↑”近 1:1 守恒置换**（`M1-31`/`M2-30` 在 30–31 步高 LR 截断处已达 `16.4%–16.8%` 未购买率），不建议追加 Schedule 2，不锁定 `theta_A`，不启动 M3，推荐收束 Stage A 并转入 **Stage C On-Policy GRPO**。同步完成 WP-A4c.7 对 Stage A4b Rev 1.4 的有限勘误（价格噪声正则 `63/64` 源于历史锚定、新旧 Teacher 为 `0/45`）。**现严格停止于 Stage A4c Review Gate，等待项目负责人裁决。**
+> **权威接管说明**：Phase II 唯一活跃主线为 **`main`**，本机默认工作目录为 **`/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL`**。已完成 **Phase II — Stage A SFT 综合研究回顾与独立审议（Stage A Comprehensive Retrospective）**（权威主报告 [`docs/phase2/STAGE_A_COMPREHENSIVE_RETROSPECTIVE_REPORT.md`](../../docs/phase2/STAGE_A_COMPREHENSIVE_RETROSPECTIVE_REPORT.md)，负责人快速审阅摘要 [`STAGE_A_RETROSPECTIVE_EXECUTIVE_SUMMARY.md`](../../STAGE_A_RETROSPECTIVE_EXECUTIVE_SUMMARY.md)，独立路线决策备忘录 [`experiments/phase2/stage_a_retrospective/STAGE_A_NEXT_STEP_ROADMAP_MEMO.md`](../../experiments/phase2/stage_a_retrospective/STAGE_A_NEXT_STEP_ROADMAP_MEMO.md)，证据索引与完整复现产物 [`experiments/phase2/stage_a_retrospective/README.md`](../../experiments/phase2/stage_a_retrospective/README.md)）：本轮严格执行纯 CPU 只读复核（**0 新 Rollout、0 新 Teacher 生产、0 重训、0 GPU 启动、0 接触 Fresh Holdout**），以真实 `Qwen3-8B` Tokenizer 统一画像 Phase I 与 Stage A 三套训练数据及三类配比，对齐 `Dev-SP-256 v1.1` 全部 7 模型 / 11 运行（**2,816 轨**）并分离复核 Phase I `TEST-1343`（重叠 0 题）。核心实证发现：(1) 商品页非规格 `Buy:Exit` 监督比从 Phase I `32.4:1` 坍缩至 View-A4b `2.56:1`（`12.7×`）、无 `buy now` 样本升至 `25.8%`、审慎/退出/价区话术扩张 `5×–14×`；(2) 发现“Turn-0 首搜盲区”（100% 首搜监督来自历史锚定，`54%–61%` 含价噪），并经配对题内反证确认价噪是次因而非 NonBuy 崩溃主因；(3) 精确 4×4 逐题流向矩阵推翻简单 1:1 置换，揭示 **双通道正负抵消**（`E1→M1-Final` S1 真实救回 `26/66` 错买题，但同时将 `23/155` 已胜题反噬入 30 步未买）；(4) S1 7 模型并集可达 **`226/256 (88.28%)`**，顽固核心仅 30 题；(5) 独立推荐正式收束 Stage A 扩量，采取 **“1-Shot ≤1.5 CU 干净低剂量无损 SFT 封口验证 → 全面转入 Stage C On-Policy GRPO + 轻量 Harness V2.3 子页防循环”**。**现严格停止于 Stage A Comprehensive Retrospective Review Gate，等待项目负责人裁决。**
 
 | 字段 | 当前状态 |
 |---|---|
 | **更新时间** | 2026-12-21 CST (+08:00) |
-| **当前阶段** | **Phase II — Stage A4c Completed · Stopped at Stage A4c Review Gate** |
-| **状态** | **STOPPED AT STAGE A4c REVIEW GATE（等待负责人裁决下一阶段路线：推荐转入 Stage C On-Policy GRPO vs 单次真正低剂量无损 SFT 验证；严禁自行追加 Schedule 2、启动训练/M3 或接触 TEST/Fresh Holdout）** |
+| **当前阶段** | **Phase II — Stage A Comprehensive Retrospective Completed · Stopped at Review Gate** |
+| **状态** | **STOPPED AT STAGE A COMPREHENSIVE RETROSPECTIVE REVIEW GATE（等待负责人裁决下一阶段路线：独立推荐 1-Shot 干净低剂量无损 SFT 封口 → Stage C On-Policy GRPO；严禁自行推进训练/评测或接触 TEST/Fresh Holdout）** |
 | **唯一活跃项目目录** | `/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL` |
 | **唯一活跃开发分支** | `main`（本地提交领先 `origin/main`，按规范维护本地版本记录） |
 | **Harness V2.2 冻结版本** | `v2.2-v2_default`（代码冻结 commit：`c31475b`，评测执行代码基线：`438607e` / tag `phase2-harness-v2.2`，`harness_config_sha256`：`7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9`） |
@@ -14,6 +14,16 @@
 | **CPU ShopSim + Lucene 环境** | `/Users/zzy/Desktop/Coding/shop-rl/.venv-shopsim-cpu/bin/python`（配套 OpenJDK 17） |
 | **Apple GPU MLX 推理环境** | `/Users/zzy/Desktop/Coding/shop-rl/.venv-mlx-gpu/bin/python`（`mlx 0.32.5`, `mlx-lm 0.32.2`, Apple M5 Pro 24 GB） |
 | **图表与统计 CPU 环境** | `/Users/zzy/Desktop/Coding/shop-rl/.venv-retrospective-cpu/bin/python` |
+
+---
+
+## 零-J、Phase II Stage A 综合研究回顾与独立审议完成摘要（2026-12-21）
+
+- **权威综合研究主报告（12 章独立复盘）**：[`docs/phase2/STAGE_A_COMPREHENSIVE_RETROSPECTIVE_REPORT.md`](../../docs/phase2/STAGE_A_COMPREHENSIVE_RETROSPECTIVE_REPORT.md)
+- **负责人快速审阅摘要**：[`STAGE_A_RETROSPECTIVE_EXECUTIVE_SUMMARY.md`](../../STAGE_A_RETROSPECTIVE_EXECUTIVE_SUMMARY.md)
+- **独立路线决策备忘录、证据索引与复现工作区**：[`experiments/phase2/stage_a_retrospective/STAGE_A_NEXT_STEP_ROADMAP_MEMO.md`](../../experiments/phase2/stage_a_retrospective/STAGE_A_NEXT_STEP_ROADMAP_MEMO.md) · [`experiments/phase2/stage_a_retrospective/evidence_index.md`](../../experiments/phase2/stage_a_retrospective/evidence_index.md) · [`experiments/phase2/stage_a_retrospective/README.md`](../../experiments/phase2/stage_a_retrospective/README.md)
+- **可视化与离线交互式浏览器**：6 张出版级 SVG/PDF/PNG 图表（`fig01`–`fig06`）+ [`experiments/phase2/stage_a_retrospective/figures/interactive_task_explorer.html`](../../experiments/phase2/stage_a_retrospective/figures/interactive_task_explorer.html)
+- **双交付审阅压缩包**：`/Users/zzy/Desktop/Coding/shop-rl/Phase2-StageA-Retrospective-Review.zip` 与 `/Users/zzy/Desktop/Coding/shop-rl/Phase2-StageA-Retrospective-Evidence.zip`（校验清单见 `experiments/phase2/stage_a_retrospective/DELIVERY_ZIPS_MANIFEST.json`）
 
 ---
 

@@ -1,0 +1,146 @@
+{
+  "schema_version": "stage-a4d-approved-evaluation-and-stopping-contract-v1",
+  "contract_id": "STAGE_A4D_APPROVED_EVALUATION_AND_STOPPING_CONTRACT_V1",
+  "approval_status": "APPROVED_FOR_STAGE_A4D_FORMAL_EXECUTION",
+  "formal_execution_authorized": true,
+  "approved_at": "2026-12-22",
+  "approved_by": "project_lead_stage_a4d_authorization",
+  "supersedes_draft": "experiments/phase2/stage_a4d/contracts/A4D_EVALUATION_AND_STOPPING_CONTRACT_DRAFT.json",
+  "draft_preserved_read_only": true,
+  "corrections_applied_vs_draft": [
+    "CRITICAL FIX 1: Schedule 2 base_seed corrected from Draft's erroneous 2 back to frozen 1001 (matching E1, A4a, M1, M2 exact seed schedule: S1 base_seed=1 [1..256], S2 base_seed=1001 [1001..1256]).",
+    "CRITICAL FIX 2: Generation contract aligned verbatim to frozen configs/experiments/phase2_dev_mlx_v2_2.yaml: temperature=0.7, top_p=0.8, top_k=20, min_p=0.0, max_new_tokens=512, max_context_tokens=32768, enable_thinking=false, max_action_steps=30 (replacing Draft's erroneous top_p=0.95).",
+    "CRITICAL FIX 3: Removed Draft's S1-score-based S2 circuit breaker — PI explicitly directed that S2 is ALWAYS executed regardless of S1 score (abort ONLY for real infra failure, hardware safety risk, or PI stop).",
+    "CRITICAL FIX 4: Updated local GPU thermal rest discipline per PI directive from 30m/5m to ~15m active / 3m rest (`--thermal-rest-interval-s 900 --thermal-rest-duration-s 180`), strictly at episode completion boundaries after disk flush.",
+    "CRITICAL FIX 5: Replaced overlapping Draft 4-tier thresholds with unambiguous priority-ordered, mutually exclusive, collectively exhaustive 4-tier rules (Priority: Tier 4 -> Tier 1 -> Tier 2 -> Tier 3) with pre-bound exact metric definitions and denominators."
+  ],
+  "dataset": {
+    "name": "Dev-SP-256 v1.1",
+    "path": "experiments/phase2/dev_sp_256/dev_sp_256_v1.1.jsonl",
+    "dataset_file_sha256": "48b4ca7832826e447962824097e5f9756d4286a58be4edcd70ef28edfa50b424",
+    "diagnostic_only": true,
+    "merge_into_formal_results": false,
+    "prohibited_splits": [
+      "Milestone-TEST-1343",
+      "Fresh Holdout"
+    ]
+  },
+  "harness_and_environment": {
+    "harness_version": "v2.2-v2_default",
+    "harness_config_sha256": "7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9",
+    "m4_repeat_subpage_modified": false,
+    "m5_buy_guard_mode": "off",
+    "harness_v2_3_excluded": true,
+    "protocol_version": "v2",
+    "env_train_seed": 1
+  },
+  "inference_and_quantization": {
+    "backend": "mlx",
+    "device": "Local Apple M5 Pro 24 GB Unified Memory",
+    "quantization": {
+      "q_bits": 8,
+      "q_group_size": 64
+    },
+    "generation": {
+      "enable_thinking": false,
+      "max_new_tokens": 512,
+      "max_context_tokens": 32768,
+      "do_sample": true,
+      "temperature": 0.7,
+      "top_p": 0.8,
+      "top_k": 20,
+      "min_p": 0.0,
+      "max_action_steps": 30
+    },
+    "schedule_1": {
+      "config_path": "configs/experiments/phase2_dev_mlx_v2_2.yaml",
+      "base_seed": 1,
+      "sampling_seed_strategy": "per_episode_manifest_index_v1",
+      "episode_seeds": "1..256",
+      "episodes": 256
+    },
+    "schedule_2": {
+      "config_path": "experiments/phase2/stage_a4a/configs/phase2_dev_mlx_v2_2_seed2.yaml",
+      "base_seed": 1001,
+      "sampling_seed_strategy": "per_episode_manifest_index_v1",
+      "episode_seeds": "1001..1256",
+      "episodes": 256
+    },
+    "total_formal_trajectories": 512,
+    "unconditional_dual_seed_completion": true,
+    "s1_score_based_abort_prohibited": true
+  },
+  "local_gpu_thermal_discipline": {
+    "thermal_rest_interval_s": 900,
+    "thermal_rest_duration_s": 180,
+    "trigger_rule": "At the completion boundary of the current episode after reliable disk flush once cumulative active GPU time reaches >= 900s; never interrupt mid-episode; never trigger after final episode.",
+    "implementation": "Reuse Stage A4c unit-tested opt-in thermal rest mechanism in scripts/eval_policy.py and src/training/eval.py.",
+    "safety_override": "Extend cooldown or pause safely if macOS thermal pressure alert occurs."
+  },
+  "pre_bound_metric_definitions_and_denominators": {
+    "R_succ": "2-Seed 512-trajectory exact success rate = count(r_succ == 1.0) / 512 (same as E1=60.94%, A4a=62.50%, M1=58.01%).",
+    "NonBuy": "2-Seed 512-trajectory non-purchase termination rate = count(not purchased) / 512 (same as E1=6.05%, A4a=5.27%, M1=21.09%).",
+    "WrongBuy": "2-Seed 512-trajectory wrong-product purchase failure rate using exact purchased_product_id != target_asin (A4c / Retrospective authoritative definition: E1=24.41%, A4a=23.83%, M1=12.30%).",
+    "multi_opt_R_succ": "2-Seed success rate on fixed Dev-SP-256 multi_opt slice (62 tasks -> 124 trajectories across S1+S2; E1=41.94%, A4a=55.65%, M1=48.39%).",
+    "single_opt_R_succ": "2-Seed success rate on fixed Dev-SP-256 single_opt slice (194 tasks -> 388 trajectories across S1+S2; E1=67.01%, A4a=64.69%, M1=61.08%).",
+    "E1_steady_win_120_to_NonBuy_per_schedule": "Fixed 120-task subset where E1 succeeded on BOTH S1 and S2; count of tasks in this 120-task set terminating in NonBuy evaluated separately on S1 and S2 (Tier 4 triggers if S1_count >= 12 OR S2_count >= 12).",
+    "E1_dual_fail_64_to_BothWin": "Fixed 64-task subset where E1 failed on BOTH S1 and S2; count of tasks in this 64-task set where A4d succeeds on BOTH S1 and S2 (Tier 2 structural criterion: count >= 6).",
+    "repeat_same_subpage_clicks_mean_per_256": "Mean across S1 and S2 of total repeat same-subpage clicks per 256 trajectories using A4b/A4c authoritative physical page_before=='product_detail' state machine (E1=16.5, A4a=22.0, M1=154.5).",
+    "turn0_real_price_noise_pct": "2-Seed 512-trajectory Turn-0 initial search semantic price-noise rate using WP-A4d.2 corrected detector (excluding model codes and physical spec ranges, catching explicit price tokens and bare instruction budget numbers); legacy regex also reported side-by-side."
+  },
+  "pre_frozen_4tier_verdict_rules": {
+    "evaluation_priority_order": [
+      "Tier_4_Explicit_Reject",
+      "Tier_1_Promote_Primary_Stage_C_Init",
+      "Tier_2_Retain_Secondary_RL_Init_Primary_Remains_E1",
+      "Tier_3_Do_Not_Promote_Primary_Remains_E1"
+    ],
+    "incomplete_or_invalid_infra_handling": "Runs invalidated or truncated by real infrastructure failure are tagged ENGINEERING_INCOMPLETE_INVALID and excluded from the 4-tier scientific verdict.",
+    "Tier_4_Explicit_Reject": {
+      "priority": 1,
+      "logic": "ANY_OF",
+      "conditions": [
+        "R_succ < 60.0%",
+        "NonBuy > 10.0%",
+        "max(E1_steady_win_120_to_NonBuy_S1, E1_steady_win_120_to_NonBuy_S2) >= 12"
+      ],
+      "decision": "Explicitly reject A4d promotion; recommend frozen Phase I E1 as Stage C RL initial policy."
+    },
+    "Tier_1_Promote_Primary_Stage_C_Init": {
+      "priority": 2,
+      "prerequisite": "Not Tier_4",
+      "logic": "ALL_OF",
+      "conditions": [
+        "R_succ >= 62.5%",
+        "NonBuy <= 8.5%",
+        "WrongBuy <= 21.5%",
+        "multi_opt_R_succ >= 50.0%",
+        "single_opt_R_succ >= 64.0%",
+        "repeat_same_subpage_clicks_mean_per_256 <= 45.0",
+        "turn0_real_price_noise_pct <= 25.0%"
+      ],
+      "decision": "Recommend A4d as Primary Stage C RL initial policy (keeping frozen E1 as anchor control)."
+    },
+    "Tier_2_Retain_Secondary_RL_Init_Primary_Remains_E1": {
+      "priority": 3,
+      "prerequisite": "Not Tier_4 and Not Tier_1",
+      "logic": "ALL_OF_CORE_AND_ANY_STRUCTURAL",
+      "core_conditions": [
+        "R_succ >= 60.5%",
+        "NonBuy <= 10.0%"
+      ],
+      "structural_gain_any_of": [
+        "WrongBuy <= 20.5%",
+        "E1_dual_fail_64_to_BothWin >= 6",
+        "multi_opt_R_succ >= 50.0%"
+      ],
+      "decision": "Retain A4d as Secondary RL initial policy for exploration/variance probe; Primary Stage C RL initial policy remains frozen Phase I E1."
+    },
+    "Tier_3_Do_Not_Promote_Primary_Remains_E1": {
+      "priority": 4,
+      "prerequisite": "All remaining valid complete 512-trajectory results",
+      "decision": "Do not promote A4d; recommend frozen Phase I E1 as Stage C RL initial policy."
+    },
+    "statistical_and_stopping_disclaimer": "These thresholds are project engineering decision gates, NOT statistical significance claims. All reports must retain task-clustered Bootstrap 95% CIs, seed variance, sample size (n=256), and scope limits. Regardless of verdict tier, Stage A offline SFT closes permanently after A4d with zero follow-up SFT retries."
+  }
+}

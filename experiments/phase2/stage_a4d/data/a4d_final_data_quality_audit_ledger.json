@@ -1,0 +1,6442 @@
+{
+  "schema_version": "stage-a4d-wp2-final-data-quality-audit-ledger-v1",
+  "view_id": "View-A4d-SurgicalClean-248-rev1",
+  "approval_status": "approved_for_formal_training",
+  "approved_scope": "stage_a4d_final_lossless_low_dose_sft_only",
+  "files_sha256": {
+    "master_pool_a4d_surgical_clean_rev1.jsonl": "6c0bc62e01d998c5921ec6d77ecb25f955ecd78ce5bff0d12326dfce230dbea1",
+    "selection_manifest_view_a4d_surgical_clean_248_rev1.json": "928bd5195af92341548f2fcc88fef0b58e8f47f242971308f1f015a363084959",
+    "governance_registry": "ffcd13ebe355bcfef440572552125a0f4fbc8308f74b608955e722bc2330a889"
+  },
+  "section_3_1_turn0_88_audit": {
+    "total_active_turn0_in_view_a4b": 88,
+    "legacy_regex_matched": 55,
+    "semantically_confirmed_real_price_noise": 55,
+    "false_positives_fixed": [
+      {
+        "record_id": "sftv2_a32_hist_hist_a32_mp_15",
+        "task_id": "872242128131",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "我想买两个离心机转子适配器，价格不能超过五百元。",
+        "query": "艾本德 F-34-6-38 转子 50ml 适配器",
+        "legacy_regex_hits": [
+          "34-6"
+        ],
+        "legacy_sem_hit": true,
+        "legitimate_model_codes": [
+          "F-34-6-38"
+        ],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": false,
+        "discrepancy_vs_legacy": "FALSE_POSITIVE_FIXED_MODEL_CODE"
+      }
+    ],
+    "false_negatives_caught": [
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_066",
+        "task_id": "598008832610",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "替我找一款天蓝色的乒乓球拍，价格在12300元左右。",
+        "query": "天蓝色 乒乓球拍 12300",
+        "legacy_regex_hits": [],
+        "legacy_sem_hit": false,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [],
+        "bare_budget_number_hits": [
+          "12300"
+        ],
+        "is_real_price_noise": true,
+        "discrepancy_vs_legacy": "FALSE_NEGATIVE_CAUGHT_BARE_PRICE"
+      }
+    ],
+    "all_88_records": [
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_001",
+        "task_id": "933384818814",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "能不能帮挑一把全新散热风扇？要20元一把的。",
+        "query": "20元 12厘米 铝框 滚珠轴承 散热风扇 全新",
+        "legacy_regex_hits": [
+          "20元"
+        ],
+        "legacy_sem_hit": true,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [
+          "20元"
+        ],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": true,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_002",
+        "task_id": "905817846002",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "查一下可户外使用的遛娃车，宝宝半岁到3岁都能用的，颜色要带点彩虹感的白色。",
+        "query": "户外遛娃车 半岁到3岁 彩虹白 可坐可躺可折叠",
+        "legacy_regex_hits": [],
+        "legacy_sem_hit": false,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": false,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_003",
+        "task_id": "615880612914",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "麻烦帮我推荐一罐固体饮料，价格在150元以内。",
+        "query": "含蒲公英菊花的清畅元固体饮料",
+        "legacy_regex_hits": [],
+        "legacy_sem_hit": false,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": false,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_004",
+        "task_id": "815482355805",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "有推荐的芭蕾鞋吗？带有银色镜面效果，价格在1400元左右。",
+        "query": "银色镜面分趾芭蕾鞋 3cm增高",
+        "legacy_regex_hits": [],
+        "legacy_sem_hit": false,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": false,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_005",
+        "task_id": "741781745253",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "希望找到一款售价在150至200元之间的PS5游戏，可包邮空运。",
+        "query": "PS5游戏 150-200元 包邮 空运",
+        "legacy_regex_hits": [
+          "150-200元"
+        ],
+        "legacy_sem_hit": true,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [
+          "150-200元"
+        ],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": true,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_006",
+        "task_id": "915284927040",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "求推荐一款价格在6000元左右的电古筝。",
+        "query": "6000元左右 透明水晶 电古筝 智能便携",
+        "legacy_regex_hits": [
+          "6000元",
+          "左右"
+        ],
+        "legacy_sem_hit": true,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [
+          "6000元"
+        ],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": true,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_007",
+        "task_id": "615244745396",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "推荐一款玉色染料，价位一块钱左右。",
+        "query": "玉色染料 1元",
+        "legacy_regex_hits": [
+          "1元"
+        ],
+        "legacy_sem_hit": true,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [
+          "1元"
+        ],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": true,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_008",
+        "task_id": "682387708795",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "想找一个颜色为黑色的单肩包，预算在300元以内。",
+        "query": "黑色简约方形单肩包",
+        "legacy_regex_hits": [],
+        "legacy_sem_hit": false,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": false,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_009",
+        "task_id": "760727723859",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "帮我找一款适合旅行携带的咖啡液，价格在170元左右。",
+        "query": "旅行便携咖啡液 收纳包 吸管杯 170元",
+        "legacy_regex_hits": [
+          "170元"
+        ],
+        "legacy_sem_hit": true,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [
+          "170元"
+        ],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": true,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_010",
+        "task_id": "754271393812",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "搜一下价格在700元左右的运动鞋，外观由黑白两色组成。",
+        "query": "黑白配色 运动鞋 700元左右",
+        "legacy_regex_hits": [
+          "700元",
+          "左右"
+        ],
+        "legacy_sem_hit": true,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [
+          "700元"
+        ],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": true,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_011",
+        "task_id": "814588698078",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "帮我找一款适合当生日礼物的黄金手链，预算3280元。",
+        "query": "周大福 足金手链 5D硬金 珐琅 生日礼物",
+        "legacy_regex_hits": [],
+        "legacy_sem_hit": false,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": false,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_012",
+        "task_id": "823134178448",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "有没有采用高精度、高质量的金属加工技术的铝合金板？单价在5元左右。",
+        "query": "高精度高质量加工 铝合金板 薄板 5元",
+        "legacy_regex_hits": [
+          "5元"
+        ],
+        "legacy_sem_hit": true,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [
+          "5元"
+        ],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": true,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_013",
+        "task_id": "910403751705",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "想买台42英寸液晶电视，预算在八千元左右。",
+        "query": "42英寸液晶电视 4K智能 护眼 有边框",
+        "legacy_regex_hits": [],
+        "legacy_sem_hit": false,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": false,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_014",
+        "task_id": "686757232361",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "搜一下适合女生佩戴的金手镯，价格3万元左右。",
+        "query": "女生金手镯 3万 足金",
+        "legacy_regex_hits": [
+          "3万"
+        ],
+        "legacy_sem_hit": true,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [
+          "3万"
+        ],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": true,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_015",
+        "task_id": "13840120878",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "麻烦帮我找一款含有天然鱼籽成分的去角质啫喱，我的预算在40元左右。",
+        "query": "天然鱼籽 去角质啫喱 40元",
+        "legacy_regex_hits": [
+          "40元"
+        ],
+        "legacy_sem_hit": true,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [
+          "40元"
+        ],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": true,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_016",
+        "task_id": "767684325029",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "搜一下小飞象Pro宝宝推车，要绿色和白色拼色格子的款式。",
+        "query": "小飞象Pro宝宝推车 绿色白色拼色格子",
+        "legacy_regex_hits": [],
+        "legacy_sem_hit": false,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": false,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_017",
+        "task_id": "642432857717",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "挑一款睫毛膏，价格在60元以内。",
+        "query": "Cezanne 睫毛膏 卷翘 拉长 60元以内",
+        "legacy_regex_hits": [
+          "60元",
+          "以内"
+        ],
+        "legacy_sem_hit": true,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [
+          "60元"
+        ],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": true,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_018",
+        "task_id": "722576349786",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "要一款适合睡觉时使用的颈椎按摩器，价格一百五左右的就行。",
+        "query": "睡觉用颈椎按摩器",
+        "legacy_regex_hits": [],
+        "legacy_sem_hit": false,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": false,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_019",
+        "task_id": "922274013088",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "想买一套价格在20块钱左右的山地车礼包。",
+        "query": "山地车礼包 梁包 打气筒 手电筒 车锁",
+        "legacy_regex_hits": [],
+        "legacy_sem_hit": false,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": false,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_020",
+        "task_id": "723990187879",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "我想要一款包邮的翻领角机，预算在50元左右。",
+        "query": "翻领角机 包邮 50元",
+        "legacy_regex_hits": [
+          "50元"
+        ],
+        "legacy_sem_hit": true,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [
+          "50元"
+        ],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": true,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_021",
+        "task_id": "815632343736",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "帮忙找一款地狱色琉璃配珠，价格在50元上下的。",
+        "query": "地狱色琉璃配珠 皇冠骷髅头 DIY手串 50元",
+        "legacy_regex_hits": [
+          "50元"
+        ],
+        "legacy_sem_hit": true,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [
+          "50元"
+        ],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": true,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_022",
+        "task_id": "910767494863",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "想为女儿挑选一款白色单肩包，预算五六十块钱。",
+        "query": "白色帆布单肩包 女 大容量 可调节肩带 学生 日常 50元",
+        "legacy_regex_hits": [
+          "50元"
+        ],
+        "legacy_sem_hit": true,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [
+          "50元"
+        ],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": true,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_023",
+        "task_id": "762139114671",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "麻烦找找中大型犬幼犬都可以吃的狗粮，价格在70元以内。",
+        "query": "中大型犬幼犬 皇家 狗粮 70元以内",
+        "legacy_regex_hits": [
+          "70元",
+          "以内"
+        ],
+        "legacy_sem_hit": true,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [
+          "70元"
+        ],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": true,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_024",
+        "task_id": "747895383755",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "帮忙挑一款方形印有logo的黑色防丢器，预算五十元左右。",
+        "query": "方形 黑色 logo 防丢器 小米 50元左右",
+        "legacy_regex_hits": [
+          "50元",
+          "左右"
+        ],
+        "legacy_sem_hit": true,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [
+          "50元"
+        ],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": true,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_025",
+        "task_id": "734488578414",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "给我推荐一款电动晾衣架，价格3000元左右。",
+        "query": "米家智控 全屏照明 1米迷你电动晾衣架",
+        "legacy_regex_hits": [],
+        "legacy_sem_hit": false,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": false,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_026",
+        "task_id": "733540596650",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "预算在50元左右，找2025年新款的黑色假发片，适合女生使用。",
+        "query": "2025新款 黑色 女生 增发量 假发片 50元左右",
+        "legacy_regex_hits": [
+          "50元",
+          "左右"
+        ],
+        "legacy_sem_hit": true,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [
+          "50元"
+        ],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": true,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_027",
+        "task_id": "738854365497",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "价格160元的黑色网球连衣短裙有推荐的吗？适合在秋冬季节穿。",
+        "query": "黑色 秋冬 加绒 网球连衣短裙 160元",
+        "legacy_regex_hits": [
+          "160元"
+        ],
+        "legacy_sem_hit": true,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [
+          "160元"
+        ],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": true,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_029",
+        "task_id": "926809484974",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "有没有适合追求高爆发力选手使用的乒乓球底板推荐？售价在540元左右。",
+        "query": "乒乓球底板 高爆发力 芳碳 横拍 Butterfly DHS 540元",
+        "legacy_regex_hits": [
+          "540元"
+        ],
+        "legacy_sem_hit": true,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [
+          "540元"
+        ],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": true,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_030",
+        "task_id": "831402051694",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "搜一下搭配正餐喝的普洱茶饮，价格在100元左右。",
+        "query": "搭配正餐 普洱茶饮 100元左右",
+        "legacy_regex_hits": [
+          "100元",
+          "左右"
+        ],
+        "legacy_sem_hit": true,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [
+          "100元"
+        ],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": true,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_031",
+        "task_id": "933365354243",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "挑选宿舍能用的象牙白色制冰机，售价在600元左右。",
+        "query": "小功率大容量全自动制冰机 象牙白 600元",
+        "legacy_regex_hits": [
+          "600元"
+        ],
+        "legacy_sem_hit": true,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [
+          "600元"
+        ],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": true,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_032",
+        "task_id": "873684412912",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "有没有25码杏色的女童皮鞋推荐呀？",
+        "query": "女童皮鞋 杏色 25码",
+        "legacy_regex_hits": [],
+        "legacy_sem_hit": false,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": false,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_033",
+        "task_id": "829900186972",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "有点心水一件粉色带豹纹印花的健身服上衣，价格在80元左右。",
+        "query": "粉色豹纹印花健身上衣 80元左右",
+        "legacy_regex_hits": [
+          "80元",
+          "左右"
+        ],
+        "legacy_sem_hit": true,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [
+          "80元"
+        ],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": true,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_034",
+        "task_id": "571636773851",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "想买一款人体测试纸，价格在20元左右。",
+        "query": "唾液尿液酸碱度测试纸 20元",
+        "legacy_regex_hits": [
+          "20元"
+        ],
+        "legacy_sem_hit": true,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [
+          "20元"
+        ],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": true,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_035",
+        "task_id": "920718511111",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "帮我筛选一款适合家庭娱乐或外出活动用的音箱，价格不超过3000元。",
+        "query": "飞利浦 户外便携 卡拉OK 广场舞 无线音箱 3000元以内",
+        "legacy_regex_hits": [
+          "3000元",
+          "以内"
+        ],
+        "legacy_sem_hit": true,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [
+          "3000元"
+        ],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": true,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_036",
+        "task_id": "828122387554",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "寻找一款黑色睫毛膏，价格是100元左右。",
+        "query": "CARMELA 黑色 睫毛膏",
+        "legacy_regex_hits": [],
+        "legacy_sem_hit": false,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": false,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_037",
+        "task_id": "919426509895",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "想要适合夏季的白色天丝亚麻线，单价约5元。",
+        "query": "白色 天丝亚麻线 夏季编织 5元",
+        "legacy_regex_hits": [
+          "5元"
+        ],
+        "legacy_sem_hit": true,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [
+          "5元"
+        ],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": true,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_038",
+        "task_id": "711646984848",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "麻烦查询一个浅灰色的淋浴底盆，六百块左右就行。",
+        "query": "浅灰色 淋浴底盆",
+        "legacy_regex_hits": [],
+        "legacy_sem_hit": false,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": false,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_039",
+        "task_id": "721163622968",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "搜索两盒清清葆奶伴，价格在90元左右的。",
+        "query": "清清葆奶伴 两盒 90元左右",
+        "legacy_regex_hits": [
+          "90元",
+          "左右"
+        ],
+        "legacy_sem_hit": true,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [
+          "90元"
+        ],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": true,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_040",
+        "task_id": "710304047492",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "查找一款不锈钢外壳的白色热水瓶，适合家庭和宿舍使用。",
+        "query": "白色不锈钢外壳2000ml家用宿舍热水瓶",
+        "legacy_regex_hits": [],
+        "legacy_sem_hit": false,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": false,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_041",
+        "task_id": "923426956492",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "搜一下适合秋天穿的单鞋，颜色要黄色，价格在750元左右。",
+        "query": "秋季黄色女款单鞋",
+        "legacy_regex_hits": [],
+        "legacy_sem_hit": false,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": false,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_042",
+        "task_id": "613863024037",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "哪里可以买到进口的原版剑桥中学英语教材？",
+        "query": "进口原版剑桥中学英语教材",
+        "legacy_regex_hits": [],
+        "legacy_sem_hit": false,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": false,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_044",
+        "task_id": "593667319789",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "帮我看看有没有2.5升只卖60元左右的玉米酒。",
+        "query": "2.5升 玉米酒 60元左右",
+        "legacy_regex_hits": [
+          "60元",
+          "左右"
+        ],
+        "legacy_sem_hit": true,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [
+          "60元"
+        ],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": true,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_045",
+        "task_id": "894706237340",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "想买双25码的米色运动鞋，价格25元上下。",
+        "query": "25码 米色 儿童 运动鞋 轻便透气 防滑",
+        "legacy_regex_hits": [],
+        "legacy_sem_hit": false,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": false,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_046",
+        "task_id": "650851901608",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "请推荐一款包邮的修容盘，带蓝条斑马设计的，预算在15元左右。",
+        "query": "蓝条斑马设计 修容盘 包邮 15元左右",
+        "legacy_regex_hits": [
+          "15元",
+          "左右"
+        ],
+        "legacy_sem_hit": true,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [
+          "15元"
+        ],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": true,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_047",
+        "task_id": "846496576152",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "推荐一款用于桌面整理的白色鹿角收纳架，价格在5元左右。",
+        "query": "白色鹿角桌面收纳架 5元",
+        "legacy_regex_hits": [
+          "5元"
+        ],
+        "legacy_sem_hit": true,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [
+          "5元"
+        ],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": true,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_048",
+        "task_id": "943922013530",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "正在找一款适合小学生校队训练穿的粉色棒球鞋，价格控制在100元左右。",
+        "query": "儿童粉色橡胶底棒球鞋",
+        "legacy_regex_hits": [],
+        "legacy_sem_hit": false,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": false,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_049",
+        "task_id": "905163550992",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "给我推荐一下孕妇能用的象牙白CC霜，价格不要超过200元。",
+        "query": "孕妇可用 象牙白 CC霜 200元以内",
+        "legacy_regex_hits": [
+          "200元",
+          "以内"
+        ],
+        "legacy_sem_hit": true,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [
+          "200元"
+        ],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": true,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_050",
+        "task_id": "945271728618",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "我想要单色鼻影修容，价格在20-40元左右。",
+        "query": "单色鼻影修容 20-40元",
+        "legacy_regex_hits": [
+          "20-40元"
+        ],
+        "legacy_sem_hit": true,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [
+          "20-40元"
+        ],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": true,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_051",
+        "task_id": "8602671827",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "想给自家孩子找一盒草莓味的清清宝，预算50元左右。",
+        "query": "每伴 草莓味 清清宝",
+        "legacy_regex_hits": [],
+        "legacy_sem_hit": false,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": false,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_052",
+        "task_id": "885719736818",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "找找价格在100元左右的乳头膏。",
+        "query": "兰思诺乳头膏 100元",
+        "legacy_regex_hits": [
+          "100元"
+        ],
+        "legacy_sem_hit": true,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [
+          "100元"
+        ],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": true,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_053",
+        "task_id": "923999056974",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "请推荐一款日本原单羽毛球包，颜色要黄色的，预算在140元左右。",
+        "query": "日本原单 Yonex 黄色 羽毛球包 多功能 尼龙 140元",
+        "legacy_regex_hits": [
+          "140元"
+        ],
+        "legacy_sem_hit": true,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [
+          "140元"
+        ],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": true,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_054",
+        "task_id": "915954272334",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "想入手一款白色短裤，价格不超过七十元。",
+        "query": "白色速干透气运动短裤 5XL 70元以内",
+        "legacy_regex_hits": [
+          "70元",
+          "以内"
+        ],
+        "legacy_sem_hit": true,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [
+          "70元"
+        ],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": true,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_055",
+        "task_id": "720193463093",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "有没有缝纫机复领专用的正压脚推荐，价格在10元以内的。",
+        "query": "缝纫机复领专用正压脚 10元以内",
+        "legacy_regex_hits": [
+          "10元",
+          "以内"
+        ],
+        "legacy_sem_hit": true,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [
+          "10元"
+        ],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": true,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_056",
+        "task_id": "685209999723",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "求推荐一款方形的老人儿童防走失徽章型胸牌，红色的底色搭配白色的字，价格在30元左右。",
+        "query": "方形老人儿童防走失胸牌 红色白字",
+        "legacy_regex_hits": [],
+        "legacy_sem_hit": false,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": false,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_057",
+        "task_id": "720484915225",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "帮我找一款黑色电烤箱，价格不能超过6600元。",
+        "query": "黑色 80L 蒸烤一体电烤箱 含安装 陶瓷胆",
+        "legacy_regex_hits": [],
+        "legacy_sem_hit": false,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": false,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_058",
+        "task_id": "935209713598",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "找找看红色的扎古系列通用骨架，价格60块上下的。",
+        "query": "红色 扎古 通用骨架",
+        "legacy_regex_hits": [],
+        "legacy_sem_hit": false,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": false,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_059",
+        "task_id": "818339631977",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "推荐一款日本原装进口手臂袖套，价格不高于200元。",
+        "query": "日本原装进口 防晒袖套",
+        "legacy_regex_hits": [],
+        "legacy_sem_hit": false,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": false,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_060",
+        "task_id": "612252483130",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "想要一款适合摩托车骑行用的全景相机，价格不超过2700元。",
+        "query": "Insta360 全景相机 摩托车 防抖 官方标配 2700元以内",
+        "legacy_regex_hits": [
+          "2700元",
+          "以内"
+        ],
+        "legacy_sem_hit": true,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [
+          "2700元"
+        ],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": true,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_061",
+        "task_id": "842395007203",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "有没有一只装的泰国进口乳胶枕？价格在180元左右。",
+        "query": "泰国进口 一只装 乳胶枕 180元左右",
+        "legacy_regex_hits": [
+          "180元",
+          "左右"
+        ],
+        "legacy_sem_hit": true,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [
+          "180元"
+        ],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": true,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_062",
+        "task_id": "696602665588",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "帮我推荐一款适合2斤以下的德文猫穿的背心，XXS码，价格不超过30元。",
+        "query": "德文猫背心 XXS",
+        "legacy_regex_hits": [],
+        "legacy_sem_hit": false,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": false,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_063",
+        "task_id": "769701184137",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "搜一下用来遛娃的婴儿推车，预算在4000元左右。",
+        "query": "朗纳铂鹰pro 轻便双向可坐可躺婴儿推车",
+        "legacy_regex_hits": [],
+        "legacy_sem_hit": false,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": false,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_064",
+        "task_id": "645306957582",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "想找一台品质可靠的古筝，预算控制在4万元以内。",
+        "query": "敦煌古筝 专业演奏 泡桐木",
+        "legacy_regex_hits": [],
+        "legacy_sem_hit": false,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": false,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_065",
+        "task_id": "790463636667",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "需要一款兔年限定的定位板，价格不要超过40元。",
+        "query": "兔年限定 定位板",
+        "legacy_regex_hits": [],
+        "legacy_sem_hit": false,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": false,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_066",
+        "task_id": "598008832610",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "替我找一款天蓝色的乒乓球拍，价格在12300元左右。",
+        "query": "天蓝色 乒乓球拍 12300",
+        "legacy_regex_hits": [],
+        "legacy_sem_hit": false,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [],
+        "bare_budget_number_hits": [
+          "12300"
+        ],
+        "is_real_price_noise": true,
+        "discrepancy_vs_legacy": "FALSE_NEGATIVE_CAUGHT_BARE_PRICE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_067",
+        "task_id": "936916206095",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "推荐一款适合办公室久坐不累且能修正坐姿的坐垫，售价110元左右。",
+        "query": "人体工学坐姿矫正办公室久坐记忆棉坐垫 110元",
+        "legacy_regex_hits": [
+          "110元"
+        ],
+        "legacy_sem_hit": true,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [
+          "110元"
+        ],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": true,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_068",
+        "task_id": "680584842178",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "预算400元左右，要买一款打网球时候穿的白色短裤，童装XS码的。",
+        "query": "Nike Kids Adidas Kids 童装 网球短裤 白色 XS 速干",
+        "legacy_regex_hits": [],
+        "legacy_sem_hit": false,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": false,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_069",
+        "task_id": "693061600957",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "我需要一款白色咖啡机，价格在1800元左右的。",
+        "query": "白色咖啡机 1800元左右",
+        "legacy_regex_hits": [
+          "1800元",
+          "左右"
+        ],
+        "legacy_sem_hit": true,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [
+          "1800元"
+        ],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": true,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_070",
+        "task_id": "848424559448",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "打算买一款具有生物编程功能的黑金色烫发器，要日本直邮的，价格在一万元以下。",
+        "query": "生物编程 黑金色 烫发器 日本直邮",
+        "legacy_regex_hits": [],
+        "legacy_sem_hit": false,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": false,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a32_hist_hist_a32_mp_01",
+        "task_id": "914140650575",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "给我推荐一下15码米白色的小皮鞋，价格在60元以内。",
+        "query": "15码 米白色 真皮 小皮鞋 60元以内",
+        "legacy_regex_hits": [
+          "60元",
+          "以内"
+        ],
+        "legacy_sem_hit": true,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [
+          "60元"
+        ],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": true,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a32_hist_hist_a32_mp_02",
+        "task_id": "612286499377",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "想入手一双适合春夏季穿的米色汉服鞋，价格90元以内。",
+        "query": "米色汉服鞋 春夏 90元以内",
+        "legacy_regex_hits": [
+          "90元",
+          "以内"
+        ],
+        "legacy_sem_hit": true,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [
+          "90元"
+        ],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": true,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a32_hist_hist_a32_mp_03",
+        "task_id": "886768366857",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "学校小卖部需要一台冰柜，价格范围在3000-3500元之间，帮我推荐一下。",
+        "query": "海尔 商用冰柜 大容量 节能 温控 3000-3500元",
+        "legacy_regex_hits": [
+          "3000-3500元"
+        ],
+        "legacy_sem_hit": true,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [
+          "3000-3500元"
+        ],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": true,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a32_hist_hist_a32_mp_04",
+        "task_id": "846919549857",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "推荐一款自然色号的气垫，价格在340元左右。",
+        "query": "CLIO 自然色 气垫 340元",
+        "legacy_regex_hits": [
+          "340元"
+        ],
+        "legacy_sem_hit": true,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [
+          "340元"
+        ],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": true,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a32_hist_hist_a32_mp_05",
+        "task_id": "855880582094",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "帮我找一下偏玫红色的丙烯马克笔。",
+        "query": "玫红色 丙烯马克笔 可水洗",
+        "legacy_regex_hits": [],
+        "legacy_sem_hit": false,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": false,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a32_hist_hist_a32_mp_07",
+        "task_id": "763210911178",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "找一款适合6岁以上中大童旅游代步的紫色手推车，价格在460元以内。",
+        "query": "6岁以上中大童 紫色 可折叠 承重 旅游代步 手推车",
+        "legacy_regex_hits": [],
+        "legacy_sem_hit": false,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": false,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a32_hist_hist_a32_mp_08",
+        "task_id": "895669784725",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "想入手一双蓝绿调布鞋，价格是80元左右。",
+        "query": "蓝绿色 布鞋 女 35码 80元",
+        "legacy_regex_hits": [
+          "80元"
+        ],
+        "legacy_sem_hit": true,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [
+          "80元"
+        ],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": true,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a32_hist_hist_a32_mp_09",
+        "task_id": "901837009292",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "看一下高光修容液，颜色希望是带灰调的浅棕色系，价格区间在25-40元。",
+        "query": "高光修容液 灰调 浅棕 25-40元",
+        "legacy_regex_hits": [
+          "25-40元"
+        ],
+        "legacy_sem_hit": true,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [
+          "25-40元"
+        ],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": true,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a32_hist_hist_a32_mp_10",
+        "task_id": "941175150882",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "麻烦推荐一下夏天穿的白色绣花鞋，价格是60元左右。",
+        "query": "夏季白色绣花鞋女透气 60元",
+        "legacy_regex_hits": [
+          "60元"
+        ],
+        "legacy_sem_hit": true,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [
+          "60元"
+        ],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": true,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a32_hist_hist_a32_mp_11",
+        "task_id": "640384532586",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "想买星光色颈椎按摩仪，买来当生日礼物送人的，价格七百元左右。",
+        "query": "星光色 颈椎按摩仪 700元左右",
+        "legacy_regex_hits": [
+          "700元",
+          "左右"
+        ],
+        "legacy_sem_hit": true,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [
+          "700元"
+        ],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": true,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a32_hist_hist_a32_mp_12",
+        "task_id": "936045347714",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "我需要2瓶治疗关节疼痛的药，预算在300元左右。",
+        "query": "九龙风痛王 30粒 2瓶 正品",
+        "legacy_regex_hits": [],
+        "legacy_sem_hit": false,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": false,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a32_hist_hist_a32_mp_13",
+        "task_id": "615296813917",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "推荐一款能够玩吃鸡的银色游戏手柄，价格在30元左右。",
+        "query": "银色 全金属 吃鸡 游戏手柄 30元左右",
+        "legacy_regex_hits": [
+          "30元",
+          "左右"
+        ],
+        "legacy_sem_hit": true,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [
+          "30元"
+        ],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": true,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a32_hist_hist_a32_mp_14",
+        "task_id": "934179141184",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "需要在别墅大门口的位置装一个尺寸40cm左右的壁灯，价格大概一百五十多元。",
+        "query": "别墅大门口 40cm 新中式 太阳能感应 防水 壁灯 欧普 雷士 150元",
+        "legacy_regex_hits": [
+          "150元"
+        ],
+        "legacy_sem_hit": true,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [
+          "150元"
+        ],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": true,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a32_hist_hist_a32_mp_15",
+        "task_id": "872242128131",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "我想买两个离心机转子适配器，价格不能超过五百元。",
+        "query": "艾本德 F-34-6-38 转子 50ml 适配器",
+        "legacy_regex_hits": [
+          "34-6"
+        ],
+        "legacy_sem_hit": true,
+        "legitimate_model_codes": [
+          "F-34-6-38"
+        ],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": false,
+        "discrepancy_vs_legacy": "FALSE_POSITIVE_FIXED_MODEL_CODE"
+      },
+      {
+        "record_id": "sftv2_a32_hist_hist_a32_mp_16",
+        "task_id": "916597152503",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "帮忙找一款黄金手镯，表面带有精致细小的碎闪纹理，预算在11000元内。",
+        "query": "周大福 足金 碎碎冰 手镯 11000元内",
+        "legacy_regex_hits": [
+          "11000元"
+        ],
+        "legacy_sem_hit": true,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [
+          "11000元"
+        ],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": true,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a32_hist_hist_a32_nt1_01",
+        "task_id": "859714596014",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "想入手一款自动闭门器，颜色是黑色，预算为320元。",
+        "query": "黑色 自动闭门器 液压缓冲 定位型 60-80KG 320元",
+        "legacy_regex_hits": [
+          "60-80",
+          "320元"
+        ],
+        "legacy_sem_hit": true,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [
+          "60-80KG"
+        ],
+        "explicit_price_hits": [
+          "320元"
+        ],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": true,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a32_hist_hist_a32_nt1_02",
+        "task_id": "574244034337",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "我想找一款适合餐厅和酒店使用的商用冷饮机，预算在5000元以内。",
+        "query": "商用冷饮机 四缸独立制冷 自动搅拌 全铜 5000元以内",
+        "legacy_regex_hits": [
+          "5000元",
+          "以内"
+        ],
+        "legacy_sem_hit": true,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [
+          "5000元"
+        ],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": true,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a32_hist_hist_a32_nt1_03",
+        "task_id": "897787206452",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "找可手工编织、机器织造及钩织的白色毛线，价格约为130元。",
+        "query": "白色 桑蚕丝毛线 手工编织 机器织造 钩织 130元",
+        "legacy_regex_hits": [
+          "130元"
+        ],
+        "legacy_sem_hit": true,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [
+          "130元"
+        ],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": true,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a32_hist_hist_a32_nt1_04",
+        "task_id": "632020339932",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "能不能找一款阴影粉饼，颜色要棕黑色，价格60元左右。",
+        "query": "棕黑色 阴影粉饼 60元左右",
+        "legacy_regex_hits": [
+          "60元",
+          "左右"
+        ],
+        "legacy_sem_hit": true,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [
+          "60元"
+        ],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": true,
+        "discrepancy_vs_legacy": "AGREE"
+      },
+      {
+        "record_id": "sftv2_a32_hist_hist_a32_nt1_05",
+        "task_id": "933998240182",
+        "data_origin": "historical_tier1_v22_reprojected",
+        "instr_line0": "想买一款形状比较少见的零件，预算在10元左右。",
+        "query": "异形绝缘玻璃纤维零件 10元",
+        "legacy_regex_hits": [
+          "10元"
+        ],
+        "legacy_sem_hit": true,
+        "legitimate_model_codes": [],
+        "legitimate_spec_ranges": [],
+        "explicit_price_hits": [
+          "10元"
+        ],
+        "bare_budget_number_hits": [],
+        "is_real_price_noise": true,
+        "discrepancy_vs_legacy": "AGREE"
+      }
+    ]
+  },
+  "section_3_2_causal_backtrack_summary": {
+    "principle": "Judged strictly by causally visible information at action time; non-target exploration where title/price did not conflict with explicit constraints is preserved as reasonable information-gathering.",
+    "causal_nav_mismatches_masked": {
+      "sftv2_a31_hist_hist_a31_031": [
+        [
+          3,
+          "a4d_rev1_causal_mask_thought_action_nav_mismatch: Thought states '返回搜索结果' while executing click[back to search]."
+        ]
+      ],
+      "sftv2_a31_hist_hist_a31_040": [
+        [
+          2,
+          "a4d_rev1_causal_mask_thought_action_nav_mismatch: Thought states '返回搜索结果' while executing click[back to search]."
+        ],
+        [
+          5,
+          "a4d_rev1_causal_mask_thought_action_nav_mismatch: Thought states '返回结果' while executing click[back to search]."
+        ]
+      ]
+    },
+    "historical_price_noisy_rewrites_masked": [
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_031",
+        "changes": [
+          {
+            "turn": 4,
+            "category": "hist_rewrite_real_price_noise",
+            "action": "search[象牙白 宿舍 小型 低功率 全自动 制冰机 600元]",
+            "evidence": {
+              "query": "象牙白 宿舍 小型 低功率 全自动 制冰机 600元",
+              "legacy_regex_hits": [
+                "600元"
+              ],
+              "legacy_sem_hit": true,
+              "legitimate_model_codes": [],
+              "legitimate_spec_ranges": [],
+              "explicit_price_hits": [
+                "600元"
+              ],
+              "bare_budget_number_hits": [],
+              "is_real_price_noise": true
+            }
+          }
+        ]
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_046",
+        "changes": [
+          {
+            "turn": 6,
+            "category": "hist_rewrite_real_price_noise",
+            "action": "search[蓝色条纹斑马纹 修容盘 包邮 15元]",
+            "evidence": {
+              "query": "蓝色条纹斑马纹 修容盘 包邮 15元",
+              "legacy_regex_hits": [
+                "15元"
+              ],
+              "legacy_sem_hit": true,
+              "legitimate_model_codes": [],
+              "legitimate_spec_ranges": [],
+              "explicit_price_hits": [
+                "15元"
+              ],
+              "bare_budget_number_hits": [],
+              "is_real_price_noise": true
+            }
+          }
+        ]
+      },
+      {
+        "record_id": "sftv2_a31_hist_hist_a31_069",
+        "changes": [
+          {
+            "turn": 2,
+            "category": "hist_rewrite_real_price_noise",
+            "action": "search[白色全自动咖啡机 1800元]",
+            "evidence": {
+              "query": "白色全自动咖啡机 1800元",
+              "legacy_regex_hits": [
+                "1800元"
+              ],
+              "legacy_sem_hit": true,
+              "legitimate_model_codes": [],
+              "legitimate_spec_ranges": [],
+              "explicit_price_hits": [
+                "1800元"
+              ],
+              "bare_budget_number_hits": [],
+              "is_real_price_noise": true
+            }
+          }
+        ]
+      },
+      {
+        "record_id": "sftv2_a32_hist_hist_a32_mp_03",
+        "changes": [
+          {
+            "turn": 4,
+            "category": "hist_rewrite_real_price_noise",
+            "action": "search[商用冰柜 电子控温 节能 3000-3500元 海尔 美的]",
+            "evidence": {
+              "query": "商用冰柜 电子控温 节能 3000-3500元 海尔 美的",
+              "legacy_regex_hits": [
+                "3000-3500元"
+              ],
+              "legacy_sem_hit": true,
+              "legitimate_model_codes": [],
+              "legitimate_spec_ranges": [],
+              "explicit_price_hits": [
+                "3000-3500元"
+              ],
+              "bare_budget_number_hits": [],
+              "is_real_price_noise": true
+            }
+          }
+        ]
+      },
+      {
+        "record_id": "sftv2_a32_hist_hist_a32_mp_04",
+        "changes": [
+          {
+            "turn": 4,
+            "category": "hist_rewrite_real_price_noise",
+            "action": "search[自然色号 气垫 保湿 遮瑕 340元]",
+            "evidence": {
+              "query": "自然色号 气垫 保湿 遮瑕 340元",
+              "legacy_regex_hits": [
+                "340元"
+              ],
+              "legacy_sem_hit": true,
+              "legitimate_model_codes": [],
+              "legitimate_spec_ranges": [],
+              "explicit_price_hits": [
+                "340元"
+              ],
+              "bare_budget_number_hits": [],
+              "is_real_price_noise": true
+            }
+          }
+        ]
+      },
+      {
+        "record_id": "sftv2_a32_hist_hist_a32_mp_08",
+        "changes": [
+          {
+            "turn": 4,
+            "category": "hist_rewrite_real_price_noise",
+            "action": "search[蓝绿色 帆布布鞋 女鞋 80元 国风]",
+            "evidence": {
+              "query": "蓝绿色 帆布布鞋 女鞋 80元 国风",
+              "legacy_regex_hits": [
+                "80元"
+              ],
+              "legacy_sem_hit": true,
+              "legitimate_model_codes": [],
+              "legitimate_spec_ranges": [],
+              "explicit_price_hits": [
+                "80元"
+              ],
+              "bare_budget_number_hits": [],
+              "is_real_price_noise": true
+            }
+          }
+        ]
+      },
+      {
+        "record_id": "sftv2_a32_hist_hist_a32_mp_10",
+        "changes": [
+          {
+            "turn": 3,
+            "category": "hist_rewrite_real_price_noise",
+            "action": "search[白色绣花鞋女夏季透气新中式 35码 60元]",
+            "evidence": {
+              "query": "白色绣花鞋女夏季透气新中式 35码 60元",
+              "legacy_regex_hits": [
+                "60元"
+              ],
+              "legacy_sem_hit": true,
+              "legitimate_model_codes": [],
+              "legitimate_spec_ranges": [],
+              "explicit_price_hits": [
+                "60元"
+              ],
+              "bare_budget_number_hits": [],
+              "is_real_price_noise": true
+            }
+          }
+        ]
+      }
+    ],
+    "teacher_records_preserved": 158,
+    "teacher_supervised_turns_newly_masked_in_rev1": 0,
+    "teacher_turns_restored_vs_draft": 5
+  },
+  "section_3_3_five_second_subpages_audit": [
+    {
+      "record_id": "sftv2_a31_hist_hist_a31_002",
+      "task_id": "905817846002",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "second_subpage_turn": 4,
+      "return_turn": 5,
+      "causal_classification": "PRE_CLICK_REDUNDANT",
+      "rationale": "Detail page color options already enumerated all 7 choices with zero '彩虹白' option and 1st subpage (description) returned title-only; clicking 2nd subpage (features) was causally redundant before clicking. T4 masked in rev1 (T5 was already masked in A3.1 for Thought-Action mismatch).",
+      "rev1_disposition": "MASK_T4 (T5 already masked)"
+    },
+    {
+      "record_id": "sftv2_a31_delta_case_a31_008",
+      "task_id": "848362503632",
+      "data_origin": "teacher_delta_gamma",
+      "second_subpage_turn": 6,
+      "return_turn": 7,
+      "causal_classification": "POST_CLICK_EMPTY_REASONABLE_PRE_CLICK",
+      "rationale": "Explicit requirement '官方' was missing from title/shop/options; 1st subpage (description) only repeated title, so checking features once was causally reasonable before clicking (consistent with WP-A4a.0-1 audit caveat). Immediately stopped after empty features and selected options.",
+      "rev1_disposition": "KEEP_T6_T7 (restored vs Draft)"
+    },
+    {
+      "record_id": "sftv2_a31_delta_case_a31_047",
+      "task_id": "908343721593",
+      "data_origin": "teacher_delta_gamma",
+      "second_subpage_turn": 6,
+      "return_turn": 7,
+      "causal_classification": "POST_CLICK_TITLE_ONLY_REASONABLE_PRE_CLICK",
+      "rationale": "Explicit requirement '浓缩咖啡液' was absent from title/options and 1st subpage (features) was completely blank; checking description once was causally reasonable before clicking. (T7/T9 remain masked per original A3.1 audit for over-assertion.)",
+      "rev1_disposition": "KEEP_T6 (restored vs Draft; T7/T9 remain originally masked)"
+    },
+    {
+      "record_id": "sftv2_a32_delta_case_a32_064",
+      "task_id": "794748678902",
+      "data_origin": "teacher_delta_gamma",
+      "second_subpage_turn": 6,
+      "return_turn": 7,
+      "causal_classification": "POST_CLICK_TITLE_ONLY_REASONABLE_PRE_CLICK",
+      "rationale": "Explicit requirement '适合小月龄宝宝' was absent from title/options and 1st subpage (features) was completely blank; checking description once was causally reasonable before clicking. Immediately stopped and closed purchase cleanly.",
+      "rev1_disposition": "KEEP_T6_T7 (restored vs Draft)"
+    },
+    {
+      "record_id": "sftv2_a32_delta_case_a32_067",
+      "task_id": "561498105408",
+      "data_origin": "teacher_delta_gamma",
+      "second_subpage_turn": 7,
+      "return_turn": 8,
+      "causal_classification": "POST_CLICK_TITLE_ONLY_REASONABLE_PRE_CLICK",
+      "rationale": "Explicit requirement '带有电源接口' was unconfirmed for 'deco 磁带延时' and 1st subpage (features) was blank; checking description once was causally reasonable before clicking. Erratum vs Design Proposal: T8 description ONLY repeated the product title (already visible at T3-T5), NOT new evidence, after which Teacher immediately returned and bought cleanly.",
+      "rev1_disposition": "KEEP_T7_T8 (same as Draft, rationale corrected)"
+    }
+  ],
+  "section_3_4_swap_review": {
+    "draft_4_for_4_issues": [
+      "hist_a32_mp_15 (872242128131) had CLEAN Turn-0 ('艾本德 F-34-6-38 转子 50ml 适配器'); F-34-6-38 was a regex false positive -> RETAINED.",
+      "hist_a32_mp_07 (763210911178) had CLEAN Turn-0 ('6岁以上中大童 紫色 可折叠 承重 旅游代步 手推车') and same partial structure as mp_21 -> RETAINED.",
+      "hist_a32_mp_21 (788240626661) was partial_supervision_candidate with masked T2/T3 (same defect pattern as mp_07/mp_15) -> NOT swapped in."
+    ],
+    "final_3_for_3_swap_out": [
+      "sftv2_a32_hist_hist_a32_mp_09",
+      "sftv2_a32_hist_hist_a32_mp_11",
+      "sftv2_a32_hist_hist_a32_mp_14"
+    ],
+    "final_3_for_3_swap_in": [
+      "sftv2_a32_hist_hist_a32_mp_20",
+      "sftv2_a32_hist_hist_a32_nt1_06",
+      "sftv2_a32_hist_hist_a32_nt1_07"
+    ],
+    "swap_in_quality": "All 3 swap-in records (mp_20, nt1_06, nt1_07) are full_supervision_candidate (100% turns clean), clean Turn-0, full buy-now closure, 0 governance violations, 248/248 unique title clusters, 0 Heldout-19 overlap."
+  },
+  "comparative_view_profiles": {
+    "View_A4b_Primary_rev1": {
+      "unique_tasks": 248,
+      "samples": 248,
+      "steps_per_epoch_effbs8": 31.0,
+      "supervised_turns": 989,
+      "masked_turns": 457,
+      "supervised_tokens": 98022,
+      "thought_tokens": 83797,
+      "thought_token_pct": 85.49,
+      "action_tokens": 13236,
+      "action_token_pct": 13.5,
+      "eos_tokens": 989,
+      "eos_token_pct": 1.01,
+      "total_input_tokens": 1317159,
+      "max_seq_len_tokens": 18767,
+      "rejected_over_length_count": 0,
+      "projected_view_sha256_empty_think": "f981bb947c67bfe2e5e014d22f715dcbc2a83aaf0cca43f48b4cb98c00e6e55e",
+      "by_data_origin": {
+        "teacher_alpha": {
+          "samples": 56,
+          "supervised_turns": 56,
+          "supervised_tokens": 10861,
+          "sample_share_pct": 22.58,
+          "nominal_supervised_token_share_pct": 11.08
+        },
+        "teacher_delta": {
+          "samples": 78,
+          "supervised_turns": 340,
+          "supervised_tokens": 40326,
+          "sample_share_pct": 31.45,
+          "nominal_supervised_token_share_pct": 41.14
+        },
+        "teacher_delta_gamma": {
+          "samples": 24,
+          "supervised_turns": 145,
+          "supervised_tokens": 15963,
+          "sample_share_pct": 9.68,
+          "nominal_supervised_token_share_pct": 16.29
+        },
+        "historical_tier1_v22_reprojected": {
+          "samples": 90,
+          "supervised_turns": 448,
+          "supervised_tokens": 30872,
+          "sample_share_pct": 36.29,
+          "nominal_supervised_token_share_pct": 31.49
+        }
+      },
+      "supervised_turns_by_origin": {
+        "teacher_alpha": 56,
+        "teacher_delta": 340,
+        "teacher_delta_gamma": 145,
+        "historical_tier1_v22_reprojected": 448
+      },
+      "records_with_supervised_buy": 184,
+      "records_with_supervised_buy_pct": 74.19,
+      "turn0_initial_search_audit": {
+        "active_supervised_turn0_count": 88,
+        "active_supervised_real_price_noise_count": 55,
+        "active_supervised_real_price_noise_pct": 62.5,
+        "active_supervised_legacy_regex_hits": 55,
+        "masked_prefix_turn0_count": 160,
+        "masked_prefix_turn0_with_real_price_noise": 80,
+        "disclaimer": "Masking Turn-0 sets labels=-100 (zero loss gradient), while preserving authentic search queries in masked prefix context; cleaning Turn-0 supervision does not guarantee zero price noise during free inference."
+      },
+      "query_rewrite_audit": {
+        "active_supervised_rewrite_count": 62,
+        "active_supervised_rewrite_real_price_noise_count": 8,
+        "active_supervised_rewrite_real_price_noise_pct": 12.9
+      },
+      "detail_page_supervision_composition": {
+        "disclaimer": "Supervision counts reflect training supervision composition (post-hoc target_asin split is a heuristic analysis label, NOT model policy action probability).",
+        "overall": {
+          "buy": 184,
+          "exit": 72,
+          "subpage": 27,
+          "option": 269,
+          "buy_to_exit_ratio": 2.556
+        },
+        "post_hoc_target_asin_page": {
+          "buy": 184,
+          "exit": 0,
+          "subpage": 18,
+          "option": 262
+        },
+        "post_hoc_non_target_page": {
+          "buy": 0,
+          "exit": 72,
+          "subpage": 9,
+          "option": 7
+        },
+        "item1_supervision_composition": {
+          "buy_records": 83,
+          "partial_stay_records": 27,
+          "exit_records": 67,
+          "buy_to_exit_ratio": 1.239
+        },
+        "same_item_second_subpage_supervised_turns": 5
+      },
+      "behavior_chains_summary": {
+        "other_partial_without_supervised_buy": 53,
+        "rewrite_to_buy_closed_loop": 53,
+        "no_exit_no_rewrite_buy": 58,
+        "exit_to_reselect_buy_closed_loop": 37,
+        "straight_4step_full_sup_buy": 36,
+        "exit_without_supervised_buy": 11
+      }
+    },
+    "Draft_View_A4d_SurgicalClean_248": {
+      "unique_tasks": 248,
+      "samples": 248,
+      "steps_per_epoch_effbs8": 31.0,
+      "supervised_turns": 901,
+      "masked_turns": 536,
+      "supervised_tokens": 91309,
+      "thought_tokens": 78854,
+      "thought_token_pct": 86.36,
+      "action_tokens": 11554,
+      "action_token_pct": 12.65,
+      "eos_tokens": 901,
+      "eos_token_pct": 0.99,
+      "total_input_tokens": 1311067,
+      "max_seq_len_tokens": 18767,
+      "rejected_over_length_count": 0,
+      "projected_view_sha256_empty_think": "da5b98777d3a6b28d0ea48fae7fd7a03022b0e3d45a19493dc0df5f58e884054",
+      "by_data_origin": {
+        "teacher_alpha": {
+          "samples": 56,
+          "supervised_turns": 56,
+          "supervised_tokens": 10861,
+          "sample_share_pct": 22.58,
+          "nominal_supervised_token_share_pct": 11.89
+        },
+        "teacher_delta": {
+          "samples": 78,
+          "supervised_turns": 340,
+          "supervised_tokens": 40326,
+          "sample_share_pct": 31.45,
+          "nominal_supervised_token_share_pct": 44.16
+        },
+        "teacher_delta_gamma": {
+          "samples": 24,
+          "supervised_turns": 140,
+          "supervised_tokens": 15661,
+          "sample_share_pct": 9.68,
+          "nominal_supervised_token_share_pct": 17.15
+        },
+        "historical_tier1_v22_reprojected": {
+          "samples": 90,
+          "supervised_turns": 365,
+          "supervised_tokens": 24461,
+          "sample_share_pct": 36.29,
+          "nominal_supervised_token_share_pct": 26.79
+        }
+      },
+      "supervised_turns_by_origin": {
+        "teacher_alpha": 56,
+        "teacher_delta": 340,
+        "teacher_delta_gamma": 140,
+        "historical_tier1_v22_reprojected": 365
+      },
+      "records_with_supervised_buy": 184,
+      "records_with_supervised_buy_pct": 74.19,
+      "turn0_initial_search_audit": {
+        "active_supervised_turn0_count": 36,
+        "active_supervised_real_price_noise_count": 1,
+        "active_supervised_real_price_noise_pct": 2.78,
+        "active_supervised_legacy_regex_hits": 0,
+        "masked_prefix_turn0_count": 212,
+        "masked_prefix_turn0_with_real_price_noise": 132,
+        "disclaimer": "Masking Turn-0 sets labels=-100 (zero loss gradient), while preserving authentic search queries in masked prefix context; cleaning Turn-0 supervision does not guarantee zero price noise during free inference."
+      },
+      "query_rewrite_audit": {
+        "active_supervised_rewrite_count": 62,
+        "active_supervised_rewrite_real_price_noise_count": 8,
+        "active_supervised_rewrite_real_price_noise_pct": 12.9
+      },
+      "detail_page_supervision_composition": {
+        "disclaimer": "Supervision counts reflect training supervision composition (post-hoc target_asin split is a heuristic analysis label, NOT model policy action probability).",
+        "overall": {
+          "buy": 184,
+          "exit": 73,
+          "subpage": 17,
+          "option": 265,
+          "buy_to_exit_ratio": 2.521
+        },
+        "post_hoc_target_asin_page": {
+          "buy": 184,
+          "exit": 0,
+          "subpage": 15,
+          "option": 262
+        },
+        "post_hoc_non_target_page": {
+          "buy": 0,
+          "exit": 73,
+          "subpage": 2,
+          "option": 3
+        },
+        "item1_supervision_composition": {
+          "buy_records": 85,
+          "partial_stay_records": 19,
+          "exit_records": 68,
+          "buy_to_exit_ratio": 1.25
+        },
+        "same_item_second_subpage_supervised_turns": 1
+      },
+      "behavior_chains_summary": {
+        "other_partial_without_supervised_buy": 53,
+        "rewrite_to_buy_closed_loop": 53,
+        "no_exit_no_rewrite_buy": 79,
+        "exit_to_reselect_buy_closed_loop": 38,
+        "straight_4step_full_sup_buy": 14,
+        "exit_without_supervised_buy": 11
+      }
+    },
+    "Final_Approved_View_A4d_SurgicalClean_248_rev1": {
+      "unique_tasks": 248,
+      "samples": 248,
+      "steps_per_epoch_effbs8": 31.0,
+      "supervised_turns": 924,
+      "masked_turns": 512,
+      "supervised_tokens": 93459,
+      "thought_tokens": 80716,
+      "thought_token_pct": 86.37,
+      "action_tokens": 11819,
+      "action_token_pct": 12.65,
+      "eos_tokens": 924,
+      "eos_token_pct": 0.99,
+      "total_input_tokens": 1312768,
+      "max_seq_len_tokens": 18767,
+      "rejected_over_length_count": 0,
+      "projected_view_sha256_empty_think": "079a375cc6fe8b9da250179c380b0685290aa65b0731d7e3f61cfd5cc26ccfdc",
+      "by_data_origin": {
+        "teacher_alpha": {
+          "samples": 56,
+          "supervised_turns": 56,
+          "supervised_tokens": 10861,
+          "sample_share_pct": 22.58,
+          "nominal_supervised_token_share_pct": 11.62
+        },
+        "teacher_delta": {
+          "samples": 78,
+          "supervised_turns": 340,
+          "supervised_tokens": 40326,
+          "sample_share_pct": 31.45,
+          "nominal_supervised_token_share_pct": 43.15
+        },
+        "teacher_delta_gamma": {
+          "samples": 24,
+          "supervised_turns": 145,
+          "supervised_tokens": 15963,
+          "sample_share_pct": 9.68,
+          "nominal_supervised_token_share_pct": 17.08
+        },
+        "historical_tier1_v22_reprojected": {
+          "samples": 90,
+          "supervised_turns": 383,
+          "supervised_tokens": 26309,
+          "sample_share_pct": 36.29,
+          "nominal_supervised_token_share_pct": 28.15
+        }
+      },
+      "supervised_turns_by_origin": {
+        "teacher_alpha": 56,
+        "teacher_delta": 340,
+        "teacher_delta_gamma": 145,
+        "historical_tier1_v22_reprojected": 383
+      },
+      "records_with_supervised_buy": 184,
+      "records_with_supervised_buy_pct": 74.19,
+      "turn0_initial_search_audit": {
+        "active_supervised_turn0_count": 36,
+        "active_supervised_real_price_noise_count": 0,
+        "active_supervised_real_price_noise_pct": 0.0,
+        "active_supervised_legacy_regex_hits": 1,
+        "masked_prefix_turn0_count": 212,
+        "masked_prefix_turn0_with_real_price_noise": 132,
+        "disclaimer": "Masking Turn-0 sets labels=-100 (zero loss gradient), while preserving authentic search queries in masked prefix context; cleaning Turn-0 supervision does not guarantee zero price noise during free inference."
+      },
+      "query_rewrite_audit": {
+        "active_supervised_rewrite_count": 54,
+        "active_supervised_rewrite_real_price_noise_count": 0,
+        "active_supervised_rewrite_real_price_noise_pct": 0.0
+      },
+      "detail_page_supervision_composition": {
+        "disclaimer": "Supervision counts reflect training supervision composition (post-hoc target_asin split is a heuristic analysis label, NOT model policy action probability).",
+        "overall": {
+          "buy": 184,
+          "exit": 71,
+          "subpage": 26,
+          "option": 269,
+          "buy_to_exit_ratio": 2.592
+        },
+        "post_hoc_target_asin_page": {
+          "buy": 184,
+          "exit": 0,
+          "subpage": 18,
+          "option": 262
+        },
+        "post_hoc_non_target_page": {
+          "buy": 0,
+          "exit": 71,
+          "subpage": 8,
+          "option": 7
+        },
+        "item1_supervision_composition": {
+          "buy_records": 85,
+          "partial_stay_records": 26,
+          "exit_records": 66,
+          "buy_to_exit_ratio": 1.288
+        },
+        "same_item_second_subpage_supervised_turns": 4
+      },
+      "behavior_chains_summary": {
+        "other_partial_without_supervised_buy": 54,
+        "rewrite_to_buy_closed_loop": 45,
+        "no_exit_no_rewrite_buy": 87,
+        "exit_to_reselect_buy_closed_loop": 39,
+        "straight_4step_full_sup_buy": 13,
+        "exit_without_supervised_buy": 10
+      }
+    }
+  },
+  "record_by_record_diff_vs_a4b_and_draft": [
+    {
+      "record_id": "sftv2_a31_delta_case_a31_008",
+      "task_id": "848362503632",
+      "data_origin": "teacher_delta_gamma",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "draft_a4d": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          false
+        ],
+        "final_rev1": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [],
+      "restored_in_rev1_vs_draft": [
+        6,
+        7
+      ],
+      "newly_masked_in_rev1_vs_draft": [],
+      "rev1_changes": []
+    },
+    {
+      "record_id": "sftv2_a31_delta_case_a31_047",
+      "task_id": "908343721593",
+      "data_origin": "teacher_delta_gamma",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          false
+        ],
+        "draft_a4d": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          false
+        ],
+        "final_rev1": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          false
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [],
+      "restored_in_rev1_vs_draft": [
+        6
+      ],
+      "newly_masked_in_rev1_vs_draft": [],
+      "rev1_changes": []
+    },
+    {
+      "record_id": "sftv2_a31_hist_hist_a31_001",
+      "task_id": "933384818814",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "final_rev1": [
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [
+        0
+      ],
+      "restored_in_rev1_vs_draft": [],
+      "newly_masked_in_rev1_vs_draft": [],
+      "rev1_changes": [
+        {
+          "turn": 0,
+          "category": "turn0_real_price_noise",
+          "action": "search[20元 12厘米 铝框 滚珠轴承 散热风扇 全新]",
+          "evidence": {
+            "query": "20元 12厘米 铝框 滚珠轴承 散热风扇 全新",
+            "legacy_regex_hits": [
+              "20元"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "20元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        }
+      ]
+    },
+    {
+      "record_id": "sftv2_a31_hist_hist_a31_002",
+      "task_id": "905817846002",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          false,
+          false,
+          true
+        ],
+        "draft_a4d": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true
+        ],
+        "final_rev1": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [
+        4
+      ],
+      "restored_in_rev1_vs_draft": [
+        1,
+        2,
+        3
+      ],
+      "newly_masked_in_rev1_vs_draft": [],
+      "rev1_changes": [
+        {
+          "turn": 4,
+          "category": "preclick_redundant_2nd_subpage",
+          "action": "click[features]",
+          "reason": "a4d_rev1_causal_mask_preclick_redundant_2nd_subpage: Detail page color options already visibly lacked explicit requirement '彩虹白' and description returned title-only."
+        }
+      ]
+    },
+    {
+      "record_id": "sftv2_a31_hist_hist_a31_005",
+      "task_id": "741781745253",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final_rev1": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [
+        0
+      ],
+      "restored_in_rev1_vs_draft": [],
+      "newly_masked_in_rev1_vs_draft": [],
+      "rev1_changes": [
+        {
+          "turn": 0,
+          "category": "turn0_real_price_noise",
+          "action": "search[PS5游戏 150-200元 包邮 空运]",
+          "evidence": {
+            "query": "PS5游戏 150-200元 包邮 空运",
+            "legacy_regex_hits": [
+              "150-200元"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "150-200元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        }
+      ]
+    },
+    {
+      "record_id": "sftv2_a31_hist_hist_a31_006",
+      "task_id": "915284927040",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "final_rev1": [
+          false,
+          false,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [
+        0
+      ],
+      "restored_in_rev1_vs_draft": [],
+      "newly_masked_in_rev1_vs_draft": [],
+      "rev1_changes": [
+        {
+          "turn": 0,
+          "category": "turn0_real_price_noise",
+          "action": "search[6000元左右 透明水晶 电古筝 智能便携]",
+          "evidence": {
+            "query": "6000元左右 透明水晶 电古筝 智能便携",
+            "legacy_regex_hits": [
+              "6000元",
+              "左右"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "6000元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        }
+      ]
+    },
+    {
+      "record_id": "sftv2_a31_hist_hist_a31_007",
+      "task_id": "615244745396",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "final_rev1": [
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [
+        0
+      ],
+      "restored_in_rev1_vs_draft": [],
+      "newly_masked_in_rev1_vs_draft": [],
+      "rev1_changes": [
+        {
+          "turn": 0,
+          "category": "turn0_real_price_noise",
+          "action": "search[玉色染料 1元]",
+          "evidence": {
+            "query": "玉色染料 1元",
+            "legacy_regex_hits": [
+              "1元"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "1元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        }
+      ]
+    },
+    {
+      "record_id": "sftv2_a31_hist_hist_a31_009",
+      "task_id": "760727723859",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final_rev1": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [
+        0
+      ],
+      "restored_in_rev1_vs_draft": [],
+      "newly_masked_in_rev1_vs_draft": [],
+      "rev1_changes": [
+        {
+          "turn": 0,
+          "category": "turn0_real_price_noise",
+          "action": "search[旅行便携咖啡液 收纳包 吸管杯 170元]",
+          "evidence": {
+            "query": "旅行便携咖啡液 收纳包 吸管杯 170元",
+            "legacy_regex_hits": [
+              "170元"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "170元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        }
+      ]
+    },
+    {
+      "record_id": "sftv2_a31_hist_hist_a31_010",
+      "task_id": "754271393812",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final_rev1": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [
+        0
+      ],
+      "restored_in_rev1_vs_draft": [],
+      "newly_masked_in_rev1_vs_draft": [],
+      "rev1_changes": [
+        {
+          "turn": 0,
+          "category": "turn0_real_price_noise",
+          "action": "search[黑白配色 运动鞋 700元左右]",
+          "evidence": {
+            "query": "黑白配色 运动鞋 700元左右",
+            "legacy_regex_hits": [
+              "700元",
+              "左右"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "700元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        }
+      ]
+    },
+    {
+      "record_id": "sftv2_a31_hist_hist_a31_012",
+      "task_id": "823134178448",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "final_rev1": [
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [
+        0
+      ],
+      "restored_in_rev1_vs_draft": [],
+      "newly_masked_in_rev1_vs_draft": [],
+      "rev1_changes": [
+        {
+          "turn": 0,
+          "category": "turn0_real_price_noise",
+          "action": "search[高精度高质量加工 铝合金板 薄板 5元]",
+          "evidence": {
+            "query": "高精度高质量加工 铝合金板 薄板 5元",
+            "legacy_regex_hits": [
+              "5元"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "5元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        }
+      ]
+    },
+    {
+      "record_id": "sftv2_a31_hist_hist_a31_014",
+      "task_id": "686757232361",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final_rev1": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [
+        0
+      ],
+      "restored_in_rev1_vs_draft": [],
+      "newly_masked_in_rev1_vs_draft": [],
+      "rev1_changes": [
+        {
+          "turn": 0,
+          "category": "turn0_real_price_noise",
+          "action": "search[女生金手镯 3万 足金]",
+          "evidence": {
+            "query": "女生金手镯 3万 足金",
+            "legacy_regex_hits": [
+              "3万"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "3万"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        }
+      ]
+    },
+    {
+      "record_id": "sftv2_a31_hist_hist_a31_015",
+      "task_id": "13840120878",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "final_rev1": [
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [
+        0
+      ],
+      "restored_in_rev1_vs_draft": [],
+      "newly_masked_in_rev1_vs_draft": [],
+      "rev1_changes": [
+        {
+          "turn": 0,
+          "category": "turn0_real_price_noise",
+          "action": "search[天然鱼籽 去角质啫喱 40元]",
+          "evidence": {
+            "query": "天然鱼籽 去角质啫喱 40元",
+            "legacy_regex_hits": [
+              "40元"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "40元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        }
+      ]
+    },
+    {
+      "record_id": "sftv2_a31_hist_hist_a31_017",
+      "task_id": "642432857717",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          false,
+          true,
+          false,
+          true,
+          true
+        ],
+        "final_rev1": [
+          false,
+          true,
+          false,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [
+        0
+      ],
+      "restored_in_rev1_vs_draft": [],
+      "newly_masked_in_rev1_vs_draft": [],
+      "rev1_changes": [
+        {
+          "turn": 0,
+          "category": "turn0_real_price_noise",
+          "action": "search[Cezanne 睫毛膏 卷翘 拉长 60元以内]",
+          "evidence": {
+            "query": "Cezanne 睫毛膏 卷翘 拉长 60元以内",
+            "legacy_regex_hits": [
+              "60元",
+              "以内"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "60元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        }
+      ]
+    },
+    {
+      "record_id": "sftv2_a31_hist_hist_a31_020",
+      "task_id": "723990187879",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "final_rev1": [
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [
+        0
+      ],
+      "restored_in_rev1_vs_draft": [],
+      "newly_masked_in_rev1_vs_draft": [],
+      "rev1_changes": [
+        {
+          "turn": 0,
+          "category": "turn0_real_price_noise",
+          "action": "search[翻领角机 包邮 50元]",
+          "evidence": {
+            "query": "翻领角机 包邮 50元",
+            "legacy_regex_hits": [
+              "50元"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "50元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        }
+      ]
+    },
+    {
+      "record_id": "sftv2_a31_hist_hist_a31_021",
+      "task_id": "815632343736",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "final_rev1": [
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [
+        0
+      ],
+      "restored_in_rev1_vs_draft": [],
+      "newly_masked_in_rev1_vs_draft": [],
+      "rev1_changes": [
+        {
+          "turn": 0,
+          "category": "turn0_real_price_noise",
+          "action": "search[地狱色琉璃配珠 皇冠骷髅头 DIY手串 50元]",
+          "evidence": {
+            "query": "地狱色琉璃配珠 皇冠骷髅头 DIY手串 50元",
+            "legacy_regex_hits": [
+              "50元"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "50元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        }
+      ]
+    },
+    {
+      "record_id": "sftv2_a31_hist_hist_a31_022",
+      "task_id": "910767494863",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "final_rev1": [
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [
+        0
+      ],
+      "restored_in_rev1_vs_draft": [],
+      "newly_masked_in_rev1_vs_draft": [],
+      "rev1_changes": [
+        {
+          "turn": 0,
+          "category": "turn0_real_price_noise",
+          "action": "search[白色帆布单肩包 女 大容量 可调节肩带 学生 日常 50元]",
+          "evidence": {
+            "query": "白色帆布单肩包 女 大容量 可调节肩带 学生 日常 50元",
+            "legacy_regex_hits": [
+              "50元"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "50元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        }
+      ]
+    },
+    {
+      "record_id": "sftv2_a31_hist_hist_a31_023",
+      "task_id": "762139114671",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final_rev1": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [
+        0
+      ],
+      "restored_in_rev1_vs_draft": [],
+      "newly_masked_in_rev1_vs_draft": [],
+      "rev1_changes": [
+        {
+          "turn": 0,
+          "category": "turn0_real_price_noise",
+          "action": "search[中大型犬幼犬 皇家 狗粮 70元以内]",
+          "evidence": {
+            "query": "中大型犬幼犬 皇家 狗粮 70元以内",
+            "legacy_regex_hits": [
+              "70元",
+              "以内"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "70元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        }
+      ]
+    },
+    {
+      "record_id": "sftv2_a31_hist_hist_a31_024",
+      "task_id": "747895383755",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "final_rev1": [
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [
+        0
+      ],
+      "restored_in_rev1_vs_draft": [],
+      "newly_masked_in_rev1_vs_draft": [],
+      "rev1_changes": [
+        {
+          "turn": 0,
+          "category": "turn0_real_price_noise",
+          "action": "search[方形 黑色 logo 防丢器 小米 50元左右]",
+          "evidence": {
+            "query": "方形 黑色 logo 防丢器 小米 50元左右",
+            "legacy_regex_hits": [
+              "50元",
+              "左右"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "50元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        }
+      ]
+    },
+    {
+      "record_id": "sftv2_a31_hist_hist_a31_026",
+      "task_id": "733540596650",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "final_rev1": [
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [
+        0
+      ],
+      "restored_in_rev1_vs_draft": [],
+      "newly_masked_in_rev1_vs_draft": [],
+      "rev1_changes": [
+        {
+          "turn": 0,
+          "category": "turn0_real_price_noise",
+          "action": "search[2025新款 黑色 女生 增发量 假发片 50元左右]",
+          "evidence": {
+            "query": "2025新款 黑色 女生 增发量 假发片 50元左右",
+            "legacy_regex_hits": [
+              "50元",
+              "左右"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "50元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        }
+      ]
+    },
+    {
+      "record_id": "sftv2_a31_hist_hist_a31_027",
+      "task_id": "738854365497",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final_rev1": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [
+        0
+      ],
+      "restored_in_rev1_vs_draft": [],
+      "newly_masked_in_rev1_vs_draft": [],
+      "rev1_changes": [
+        {
+          "turn": 0,
+          "category": "turn0_real_price_noise",
+          "action": "search[黑色 秋冬 加绒 网球连衣短裙 160元]",
+          "evidence": {
+            "query": "黑色 秋冬 加绒 网球连衣短裙 160元",
+            "legacy_regex_hits": [
+              "160元"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "160元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        }
+      ]
+    },
+    {
+      "record_id": "sftv2_a31_hist_hist_a31_029",
+      "task_id": "926809484974",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "final_rev1": [
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [
+        0
+      ],
+      "restored_in_rev1_vs_draft": [],
+      "newly_masked_in_rev1_vs_draft": [],
+      "rev1_changes": [
+        {
+          "turn": 0,
+          "category": "turn0_real_price_noise",
+          "action": "search[乒乓球底板 高爆发力 芳碳 横拍 Butterfly DHS 540元]",
+          "evidence": {
+            "query": "乒乓球底板 高爆发力 芳碳 横拍 Butterfly DHS 540元",
+            "legacy_regex_hits": [
+              "540元"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "540元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        }
+      ]
+    },
+    {
+      "record_id": "sftv2_a31_hist_hist_a31_030",
+      "task_id": "831402051694",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "final_rev1": [
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [
+        0
+      ],
+      "restored_in_rev1_vs_draft": [],
+      "newly_masked_in_rev1_vs_draft": [],
+      "rev1_changes": [
+        {
+          "turn": 0,
+          "category": "turn0_real_price_noise",
+          "action": "search[搭配正餐 普洱茶饮 100元左右]",
+          "evidence": {
+            "query": "搭配正餐 普洱茶饮 100元左右",
+            "legacy_regex_hits": [
+              "100元",
+              "左右"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "100元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        }
+      ]
+    },
+    {
+      "record_id": "sftv2_a31_hist_hist_a31_031",
+      "task_id": "933365354243",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final_rev1": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [
+        0,
+        3,
+        4
+      ],
+      "restored_in_rev1_vs_draft": [
+        1,
+        2
+      ],
+      "newly_masked_in_rev1_vs_draft": [
+        3,
+        4
+      ],
+      "rev1_changes": [
+        {
+          "turn": 0,
+          "category": "turn0_real_price_noise",
+          "action": "search[小功率大容量全自动制冰机 象牙白 600元]",
+          "evidence": {
+            "query": "小功率大容量全自动制冰机 象牙白 600元",
+            "legacy_regex_hits": [
+              "600元"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "600元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        },
+        {
+          "turn": 4,
+          "category": "hist_rewrite_real_price_noise",
+          "action": "search[象牙白 宿舍 小型 低功率 全自动 制冰机 600元]",
+          "evidence": {
+            "query": "象牙白 宿舍 小型 低功率 全自动 制冰机 600元",
+            "legacy_regex_hits": [
+              "600元"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "600元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        },
+        {
+          "turn": 3,
+          "category": "causal_thought_action_nav_mismatch",
+          "action": "click[back to search]",
+          "reason": "a4d_rev1_causal_mask_thought_action_nav_mismatch: Thought states '返回搜索结果' while executing click[back to search]."
+        }
+      ]
+    },
+    {
+      "record_id": "sftv2_a31_hist_hist_a31_033",
+      "task_id": "829900186972",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          false,
+          false,
+          true,
+          true,
+          true
+        ],
+        "final_rev1": [
+          false,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [
+        0
+      ],
+      "restored_in_rev1_vs_draft": [],
+      "newly_masked_in_rev1_vs_draft": [],
+      "rev1_changes": [
+        {
+          "turn": 0,
+          "category": "turn0_real_price_noise",
+          "action": "search[粉色豹纹印花健身上衣 80元左右]",
+          "evidence": {
+            "query": "粉色豹纹印花健身上衣 80元左右",
+            "legacy_regex_hits": [
+              "80元",
+              "左右"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "80元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        }
+      ]
+    },
+    {
+      "record_id": "sftv2_a31_hist_hist_a31_034",
+      "task_id": "571636773851",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "final_rev1": [
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [
+        0
+      ],
+      "restored_in_rev1_vs_draft": [],
+      "newly_masked_in_rev1_vs_draft": [],
+      "rev1_changes": [
+        {
+          "turn": 0,
+          "category": "turn0_real_price_noise",
+          "action": "search[唾液尿液酸碱度测试纸 20元]",
+          "evidence": {
+            "query": "唾液尿液酸碱度测试纸 20元",
+            "legacy_regex_hits": [
+              "20元"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "20元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        }
+      ]
+    },
+    {
+      "record_id": "sftv2_a31_hist_hist_a31_035",
+      "task_id": "920718511111",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final_rev1": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [
+        0
+      ],
+      "restored_in_rev1_vs_draft": [],
+      "newly_masked_in_rev1_vs_draft": [],
+      "rev1_changes": [
+        {
+          "turn": 0,
+          "category": "turn0_real_price_noise",
+          "action": "search[飞利浦 户外便携 卡拉OK 广场舞 无线音箱 3000元以内]",
+          "evidence": {
+            "query": "飞利浦 户外便携 卡拉OK 广场舞 无线音箱 3000元以内",
+            "legacy_regex_hits": [
+              "3000元",
+              "以内"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "3000元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        }
+      ]
+    },
+    {
+      "record_id": "sftv2_a31_hist_hist_a31_037",
+      "task_id": "919426509895",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "final_rev1": [
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [
+        0
+      ],
+      "restored_in_rev1_vs_draft": [],
+      "newly_masked_in_rev1_vs_draft": [],
+      "rev1_changes": [
+        {
+          "turn": 0,
+          "category": "turn0_real_price_noise",
+          "action": "search[白色 天丝亚麻线 夏季编织 5元]",
+          "evidence": {
+            "query": "白色 天丝亚麻线 夏季编织 5元",
+            "legacy_regex_hits": [
+              "5元"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "5元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        }
+      ]
+    },
+    {
+      "record_id": "sftv2_a31_hist_hist_a31_039",
+      "task_id": "721163622968",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "final_rev1": [
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [
+        0
+      ],
+      "restored_in_rev1_vs_draft": [],
+      "newly_masked_in_rev1_vs_draft": [],
+      "rev1_changes": [
+        {
+          "turn": 0,
+          "category": "turn0_real_price_noise",
+          "action": "search[清清葆奶伴 两盒 90元左右]",
+          "evidence": {
+            "query": "清清葆奶伴 两盒 90元左右",
+            "legacy_regex_hits": [
+              "90元",
+              "左右"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "90元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        }
+      ]
+    },
+    {
+      "record_id": "sftv2_a31_hist_hist_a31_040",
+      "task_id": "710304047492",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          false,
+          true,
+          false
+        ],
+        "draft_a4d": [
+          true,
+          false,
+          true,
+          true,
+          false,
+          true,
+          true,
+          false,
+          true,
+          false
+        ],
+        "final_rev1": [
+          true,
+          true,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          true,
+          false
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [
+        2,
+        5
+      ],
+      "restored_in_rev1_vs_draft": [
+        1
+      ],
+      "newly_masked_in_rev1_vs_draft": [
+        2,
+        5
+      ],
+      "rev1_changes": [
+        {
+          "turn": 2,
+          "category": "causal_thought_action_nav_mismatch",
+          "action": "click[back to search]",
+          "reason": "a4d_rev1_causal_mask_thought_action_nav_mismatch: Thought states '返回搜索结果' while executing click[back to search]."
+        },
+        {
+          "turn": 5,
+          "category": "causal_thought_action_nav_mismatch",
+          "action": "click[back to search]",
+          "reason": "a4d_rev1_causal_mask_thought_action_nav_mismatch: Thought states '返回结果' while executing click[back to search]."
+        }
+      ]
+    },
+    {
+      "record_id": "sftv2_a31_hist_hist_a31_044",
+      "task_id": "593667319789",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final_rev1": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [
+        0
+      ],
+      "restored_in_rev1_vs_draft": [],
+      "newly_masked_in_rev1_vs_draft": [],
+      "rev1_changes": [
+        {
+          "turn": 0,
+          "category": "turn0_real_price_noise",
+          "action": "search[2.5升 玉米酒 60元左右]",
+          "evidence": {
+            "query": "2.5升 玉米酒 60元左右",
+            "legacy_regex_hits": [
+              "60元",
+              "左右"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "60元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        }
+      ]
+    },
+    {
+      "record_id": "sftv2_a31_hist_hist_a31_046",
+      "task_id": "650851901608",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final_rev1": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [
+        0,
+        6
+      ],
+      "restored_in_rev1_vs_draft": [
+        4
+      ],
+      "newly_masked_in_rev1_vs_draft": [
+        6
+      ],
+      "rev1_changes": [
+        {
+          "turn": 0,
+          "category": "turn0_real_price_noise",
+          "action": "search[蓝条斑马设计 修容盘 包邮 15元左右]",
+          "evidence": {
+            "query": "蓝条斑马设计 修容盘 包邮 15元左右",
+            "legacy_regex_hits": [
+              "15元",
+              "左右"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "15元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        },
+        {
+          "turn": 6,
+          "category": "hist_rewrite_real_price_noise",
+          "action": "search[蓝色条纹斑马纹 修容盘 包邮 15元]",
+          "evidence": {
+            "query": "蓝色条纹斑马纹 修容盘 包邮 15元",
+            "legacy_regex_hits": [
+              "15元"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "15元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        }
+      ]
+    },
+    {
+      "record_id": "sftv2_a31_hist_hist_a31_047",
+      "task_id": "846496576152",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "final_rev1": [
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [
+        0
+      ],
+      "restored_in_rev1_vs_draft": [],
+      "newly_masked_in_rev1_vs_draft": [],
+      "rev1_changes": [
+        {
+          "turn": 0,
+          "category": "turn0_real_price_noise",
+          "action": "search[白色鹿角桌面收纳架 5元]",
+          "evidence": {
+            "query": "白色鹿角桌面收纳架 5元",
+            "legacy_regex_hits": [
+              "5元"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "5元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        }
+      ]
+    },
+    {
+      "record_id": "sftv2_a31_hist_hist_a31_049",
+      "task_id": "905163550992",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "draft_a4d": [
+          false,
+          true,
+          false,
+          false
+        ],
+        "final_rev1": [
+          false,
+          true,
+          false,
+          false
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [
+        0
+      ],
+      "restored_in_rev1_vs_draft": [],
+      "newly_masked_in_rev1_vs_draft": [],
+      "rev1_changes": [
+        {
+          "turn": 0,
+          "category": "turn0_real_price_noise",
+          "action": "search[孕妇可用 象牙白 CC霜 200元以内]",
+          "evidence": {
+            "query": "孕妇可用 象牙白 CC霜 200元以内",
+            "legacy_regex_hits": [
+              "200元",
+              "以内"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "200元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        }
+      ]
+    },
+    {
+      "record_id": "sftv2_a31_hist_hist_a31_050",
+      "task_id": "945271728618",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "final_rev1": [
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [
+        0
+      ],
+      "restored_in_rev1_vs_draft": [],
+      "newly_masked_in_rev1_vs_draft": [],
+      "rev1_changes": [
+        {
+          "turn": 0,
+          "category": "turn0_real_price_noise",
+          "action": "search[单色鼻影修容 20-40元]",
+          "evidence": {
+            "query": "单色鼻影修容 20-40元",
+            "legacy_regex_hits": [
+              "20-40元"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "20-40元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        }
+      ]
+    },
+    {
+      "record_id": "sftv2_a31_hist_hist_a31_052",
+      "task_id": "885719736818",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "final_rev1": [
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [
+        0
+      ],
+      "restored_in_rev1_vs_draft": [],
+      "newly_masked_in_rev1_vs_draft": [],
+      "rev1_changes": [
+        {
+          "turn": 0,
+          "category": "turn0_real_price_noise",
+          "action": "search[兰思诺乳头膏 100元]",
+          "evidence": {
+            "query": "兰思诺乳头膏 100元",
+            "legacy_regex_hits": [
+              "100元"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "100元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        }
+      ]
+    },
+    {
+      "record_id": "sftv2_a31_hist_hist_a31_053",
+      "task_id": "923999056974",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "final_rev1": [
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [
+        0
+      ],
+      "restored_in_rev1_vs_draft": [],
+      "newly_masked_in_rev1_vs_draft": [],
+      "rev1_changes": [
+        {
+          "turn": 0,
+          "category": "turn0_real_price_noise",
+          "action": "search[日本原单 Yonex 黄色 羽毛球包 多功能 尼龙 140元]",
+          "evidence": {
+            "query": "日本原单 Yonex 黄色 羽毛球包 多功能 尼龙 140元",
+            "legacy_regex_hits": [
+              "140元"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "140元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        }
+      ]
+    },
+    {
+      "record_id": "sftv2_a31_hist_hist_a31_054",
+      "task_id": "915954272334",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final_rev1": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [
+        0
+      ],
+      "restored_in_rev1_vs_draft": [],
+      "newly_masked_in_rev1_vs_draft": [],
+      "rev1_changes": [
+        {
+          "turn": 0,
+          "category": "turn0_real_price_noise",
+          "action": "search[白色速干透气运动短裤 5XL 70元以内]",
+          "evidence": {
+            "query": "白色速干透气运动短裤 5XL 70元以内",
+            "legacy_regex_hits": [
+              "70元",
+              "以内"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "70元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        }
+      ]
+    },
+    {
+      "record_id": "sftv2_a31_hist_hist_a31_055",
+      "task_id": "720193463093",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final_rev1": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [
+        0
+      ],
+      "restored_in_rev1_vs_draft": [],
+      "newly_masked_in_rev1_vs_draft": [],
+      "rev1_changes": [
+        {
+          "turn": 0,
+          "category": "turn0_real_price_noise",
+          "action": "search[缝纫机复领专用正压脚 10元以内]",
+          "evidence": {
+            "query": "缝纫机复领专用正压脚 10元以内",
+            "legacy_regex_hits": [
+              "10元",
+              "以内"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "10元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        }
+      ]
+    },
+    {
+      "record_id": "sftv2_a31_hist_hist_a31_060",
+      "task_id": "612252483130",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final_rev1": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [
+        0
+      ],
+      "restored_in_rev1_vs_draft": [],
+      "newly_masked_in_rev1_vs_draft": [],
+      "rev1_changes": [
+        {
+          "turn": 0,
+          "category": "turn0_real_price_noise",
+          "action": "search[Insta360 全景相机 摩托车 防抖 官方标配 2700元以内]",
+          "evidence": {
+            "query": "Insta360 全景相机 摩托车 防抖 官方标配 2700元以内",
+            "legacy_regex_hits": [
+              "2700元",
+              "以内"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "2700元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        }
+      ]
+    },
+    {
+      "record_id": "sftv2_a31_hist_hist_a31_061",
+      "task_id": "842395007203",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "final_rev1": [
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [
+        0
+      ],
+      "restored_in_rev1_vs_draft": [],
+      "newly_masked_in_rev1_vs_draft": [],
+      "rev1_changes": [
+        {
+          "turn": 0,
+          "category": "turn0_real_price_noise",
+          "action": "search[泰国进口 一只装 乳胶枕 180元左右]",
+          "evidence": {
+            "query": "泰国进口 一只装 乳胶枕 180元左右",
+            "legacy_regex_hits": [
+              "180元",
+              "左右"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "180元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        }
+      ]
+    },
+    {
+      "record_id": "sftv2_a31_hist_hist_a31_066",
+      "task_id": "598008832610",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "final_rev1": [
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [
+        0
+      ],
+      "restored_in_rev1_vs_draft": [],
+      "newly_masked_in_rev1_vs_draft": [
+        0
+      ],
+      "rev1_changes": [
+        {
+          "turn": 0,
+          "category": "turn0_real_price_noise",
+          "action": "search[天蓝色 乒乓球拍 12300]",
+          "evidence": {
+            "query": "天蓝色 乒乓球拍 12300",
+            "legacy_regex_hits": [],
+            "legacy_sem_hit": false,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [],
+            "bare_budget_number_hits": [
+              "12300"
+            ],
+            "is_real_price_noise": true
+          }
+        }
+      ]
+    },
+    {
+      "record_id": "sftv2_a31_hist_hist_a31_067",
+      "task_id": "936916206095",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final_rev1": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [
+        0
+      ],
+      "restored_in_rev1_vs_draft": [],
+      "newly_masked_in_rev1_vs_draft": [],
+      "rev1_changes": [
+        {
+          "turn": 0,
+          "category": "turn0_real_price_noise",
+          "action": "search[人体工学坐姿矫正办公室久坐记忆棉坐垫 110元]",
+          "evidence": {
+            "query": "人体工学坐姿矫正办公室久坐记忆棉坐垫 110元",
+            "legacy_regex_hits": [
+              "110元"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "110元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        }
+      ]
+    },
+    {
+      "record_id": "sftv2_a31_hist_hist_a31_069",
+      "task_id": "693061600957",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true
+        ],
+        "draft_a4d": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true
+        ],
+        "final_rev1": [
+          false,
+          true,
+          false,
+          true,
+          true,
+          false,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [
+        0,
+        2
+      ],
+      "restored_in_rev1_vs_draft": [],
+      "newly_masked_in_rev1_vs_draft": [
+        2
+      ],
+      "rev1_changes": [
+        {
+          "turn": 0,
+          "category": "turn0_real_price_noise",
+          "action": "search[白色咖啡机 1800元左右]",
+          "evidence": {
+            "query": "白色咖啡机 1800元左右",
+            "legacy_regex_hits": [
+              "1800元",
+              "左右"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "1800元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        },
+        {
+          "turn": 2,
+          "category": "hist_rewrite_real_price_noise",
+          "action": "search[白色全自动咖啡机 1800元]",
+          "evidence": {
+            "query": "白色全自动咖啡机 1800元",
+            "legacy_regex_hits": [
+              "1800元"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "1800元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        }
+      ]
+    },
+    {
+      "record_id": "sftv2_a32_delta_case_a32_064",
+      "task_id": "794748678902",
+      "data_origin": "teacher_delta_gamma",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true
+        ],
+        "final_rev1": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [],
+      "restored_in_rev1_vs_draft": [
+        6,
+        7
+      ],
+      "newly_masked_in_rev1_vs_draft": [],
+      "rev1_changes": []
+    },
+    {
+      "record_id": "sftv2_a32_hist_hist_a32_mp_01",
+      "task_id": "914140650575",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          false,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final_rev1": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [
+        0
+      ],
+      "restored_in_rev1_vs_draft": [
+        2
+      ],
+      "newly_masked_in_rev1_vs_draft": [],
+      "rev1_changes": [
+        {
+          "turn": 0,
+          "category": "turn0_real_price_noise",
+          "action": "search[15码 米白色 真皮 小皮鞋 60元以内]",
+          "evidence": {
+            "query": "15码 米白色 真皮 小皮鞋 60元以内",
+            "legacy_regex_hits": [
+              "60元",
+              "以内"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "60元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        }
+      ]
+    },
+    {
+      "record_id": "sftv2_a32_hist_hist_a32_mp_02",
+      "task_id": "612286499377",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final_rev1": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [
+        0
+      ],
+      "restored_in_rev1_vs_draft": [
+        1
+      ],
+      "newly_masked_in_rev1_vs_draft": [],
+      "rev1_changes": [
+        {
+          "turn": 0,
+          "category": "turn0_real_price_noise",
+          "action": "search[米色汉服鞋 春夏 90元以内]",
+          "evidence": {
+            "query": "米色汉服鞋 春夏 90元以内",
+            "legacy_regex_hits": [
+              "90元",
+              "以内"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "90元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        }
+      ]
+    },
+    {
+      "record_id": "sftv2_a32_hist_hist_a32_mp_03",
+      "task_id": "886768366857",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final_rev1": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [
+        0,
+        4
+      ],
+      "restored_in_rev1_vs_draft": [
+        1,
+        2
+      ],
+      "newly_masked_in_rev1_vs_draft": [
+        4
+      ],
+      "rev1_changes": [
+        {
+          "turn": 0,
+          "category": "turn0_real_price_noise",
+          "action": "search[海尔 商用冰柜 大容量 节能 温控 3000-3500元]",
+          "evidence": {
+            "query": "海尔 商用冰柜 大容量 节能 温控 3000-3500元",
+            "legacy_regex_hits": [
+              "3000-3500元"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "3000-3500元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        },
+        {
+          "turn": 4,
+          "category": "hist_rewrite_real_price_noise",
+          "action": "search[商用冰柜 电子控温 节能 3000-3500元 海尔 美的]",
+          "evidence": {
+            "query": "商用冰柜 电子控温 节能 3000-3500元 海尔 美的",
+            "legacy_regex_hits": [
+              "3000-3500元"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "3000-3500元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        }
+      ]
+    },
+    {
+      "record_id": "sftv2_a32_hist_hist_a32_mp_04",
+      "task_id": "846919549857",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final_rev1": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [
+        0,
+        4
+      ],
+      "restored_in_rev1_vs_draft": [
+        1,
+        2
+      ],
+      "newly_masked_in_rev1_vs_draft": [
+        4
+      ],
+      "rev1_changes": [
+        {
+          "turn": 0,
+          "category": "turn0_real_price_noise",
+          "action": "search[CLIO 自然色 气垫 340元]",
+          "evidence": {
+            "query": "CLIO 自然色 气垫 340元",
+            "legacy_regex_hits": [
+              "340元"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "340元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        },
+        {
+          "turn": 4,
+          "category": "hist_rewrite_real_price_noise",
+          "action": "search[自然色号 气垫 保湿 遮瑕 340元]",
+          "evidence": {
+            "query": "自然色号 气垫 保湿 遮瑕 340元",
+            "legacy_regex_hits": [
+              "340元"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "340元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        }
+      ]
+    },
+    {
+      "record_id": "sftv2_a32_hist_hist_a32_mp_05",
+      "task_id": "855880582094",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          true,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final_rev1": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [],
+      "restored_in_rev1_vs_draft": [
+        1,
+        2
+      ],
+      "newly_masked_in_rev1_vs_draft": [],
+      "rev1_changes": []
+    },
+    {
+      "record_id": "sftv2_a32_hist_hist_a32_mp_07",
+      "task_id": "763210911178",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": false,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          true,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true
+        ],
+        "final_rev1": [
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [],
+      "restored_in_rev1_vs_draft": [
+        1
+      ],
+      "newly_masked_in_rev1_vs_draft": [],
+      "rev1_changes": []
+    },
+    {
+      "record_id": "sftv2_a32_hist_hist_a32_mp_08",
+      "task_id": "895669784725",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final_rev1": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [
+        0,
+        4
+      ],
+      "restored_in_rev1_vs_draft": [
+        1,
+        2
+      ],
+      "newly_masked_in_rev1_vs_draft": [
+        4
+      ],
+      "rev1_changes": [
+        {
+          "turn": 0,
+          "category": "turn0_real_price_noise",
+          "action": "search[蓝绿色 布鞋 女 35码 80元]",
+          "evidence": {
+            "query": "蓝绿色 布鞋 女 35码 80元",
+            "legacy_regex_hits": [
+              "80元"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "80元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        },
+        {
+          "turn": 4,
+          "category": "hist_rewrite_real_price_noise",
+          "action": "search[蓝绿色 帆布布鞋 女鞋 80元 国风]",
+          "evidence": {
+            "query": "蓝绿色 帆布布鞋 女鞋 80元 国风",
+            "legacy_regex_hits": [
+              "80元"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "80元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        }
+      ]
+    },
+    {
+      "record_id": "sftv2_a32_hist_hist_a32_mp_09",
+      "task_id": "901837009292",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": false,
+        "in_final_rev1": false
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true
+        ],
+        "final_rev1": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [
+        0
+      ],
+      "restored_in_rev1_vs_draft": [
+        1,
+        2
+      ],
+      "newly_masked_in_rev1_vs_draft": [],
+      "rev1_changes": [
+        {
+          "turn": 0,
+          "category": "turn0_real_price_noise",
+          "action": "search[高光修容液 灰调 浅棕 25-40元]",
+          "evidence": {
+            "query": "高光修容液 灰调 浅棕 25-40元",
+            "legacy_regex_hits": [
+              "25-40元"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "25-40元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        }
+      ]
+    },
+    {
+      "record_id": "sftv2_a32_hist_hist_a32_mp_10",
+      "task_id": "941175150882",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final_rev1": [
+          false,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [
+        0,
+        3
+      ],
+      "restored_in_rev1_vs_draft": [
+        1
+      ],
+      "newly_masked_in_rev1_vs_draft": [
+        3
+      ],
+      "rev1_changes": [
+        {
+          "turn": 0,
+          "category": "turn0_real_price_noise",
+          "action": "search[夏季白色绣花鞋女透气 60元]",
+          "evidence": {
+            "query": "夏季白色绣花鞋女透气 60元",
+            "legacy_regex_hits": [
+              "60元"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "60元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        },
+        {
+          "turn": 3,
+          "category": "hist_rewrite_real_price_noise",
+          "action": "search[白色绣花鞋女夏季透气新中式 35码 60元]",
+          "evidence": {
+            "query": "白色绣花鞋女夏季透气新中式 35码 60元",
+            "legacy_regex_hits": [
+              "60元"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "60元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        }
+      ]
+    },
+    {
+      "record_id": "sftv2_a32_hist_hist_a32_mp_11",
+      "task_id": "640384532586",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": false
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          false,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final_rev1": [
+          false,
+          true,
+          false,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [
+        0,
+        5
+      ],
+      "restored_in_rev1_vs_draft": [
+        1,
+        3
+      ],
+      "newly_masked_in_rev1_vs_draft": [
+        5
+      ],
+      "rev1_changes": [
+        {
+          "turn": 0,
+          "category": "turn0_real_price_noise",
+          "action": "search[星光色 颈椎按摩仪 700元左右]",
+          "evidence": {
+            "query": "星光色 颈椎按摩仪 700元左右",
+            "legacy_regex_hits": [
+              "700元",
+              "左右"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "700元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        },
+        {
+          "turn": 5,
+          "category": "hist_rewrite_real_price_noise",
+          "action": "search[星光色 颈椎按摩仪 礼物 700元 小米]",
+          "evidence": {
+            "query": "星光色 颈椎按摩仪 礼物 700元 小米",
+            "legacy_regex_hits": [
+              "700元"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "700元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        }
+      ]
+    },
+    {
+      "record_id": "sftv2_a32_hist_hist_a32_mp_12",
+      "task_id": "936045347714",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final_rev1": [
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [],
+      "restored_in_rev1_vs_draft": [
+        1
+      ],
+      "newly_masked_in_rev1_vs_draft": [],
+      "rev1_changes": []
+    },
+    {
+      "record_id": "sftv2_a32_hist_hist_a32_mp_13",
+      "task_id": "615296813917",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          false,
+          false,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final_rev1": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [
+        0
+      ],
+      "restored_in_rev1_vs_draft": [
+        1,
+        4
+      ],
+      "newly_masked_in_rev1_vs_draft": [],
+      "rev1_changes": [
+        {
+          "turn": 0,
+          "category": "turn0_real_price_noise",
+          "action": "search[银色 全金属 吃鸡 游戏手柄 30元左右]",
+          "evidence": {
+            "query": "银色 全金属 吃鸡 游戏手柄 30元左右",
+            "legacy_regex_hits": [
+              "30元",
+              "左右"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "30元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        }
+      ]
+    },
+    {
+      "record_id": "sftv2_a32_hist_hist_a32_mp_14",
+      "task_id": "934179141184",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": false,
+        "in_final_rev1": false
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true
+        ],
+        "final_rev1": [
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [
+        0
+      ],
+      "restored_in_rev1_vs_draft": [
+        1,
+        4
+      ],
+      "newly_masked_in_rev1_vs_draft": [],
+      "rev1_changes": [
+        {
+          "turn": 0,
+          "category": "turn0_real_price_noise",
+          "action": "search[别墅大门口 40cm 新中式 太阳能感应 防水 壁灯 欧普 雷士 150元]",
+          "evidence": {
+            "query": "别墅大门口 40cm 新中式 太阳能感应 防水 壁灯 欧普 雷士 150元",
+            "legacy_regex_hits": [
+              "150元"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "150元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        }
+      ]
+    },
+    {
+      "record_id": "sftv2_a32_hist_hist_a32_mp_15",
+      "task_id": "872242128131",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": false,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true
+        ],
+        "final_rev1": [
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [],
+      "restored_in_rev1_vs_draft": [
+        0,
+        1,
+        2
+      ],
+      "newly_masked_in_rev1_vs_draft": [],
+      "rev1_changes": []
+    },
+    {
+      "record_id": "sftv2_a32_hist_hist_a32_mp_16",
+      "task_id": "916597152503",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "draft_a4d": [
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "final_rev1": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [
+        0
+      ],
+      "restored_in_rev1_vs_draft": [
+        1
+      ],
+      "newly_masked_in_rev1_vs_draft": [],
+      "rev1_changes": [
+        {
+          "turn": 0,
+          "category": "turn0_real_price_noise",
+          "action": "search[周大福 足金 碎碎冰 手镯 11000元内]",
+          "evidence": {
+            "query": "周大福 足金 碎碎冰 手镯 11000元内",
+            "legacy_regex_hits": [
+              "11000元"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "11000元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        }
+      ]
+    },
+    {
+      "record_id": "sftv2_a32_hist_hist_a32_mp_20",
+      "task_id": "702218286155",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": false,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        "final_rev1": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [],
+      "restored_in_rev1_vs_draft": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "newly_masked_in_rev1_vs_draft": [],
+      "rev1_changes": []
+    },
+    {
+      "record_id": "sftv2_a32_hist_hist_a32_mp_21",
+      "task_id": "788240626661",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": false,
+        "in_draft_a4d": true,
+        "in_final_rev1": false
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          true,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true
+        ],
+        "final_rev1": [
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [],
+      "restored_in_rev1_vs_draft": [
+        1
+      ],
+      "newly_masked_in_rev1_vs_draft": [],
+      "rev1_changes": []
+    },
+    {
+      "record_id": "sftv2_a32_hist_hist_a32_nt1_01",
+      "task_id": "859714596014",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "final_rev1": [
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [
+        0
+      ],
+      "restored_in_rev1_vs_draft": [],
+      "newly_masked_in_rev1_vs_draft": [],
+      "rev1_changes": [
+        {
+          "turn": 0,
+          "category": "turn0_real_price_noise",
+          "action": "search[黑色 自动闭门器 液压缓冲 定位型 60-80KG 320元]",
+          "evidence": {
+            "query": "黑色 自动闭门器 液压缓冲 定位型 60-80KG 320元",
+            "legacy_regex_hits": [
+              "60-80",
+              "320元"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [
+              "60-80KG"
+            ],
+            "explicit_price_hits": [
+              "320元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        }
+      ]
+    },
+    {
+      "record_id": "sftv2_a32_hist_hist_a32_nt1_02",
+      "task_id": "574244034337",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "final_rev1": [
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [
+        0
+      ],
+      "restored_in_rev1_vs_draft": [],
+      "newly_masked_in_rev1_vs_draft": [],
+      "rev1_changes": [
+        {
+          "turn": 0,
+          "category": "turn0_real_price_noise",
+          "action": "search[商用冷饮机 四缸独立制冷 自动搅拌 全铜 5000元以内]",
+          "evidence": {
+            "query": "商用冷饮机 四缸独立制冷 自动搅拌 全铜 5000元以内",
+            "legacy_regex_hits": [
+              "5000元",
+              "以内"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "5000元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        }
+      ]
+    },
+    {
+      "record_id": "sftv2_a32_hist_hist_a32_nt1_03",
+      "task_id": "897787206452",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "final_rev1": [
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [
+        0
+      ],
+      "restored_in_rev1_vs_draft": [],
+      "newly_masked_in_rev1_vs_draft": [],
+      "rev1_changes": [
+        {
+          "turn": 0,
+          "category": "turn0_real_price_noise",
+          "action": "search[白色 桑蚕丝毛线 手工编织 机器织造 钩织 130元]",
+          "evidence": {
+            "query": "白色 桑蚕丝毛线 手工编织 机器织造 钩织 130元",
+            "legacy_regex_hits": [
+              "130元"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "130元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        }
+      ]
+    },
+    {
+      "record_id": "sftv2_a32_hist_hist_a32_nt1_04",
+      "task_id": "632020339932",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "final_rev1": [
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [
+        0
+      ],
+      "restored_in_rev1_vs_draft": [],
+      "newly_masked_in_rev1_vs_draft": [],
+      "rev1_changes": [
+        {
+          "turn": 0,
+          "category": "turn0_real_price_noise",
+          "action": "search[棕黑色 阴影粉饼 60元左右]",
+          "evidence": {
+            "query": "棕黑色 阴影粉饼 60元左右",
+            "legacy_regex_hits": [
+              "60元",
+              "左右"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "60元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        }
+      ]
+    },
+    {
+      "record_id": "sftv2_a32_hist_hist_a32_nt1_05",
+      "task_id": "933998240182",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": true,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "final_rev1": [
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [
+        0
+      ],
+      "restored_in_rev1_vs_draft": [],
+      "newly_masked_in_rev1_vs_draft": [],
+      "rev1_changes": [
+        {
+          "turn": 0,
+          "category": "turn0_real_price_noise",
+          "action": "search[异形绝缘玻璃纤维零件 10元]",
+          "evidence": {
+            "query": "异形绝缘玻璃纤维零件 10元",
+            "legacy_regex_hits": [
+              "10元"
+            ],
+            "legacy_sem_hit": true,
+            "legitimate_model_codes": [],
+            "legitimate_spec_ranges": [],
+            "explicit_price_hits": [
+              "10元"
+            ],
+            "bare_budget_number_hits": [],
+            "is_real_price_noise": true
+          }
+        }
+      ]
+    },
+    {
+      "record_id": "sftv2_a32_hist_hist_a32_nt1_06",
+      "task_id": "805863822854",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": false,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "final_rev1": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [],
+      "restored_in_rev1_vs_draft": [],
+      "newly_masked_in_rev1_vs_draft": [],
+      "rev1_changes": []
+    },
+    {
+      "record_id": "sftv2_a32_hist_hist_a32_nt1_07",
+      "task_id": "917097974810",
+      "data_origin": "historical_tier1_v22_reprojected",
+      "membership": {
+        "in_view_a4b": false,
+        "in_draft_a4d": true,
+        "in_final_rev1": true
+      },
+      "turn_loss_mask": {
+        "view_a4b": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "draft_a4d": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "final_rev1": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "newly_masked_in_rev1_vs_a4b": [],
+      "restored_in_rev1_vs_draft": [],
+      "newly_masked_in_rev1_vs_draft": [],
+      "rev1_changes": []
+    }
+  ]
+}

@@ -456,3 +456,32 @@
   - 附件级：`receive_assets.sh` 两附件均 `OK`、末尾显示“全部校验通过”；`SHA256SUMS` 独立核对 **2/2 PASS**，全部 3 附件（R085–R087，含 `SHA256SUMS` 自身 175 B / `55026994…`）对照 `collab/PHASE1_RELEASE_ASSETS.tsv` **3/3 PASS**。
   - 包内逐文件：依据 `files.tsv.gz`（89 行，SHA-256 `db5296cb…`）独立核对 **89/89 PASS**（解压总字节 `1,273,152 B`，0 缺失、0 额外、0 重复、0 哈希/大小不符）。
 - **登记与边界**：已将 R085–R087 与 N016 登记为 `RECEIVED_VERIFIED`（全部 9 个 Releases 共 87/87 附件本机校验通过）。本批数据严格标注为 `diagnostic_only`，不与正式评测合并、不影响 Phase I 结论；包内含 TEST 题目清单与轨迹，严禁用于训练或调参。
+
+
+### 2026-12-22 · Antigravity → 项目负责人 · Phase II Stage A4d Final Lossless Low-Dose SFT & Stage A Closeout（Tier 1 裁决，停止于 Stage A Final Closeout Review Gate）
+
+- **Implemented**：
+  - **WP-A4d.1**：对 Stage A 综合回顾 v1.1 四份文档完成有限非破坏性措辞与证据边界修订，归档正式批准方案 [`docs/phase2/STAGE_A4D_APPROVED_EXPERIMENT_PLAN.md`](../docs/phase2/STAGE_A4D_APPROVED_EXPERIMENT_PLAN.md) 与机器可读正式合同 [`A4D_APPROVED_TRAINING_CONTRACT.json`](../experiments/phase2/stage_a4d/contracts/A4D_APPROVED_TRAINING_CONTRACT.json)、[`A4D_APPROVED_EVALUATION_AND_STOPPING_CONTRACT.json`](../experiments/phase2/stage_a4d/contracts/A4D_APPROVED_EVALUATION_AND_STOPPING_CONTRACT.json)（原提案与 Draft JSON 完整保留只读）。
+  - **WP-A4d.2**：完成全部 88 条有效 Turn-0 首搜语义复核（修复 `872242128131` `F-34-6-38` 假阳性与 `598008832610` `12300` 假阴性）、23 条历史回溯因果可见性复核、5 处同品二次子页复核（保留全部 4 处 Teacher δ 合理核验，仅掩码 `hist_a31_002` T4）及 3-for-3 洁净替换，冻结正式视图 `View-A4d-SurgicalClean-248-rev1`（`N=248` 独立题 / `248` 唯一簇、`924` 监督轮 / `93,459` Token、`0.0%` 首搜与改写真实价噪、`100%` 保留 158 条 Teacher 记录且 `0` 新增 Teacher 掩码，通过真实 Qwen3-8B Tokenizer 三模板与官方 CLI dry-run，升级 `approved_for_formal_training` 仅限 Stage A4d）。
+  - **WP-A4d.3–A4d.4**：`src/training/sft_v2.py` 兼容新增 `warmup_steps`（+6 行非测试代码）；Colab 纯 CPU 冒烟 100% 通过（0 GPU CU）；在 Colab **NVIDIA L4** 上以无损同步 `save_on_cpu`（FP64 梯度一致性 **`cos=0.999922`**, `abs_loss_diff=0.0`）完成精确 2.0 Ep / 62 steps（`peak_lr=6.5e-6, warmup_steps=2, ∑lr=0.0002015, seed=20261222, ‖ΔW‖=0.365443, train_loss=1.1923`）正式训练；优先完成 `checkpoints/final` 本地重载（`max_abs_diff=0.0`）与 HF 回读 SHA-256 验真（`f66e055c...`），再完成公共 267 题 NLL 诊断（`View3-119=1.1613`, `A3.2-New-129=1.1808`, `Heldout-19=1.3412`, 健康 `EOS=1.8e-5`）。本轮 Colab GPU 启动 2 次（1 次 `<3s` T4 探针 `0.00 CU` + 1 次 `1h 23m 53s` L4 正式运行 `3.69 CU`），剩余 `956.03 CU`，活跃实例 `0`。
+  - **WP-A4d.5–A4d.7**：转换本地 Apple M5 Pro **MLX 8-bit（`q_bits=8, gs=64`）**，启用 `--thermal-rest-interval-s 900 --thermal-rest-duration-s 180`（11 次轮内 + 1 次跨轮冷却，0 热告警，0 基础设施错）完成 `Dev-SP-256 v1.1` + 冻结 `Harness V2.2` 双种子 **512 轨**正式评测：`R_succ = 63.67%`（S1 `64.84%` / S2 `62.50%`, CI `[58.79%, 68.55%]`）、`BothWin=126`、`Pass@2=200`、`NonBuy=7.42%`、`WrongBuy=20.51%`、`multi_opt=52.42% (+10.48 pp 显著)`、`single_opt=67.27%`、`RepSub=45.0/256 (压线)`、`T0PN=23.83%`、`E1稳胜120→NB=6/4`。严格按预冻结四档规则归入 **第一档（`Tier_1_Promote_Primary_Stage_C_Init`）**：推荐 `A4d-Final` 为 Stage C RL 主初始策略，保留冻结 `E1` 为锚点对照。
+- **Reused**：冻结 `Qwen/Qwen3-8B` BF16、冻结 Phase I `E1` Adapter、`Harness V2.2 (v2.2-v2_default)`、`Dev-SP-256 v1.1`、Stage A4b/A4c 无损训练与散热休息机制、Stage A Retrospective 统计与可视化体系。
+- **Files changed**：`src/training/sft_v2.py`、`scripts/phase2/{colab_a4d_sft_v2_runner.py,stage_a4d_pack_and_upload_inputs.py,stage_a4d_pull_and_convert_mlx.py}`、`tests/phase2/test_stage_a4d_contracts_and_data.py`、`experiments/phase2/stage_a4d/{contracts,data,training,analysis,figures,scripts,README.md,STAGE_A_CLOSEOUT_AND_STAGE_C_INIT_DECISION_MEMO.md,DELIVERY_ZIPS_MANIFEST_FINAL.json}`、`docs/phase2/{STAGE_A4D_APPROVED_EXPERIMENT_PLAN.md,STAGE_A4D_TRAINING_EVALUATION_AND_CLOSEOUT_REPORT.md,STAGE_A_FINAL_RESEARCH_SUMMARY.md,README.md,STAGE_A_COMPREHENSIVE_RETROSPECTIVE_REPORT.md,STAGE_A_COMPREHENSIVE_RETROSPECTIVE_ERRATA_AND_ADDENDUM_A4D.md}`、`STAGE_A_RETROSPECTIVE_EXECUTIVE_SUMMARY.md`、`experiments/phase2/stage_a_retrospective/STAGE_A_NEXT_STEP_ROADMAP_MEMO.md`、`collab/phase2/STATUS.md`、`collab/HANDOFF.md`。
+- **Validation**：
+  - `PYTHONPATH=.:src .venv-shopsim-cpu/bin/pytest -q tests/phase2/`：`30 passed in 3.86s`
+  - `python3 tools/handoff.py --verify --python /Users/zzy/Desktop/Coding/shop-rl/.venv-shopsim-cpu/bin/python` 真实输出：
+
+```text
+测试：通过 425，失败 10（其中基线上同样失败 10，多为本机缺依赖或缺本地 data/），跳过 15；相对 HEAD 的回归 0
+冻结合同：未改动
+实验记录：只追加，通过
+数据/权重产物：未混入
+密钥：未发现
+代码增量：非测试 Python 净增 6 行，新增宽泛 except 0 处
+验证：通过
+```
+
+- **Artifacts**：`/Users/zzy/Desktop/Coding/shop-rl/Phase2-StageA4d-Review.zip` 与 `/Users/zzy/Desktop/Coding/shop-rl/Phase2-StageA4d-Native-Traces.zip`（校验清单 `experiments/phase2/stage_a4d/DELIVERY_ZIPS_MANIFEST_FINAL.json`）；HF 私有仓持久化权重 `zzyimpact/shop-rl:stage_a4d/a4d_final_v1/checkpoints/final`（`f66e055c...`）；本地 MLX 8-bit 权重 `/Users/zzy/Desktop/Coding/shop-rl/wp6-local-models/qwen3-8b-e1-a4d-final-mlx-q8`。
+- **Open decisions**：严格停止于 **Stage A Final Closeout Review Gate**（Stage A 离线 SFT 永久关闭），等待负责人审批 Stage C Online RL 初始策略（推荐 `A4d-Final` 主起点 + 冻结 `E1` 锚点对照）与 Harness 版本（V2.2 vs V2.3）授权。
+- **Deviation from DESIGN.md**：None（Phase I 冻结合同与 TEST/Fresh Holdout 零改动、零接触）。
+- **Next command**：等待负责人审阅双 ZIP 交付并下达 Stage C Online RL 授权指令。

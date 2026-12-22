@@ -1,0 +1,349 @@
+{
+  "schema_version": "stage-a4d-wp2-3template-dry-run-v1",
+  "view_id": "View-A4d-SurgicalClean-248-rev1",
+  "approval_status": "approved_for_formal_training",
+  "approved_scope": "stage_a4d_final_lossless_low_dose_sft_only",
+  "files_sha256": {
+    "master_pool_a4d_surgical_clean_rev1.jsonl": "6c0bc62e01d998c5921ec6d77ecb25f955ecd78ce5bff0d12326dfce230dbea1",
+    "selection_manifest_view_a4d_surgical_clean_248_rev1.json": "928bd5195af92341548f2fcc88fef0b58e8f47f242971308f1f015a363084959",
+    "governance_registry": "ffcd13ebe355bcfef440572552125a0f4fbc8308f74b608955e722bc2330a889"
+  },
+  "unique_tasks": 248,
+  "unique_title_clusters": 248,
+  "heldout_19_overlap": 0,
+  "unresolved_substantive_defects": 0,
+  "all_masked_samples": 0,
+  "governance_report": {
+    "status": "passed",
+    "violation_count": 0,
+    "checked_count": 248,
+    "unique_task_count": 248,
+    "governance_registry_path": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/governance/task_governance_registry.csv.gz",
+    "governance_registry_sha256": "ffcd13ebe355bcfef440572552125a0f4fbc8308f74b608955e722bc2330a889",
+    "allow_converted_single": false,
+    "verified_converted_single_count": 0,
+    "role_counts": {
+      "train_pool_v2_official_sp": 248
+    },
+    "master_pool_path": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a4d/data/master_pool_a4d_surgical_clean_rev1.jsonl",
+    "master_pool_sha256": "6c0bc62e01d998c5921ec6d77ecb25f955ecd78ce5bff0d12326dfce230dbea1",
+    "master_pool_sha256_bound": true,
+    "selection_manifest_path": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a4d/data/selection_manifest_view_a4d_surgical_clean_248_rev1.json",
+    "selection_manifest_sha256": "928bd5195af92341548f2fcc88fef0b58e8f47f242971308f1f015a363084959",
+    "manifest_approval_status": "approved_for_formal_training",
+    "require_formal_approval": true
+  },
+  "three_template_dry_run": {
+    "empty_think_all_turns": {
+      "samples": 248,
+      "unique_tasks": 248,
+      "unique_native_lineages": 248,
+      "supervised_turns": 924,
+      "masked_turns": 512,
+      "supervised_tokens": 93459,
+      "thought_tokens": 80716,
+      "action_tokens": 11819,
+      "eos_tokens": 924,
+      "total_input_tokens": 1312768,
+      "max_seq_len": 18767,
+      "rejected_over_length_count": 0,
+      "projected_view_sha256": "079a375cc6fe8b9da250179c380b0685290aa65b0731d7e3f61cfd5cc26ccfdc",
+      "by_data_origin": {
+        "teacher_alpha": {
+          "samples": 56,
+          "supervised_turns": 56,
+          "supervised_tokens": 10861,
+          "sample_share_pct": 22.58,
+          "nominal_supervised_token_share_pct": 11.62
+        },
+        "teacher_delta": {
+          "samples": 78,
+          "supervised_turns": 340,
+          "supervised_tokens": 40326,
+          "sample_share_pct": 31.45,
+          "nominal_supervised_token_share_pct": 43.15
+        },
+        "teacher_delta_gamma": {
+          "samples": 24,
+          "supervised_turns": 145,
+          "supervised_tokens": 15963,
+          "sample_share_pct": 9.68,
+          "nominal_supervised_token_share_pct": 17.08
+        },
+        "historical_tier1_v22_reprojected": {
+          "samples": 90,
+          "supervised_turns": 383,
+          "supervised_tokens": 26309,
+          "sample_share_pct": 36.29,
+          "nominal_supervised_token_share_pct": 28.15
+        }
+      },
+      "by_sample_type": {
+        "single_step_patch": {
+          "samples": 56,
+          "supervised_turns": 56,
+          "supervised_tokens": 10861,
+          "sample_share_pct": 22.58,
+          "nominal_supervised_token_share_pct": 11.62
+        },
+        "multi_step_recovery": {
+          "samples": 102,
+          "supervised_turns": 485,
+          "supervised_tokens": 56289,
+          "sample_share_pct": 41.13,
+          "nominal_supervised_token_share_pct": 60.23
+        },
+        "historical_anchor_v22_reprojected": {
+          "samples": 90,
+          "supervised_turns": 383,
+          "supervised_tokens": 26309,
+          "sample_share_pct": 36.29,
+          "nominal_supervised_token_share_pct": 28.15
+        }
+      }
+    },
+    "no_think": {
+      "samples": 248,
+      "unique_tasks": 248,
+      "unique_native_lineages": 248,
+      "supervised_turns": 924,
+      "masked_turns": 512,
+      "supervised_tokens": 93459,
+      "thought_tokens": 80716,
+      "action_tokens": 11819,
+      "eos_tokens": 924,
+      "total_input_tokens": 1307060,
+      "max_seq_len": 18679,
+      "rejected_over_length_count": 0,
+      "projected_view_sha256": "edd50b8526ea77f6ea49da17bcbc1fbfb54402a85dbfbf5d12db6f440c2be18d",
+      "by_data_origin": {
+        "teacher_alpha": {
+          "samples": 56,
+          "supervised_turns": 56,
+          "supervised_tokens": 10861,
+          "sample_share_pct": 22.58,
+          "nominal_supervised_token_share_pct": 11.62
+        },
+        "teacher_delta": {
+          "samples": 78,
+          "supervised_turns": 340,
+          "supervised_tokens": 40326,
+          "sample_share_pct": 31.45,
+          "nominal_supervised_token_share_pct": 43.15
+        },
+        "teacher_delta_gamma": {
+          "samples": 24,
+          "supervised_turns": 145,
+          "supervised_tokens": 15963,
+          "sample_share_pct": 9.68,
+          "nominal_supervised_token_share_pct": 17.08
+        },
+        "historical_tier1_v22_reprojected": {
+          "samples": 90,
+          "supervised_turns": 383,
+          "supervised_tokens": 26309,
+          "sample_share_pct": 36.29,
+          "nominal_supervised_token_share_pct": 28.15
+        }
+      },
+      "by_sample_type": {
+        "single_step_patch": {
+          "samples": 56,
+          "supervised_turns": 56,
+          "supervised_tokens": 10861,
+          "sample_share_pct": 22.58,
+          "nominal_supervised_token_share_pct": 11.62
+        },
+        "multi_step_recovery": {
+          "samples": 102,
+          "supervised_turns": 485,
+          "supervised_tokens": 56289,
+          "sample_share_pct": 41.13,
+          "nominal_supervised_token_share_pct": 60.23
+        },
+        "historical_anchor_v22_reprojected": {
+          "samples": 90,
+          "supervised_turns": 383,
+          "supervised_tokens": 26309,
+          "sample_share_pct": 36.29,
+          "nominal_supervised_token_share_pct": 28.15
+        }
+      }
+    },
+    "eval_policy_last_turn_only": {
+      "samples": 248,
+      "unique_tasks": 248,
+      "unique_native_lineages": 248,
+      "supervised_turns": 924,
+      "masked_turns": 512,
+      "supervised_tokens": 93459,
+      "thought_tokens": 80716,
+      "action_tokens": 11819,
+      "eos_tokens": 924,
+      "total_input_tokens": 1308020,
+      "max_seq_len": 18683,
+      "rejected_over_length_count": 0,
+      "projected_view_sha256": "69afa25d7f5844a3df5ec2a90195678d5289fbc44ce62dfaff2b40e0d0190909",
+      "by_data_origin": {
+        "teacher_alpha": {
+          "samples": 56,
+          "supervised_turns": 56,
+          "supervised_tokens": 10861,
+          "sample_share_pct": 22.58,
+          "nominal_supervised_token_share_pct": 11.62
+        },
+        "teacher_delta": {
+          "samples": 78,
+          "supervised_turns": 340,
+          "supervised_tokens": 40326,
+          "sample_share_pct": 31.45,
+          "nominal_supervised_token_share_pct": 43.15
+        },
+        "teacher_delta_gamma": {
+          "samples": 24,
+          "supervised_turns": 145,
+          "supervised_tokens": 15963,
+          "sample_share_pct": 9.68,
+          "nominal_supervised_token_share_pct": 17.08
+        },
+        "historical_tier1_v22_reprojected": {
+          "samples": 90,
+          "supervised_turns": 383,
+          "supervised_tokens": 26309,
+          "sample_share_pct": 36.29,
+          "nominal_supervised_token_share_pct": 28.15
+        }
+      },
+      "by_sample_type": {
+        "single_step_patch": {
+          "samples": 56,
+          "supervised_turns": 56,
+          "supervised_tokens": 10861,
+          "sample_share_pct": 22.58,
+          "nominal_supervised_token_share_pct": 11.62
+        },
+        "multi_step_recovery": {
+          "samples": 102,
+          "supervised_turns": 485,
+          "supervised_tokens": 56289,
+          "sample_share_pct": 41.13,
+          "nominal_supervised_token_share_pct": 60.23
+        },
+        "historical_anchor_v22_reprojected": {
+          "samples": 90,
+          "supervised_turns": 383,
+          "supervised_tokens": 26309,
+          "sample_share_pct": 36.29,
+          "nominal_supervised_token_share_pct": 28.15
+        }
+      }
+    }
+  },
+  "final_view_profile": {
+    "unique_tasks": 248,
+    "samples": 248,
+    "steps_per_epoch_effbs8": 31.0,
+    "supervised_turns": 924,
+    "masked_turns": 512,
+    "supervised_tokens": 93459,
+    "thought_tokens": 80716,
+    "thought_token_pct": 86.37,
+    "action_tokens": 11819,
+    "action_token_pct": 12.65,
+    "eos_tokens": 924,
+    "eos_token_pct": 0.99,
+    "total_input_tokens": 1312768,
+    "max_seq_len_tokens": 18767,
+    "rejected_over_length_count": 0,
+    "projected_view_sha256_empty_think": "079a375cc6fe8b9da250179c380b0685290aa65b0731d7e3f61cfd5cc26ccfdc",
+    "by_data_origin": {
+      "teacher_alpha": {
+        "samples": 56,
+        "supervised_turns": 56,
+        "supervised_tokens": 10861,
+        "sample_share_pct": 22.58,
+        "nominal_supervised_token_share_pct": 11.62
+      },
+      "teacher_delta": {
+        "samples": 78,
+        "supervised_turns": 340,
+        "supervised_tokens": 40326,
+        "sample_share_pct": 31.45,
+        "nominal_supervised_token_share_pct": 43.15
+      },
+      "teacher_delta_gamma": {
+        "samples": 24,
+        "supervised_turns": 145,
+        "supervised_tokens": 15963,
+        "sample_share_pct": 9.68,
+        "nominal_supervised_token_share_pct": 17.08
+      },
+      "historical_tier1_v22_reprojected": {
+        "samples": 90,
+        "supervised_turns": 383,
+        "supervised_tokens": 26309,
+        "sample_share_pct": 36.29,
+        "nominal_supervised_token_share_pct": 28.15
+      }
+    },
+    "supervised_turns_by_origin": {
+      "teacher_alpha": 56,
+      "teacher_delta": 340,
+      "teacher_delta_gamma": 145,
+      "historical_tier1_v22_reprojected": 383
+    },
+    "records_with_supervised_buy": 184,
+    "records_with_supervised_buy_pct": 74.19,
+    "turn0_initial_search_audit": {
+      "active_supervised_turn0_count": 36,
+      "active_supervised_real_price_noise_count": 0,
+      "active_supervised_real_price_noise_pct": 0.0,
+      "active_supervised_legacy_regex_hits": 1,
+      "masked_prefix_turn0_count": 212,
+      "masked_prefix_turn0_with_real_price_noise": 132,
+      "disclaimer": "Masking Turn-0 sets labels=-100 (zero loss gradient), while preserving authentic search queries in masked prefix context; cleaning Turn-0 supervision does not guarantee zero price noise during free inference."
+    },
+    "query_rewrite_audit": {
+      "active_supervised_rewrite_count": 54,
+      "active_supervised_rewrite_real_price_noise_count": 0,
+      "active_supervised_rewrite_real_price_noise_pct": 0.0
+    },
+    "detail_page_supervision_composition": {
+      "disclaimer": "Supervision counts reflect training supervision composition (post-hoc target_asin split is a heuristic analysis label, NOT model policy action probability).",
+      "overall": {
+        "buy": 184,
+        "exit": 71,
+        "subpage": 26,
+        "option": 269,
+        "buy_to_exit_ratio": 2.592
+      },
+      "post_hoc_target_asin_page": {
+        "buy": 184,
+        "exit": 0,
+        "subpage": 18,
+        "option": 262
+      },
+      "post_hoc_non_target_page": {
+        "buy": 0,
+        "exit": 71,
+        "subpage": 8,
+        "option": 7
+      },
+      "item1_supervision_composition": {
+        "buy_records": 85,
+        "partial_stay_records": 26,
+        "exit_records": 66,
+        "buy_to_exit_ratio": 1.288
+      },
+      "same_item_second_subpage_supervised_turns": 4
+    },
+    "behavior_chains_summary": {
+      "other_partial_without_supervised_buy": 54,
+      "rewrite_to_buy_closed_loop": 45,
+      "no_exit_no_rewrite_buy": 87,
+      "exit_to_reselect_buy_closed_loop": 39,
+      "straight_4step_full_sup_buy": 13,
+      "exit_without_supervised_buy": 10
+    }
+  }
+}

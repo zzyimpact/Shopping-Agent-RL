@@ -1,0 +1,83 @@
+{
+  "schema_version": "stage-a4d-cpu-smoke-v1",
+  "status": "PASSED",
+  "versions": {
+    "python": "3.13.18",
+    "torch": "2.14.1+cpu",
+    "torch_cuda_version": null,
+    "cuda_available": false,
+    "disk_free_gib": 225.63,
+    "disk_total_gib": 225.83,
+    "transformers": "4.57.6",
+    "trl": "1.12.0",
+    "peft": "0.19.1",
+    "accelerate": "1.15.0",
+    "datasets": "4.8.5",
+    "huggingface_hub": "0.36.2",
+    "safetensors": "0.8.0"
+  },
+  "seed_binding": {
+    "seed": 20261222,
+    "python_random_seeded": true,
+    "numpy_random_seeded": true,
+    "torch_cpu_seeded": true,
+    "torch_cuda_seeded": false,
+    "transformers_set_seed_called": true,
+    "trainer_seed_and_data_seed": 20261222
+  },
+  "a4d_samples": 248,
+  "init_report": {
+    "init_mode": "adapter_continue",
+    "init_adapter_path": "/content/a4d_cpu_smoke/init_adapter",
+    "peft_wrapped_before_trainer": true,
+    "pass_peft_config_to_trainer": false,
+    "verified_r": 8,
+    "verified_lora_alpha": 16.0,
+    "verified_lora_dropout": 0.0,
+    "verified_target_modules": [
+      "k_proj",
+      "o_proj",
+      "q_proj",
+      "v_proj"
+    ],
+    "trainable_param_tensors": 16,
+    "trainable_param_count": 7168,
+    "total_param_count": 114048,
+    "trainable_param_pct": 6.2851,
+    "non_lora_trainable_count": 0,
+    "trainer_class": "SFTTrainer",
+    "model_accepts_loss_kwargs": true,
+    "save_strategy": "epoch",
+    "logging_steps": 1,
+    "max_steps": -1,
+    "activation_offloading": false,
+    "activation_offloading_backend": "disabled",
+    "trl_async_activation_offloading": false,
+    "warmup_ratio": 0.0,
+    "warmup_steps": 2,
+    "weight_decay": 0.0,
+    "lr_scheduler_type": "linear",
+    "optim": "adamw_torch",
+    "max_grad_norm": 1.0,
+    "trl_loss_type": "chunked_nll"
+  },
+  "smoke_6step_lrs": [
+    0.0,
+    3.25e-06,
+    6.5e-06,
+    4.875e-06,
+    3.25e-06,
+    1.625e-06
+  ],
+  "verified_62step_lr_sum": 0.0002015,
+  "verified_62step_key_lrs": {
+    "step_1": 0.0,
+    "step_2": 3.25e-06,
+    "step_3": 6.5e-06,
+    "step_31": 3.4666666666666664e-06,
+    "step_62": 1.0833333333333332e-07
+  },
+  "local_reload_max_abs_diff": 0.0,
+  "hf_readback_sha256_verified": true,
+  "smoke_adapter_sha256": "83df8030880e6ae0a4500c7282625c86af326ca6661485b6df1864bd675eedc6"
+}

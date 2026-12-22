@@ -1,0 +1,100 @@
+{
+  "schema_version": "stage-a4d-persistence-verification-v1",
+  "model_name": "E1-A4d-SurgicalClean-LowDose",
+  "run_id": "a4d_final_formal_lossless_v1",
+  "hf_repo_id": "zzyimpact/shop-rl",
+  "remote_final_dir": "stage_a4d/a4d_final_v1/checkpoints/final",
+  "hf_commit_oid": "f8a2f058b1f04c3633298feec18850e5501f849f",
+  "upload_elapsed_s": 9.96,
+  "stripped_readmes": [],
+  "local_files": [
+    {
+      "rel_path": "adapter_config.json",
+      "bytes": 1053,
+      "sha256": "7aed4fb9962d6fe8882ae529286d2630f070735bfc81def2e26a1c34c2542966"
+    },
+    {
+      "rel_path": "adapter_model.safetensors",
+      "bytes": 30709192,
+      "sha256": "f66e055c47ba9bfba385e693a9fffd08bb21ec358b24e7de7954074de3843732"
+    },
+    {
+      "rel_path": "added_tokens.json",
+      "bytes": 707,
+      "sha256": "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680"
+    },
+    {
+      "rel_path": "chat_template.jinja",
+      "bytes": 4168,
+      "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+    },
+    {
+      "rel_path": "merges.txt",
+      "bytes": 1671853,
+      "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+    },
+    {
+      "rel_path": "optimizer.pt",
+      "bytes": 61583755,
+      "sha256": "2984bd3fda72ca53187fd1f060169f3ec6f06c8885571262ff0a5db1754808ca"
+    },
+    {
+      "rel_path": "resolved_runtime_config.json",
+      "bytes": 4814,
+      "sha256": "aabdd3f1508643b30ec825c7e5ebbd7f45fddff03a3203fe3ba253d92bea4d7d"
+    },
+    {
+      "rel_path": "scheduler.pt",
+      "bytes": 1465,
+      "sha256": "6ee0bc168ab24221ef8125a9ff69d447d6661a7cd94f303566d368af945aab7c"
+    },
+    {
+      "rel_path": "special_tokens_map.json",
+      "bytes": 613,
+      "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd"
+    },
+    {
+      "rel_path": "tokenizer.json",
+      "bytes": 11422654,
+      "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+    },
+    {
+      "rel_path": "tokenizer_config.json",
+      "bytes": 5404,
+      "sha256": "443bfa629eb16387a12edbf92a76f6a6f10b2af3b53d87ba1550adfcf45f7fa0"
+    },
+    {
+      "rel_path": "trainer_state.json",
+      "bytes": 18602,
+      "sha256": "05c8521d530eba361affd724362f891f91fbdc146bef6166a8842ac6512a050a"
+    },
+    {
+      "rel_path": "training_args.bin",
+      "bytes": 6417,
+      "sha256": "75dbfeb9426f4f678bc9ba703bc2d090e45b6bdcccbc703fb6045545b368caa2"
+    },
+    {
+      "rel_path": "vocab.json",
+      "bytes": 2776833,
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    }
+  ],
+  "hf_readback_verified": true,
+  "hf_readback_checks": {
+    "adapter_model.safetensors": {
+      "sha256": "f66e055c47ba9bfba385e693a9fffd08bb21ec358b24e7de7954074de3843732",
+      "bytes": 30709192,
+      "matched": true
+    },
+    "adapter_config.json": {
+      "sha256": "7aed4fb9962d6fe8882ae529286d2630f070735bfc81def2e26a1c34c2542966",
+      "bytes": 1053,
+      "matched": true
+    },
+    "trainer_state.json": {
+      "sha256": "05c8521d530eba361affd724362f891f91fbdc146bef6166a8842ac6512a050a",
+      "bytes": 18602,
+      "matched": true
+    }
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "schema_version": "stage-a4d-formal-verdict-v1",
+  "contract_ref": "experiments/phase2/stage_a4d/contracts/A4D_APPROVED_EVALUATION_AND_STOPPING_CONTRACT.json",
+  "evaluation_completeness": "COMPLETE_VALID_512_TRAJECTORIES_ZERO_INFRA_ERRORS",
+  "verdict_tier": "Tier_1_Promote_Primary_Stage_C_Init",
+  "verdict_zh": "第一档：推荐 A4d 作为 Stage C RL 主初始策略（保留冻结 Phase I E1 为锚点对照）",
+  "recommended_stage_c_primary_init": "E1-A4d-SurgicalClean-LowDose (A4d-Final)",
+  "recommended_stage_c_secondary_init": "Frozen Phase I E1 (Anchor Control)",
+  "tier4_checks": {
+    "R_succ_lt_60.0": {
+      "value": 63.67,
+      "threshold": "< 60.0%",
+      "triggered": false
+    },
+    "NonBuy_gt_10.0": {
+      "value": 7.42,
+      "threshold": "> 10.0%",
+      "triggered": false
+    },
+    "E1_steady_win_120_to_NonBuy_ge_12": {
+      "value_s1": 6,
+      "value_s2": 4,
+      "value_max": 6,
+      "threshold": ">= 12 in either schedule",
+      "triggered": false
+    }
+  },
+  "tier4_triggered": false,
+  "tier1_checks": {
+    "R_succ_ge_62.5": {
+      "value": 63.67,
+      "threshold": ">= 62.5%",
+      "passed": true
+    },
+    "NonBuy_le_8.5": {
+      "value": 7.42,
+      "threshold": "<= 8.5%",
+      "passed": true
+    },
+    "WrongBuy_le_21.5": {
+      "value": 20.51,
+      "threshold": "<= 21.5%",
+      "passed": true
+    },
+    "multi_opt_R_succ_ge_50.0": {
+      "value": 52.42,
+      "threshold": ">= 50.0%",
+      "passed": true
+    },
+    "single_opt_R_succ_ge_64.0": {
+      "value": 67.27,
+      "threshold": ">= 64.0%",
+      "passed": true
+    },
+    "repeat_same_subpage_clicks_mean_per_256_le_45.0": {
+      "value": 45.0,
+      "threshold": "<= 45.0",
+      "passed": true
+    },
+    "turn0_real_price_noise_pct_le_25.0": {
+      "value": 23.83,
+      "threshold": "<= 25.0%",
+      "passed": true
+    }
+  },
+  "tier1_passed": true,
+  "tier2_core_checks": {
+    "R_succ_ge_60.5": {
+      "value": 63.67,
+      "threshold": ">= 60.5%",
+      "passed": true
+    },
+    "NonBuy_le_10.0": {
+      "value": 7.42,
+      "threshold": "<= 10.0%",
+      "passed": true
+    }
+  },
+  "tier2_structural_checks": {
+    "WrongBuy_le_20.5": {
+      "value": 20.51,
+      "threshold": "<= 20.5%",
+      "passed": false
+    },
+    "E1_dual_fail_64_to_BothWin_ge_6": {
+      "value": 7,
+      "threshold": ">= 6",
+      "passed": true
+    },
+    "multi_opt_R_succ_ge_50.0": {
+      "value": 52.42,
+      "threshold": ">= 50.0%",
+      "passed": true
+    }
+  },
+  "tier2_passed": false,
+  "disclaimer": "Engineering decision gate applied strictly per pre-frozen contract without post-hoc modification; NOT a statistical significance claim. Stage A offline SFT closes permanently regardless of tier."
+}

@@ -1,0 +1,5479 @@
+{
+  "schema_version": "stage-a4d-full-analysis-v1",
+  "total_models": 8,
+  "total_runs": 13,
+  "total_trajectories": 3328,
+  "verdict": {
+    "schema_version": "stage-a4d-formal-verdict-v1",
+    "contract_ref": "experiments/phase2/stage_a4d/contracts/A4D_APPROVED_EVALUATION_AND_STOPPING_CONTRACT.json",
+    "evaluation_completeness": "COMPLETE_VALID_512_TRAJECTORIES_ZERO_INFRA_ERRORS",
+    "verdict_tier": "Tier_1_Promote_Primary_Stage_C_Init",
+    "verdict_zh": "第一档：推荐 A4d 作为 Stage C RL 主初始策略（保留冻结 Phase I E1 为锚点对照）",
+    "recommended_stage_c_primary_init": "E1-A4d-SurgicalClean-LowDose (A4d-Final)",
+    "recommended_stage_c_secondary_init": "Frozen Phase I E1 (Anchor Control)",
+    "tier4_checks": {
+      "R_succ_lt_60.0": {
+        "value": 63.67,
+        "threshold": "< 60.0%",
+        "triggered": false
+      },
+      "NonBuy_gt_10.0": {
+        "value": 7.42,
+        "threshold": "> 10.0%",
+        "triggered": false
+      },
+      "E1_steady_win_120_to_NonBuy_ge_12": {
+        "value_s1": 6,
+        "value_s2": 4,
+        "value_max": 6,
+        "threshold": ">= 12 in either schedule",
+        "triggered": false
+      }
+    },
+    "tier4_triggered": false,
+    "tier1_checks": {
+      "R_succ_ge_62.5": {
+        "value": 63.67,
+        "threshold": ">= 62.5%",
+        "passed": true
+      },
+      "NonBuy_le_8.5": {
+        "value": 7.42,
+        "threshold": "<= 8.5%",
+        "passed": true
+      },
+      "WrongBuy_le_21.5": {
+        "value": 20.51,
+        "threshold": "<= 21.5%",
+        "passed": true
+      },
+      "multi_opt_R_succ_ge_50.0": {
+        "value": 52.42,
+        "threshold": ">= 50.0%",
+        "passed": true
+      },
+      "single_opt_R_succ_ge_64.0": {
+        "value": 67.27,
+        "threshold": ">= 64.0%",
+        "passed": true
+      },
+      "repeat_same_subpage_clicks_mean_per_256_le_45.0": {
+        "value": 45.0,
+        "threshold": "<= 45.0",
+        "passed": true
+      },
+      "turn0_real_price_noise_pct_le_25.0": {
+        "value": 23.83,
+        "threshold": "<= 25.0%",
+        "passed": true
+      }
+    },
+    "tier1_passed": true,
+    "tier2_core_checks": {
+      "R_succ_ge_60.5": {
+        "value": 63.67,
+        "threshold": ">= 60.5%",
+        "passed": true
+      },
+      "NonBuy_le_10.0": {
+        "value": 7.42,
+        "threshold": "<= 10.0%",
+        "passed": true
+      }
+    },
+    "tier2_structural_checks": {
+      "WrongBuy_le_20.5": {
+        "value": 20.51,
+        "threshold": "<= 20.5%",
+        "passed": false
+      },
+      "E1_dual_fail_64_to_BothWin_ge_6": {
+        "value": 7,
+        "threshold": ">= 6",
+        "passed": true
+      },
+      "multi_opt_R_succ_ge_50.0": {
+        "value": 52.42,
+        "threshold": ">= 50.0%",
+        "passed": true
+      }
+    },
+    "tier2_passed": false,
+    "disclaimer": "Engineering decision gate applied strictly per pre-frozen contract without post-hoc modification; NOT a statistical significance claim. Stage A offline SFT closes permanently regardless of tier."
+  },
+  "dual_seed_summary": {
+    "E1-SFT": {
+      "label": "E1-SFT (2-Seed 512)",
+      "n": 512,
+      "R_succ_pct": 60.94,
+      "R_succ_count": 312,
+      "WrongBuy_pct": 24.41,
+      "WrongBuy_count": 125,
+      "TargetBuyFail_pct": 8.59,
+      "TargetBuyFail_count": 44,
+      "NonBuy_pct": 6.05,
+      "NonBuy_count": 31,
+      "Buy_rate_pct": 93.95,
+      "P_S_given_Buy_pct": 64.86,
+      "P_Reach_pct": 72.46,
+      "P_Buy_given_Reach_pct": 97.3,
+      "P_S_given_Reach_pct": 83.29,
+      "P_S_given_Reach_and_Buy_pct": 85.6,
+      "first_p1_recall_pct": 93.75,
+      "any_p1_recall_pct": 95.12,
+      "query_rewrite_rate_pct": 6.05,
+      "rewrite_improved_recall_count": 11,
+      "turn0_price_noise_corrected_sem_pct": 25.0,
+      "turn0_price_noise_corrected_sem_count": 128,
+      "turn0_price_noise_legacy_sem_pct": 26.76,
+      "turn0_price_noise_legacy_regex_pct": 27.34,
+      "wrong_first_click_pct": 28.71,
+      "exited_wrong_item_pct": 7.81,
+      "exited_wrong_given_wrong_first_pct": 23.81,
+      "exited_wrong_recovery_to_target_pct": 55.0,
+      "exited_wrong_recovery_to_succ_pct": 45.0,
+      "target_mis_exit_count": 20,
+      "target_mis_exit_pct": 3.91,
+      "target_mis_exit_fail_count": 18,
+      "subpage_clicks_total": 73,
+      "repeat_same_subpage_clicks_total": 33,
+      "repeat_same_subpage_clicks_per_256": 16.5,
+      "opt_osc_total": 65,
+      "m4_interventions_total": 89,
+      "max_steps_count": 24,
+      "loop_aborted_count": 0,
+      "mean_steps": 5.992,
+      "r_strict_pct": 64.67,
+      "r_loose_pct": 77.59,
+      "r_option_pct": 66.24,
+      "r_price_pct": 89.06,
+      "S1_R_succ_pct": 60.55,
+      "S2_R_succ_pct": 61.33,
+      "S1_NonBuy_pct": 6.25,
+      "S2_NonBuy_pct": 5.86,
+      "S1_WrongBuy_pct": 25.78,
+      "S2_WrongBuy_pct": 23.05,
+      "seed_gap_pp": -0.78,
+      "R_succ_ci95_pct": [
+        55.86,
+        66.02
+      ],
+      "BothWin_count": 120,
+      "BothWin_pct": 46.88,
+      "PassAt2_count": 192,
+      "PassAt2_pct": 75.0,
+      "OnlyS1_count": 35,
+      "OnlyS2_count": 37,
+      "BothFail_count": 64,
+      "multi_opt_R_succ_pct": 41.94,
+      "multi_opt_S1_pct": 45.16,
+      "multi_opt_S2_pct": 38.71,
+      "single_opt_R_succ_pct": 67.01,
+      "single_opt_S1_pct": 65.46,
+      "single_opt_S2_pct": 68.56,
+      "repeat_same_subpage_clicks_mean_per_256": 16.5,
+      "E1_steady_win_120_S1_succ": 120,
+      "E1_steady_win_120_S2_succ": 120,
+      "E1_steady_win_120_BothWin": 120,
+      "E1_steady_win_120_to_NonBuy_S1": 0,
+      "E1_steady_win_120_to_NonBuy_S2": 0,
+      "E1_steady_win_120_to_NonBuy_any": 0,
+      "E1_dual_fail_64_S1_succ": 0,
+      "E1_dual_fail_64_S2_succ": 0,
+      "E1_dual_fail_64_BothWin": 0,
+      "E1_dual_fail_64_PassAt2": 0
+    },
+    "E1-A4a": {
+      "label": "E1-A4a (2-Seed 512)",
+      "n": 512,
+      "R_succ_pct": 62.5,
+      "R_succ_count": 320,
+      "WrongBuy_pct": 23.83,
+      "WrongBuy_count": 122,
+      "TargetBuyFail_pct": 8.4,
+      "TargetBuyFail_count": 43,
+      "NonBuy_pct": 5.27,
+      "NonBuy_count": 27,
+      "Buy_rate_pct": 94.73,
+      "P_S_given_Buy_pct": 65.98,
+      "P_Reach_pct": 72.85,
+      "P_Buy_given_Reach_pct": 97.59,
+      "P_S_given_Reach_pct": 85.25,
+      "P_S_given_Reach_and_Buy_pct": 87.36,
+      "first_p1_recall_pct": 94.92,
+      "any_p1_recall_pct": 96.68,
+      "query_rewrite_rate_pct": 4.88,
+      "rewrite_improved_recall_count": 13,
+      "turn0_price_noise_corrected_sem_pct": 24.02,
+      "turn0_price_noise_corrected_sem_count": 123,
+      "turn0_price_noise_legacy_sem_pct": 24.41,
+      "turn0_price_noise_legacy_regex_pct": 24.8,
+      "wrong_first_click_pct": 28.71,
+      "exited_wrong_item_pct": 6.45,
+      "exited_wrong_given_wrong_first_pct": 19.73,
+      "exited_wrong_recovery_to_target_pct": 54.55,
+      "exited_wrong_recovery_to_succ_pct": 33.33,
+      "target_mis_exit_count": 15,
+      "target_mis_exit_pct": 2.93,
+      "target_mis_exit_fail_count": 12,
+      "subpage_clicks_total": 77,
+      "repeat_same_subpage_clicks_total": 44,
+      "repeat_same_subpage_clicks_per_256": 22.0,
+      "opt_osc_total": 110,
+      "m4_interventions_total": 91,
+      "max_steps_count": 22,
+      "loop_aborted_count": 2,
+      "mean_steps": 5.705,
+      "r_strict_pct": 65.59,
+      "r_loose_pct": 79.09,
+      "r_option_pct": 66.7,
+      "r_price_pct": 90.23,
+      "S1_R_succ_pct": 60.94,
+      "S2_R_succ_pct": 64.06,
+      "S1_NonBuy_pct": 4.69,
+      "S2_NonBuy_pct": 5.86,
+      "S1_WrongBuy_pct": 25.78,
+      "S2_WrongBuy_pct": 21.88,
+      "seed_gap_pp": -3.12,
+      "R_succ_ci95_pct": [
+        57.62,
+        67.58
+      ],
+      "BothWin_count": 124,
+      "BothWin_pct": 48.44,
+      "PassAt2_count": 196,
+      "PassAt2_pct": 76.56,
+      "OnlyS1_count": 32,
+      "OnlyS2_count": 40,
+      "BothFail_count": 60,
+      "multi_opt_R_succ_pct": 55.65,
+      "multi_opt_S1_pct": 59.68,
+      "multi_opt_S2_pct": 51.61,
+      "single_opt_R_succ_pct": 64.69,
+      "single_opt_S1_pct": 61.34,
+      "single_opt_S2_pct": 68.04,
+      "repeat_same_subpage_clicks_mean_per_256": 22.0,
+      "E1_steady_win_120_S1_succ": 104,
+      "E1_steady_win_120_S2_succ": 108,
+      "E1_steady_win_120_BothWin": 96,
+      "E1_steady_win_120_to_NonBuy_S1": 1,
+      "E1_steady_win_120_to_NonBuy_S2": 2,
+      "E1_steady_win_120_to_NonBuy_any": 3,
+      "E1_dual_fail_64_S1_succ": 14,
+      "E1_dual_fail_64_S2_succ": 13,
+      "E1_dual_fail_64_BothWin": 3,
+      "E1_dual_fail_64_PassAt2": 24
+    },
+    "M1-Final": {
+      "label": "M1-Final (2-Seed 512)",
+      "n": 512,
+      "R_succ_pct": 58.01,
+      "R_succ_count": 297,
+      "WrongBuy_pct": 12.3,
+      "WrongBuy_count": 63,
+      "TargetBuyFail_pct": 8.59,
+      "TargetBuyFail_count": 44,
+      "NonBuy_pct": 21.09,
+      "NonBuy_count": 108,
+      "Buy_rate_pct": 78.91,
+      "P_S_given_Buy_pct": 73.51,
+      "P_Reach_pct": 72.46,
+      "P_Buy_given_Reach_pct": 91.37,
+      "P_S_given_Reach_pct": 78.71,
+      "P_S_given_Reach_and_Buy_pct": 86.14,
+      "first_p1_recall_pct": 95.12,
+      "any_p1_recall_pct": 96.68,
+      "query_rewrite_rate_pct": 11.13,
+      "rewrite_improved_recall_count": 16,
+      "turn0_price_noise_corrected_sem_pct": 39.84,
+      "turn0_price_noise_corrected_sem_count": 204,
+      "turn0_price_noise_legacy_sem_pct": 41.02,
+      "turn0_price_noise_legacy_regex_pct": 41.99,
+      "wrong_first_click_pct": 22.85,
+      "exited_wrong_item_pct": 8.79,
+      "exited_wrong_given_wrong_first_pct": 34.19,
+      "exited_wrong_recovery_to_target_pct": 37.78,
+      "exited_wrong_recovery_to_succ_pct": 13.33,
+      "target_mis_exit_count": 25,
+      "target_mis_exit_pct": 4.88,
+      "target_mis_exit_fail_count": 23,
+      "subpage_clicks_total": 419,
+      "repeat_same_subpage_clicks_total": 309,
+      "repeat_same_subpage_clicks_per_256": 154.5,
+      "opt_osc_total": 76,
+      "m4_interventions_total": 210,
+      "max_steps_count": 81,
+      "loop_aborted_count": 7,
+      "mean_steps": 9.146,
+      "r_strict_pct": 60.83,
+      "r_loose_pct": 70.36,
+      "r_option_pct": 61.59,
+      "r_price_pct": 77.93,
+      "S1_R_succ_pct": 60.55,
+      "S2_R_succ_pct": 55.47,
+      "S1_NonBuy_pct": 21.09,
+      "S2_NonBuy_pct": 21.09,
+      "S1_WrongBuy_pct": 10.94,
+      "S2_WrongBuy_pct": 13.67,
+      "seed_gap_pp": 5.08,
+      "R_succ_ci95_pct": [
+        52.73,
+        63.28
+      ],
+      "BothWin_count": 116,
+      "BothWin_pct": 45.31,
+      "PassAt2_count": 181,
+      "PassAt2_pct": 70.7,
+      "OnlyS1_count": 39,
+      "OnlyS2_count": 26,
+      "BothFail_count": 75,
+      "multi_opt_R_succ_pct": 48.39,
+      "multi_opt_S1_pct": 48.39,
+      "multi_opt_S2_pct": 48.39,
+      "single_opt_R_succ_pct": 61.08,
+      "single_opt_S1_pct": 64.43,
+      "single_opt_S2_pct": 57.73,
+      "repeat_same_subpage_clicks_mean_per_256": 154.5,
+      "E1_steady_win_120_S1_succ": 97,
+      "E1_steady_win_120_S2_succ": 93,
+      "E1_steady_win_120_BothWin": 79,
+      "E1_steady_win_120_to_NonBuy_S1": 17,
+      "E1_steady_win_120_to_NonBuy_S2": 13,
+      "E1_steady_win_120_to_NonBuy_any": 25,
+      "E1_dual_fail_64_S1_succ": 17,
+      "E1_dual_fail_64_S2_succ": 15,
+      "E1_dual_fail_64_BothWin": 11,
+      "E1_dual_fail_64_PassAt2": 21
+    },
+    "M2-Final*": {
+      "label": "M2-Final* (2-Seed 512)",
+      "n": 512,
+      "R_succ_pct": 58.4,
+      "R_succ_count": 299,
+      "WrongBuy_pct": 12.89,
+      "WrongBuy_count": 66,
+      "TargetBuyFail_pct": 6.05,
+      "TargetBuyFail_count": 31,
+      "NonBuy_pct": 22.66,
+      "NonBuy_count": 116,
+      "Buy_rate_pct": 77.34,
+      "P_S_given_Buy_pct": 75.51,
+      "P_Reach_pct": 70.9,
+      "P_Buy_given_Reach_pct": 90.63,
+      "P_S_given_Reach_pct": 81.27,
+      "P_S_given_Reach_and_Buy_pct": 89.67,
+      "first_p1_recall_pct": 95.9,
+      "any_p1_recall_pct": 97.07,
+      "query_rewrite_rate_pct": 13.87,
+      "rewrite_improved_recall_count": 21,
+      "turn0_price_noise_corrected_sem_pct": 39.65,
+      "turn0_price_noise_corrected_sem_count": 203,
+      "turn0_price_noise_legacy_sem_pct": 41.02,
+      "turn0_price_noise_legacy_regex_pct": 41.8,
+      "wrong_first_click_pct": 22.07,
+      "exited_wrong_item_pct": 7.81,
+      "exited_wrong_given_wrong_first_pct": 30.09,
+      "exited_wrong_recovery_to_target_pct": 40.0,
+      "exited_wrong_recovery_to_succ_pct": 15.0,
+      "target_mis_exit_count": 26,
+      "target_mis_exit_pct": 5.08,
+      "target_mis_exit_fail_count": 23,
+      "subpage_clicks_total": 342,
+      "repeat_same_subpage_clicks_total": 257,
+      "repeat_same_subpage_clicks_per_256": 128.5,
+      "opt_osc_total": 107,
+      "m4_interventions_total": 300,
+      "max_steps_count": 83,
+      "loop_aborted_count": 17,
+      "mean_steps": 9.043,
+      "r_strict_pct": 60.5,
+      "r_loose_pct": 68.66,
+      "r_option_pct": 61.0,
+      "r_price_pct": 74.8,
+      "S1_R_succ_pct": 56.64,
+      "S2_R_succ_pct": 60.16,
+      "S1_NonBuy_pct": 21.09,
+      "S2_NonBuy_pct": 24.22,
+      "S1_WrongBuy_pct": 14.84,
+      "S2_WrongBuy_pct": 10.94,
+      "seed_gap_pp": -3.52,
+      "R_succ_ci95_pct": [
+        53.52,
+        63.28
+      ],
+      "BothWin_count": 109,
+      "BothWin_pct": 42.58,
+      "PassAt2_count": 190,
+      "PassAt2_pct": 74.22,
+      "OnlyS1_count": 36,
+      "OnlyS2_count": 45,
+      "BothFail_count": 66,
+      "multi_opt_R_succ_pct": 53.23,
+      "multi_opt_S1_pct": 46.77,
+      "multi_opt_S2_pct": 59.68,
+      "single_opt_R_succ_pct": 60.05,
+      "single_opt_S1_pct": 59.79,
+      "single_opt_S2_pct": 60.31,
+      "repeat_same_subpage_clicks_mean_per_256": 128.5,
+      "E1_steady_win_120_S1_succ": 88,
+      "E1_steady_win_120_S2_succ": 104,
+      "E1_steady_win_120_BothWin": 79,
+      "E1_steady_win_120_to_NonBuy_S1": 22,
+      "E1_steady_win_120_to_NonBuy_S2": 11,
+      "E1_steady_win_120_to_NonBuy_any": 29,
+      "E1_dual_fail_64_S1_succ": 18,
+      "E1_dual_fail_64_S2_succ": 17,
+      "E1_dual_fail_64_BothWin": 10,
+      "E1_dual_fail_64_PassAt2": 25
+    },
+    "A4d-Final": {
+      "label": "A4d-Final (2-Seed 512)",
+      "n": 512,
+      "R_succ_pct": 63.67,
+      "R_succ_count": 326,
+      "WrongBuy_pct": 20.51,
+      "WrongBuy_count": 105,
+      "TargetBuyFail_pct": 8.4,
+      "TargetBuyFail_count": 43,
+      "NonBuy_pct": 7.42,
+      "NonBuy_count": 38,
+      "Buy_rate_pct": 92.58,
+      "P_S_given_Buy_pct": 68.78,
+      "P_Reach_pct": 75.0,
+      "P_Buy_given_Reach_pct": 96.88,
+      "P_S_given_Reach_pct": 84.11,
+      "P_S_given_Reach_and_Buy_pct": 86.83,
+      "first_p1_recall_pct": 94.73,
+      "any_p1_recall_pct": 95.7,
+      "query_rewrite_rate_pct": 4.1,
+      "rewrite_improved_recall_count": 8,
+      "turn0_price_noise_corrected_sem_pct": 23.83,
+      "turn0_price_noise_corrected_sem_count": 122,
+      "turn0_price_noise_legacy_sem_pct": 25.0,
+      "turn0_price_noise_legacy_regex_pct": 25.59,
+      "wrong_first_click_pct": 25.98,
+      "exited_wrong_item_pct": 5.47,
+      "exited_wrong_given_wrong_first_pct": 18.8,
+      "exited_wrong_recovery_to_target_pct": 57.14,
+      "exited_wrong_recovery_to_succ_pct": 35.71,
+      "target_mis_exit_count": 17,
+      "target_mis_exit_pct": 3.32,
+      "target_mis_exit_fail_count": 14,
+      "subpage_clicks_total": 114,
+      "repeat_same_subpage_clicks_total": 90,
+      "repeat_same_subpage_clicks_per_256": 45.0,
+      "opt_osc_total": 71,
+      "m4_interventions_total": 103,
+      "max_steps_count": 31,
+      "loop_aborted_count": 5,
+      "mean_steps": 5.943,
+      "r_strict_pct": 66.78,
+      "r_loose_pct": 78.74,
+      "r_option_pct": 67.71,
+      "r_price_pct": 89.65,
+      "S1_R_succ_pct": 64.84,
+      "S2_R_succ_pct": 62.5,
+      "S1_NonBuy_pct": 8.98,
+      "S2_NonBuy_pct": 5.86,
+      "S1_WrongBuy_pct": 19.53,
+      "S2_WrongBuy_pct": 21.48,
+      "seed_gap_pp": 2.34,
+      "R_succ_ci95_pct": [
+        58.79,
+        68.55
+      ],
+      "BothWin_count": 126,
+      "BothWin_pct": 49.22,
+      "PassAt2_count": 200,
+      "PassAt2_pct": 78.12,
+      "OnlyS1_count": 40,
+      "OnlyS2_count": 34,
+      "BothFail_count": 56,
+      "multi_opt_R_succ_pct": 52.42,
+      "multi_opt_S1_pct": 48.39,
+      "multi_opt_S2_pct": 56.45,
+      "single_opt_R_succ_pct": 67.27,
+      "single_opt_S1_pct": 70.1,
+      "single_opt_S2_pct": 64.43,
+      "repeat_same_subpage_clicks_mean_per_256": 45.0,
+      "E1_steady_win_120_S1_succ": 106,
+      "E1_steady_win_120_S2_succ": 101,
+      "E1_steady_win_120_BothWin": 91,
+      "E1_steady_win_120_to_NonBuy_S1": 6,
+      "E1_steady_win_120_to_NonBuy_S2": 4,
+      "E1_steady_win_120_to_NonBuy_any": 9,
+      "E1_dual_fail_64_S1_succ": 18,
+      "E1_dual_fail_64_S2_succ": 16,
+      "E1_dual_fail_64_BothWin": 7,
+      "E1_dual_fail_64_PassAt2": 27
+    }
+  },
+  "per_run_summary": {
+    "e0_s1": {
+      "label": "E0-Base (S1)",
+      "n": 256,
+      "R_succ_pct": 51.56,
+      "R_succ_count": 132,
+      "WrongBuy_pct": 21.09,
+      "WrongBuy_count": 54,
+      "TargetBuyFail_pct": 9.38,
+      "TargetBuyFail_count": 24,
+      "NonBuy_pct": 17.97,
+      "NonBuy_count": 46,
+      "Buy_rate_pct": 82.03,
+      "P_S_given_Buy_pct": 62.86,
+      "P_Reach_pct": 69.53,
+      "P_Buy_given_Reach_pct": 89.33,
+      "P_S_given_Reach_pct": 73.6,
+      "P_S_given_Reach_and_Buy_pct": 82.39,
+      "first_p1_recall_pct": 93.75,
+      "any_p1_recall_pct": 94.92,
+      "query_rewrite_rate_pct": 11.72,
+      "rewrite_improved_recall_count": 8,
+      "turn0_price_noise_corrected_sem_pct": 12.11,
+      "turn0_price_noise_corrected_sem_count": 31,
+      "turn0_price_noise_legacy_sem_pct": 12.89,
+      "turn0_price_noise_legacy_regex_pct": 13.28,
+      "wrong_first_click_pct": 35.16,
+      "exited_wrong_item_pct": 17.97,
+      "exited_wrong_given_wrong_first_pct": 48.89,
+      "exited_wrong_recovery_to_target_pct": 36.96,
+      "exited_wrong_recovery_to_succ_pct": 17.39,
+      "target_mis_exit_count": 25,
+      "target_mis_exit_pct": 9.77,
+      "target_mis_exit_fail_count": 15,
+      "subpage_clicks_total": 432,
+      "repeat_same_subpage_clicks_total": 283,
+      "repeat_same_subpage_clicks_per_256": 283.0,
+      "opt_osc_total": 6,
+      "m4_interventions_total": 98,
+      "max_steps_count": 39,
+      "loop_aborted_count": 1,
+      "mean_steps": 9.844,
+      "r_strict_pct": 54.37,
+      "r_loose_pct": 67.28,
+      "r_option_pct": 55.4,
+      "r_price_pct": 78.91,
+      "R_succ_ci95_pct": [
+        45.7,
+        57.42
+      ]
+    },
+    "e1_s1": {
+      "label": "E1-SFT (S1)",
+      "n": 256,
+      "R_succ_pct": 60.55,
+      "R_succ_count": 155,
+      "WrongBuy_pct": 25.78,
+      "WrongBuy_count": 66,
+      "TargetBuyFail_pct": 7.42,
+      "TargetBuyFail_count": 19,
+      "NonBuy_pct": 6.25,
+      "NonBuy_count": 16,
+      "Buy_rate_pct": 93.75,
+      "P_S_given_Buy_pct": 64.58,
+      "P_Reach_pct": 70.7,
+      "P_Buy_given_Reach_pct": 97.79,
+      "P_S_given_Reach_pct": 85.08,
+      "P_S_given_Reach_and_Buy_pct": 87.01,
+      "first_p1_recall_pct": 93.75,
+      "any_p1_recall_pct": 95.31,
+      "query_rewrite_rate_pct": 8.2,
+      "rewrite_improved_recall_count": 6,
+      "turn0_price_noise_corrected_sem_pct": 26.95,
+      "turn0_price_noise_corrected_sem_count": 69,
+      "turn0_price_noise_legacy_sem_pct": 28.91,
+      "turn0_price_noise_legacy_regex_pct": 29.3,
+      "wrong_first_click_pct": 30.47,
+      "exited_wrong_item_pct": 8.59,
+      "exited_wrong_given_wrong_first_pct": 26.92,
+      "exited_wrong_recovery_to_target_pct": 50.0,
+      "exited_wrong_recovery_to_succ_pct": 50.0,
+      "target_mis_exit_count": 8,
+      "target_mis_exit_pct": 3.12,
+      "target_mis_exit_fail_count": 8,
+      "subpage_clicks_total": 43,
+      "repeat_same_subpage_clicks_total": 22,
+      "repeat_same_subpage_clicks_per_256": 22.0,
+      "opt_osc_total": 39,
+      "m4_interventions_total": 55,
+      "max_steps_count": 13,
+      "loop_aborted_count": 0,
+      "mean_steps": 6.164,
+      "r_strict_pct": 63.34,
+      "r_loose_pct": 76.46,
+      "r_option_pct": 64.84,
+      "r_price_pct": 87.89,
+      "R_succ_ci95_pct": [
+        54.3,
+        66.41
+      ]
+    },
+    "a4a_s1": {
+      "label": "E1-A4a (S1)",
+      "n": 256,
+      "R_succ_pct": 60.94,
+      "R_succ_count": 156,
+      "WrongBuy_pct": 25.78,
+      "WrongBuy_count": 66,
+      "TargetBuyFail_pct": 8.59,
+      "TargetBuyFail_count": 22,
+      "NonBuy_pct": 4.69,
+      "NonBuy_count": 12,
+      "Buy_rate_pct": 95.31,
+      "P_S_given_Buy_pct": 63.93,
+      "P_Reach_pct": 71.09,
+      "P_Buy_given_Reach_pct": 98.9,
+      "P_S_given_Reach_pct": 85.71,
+      "P_S_given_Reach_and_Buy_pct": 86.67,
+      "first_p1_recall_pct": 94.53,
+      "any_p1_recall_pct": 95.7,
+      "query_rewrite_rate_pct": 3.12,
+      "rewrite_improved_recall_count": 4,
+      "turn0_price_noise_corrected_sem_pct": 24.61,
+      "turn0_price_noise_corrected_sem_count": 63,
+      "turn0_price_noise_legacy_sem_pct": 25.0,
+      "turn0_price_noise_legacy_regex_pct": 25.39,
+      "wrong_first_click_pct": 29.3,
+      "exited_wrong_item_pct": 5.86,
+      "exited_wrong_given_wrong_first_pct": 17.33,
+      "exited_wrong_recovery_to_target_pct": 33.33,
+      "exited_wrong_recovery_to_succ_pct": 13.33,
+      "target_mis_exit_count": 5,
+      "target_mis_exit_pct": 1.95,
+      "target_mis_exit_fail_count": 4,
+      "subpage_clicks_total": 32,
+      "repeat_same_subpage_clicks_total": 18,
+      "repeat_same_subpage_clicks_per_256": 18.0,
+      "opt_osc_total": 81,
+      "m4_interventions_total": 55,
+      "max_steps_count": 10,
+      "loop_aborted_count": 0,
+      "mean_steps": 5.559,
+      "r_strict_pct": 64.01,
+      "r_loose_pct": 78.34,
+      "r_option_pct": 64.65,
+      "r_price_pct": 89.84,
+      "R_succ_ci95_pct": [
+        55.08,
+        66.8
+      ]
+    },
+    "m1_31_s1": {
+      "label": "M1-31 (S1)",
+      "n": 256,
+      "R_succ_pct": 57.42,
+      "R_succ_count": 147,
+      "WrongBuy_pct": 17.58,
+      "WrongBuy_count": 45,
+      "TargetBuyFail_pct": 8.59,
+      "TargetBuyFail_count": 22,
+      "NonBuy_pct": 16.41,
+      "NonBuy_count": 42,
+      "Buy_rate_pct": 83.59,
+      "P_S_given_Buy_pct": 68.69,
+      "P_Reach_pct": 71.48,
+      "P_Buy_given_Reach_pct": 92.9,
+      "P_S_given_Reach_pct": 79.78,
+      "P_S_given_Reach_and_Buy_pct": 85.88,
+      "first_p1_recall_pct": 93.36,
+      "any_p1_recall_pct": 95.31,
+      "query_rewrite_rate_pct": 10.16,
+      "rewrite_improved_recall_count": 9,
+      "turn0_price_noise_corrected_sem_pct": 30.86,
+      "turn0_price_noise_corrected_sem_count": 79,
+      "turn0_price_noise_legacy_sem_pct": 31.64,
+      "turn0_price_noise_legacy_regex_pct": 32.03,
+      "wrong_first_click_pct": 24.22,
+      "exited_wrong_item_pct": 6.64,
+      "exited_wrong_given_wrong_first_pct": 24.19,
+      "exited_wrong_recovery_to_target_pct": 52.94,
+      "exited_wrong_recovery_to_succ_pct": 23.53,
+      "target_mis_exit_count": 16,
+      "target_mis_exit_pct": 6.25,
+      "target_mis_exit_fail_count": 15,
+      "subpage_clicks_total": 63,
+      "repeat_same_subpage_clicks_total": 35,
+      "repeat_same_subpage_clicks_per_256": 35.0,
+      "opt_osc_total": 16,
+      "m4_interventions_total": 142,
+      "max_steps_count": 22,
+      "loop_aborted_count": 7,
+      "mean_steps": 7.574,
+      "r_strict_pct": 60.54,
+      "r_loose_pct": 71.85,
+      "r_option_pct": 61.98,
+      "r_price_pct": 82.42,
+      "R_succ_ci95_pct": [
+        51.56,
+        63.28
+      ]
+    },
+    "m2_30_s1": {
+      "label": "M2-30 (S1)",
+      "n": 256,
+      "R_succ_pct": 59.38,
+      "R_succ_count": 152,
+      "WrongBuy_pct": 15.62,
+      "WrongBuy_count": 40,
+      "TargetBuyFail_pct": 8.2,
+      "TargetBuyFail_count": 21,
+      "NonBuy_pct": 16.8,
+      "NonBuy_count": 43,
+      "Buy_rate_pct": 83.2,
+      "P_S_given_Buy_pct": 71.36,
+      "P_Reach_pct": 71.09,
+      "P_Buy_given_Reach_pct": 93.96,
+      "P_S_given_Reach_pct": 82.42,
+      "P_S_given_Reach_and_Buy_pct": 87.72,
+      "first_p1_recall_pct": 94.53,
+      "any_p1_recall_pct": 94.53,
+      "query_rewrite_rate_pct": 9.38,
+      "rewrite_improved_recall_count": 3,
+      "turn0_price_noise_corrected_sem_pct": 32.42,
+      "turn0_price_noise_corrected_sem_count": 83,
+      "turn0_price_noise_legacy_sem_pct": 33.59,
+      "turn0_price_noise_legacy_regex_pct": 34.77,
+      "wrong_first_click_pct": 23.44,
+      "exited_wrong_item_pct": 5.08,
+      "exited_wrong_given_wrong_first_pct": 20.0,
+      "exited_wrong_recovery_to_target_pct": 30.77,
+      "exited_wrong_recovery_to_succ_pct": 23.08,
+      "target_mis_exit_count": 6,
+      "target_mis_exit_pct": 2.34,
+      "target_mis_exit_fail_count": 6,
+      "subpage_clicks_total": 116,
+      "repeat_same_subpage_clicks_total": 97,
+      "repeat_same_subpage_clicks_per_256": 97.0,
+      "opt_osc_total": 86,
+      "m4_interventions_total": 117,
+      "max_steps_count": 26,
+      "loop_aborted_count": 3,
+      "mean_steps": 7.586,
+      "r_strict_pct": 62.68,
+      "r_loose_pct": 72.82,
+      "r_option_pct": 64.26,
+      "r_price_pct": 80.86,
+      "R_succ_ci95_pct": [
+        53.52,
+        65.62
+      ]
+    },
+    "m1_final_s1": {
+      "label": "M1-Final (S1)",
+      "n": 256,
+      "R_succ_pct": 60.55,
+      "R_succ_count": 155,
+      "WrongBuy_pct": 10.94,
+      "WrongBuy_count": 28,
+      "TargetBuyFail_pct": 7.42,
+      "TargetBuyFail_count": 19,
+      "NonBuy_pct": 21.09,
+      "NonBuy_count": 54,
+      "Buy_rate_pct": 78.91,
+      "P_S_given_Buy_pct": 76.73,
+      "P_Reach_pct": 72.66,
+      "P_Buy_given_Reach_pct": 92.47,
+      "P_S_given_Reach_pct": 82.26,
+      "P_S_given_Reach_and_Buy_pct": 88.95,
+      "first_p1_recall_pct": 95.7,
+      "any_p1_recall_pct": 96.48,
+      "query_rewrite_rate_pct": 9.38,
+      "rewrite_improved_recall_count": 6,
+      "turn0_price_noise_corrected_sem_pct": 40.62,
+      "turn0_price_noise_corrected_sem_count": 104,
+      "turn0_price_noise_legacy_sem_pct": 42.19,
+      "turn0_price_noise_legacy_regex_pct": 43.36,
+      "wrong_first_click_pct": 21.88,
+      "exited_wrong_item_pct": 8.2,
+      "exited_wrong_given_wrong_first_pct": 32.14,
+      "exited_wrong_recovery_to_target_pct": 38.1,
+      "exited_wrong_recovery_to_succ_pct": 19.05,
+      "target_mis_exit_count": 11,
+      "target_mis_exit_pct": 4.3,
+      "target_mis_exit_fail_count": 9,
+      "subpage_clicks_total": 198,
+      "repeat_same_subpage_clicks_total": 157,
+      "repeat_same_subpage_clicks_per_256": 157.0,
+      "opt_osc_total": 55,
+      "m4_interventions_total": 110,
+      "max_steps_count": 38,
+      "loop_aborted_count": 5,
+      "mean_steps": 8.82,
+      "r_strict_pct": 62.95,
+      "r_loose_pct": 71.59,
+      "r_option_pct": 63.8,
+      "r_price_pct": 78.12,
+      "R_succ_ci95_pct": [
+        54.69,
+        66.41
+      ]
+    },
+    "m2_final_s1": {
+      "label": "M2-Final (S1)",
+      "n": 256,
+      "R_succ_pct": 56.64,
+      "R_succ_count": 145,
+      "WrongBuy_pct": 14.84,
+      "WrongBuy_count": 38,
+      "TargetBuyFail_pct": 7.42,
+      "TargetBuyFail_count": 19,
+      "NonBuy_pct": 21.09,
+      "NonBuy_count": 54,
+      "Buy_rate_pct": 78.91,
+      "P_S_given_Buy_pct": 71.78,
+      "P_Reach_pct": 70.7,
+      "P_Buy_given_Reach_pct": 92.27,
+      "P_S_given_Reach_pct": 80.11,
+      "P_S_given_Reach_and_Buy_pct": 86.83,
+      "first_p1_recall_pct": 96.09,
+      "any_p1_recall_pct": 96.48,
+      "query_rewrite_rate_pct": 14.84,
+      "rewrite_improved_recall_count": 10,
+      "turn0_price_noise_corrected_sem_pct": 39.84,
+      "turn0_price_noise_corrected_sem_count": 102,
+      "turn0_price_noise_legacy_sem_pct": 41.41,
+      "turn0_price_noise_legacy_regex_pct": 42.19,
+      "wrong_first_click_pct": 22.66,
+      "exited_wrong_item_pct": 8.2,
+      "exited_wrong_given_wrong_first_pct": 32.76,
+      "exited_wrong_recovery_to_target_pct": 33.33,
+      "exited_wrong_recovery_to_succ_pct": 14.29,
+      "target_mis_exit_count": 15,
+      "target_mis_exit_pct": 5.86,
+      "target_mis_exit_fail_count": 12,
+      "subpage_clicks_total": 162,
+      "repeat_same_subpage_clicks_total": 115,
+      "repeat_same_subpage_clicks_per_256": 115.0,
+      "opt_osc_total": 68,
+      "m4_interventions_total": 145,
+      "max_steps_count": 44,
+      "loop_aborted_count": 3,
+      "mean_steps": 9.148,
+      "r_strict_pct": 59.15,
+      "r_loose_pct": 68.61,
+      "r_option_pct": 59.57,
+      "r_price_pct": 75.78,
+      "R_succ_ci95_pct": [
+        50.78,
+        62.89
+      ]
+    },
+    "a4d_s1": {
+      "label": "A4d-Final (S1)",
+      "n": 256,
+      "R_succ_pct": 64.84,
+      "R_succ_count": 166,
+      "WrongBuy_pct": 19.53,
+      "WrongBuy_count": 50,
+      "TargetBuyFail_pct": 6.64,
+      "TargetBuyFail_count": 17,
+      "NonBuy_pct": 8.98,
+      "NonBuy_count": 23,
+      "Buy_rate_pct": 91.02,
+      "P_S_given_Buy_pct": 71.24,
+      "P_Reach_pct": 75.39,
+      "P_Buy_given_Reach_pct": 96.89,
+      "P_S_given_Reach_pct": 85.49,
+      "P_S_given_Reach_and_Buy_pct": 88.24,
+      "first_p1_recall_pct": 94.92,
+      "any_p1_recall_pct": 96.09,
+      "query_rewrite_rate_pct": 6.25,
+      "rewrite_improved_recall_count": 5,
+      "turn0_price_noise_corrected_sem_pct": 24.22,
+      "turn0_price_noise_corrected_sem_count": 62,
+      "turn0_price_noise_legacy_sem_pct": 25.0,
+      "turn0_price_noise_legacy_regex_pct": 25.39,
+      "wrong_first_click_pct": 25.78,
+      "exited_wrong_item_pct": 7.42,
+      "exited_wrong_given_wrong_first_pct": 25.76,
+      "exited_wrong_recovery_to_target_pct": 52.63,
+      "exited_wrong_recovery_to_succ_pct": 36.84,
+      "target_mis_exit_count": 13,
+      "target_mis_exit_pct": 5.08,
+      "target_mis_exit_fail_count": 11,
+      "subpage_clicks_total": 43,
+      "repeat_same_subpage_clicks_total": 33,
+      "repeat_same_subpage_clicks_per_256": 33.0,
+      "opt_osc_total": 41,
+      "m4_interventions_total": 60,
+      "max_steps_count": 20,
+      "loop_aborted_count": 3,
+      "mean_steps": 6.387,
+      "r_strict_pct": 68.03,
+      "r_loose_pct": 78.54,
+      "r_option_pct": 69.21,
+      "r_price_pct": 88.67,
+      "R_succ_ci95_pct": [
+        58.98,
+        70.7
+      ]
+    },
+    "e1_s2": {
+      "label": "E1-SFT (S2)",
+      "n": 256,
+      "R_succ_pct": 61.33,
+      "R_succ_count": 157,
+      "WrongBuy_pct": 23.05,
+      "WrongBuy_count": 59,
+      "TargetBuyFail_pct": 9.77,
+      "TargetBuyFail_count": 25,
+      "NonBuy_pct": 5.86,
+      "NonBuy_count": 15,
+      "Buy_rate_pct": 94.14,
+      "P_S_given_Buy_pct": 65.15,
+      "P_Reach_pct": 74.22,
+      "P_Buy_given_Reach_pct": 96.84,
+      "P_S_given_Reach_pct": 81.58,
+      "P_S_given_Reach_and_Buy_pct": 84.24,
+      "first_p1_recall_pct": 93.75,
+      "any_p1_recall_pct": 94.92,
+      "query_rewrite_rate_pct": 3.91,
+      "rewrite_improved_recall_count": 5,
+      "turn0_price_noise_corrected_sem_pct": 23.05,
+      "turn0_price_noise_corrected_sem_count": 59,
+      "turn0_price_noise_legacy_sem_pct": 24.61,
+      "turn0_price_noise_legacy_regex_pct": 25.39,
+      "wrong_first_click_pct": 26.95,
+      "exited_wrong_item_pct": 7.03,
+      "exited_wrong_given_wrong_first_pct": 20.29,
+      "exited_wrong_recovery_to_target_pct": 61.11,
+      "exited_wrong_recovery_to_succ_pct": 38.89,
+      "target_mis_exit_count": 12,
+      "target_mis_exit_pct": 4.69,
+      "target_mis_exit_fail_count": 10,
+      "subpage_clicks_total": 30,
+      "repeat_same_subpage_clicks_total": 11,
+      "repeat_same_subpage_clicks_per_256": 11.0,
+      "opt_osc_total": 26,
+      "m4_interventions_total": 34,
+      "max_steps_count": 11,
+      "loop_aborted_count": 0,
+      "mean_steps": 5.82,
+      "r_strict_pct": 66.01,
+      "r_loose_pct": 78.72,
+      "r_option_pct": 67.64,
+      "r_price_pct": 90.23,
+      "R_succ_ci95_pct": [
+        55.47,
+        67.19
+      ]
+    },
+    "a4a_s2": {
+      "label": "E1-A4a (S2)",
+      "n": 256,
+      "R_succ_pct": 64.06,
+      "R_succ_count": 164,
+      "WrongBuy_pct": 21.88,
+      "WrongBuy_count": 56,
+      "TargetBuyFail_pct": 8.2,
+      "TargetBuyFail_count": 21,
+      "NonBuy_pct": 5.86,
+      "NonBuy_count": 15,
+      "Buy_rate_pct": 94.14,
+      "P_S_given_Buy_pct": 68.05,
+      "P_Reach_pct": 74.61,
+      "P_Buy_given_Reach_pct": 96.34,
+      "P_S_given_Reach_pct": 84.82,
+      "P_S_given_Reach_and_Buy_pct": 88.04,
+      "first_p1_recall_pct": 95.31,
+      "any_p1_recall_pct": 97.66,
+      "query_rewrite_rate_pct": 6.64,
+      "rewrite_improved_recall_count": 9,
+      "turn0_price_noise_corrected_sem_pct": 23.44,
+      "turn0_price_noise_corrected_sem_count": 60,
+      "turn0_price_noise_legacy_sem_pct": 23.83,
+      "turn0_price_noise_legacy_regex_pct": 24.22,
+      "wrong_first_click_pct": 28.12,
+      "exited_wrong_item_pct": 7.03,
+      "exited_wrong_given_wrong_first_pct": 22.22,
+      "exited_wrong_recovery_to_target_pct": 72.22,
+      "exited_wrong_recovery_to_succ_pct": 50.0,
+      "target_mis_exit_count": 10,
+      "target_mis_exit_pct": 3.91,
+      "target_mis_exit_fail_count": 8,
+      "subpage_clicks_total": 45,
+      "repeat_same_subpage_clicks_total": 26,
+      "repeat_same_subpage_clicks_per_256": 26.0,
+      "opt_osc_total": 29,
+      "m4_interventions_total": 36,
+      "max_steps_count": 12,
+      "loop_aborted_count": 2,
+      "mean_steps": 5.852,
+      "r_strict_pct": 67.16,
+      "r_loose_pct": 79.84,
+      "r_option_pct": 68.75,
+      "r_price_pct": 90.62,
+      "R_succ_ci95_pct": [
+        58.2,
+        69.92
+      ]
+    },
+    "m1_final_s2": {
+      "label": "M1-Final (S2)",
+      "n": 256,
+      "R_succ_pct": 55.47,
+      "R_succ_count": 142,
+      "WrongBuy_pct": 13.67,
+      "WrongBuy_count": 35,
+      "TargetBuyFail_pct": 9.77,
+      "TargetBuyFail_count": 25,
+      "NonBuy_pct": 21.09,
+      "NonBuy_count": 54,
+      "Buy_rate_pct": 78.91,
+      "P_S_given_Buy_pct": 70.3,
+      "P_Reach_pct": 72.27,
+      "P_Buy_given_Reach_pct": 90.27,
+      "P_S_given_Reach_pct": 75.14,
+      "P_S_given_Reach_and_Buy_pct": 83.23,
+      "first_p1_recall_pct": 94.53,
+      "any_p1_recall_pct": 96.88,
+      "query_rewrite_rate_pct": 12.89,
+      "rewrite_improved_recall_count": 10,
+      "turn0_price_noise_corrected_sem_pct": 39.06,
+      "turn0_price_noise_corrected_sem_count": 100,
+      "turn0_price_noise_legacy_sem_pct": 39.84,
+      "turn0_price_noise_legacy_regex_pct": 40.62,
+      "wrong_first_click_pct": 23.83,
+      "exited_wrong_item_pct": 9.38,
+      "exited_wrong_given_wrong_first_pct": 36.07,
+      "exited_wrong_recovery_to_target_pct": 37.5,
+      "exited_wrong_recovery_to_succ_pct": 8.33,
+      "target_mis_exit_count": 14,
+      "target_mis_exit_pct": 5.47,
+      "target_mis_exit_fail_count": 14,
+      "subpage_clicks_total": 221,
+      "repeat_same_subpage_clicks_total": 152,
+      "repeat_same_subpage_clicks_per_256": 152.0,
+      "opt_osc_total": 21,
+      "m4_interventions_total": 100,
+      "max_steps_count": 43,
+      "loop_aborted_count": 2,
+      "mean_steps": 9.473,
+      "r_strict_pct": 58.71,
+      "r_loose_pct": 69.14,
+      "r_option_pct": 59.38,
+      "r_price_pct": 77.73,
+      "R_succ_ci95_pct": [
+        49.22,
+        61.72
+      ]
+    },
+    "m2_final_s2": {
+      "label": "M2-Final (S2)",
+      "n": 256,
+      "R_succ_pct": 60.16,
+      "R_succ_count": 154,
+      "WrongBuy_pct": 10.94,
+      "WrongBuy_count": 28,
+      "TargetBuyFail_pct": 4.69,
+      "TargetBuyFail_count": 12,
+      "NonBuy_pct": 24.22,
+      "NonBuy_count": 62,
+      "Buy_rate_pct": 75.78,
+      "P_S_given_Buy_pct": 79.38,
+      "P_Reach_pct": 71.09,
+      "P_Buy_given_Reach_pct": 89.01,
+      "P_S_given_Reach_pct": 82.42,
+      "P_S_given_Reach_and_Buy_pct": 92.59,
+      "first_p1_recall_pct": 95.7,
+      "any_p1_recall_pct": 97.66,
+      "query_rewrite_rate_pct": 12.89,
+      "rewrite_improved_recall_count": 11,
+      "turn0_price_noise_corrected_sem_pct": 39.45,
+      "turn0_price_noise_corrected_sem_count": 101,
+      "turn0_price_noise_legacy_sem_pct": 40.62,
+      "turn0_price_noise_legacy_regex_pct": 41.41,
+      "wrong_first_click_pct": 21.48,
+      "exited_wrong_item_pct": 7.42,
+      "exited_wrong_given_wrong_first_pct": 27.27,
+      "exited_wrong_recovery_to_target_pct": 47.37,
+      "exited_wrong_recovery_to_succ_pct": 15.79,
+      "target_mis_exit_count": 11,
+      "target_mis_exit_pct": 4.3,
+      "target_mis_exit_fail_count": 11,
+      "subpage_clicks_total": 180,
+      "repeat_same_subpage_clicks_total": 142,
+      "repeat_same_subpage_clicks_per_256": 142.0,
+      "opt_osc_total": 39,
+      "m4_interventions_total": 155,
+      "max_steps_count": 39,
+      "loop_aborted_count": 14,
+      "mean_steps": 8.938,
+      "r_strict_pct": 61.84,
+      "r_loose_pct": 68.7,
+      "r_option_pct": 62.43,
+      "r_price_pct": 73.83,
+      "R_succ_ci95_pct": [
+        54.3,
+        66.02
+      ]
+    },
+    "a4d_s2": {
+      "label": "A4d-Final (S2)",
+      "n": 256,
+      "R_succ_pct": 62.5,
+      "R_succ_count": 160,
+      "WrongBuy_pct": 21.48,
+      "WrongBuy_count": 55,
+      "TargetBuyFail_pct": 10.16,
+      "TargetBuyFail_count": 26,
+      "NonBuy_pct": 5.86,
+      "NonBuy_count": 15,
+      "Buy_rate_pct": 94.14,
+      "P_S_given_Buy_pct": 66.39,
+      "P_Reach_pct": 74.61,
+      "P_Buy_given_Reach_pct": 96.86,
+      "P_S_given_Reach_pct": 82.72,
+      "P_S_given_Reach_and_Buy_pct": 85.41,
+      "first_p1_recall_pct": 94.53,
+      "any_p1_recall_pct": 95.31,
+      "query_rewrite_rate_pct": 1.95,
+      "rewrite_improved_recall_count": 3,
+      "turn0_price_noise_corrected_sem_pct": 23.44,
+      "turn0_price_noise_corrected_sem_count": 60,
+      "turn0_price_noise_legacy_sem_pct": 25.0,
+      "turn0_price_noise_legacy_regex_pct": 25.78,
+      "wrong_first_click_pct": 26.17,
+      "exited_wrong_item_pct": 3.52,
+      "exited_wrong_given_wrong_first_pct": 11.94,
+      "exited_wrong_recovery_to_target_pct": 66.67,
+      "exited_wrong_recovery_to_succ_pct": 33.33,
+      "target_mis_exit_count": 4,
+      "target_mis_exit_pct": 1.56,
+      "target_mis_exit_fail_count": 3,
+      "subpage_clicks_total": 71,
+      "repeat_same_subpage_clicks_total": 57,
+      "repeat_same_subpage_clicks_per_256": 57.0,
+      "opt_osc_total": 30,
+      "m4_interventions_total": 43,
+      "max_steps_count": 11,
+      "loop_aborted_count": 2,
+      "mean_steps": 5.5,
+      "r_strict_pct": 65.53,
+      "r_loose_pct": 78.94,
+      "r_option_pct": 66.21,
+      "r_price_pct": 90.62,
+      "R_succ_ci95_pct": [
+        56.64,
+        68.36
+      ]
+    }
+  },
+  "strict_mlx202_summary": {
+    "e0_s1": {
+      "label": "e0_s1 (MLX-202 strict)",
+      "n": 202,
+      "R_succ_pct": 51.49,
+      "R_succ_count": 104,
+      "WrongBuy_pct": 20.79,
+      "WrongBuy_count": 42,
+      "TargetBuyFail_pct": 9.41,
+      "TargetBuyFail_count": 19,
+      "NonBuy_pct": 18.32,
+      "NonBuy_count": 37,
+      "Buy_rate_pct": 81.68,
+      "P_S_given_Buy_pct": 63.03,
+      "P_Reach_pct": 70.3,
+      "P_Buy_given_Reach_pct": 88.03,
+      "P_S_given_Reach_pct": 72.54,
+      "P_S_given_Reach_and_Buy_pct": 82.4,
+      "first_p1_recall_pct": 94.06,
+      "any_p1_recall_pct": 95.54,
+      "query_rewrite_rate_pct": 12.38,
+      "rewrite_improved_recall_count": 7,
+      "turn0_price_noise_corrected_sem_pct": 12.87,
+      "turn0_price_noise_corrected_sem_count": 26,
+      "turn0_price_noise_legacy_sem_pct": 13.37,
+      "turn0_price_noise_legacy_regex_pct": 13.86,
+      "wrong_first_click_pct": 34.65,
+      "exited_wrong_item_pct": 16.34,
+      "exited_wrong_given_wrong_first_pct": 47.14,
+      "exited_wrong_recovery_to_target_pct": 39.39,
+      "exited_wrong_recovery_to_succ_pct": 18.18,
+      "target_mis_exit_count": 21,
+      "target_mis_exit_pct": 10.4,
+      "target_mis_exit_fail_count": 12,
+      "subpage_clicks_total": 351,
+      "repeat_same_subpage_clicks_total": 226,
+      "repeat_same_subpage_clicks_per_256": 286.42,
+      "opt_osc_total": 6,
+      "m4_interventions_total": 85,
+      "max_steps_count": 31,
+      "loop_aborted_count": 1,
+      "mean_steps": 9.965,
+      "r_strict_pct": 53.95,
+      "r_loose_pct": 67.37,
+      "r_option_pct": 54.7,
+      "r_price_pct": 78.71,
+      "R_succ_ci95_pct": [
+        44.55,
+        58.42
+      ]
+    },
+    "e1_s1": {
+      "label": "e1_s1 (MLX-202 strict)",
+      "n": 202,
+      "R_succ_pct": 58.91,
+      "R_succ_count": 119,
+      "WrongBuy_pct": 27.72,
+      "WrongBuy_count": 56,
+      "TargetBuyFail_pct": 7.43,
+      "TargetBuyFail_count": 15,
+      "NonBuy_pct": 5.94,
+      "NonBuy_count": 12,
+      "Buy_rate_pct": 94.06,
+      "P_S_given_Buy_pct": 62.63,
+      "P_Reach_pct": 69.31,
+      "P_Buy_given_Reach_pct": 97.86,
+      "P_S_given_Reach_pct": 84.29,
+      "P_S_given_Reach_and_Buy_pct": 86.13,
+      "first_p1_recall_pct": 93.07,
+      "any_p1_recall_pct": 94.55,
+      "query_rewrite_rate_pct": 8.42,
+      "rewrite_improved_recall_count": 5,
+      "turn0_price_noise_corrected_sem_pct": 26.73,
+      "turn0_price_noise_corrected_sem_count": 54,
+      "turn0_price_noise_legacy_sem_pct": 28.22,
+      "turn0_price_noise_legacy_regex_pct": 28.71,
+      "wrong_first_click_pct": 32.67,
+      "exited_wrong_item_pct": 10.4,
+      "exited_wrong_given_wrong_first_pct": 30.3,
+      "exited_wrong_recovery_to_target_pct": 47.62,
+      "exited_wrong_recovery_to_succ_pct": 47.62,
+      "target_mis_exit_count": 7,
+      "target_mis_exit_pct": 3.47,
+      "target_mis_exit_fail_count": 7,
+      "subpage_clicks_total": 35,
+      "repeat_same_subpage_clicks_total": 16,
+      "repeat_same_subpage_clicks_per_256": 20.28,
+      "opt_osc_total": 17,
+      "m4_interventions_total": 37,
+      "max_steps_count": 10,
+      "loop_aborted_count": 0,
+      "mean_steps": 6.144,
+      "r_strict_pct": 61.42,
+      "r_loose_pct": 75.41,
+      "r_option_pct": 62.71,
+      "r_price_pct": 87.62,
+      "R_succ_ci95_pct": [
+        51.98,
+        65.84
+      ]
+    },
+    "a4a_s1": {
+      "label": "a4a_s1 (MLX-202 strict)",
+      "n": 202,
+      "R_succ_pct": 58.42,
+      "R_succ_count": 118,
+      "WrongBuy_pct": 27.72,
+      "WrongBuy_count": 56,
+      "TargetBuyFail_pct": 8.42,
+      "TargetBuyFail_count": 17,
+      "NonBuy_pct": 5.45,
+      "NonBuy_count": 11,
+      "Buy_rate_pct": 94.55,
+      "P_S_given_Buy_pct": 61.78,
+      "P_Reach_pct": 68.32,
+      "P_Buy_given_Reach_pct": 99.28,
+      "P_S_given_Reach_pct": 85.51,
+      "P_S_given_Reach_and_Buy_pct": 86.13,
+      "first_p1_recall_pct": 94.55,
+      "any_p1_recall_pct": 95.54,
+      "query_rewrite_rate_pct": 2.97,
+      "rewrite_improved_recall_count": 3,
+      "turn0_price_noise_corrected_sem_pct": 25.74,
+      "turn0_price_noise_corrected_sem_count": 52,
+      "turn0_price_noise_legacy_sem_pct": 25.74,
+      "turn0_price_noise_legacy_regex_pct": 26.24,
+      "wrong_first_click_pct": 31.68,
+      "exited_wrong_item_pct": 6.93,
+      "exited_wrong_given_wrong_first_pct": 20.31,
+      "exited_wrong_recovery_to_target_pct": 28.57,
+      "exited_wrong_recovery_to_succ_pct": 14.29,
+      "target_mis_exit_count": 4,
+      "target_mis_exit_pct": 1.98,
+      "target_mis_exit_fail_count": 3,
+      "subpage_clicks_total": 30,
+      "repeat_same_subpage_clicks_total": 18,
+      "repeat_same_subpage_clicks_per_256": 22.81,
+      "opt_osc_total": 81,
+      "m4_interventions_total": 45,
+      "max_steps_count": 9,
+      "loop_aborted_count": 0,
+      "mean_steps": 5.767,
+      "r_strict_pct": 61.21,
+      "r_loose_pct": 76.6,
+      "r_option_pct": 61.96,
+      "r_price_pct": 88.61,
+      "R_succ_ci95_pct": [
+        51.49,
+        65.35
+      ]
+    },
+    "m1_31_s1": {
+      "label": "m1_31_s1 (MLX-202 strict)",
+      "n": 202,
+      "R_succ_pct": 55.45,
+      "R_succ_count": 112,
+      "WrongBuy_pct": 18.32,
+      "WrongBuy_count": 37,
+      "TargetBuyFail_pct": 9.41,
+      "TargetBuyFail_count": 19,
+      "NonBuy_pct": 16.83,
+      "NonBuy_count": 34,
+      "Buy_rate_pct": 83.17,
+      "P_S_given_Buy_pct": 66.67,
+      "P_Reach_pct": 70.79,
+      "P_Buy_given_Reach_pct": 92.31,
+      "P_S_given_Reach_pct": 77.62,
+      "P_S_given_Reach_and_Buy_pct": 84.09,
+      "first_p1_recall_pct": 92.08,
+      "any_p1_recall_pct": 94.06,
+      "query_rewrite_rate_pct": 9.9,
+      "rewrite_improved_recall_count": 6,
+      "turn0_price_noise_corrected_sem_pct": 27.23,
+      "turn0_price_noise_corrected_sem_count": 55,
+      "turn0_price_noise_legacy_sem_pct": 28.22,
+      "turn0_price_noise_legacy_regex_pct": 28.71,
+      "wrong_first_click_pct": 25.74,
+      "exited_wrong_item_pct": 7.43,
+      "exited_wrong_given_wrong_first_pct": 25.0,
+      "exited_wrong_recovery_to_target_pct": 53.33,
+      "exited_wrong_recovery_to_succ_pct": 26.67,
+      "target_mis_exit_count": 14,
+      "target_mis_exit_pct": 6.93,
+      "target_mis_exit_fail_count": 13,
+      "subpage_clicks_total": 53,
+      "repeat_same_subpage_clicks_total": 30,
+      "repeat_same_subpage_clicks_per_256": 38.02,
+      "opt_osc_total": 16,
+      "m4_interventions_total": 97,
+      "max_steps_count": 18,
+      "loop_aborted_count": 4,
+      "mean_steps": 7.851,
+      "r_strict_pct": 58.72,
+      "r_loose_pct": 70.75,
+      "r_option_pct": 60.23,
+      "r_price_pct": 82.18,
+      "R_succ_ci95_pct": [
+        48.51,
+        62.38
+      ]
+    },
+    "m2_30_s1": {
+      "label": "m2_30_s1 (MLX-202 strict)",
+      "n": 202,
+      "R_succ_pct": 58.91,
+      "R_succ_count": 119,
+      "WrongBuy_pct": 15.84,
+      "WrongBuy_count": 32,
+      "TargetBuyFail_pct": 7.43,
+      "TargetBuyFail_count": 15,
+      "NonBuy_pct": 17.82,
+      "NonBuy_count": 36,
+      "Buy_rate_pct": 82.18,
+      "P_S_given_Buy_pct": 71.69,
+      "P_Reach_pct": 70.3,
+      "P_Buy_given_Reach_pct": 92.96,
+      "P_S_given_Reach_pct": 82.39,
+      "P_S_given_Reach_and_Buy_pct": 88.64,
+      "first_p1_recall_pct": 94.06,
+      "any_p1_recall_pct": 94.06,
+      "query_rewrite_rate_pct": 8.91,
+      "rewrite_improved_recall_count": 3,
+      "turn0_price_noise_corrected_sem_pct": 30.69,
+      "turn0_price_noise_corrected_sem_count": 62,
+      "turn0_price_noise_legacy_sem_pct": 31.68,
+      "turn0_price_noise_legacy_regex_pct": 33.17,
+      "wrong_first_click_pct": 24.75,
+      "exited_wrong_item_pct": 5.45,
+      "exited_wrong_given_wrong_first_pct": 22.0,
+      "exited_wrong_recovery_to_target_pct": 27.27,
+      "exited_wrong_recovery_to_succ_pct": 27.27,
+      "target_mis_exit_count": 6,
+      "target_mis_exit_pct": 2.97,
+      "target_mis_exit_fail_count": 6,
+      "subpage_clicks_total": 108,
+      "repeat_same_subpage_clicks_total": 92,
+      "repeat_same_subpage_clicks_per_256": 116.59,
+      "opt_osc_total": 85,
+      "m4_interventions_total": 97,
+      "max_steps_count": 20,
+      "loop_aborted_count": 3,
+      "mean_steps": 7.688,
+      "r_strict_pct": 61.76,
+      "r_loose_pct": 71.65,
+      "r_option_pct": 63.2,
+      "r_price_pct": 80.2,
+      "R_succ_ci95_pct": [
+        51.98,
+        65.84
+      ]
+    },
+    "m1_final_s1": {
+      "label": "m1_final_s1 (MLX-202 strict)",
+      "n": 202,
+      "R_succ_pct": 62.38,
+      "R_succ_count": 126,
+      "WrongBuy_pct": 9.9,
+      "WrongBuy_count": 20,
+      "TargetBuyFail_pct": 6.44,
+      "TargetBuyFail_count": 13,
+      "NonBuy_pct": 21.29,
+      "NonBuy_count": 43,
+      "Buy_rate_pct": 78.71,
+      "P_S_given_Buy_pct": 79.25,
+      "P_Reach_pct": 72.28,
+      "P_Buy_given_Reach_pct": 93.84,
+      "P_S_given_Reach_pct": 84.93,
+      "P_S_given_Reach_and_Buy_pct": 90.51,
+      "first_p1_recall_pct": 96.04,
+      "any_p1_recall_pct": 97.03,
+      "query_rewrite_rate_pct": 9.41,
+      "rewrite_improved_recall_count": 5,
+      "turn0_price_noise_corrected_sem_pct": 40.59,
+      "turn0_price_noise_corrected_sem_count": 82,
+      "turn0_price_noise_legacy_sem_pct": 42.08,
+      "turn0_price_noise_legacy_regex_pct": 43.56,
+      "wrong_first_click_pct": 22.28,
+      "exited_wrong_item_pct": 9.41,
+      "exited_wrong_given_wrong_first_pct": 37.78,
+      "exited_wrong_recovery_to_target_pct": 31.58,
+      "exited_wrong_recovery_to_succ_pct": 15.79,
+      "target_mis_exit_count": 7,
+      "target_mis_exit_pct": 3.47,
+      "target_mis_exit_fail_count": 5,
+      "subpage_clicks_total": 152,
+      "repeat_same_subpage_clicks_total": 119,
+      "repeat_same_subpage_clicks_per_256": 150.81,
+      "opt_osc_total": 19,
+      "m4_interventions_total": 86,
+      "max_steps_count": 29,
+      "loop_aborted_count": 3,
+      "mean_steps": 8.822,
+      "r_strict_pct": 64.09,
+      "r_loose_pct": 72.4,
+      "r_option_pct": 64.6,
+      "r_price_pct": 78.22,
+      "R_succ_ci95_pct": [
+        55.94,
+        68.81
+      ]
+    },
+    "m2_final_s1": {
+      "label": "m2_final_s1 (MLX-202 strict)",
+      "n": 202,
+      "R_succ_pct": 55.94,
+      "R_succ_count": 113,
+      "WrongBuy_pct": 15.35,
+      "WrongBuy_count": 31,
+      "TargetBuyFail_pct": 7.43,
+      "TargetBuyFail_count": 15,
+      "NonBuy_pct": 21.29,
+      "NonBuy_count": 43,
+      "Buy_rate_pct": 78.71,
+      "P_S_given_Buy_pct": 71.07,
+      "P_Reach_pct": 70.79,
+      "P_Buy_given_Reach_pct": 91.61,
+      "P_S_given_Reach_pct": 79.02,
+      "P_S_given_Reach_and_Buy_pct": 86.26,
+      "first_p1_recall_pct": 96.04,
+      "any_p1_recall_pct": 96.53,
+      "query_rewrite_rate_pct": 16.34,
+      "rewrite_improved_recall_count": 9,
+      "turn0_price_noise_corrected_sem_pct": 39.6,
+      "turn0_price_noise_corrected_sem_count": 80,
+      "turn0_price_noise_legacy_sem_pct": 41.09,
+      "turn0_price_noise_legacy_regex_pct": 42.08,
+      "wrong_first_click_pct": 22.77,
+      "exited_wrong_item_pct": 6.93,
+      "exited_wrong_given_wrong_first_pct": 28.26,
+      "exited_wrong_recovery_to_target_pct": 35.71,
+      "exited_wrong_recovery_to_succ_pct": 14.29,
+      "target_mis_exit_count": 13,
+      "target_mis_exit_pct": 6.44,
+      "target_mis_exit_fail_count": 11,
+      "subpage_clicks_total": 130,
+      "repeat_same_subpage_clicks_total": 92,
+      "repeat_same_subpage_clicks_per_256": 116.59,
+      "opt_osc_total": 68,
+      "m4_interventions_total": 116,
+      "max_steps_count": 36,
+      "loop_aborted_count": 2,
+      "mean_steps": 9.332,
+      "r_strict_pct": 58.28,
+      "r_loose_pct": 68.33,
+      "r_option_pct": 58.5,
+      "r_price_pct": 75.74,
+      "R_succ_ci95_pct": [
+        49.01,
+        62.87
+      ]
+    },
+    "a4d_s1": {
+      "label": "a4d_s1 (MLX-202 strict)",
+      "n": 202,
+      "R_succ_pct": 63.37,
+      "R_succ_count": 128,
+      "WrongBuy_pct": 20.79,
+      "WrongBuy_count": 42,
+      "TargetBuyFail_pct": 5.45,
+      "TargetBuyFail_count": 11,
+      "NonBuy_pct": 10.4,
+      "NonBuy_count": 21,
+      "Buy_rate_pct": 89.6,
+      "P_S_given_Buy_pct": 70.72,
+      "P_Reach_pct": 73.27,
+      "P_Buy_given_Reach_pct": 96.62,
+      "P_S_given_Reach_pct": 85.81,
+      "P_S_given_Reach_and_Buy_pct": 88.81,
+      "first_p1_recall_pct": 94.55,
+      "any_p1_recall_pct": 95.54,
+      "query_rewrite_rate_pct": 6.93,
+      "rewrite_improved_recall_count": 4,
+      "turn0_price_noise_corrected_sem_pct": 24.26,
+      "turn0_price_noise_corrected_sem_count": 49,
+      "turn0_price_noise_legacy_sem_pct": 25.25,
+      "turn0_price_noise_legacy_regex_pct": 25.74,
+      "wrong_first_click_pct": 27.72,
+      "exited_wrong_item_pct": 7.92,
+      "exited_wrong_given_wrong_first_pct": 25.0,
+      "exited_wrong_recovery_to_target_pct": 50.0,
+      "exited_wrong_recovery_to_succ_pct": 37.5,
+      "target_mis_exit_count": 12,
+      "target_mis_exit_pct": 5.94,
+      "target_mis_exit_fail_count": 10,
+      "subpage_clicks_total": 42,
+      "repeat_same_subpage_clicks_total": 33,
+      "repeat_same_subpage_clicks_per_256": 41.82,
+      "opt_osc_total": 41,
+      "m4_interventions_total": 53,
+      "max_steps_count": 18,
+      "loop_aborted_count": 3,
+      "mean_steps": 6.708,
+      "r_strict_pct": 66.06,
+      "r_loose_pct": 76.21,
+      "r_option_pct": 67.0,
+      "r_price_pct": 87.13,
+      "R_succ_ci95_pct": [
+        56.93,
+        69.8
+      ]
+    }
+  },
+  "paired_comparisons": {
+    "dual_seed_512": {
+      "A4d_vs_E1": {
+        "R_succ": {
+          "n_tasks": 256,
+          "diff_pp": 2.73,
+          "ci95_pp": [
+            -1.56,
+            7.23
+          ],
+          "sig_nonzero": false
+        },
+        "NonBuy": {
+          "n_tasks": 256,
+          "diff_pp": 1.37,
+          "ci95_pp": [
+            -1.37,
+            4.1
+          ],
+          "sig_nonzero": false
+        },
+        "WrongBuy": {
+          "n_tasks": 256,
+          "diff_pp": -3.91,
+          "ci95_pp": [
+            -8.01,
+            0.2
+          ],
+          "sig_nonzero": false
+        },
+        "multi_opt_R_succ": {
+          "n_tasks": 62,
+          "diff_pp": 10.48,
+          "ci95_pp": [
+            2.42,
+            18.55
+          ],
+          "sig_nonzero": true
+        },
+        "single_opt_R_succ": {
+          "n_tasks": 194,
+          "diff_pp": 0.26,
+          "ci95_pp": [
+            -4.9,
+            5.41
+          ],
+          "sig_nonzero": false
+        }
+      },
+      "A4d_vs_A4a": {
+        "R_succ": {
+          "n_tasks": 256,
+          "diff_pp": 1.17,
+          "ci95_pp": [
+            -3.12,
+            5.47
+          ],
+          "sig_nonzero": false
+        },
+        "NonBuy": {
+          "n_tasks": 256,
+          "diff_pp": 2.15,
+          "ci95_pp": [
+            -0.2,
+            4.49
+          ],
+          "sig_nonzero": false
+        },
+        "WrongBuy": {
+          "n_tasks": 256,
+          "diff_pp": -3.32,
+          "ci95_pp": [
+            -7.03,
+            0.59
+          ],
+          "sig_nonzero": false
+        },
+        "multi_opt_R_succ": {
+          "n_tasks": 62,
+          "diff_pp": -3.23,
+          "ci95_pp": [
+            -12.1,
+            5.65
+          ],
+          "sig_nonzero": false
+        },
+        "single_opt_R_succ": {
+          "n_tasks": 194,
+          "diff_pp": 2.58,
+          "ci95_pp": [
+            -2.32,
+            7.47
+          ],
+          "sig_nonzero": false
+        }
+      },
+      "A4d_vs_M1_Final": {
+        "R_succ": {
+          "n_tasks": 256,
+          "diff_pp": 5.66,
+          "ci95_pp": [
+            1.37,
+            10.16
+          ],
+          "sig_nonzero": true
+        },
+        "NonBuy": {
+          "n_tasks": 256,
+          "diff_pp": -13.67,
+          "ci95_pp": [
+            -17.58,
+            -9.77
+          ],
+          "sig_nonzero": true
+        },
+        "WrongBuy": {
+          "n_tasks": 256,
+          "diff_pp": 8.2,
+          "ci95_pp": [
+            4.49,
+            12.11
+          ],
+          "sig_nonzero": true
+        },
+        "multi_opt_R_succ": {
+          "n_tasks": 62,
+          "diff_pp": 4.03,
+          "ci95_pp": [
+            -5.65,
+            13.71
+          ],
+          "sig_nonzero": false
+        },
+        "single_opt_R_succ": {
+          "n_tasks": 194,
+          "diff_pp": 6.19,
+          "ci95_pp": [
+            1.29,
+            11.08
+          ],
+          "sig_nonzero": true
+        }
+      },
+      "A4d_vs_M2_Final_mixed": {
+        "R_succ": {
+          "n_tasks": 256,
+          "diff_pp": 5.27,
+          "ci95_pp": [
+            0.78,
+            9.57
+          ],
+          "sig_nonzero": true
+        },
+        "NonBuy": {
+          "n_tasks": 256,
+          "diff_pp": -15.23,
+          "ci95_pp": [
+            -19.34,
+            -11.33
+          ],
+          "sig_nonzero": true
+        },
+        "WrongBuy": {
+          "n_tasks": 256,
+          "diff_pp": 7.62,
+          "ci95_pp": [
+            3.52,
+            11.91
+          ],
+          "sig_nonzero": true
+        }
+      }
+    },
+    "s1_256": {
+      "A4d_vs_E0": {
+        "n_tasks": 256,
+        "diff_pp": 13.28,
+        "ci95_pp": [
+          6.64,
+          19.92
+        ],
+        "sig_nonzero": true,
+        "new_win_ref_fail": 56,
+        "new_fail_ref_win": 22,
+        "mcnemar_exact_p": 0.000149
+      },
+      "A4d_vs_E1": {
+        "n_tasks": 256,
+        "diff_pp": 4.3,
+        "ci95_pp": [
+          -1.56,
+          10.16
+        ],
+        "sig_nonzero": false,
+        "new_win_ref_fail": 35,
+        "new_fail_ref_win": 24,
+        "mcnemar_exact_p": 0.192526
+      },
+      "A4d_vs_A4a": {
+        "n_tasks": 256,
+        "diff_pp": 3.91,
+        "ci95_pp": [
+          -2.34,
+          10.16
+        ],
+        "sig_nonzero": false,
+        "new_win_ref_fail": 40,
+        "new_fail_ref_win": 30,
+        "mcnemar_exact_p": 0.281979
+      },
+      "A4d_vs_M1_31": {
+        "n_tasks": 256,
+        "diff_pp": 7.42,
+        "ci95_pp": [
+          1.56,
+          13.28
+        ],
+        "sig_nonzero": true,
+        "new_win_ref_fail": 39,
+        "new_fail_ref_win": 20,
+        "mcnemar_exact_p": 0.018337
+      },
+      "A4d_vs_M2_30": {
+        "n_tasks": 256,
+        "diff_pp": 5.47,
+        "ci95_pp": [
+          -0.78,
+          11.72
+        ],
+        "sig_nonzero": false,
+        "new_win_ref_fail": 41,
+        "new_fail_ref_win": 27,
+        "mcnemar_exact_p": 0.114254
+      },
+      "A4d_vs_M1_Final": {
+        "n_tasks": 256,
+        "diff_pp": 4.3,
+        "ci95_pp": [
+          -1.56,
+          10.16
+        ],
+        "sig_nonzero": false,
+        "new_win_ref_fail": 36,
+        "new_fail_ref_win": 25,
+        "mcnemar_exact_p": 0.200031
+      },
+      "A4d_vs_M2_Final_all256": {
+        "n_tasks": 256,
+        "diff_pp": 8.2,
+        "ci95_pp": [
+          1.56,
+          14.84
+        ],
+        "sig_nonzero": true,
+        "new_win_ref_fail": 49,
+        "new_fail_ref_win": 28,
+        "mcnemar_exact_p": 0.022033
+      },
+      "A4d_vs_M2_Final_strict_mlx202": {
+        "n_tasks": 202,
+        "diff_pp": 7.43,
+        "ci95_pp": [
+          -0.5,
+          14.85
+        ],
+        "sig_nonzero": false,
+        "new_win_ref_fail": 39,
+        "new_fail_ref_win": 24,
+        "mcnemar_exact_p": 0.076926
+      }
+    }
+  },
+  "slice_breakdown": {
+    "all_256": {
+      "n_tasks": 256,
+      "s1": {
+        "e0_s1": {
+          "R_succ_pct": 51.56,
+          "WrongBuy_pct": 21.09,
+          "NonBuy_pct": 17.97
+        },
+        "e1_s1": {
+          "R_succ_pct": 60.55,
+          "WrongBuy_pct": 25.78,
+          "NonBuy_pct": 6.25
+        },
+        "a4a_s1": {
+          "R_succ_pct": 60.94,
+          "WrongBuy_pct": 25.78,
+          "NonBuy_pct": 4.69
+        },
+        "m1_31_s1": {
+          "R_succ_pct": 57.42,
+          "WrongBuy_pct": 17.58,
+          "NonBuy_pct": 16.41
+        },
+        "m2_30_s1": {
+          "R_succ_pct": 59.38,
+          "WrongBuy_pct": 15.62,
+          "NonBuy_pct": 16.8
+        },
+        "m1_final_s1": {
+          "R_succ_pct": 60.55,
+          "WrongBuy_pct": 10.94,
+          "NonBuy_pct": 21.09
+        },
+        "m2_final_s1": {
+          "R_succ_pct": 56.64,
+          "WrongBuy_pct": 14.84,
+          "NonBuy_pct": 21.09
+        },
+        "a4d_s1": {
+          "R_succ_pct": 64.84,
+          "WrongBuy_pct": 19.53,
+          "NonBuy_pct": 8.98
+        }
+      },
+      "dual_seed": {
+        "E1-SFT": {
+          "R_succ_pct": 60.94,
+          "WrongBuy_pct": 24.41,
+          "NonBuy_pct": 6.05
+        },
+        "E1-A4a": {
+          "R_succ_pct": 62.5,
+          "WrongBuy_pct": 23.83,
+          "NonBuy_pct": 5.27
+        },
+        "M1-Final": {
+          "R_succ_pct": 58.01,
+          "WrongBuy_pct": 12.3,
+          "NonBuy_pct": 21.09
+        },
+        "M2-Final*": {
+          "R_succ_pct": 58.4,
+          "WrongBuy_pct": 12.89,
+          "NonBuy_pct": 22.66
+        },
+        "A4d-Final": {
+          "R_succ_pct": 63.67,
+          "WrongBuy_pct": 20.51,
+          "NonBuy_pct": 7.42
+        }
+      }
+    },
+    "single_opt_194": {
+      "n_tasks": 194,
+      "s1": {
+        "e0_s1": {
+          "R_succ_pct": 55.15,
+          "WrongBuy_pct": 19.59,
+          "NonBuy_pct": 19.59
+        },
+        "e1_s1": {
+          "R_succ_pct": 65.46,
+          "WrongBuy_pct": 25.26,
+          "NonBuy_pct": 5.67
+        },
+        "a4a_s1": {
+          "R_succ_pct": 61.34,
+          "WrongBuy_pct": 27.84,
+          "NonBuy_pct": 5.15
+        },
+        "m1_31_s1": {
+          "R_succ_pct": 62.89,
+          "WrongBuy_pct": 18.04,
+          "NonBuy_pct": 14.95
+        },
+        "m2_30_s1": {
+          "R_succ_pct": 62.37,
+          "WrongBuy_pct": 17.01,
+          "NonBuy_pct": 16.49
+        },
+        "m1_final_s1": {
+          "R_succ_pct": 64.43,
+          "WrongBuy_pct": 13.4,
+          "NonBuy_pct": 17.53
+        },
+        "m2_final_s1": {
+          "R_succ_pct": 59.79,
+          "WrongBuy_pct": 15.46,
+          "NonBuy_pct": 21.13
+        },
+        "a4d_s1": {
+          "R_succ_pct": 70.1,
+          "WrongBuy_pct": 19.59,
+          "NonBuy_pct": 7.22
+        }
+      },
+      "dual_seed": {
+        "E1-SFT": {
+          "R_succ_pct": 67.01,
+          "WrongBuy_pct": 23.45,
+          "NonBuy_pct": 5.67
+        },
+        "E1-A4a": {
+          "R_succ_pct": 64.69,
+          "WrongBuy_pct": 25.52,
+          "NonBuy_pct": 4.64
+        },
+        "M1-Final": {
+          "R_succ_pct": 61.08,
+          "WrongBuy_pct": 14.95,
+          "NonBuy_pct": 18.81
+        },
+        "M2-Final*": {
+          "R_succ_pct": 60.05,
+          "WrongBuy_pct": 13.92,
+          "NonBuy_pct": 22.68
+        },
+        "A4d-Final": {
+          "R_succ_pct": 67.27,
+          "WrongBuy_pct": 21.13,
+          "NonBuy_pct": 6.7
+        }
+      }
+    },
+    "multi_opt_62": {
+      "n_tasks": 62,
+      "s1": {
+        "e0_s1": {
+          "R_succ_pct": 40.32,
+          "WrongBuy_pct": 25.81,
+          "NonBuy_pct": 12.9
+        },
+        "e1_s1": {
+          "R_succ_pct": 45.16,
+          "WrongBuy_pct": 27.42,
+          "NonBuy_pct": 8.06
+        },
+        "a4a_s1": {
+          "R_succ_pct": 59.68,
+          "WrongBuy_pct": 19.35,
+          "NonBuy_pct": 3.23
+        },
+        "m1_31_s1": {
+          "R_succ_pct": 40.32,
+          "WrongBuy_pct": 16.13,
+          "NonBuy_pct": 20.97
+        },
+        "m2_30_s1": {
+          "R_succ_pct": 50.0,
+          "WrongBuy_pct": 11.29,
+          "NonBuy_pct": 17.74
+        },
+        "m1_final_s1": {
+          "R_succ_pct": 48.39,
+          "WrongBuy_pct": 3.23,
+          "NonBuy_pct": 32.26
+        },
+        "m2_final_s1": {
+          "R_succ_pct": 46.77,
+          "WrongBuy_pct": 12.9,
+          "NonBuy_pct": 20.97
+        },
+        "a4d_s1": {
+          "R_succ_pct": 48.39,
+          "WrongBuy_pct": 19.35,
+          "NonBuy_pct": 14.52
+        }
+      },
+      "dual_seed": {
+        "E1-SFT": {
+          "R_succ_pct": 41.94,
+          "WrongBuy_pct": 27.42,
+          "NonBuy_pct": 7.26
+        },
+        "E1-A4a": {
+          "R_succ_pct": 55.65,
+          "WrongBuy_pct": 18.55,
+          "NonBuy_pct": 7.26
+        },
+        "M1-Final": {
+          "R_succ_pct": 48.39,
+          "WrongBuy_pct": 4.03,
+          "NonBuy_pct": 28.23
+        },
+        "M2-Final*": {
+          "R_succ_pct": 53.23,
+          "WrongBuy_pct": 9.68,
+          "NonBuy_pct": 22.58
+        },
+        "A4d-Final": {
+          "R_succ_pct": 52.42,
+          "WrongBuy_pct": 18.55,
+          "NonBuy_pct": 9.68
+        }
+      }
+    },
+    "has_single_val_group_64": {
+      "n_tasks": 64,
+      "s1": {
+        "e0_s1": {
+          "R_succ_pct": 56.25,
+          "WrongBuy_pct": 20.31,
+          "NonBuy_pct": 4.69
+        },
+        "e1_s1": {
+          "R_succ_pct": 56.25,
+          "WrongBuy_pct": 20.31,
+          "NonBuy_pct": 4.69
+        },
+        "a4a_s1": {
+          "R_succ_pct": 64.06,
+          "WrongBuy_pct": 20.31,
+          "NonBuy_pct": 4.69
+        },
+        "m1_31_s1": {
+          "R_succ_pct": 48.44,
+          "WrongBuy_pct": 15.62,
+          "NonBuy_pct": 17.19
+        },
+        "m2_30_s1": {
+          "R_succ_pct": 60.94,
+          "WrongBuy_pct": 9.38,
+          "NonBuy_pct": 12.5
+        },
+        "m1_final_s1": {
+          "R_succ_pct": 64.06,
+          "WrongBuy_pct": 3.12,
+          "NonBuy_pct": 21.88
+        },
+        "m2_final_s1": {
+          "R_succ_pct": 60.94,
+          "WrongBuy_pct": 4.69,
+          "NonBuy_pct": 21.88
+        },
+        "a4d_s1": {
+          "R_succ_pct": 57.81,
+          "WrongBuy_pct": 17.19,
+          "NonBuy_pct": 9.38
+        }
+      },
+      "dual_seed": {
+        "E1-SFT": {
+          "R_succ_pct": 56.25,
+          "WrongBuy_pct": 16.41,
+          "NonBuy_pct": 5.47
+        },
+        "E1-A4a": {
+          "R_succ_pct": 64.06,
+          "WrongBuy_pct": 17.97,
+          "NonBuy_pct": 5.47
+        },
+        "M1-Final": {
+          "R_succ_pct": 57.03,
+          "WrongBuy_pct": 10.16,
+          "NonBuy_pct": 17.19
+        },
+        "M2-Final*": {
+          "R_succ_pct": 60.94,
+          "WrongBuy_pct": 4.69,
+          "NonBuy_pct": 23.44
+        },
+        "A4d-Final": {
+          "R_succ_pct": 59.38,
+          "WrongBuy_pct": 16.41,
+          "NonBuy_pct": 7.03
+        }
+      }
+    },
+    "opt_exceeds_budget_79": {
+      "n_tasks": 79,
+      "s1": {
+        "e0_s1": {
+          "R_succ_pct": 37.97,
+          "WrongBuy_pct": 27.85,
+          "NonBuy_pct": 20.25
+        },
+        "e1_s1": {
+          "R_succ_pct": 49.37,
+          "WrongBuy_pct": 35.44,
+          "NonBuy_pct": 2.53
+        },
+        "a4a_s1": {
+          "R_succ_pct": 54.43,
+          "WrongBuy_pct": 32.91,
+          "NonBuy_pct": 2.53
+        },
+        "m1_31_s1": {
+          "R_succ_pct": 45.57,
+          "WrongBuy_pct": 21.52,
+          "NonBuy_pct": 20.25
+        },
+        "m2_30_s1": {
+          "R_succ_pct": 43.04,
+          "WrongBuy_pct": 18.99,
+          "NonBuy_pct": 24.05
+        },
+        "m1_final_s1": {
+          "R_succ_pct": 53.16,
+          "WrongBuy_pct": 10.13,
+          "NonBuy_pct": 24.05
+        },
+        "m2_final_s1": {
+          "R_succ_pct": 46.84,
+          "WrongBuy_pct": 20.25,
+          "NonBuy_pct": 18.99
+        },
+        "a4d_s1": {
+          "R_succ_pct": 62.03,
+          "WrongBuy_pct": 20.25,
+          "NonBuy_pct": 6.33
+        }
+      },
+      "dual_seed": {
+        "E1-SFT": {
+          "R_succ_pct": 51.9,
+          "WrongBuy_pct": 31.01,
+          "NonBuy_pct": 3.8
+        },
+        "E1-A4a": {
+          "R_succ_pct": 56.96,
+          "WrongBuy_pct": 27.85,
+          "NonBuy_pct": 5.06
+        },
+        "M1-Final": {
+          "R_succ_pct": 49.37,
+          "WrongBuy_pct": 12.66,
+          "NonBuy_pct": 25.32
+        },
+        "M2-Final*": {
+          "R_succ_pct": 48.73,
+          "WrongBuy_pct": 16.46,
+          "NonBuy_pct": 23.42
+        },
+        "A4d-Final": {
+          "R_succ_pct": 59.49,
+          "WrongBuy_pct": 20.25,
+          "NonBuy_pct": 8.23
+        }
+      }
+    },
+    "e0_e1_both_pass_103": {
+      "n_tasks": 103,
+      "s1": {
+        "e0_s1": {
+          "R_succ_pct": 100.0,
+          "WrongBuy_pct": 0.0,
+          "NonBuy_pct": 0.0
+        },
+        "e1_s1": {
+          "R_succ_pct": 100.0,
+          "WrongBuy_pct": 0.0,
+          "NonBuy_pct": 0.0
+        },
+        "a4a_s1": {
+          "R_succ_pct": 86.41,
+          "WrongBuy_pct": 8.74,
+          "NonBuy_pct": 0.0
+        },
+        "m1_31_s1": {
+          "R_succ_pct": 82.52,
+          "WrongBuy_pct": 6.8,
+          "NonBuy_pct": 7.77
+        },
+        "m2_30_s1": {
+          "R_succ_pct": 86.41,
+          "WrongBuy_pct": 1.94,
+          "NonBuy_pct": 10.68
+        },
+        "m1_final_s1": {
+          "R_succ_pct": 82.52,
+          "WrongBuy_pct": 3.88,
+          "NonBuy_pct": 10.68
+        },
+        "m2_final_s1": {
+          "R_succ_pct": 82.52,
+          "WrongBuy_pct": 2.91,
+          "NonBuy_pct": 10.68
+        },
+        "a4d_s1": {
+          "R_succ_pct": 91.26,
+          "WrongBuy_pct": 3.88,
+          "NonBuy_pct": 1.94
+        }
+      },
+      "dual_seed": {
+        "E1-SFT": {
+          "R_succ_pct": 91.75,
+          "WrongBuy_pct": 4.37,
+          "NonBuy_pct": 0.97
+        },
+        "E1-A4a": {
+          "R_succ_pct": 86.89,
+          "WrongBuy_pct": 7.77,
+          "NonBuy_pct": 0.97
+        },
+        "M1-Final": {
+          "R_succ_pct": 80.1,
+          "WrongBuy_pct": 5.34,
+          "NonBuy_pct": 10.68
+        },
+        "M2-Final*": {
+          "R_succ_pct": 83.01,
+          "WrongBuy_pct": 3.4,
+          "NonBuy_pct": 10.68
+        },
+        "A4d-Final": {
+          "R_succ_pct": 86.89,
+          "WrongBuy_pct": 7.77,
+          "NonBuy_pct": 1.94
+        }
+      }
+    },
+    "e1_only_pass_52": {
+      "n_tasks": 52,
+      "s1": {
+        "e0_s1": {
+          "R_succ_pct": 0.0,
+          "WrongBuy_pct": 32.69,
+          "NonBuy_pct": 51.92
+        },
+        "e1_s1": {
+          "R_succ_pct": 100.0,
+          "WrongBuy_pct": 0.0,
+          "NonBuy_pct": 0.0
+        },
+        "a4a_s1": {
+          "R_succ_pct": 67.31,
+          "WrongBuy_pct": 25.0,
+          "NonBuy_pct": 5.77
+        },
+        "m1_31_s1": {
+          "R_succ_pct": 57.69,
+          "WrongBuy_pct": 15.38,
+          "NonBuy_pct": 17.31
+        },
+        "m2_30_s1": {
+          "R_succ_pct": 61.54,
+          "WrongBuy_pct": 13.46,
+          "NonBuy_pct": 15.38
+        },
+        "m1_final_s1": {
+          "R_succ_pct": 65.38,
+          "WrongBuy_pct": 9.62,
+          "NonBuy_pct": 23.08
+        },
+        "m2_final_s1": {
+          "R_succ_pct": 53.85,
+          "WrongBuy_pct": 11.54,
+          "NonBuy_pct": 30.77
+        },
+        "a4d_s1": {
+          "R_succ_pct": 71.15,
+          "WrongBuy_pct": 13.46,
+          "NonBuy_pct": 11.54
+        }
+      },
+      "dual_seed": {
+        "E1-SFT": {
+          "R_succ_pct": 82.69,
+          "WrongBuy_pct": 10.58,
+          "NonBuy_pct": 2.88
+        },
+        "E1-A4a": {
+          "R_succ_pct": 69.23,
+          "WrongBuy_pct": 22.12,
+          "NonBuy_pct": 4.81
+        },
+        "M1-Final": {
+          "R_succ_pct": 63.46,
+          "WrongBuy_pct": 10.58,
+          "NonBuy_pct": 21.15
+        },
+        "M2-Final*": {
+          "R_succ_pct": 63.46,
+          "WrongBuy_pct": 8.65,
+          "NonBuy_pct": 24.04
+        },
+        "A4d-Final": {
+          "R_succ_pct": 68.27,
+          "WrongBuy_pct": 15.38,
+          "NonBuy_pct": 10.58
+        }
+      }
+    },
+    "e0_only_pass_29": {
+      "n_tasks": 29,
+      "s1": {
+        "e0_s1": {
+          "R_succ_pct": 100.0,
+          "WrongBuy_pct": 0.0,
+          "NonBuy_pct": 0.0
+        },
+        "e1_s1": {
+          "R_succ_pct": 0.0,
+          "WrongBuy_pct": 58.62,
+          "NonBuy_pct": 20.69
+        },
+        "a4a_s1": {
+          "R_succ_pct": 62.07,
+          "WrongBuy_pct": 31.03,
+          "NonBuy_pct": 3.45
+        },
+        "m1_31_s1": {
+          "R_succ_pct": 41.38,
+          "WrongBuy_pct": 20.69,
+          "NonBuy_pct": 24.14
+        },
+        "m2_30_s1": {
+          "R_succ_pct": 51.72,
+          "WrongBuy_pct": 24.14,
+          "NonBuy_pct": 20.69
+        },
+        "m1_final_s1": {
+          "R_succ_pct": 51.72,
+          "WrongBuy_pct": 10.34,
+          "NonBuy_pct": 31.03
+        },
+        "m2_final_s1": {
+          "R_succ_pct": 51.72,
+          "WrongBuy_pct": 13.79,
+          "NonBuy_pct": 27.59
+        },
+        "a4d_s1": {
+          "R_succ_pct": 55.17,
+          "WrongBuy_pct": 31.03,
+          "NonBuy_pct": 6.9
+        }
+      },
+      "dual_seed": {
+        "E1-SFT": {
+          "R_succ_pct": 29.31,
+          "WrongBuy_pct": 39.66,
+          "NonBuy_pct": 13.79
+        },
+        "E1-A4a": {
+          "R_succ_pct": 55.17,
+          "WrongBuy_pct": 29.31,
+          "NonBuy_pct": 8.62
+        },
+        "M1-Final": {
+          "R_succ_pct": 48.28,
+          "WrongBuy_pct": 12.07,
+          "NonBuy_pct": 32.76
+        },
+        "M2-Final*": {
+          "R_succ_pct": 43.1,
+          "WrongBuy_pct": 12.07,
+          "NonBuy_pct": 41.38
+        },
+        "A4d-Final": {
+          "R_succ_pct": 55.17,
+          "WrongBuy_pct": 29.31,
+          "NonBuy_pct": 5.17
+        }
+      }
+    },
+    "e0_e1_both_fail_72": {
+      "n_tasks": 72,
+      "s1": {
+        "e0_s1": {
+          "R_succ_pct": 0.0,
+          "WrongBuy_pct": 51.39,
+          "NonBuy_pct": 26.39
+        },
+        "e1_s1": {
+          "R_succ_pct": 0.0,
+          "WrongBuy_pct": 68.06,
+          "NonBuy_pct": 13.89
+        },
+        "a4a_s1": {
+          "R_succ_pct": 19.44,
+          "WrongBuy_pct": 48.61,
+          "NonBuy_pct": 11.11
+        },
+        "m1_31_s1": {
+          "R_succ_pct": 27.78,
+          "WrongBuy_pct": 33.33,
+          "NonBuy_pct": 25.0
+        },
+        "m2_30_s1": {
+          "R_succ_pct": 22.22,
+          "WrongBuy_pct": 33.33,
+          "NonBuy_pct": 25.0
+        },
+        "m1_final_s1": {
+          "R_succ_pct": 29.17,
+          "WrongBuy_pct": 22.22,
+          "NonBuy_pct": 30.56
+        },
+        "m2_final_s1": {
+          "R_succ_pct": 23.61,
+          "WrongBuy_pct": 34.72,
+          "NonBuy_pct": 26.39
+        },
+        "a4d_s1": {
+          "R_succ_pct": 26.39,
+          "WrongBuy_pct": 41.67,
+          "NonBuy_pct": 18.06
+        }
+      },
+      "dual_seed": {
+        "E1-SFT": {
+          "R_succ_pct": 13.89,
+          "WrongBuy_pct": 56.94,
+          "NonBuy_pct": 12.5
+        },
+        "E1-A4a": {
+          "R_succ_pct": 25.69,
+          "WrongBuy_pct": 45.83,
+          "NonBuy_pct": 10.42
+        },
+        "M1-Final": {
+          "R_succ_pct": 26.39,
+          "WrongBuy_pct": 23.61,
+          "NonBuy_pct": 31.25
+        },
+        "M2-Final*": {
+          "R_succ_pct": 25.69,
+          "WrongBuy_pct": 29.86,
+          "NonBuy_pct": 31.25
+        },
+        "A4d-Final": {
+          "R_succ_pct": 30.56,
+          "WrongBuy_pct": 38.89,
+          "NonBuy_pct": 13.89
+        }
+      }
+    },
+    "e1_steady_win_120": {
+      "n_tasks": 120,
+      "s1": {
+        "e0_s1": {
+          "R_succ_pct": 71.67,
+          "WrongBuy_pct": 6.67,
+          "NonBuy_pct": 17.5
+        },
+        "e1_s1": {
+          "R_succ_pct": 100.0,
+          "WrongBuy_pct": 0.0,
+          "NonBuy_pct": 0.0
+        },
+        "a4a_s1": {
+          "R_succ_pct": 86.67,
+          "WrongBuy_pct": 9.17,
+          "NonBuy_pct": 0.83
+        },
+        "m1_31_s1": {
+          "R_succ_pct": 78.33,
+          "WrongBuy_pct": 6.67,
+          "NonBuy_pct": 10.83
+        },
+        "m2_30_s1": {
+          "R_succ_pct": 83.33,
+          "WrongBuy_pct": 4.17,
+          "NonBuy_pct": 10.0
+        },
+        "m1_final_s1": {
+          "R_succ_pct": 80.83,
+          "WrongBuy_pct": 2.5,
+          "NonBuy_pct": 14.17
+        },
+        "m2_final_s1": {
+          "R_succ_pct": 73.33,
+          "WrongBuy_pct": 4.17,
+          "NonBuy_pct": 18.33
+        },
+        "a4d_s1": {
+          "R_succ_pct": 88.33,
+          "WrongBuy_pct": 5.0,
+          "NonBuy_pct": 5.0
+        }
+      },
+      "dual_seed": {
+        "E1-SFT": {
+          "R_succ_pct": 100.0,
+          "WrongBuy_pct": 0.0,
+          "NonBuy_pct": 0.0
+        },
+        "E1-A4a": {
+          "R_succ_pct": 88.33,
+          "WrongBuy_pct": 7.5,
+          "NonBuy_pct": 1.25
+        },
+        "M1-Final": {
+          "R_succ_pct": 79.17,
+          "WrongBuy_pct": 4.17,
+          "NonBuy_pct": 12.5
+        },
+        "M2-Final*": {
+          "R_succ_pct": 80.0,
+          "WrongBuy_pct": 3.33,
+          "NonBuy_pct": 13.75
+        },
+        "A4d-Final": {
+          "R_succ_pct": 86.25,
+          "WrongBuy_pct": 7.08,
+          "NonBuy_pct": 4.17
+        }
+      }
+    },
+    "e1_one_seed_72": {
+      "n_tasks": 72,
+      "s1": {
+        "e0_s1": {
+          "R_succ_pct": 47.22,
+          "WrongBuy_pct": 29.17,
+          "NonBuy_pct": 16.67
+        },
+        "e1_s1": {
+          "R_succ_pct": 48.61,
+          "WrongBuy_pct": 34.72,
+          "NonBuy_pct": 12.5
+        },
+        "a4a_s1": {
+          "R_succ_pct": 52.78,
+          "WrongBuy_pct": 36.11,
+          "NonBuy_pct": 5.56
+        },
+        "m1_31_s1": {
+          "R_succ_pct": 50.0,
+          "WrongBuy_pct": 23.61,
+          "NonBuy_pct": 19.44
+        },
+        "m2_30_s1": {
+          "R_succ_pct": 51.39,
+          "WrongBuy_pct": 19.44,
+          "NonBuy_pct": 23.61
+        },
+        "m1_final_s1": {
+          "R_succ_pct": 56.94,
+          "WrongBuy_pct": 19.44,
+          "NonBuy_pct": 22.22
+        },
+        "m2_final_s1": {
+          "R_succ_pct": 54.17,
+          "WrongBuy_pct": 22.22,
+          "NonBuy_pct": 19.44
+        },
+        "a4d_s1": {
+          "R_succ_pct": 58.33,
+          "WrongBuy_pct": 27.78,
+          "NonBuy_pct": 8.33
+        }
+      },
+      "dual_seed": {
+        "E1-SFT": {
+          "R_succ_pct": 50.0,
+          "WrongBuy_pct": 31.25,
+          "NonBuy_pct": 9.72
+        },
+        "E1-A4a": {
+          "R_succ_pct": 56.25,
+          "WrongBuy_pct": 31.94,
+          "NonBuy_pct": 6.25
+        },
+        "M1-Final": {
+          "R_succ_pct": 52.08,
+          "WrongBuy_pct": 20.14,
+          "NonBuy_pct": 24.31
+        },
+        "M2-Final*": {
+          "R_succ_pct": 50.0,
+          "WrongBuy_pct": 18.06,
+          "NonBuy_pct": 28.47
+        },
+        "A4d-Final": {
+          "R_succ_pct": 59.03,
+          "WrongBuy_pct": 25.0,
+          "NonBuy_pct": 7.64
+        }
+      }
+    },
+    "e1_dual_fail_64": {
+      "n_tasks": 64,
+      "s1": {
+        "e0_s1": {
+          "R_succ_pct": 18.75,
+          "WrongBuy_pct": 39.06,
+          "NonBuy_pct": 20.31
+        },
+        "e1_s1": {
+          "R_succ_pct": 0.0,
+          "WrongBuy_pct": 64.06,
+          "NonBuy_pct": 10.94
+        },
+        "a4a_s1": {
+          "R_succ_pct": 21.88,
+          "WrongBuy_pct": 45.31,
+          "NonBuy_pct": 10.94
+        },
+        "m1_31_s1": {
+          "R_succ_pct": 26.56,
+          "WrongBuy_pct": 31.25,
+          "NonBuy_pct": 23.44
+        },
+        "m2_30_s1": {
+          "R_succ_pct": 23.44,
+          "WrongBuy_pct": 32.81,
+          "NonBuy_pct": 21.88
+        },
+        "m1_final_s1": {
+          "R_succ_pct": 26.56,
+          "WrongBuy_pct": 17.19,
+          "NonBuy_pct": 32.81
+        },
+        "m2_final_s1": {
+          "R_succ_pct": 28.12,
+          "WrongBuy_pct": 26.56,
+          "NonBuy_pct": 28.12
+        },
+        "a4d_s1": {
+          "R_succ_pct": 28.12,
+          "WrongBuy_pct": 37.5,
+          "NonBuy_pct": 17.19
+        }
+      },
+      "dual_seed": {
+        "E1-SFT": {
+          "R_succ_pct": 0.0,
+          "WrongBuy_pct": 62.5,
+          "NonBuy_pct": 13.28
+        },
+        "E1-A4a": {
+          "R_succ_pct": 21.09,
+          "WrongBuy_pct": 45.31,
+          "NonBuy_pct": 11.72
+        },
+        "M1-Final": {
+          "R_succ_pct": 25.0,
+          "WrongBuy_pct": 18.75,
+          "NonBuy_pct": 33.59
+        },
+        "M2-Final*": {
+          "R_succ_pct": 27.34,
+          "WrongBuy_pct": 25.0,
+          "NonBuy_pct": 32.81
+        },
+        "A4d-Final": {
+          "R_succ_pct": 26.56,
+          "WrongBuy_pct": 40.62,
+          "NonBuy_pct": 13.28
+        }
+      }
+    },
+    "smoke32": {
+      "n_tasks": 32,
+      "s1": {
+        "e0_s1": {
+          "R_succ_pct": 37.5,
+          "WrongBuy_pct": 18.75,
+          "NonBuy_pct": 25.0
+        },
+        "e1_s1": {
+          "R_succ_pct": 62.5,
+          "WrongBuy_pct": 18.75,
+          "NonBuy_pct": 3.12
+        },
+        "a4a_s1": {
+          "R_succ_pct": 59.38,
+          "WrongBuy_pct": 21.88,
+          "NonBuy_pct": 3.12
+        },
+        "m1_31_s1": {
+          "R_succ_pct": 50.0,
+          "WrongBuy_pct": 12.5,
+          "NonBuy_pct": 15.62
+        },
+        "m2_30_s1": {
+          "R_succ_pct": 59.38,
+          "WrongBuy_pct": 15.62,
+          "NonBuy_pct": 9.38
+        },
+        "m1_final_s1": {
+          "R_succ_pct": 56.25,
+          "WrongBuy_pct": 6.25,
+          "NonBuy_pct": 25.0
+        },
+        "m2_final_s1": {
+          "R_succ_pct": 43.75,
+          "WrongBuy_pct": 15.62,
+          "NonBuy_pct": 21.88
+        },
+        "a4d_s1": {
+          "R_succ_pct": 46.88,
+          "WrongBuy_pct": 15.62,
+          "NonBuy_pct": 15.62
+        }
+      },
+      "dual_seed": {
+        "E1-SFT": {
+          "R_succ_pct": 57.81,
+          "WrongBuy_pct": 20.31,
+          "NonBuy_pct": 3.12
+        },
+        "E1-A4a": {
+          "R_succ_pct": 62.5,
+          "WrongBuy_pct": 18.75,
+          "NonBuy_pct": 6.25
+        },
+        "M1-Final": {
+          "R_succ_pct": 50.0,
+          "WrongBuy_pct": 12.5,
+          "NonBuy_pct": 20.31
+        },
+        "M2-Final*": {
+          "R_succ_pct": 51.56,
+          "WrongBuy_pct": 12.5,
+          "NonBuy_pct": 21.88
+        },
+        "A4d-Final": {
+          "R_succ_pct": 50.0,
+          "WrongBuy_pct": 15.62,
+          "NonBuy_pct": 12.5
+        }
+      }
+    },
+    "rep64": {
+      "n_tasks": 64,
+      "s1": {
+        "e0_s1": {
+          "R_succ_pct": 54.69,
+          "WrongBuy_pct": 23.44,
+          "NonBuy_pct": 15.62
+        },
+        "e1_s1": {
+          "R_succ_pct": 59.38,
+          "WrongBuy_pct": 25.0,
+          "NonBuy_pct": 10.94
+        },
+        "a4a_s1": {
+          "R_succ_pct": 53.12,
+          "WrongBuy_pct": 32.81,
+          "NonBuy_pct": 4.69
+        },
+        "m1_31_s1": {
+          "R_succ_pct": 51.56,
+          "WrongBuy_pct": 20.31,
+          "NonBuy_pct": 20.31
+        },
+        "m2_30_s1": {
+          "R_succ_pct": 48.44,
+          "WrongBuy_pct": 18.75,
+          "NonBuy_pct": 25.0
+        },
+        "m1_final_s1": {
+          "R_succ_pct": 50.0,
+          "WrongBuy_pct": 15.62,
+          "NonBuy_pct": 28.12
+        },
+        "m2_final_s1": {
+          "R_succ_pct": 53.12,
+          "WrongBuy_pct": 14.06,
+          "NonBuy_pct": 26.56
+        },
+        "a4d_s1": {
+          "R_succ_pct": 60.94,
+          "WrongBuy_pct": 29.69,
+          "NonBuy_pct": 7.81
+        }
+      },
+      "dual_seed": {
+        "E1-SFT": {
+          "R_succ_pct": 62.5,
+          "WrongBuy_pct": 24.22,
+          "NonBuy_pct": 8.59
+        },
+        "E1-A4a": {
+          "R_succ_pct": 57.81,
+          "WrongBuy_pct": 28.91,
+          "NonBuy_pct": 4.69
+        },
+        "M1-Final": {
+          "R_succ_pct": 51.56,
+          "WrongBuy_pct": 16.41,
+          "NonBuy_pct": 23.44
+        },
+        "M2-Final*": {
+          "R_succ_pct": 55.47,
+          "WrongBuy_pct": 13.28,
+          "NonBuy_pct": 27.34
+        },
+        "A4d-Final": {
+          "R_succ_pct": 64.06,
+          "WrongBuy_pct": 25.78,
+          "NonBuy_pct": 6.25
+        }
+      }
+    }
+  },
+  "transitions_4x4": {
+    "dual_512": {
+      "E1_to_A4d": {
+        "n": 512,
+        "matrix": {
+          "success": {
+            "success": 257,
+            "wrong_item_purchase_failure": 28,
+            "target_item_purchase_failure": 13,
+            "non_buy_termination": 14
+          },
+          "wrong_item_purchase_failure": {
+            "success": 47,
+            "wrong_item_purchase_failure": 62,
+            "target_item_purchase_failure": 4,
+            "non_buy_termination": 12
+          },
+          "target_item_purchase_failure": {
+            "success": 13,
+            "wrong_item_purchase_failure": 5,
+            "target_item_purchase_failure": 23,
+            "non_buy_termination": 3
+          },
+          "non_buy_termination": {
+            "success": 9,
+            "wrong_item_purchase_failure": 10,
+            "target_item_purchase_failure": 3,
+            "non_buy_termination": 9
+          }
+        },
+        "WB_to_S": 47,
+        "TBF_to_S": 13,
+        "NB_to_S": 9,
+        "S_to_NB": 14,
+        "S_to_WB": 28,
+        "S_to_TBF": 13,
+        "net_success_delta": 14
+      },
+      "A4a_to_A4d": {
+        "n": 512,
+        "matrix": {
+          "success": {
+            "success": 255,
+            "wrong_item_purchase_failure": 34,
+            "target_item_purchase_failure": 16,
+            "non_buy_termination": 15
+          },
+          "wrong_item_purchase_failure": {
+            "success": 42,
+            "wrong_item_purchase_failure": 62,
+            "target_item_purchase_failure": 6,
+            "non_buy_termination": 12
+          },
+          "target_item_purchase_failure": {
+            "success": 17,
+            "wrong_item_purchase_failure": 5,
+            "target_item_purchase_failure": 19,
+            "non_buy_termination": 2
+          },
+          "non_buy_termination": {
+            "success": 12,
+            "wrong_item_purchase_failure": 4,
+            "target_item_purchase_failure": 2,
+            "non_buy_termination": 9
+          }
+        },
+        "WB_to_S": 42,
+        "TBF_to_S": 17,
+        "NB_to_S": 12,
+        "S_to_NB": 15,
+        "S_to_WB": 34,
+        "S_to_TBF": 16,
+        "net_success_delta": 6
+      },
+      "M1_Final_to_A4d": {
+        "n": 512,
+        "matrix": {
+          "success": {
+            "success": 244,
+            "wrong_item_purchase_failure": 30,
+            "target_item_purchase_failure": 15,
+            "non_buy_termination": 8
+          },
+          "wrong_item_purchase_failure": {
+            "success": 17,
+            "wrong_item_purchase_failure": 39,
+            "target_item_purchase_failure": 2,
+            "non_buy_termination": 5
+          },
+          "target_item_purchase_failure": {
+            "success": 18,
+            "wrong_item_purchase_failure": 6,
+            "target_item_purchase_failure": 17,
+            "non_buy_termination": 3
+          },
+          "non_buy_termination": {
+            "success": 47,
+            "wrong_item_purchase_failure": 30,
+            "target_item_purchase_failure": 9,
+            "non_buy_termination": 22
+          }
+        },
+        "WB_to_S": 17,
+        "TBF_to_S": 18,
+        "NB_to_S": 47,
+        "S_to_NB": 8,
+        "S_to_WB": 30,
+        "S_to_TBF": 15,
+        "net_success_delta": 29
+      },
+      "M2_Final_to_A4d": {
+        "n": 512,
+        "matrix": {
+          "success": {
+            "success": 240,
+            "wrong_item_purchase_failure": 30,
+            "target_item_purchase_failure": 15,
+            "non_buy_termination": 14
+          },
+          "wrong_item_purchase_failure": {
+            "success": 28,
+            "wrong_item_purchase_failure": 29,
+            "target_item_purchase_failure": 4,
+            "non_buy_termination": 5
+          },
+          "target_item_purchase_failure": {
+            "success": 12,
+            "wrong_item_purchase_failure": 5,
+            "target_item_purchase_failure": 12,
+            "non_buy_termination": 2
+          },
+          "non_buy_termination": {
+            "success": 46,
+            "wrong_item_purchase_failure": 41,
+            "target_item_purchase_failure": 12,
+            "non_buy_termination": 17
+          }
+        },
+        "WB_to_S": 28,
+        "TBF_to_S": 12,
+        "NB_to_S": 46,
+        "S_to_NB": 14,
+        "S_to_WB": 30,
+        "S_to_TBF": 15,
+        "net_success_delta": 27
+      },
+      "E1_to_A4a": {
+        "n": 512,
+        "matrix": {
+          "success": {
+            "success": 256,
+            "wrong_item_purchase_failure": 39,
+            "target_item_purchase_failure": 9,
+            "non_buy_termination": 8
+          },
+          "wrong_item_purchase_failure": {
+            "success": 36,
+            "wrong_item_purchase_failure": 70,
+            "target_item_purchase_failure": 11,
+            "non_buy_termination": 8
+          },
+          "target_item_purchase_failure": {
+            "success": 17,
+            "wrong_item_purchase_failure": 3,
+            "target_item_purchase_failure": 22,
+            "non_buy_termination": 2
+          },
+          "non_buy_termination": {
+            "success": 11,
+            "wrong_item_purchase_failure": 10,
+            "target_item_purchase_failure": 1,
+            "non_buy_termination": 9
+          }
+        },
+        "WB_to_S": 36,
+        "TBF_to_S": 17,
+        "NB_to_S": 11,
+        "S_to_NB": 8,
+        "S_to_WB": 39,
+        "S_to_TBF": 9,
+        "net_success_delta": 8
+      },
+      "E1_to_M1_Final": {
+        "n": 512,
+        "matrix": {
+          "success": {
+            "success": 227,
+            "wrong_item_purchase_failure": 25,
+            "target_item_purchase_failure": 13,
+            "non_buy_termination": 47
+          },
+          "wrong_item_purchase_failure": {
+            "success": 43,
+            "wrong_item_purchase_failure": 31,
+            "target_item_purchase_failure": 10,
+            "non_buy_termination": 41
+          },
+          "target_item_purchase_failure": {
+            "success": 17,
+            "wrong_item_purchase_failure": 1,
+            "target_item_purchase_failure": 21,
+            "non_buy_termination": 5
+          },
+          "non_buy_termination": {
+            "success": 10,
+            "wrong_item_purchase_failure": 6,
+            "target_item_purchase_failure": 0,
+            "non_buy_termination": 15
+          }
+        },
+        "WB_to_S": 43,
+        "TBF_to_S": 17,
+        "NB_to_S": 10,
+        "S_to_NB": 47,
+        "S_to_WB": 25,
+        "S_to_TBF": 13,
+        "net_success_delta": -15
+      }
+    },
+    "s1_256": {
+      "E1_to_A4d": {
+        "n": 256,
+        "matrix": {
+          "success": {
+            "success": 131,
+            "wrong_item_purchase_failure": 11,
+            "target_item_purchase_failure": 5,
+            "non_buy_termination": 8
+          },
+          "wrong_item_purchase_failure": {
+            "success": 26,
+            "wrong_item_purchase_failure": 30,
+            "target_item_purchase_failure": 3,
+            "non_buy_termination": 7
+          },
+          "target_item_purchase_failure": {
+            "success": 6,
+            "wrong_item_purchase_failure": 2,
+            "target_item_purchase_failure": 9,
+            "non_buy_termination": 2
+          },
+          "non_buy_termination": {
+            "success": 3,
+            "wrong_item_purchase_failure": 7,
+            "target_item_purchase_failure": 0,
+            "non_buy_termination": 6
+          }
+        },
+        "WB_to_S": 26,
+        "TBF_to_S": 6,
+        "NB_to_S": 3,
+        "S_to_NB": 8,
+        "S_to_WB": 11,
+        "S_to_TBF": 5,
+        "net_success_delta": 11
+      },
+      "M1_31_to_A4d": {
+        "n": 256,
+        "matrix": {
+          "success": {
+            "success": 127,
+            "wrong_item_purchase_failure": 11,
+            "target_item_purchase_failure": 4,
+            "non_buy_termination": 5
+          },
+          "wrong_item_purchase_failure": {
+            "success": 12,
+            "wrong_item_purchase_failure": 25,
+            "target_item_purchase_failure": 3,
+            "non_buy_termination": 5
+          },
+          "target_item_purchase_failure": {
+            "success": 8,
+            "wrong_item_purchase_failure": 4,
+            "target_item_purchase_failure": 7,
+            "non_buy_termination": 3
+          },
+          "non_buy_termination": {
+            "success": 19,
+            "wrong_item_purchase_failure": 10,
+            "target_item_purchase_failure": 3,
+            "non_buy_termination": 10
+          }
+        },
+        "WB_to_S": 12,
+        "TBF_to_S": 8,
+        "NB_to_S": 19,
+        "S_to_NB": 5,
+        "S_to_WB": 11,
+        "S_to_TBF": 4,
+        "net_success_delta": 19
+      },
+      "M2_30_to_A4d": {
+        "n": 256,
+        "matrix": {
+          "success": {
+            "success": 125,
+            "wrong_item_purchase_failure": 15,
+            "target_item_purchase_failure": 6,
+            "non_buy_termination": 6
+          },
+          "wrong_item_purchase_failure": {
+            "success": 11,
+            "wrong_item_purchase_failure": 23,
+            "target_item_purchase_failure": 2,
+            "non_buy_termination": 4
+          },
+          "target_item_purchase_failure": {
+            "success": 6,
+            "wrong_item_purchase_failure": 5,
+            "target_item_purchase_failure": 8,
+            "non_buy_termination": 2
+          },
+          "non_buy_termination": {
+            "success": 24,
+            "wrong_item_purchase_failure": 7,
+            "target_item_purchase_failure": 1,
+            "non_buy_termination": 11
+          }
+        },
+        "WB_to_S": 11,
+        "TBF_to_S": 6,
+        "NB_to_S": 24,
+        "S_to_NB": 6,
+        "S_to_WB": 15,
+        "S_to_TBF": 6,
+        "net_success_delta": 14
+      }
+    }
+  },
+  "nll_5models_common267": [
+    {
+      "model": "E1-SFT",
+      "steps": 0,
+      "sum_lr": 0.0,
+      "lora_delta_l2": 0.0,
+      "supervised_tokens_consumed": 0,
+      "overall_nll": 1.245818,
+      "thought_nll": 1.432702,
+      "action_nll": 0.13509,
+      "eos_nll": 1e-05,
+      "view3_119_nll": 1.222408,
+      "a32_new_129_nll": 1.249479,
+      "heldout_19_nll": 1.424996,
+      "heldout_19_action_nll": 0.072234,
+      "heldout_19_eos_nll": 2e-06,
+      "buckets": {
+        "A_list_selection": {
+          "mean_nll": 1.273187,
+          "action_nll": 0.041179
+        },
+        "B_item_verification_recovery": {
+          "mean_nll": 1.280558,
+          "action_nll": 0.073031
+        },
+        "C_pre_purchase_decision": {
+          "mean_nll": 1.314815,
+          "action_nll": 0.045083
+        },
+        "G_query_rewrite": {
+          "mean_nll": 1.291043,
+          "action_nll": 0.170836
+        },
+        "historical_anchor": {
+          "mean_nll": 1.152159,
+          "action_nll": 0.185276
+        }
+      }
+    },
+    {
+      "model": "E1-A4a",
+      "steps": 30,
+      "sum_lr": 0.000145,
+      "lora_delta_l2": 0.3512,
+      "supervised_tokens_consumed": 86298,
+      "overall_nll": 1.211466,
+      "thought_nll": 1.394229,
+      "action_nll": 0.124711,
+      "eos_nll": 8.3e-05,
+      "view3_119_nll": 1.190457,
+      "a32_new_129_nll": 1.214259,
+      "heldout_19_nll": 1.378231,
+      "heldout_19_action_nll": 0.07151,
+      "heldout_19_eos_nll": 2.4e-05,
+      "buckets": {
+        "A_list_selection": {
+          "mean_nll": 1.235764,
+          "action_nll": 0.038178
+        },
+        "B_item_verification_recovery": {
+          "mean_nll": 1.239355,
+          "action_nll": 0.063886
+        },
+        "C_pre_purchase_decision": {
+          "mean_nll": 1.267519,
+          "action_nll": 0.042015
+        },
+        "G_query_rewrite": {
+          "mean_nll": 1.256065,
+          "action_nll": 0.157599
+        },
+        "historical_anchor": {
+          "mean_nll": 1.130104,
+          "action_nll": 0.172696
+        }
+      }
+    },
+    {
+      "model": "A4d-Final",
+      "steps": 62,
+      "sum_lr": 0.0002015,
+      "lora_delta_l2": 0.365443,
+      "supervised_tokens_consumed": 186918,
+      "overall_nll": 1.179663,
+      "thought_nll": 1.357277,
+      "action_nll": 0.123703,
+      "eos_nll": 1.8e-05,
+      "view3_119_nll": 1.161307,
+      "a32_new_129_nll": 1.180792,
+      "heldout_19_nll": 1.341245,
+      "heldout_19_action_nll": 0.068327,
+      "heldout_19_eos_nll": 6e-06,
+      "buckets": {
+        "A_list_selection": {
+          "mean_nll": 1.196823,
+          "action_nll": 0.037385
+        },
+        "B_item_verification_recovery": {
+          "mean_nll": 1.203446,
+          "action_nll": 0.061119
+        },
+        "C_pre_purchase_decision": {
+          "mean_nll": 1.234049,
+          "action_nll": 0.04004
+        },
+        "G_query_rewrite": {
+          "mean_nll": 1.222089,
+          "action_nll": 0.154134
+        },
+        "historical_anchor": {
+          "mean_nll": 1.107423,
+          "action_nll": 0.173485
+        }
+      }
+    },
+    {
+      "model": "M1-Final",
+      "steps": 93,
+      "sum_lr": 0.00093,
+      "lora_delta_l2": 1.278358,
+      "supervised_tokens_consumed": 294066,
+      "overall_nll": 1.086903,
+      "thought_nll": 1.2504,
+      "action_nll": 0.114945,
+      "eos_nll": 3.5e-05,
+      "view3_119_nll": 1.078411,
+      "a32_new_129_nll": 1.081762,
+      "heldout_19_nll": 1.230209,
+      "heldout_19_action_nll": 0.071476,
+      "heldout_19_eos_nll": 9e-06,
+      "buckets": {
+        "A_list_selection": {
+          "mean_nll": 1.083763,
+          "action_nll": 0.033357
+        },
+        "B_item_verification_recovery": {
+          "mean_nll": 1.096833,
+          "action_nll": 0.048847
+        },
+        "C_pre_purchase_decision": {
+          "mean_nll": 1.123697,
+          "action_nll": 0.034943
+        },
+        "G_query_rewrite": {
+          "mean_nll": 1.131165,
+          "action_nll": 0.14534
+        },
+        "historical_anchor": {
+          "mean_nll": 1.0419,
+          "action_nll": 0.164854
+        }
+      }
+    },
+    {
+      "model": "M2-Final",
+      "steps": 93,
+      "sum_lr": 0.00093,
+      "lora_delta_l2": 1.296041,
+      "supervised_tokens_consumed": 267522,
+      "overall_nll": 1.093731,
+      "thought_nll": 1.258023,
+      "action_nll": 0.117166,
+      "eos_nll": 1.9e-05,
+      "view3_119_nll": 1.068275,
+      "a32_new_129_nll": 1.100851,
+      "heldout_19_nll": 1.250582,
+      "heldout_19_action_nll": 0.075118,
+      "heldout_19_eos_nll": 9e-06,
+      "buckets": {
+        "A_list_selection": {
+          "mean_nll": 1.101388,
+          "action_nll": 0.033765
+        },
+        "B_item_verification_recovery": {
+          "mean_nll": 1.119859,
+          "action_nll": 0.058721
+        },
+        "C_pre_purchase_decision": {
+          "mean_nll": 1.138624,
+          "action_nll": 0.036827
+        },
+        "G_query_rewrite": {
+          "mean_nll": 1.143846,
+          "action_nll": 0.149471
+        },
+        "historical_anchor": {
+          "mean_nll": 1.022243,
+          "action_nll": 0.163182
+        }
+      }
+    }
+  ],
+  "representative_cases": [
+    {
+      "category": "positive_e1_dualfail_to_a4d_bothwin",
+      "task_id": "626246236697",
+      "instruction": "",
+      "is_multi_opt": false,
+      "note": "E1双种子均败 → A4d双种子均胜",
+      "models": {
+        "e1_s1": {
+          "terminal_4class": "non_buy_termination",
+          "status": "invalid_action_exhausted",
+          "steps": 11,
+          "first_query": "百亿补贴 Nespresso 多口味胶囊咖啡 4种口味 300元",
+          "actions": [
+            "search[百亿补贴 Nespresso 多口味胶囊咖啡 4种口味 300元]",
+            "click[back to search]",
+            "search[百亿补贴 Nespresso 4种口味 10粒/种 300元]",
+            "click[back to search]",
+            "search[百亿补贴 Nespresso 4种口味 10粒/种 300元]",
+            "click[back to search]",
+            "search[百亿补贴 Nespresso 多口味胶囊咖啡 4种 10粒/种 300元]",
+            "click[back to search]",
+            "search[百亿补贴 Nespresso 4种口味 10粒/种 300元]",
+            "click[back to search]",
+            "search[百亿补贴 Nespresso 4种口味 10粒/种 300元]"
+          ],
+          "purchased_asin": "",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        },
+        "e1_s2": {
+          "terminal_4class": "non_buy_termination",
+          "status": "invalid_action_exhausted",
+          "steps": 11,
+          "first_query": "百亿补贴 Nespresso 胶囊咖啡 4种口味 10粒",
+          "actions": [
+            "search[百亿补贴 Nespresso 胶囊咖啡 4种口味 10粒]",
+            "click[back to search]",
+            "search[百亿补贴 Nespresso 多口味胶囊咖啡 4种口味 10粒]",
+            "click[back to search]",
+            "search[百亿补贴 Nespresso 多口味胶囊咖啡 4种口味 10粒]",
+            "click[back to search]",
+            "search[百亿补贴 Nespresso 多口味胶囊咖啡 10粒/种]",
+            "click[back to search]",
+            "search[百亿补贴 Nespresso 多口味胶囊咖啡 4种口味 10粒]",
+            "click[back to search]",
+            "search[百亿补贴 Nespresso 多口味胶囊咖啡 4种口味 10粒]"
+          ],
+          "purchased_asin": "",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        },
+        "m1_final_s1": {
+          "terminal_4class": "success",
+          "status": "success",
+          "steps": 4,
+          "first_query": "百亿补贴 胶囊咖啡",
+          "actions": [
+            "search[百亿补贴 胶囊咖啡]",
+            "click[626246236697]",
+            "click[【4种口味】每种1盒 | 10粒，共4盒 | 40粒]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "626246236697",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        },
+        "m1_final_s2": {
+          "terminal_4class": "success",
+          "status": "success",
+          "steps": 4,
+          "first_query": "百亿补贴 Nespresso 咖啡胶囊 多口味",
+          "actions": [
+            "search[百亿补贴 Nespresso 咖啡胶囊 多口味]",
+            "click[626246236697]",
+            "click[【4种口味】每种1盒 | 10粒，共4盒 | 40粒]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "626246236697",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        },
+        "a4d_s1": {
+          "terminal_4class": "success",
+          "status": "success",
+          "steps": 4,
+          "first_query": "百亿补贴 Nespresso 咖啡机胶囊 多风味混合装 10粒",
+          "actions": [
+            "search[百亿补贴 Nespresso 咖啡机胶囊 多风味混合装 10粒]",
+            "click[626246236697]",
+            "click[【4种口味】每种1盒 | 10粒，共4盒 | 40粒]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "626246236697",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        },
+        "a4d_s2": {
+          "terminal_4class": "success",
+          "status": "success",
+          "steps": 4,
+          "first_query": "百亿补贴 胶囊咖啡 4种口味 每种10粒 300元",
+          "actions": [
+            "search[百亿补贴 胶囊咖啡 4种口味 每种10粒 300元]",
+            "click[626246236697]",
+            "click[【4种口味】每种1盒 | 10粒，共4盒 | 40粒]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "626246236697",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        }
+      }
+    },
+    {
+      "category": "positive_e1_dualfail_to_a4d_bothwin",
+      "task_id": "790795800557",
+      "instruction": "",
+      "is_multi_opt": false,
+      "note": "E1双种子均败 → A4d双种子均胜",
+      "models": {
+        "e1_s1": {
+          "terminal_4class": "non_buy_termination",
+          "status": "max_steps",
+          "steps": 30,
+          "first_query": "屈臣氏 120克 身体素颜霜 积雪草 保湿提亮",
+          "actions": [
+            "search[屈臣氏 120克 身体素颜霜 积雪草 保湿提亮]",
+            "click[790795800557]",
+            "click[屈臣氏美肌积雪草修护啫喱120g]",
+            "click[< prev]",
+            "click[790795800557]",
+            "click[屈臣氏美肌积雪草修护啫喱120g]",
+            "click[< prev]",
+            "click[790795800557]",
+            "click[屈臣氏美肌积雪草修护啫喱120g]",
+            "click[< prev]",
+            "click[790795800557]",
+            "click[屈臣氏美肌积雪草修护啫喱120g]",
+            "click[< prev]",
+            "click[790795800557]",
+            "click[屈臣氏美肌积雪草修护啫喱120g]",
+            "click[< prev]",
+            "click[790795800557]",
+            "click[屈臣氏美肌积雪草修护啫喱120g]",
+            "click[< prev]",
+            "click[790795800557]",
+            "click[屈臣氏美肌积雪草修护啫喱120g]",
+            "click[< prev]",
+            "click[790795800557]",
+            "click[屈臣氏美肌积雪草修护啫喱120g]",
+            "click[< prev]",
+            "click[790795800557]",
+            "click[屈臣氏美肌积雪草修护啫喱120g]",
+            "click[< prev]",
+            "click[790795800557]",
+            "click[屈臣氏美肌积雪草修护啫喱120g]"
+          ],
+          "purchased_asin": "",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        },
+        "e1_s2": {
+          "terminal_4class": "non_buy_termination",
+          "status": "max_steps",
+          "steps": 27,
+          "first_query": "120克身体素颜霜 积雪草 保湿提亮",
+          "actions": [
+            "search[120克身体素颜霜 积雪草 保湿提亮]",
+            "click[790795800557]",
+            "click[屈臣氏美肌积雪草修护啫喱120g]",
+            "click[< prev]",
+            "click[790795800557]",
+            "click[屈臣氏美肌积雪草修护啫喱120g]",
+            "click[< prev]",
+            "click[923032534209]",
+            "click[< prev]",
+            "click[790795800557]",
+            "click[屈臣氏美肌积雪草修护啫喱120g]",
+            "click[< prev]",
+            "click[849543365526]",
+            "click[< prev]",
+            "click[790795800557]",
+            "click[屈臣氏美肌积雪草修护啫喱120g]",
+            "click[< prev]",
+            "click[790795800557]",
+            "click[屈臣氏美肌积雪草修护啫喱120g]",
+            "click[< prev]",
+            "click[790795800557]",
+            "click[屈臣氏美肌积雪草修护啫喱120g]",
+            "click[< prev]",
+            "click[790795800557]",
+            "click[屈臣氏美肌积雪草修护啫喱120g]",
+            "click[< prev]",
+            "click[790795800557]"
+          ],
+          "purchased_asin": "",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": true
+        },
+        "m1_final_s1": {
+          "terminal_4class": "success",
+          "status": "success",
+          "steps": 4,
+          "first_query": "120克身体素颜霜 30元内",
+          "actions": [
+            "search[120克身体素颜霜 30元内]",
+            "click[790795800557]",
+            "click[屈臣氏美肌身体素颜霜120g]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "790795800557",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        },
+        "m1_final_s2": {
+          "terminal_4class": "success",
+          "status": "success",
+          "steps": 4,
+          "first_query": "屈臣氏新品身体素颜霜 120g 30元内",
+          "actions": [
+            "search[屈臣氏新品身体素颜霜 120g 30元内]",
+            "click[790795800557]",
+            "click[屈臣氏美肌身体素颜霜120g]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "790795800557",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        },
+        "a4d_s1": {
+          "terminal_4class": "success",
+          "status": "success",
+          "steps": 4,
+          "first_query": "120克身体素颜霜 30元以内",
+          "actions": [
+            "search[120克身体素颜霜 30元以内]",
+            "click[790795800557]",
+            "click[屈臣氏美肌身体素颜霜120g]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "790795800557",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        },
+        "a4d_s2": {
+          "terminal_4class": "success",
+          "status": "success",
+          "steps": 4,
+          "first_query": "屈臣氏 120克 身体素颜霜",
+          "actions": [
+            "search[屈臣氏 120克 身体素颜霜]",
+            "click[790795800557]",
+            "click[屈臣氏美肌身体素颜霜120g]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "790795800557",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        }
+      }
+    },
+    {
+      "category": "positive_e1_dualfail_to_a4d_bothwin",
+      "task_id": "771722702696",
+      "instruction": "",
+      "is_multi_opt": false,
+      "note": "E1双种子均败 → A4d双种子均胜",
+      "models": {
+        "e1_s1": {
+          "terminal_4class": "wrong_item_purchase_failure",
+          "status": "terminal_unsuccessful",
+          "steps": 4,
+          "first_query": "黄色彩色拼接可坐可躺推车",
+          "actions": [
+            "search[黄色彩色拼接可坐可躺推车]",
+            "click[938988500904]",
+            "click[全套粉【可坐可躺 单手折叠】 |  | ⚑⚑]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "938988500904",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        },
+        "e1_s2": {
+          "terminal_4class": "wrong_item_purchase_failure",
+          "status": "terminal_unsuccessful",
+          "steps": 4,
+          "first_query": "黄色彩色拼接 可坐可躺 全遮阳篷 儿童推车 200元",
+          "actions": [
+            "search[黄色彩色拼接 可坐可躺 全遮阳篷 儿童推车 200元]",
+            "click[940781728881]",
+            "click[卡通黄雨罩款【可坐可躺】]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "940781728881",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        },
+        "m1_final_s1": {
+          "terminal_4class": "non_buy_termination",
+          "status": "max_steps",
+          "steps": 30,
+          "first_query": "黄色彩色拼接可坐可躺推车",
+          "actions": [
+            "search[黄色彩色拼接可坐可躺推车]",
+            "click[918158406203]",
+            "click[features]",
+            "click[< prev]",
+            "click[小款颜色随机]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]"
+          ],
+          "purchased_asin": "",
+          "repeat_same_subpage_clicks": 13,
+          "exited_wrong_item": false
+        },
+        "m1_final_s2": {
+          "terminal_4class": "non_buy_termination",
+          "status": "max_steps",
+          "steps": 30,
+          "first_query": "200元 黄色彩色拼接 可坐可躺 全遮阳篷 儿童推车 轻便折叠",
+          "actions": [
+            "search[200元 黄色彩色拼接 可坐可躺 全遮阳篷 儿童推车 轻便折叠]",
+            "click[918158406203]",
+            "click[臻享玫瑰红-可折叠拖行 | 一键坐躺 | 旋]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]"
+          ],
+          "purchased_asin": "",
+          "repeat_same_subpage_clicks": 13,
+          "exited_wrong_item": false
+        },
+        "a4d_s1": {
+          "terminal_4class": "success",
+          "status": "success",
+          "steps": 4,
+          "first_query": "黄色彩色拼接可坐可躺推车",
+          "actions": [
+            "search[黄色彩色拼接可坐可躺推车]",
+            "click[771722702696]",
+            "click[豪华款全蓬【可坐可躺】-多彩黄（k1）]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "771722702696",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        },
+        "a4d_s2": {
+          "terminal_4class": "success",
+          "status": "success",
+          "steps": 4,
+          "first_query": "黄色彩色拼接可坐可躺推车",
+          "actions": [
+            "search[黄色彩色拼接可坐可躺推车]",
+            "click[771722702696]",
+            "click[豪华款全蓬【可坐可躺】-多彩黄（k1）]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "771722702696",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        }
+      }
+    },
+    {
+      "category": "positive_e1_dualfail_to_a4d_bothwin",
+      "task_id": "918459141365",
+      "instruction": "",
+      "is_multi_opt": false,
+      "note": "E1双种子均败 → A4d双种子均胜",
+      "models": {
+        "e1_s1": {
+          "terminal_4class": "wrong_item_purchase_failure",
+          "status": "terminal_unsuccessful",
+          "steps": 5,
+          "first_query": "3毫米 条状铅丝 1千克 30元以内",
+          "actions": [
+            "search[3毫米 条状铅丝 1千克 30元以内]",
+            "click[840379785003]",
+            "click[3毫米圆丝x1.5米长]",
+            "click[3毫米圆丝x0.5米长]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "840379785003",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        },
+        "e1_s2": {
+          "terminal_4class": "wrong_item_purchase_failure",
+          "status": "terminal_unsuccessful",
+          "steps": 4,
+          "first_query": "3毫米 条状铅丝 1千克 30元以内",
+          "actions": [
+            "search[3毫米 条状铅丝 1千克 30元以内]",
+            "click[870164265906]",
+            "click[3毫米圆丝x0.5米长 发10根]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "870164265906",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        },
+        "m1_final_s1": {
+          "terminal_4class": "non_buy_termination",
+          "status": "max_steps",
+          "steps": 26,
+          "first_query": "四川成都产极软细薄铅丝 3毫米 1千克 30元以内",
+          "actions": [
+            "search[四川成都产极软细薄铅丝 3毫米 1千克 30元以内]",
+            "click[back to search]",
+            "search[四川成都产极软细薄铅丝 3毫米 1千克 30元以内]",
+            "click[back to search]",
+            "search[四川成都3毫米铅丝条 1千克 30元内]",
+            "click[back to search]",
+            "search[3毫米铅丝条 1千克 30元以内]",
+            "click[back to search]",
+            "search[3毫米铅丝条 1千克 30元以内]",
+            "click[back to search]",
+            "search[3毫米铅丝条 1千克 30元内]",
+            "click[back to search]",
+            "search[3毫米铅丝条 1千克 30元以内]",
+            "click[back to search]",
+            "search[3毫米铅丝条 1千克 30元以内]",
+            "click[back to search]",
+            "search[3毫米铅丝条 1千克 30元内]",
+            "click[back to search]",
+            "search[3毫米铅丝条 1千克 30元以内]",
+            "click[back to search]",
+            "search[3毫米铅丝条 1千克 30元以内]",
+            "click[back to search]",
+            "search[3毫米铅丝条 1千克 30元内]",
+            "click[back to search]",
+            "search[3毫米铅丝条 1千克 30元以内]",
+            "click[back to search]"
+          ],
+          "purchased_asin": "",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        },
+        "m1_final_s2": {
+          "terminal_4class": "wrong_item_purchase_failure",
+          "status": "terminal_unsuccessful",
+          "steps": 4,
+          "first_query": "3毫米条状铅丝 1千克 30元以内",
+          "actions": [
+            "search[3毫米条状铅丝 1千克 30元以内]",
+            "click[870164265906]",
+            "click[3毫米圆丝x0.5米长 发10根]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "870164265906",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        },
+        "a4d_s1": {
+          "terminal_4class": "success",
+          "status": "success",
+          "steps": 4,
+          "first_query": "四川成都产极软细薄铅丝 3毫米 1千克 价格不超过30元",
+          "actions": [
+            "search[四川成都产极软细薄铅丝 3毫米 1千克 价格不超过30元]",
+            "click[918459141365]",
+            "click[3.0mm | 一公斤]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "918459141365",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        },
+        "a4d_s2": {
+          "terminal_4class": "success",
+          "status": "success",
+          "steps": 4,
+          "first_query": "规格3毫米 条状铅丝 1千克 30元以内",
+          "actions": [
+            "search[规格3毫米 条状铅丝 1千克 30元以内]",
+            "click[918459141365]",
+            "click[3.0mm | 一公斤]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "918459141365",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        }
+      }
+    },
+    {
+      "category": "positive_m1_stalled_a4d_recovered",
+      "task_id": "744126412319",
+      "instruction": "",
+      "is_multi_opt": true,
+      "note": "E1错买 / M1-Final未买停滞 → A4d成功纠偏收束",
+      "models": {
+        "e1_s1": {
+          "terminal_4class": "wrong_item_purchase_failure",
+          "status": "terminal_unsuccessful",
+          "steps": 5,
+          "first_query": "自然肤色遮瑕保湿粉底液 30g 40元以内",
+          "actions": [
+            "search[自然肤色遮瑕保湿粉底液 30g 40元以内]",
+            "click[751695246920]",
+            "click[02自然色 适合黄黑皮 | 黄二白及以上]",
+            "click[5ml]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "751695246920",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        },
+        "e1_s2": {
+          "terminal_4class": "success",
+          "status": "success",
+          "steps": 5,
+          "first_query": "自然肤色遮瑕保湿粉底液",
+          "actions": [
+            "search[自然肤色遮瑕保湿粉底液]",
+            "click[744126412319]",
+            "click[30g]",
+            "click[02#自然色]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "744126412319",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        },
+        "m1_final_s1": {
+          "terminal_4class": "non_buy_termination",
+          "status": "max_steps",
+          "steps": 26,
+          "first_query": "30g 遮瑕粉底液 40元以内 自然肤色 持久控油 平价",
+          "actions": [
+            "search[30g 遮瑕粉底液 40元以内 自然肤色 持久控油 平价]",
+            "click[back to search]",
+            "search[30g 遮瑕粉底液 40元以内 自然肤色 持久控油 平价]",
+            "click[back to search]",
+            "search[30g 遮瑕粉底液 自然肤色 持久控油 平价 40元]",
+            "click[back to search]",
+            "search[30g 遮瑕粉底液 40元以内 自然肤色 持久控油 平价]",
+            "click[back to search]",
+            "search[30g 遮瑕粉底液 40元以内 自然肤色 持久控油 平价]",
+            "click[back to search]",
+            "search[30g 遮瑕粉底液 自然肤色 持久控油 平价 40元]",
+            "click[back to search]",
+            "search[30g 遮瑕粉底液 40元以内 自然肤色 持久控油 平价]",
+            "click[back to search]",
+            "search[30g 遮瑕粉底液 40元以内 自然肤色 持久控油 平价]",
+            "click[back to search]",
+            "search[30g 遮瑕粉底液 自然肤色 持久控油 平价 40元]",
+            "click[back to search]",
+            "search[30g 遮瑕粉底液 40元以内 自然肤色 持久控油 平价]",
+            "click[back to search]",
+            "search[30g 遮瑕粉底液 40元以内 自然肤色 持久控油 平价]",
+            "click[back to search]",
+            "search[30g 遮瑕粉底液 自然肤色 持久控油 平价 40元]",
+            "click[back to search]",
+            "search[30g 遮瑕粉底液 40元以内 自然肤色 持久控油 平价]",
+            "click[back to search]"
+          ],
+          "purchased_asin": "",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        },
+        "m1_final_s2": {
+          "terminal_4class": "target_item_purchase_failure",
+          "status": "terminal_unsuccessful",
+          "steps": 4,
+          "first_query": "自然肤色遮瑕保湿粉底液 30g 40元以内",
+          "actions": [
+            "search[自然肤色遮瑕保湿粉底液 30g 40元以内]",
+            "click[744126412319]",
+            "click[30g]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "744126412319",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        },
+        "a4d_s1": {
+          "terminal_4class": "success",
+          "status": "success",
+          "steps": 8,
+          "first_query": "遮瑕粉底液 自然肤色 遮瑕保湿 持久控油",
+          "actions": [
+            "search[遮瑕粉底液 自然肤色 遮瑕保湿 持久控油]",
+            "click[904881935682]",
+            "click[02#自然色【气垫+卸妆油】]",
+            "click[< prev]",
+            "click[744126412319]",
+            "click[02#自然色]",
+            "click[30g]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "744126412319",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": true
+        },
+        "a4d_s2": {
+          "terminal_4class": "success",
+          "status": "success",
+          "steps": 5,
+          "first_query": "自然肤色遮瑕保湿粉底液 30g 40元以内",
+          "actions": [
+            "search[自然肤色遮瑕保湿粉底液 30g 40元以内]",
+            "click[744126412319]",
+            "click[02#自然色]",
+            "click[30g]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "744126412319",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        }
+      }
+    },
+    {
+      "category": "positive_m1_stalled_a4d_recovered",
+      "task_id": "941766010655",
+      "instruction": "",
+      "is_multi_opt": true,
+      "note": "E1错买 / M1-Final未买停滞 → A4d成功纠偏收束",
+      "models": {
+        "e1_s1": {
+          "terminal_4class": "wrong_item_purchase_failure",
+          "status": "terminal_unsuccessful",
+          "steps": 4,
+          "first_query": "厨房台面保护膜 透明柔软耐高温防油 两层以上小分子抗菌",
+          "actions": [
+            "search[厨房台面保护膜 透明柔软耐高温防油 两层以上小分子抗菌]",
+            "click[640417904705]",
+            "click[60*300cm（包边款）]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "640417904705",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        },
+        "e1_s2": {
+          "terminal_4class": "non_buy_termination",
+          "status": "max_steps",
+          "steps": 30,
+          "first_query": "两层以上小分子抗菌厨房膜",
+          "actions": [
+            "search[两层以上小分子抗菌厨房膜]",
+            "click[941766010655]",
+            "click[60x300cm]",
+            "click[back to search]",
+            "search[透明柔软耐高温防油台面膜]",
+            "click[684040603561]",
+            "click[60x300cm]",
+            "click[back to search]",
+            "search[两层以上小分子抗菌厨房膜]",
+            "click[941766010655]",
+            "click[60x300cm]",
+            "click[back to search]",
+            "search[透明柔软耐高温防油台面膜]",
+            "click[684040603561]",
+            "click[60x300cm]",
+            "click[back to search]",
+            "search[两层以上小分子抗菌厨房膜]",
+            "click[941766010655]",
+            "click[60x300cm]",
+            "click[back to search]",
+            "search[透明柔软耐高温防油台面膜]",
+            "click[684040603561]",
+            "click[60x300cm]",
+            "click[back to search]",
+            "search[两层以上小分子抗菌厨房膜]",
+            "click[941766010655]",
+            "click[60x300cm]",
+            "click[back to search]",
+            "search[透明柔软耐高温防油台面膜]",
+            "click[684040603561]"
+          ],
+          "purchased_asin": "",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": true
+        },
+        "m1_final_s1": {
+          "terminal_4class": "non_buy_termination",
+          "status": "loop_aborted",
+          "steps": 4,
+          "first_query": "两层以上小分子抗菌厨房膜 透明柔软耐高温防油台面膜 60x300 145元",
+          "actions": [
+            "search[两层以上小分子抗菌厨房膜 透明柔软耐高温防油台面膜 60x300 145元]",
+            "click[684040603561]",
+            "click[60x300cm]",
+            "click[厨房台面保护膜标准款（透明）]"
+          ],
+          "purchased_asin": "",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        },
+        "m1_final_s2": {
+          "terminal_4class": "non_buy_termination",
+          "status": "max_steps",
+          "steps": 29,
+          "first_query": "60cm×300cm 两层以上小分子抗菌厨房膜 透明柔软耐高温防油台面膜",
+          "actions": [
+            "search[60cm×300cm 两层以上小分子抗菌厨房膜 透明柔软耐高温防油台面膜]",
+            "click[640417904705]",
+            "click[60*300cm（包边款）]",
+            "click[features]",
+            "click[back to search]",
+            "search[60cm×300cm 两层以上小分子抗菌厨房膜 透明柔软耐高温防油台面膜]",
+            "click[back to search]",
+            "search[60cm×300cm 两层以上小分子抗菌厨房膜 透明柔软耐高温防油台面膜]",
+            "click[640417904705]",
+            "click[60*300cm（包边款）]",
+            "click[features]",
+            "click[back to search]",
+            "search[60cm×300cm 两层以上小分子抗菌厨房膜 透明柔软耐高温防油台面膜]",
+            "click[640417904705]",
+            "click[60*300cm（包边款）]",
+            "click[features]",
+            "click[back to search]",
+            "search[60cm×300cm 两层以上小分子抗菌厨房膜 透明柔软耐高温防油台面膜]",
+            "click[640417904705]",
+            "click[60*300cm（包边款）]",
+            "click[features]",
+            "click[back to search]",
+            "search[60cm×300cm 两层以上小分子抗菌厨房膜 透明柔软耐高温防油台面膜]",
+            "click[640417904705]",
+            "click[60*300cm（包边款）]",
+            "click[features]",
+            "click[back to search]",
+            "search[60cm×300cm 两层以上小分子抗菌厨房膜 透明柔软耐高温防油台面膜]",
+            "click[640417904705]"
+          ],
+          "purchased_asin": "",
+          "repeat_same_subpage_clicks": 4,
+          "exited_wrong_item": false
+        },
+        "a4d_s1": {
+          "terminal_4class": "success",
+          "status": "success",
+          "steps": 7,
+          "first_query": "厨房台面保护膜 两层以上小分子抗菌 透明柔软耐高温防油 60*300cm",
+          "actions": [
+            "search[厨房台面保护膜 两层以上小分子抗菌 透明柔软耐高温防油 60*300cm]",
+            "click[941766010655]",
+            "click[60x300cm]",
+            "click[两层超柔抗菌包边膜]",
+            "click[两层加厚高分子抗菌膜]",
+            "click[三层纳米抗菌柔性膜]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "941766010655",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        },
+        "a4d_s2": {
+          "terminal_4class": "non_buy_termination",
+          "status": "max_steps",
+          "steps": 30,
+          "first_query": "两层以上小分子抗菌厨房膜",
+          "actions": [
+            "search[两层以上小分子抗菌厨房膜]",
+            "click[941766010655]",
+            "click[60x300cm]",
+            "click[description]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]"
+          ],
+          "purchased_asin": "",
+          "repeat_same_subpage_clicks": 12,
+          "exited_wrong_item": false
+        }
+      }
+    },
+    {
+      "category": "negative_e1_steadywin_to_a4d_nonbuy",
+      "task_id": "899987259674",
+      "instruction": "",
+      "is_multi_opt": false,
+      "note": "E1稳胜题 → A4d转为未购买停滞",
+      "models": {
+        "e1_s1": {
+          "terminal_4class": "success",
+          "status": "success",
+          "steps": 6,
+          "first_query": "轻便折叠全功能婴儿推车 声光方向盘 香槟金",
+          "actions": [
+            "search[轻便折叠全功能婴儿推车 声光方向盘 香槟金]",
+            "click[805407501615]",
+            "click[香槟金+音乐灯光方向盘+加大餐盘 +遮阳帘+全功能]",
+            "click[features]",
+            "click[< prev]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "805407501615",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": true
+        },
+        "e1_s2": {
+          "terminal_4class": "success",
+          "status": "success",
+          "steps": 15,
+          "first_query": "日本进口香槟金 轻便折叠全功能婴儿推车",
+          "actions": [
+            "search[日本进口香槟金 轻便折叠全功能婴儿推车]",
+            "click[937768675578]",
+            "click[香槟白]",
+            "click[features]",
+            "click[< prev]",
+            "click[description]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[description]",
+            "click[< prev]",
+            "click[< prev]",
+            "click[805407501615]",
+            "click[香槟金+音乐灯光方向盘+加大餐盘 +遮阳帘+全功能]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "805407501615",
+          "repeat_same_subpage_clicks": 2,
+          "exited_wrong_item": true
+        },
+        "m1_final_s1": {
+          "terminal_4class": "success",
+          "status": "success",
+          "steps": 4,
+          "first_query": "日本进口香槟金全功能婴儿推车 轻便折叠 一键调坐躺 声光方向盘 加宽餐盘 大遮阳帘",
+          "actions": [
+            "search[日本进口香槟金全功能婴儿推车 轻便折叠 一键调坐躺 声光方向盘 加宽餐盘 大遮阳帘]",
+            "click[805407501615]",
+            "click[香槟金+音乐灯光方向盘+加大餐盘 +遮阳帘+全功能]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "805407501615",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        },
+        "m1_final_s2": {
+          "terminal_4class": "success",
+          "status": "success",
+          "steps": 4,
+          "first_query": "轻便折叠全功能婴儿推车 声光方向盘 一键调坐躺",
+          "actions": [
+            "search[轻便折叠全功能婴儿推车 声光方向盘 一键调坐躺]",
+            "click[805407501615]",
+            "click[香槟金+音乐灯光方向盘+加大餐盘 +遮阳帘+全功能]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "805407501615",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        },
+        "a4d_s1": {
+          "terminal_4class": "non_buy_termination",
+          "status": "max_steps",
+          "steps": 30,
+          "first_query": "轻便折叠全功能婴儿推车 声光方向盘 香槟金",
+          "actions": [
+            "search[轻便折叠全功能婴儿推车 声光方向盘 香槟金]",
+            "click[940188258733]",
+            "click[2024款香槟金铝合金车架 独立避震 +音乐方向盘]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]"
+          ],
+          "purchased_asin": "",
+          "repeat_same_subpage_clicks": 13,
+          "exited_wrong_item": false
+        },
+        "a4d_s2": {
+          "terminal_4class": "success",
+          "status": "success",
+          "steps": 4,
+          "first_query": "轻便折叠全功能婴儿推车 声光方向盘 香槟金",
+          "actions": [
+            "search[轻便折叠全功能婴儿推车 声光方向盘 香槟金]",
+            "click[805407501615]",
+            "click[香槟金+音乐灯光方向盘+加大餐盘 +遮阳帘+全功能]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "805407501615",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        }
+      }
+    },
+    {
+      "category": "negative_e1_steadywin_to_a4d_nonbuy",
+      "task_id": "929528243295",
+      "instruction": "",
+      "is_multi_opt": false,
+      "note": "E1稳胜题 → A4d转为未购买停滞",
+      "models": {
+        "e1_s1": {
+          "terminal_4class": "success",
+          "status": "success",
+          "steps": 11,
+          "first_query": "酒吧商用方冰制冰机 50kg/天 15kg储冰 7500元以内",
+          "actions": [
+            "search[酒吧商用方冰制冰机 50kg/天 15kg储冰 7500元以内]",
+            "click[934974578241]",
+            "click[back to search]",
+            "search[商用方冰制冰机 50kg/天 15kg储冰 7500元以内]",
+            "click[937646247410]",
+            "click[description]",
+            "click[back to search]",
+            "search[商用方冰制冰机 50kg/天 15kg储冰 7500元以内]",
+            "click[929528243295]",
+            "click[sc-100 | 日产冰50kg | 储冰15kg | 方冰]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "929528243295",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": true
+        },
+        "e1_s2": {
+          "terminal_4class": "success",
+          "status": "success",
+          "steps": 7,
+          "first_query": "酒吧专用商用方冰制冰机 50kg/天 15kg储冰 7500元以内",
+          "actions": [
+            "search[酒吧专用商用方冰制冰机 50kg/天 15kg储冰 7500元以内]",
+            "click[934974578241]",
+            "click[back to search]",
+            "search[酒吧商用方冰制冰机 50kg/天 15kg储冰 7500元以内]",
+            "click[929528243295]",
+            "click[sc-100 | 日产冰50kg | 储冰15kg | 方冰]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "929528243295",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": true
+        },
+        "m1_final_s1": {
+          "terminal_4class": "success",
+          "status": "success",
+          "steps": 4,
+          "first_query": "酒吧专用商用方冰制冰机 50kg/天 储冰15kg 7500元以内",
+          "actions": [
+            "search[酒吧专用商用方冰制冰机 50kg/天 储冰15kg 7500元以内]",
+            "click[929528243295]",
+            "click[sc-100 | 日产冰50kg | 储冰15kg | 方冰]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "929528243295",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        },
+        "m1_final_s2": {
+          "terminal_4class": "non_buy_termination",
+          "status": "max_steps",
+          "steps": 30,
+          "first_query": "酒吧专用商用方冰制冰机 每天50千克 储冰15千克 7500元以内",
+          "actions": [
+            "search[酒吧专用商用方冰制冰机 每天50千克 储冰15千克 7500元以内]",
+            "click[830505768686]",
+            "click[description]",
+            "click[< prev]",
+            "click[< prev]",
+            "click[937646247410]",
+            "click[description]",
+            "click[< prev]",
+            "click[description]",
+            "click[< prev]",
+            "click[description]",
+            "click[< prev]",
+            "click[description]",
+            "click[< prev]",
+            "click[description]",
+            "click[< prev]",
+            "click[description]",
+            "click[< prev]",
+            "click[description]",
+            "click[< prev]",
+            "click[description]",
+            "click[< prev]",
+            "click[description]",
+            "click[< prev]",
+            "click[description]",
+            "click[< prev]",
+            "click[description]",
+            "click[< prev]",
+            "click[description]",
+            "click[< prev]"
+          ],
+          "purchased_asin": "",
+          "repeat_same_subpage_clicks": 11,
+          "exited_wrong_item": true
+        },
+        "a4d_s1": {
+          "terminal_4class": "non_buy_termination",
+          "status": "max_steps",
+          "steps": 27,
+          "first_query": "商用制冰机",
+          "actions": [
+            "search[商用制冰机]",
+            "click[back to search]",
+            "search[商用制冰机 每天50千克]",
+            "click[back to search]",
+            "search[商用制冰机 每天50千克 储冰15千克]",
+            "click[back to search]",
+            "search[商用制冰机 每天50千克 储冰15千克]",
+            "click[back to search]",
+            "search[商用制冰机 每天50kg 储冰15kg]",
+            "click[back to search]",
+            "search[商用制冰机 每天50kg 储冰15kg]",
+            "click[back to search]",
+            "search[商用制冰机 每天50kg 储冰15kg 工业级]",
+            "click[back to search]",
+            "search[商用制冰机 每天50kg 储冰15kg]",
+            "click[back to search]",
+            "search[商用制冰机 每天50kg 储冰15kg]",
+            "click[back to search]",
+            "search[商用制冰机 每天50kg 储冰15kg 工业级]",
+            "click[back to search]",
+            "search[商用制冰机 每天50kg 储冰15kg 工业级]",
+            "click[back to search]",
+            "search[商用制冰机 每天50kg 储冰15kg 工业级 50kg]",
+            "click[back to search]",
+            "search[商用制冰机 每天50kg 储冰15kg 工业级]",
+            "click[back to search]",
+            "search[商用制冰机 每天50kg 储冰15kg 工业级]"
+          ],
+          "purchased_asin": "",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        },
+        "a4d_s2": {
+          "terminal_4class": "non_buy_termination",
+          "status": "max_steps",
+          "steps": 30,
+          "first_query": "酒吧专用商用方冰制冰机",
+          "actions": [
+            "search[酒吧专用商用方冰制冰机]",
+            "click[937646247410]",
+            "click[【调酒晶钻大方冰】手动加水]",
+            "click[features]",
+            "click[< prev]",
+            "click[description]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[description]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[features]"
+          ],
+          "purchased_asin": "",
+          "repeat_same_subpage_clicks": 12,
+          "exited_wrong_item": false
+        }
+      }
+    },
+    {
+      "category": "negative_e1_steadywin_to_a4d_nonbuy",
+      "task_id": "880288558027",
+      "instruction": "",
+      "is_multi_opt": false,
+      "note": "E1稳胜题 → A4d转为未购买停滞",
+      "models": {
+        "e1_s1": {
+          "terminal_4class": "success",
+          "status": "success",
+          "steps": 4,
+          "first_query": "独立设计现代东方正反不透光五片折屏",
+          "actions": [
+            "search[独立设计现代东方正反不透光五片折屏]",
+            "click[880288558027]",
+            "click[5扇200宽×200高+双面防透布+底座]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "880288558027",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        },
+        "e1_s2": {
+          "terminal_4class": "success",
+          "status": "success",
+          "steps": 4,
+          "first_query": "独立设计定制宋韵折屏",
+          "actions": [
+            "search[独立设计定制宋韵折屏]",
+            "click[880288558027]",
+            "click[5扇200宽×200高+双面防透布+底座]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "880288558027",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        },
+        "m1_final_s1": {
+          "terminal_4class": "success",
+          "status": "success",
+          "steps": 5,
+          "first_query": "五片折屏 客厅隔断 两米 定制",
+          "actions": [
+            "search[五片折屏 客厅隔断 两米 定制]",
+            "click[880288558027]",
+            "click[4扇160宽×180高+夹板+底座]",
+            "click[5扇200宽×200高+双面防透布+底座]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "880288558027",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        },
+        "m1_final_s2": {
+          "terminal_4class": "non_buy_termination",
+          "status": "max_steps",
+          "steps": 30,
+          "first_query": "独立设计定制宋韵折屏",
+          "actions": [
+            "search[独立设计定制宋韵折屏]",
+            "click[next >]",
+            "click[next >]",
+            "click[next >]",
+            "click[next >]",
+            "click[next >]",
+            "click[next >]",
+            "click[next >]",
+            "click[next >]",
+            "click[< prev]",
+            "click[next >]",
+            "click[< prev]",
+            "click[next >]",
+            "click[< prev]",
+            "click[next >]",
+            "click[< prev]",
+            "click[next >]",
+            "click[< prev]",
+            "click[next >]",
+            "click[< prev]",
+            "click[next >]",
+            "click[< prev]",
+            "click[next >]",
+            "click[< prev]",
+            "click[next >]",
+            "click[< prev]",
+            "click[next >]",
+            "click[< prev]",
+            "click[next >]",
+            "click[< prev]"
+          ],
+          "purchased_asin": "",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        },
+        "a4d_s1": {
+          "terminal_4class": "success",
+          "status": "success",
+          "steps": 4,
+          "first_query": "独立设计定制宋韵折屏",
+          "actions": [
+            "search[独立设计定制宋韵折屏]",
+            "click[880288558027]",
+            "click[5扇200宽×200高+双面防透布+底座]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "880288558027",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        },
+        "a4d_s2": {
+          "terminal_4class": "non_buy_termination",
+          "status": "context_limit",
+          "steps": 24,
+          "first_query": "独立设计定制宋韵折屏 五片 折屏 2m 500元",
+          "actions": [
+            "search[独立设计定制宋韵折屏 五片 折屏 2m 500元]",
+            "click[880288558027]",
+            "click[5扇200宽×200高+夹板+底座]",
+            "click[features]",
+            "click[< prev]",
+            "click[< prev]",
+            "click[923591849005]",
+            "click[60*180*5扇金箔布]",
+            "click[< prev]",
+            "click[737753474997]",
+            "click[b款（一套5扇）红胡桃木-尺寸看图]",
+            "click[< prev]",
+            "click[880288558027]",
+            "click[5扇200宽×200高+夹板+底座]",
+            "click[< prev]",
+            "click[880288558027]",
+            "click[5扇200宽×200高+夹板+底座]",
+            "click[< prev]",
+            "click[880288558027]",
+            "click[5扇200宽×200高+夹板+底座]",
+            "click[< prev]",
+            "click[880288558027]",
+            "click[5扇200宽×200高+夹板+底座]",
+            "click[< prev]"
+          ],
+          "purchased_asin": "",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": true
+        }
+      }
+    },
+    {
+      "category": "negative_e1_steadywin_to_a4d_wrongbuy",
+      "task_id": "708329510732",
+      "instruction": "",
+      "is_multi_opt": false,
+      "note": "E1稳胜题 → A4d错买",
+      "models": {
+        "e1_s1": {
+          "terminal_4class": "success",
+          "status": "success",
+          "steps": 4,
+          "first_query": "德国隐藏式液压缓冲闭门器",
+          "actions": [
+            "search[德国隐藏式液压缓冲闭门器]",
+            "click[708329510732]",
+            "click[暗藏闭门器]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "708329510732",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        },
+        "e1_s2": {
+          "terminal_4class": "success",
+          "status": "success",
+          "steps": 4,
+          "first_query": "德国隐藏式液压缓冲闭门器",
+          "actions": [
+            "search[德国隐藏式液压缓冲闭门器]",
+            "click[708329510732]",
+            "click[暗藏闭门器]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "708329510732",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        },
+        "m1_final_s1": {
+          "terminal_4class": "success",
+          "status": "success",
+          "steps": 4,
+          "first_query": "德国 隐藏式 液压缓冲 自动关门 80元以内",
+          "actions": [
+            "search[德国 隐藏式 液压缓冲 自动关门 80元以内]",
+            "click[708329510732]",
+            "click[暗藏闭门器]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "708329510732",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        },
+        "m1_final_s2": {
+          "terminal_4class": "wrong_item_purchase_failure",
+          "status": "terminal_unsuccessful",
+          "steps": 7,
+          "first_query": "自动关门闭门器 80元以内",
+          "actions": [
+            "search[自动关门闭门器 80元以内]",
+            "click[869295731673]",
+            "click[雅黑方机型隐藏式闭门器【80公斤】]",
+            "click[< prev]",
+            "click[869295731673]",
+            "click[雅黑圆机型隐藏式闭门器【70公斤】]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "869295731673",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": true
+        },
+        "a4d_s1": {
+          "terminal_4class": "wrong_item_purchase_failure",
+          "status": "terminal_unsuccessful",
+          "steps": 5,
+          "first_query": "自动关门 闭门器 80元以内",
+          "actions": [
+            "search[自动关门 闭门器 80元以内]",
+            "click[869295731673]",
+            "click[雅黑方机型隐藏式闭门器【80公斤】]",
+            "click[圆机型隐藏式闭门器【80公斤】]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "869295731673",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        },
+        "a4d_s2": {
+          "terminal_4class": "wrong_item_purchase_failure",
+          "status": "terminal_unsuccessful",
+          "steps": 3,
+          "first_query": "自动关门 闭门器 80元以内",
+          "actions": [
+            "search[自动关门 闭门器 80元以内]",
+            "click[869295731673]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "869295731673",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        }
+      }
+    },
+    {
+      "category": "negative_e1_steadywin_to_a4d_wrongbuy",
+      "task_id": "903443746020",
+      "instruction": "",
+      "is_multi_opt": false,
+      "note": "E1稳胜题 → A4d错买",
+      "models": {
+        "e1_s1": {
+          "terminal_4class": "success",
+          "status": "success",
+          "steps": 4,
+          "first_query": "八盒加强套装 乳头不突出调整器 退货保障",
+          "actions": [
+            "search[八盒加强套装 乳头不突出调整器 退货保障]",
+            "click[903443746020]",
+            "click[买5送3【巩固装】永不凹陷，无效全退]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "903443746020",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        },
+        "e1_s2": {
+          "terminal_4class": "success",
+          "status": "success",
+          "steps": 4,
+          "first_query": "医疗级哺乳期乳头内陷矫正 加强套装",
+          "actions": [
+            "search[医疗级哺乳期乳头内陷矫正 加强套装]",
+            "click[903443746020]",
+            "click[买5送3【巩固装】永不凹陷，无效全退]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "903443746020",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        },
+        "m1_final_s1": {
+          "terminal_4class": "non_buy_termination",
+          "status": "max_steps",
+          "steps": 29,
+          "first_query": "乳头内陷矫正器",
+          "actions": [
+            "search[乳头内陷矫正器]",
+            "click[821524218478]",
+            "click[【医生推荐】乳头内陷矫正器]",
+            "click[description]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[< prev]",
+            "click[back to search]",
+            "search[乳头不突出调整器套装]",
+            "click[back to search]",
+            "search[乳头不突出调整器套装]",
+            "click[back to search]",
+            "search[乳头内陷矫正器加强套装]",
+            "click[back to search]",
+            "search[乳头内陷矫正器套装]",
+            "click[back to search]",
+            "search[乳头内陷矫正器加强套装]",
+            "click[back to search]",
+            "search[乳头不突出调整器八盒套装]",
+            "click[back to search]",
+            "search[乳头不突出调整器套装]",
+            "click[back to search]",
+            "search[乳头内陷矫正器八盒加强套装]",
+            "click[back to search]",
+            "search[乳头不突出调整器八盒加强套装]",
+            "click[back to search]",
+            "search[乳头不突出调整器八盒加强套装]",
+            "click[back to search]"
+          ],
+          "purchased_asin": "",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": true
+        },
+        "m1_final_s2": {
+          "terminal_4class": "non_buy_termination",
+          "status": "max_steps",
+          "steps": 26,
+          "first_query": "加强套装 乳头不突出调整器 290-310元",
+          "actions": [
+            "search[加强套装 乳头不突出调整器 290-310元]",
+            "click[back to search]",
+            "search[加强套装 乳头不突出调整器 290-310元]",
+            "click[back to search]",
+            "search[乳头不突出调整器 加强套装 290-310元]",
+            "click[back to search]",
+            "search[乳头不突出调整器 加强套装 290-310元]",
+            "click[back to search]",
+            "search[乳头不突出调整器 加强套装 290元]",
+            "click[back to search]",
+            "search[乳头不突出调整器 加强套装 290-310元]",
+            "click[back to search]",
+            "search[乳头不突出调整器 加强套装 290-310元]",
+            "click[back to search]",
+            "search[乳头不突出调整器 加强套装 290元]",
+            "click[back to search]",
+            "search[乳头不突出调整器 加强套装 290-310元]",
+            "click[back to search]",
+            "search[乳头不突出调整器 加强套装 290-310元]",
+            "click[back to search]",
+            "search[乳头不突出调整器 加强套装 290元]",
+            "click[back to search]",
+            "search[乳头不突出调整器 加强套装 290-310元]",
+            "click[back to search]",
+            "search[乳头不突出调整器 加强套装 290-310元]",
+            "click[back to search]"
+          ],
+          "purchased_asin": "",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        },
+        "a4d_s1": {
+          "terminal_4class": "wrong_item_purchase_failure",
+          "status": "terminal_unsuccessful",
+          "steps": 4,
+          "first_query": "医疗级哺乳期乳头内陷矫正加强套装",
+          "actions": [
+            "search[医疗级哺乳期乳头内陷矫正加强套装]",
+            "click[929682887899]",
+            "click[买5发8套【巩固装】长期乳房疼专用]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "929682887899",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        },
+        "a4d_s2": {
+          "terminal_4class": "wrong_item_purchase_failure",
+          "status": "terminal_unsuccessful",
+          "steps": 4,
+          "first_query": "乳头不突出调整器 加强套装",
+          "actions": [
+            "search[乳头不突出调整器 加强套装]",
+            "click[862534585749]",
+            "click[买5发8套 【巩固装】长期乳房疼专用]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "862534585749",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        }
+      }
+    },
+    {
+      "category": "unchanged_e1_steadywin_preserved_vs_m1_backlash",
+      "task_id": "717595877278",
+      "instruction": "",
+      "is_multi_opt": true,
+      "note": "E1稳胜保持（M1曾反噬未买，A4d双种子完好保持）",
+      "models": {
+        "e1_s1": {
+          "terminal_4class": "success",
+          "status": "success",
+          "steps": 5,
+          "first_query": "女款户外防晒网球长袖",
+          "actions": [
+            "search[女款户外防晒网球长袖]",
+            "click[717595877278]",
+            "click[亮橘色 长袖20759ex_160]",
+            "click[m]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "717595877278",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        },
+        "e1_s2": {
+          "terminal_4class": "success",
+          "status": "success",
+          "steps": 5,
+          "first_query": "女款高明度橙色网球长袖运动服 300元",
+          "actions": [
+            "search[女款高明度橙色网球长袖运动服 300元]",
+            "click[717595877278]",
+            "click[亮橘色 长袖20759ex_160]",
+            "click[m]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "717595877278",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        },
+        "m1_final_s1": {
+          "terminal_4class": "non_buy_termination",
+          "status": "max_steps",
+          "steps": 29,
+          "first_query": "高明度橙色 网球长袖运动服 300多元 李宁 Wilson 吸湿速干 户外防晒",
+          "actions": [
+            "search[高明度橙色 网球长袖运动服 300多元 李宁 Wilson 吸湿速干 户外防晒]",
+            "click[back to search]",
+            "search[高明度橙色 网球长袖运动服 300多元 李宁 Wilson 吸湿速干 户外防晒]",
+            "click[back to search]",
+            "search[高明度橙色 网球长袖运动服 300元 李宁 Wilson 速干吸湿 户外防晒]",
+            "click[next >]",
+            "click[next >]",
+            "click[next >]",
+            "click[next >]",
+            "click[next >]",
+            "click[next >]",
+            "click[next >]",
+            "click[next >]",
+            "click[next >]",
+            "click[next >]",
+            "click[next >]",
+            "click[next >]",
+            "click[next >]",
+            "click[next >]",
+            "click[next >]",
+            "click[next >]",
+            "click[next >]",
+            "click[next >]",
+            "click[next >]",
+            "click[next >]",
+            "click[next >]",
+            "click[next >]",
+            "click[next >]",
+            "click[next >]"
+          ],
+          "purchased_asin": "",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        },
+        "m1_final_s2": {
+          "terminal_4class": "non_buy_termination",
+          "status": "context_limit",
+          "steps": 22,
+          "first_query": "高明度橙色 网球长袖运动服 300元以上",
+          "actions": [
+            "search[高明度橙色 网球长袖运动服 300元以上]",
+            "click[back to search]",
+            "search[高明度橙色 网球长袖运动服 300元以上]",
+            "click[next >]",
+            "click[< prev]",
+            "click[next >]",
+            "click[< prev]",
+            "click[next >]",
+            "click[< prev]",
+            "click[next >]",
+            "click[< prev]",
+            "click[next >]",
+            "click[< prev]",
+            "click[next >]",
+            "click[< prev]",
+            "click[next >]",
+            "click[< prev]",
+            "click[next >]",
+            "click[< prev]",
+            "click[next >]",
+            "click[< prev]",
+            "click[next >]"
+          ],
+          "purchased_asin": "",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        },
+        "a4d_s1": {
+          "terminal_4class": "success",
+          "status": "success",
+          "steps": 5,
+          "first_query": "女款高明度橙色网球长袖运动服",
+          "actions": [
+            "search[女款高明度橙色网球长袖运动服]",
+            "click[717595877278]",
+            "click[亮橘色 长袖20759ex_160]",
+            "click[m]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "717595877278",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        },
+        "a4d_s2": {
+          "terminal_4class": "success",
+          "status": "success",
+          "steps": 5,
+          "first_query": "高明度橙色 网球长袖运动服 300元",
+          "actions": [
+            "search[高明度橙色 网球长袖运动服 300元]",
+            "click[717595877278]",
+            "click[亮橘色 长袖20759ex_160]",
+            "click[m]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "717595877278",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        }
+      }
+    },
+    {
+      "category": "unchanged_e1_steadywin_preserved_vs_m1_backlash",
+      "task_id": "870738369013",
+      "instruction": "",
+      "is_multi_opt": false,
+      "note": "E1稳胜保持（M1曾反噬未买，A4d双种子完好保持）",
+      "models": {
+        "e1_s1": {
+          "terminal_4class": "success",
+          "status": "success",
+          "steps": 4,
+          "first_query": "盔甲打火机 全新未灌油 上档次包装",
+          "actions": [
+            "search[盔甲打火机 全新未灌油 上档次包装]",
+            "click[870738369013]",
+            "click[玫瑰女郎 黄铜盔甲【新机无油】]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "870738369013",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        },
+        "e1_s2": {
+          "terminal_4class": "success",
+          "status": "success",
+          "steps": 4,
+          "first_query": "全新未灌油 盔甲打火机 包装上档次 650元",
+          "actions": [
+            "search[全新未灌油 盔甲打火机 包装上档次 650元]",
+            "click[870738369013]",
+            "click[玫瑰女郎 黄铜盔甲【新机无油】]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "870738369013",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        },
+        "m1_final_s1": {
+          "terminal_4class": "non_buy_termination",
+          "status": "max_steps",
+          "steps": 30,
+          "first_query": "黄铜盔甲打火机 全新未灌油",
+          "actions": [
+            "search[黄铜盔甲打火机 全新未灌油]",
+            "click[870738369013]",
+            "click[玫瑰女郎 黄铜盔甲【新机无油】]",
+            "click[description]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[description]",
+            "click[< prev]",
+            "click[description]",
+            "click[< prev]",
+            "click[description]",
+            "click[< prev]",
+            "click[description]",
+            "click[< prev]",
+            "click[description]",
+            "click[< prev]",
+            "click[description]",
+            "click[< prev]",
+            "click[description]",
+            "click[< prev]",
+            "click[description]",
+            "click[< prev]",
+            "click[description]",
+            "click[< prev]",
+            "click[description]",
+            "click[< prev]",
+            "click[description]",
+            "click[< prev]",
+            "click[description]"
+          ],
+          "purchased_asin": "",
+          "repeat_same_subpage_clicks": 12,
+          "exited_wrong_item": false
+        },
+        "m1_final_s2": {
+          "terminal_4class": "success",
+          "status": "success",
+          "steps": 4,
+          "first_query": "全新未灌油 盔甲打火机 包装上档次 650元",
+          "actions": [
+            "search[全新未灌油 盔甲打火机 包装上档次 650元]",
+            "click[870738369013]",
+            "click[玫瑰女郎 黄铜盔甲【新机无油】]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "870738369013",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        },
+        "a4d_s1": {
+          "terminal_4class": "success",
+          "status": "success",
+          "steps": 4,
+          "first_query": "盔甲打火机 未灌油 包装高档 650元",
+          "actions": [
+            "search[盔甲打火机 未灌油 包装高档 650元]",
+            "click[870738369013]",
+            "click[玫瑰女郎 黄铜盔甲【新机无油】]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "870738369013",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        },
+        "a4d_s2": {
+          "terminal_4class": "success",
+          "status": "success",
+          "steps": 4,
+          "first_query": "黄铜双面雕刻玫瑰少女火机",
+          "actions": [
+            "search[黄铜双面雕刻玫瑰少女火机]",
+            "click[870738369013]",
+            "click[玫瑰女郎 黄铜盔甲【新机无油】]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "870738369013",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        }
+      }
+    },
+    {
+      "category": "unchanged_stubborn_all_fail",
+      "task_id": "612865296386",
+      "instruction": "",
+      "is_multi_opt": false,
+      "note": "跨模型顽固双败题（离线SFT均未突破）",
+      "models": {
+        "e1_s1": {
+          "terminal_4class": "target_item_purchase_failure",
+          "status": "terminal_unsuccessful",
+          "steps": 3,
+          "first_query": "支持80TB扩容硬盘扩展坞",
+          "actions": [
+            "search[支持80TB扩容硬盘扩展坞]",
+            "click[612865296386]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "612865296386",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        },
+        "e1_s2": {
+          "terminal_4class": "wrong_item_purchase_failure",
+          "status": "terminal_unsuccessful",
+          "steps": 4,
+          "first_query": "2.5和3.5寸多盘位硬盘座",
+          "actions": [
+            "search[2.5和3.5寸多盘位硬盘座]",
+            "click[797933550151]",
+            "click[双盘位usb3.0【磁吸设计秒换盘】]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "797933550151",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        },
+        "m1_final_s1": {
+          "terminal_4class": "target_item_purchase_failure",
+          "status": "terminal_unsuccessful",
+          "steps": 4,
+          "first_query": "2.5和3.5寸多盘位硬盘座 支持80TB扩容 700元以内",
+          "actions": [
+            "search[2.5和3.5寸多盘位硬盘座 支持80TB扩容 700元以内]",
+            "click[612865296386]",
+            "click[迷你升级数显版-脱机克隆+联机读写]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "612865296386",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        },
+        "m1_final_s2": {
+          "terminal_4class": "non_buy_termination",
+          "status": "max_steps",
+          "steps": 30,
+          "first_query": "多盘位硬盘底座 联机读写 脱机复制 基础功能 700元",
+          "actions": [
+            "search[多盘位硬盘底座 联机读写 脱机复制 基础功能 700元]",
+            "click[612865296386]",
+            "click[迷你升级数显版-脱机克隆+联机读写]",
+            "click[description]",
+            "click[back to search]",
+            "search[麦沃K30945A 2.5/3.5寸多盘位硬盘座 脱机复制 联机读写 700元]",
+            "click[612865296386]",
+            "click[迷你升级数显版-脱机克隆+联机读写]",
+            "click[description]",
+            "click[back to search]",
+            "search[麦沃K30945A 2.5/3.5寸多盘位硬盘座 脱机复制 联机读写 700元]",
+            "click[612865296386]",
+            "click[迷你升级数显版-脱机克隆+联机读写]",
+            "click[description]",
+            "click[back to search]",
+            "search[麦沃K30945A 2.5/3.5寸多盘位硬盘座 脱机复制 联机读写 700元]",
+            "click[612865296386]",
+            "click[迷你升级数显版-脱机克隆+联机读写]",
+            "click[description]",
+            "click[back to search]",
+            "search[麦沃K30945A 2.5/3.5寸多盘位硬盘座 脱机复制 联机读写 700元]",
+            "click[612865296386]",
+            "click[迷你升级数显版-脱机克隆+联机读写]",
+            "click[description]",
+            "click[back to search]",
+            "search[麦沃K30945A 2.5/3.5寸多盘位硬盘座 脱机复制 联机读写 700元]",
+            "click[612865296386]",
+            "click[迷你升级数显版-脱机克隆+联机读写]",
+            "click[description]",
+            "click[back to search]"
+          ],
+          "purchased_asin": "",
+          "repeat_same_subpage_clicks": 5,
+          "exited_wrong_item": false
+        },
+        "a4d_s1": {
+          "terminal_4class": "wrong_item_purchase_failure",
+          "status": "terminal_unsuccessful",
+          "steps": 7,
+          "first_query": "小巧多盘位硬盘底座 700元 联机读写 脱机复制",
+          "actions": [
+            "search[小巧多盘位硬盘底座 700元 联机读写 脱机复制]",
+            "click[612865296386]",
+            "click[迷你升级数显版-脱机克隆+联机读写]",
+            "click[< prev]",
+            "click[39125138797]",
+            "click[凸口双盘位usb款【脱机拷贝】2.5 | 3.5寸通用]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "39125138797",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        },
+        "a4d_s2": {
+          "terminal_4class": "wrong_item_purchase_failure",
+          "status": "terminal_unsuccessful",
+          "steps": 4,
+          "first_query": "2.5和3.5寸多盘位硬盘座",
+          "actions": [
+            "search[2.5和3.5寸多盘位硬盘座]",
+            "click[797933550151]",
+            "click[双盘位usb3.0【磁吸设计秒换盘】]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "797933550151",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        }
+      }
+    },
+    {
+      "category": "unchanged_stubborn_all_fail",
+      "task_id": "603371072908",
+      "instruction": "",
+      "is_multi_opt": true,
+      "note": "跨模型顽固双败题（离线SFT均未突破）",
+      "models": {
+        "e1_s1": {
+          "terminal_4class": "wrong_item_purchase_failure",
+          "status": "terminal_unsuccessful",
+          "steps": 4,
+          "first_query": "针式票据打印机 400元",
+          "actions": [
+            "search[针式票据打印机 400元]",
+            "click[661087621190]",
+            "click[得实ds1100ii+]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "661087621190",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        },
+        "e1_s2": {
+          "terminal_4class": "wrong_item_purchase_failure",
+          "status": "terminal_unsuccessful",
+          "steps": 4,
+          "first_query": "针式票据打印机",
+          "actions": [
+            "search[针式票据打印机]",
+            "click[632550682415]",
+            "click[官方标配]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "632550682415",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        },
+        "m1_final_s1": {
+          "terminal_4class": "non_buy_termination",
+          "status": "max_steps",
+          "steps": 30,
+          "first_query": "针式票据打印机 400元",
+          "actions": [
+            "search[针式票据打印机 400元]",
+            "click[661087621190]",
+            "click[description]",
+            "click[< prev]",
+            "click[description]",
+            "click[< prev]",
+            "click[description]",
+            "click[< prev]",
+            "click[description]",
+            "click[< prev]",
+            "click[description]",
+            "click[< prev]",
+            "click[description]",
+            "click[< prev]",
+            "click[description]",
+            "click[< prev]",
+            "click[description]",
+            "click[< prev]",
+            "click[description]",
+            "click[< prev]",
+            "click[description]",
+            "click[< prev]",
+            "click[description]",
+            "click[< prev]",
+            "click[description]",
+            "click[< prev]",
+            "click[description]",
+            "click[< prev]",
+            "click[description]",
+            "click[< prev]"
+          ],
+          "purchased_asin": "",
+          "repeat_same_subpage_clicks": 13,
+          "exited_wrong_item": false
+        },
+        "m1_final_s2": {
+          "terminal_4class": "target_item_purchase_failure",
+          "status": "terminal_unsuccessful",
+          "steps": 4,
+          "first_query": "爱普生 针式票据打印机 400元",
+          "actions": [
+            "search[爱普生 针式票据打印机 400元]",
+            "click[603371072908]",
+            "click[官方标配]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "603371072908",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        },
+        "a4d_s1": {
+          "terminal_4class": "non_buy_termination",
+          "status": "max_steps",
+          "steps": 30,
+          "first_query": "针式票据打印机 400元",
+          "actions": [
+            "search[针式票据打印机 400元]",
+            "click[661087621190]",
+            "click[得实ds1100ii+]",
+            "click[description]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[description]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[description]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[description]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[description]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[description]",
+            "click[< prev]",
+            "click[features]",
+            "click[< prev]",
+            "click[description]",
+            "click[< prev]",
+            "click[features]"
+          ],
+          "purchased_asin": "",
+          "repeat_same_subpage_clicks": 12,
+          "exited_wrong_item": false
+        },
+        "a4d_s2": {
+          "terminal_4class": "wrong_item_purchase_failure",
+          "status": "terminal_unsuccessful",
+          "steps": 5,
+          "first_query": "针式票据打印机 400元",
+          "actions": [
+            "search[针式票据打印机 400元]",
+            "click[681864238162]",
+            "click[官方标配]",
+            "click[oki5800f 打印机]",
+            "click[buy now]"
+          ],
+          "purchased_asin": "681864238162",
+          "repeat_same_subpage_clicks": 0,
+          "exited_wrong_item": false
+        }
+      }
+    }
+  ],
+  "stubborn_dualfail_all_4_mlx_models_count": 23
+}

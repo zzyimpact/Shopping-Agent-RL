@@ -1,0 +1,292 @@
+{
+  "schema_version": "stage-a4d-wp4-candidate-views-comparison-v1",
+  "verified_exact_views": [
+    {
+      "view_name": "Ref: View3-A4a-rev1 (N=119)",
+      "unique_tasks": 119,
+      "samples": 119,
+      "optimizer_steps_per_epoch_bs8": 14.875,
+      "supervised_turns": 484,
+      "supervised_tokens": 43221,
+      "thought_tokens": 36347,
+      "action_tokens": 6390,
+      "eos_tokens": 484,
+      "total_input_tokens": 555886,
+      "max_seq_len": null,
+      "records_with_supervised_buy": 96,
+      "records_with_supervised_buy_pct": 80.67,
+      "pd_buy_turns": 96,
+      "pd_exit_turns": 11,
+      "pd_subpage_turns": 19,
+      "pd_option_turns": 136,
+      "pd_buy_to_exit_ratio": 8.727,
+      "item1_buy_records": 68,
+      "item1_partial_stay_records": 13,
+      "item1_exit_records": 10,
+      "item1_buy_to_exit_ratio": 6.8,
+      "turn0_supervised_count": 68,
+      "turn0_price_noisy_count": 38,
+      "turn0_price_noisy_pct": 55.88,
+      "s2_wrong_first_click_supervised": 3,
+      "s3_wrong_item_option_supervised": 0,
+      "s7_second_subpage_supervised": 3,
+      "by_data_origin": {
+        "teacher_delta": {
+          "samples": 23,
+          "supervised_turns": 93,
+          "supervised_tokens": 11903,
+          "sample_share_pct": 19.33,
+          "nominal_supervised_token_share_pct": 27.54
+        },
+        "teacher_delta_gamma": {
+          "samples": 8,
+          "supervised_turns": 49,
+          "supervised_tokens": 5464,
+          "sample_share_pct": 6.72,
+          "nominal_supervised_token_share_pct": 12.64
+        },
+        "teacher_alpha": {
+          "samples": 18,
+          "supervised_turns": 18,
+          "supervised_tokens": 4141,
+          "sample_share_pct": 15.13,
+          "nominal_supervised_token_share_pct": 9.58
+        },
+        "historical_tier1_v22_reprojected": {
+          "samples": 70,
+          "supervised_turns": 324,
+          "supervised_tokens": 21713,
+          "sample_share_pct": 58.82,
+          "nominal_supervised_token_share_pct": 50.24
+        }
+      },
+      "projection_sha256_empty_think": "265ae36900f73436f101a16563ec206c9b1c013e0e400acb39f2ec22f51bd903"
+    },
+    {
+      "view_name": "Direction A: View-A4b-Primary-rev1 Untouched (N=248)",
+      "unique_tasks": 248,
+      "samples": 248,
+      "optimizer_steps_per_epoch_bs8": 31.0,
+      "supervised_turns": 989,
+      "supervised_tokens": 98022,
+      "thought_tokens": 83797,
+      "action_tokens": 13236,
+      "eos_tokens": 989,
+      "total_input_tokens": 1317159,
+      "max_seq_len": null,
+      "records_with_supervised_buy": 184,
+      "records_with_supervised_buy_pct": 74.19,
+      "pd_buy_turns": 184,
+      "pd_exit_turns": 72,
+      "pd_subpage_turns": 27,
+      "pd_option_turns": 269,
+      "pd_buy_to_exit_ratio": 2.556,
+      "item1_buy_records": 83,
+      "item1_partial_stay_records": 27,
+      "item1_exit_records": 67,
+      "item1_buy_to_exit_ratio": 1.239,
+      "turn0_supervised_count": 88,
+      "turn0_price_noisy_count": 55,
+      "turn0_price_noisy_pct": 62.5,
+      "s2_wrong_first_click_supervised": 21,
+      "s3_wrong_item_option_supervised": 7,
+      "s7_second_subpage_supervised": 5,
+      "by_data_origin": {
+        "teacher_alpha": {
+          "samples": 56,
+          "supervised_turns": 56,
+          "supervised_tokens": 10861,
+          "sample_share_pct": 22.58,
+          "nominal_supervised_token_share_pct": 11.08
+        },
+        "teacher_delta": {
+          "samples": 78,
+          "supervised_turns": 340,
+          "supervised_tokens": 40326,
+          "sample_share_pct": 31.45,
+          "nominal_supervised_token_share_pct": 41.14
+        },
+        "teacher_delta_gamma": {
+          "samples": 24,
+          "supervised_turns": 145,
+          "supervised_tokens": 15963,
+          "sample_share_pct": 9.68,
+          "nominal_supervised_token_share_pct": 16.29
+        },
+        "historical_tier1_v22_reprojected": {
+          "samples": 90,
+          "supervised_turns": 448,
+          "supervised_tokens": 30872,
+          "sample_share_pct": 36.29,
+          "nominal_supervised_token_share_pct": 31.49
+        }
+      },
+      "projection_sha256_empty_think": "f981bb947c67bfe2e5e014d22f715dcbc2a83aaf0cca43f48b4cb98c00e6e55e"
+    },
+    {
+      "view_name": "Direction B-Sub1: SurgicalMaskOnly-248 (N=248)",
+      "unique_tasks": 248,
+      "samples": 248,
+      "optimizer_steps_per_epoch_bs8": 31.0,
+      "supervised_turns": 897,
+      "supervised_tokens": 90921,
+      "thought_tokens": 78506,
+      "action_tokens": 11518,
+      "eos_tokens": 897,
+      "total_input_tokens": 1317159,
+      "max_seq_len": null,
+      "records_with_supervised_buy": 184,
+      "records_with_supervised_buy_pct": 74.19,
+      "pd_buy_turns": 184,
+      "pd_exit_turns": 72,
+      "pd_subpage_turns": 17,
+      "pd_option_turns": 265,
+      "pd_buy_to_exit_ratio": 2.556,
+      "item1_buy_records": 83,
+      "item1_partial_stay_records": 19,
+      "item1_exit_records": 67,
+      "item1_buy_to_exit_ratio": 1.239,
+      "turn0_supervised_count": 33,
+      "turn0_price_noisy_count": 0,
+      "turn0_price_noisy_pct": 0.0,
+      "s2_wrong_first_click_supervised": 4,
+      "s3_wrong_item_option_supervised": 3,
+      "s7_second_subpage_supervised": 1,
+      "by_data_origin": {
+        "teacher_alpha": {
+          "samples": 56,
+          "supervised_turns": 56,
+          "supervised_tokens": 10861,
+          "sample_share_pct": 22.58,
+          "nominal_supervised_token_share_pct": 11.95
+        },
+        "teacher_delta": {
+          "samples": 78,
+          "supervised_turns": 340,
+          "supervised_tokens": 40326,
+          "sample_share_pct": 31.45,
+          "nominal_supervised_token_share_pct": 44.35
+        },
+        "teacher_delta_gamma": {
+          "samples": 24,
+          "supervised_turns": 140,
+          "supervised_tokens": 15661,
+          "sample_share_pct": 9.68,
+          "nominal_supervised_token_share_pct": 17.22
+        },
+        "historical_tier1_v22_reprojected": {
+          "samples": 90,
+          "supervised_turns": 361,
+          "supervised_tokens": 24073,
+          "sample_share_pct": 36.29,
+          "nominal_supervised_token_share_pct": 26.48
+        }
+      },
+      "projection_sha256_empty_think": "23bff2909c5b41bcf63cbb17baf23c7ff2ce01d5f3db715a9e78efd812948fb5"
+    },
+    {
+      "view_name": "Direction B-Primary: View-A4d-SurgicalClean-248 (N=248)",
+      "unique_tasks": 248,
+      "samples": 248,
+      "optimizer_steps_per_epoch_bs8": 31.0,
+      "supervised_turns": 901,
+      "supervised_tokens": 91309,
+      "thought_tokens": 78854,
+      "action_tokens": 11554,
+      "eos_tokens": 901,
+      "total_input_tokens": 1311067,
+      "max_seq_len": null,
+      "records_with_supervised_buy": 184,
+      "records_with_supervised_buy_pct": 74.19,
+      "pd_buy_turns": 184,
+      "pd_exit_turns": 73,
+      "pd_subpage_turns": 17,
+      "pd_option_turns": 265,
+      "pd_buy_to_exit_ratio": 2.521,
+      "item1_buy_records": 85,
+      "item1_partial_stay_records": 19,
+      "item1_exit_records": 68,
+      "item1_buy_to_exit_ratio": 1.25,
+      "turn0_supervised_count": 36,
+      "turn0_price_noisy_count": 0,
+      "turn0_price_noisy_pct": 0.0,
+      "s2_wrong_first_click_supervised": 4,
+      "s3_wrong_item_option_supervised": 3,
+      "s7_second_subpage_supervised": 1,
+      "by_data_origin": {
+        "teacher_alpha": {
+          "samples": 56,
+          "supervised_turns": 56,
+          "supervised_tokens": 10861,
+          "sample_share_pct": 22.58,
+          "nominal_supervised_token_share_pct": 11.89
+        },
+        "teacher_delta": {
+          "samples": 78,
+          "supervised_turns": 340,
+          "supervised_tokens": 40326,
+          "sample_share_pct": 31.45,
+          "nominal_supervised_token_share_pct": 44.16
+        },
+        "teacher_delta_gamma": {
+          "samples": 24,
+          "supervised_turns": 140,
+          "supervised_tokens": 15661,
+          "sample_share_pct": 9.68,
+          "nominal_supervised_token_share_pct": 17.15
+        },
+        "historical_tier1_v22_reprojected": {
+          "samples": 90,
+          "supervised_turns": 365,
+          "supervised_tokens": 24461,
+          "sample_share_pct": 36.29,
+          "nominal_supervised_token_share_pct": 26.79
+        }
+      },
+      "projection_sha256_empty_think": "da5b98777d3a6b28d0ea48fae7fd7a03022b0e3d45a19493dc0df5f58e884054"
+    }
+  ],
+  "projected_comparison_views": [
+    {
+      "view_name": "Direction B-Sub2 (Projected): SurgicalClean + 24 Existing Clean Tier-1 MultiOpt/PriceSpan Anchors (N=272)",
+      "unique_tasks": 272,
+      "samples": 272,
+      "optimizer_steps_per_epoch_bs8": 34.0,
+      "supervised_turns": 997,
+      "supervised_tokens": 98989,
+      "records_with_supervised_buy": 208,
+      "records_with_supervised_buy_pct": 76.47,
+      "pd_buy_turns": 208,
+      "pd_exit_turns": 73,
+      "pd_buy_to_exit_ratio": 2.849,
+      "item1_buy_records": 109,
+      "item1_exit_records": 68,
+      "item1_buy_to_exit_ratio": 1.603,
+      "turn0_supervised_count": 60,
+      "turn0_price_noisy_count": 0,
+      "turn0_price_noisy_pct": 0.0,
+      "note": "Requires V2.2 CPU replay + 3 blind-audit batches on 24 existing Phase I Tier-1 records; V1 Thoughts lack native V2.2 [价格参考] phrasing."
+    },
+    {
+      "view_name": "Direction C (Projected): SurgicalClean + 24 Targeted New V2.2 Teacher Records [8 Turn0-Delta + 8 S4/S6-Closure + 8 S7-PostSubpage] (N=272)",
+      "unique_tasks": 272,
+      "samples": 272,
+      "optimizer_steps_per_epoch_bs8": 34.0,
+      "supervised_turns": 965,
+      "supervised_tokens": 98829,
+      "records_with_supervised_buy": 208,
+      "records_with_supervised_buy_pct": 76.47,
+      "pd_buy_turns": 208,
+      "pd_exit_turns": 73,
+      "pd_buy_to_exit_ratio": 2.849,
+      "item1_buy_records": 109,
+      "item1_exit_records": 68,
+      "item1_buy_to_exit_ratio": 1.603,
+      "turn0_supervised_count": 44,
+      "turn0_price_noisy_count": 0,
+      "turn0_price_noisy_pct": 0.0,
+      "note": "Requires ~30 Teacher attempts + 4 blind-audit subagents; adds ~7.6% nominal token weight while introducing new-data confound vs M1."
+    }
+  ],
+  "surgical_mask_records_modified_in_b_primary": 61
+}

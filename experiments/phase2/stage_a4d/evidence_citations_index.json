@@ -1,0 +1,82 @@
+{
+  "schema_version": "stage-a4d-native-evidence-citations-v1",
+  "generated_at": "2026-12-22",
+  "git_head_baseline": "c5021c96a2e37e67eb20b1a0a6bfe0e97eacbd3d",
+  "governance_status": "Stopped at Stage A4d Design Review Gate (CPU-only audit & design; zero GPU launched; zero Holdout/TEST touched; zero frozen files modified)",
+  "native_frozen_sources": [
+    {
+      "source_id": "SRC-P1-SFT",
+      "path": "Shopping-Agent-RL/data/sft/sft_train_v1.jsonl",
+      "role": "Phase I Frozen-2659 SFT dataset (Item-#1 Buy:Exit = 2499:68 = 36.75:1; overall detail Buy:Exit = 32.43:1)"
+    },
+    {
+      "source_id": "SRC-A4A-DATA",
+      "path": "Shopping-Agent-RL/experiments/phase2/stage_a4a/data/master_pool_a4a_rev1.jsonl",
+      "companion_manifest": "Shopping-Agent-RL/experiments/phase2/stage_a4a/data/selection_manifest_view3_a4a_rev1.json",
+      "role": "View3-A4a-rev1 frozen training view (N=119, 484 turns, 43,221 Qwen3-8B tokens; target detail 96 buy/0 exit/14 subpage, non-target 0 buy/11 exit/5 subpage; Item-#1 Buy:Exit = 68:10 = 6.80:1)"
+    },
+    {
+      "source_id": "SRC-A4B-DATA",
+      "path": "Shopping-Agent-RL/experiments/phase2/stage_a4b/data/master_pool_a3_2_rev1.jsonl",
+      "companion_manifest": "Shopping-Agent-RL/experiments/phase2/stage_a4b/data/selection_manifest_view_a4b_primary_rev1.json",
+      "role": "Master Pool A3.2 rev1 (252 audited records) & View-A4b-Primary-rev1 (N=248, 989 turns, 98,022 tokens; target detail 184 buy/0 exit/18 subpage, non-target 0 buy/72 exit/9 subpage/7 unmasked wrong-item options; Item-#1 Buy:Exit = 83:67 = 1.24:1; 8 formal subconfig_B_Exit_alpha)"
+    },
+    {
+      "source_id": "SRC-HELDOUT-19",
+      "path": "Shopping-Agent-RL/experiments/phase2/stage_a4a/data/diagnostic_heldout_train_side_records.jsonl",
+      "role": "Strictly unseen Heldout-19 diagnostic set within the 267-task common NLL diagnostic set (0 task_id overlap with View3, View-A4b, and draft View-A4d-SurgicalClean-248)"
+    },
+    {
+      "source_id": "SRC-A4A-TRAIN",
+      "path": "Shopping-Agent-RL/experiments/phase2/stage_a4a/training/optimizer_steps.jsonl",
+      "companion_summary": "Shopping-Agent-RL/experiments/phase2/stage_a4a/training/sft_v2_train_summary.json",
+      "role": "E1-A4a 30-step training telemetry (NVIDIA L4, peak_lr=1e-5, warmup=0, sum_lr=1.5500e-4, delta_L2=0.35017, peak VRAM 19,998.43 MB, final adapter 0607a22c...)"
+    },
+    {
+      "source_id": "SRC-A4B-M1-TRAIN",
+      "path": "Shopping-Agent-RL/experiments/phase2/stage_a4b/training/m1/optimizer_steps.jsonl",
+      "companion_summary": "Shopping-Agent-RL/experiments/phase2/stage_a4b/training/m1/sft_v2_train_summary.json",
+      "role": "M1 lossless 93-step & M1-31 telemetry (NVIDIA L4 22.03 GiB, peak VRAM 20,890.23 MB = 20.40 GiB, grad_cosine=1.001259, step 1 lr=0.0, step 31 sum_lr=4.8614e-4 / delta_L2=0.784819, step 93 sum_lr=9.3000e-4 / delta_L2=1.278358, wall_time=6196.64s = 66.63s/step)"
+    },
+    {
+      "source_id": "SRC-A4B-M2-TRAIN",
+      "path": "Shopping-Agent-RL/experiments/phase2/stage_a4b/training/m2/optimizer_steps.jsonl",
+      "companion_summary": "Shopping-Agent-RL/experiments/phase2/stage_a4b/training/m2/sft_v2_train_summary.json",
+      "role": "M2 lossless 93-step & M2-30 telemetry (NVIDIA L4, peak VRAM 20,799.86 MB, steps 1..90 exact 6.0 epochs = 259,326 tok + steps 91..93 tail 24 samples = 8,196 tok -> exact 267,522 tok; step 30 sum_lr=4.7182e-4 / delta_L2=0.764731, step 93 sum_lr=9.3000e-4 / delta_L2=1.296041)"
+    },
+    {
+      "source_id": "SRC-DEV256-ALIGNED",
+      "path": "Shopping-Agent-RL/experiments/phase2/stage_a_retrospective/capability_analysis/per_task_alignment_dev256.json",
+      "companion_matrix": "Shopping-Agent-RL/experiments/phase2/stage_a_retrospective/capability_analysis/unified_capability_matrix.json",
+      "role": "Exact 256-task x 11-run (2,816 native trajectories) alignment over Dev-SP-256 v1.1 (verifies 481/485/404/396 purchase funnel, 237/256 11-run union, and 11/30 S1-stubborn solved in S2)"
+    }
+  ],
+  "stage_a4d_generated_evidence": [
+    {
+      "artifact": "Shopping-Agent-RL/experiments/phase2/stage_a4d/errata_and_cross_review/wp_a4d_1_verification_results.json",
+      "script": "Shopping-Agent-RL/experiments/phase2/stage_a4d/scripts/01_verify_retrospective_errata_and_cross_review.py",
+      "supports": "WP-A4d.1 §1-§4 exact numbers, funnels, detail priors, 11-run union, cleaning arithmetic, and 4 metric reconciliations"
+    },
+    {
+      "artifact": "Shopping-Agent-RL/experiments/phase2/stage_a4d/conditional_state_audit/conditional_9states_coverage_audit.json",
+      "script": "Shopping-Agent-RL/experiments/phase2/stage_a4d/scripts/02_audit_conditional_states_and_candidate_views.py",
+      "supports": "WP-A4d.3 9-state policy-observable supervision coverage audit across Phase1, View3, View-A4b, and View-A4d-SurgicalClean-248"
+    },
+    {
+      "artifact": "Shopping-Agent-RL/experiments/phase2/stage_a4d/candidate_views/candidate_views_comparison.json",
+      "script": "Shopping-Agent-RL/experiments/phase2/stage_a4d/scripts/02_audit_conditional_states_and_candidate_views.py",
+      "supports": "WP-A4d.4 Directions A / B / C exact & projected comparisons, surgical mask ledger (61 records), and 3-template Qwen3-8B dry-run (max_seq_len=18,767, 0 violations)"
+    },
+    {
+      "artifact": "Shopping-Agent-RL/experiments/phase2/stage_a4d/training_dose_and_budget/low_dose_schedule_comparison.json",
+      "script": "Shopping-Agent-RL/experiments/phase2/stage_a4d/scripts/03_derive_low_dose_sft_configs_and_budget.py",
+      "supports": "WP-A4d.5 HF linear warmup exact verification, 1-Ep vs 2-Ep per-task LR Monte Carlo equality, 5 schedule comparisons, and Colab L4 VRAM/CU budget"
+    },
+    {
+      "artifact": "Shopping-Agent-RL/experiments/phase2/stage_a4d/contracts/A4D_TRAINING_EXPERIMENT_CONTRACT_DRAFT.json",
+      "companion": "Shopping-Agent-RL/experiments/phase2/stage_a4d/contracts/A4D_EVALUATION_AND_STOPPING_CONTRACT_DRAFT.json",
+      "script": "Shopping-Agent-RL/experiments/phase2/stage_a4d/scripts/03_derive_low_dose_sft_configs_and_budget.py",
+      "supports": "WP-A4d.5 & WP-A4d.6 fail-closed draft training specification (23 params) and pre-frozen 4-tier stopping & Stage C promotion rules"
+    }
+  ]
+}

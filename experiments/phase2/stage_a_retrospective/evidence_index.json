@@ -1,6 +1,7 @@
 {
-  "schema_version": "stage_a_retrospective_evidence_index_v1.0",
+  "schema_version": "stage_a_retrospective_evidence_index_v1.1",
   "generated_at": "2026-12-21",
+  "updated_at_stage_a4d": "2026-12-22",
   "git_head_baseline": "0d12b69",
   "governance_note": "Strictly read-only retrospective over legitimate Phase I archived outputs and Phase II Dev-SP-256 v1.1 / TRAIN artifacts. Zero access to Fresh Holdout, zero new rollouts, zero GPU sessions launched.",
   "evidence_tiers_definition": {
@@ -86,27 +87,27 @@
     },
     {
       "id": "EV-07",
-      "claim": "INC-A4b-001 (TRL gradient_checkpointing_kwargs={use_reentrant: False} async CPU offload corrupting gradients, cos=0.392) was caught during Stage A4b and fixed cleanly via torch.autograd.graph.save_on_cpu(pin_memory=True) (cos=1.000), making M1/M2 lossless high-dose trainings (93 steps, lr=2e-5, ||dW||_2=1.278/1.296).",
+      "claim": "INC-A4b-001 (TRL gradient_checkpointing_kwargs={use_reentrant: False} async CPU offload corrupting gradients; isolated 4-sample CUDA parity experiment measured cos=0.3921) was caught during Stage A4b and fixed cleanly via torch.autograd.graph.save_on_cpu(pin_memory=True) (cos=1.000), making M1/M2 lossless high-dose trainings (93 steps, lr=2e-5, ||dW||_2=1.278/1.296).",
       "primary_sources": [
         "Shopping-Agent-RL/docs/phase2/STAGE_A4B_CONTROLLED_TRAINING_REPORT.md",
-        "Shopping-Agent-RL/docs/phase2/STAGE_A4B_REV1_4_ERRATA.md",
-        "Shopping-Agent-RL/experiments/phase2/stage_a4b/m1_primary/train/optimizer_steps.jsonl",
-        "Shopping-Agent-RL/experiments/phase2/stage_a4b/m2_budget_ctrl/train/optimizer_steps.jsonl"
+        "Shopping-Agent-RL/experiments/phase2/stage_a4c/a4b_errata/STAGE_A4B_REV1_4_ERRATA.md",
+        "Shopping-Agent-RL/experiments/phase2/stage_a4b/training/m1/optimizer_steps.jsonl",
+        "Shopping-Agent-RL/experiments/phase2/stage_a4b/training/m2/optimizer_steps.jsonl"
       ],
-      "scope": "Stage A4b Colab T4 training logs and LoRA weight displacement verification.",
+      "scope": "Stage A4b Colab NVIDIA L4 training logs, isolated parity diagnostic, and LoRA weight displacement verification.",
       "tier": "T1_Direct_Causal_or_Exact_Audit",
-      "caveats": "A4a was NOT retrained after the fix, leaving lossless low-dose (||dW||_2 ~ 0.35) untested."
+      "caveats": "cos=0.3921 was directly measured in A4b's isolated diagnostic (inferred for A4a via identical TRL code path and clipped grad_norm); lossless low-dose (||dW||_2 ~ 0.28-0.37) remains untested."
     },
     {
       "id": "EV-08",
-      "claim": "Stage A4b high-dose M1-Final and M2-Final both dropped 2-seed R_succ below E1 and E1-A4a (M1 58.01%, M2 58.40% vs E1 60.94%, A4a 62.50%; M1 vs A4a paired delta -4.49 pp significant) despite massive heldout NLL improvement (-0.195), proving strong NLL-vs-online-rollout decoupling.",
+      "claim": "Stage A4b high-dose M1-Final and M2-Final both dropped 2-seed R_succ below E1 and E1-A4a (M1 58.01%, M2 58.40% vs E1 60.94%, A4a 62.50%; M1 vs A4a paired delta -4.49 pp significant) despite substantial NLL reduction (-0.195 on strictly unseen Heldout-19 within the 267-task common NLL diagnostic set), demonstrating strong offline-NLL vs online-rollout divergence on these checkpoints.",
       "primary_sources": [
         "Shopping-Agent-RL/docs/phase2/STAGE_A4B_CONTROLLED_TRAINING_REPORT.md",
         "Shopping-Agent-RL/experiments/phase2/stage_a_retrospective/capability_analysis/unified_capability_matrix.json"
       ],
-      "scope": "Dev-SP-256 v1.1 (2-seed 512 trajectories per model); strict MLX-202 S1 subset confirms M1 62.38% vs M2 55.94%.",
+      "scope": "Dev-SP-256 v1.1 (2-seed 512 trajectories per model) and 267-task NLL diagnostic set (only Heldout-19 is unseen by all models).",
       "tier": "T1_Direct_Causal_or_Exact_Audit",
-      "caveats": "M2-Final uses mixed backend (MLX Q8 on S1 0..201 + Colab L4 FP8 on S1 202..255 and all S2); M2 vs E1/A4a/M1 strict apples-to-apples comparisons must respect MLX-202."
+      "caveats": "Divergence shows offline teacher-forced NLL cannot reliably predict multi-step rollout quality here, though it does not imply complete irrelevance across all agent scenarios; M2-Final mixed backend requires MLX-202 checks."
     },
     {
       "id": "EV-09",
@@ -130,43 +131,43 @@
       ],
       "scope": "6 Schedule-1 checkpoints on Dev-SP-256 v1.1 (E1, A4a, M2-30, M1-31, M1-Final, M2-Final).",
       "tier": "T2_Strong_Empirical_Association",
-      "caveats": "Small n=6 checkpoints; M1-31/M2-30 were mid-schedule truncated at high LR (1.44e-5) absorbing 51-52% of sum(lr), and M1 vs M2 differ in dataset while A4a differs in gradient offload."
+      "caveats": "Small n=6 correlated checkpoints differing in data view, mid-schedule truncation, and offload path; correlations have diagnostic value but do not alone prove single-factor dose causality. ||dW||_2 is a dose proxy (not a sufficient behavioral statistic), and WrongBuy+NonBuy~32% is an empirical observation across these checkpoints rather than a proven conservation law."
     },
     {
       "id": "EV-11",
-      "claim": "Honest Empirical Qualification — Turn-0 Price Noise is a SECONDARY contributor, NOT the primary cause of NonBuy collapse: paired within-task tests show tasks staying completely clean on Turn-0 still suffer 20.0%-25.4% NonBuy in M2-Final S1, M1-Final S2, and M2-Final S2 (Fisher p=0.65-1.00; only M1-Final S1 reaches borderline p=0.047).",
+      "claim": "Turn-0 Price Noise is neither a necessary condition nor a sufficient sole explanation for NonBuy collapse: paired within-task stratification shows tasks remaining completely clean on Turn-0 still suffer 20.0%-25.4% NonBuy in M2-Final S1, M1-Final S2, and M2-Final S2 (Fisher p=0.65-1.00; M1-Final S1 26.9% vs 13.9%, p=0.047).",
       "primary_sources": [
         "Shopping-Agent-RL/experiments/phase2/stage_a_retrospective/capability_analysis/data_to_behavior_links.json",
         "Shopping-Agent-RL/experiments/phase2/stage_a_retrospective/figures/fig06_training_data_priors_and_dose_response.png"
       ],
-      "scope": "Paired within-task 2x2 stratification (E1 clean vs noisy x Candidate clean vs noisy) across S1 & S2 for M1-Final and M2-Final.",
+      "scope": "Paired within-task 2x2 stratification across S1 & S2 for M1-Final and M2-Final.",
       "tier": "T1_Direct_Causal_or_Exact_Audit",
-      "caveats": "Observational stratification of generated queries (not randomized intervention on Turn-0 query), yet strongly rules out Turn-0 price noise as the sole or dominant mechanism."
+      "caveats": "Observational grouping on self-generated queries with finite-sample Fisher tests cannot completely rule out a secondary causal contribution from price noise."
     },
     {
       "id": "EV-12",
-      "claim": "Repeated subpage loops (>=2 repeats/episode) are a stochastic hesitation habit rather than a fixed set of 'bad tasks': task overlap between E0 (36) and M1-Final (15) is only 2 tasks (Fisher p=1.00), and between M1-Final (15) and M2-Final (16) is only 2 tasks (p=0.239).",
+      "claim": "Repeated subpage loops (>=2 repeats/episode) show minimal cross-model task overlap rather than being deterministically driven by a fixed set of 'bad tasks': overlap between E0 (36) and M1-Final (15) is 2 tasks (Fisher p=1.00), and between M1-Final (15) and M2-Final (16) is 2 tasks (p=0.239).",
       "primary_sources": [
         "Shopping-Agent-RL/experiments/phase2/stage_a_retrospective/capability_analysis/data_to_behavior_links.json"
       ],
       "scope": "Dev-SP-256 v1.1 Schedule 1 (n=256).",
       "tier": "T1_Direct_Causal_or_Exact_Audit",
-      "caveats": "Tested on S1 trajectories; exact trigger states still benefit from online trajectory-level credit assignment or Harness M4 guard."
+      "caveats": "Low cross-model overlap does not prove the behavior is purely random without state triggers; local detail-page uncertainty and elevated hesitation priors still trigger loops."
     },
     {
       "id": "EV-13",
-      "claim": "Latent 8B Capability Ceiling: Across the 7 S1 models on Dev-SP-256, 226/256 (88.28%) tasks are solved by at least one checkpoint (42/72 = 58.3% of E0+E1 both-fail tasks are rescued by >=1 post-E1 model), while only 30/256 (11.72%) fail all 7 models (27/30 already have BM25 rank<=5; 17/30 fail via near-duplicate selection).",
+      "claim": "Cross-Checkpoint Complementary Reachability: Across the 7 S1 models on Dev-SP-256, 226/256 (88.28%) tasks succeed in >=1 run, and across all 11 existing runs (7 S1 + 4 S2) the union reaches 237/256 (92.58%), with 11 of the 30 S1 all-fail tasks (17 single_opt + 13 multi_opt) solved in S2 and only 19/256 failing all 11 runs.",
       "primary_sources": [
         "Shopping-Agent-RL/experiments/phase2/stage_a_retrospective/capability_analysis/data_to_behavior_links.json",
-        "Shopping-Agent-RL/experiments/phase2/stage_a_retrospective/figures/fig02_per_task_outcome_matrix_256x11.png"
+        "Shopping-Agent-RL/experiments/phase2/stage_a4d/errata_and_cross_review/wp_a4d_1_verification_results.json"
       ],
-      "scope": "Dev-SP-256 v1.1 Schedule 1 (7 models = 1,792 trajectories).",
+      "scope": "Dev-SP-256 v1.1 (7 S1 runs = 1,792 traj; all 11 runs = 2,816 traj).",
       "tier": "T1_Direct_Causal_or_Exact_Audit",
-      "caveats": "Union pass across 7 stochastic T=0.7 runs reflects upper-bound reachability (pass@7 across checkpoints), not guaranteed single-policy ceiling."
+      "caveats": "Post-hoc multi-model/multi-seed Oracle union, NOT a single-policy performance metric and NOT a standalone disproof of single-model capacity tradeoffs. Also single_opt != easy task, and static blind_kw0 BM25 != student actual search recall."
     },
     {
       "id": "EV-14",
-      "claim": "Genuine Open Unknowns: (1) Why M1-Final (81 cumulative subpage exposures) exhibits slightly more repeated subpage clicks (153.0 2-seed avg) than M2-Final (117.8 exposures, 123.5 avg); (2) Whether lossless low-dose SFT (||dW||_2 ~ 0.35, clean Turn-0 anchors) beats A4a without NonBuy surge; (3) Why M1-Final rescues 26 E1 wrong-buy tasks in S1 but 17 in S2.",
+      "claim": "Genuine Open Unknowns: (1) Why M1-Final (81 cumulative subpage exposures) exhibits slightly more repeated subpage clicks (154.5 / 153.0 2-seed avg) than M2-Final (~117.8 estimated exposures, 128.5 / 123.5 avg); (2) Whether true lossless low-dose SFT (||dW||_2 ~ 0.28-0.37) retains local corrective gains without NonBuy surge; (3) Why M1-Final rescues 26 E1 wrong-buy tasks in S1 but 17 in S2.",
       "primary_sources": [
         "Shopping-Agent-RL/experiments/phase2/stage_a_retrospective/data_profile/three_ratios_comparison.json",
         "Shopping-Agent-RL/experiments/phase2/stage_a_retrospective/capability_analysis/unified_capability_matrix.json",
@@ -175,6 +176,39 @@
       "scope": "Stage A4a/A4b/A4c cross-model comparison.",
       "tier": "T5_Open_Unknown",
       "caveats": "Preserved explicitly as unresolved research questions rather than forced post-hoc narratives."
+    },
+    {
+      "id": "EV-15",
+      "claim": "Purchase & Target-Reach Behavioral Funnel (WP-A4d.1 §3.1): On 2-seed 512 trajectories, P(Succ) = P(Buy) x P(Succ|Buy) shifts from E1 93.95% x 64.86% = 60.94% (481 buys) and A4a 94.73% x 65.98% = 62.50% (485 buys) to M1 78.91% x 73.51% = 58.01% (404 buys) and M2 77.34% x 75.51% = 58.40% (396 buys), while target reach stays flat (72.46% E1 & M1) and P(Succ|Reach) drops from 83.29% to 78.71%.",
+      "primary_sources": [
+        "Shopping-Agent-RL/experiments/phase2/stage_a4d/errata_and_cross_review/wp_a4d_1_verification_results.json",
+        "Shopping-Agent-RL/experiments/phase2/stage_a4d/errata_and_cross_review/purchase_and_reach_funnel.csv"
+      ],
+      "scope": "Dev-SP-256 v1.1 across all 11 evaluation runs and 4 dual-seed models.",
+      "tier": "T1_Direct_Causal_or_Exact_Audit",
+      "caveats": "P(Succ|Buy) is subject to endogenous abstention selection bias and cannot be interpreted as an unconditional causal improvement in item selection."
+    },
+    {
+      "id": "EV-16",
+      "claim": "Target vs Non-Target Detail Supervision & Positional Item-#1 Prior Collapse (WP-A4d.1 §3.2): View-A4b supervises 184 buy / 0 exit / 18 subpage on target pages vs 0 buy / 72 exit / 9 subpage on non-target pages (View3: 96/0/14 vs 0/11/5), yet conditioned on the policy-observable first visited detail page (Item #1), Buy:Exit collapsed from 36.75:1 (Phase I) to 6.80:1 (View3) and 1.24:1 (83:67, View-A4b).",
+      "primary_sources": [
+        "Shopping-Agent-RL/experiments/phase2/stage_a4d/errata_and_cross_review/wp_a4d_1_verification_results.json",
+        "Shopping-Agent-RL/experiments/phase2/stage_a4d/conditional_state_audit/conditional_9states_coverage_audit.json"
+      ],
+      "scope": "Exact supervision audit over Phase1-2659, View3-A4a-rev1, and View-A4b-Primary-rev1.",
+      "tier": "T1_Direct_Causal_or_Exact_Audit",
+      "caveats": "Explains mechanism of anomaly-to-normal exit over-generalization because is_target_asin is unobserved and 35.2% of target entries show initial wide price upper bounds exceeding budget."
+    },
+    {
+      "id": "EV-17",
+      "claim": "Roadmap Cleaning Arithmetic & Turn-Level Supervision Forensics (WP-A4d.1 §4 & WP-A4d.3): View-A4b has only 8 formal B_Exit_alpha records (11 exit-without-buy records / 12 exits total); deleting all 11 yields only 77.64% buy-record share and 3.07:1 Buy:Exit (not 90% or 8:1-10:1). Meanwhile, exact turn forensics found 55/88 noisy historical Turn-0 queries, 21 unmasked non-target initial clicks & 7 wrong-item option clicks in 18 historical backtrack records, and 4 zero-info 2nd-subpage turns.",
+      "primary_sources": [
+        "Shopping-Agent-RL/experiments/phase2/stage_a4d/errata_and_cross_review/wp_a4d_1_verification_results.json",
+        "Shopping-Agent-RL/experiments/phase2/stage_a4d/candidate_views/surgical_mask_revision_ledger.json"
+      ],
+      "scope": "View-A4b-Primary-rev1 and draft View-A4d-SurgicalClean-248.",
+      "tier": "T1_Direct_Causal_or_Exact_Audit",
+      "caveats": "Local alpha patches truncate after the supervised turn and do not directly supervise abstention."
     }
   ]
 }

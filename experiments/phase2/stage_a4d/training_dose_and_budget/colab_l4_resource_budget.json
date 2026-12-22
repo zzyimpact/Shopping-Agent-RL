@@ -1,0 +1,43 @@
+{
+  "why_t4_is_infeasible": {
+    "colab_t4_total_vram_gib": 15.0,
+    "colab_t4_bf16_tensor_cores": false,
+    "m1_measured_peak_vram_mb": 20890.23,
+    "m1_measured_peak_vram_gib": 20.4,
+    "m2_measured_peak_vram_gib": 20.31,
+    "a4a_measured_peak_vram_gib": 19.53,
+    "max_seq_len_tokens": 18767,
+    "verdict": "REJECT T4 ASSUMPTION: Qwen3-8B BF16 + LoRA r=16 + PyTorch sync save_on_cpu activation offloading at max_seq_len=18,767 allocates 20.40 GiB VRAM (20,890 MB on M1), exceeding T4's 15.0 GiB by +5.4 GiB and lacking native Ada/Ampere BF16 Tensor Cores. NVIDIA L4 (22.03 GiB usable VRAM) is the minimum validated lossless GPU tier, with A100-40GB reserved only as fallback if L4 quota is unavailable."
+  },
+  "recommended_colab_l4_budget_breakdown": {
+    "target_gpu": "NVIDIA L4 (22.03 GiB VRAM, native BF16)",
+    "cpu_preflight_1step_smoke": {
+      "colab_mode": "cpu (or local Mac CPU)",
+      "gpu_cu": 0.0,
+      "purpose": "Verify projection SHA-256, 1-step forward/backward, HF secret injection & readback before requesting L4"
+    },
+    "phase_1_cold_start_and_install_min": 2.0,
+    "phase_2_grad_parity_and_vram_gate_min": 1.5,
+    "phase_3_62step_lossless_train_min": 68.9,
+    "phase_4_hf_checkpoint_upload_and_sha256_readback_min": 1.0,
+    "phase_5_common_267_nll_diagnostic_min": 10.3,
+    "expected_total_l4_wall_min": 83.7,
+    "expected_total_l4_hours": 1.394,
+    "l4_burn_rate_cu_per_hr": 2.7,
+    "expected_cu_consumption": 3.76,
+    "hard_budget_cap_cu": 5.0,
+    "m1_step_wall_stats_sec": {
+      "mean": 66.63,
+      "logged_step_count": 93,
+      "step_wall_logged_min": 40.02,
+      "step_wall_logged_max": 120.87
+    }
+  },
+  "local_apple_mlx_eval_budget": {
+    "backend": "Local Apple Silicon GPU MLX 8-bit (q8_0 fused from frozen Qwen3-8B + A4d adapter)",
+    "colab_cu_cost": 0.0,
+    "thermal_rest_rule": "Mandatory 5-minute rest after every ~30 minutes of active GPU inference, triggered only after current episode finishes and writes to disk",
+    "single_schedule_256_est_hours_with_rest": "2.0 - 2.3 hours (~105 min active + 3x5 min rest)",
+    "dual_schedule_512_est_hours_with_rest": "4.0 - 4.6 hours (~210 min active + 7x5 min rest)"
+  }
+}

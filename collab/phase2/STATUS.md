@@ -1,12 +1,12 @@
-# Phase II 统一工程状态与跨会话接管总入口（Stage A Comprehensive Retrospective Completed · Stopped at Review Gate）
+# Phase II 统一工程状态与跨会话接管总入口（Stage A4d Design Review Completed · Stopped at Review Gate）
 
-> **权威接管说明**：Phase II 唯一活跃主线为 **`main`**，本机默认工作目录为 **`/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL`**。已完成 **Phase II — Stage A SFT 综合研究回顾与独立审议（Stage A Comprehensive Retrospective）**（权威主报告 [`docs/phase2/STAGE_A_COMPREHENSIVE_RETROSPECTIVE_REPORT.md`](../../docs/phase2/STAGE_A_COMPREHENSIVE_RETROSPECTIVE_REPORT.md)，负责人快速审阅摘要 [`STAGE_A_RETROSPECTIVE_EXECUTIVE_SUMMARY.md`](../../STAGE_A_RETROSPECTIVE_EXECUTIVE_SUMMARY.md)，独立路线决策备忘录 [`experiments/phase2/stage_a_retrospective/STAGE_A_NEXT_STEP_ROADMAP_MEMO.md`](../../experiments/phase2/stage_a_retrospective/STAGE_A_NEXT_STEP_ROADMAP_MEMO.md)，证据索引与完整复现产物 [`experiments/phase2/stage_a_retrospective/README.md`](../../experiments/phase2/stage_a_retrospective/README.md)）：本轮严格执行纯 CPU 只读复核（**0 新 Rollout、0 新 Teacher 生产、0 重训、0 GPU 启动、0 接触 Fresh Holdout**），以真实 `Qwen3-8B` Tokenizer 统一画像 Phase I 与 Stage A 三套训练数据及三类配比，对齐 `Dev-SP-256 v1.1` 全部 7 模型 / 11 运行（**2,816 轨**）并分离复核 Phase I `TEST-1343`（重叠 0 题）。核心实证发现：(1) 商品页非规格 `Buy:Exit` 监督比从 Phase I `32.4:1` 坍缩至 View-A4b `2.56:1`（`12.7×`）、无 `buy now` 样本升至 `25.8%`、审慎/退出/价区话术扩张 `5×–14×`；(2) 发现“Turn-0 首搜盲区”（100% 首搜监督来自历史锚定，`54%–61%` 含价噪），并经配对题内反证确认价噪是次因而非 NonBuy 崩溃主因；(3) 精确 4×4 逐题流向矩阵推翻简单 1:1 置换，揭示 **双通道正负抵消**（`E1→M1-Final` S1 真实救回 `26/66` 错买题，但同时将 `23/155` 已胜题反噬入 30 步未买）；(4) S1 7 模型并集可达 **`226/256 (88.28%)`**，顽固核心仅 30 题；(5) 独立推荐正式收束 Stage A 扩量，采取 **“1-Shot ≤1.5 CU 干净低剂量无损 SFT 封口验证 → 全面转入 Stage C On-Policy GRPO + 轻量 Harness V2.3 子页防循环”**。**现严格停止于 Stage A Comprehensive Retrospective Review Gate，等待项目负责人裁决。**
+> **权威接管说明**：Phase II 唯一活跃主线为 **`main`**，本机默认工作目录为 **`/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL`**。已完成 **Phase II — Stage A4d：最后一次无损低剂量 SFT 实验设计审议与综合回顾 `v1.1` 有限修订（Stage A4d Final Low-Dose SFT Design Review）**（权威设计提案 [`docs/phase2/STAGE_A4D_FINAL_LOW_DOSE_SFT_DESIGN_PROPOSAL.md`](../../docs/phase2/STAGE_A4D_FINAL_LOW_DOSE_SFT_DESIGN_PROPOSAL.md)，负责人快速决策备忘录 [`experiments/phase2/stage_a4d/STAGE_A4D_PI_DECISION_MEMO.md`](../../experiments/phase2/stage_a4d/STAGE_A4D_PI_DECISION_MEMO.md)，综合回顾 `v1.1` 勘误增补 [`docs/phase2/STAGE_A_COMPREHENSIVE_RETROSPECTIVE_ERRATA_AND_ADDENDUM_A4D.md`](../../docs/phase2/STAGE_A_COMPREHENSIVE_RETROSPECTIVE_ERRATA_AND_ADDENDUM_A4D.md)，训练与评测合同草案及完整复现产物 [`experiments/phase2/stage_a4d/README.md`](../../experiments/phase2/stage_a4d/README.md)）：本轮严格执行纯 CPU 只读审计与候选视图 dry-run（**0 新 Rollout、0 新 Teacher 生产、0 正式 SFT 训练、0 Colab GPU 启动、0 新本地 GPU 评测、0 接触 `Milestone-TEST-1343` 或 `Fresh Holdout`、0 修改冻结资产**）。核心产出：(1) 对综合回顾报告体系完成 `v1.1` 非破坏性解释边界收紧、跨报告工程口径对齐、购买与目标到达漏斗 `P(Buy)×P(S|Buy)`、目标页/非目标页监督与首入商品 `Item #1 Buy:Exit (36.75:1→1.24:1)` 条件泛化机制、全 11 轮事后成功并集 `237/256 (92.58%)` 及原清洗算术修正（正式 `B_Exit_alpha` 仅 `8` 条、含退无买共 `11` 条，全删仅得 `77.64%` 含买率与 `3.07:1` `Buy:Exit`）；(2) 完成九类策略可观察条件状态（`S1–S9`）覆盖审计，精准捕获 `View-A4b` 中 `55/88 (62.5%)` 历史带价 Turn-0 首搜、`18` 条历史多品回溯漏掩码错点（21 轮）/错选规格（7 轮）及 `4` 个零信息二次子页轮；(3) 独立论证**不建议启动小批量补采**（并附完整 12 项 24 条补采预案备查），推荐首选零新生产精准掩码净化视图 **`View-A4d-SurgicalClean-248`**（方向 B，`N=248 = 31×8`，`901` 轮 / `91,309` tok，`0.0%` 首搜价噪，100% 保留 158 条 Teacher，三模板 Qwen3-8B dry-run 零错通过；备选为原封不动 `View-A4b-Primary-rev1` 方向 A）；(4) 推导真正无损低剂量完整衰减合同（从冻结 `E1` 出发，同步 `save_on_cpu`，`2.0 Ep = 62 steps, peak_lr = 6.5e-6, warmup = 2 steps`, `∑lr = 2.015e-4`，消除 1-Ep 下 `8` 题零学习率盲区，预期无损 `‖ΔW‖₂ ∈ [0.28, 0.37]`；实测 `20.40 GiB` 显存证伪 T4，核定 **Colab NVIDIA L4 `~3.8 CU`［上限 `≤5.0 CU`］** 预算）及本地 MLX Q8 双种子 512 轨四档预冻结永久停止规则。**现严格停驻于 Stage A4d Design Review Gate，所有候选清单锁定 `draft_pending_stage_a4d_review_gate`，等待项目负责人裁决。**
 
 | 字段 | 当前状态 |
 |---|---|
-| **更新时间** | 2026-12-21 CST (+08:00) |
-| **当前阶段** | **Phase II — Stage A Comprehensive Retrospective Completed · Stopped at Review Gate** |
-| **状态** | **STOPPED AT STAGE A COMPREHENSIVE RETROSPECTIVE REVIEW GATE（等待负责人裁决下一阶段路线：独立推荐 1-Shot 干净低剂量无损 SFT 封口 → Stage C On-Policy GRPO；严禁自行推进训练/评测或接触 TEST/Fresh Holdout）** |
+| **更新时间** | 2026-12-22 CST (+08:00) |
+| **当前阶段** | **Phase II — Stage A4d Final Low-Dose SFT Design Review Completed · Stopped at Review Gate** |
+| **状态** | **STOPPED AT STAGE A4D DESIGN REVIEW GATE（等待负责人裁决最终训练方案：首选 `View-A4d-SurgicalClean-248` + `2.0 Ep / 62 steps / lr=6.5e-6` 无损低剂量 Colab L4 `~3.8 CU` 封口训练 → 预冻结四档关门进 Stage C；未经授权严禁推进生产/训练/评测或接触 TEST/Fresh Holdout）** |
 | **唯一活跃项目目录** | `/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL` |
 | **唯一活跃开发分支** | `main`（本地提交领先 `origin/main`，按规范维护本地版本记录） |
 | **Harness V2.2 冻结版本** | `v2.2-v2_default`（代码冻结 commit：`c31475b`，评测执行代码基线：`438607e` / tag `phase2-harness-v2.2`，`harness_config_sha256`：`7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9`） |
@@ -17,7 +17,17 @@
 
 ---
 
-## 零-J、Phase II Stage A 综合研究回顾与独立审议完成摘要（2026-12-21）
+## 零-K、Phase II Stage A4d 最后一次无损低剂量 SFT 实验设计审议与回顾报告 v1.1 修订完成摘要（2026-12-22）
+
+- **权威实验设计主提案（完整回答 Q1–Q15）**：[`docs/phase2/STAGE_A4D_FINAL_LOW_DOSE_SFT_DESIGN_PROPOSAL.md`](../../docs/phase2/STAGE_A4D_FINAL_LOW_DOSE_SFT_DESIGN_PROPOSAL.md)
+- **负责人快速决策备忘录**：[`experiments/phase2/stage_a4d/STAGE_A4D_PI_DECISION_MEMO.md`](../../experiments/phase2/stage_a4d/STAGE_A4D_PI_DECISION_MEMO.md)
+- **综合回顾 `v1.1` 有限勘误与交叉审阅增补详录**：[`docs/phase2/STAGE_A_COMPREHENSIVE_RETROSPECTIVE_ERRATA_AND_ADDENDUM_A4D.md`](../../docs/phase2/STAGE_A_COMPREHENSIVE_RETROSPECTIVE_ERRATA_AND_ADDENDUM_A4D.md)
+- **训练与评测合同草案及完整复现目录（Fail-Closed `draft_pending_stage_a4d_review_gate`）**：[`experiments/phase2/stage_a4d/contracts/A4D_TRAINING_EXPERIMENT_CONTRACT_DRAFT.json`](../../experiments/phase2/stage_a4d/contracts/A4D_TRAINING_EXPERIMENT_CONTRACT_DRAFT.json) · [`experiments/phase2/stage_a4d/contracts/A4D_EVALUATION_AND_STOPPING_CONTRACT_DRAFT.json`](../../experiments/phase2/stage_a4d/contracts/A4D_EVALUATION_AND_STOPPING_CONTRACT_DRAFT.json) · [`experiments/phase2/stage_a4d/README.md`](../../experiments/phase2/stage_a4d/README.md)
+- **双交付审阅压缩包**：`/Users/zzy/Desktop/Coding/shop-rl/Phase2-StageA4d-Design-Review.zip` 与 `/Users/zzy/Desktop/Coding/shop-rl/Phase2-StageA4d-Design-Evidence.zip`（校验清单见 `experiments/phase2/stage_a4d/DELIVERY_ZIPS_MANIFEST.json`）
+
+---
+
+## 零-J、Phase II Stage A 综合研究回顾与独立审议完成摘要（2026-12-21 · v1.1 同步于 2026-12-22）
 
 - **权威综合研究主报告（12 章独立复盘）**：[`docs/phase2/STAGE_A_COMPREHENSIVE_RETROSPECTIVE_REPORT.md`](../../docs/phase2/STAGE_A_COMPREHENSIVE_RETROSPECTIVE_REPORT.md)
 - **负责人快速审阅摘要**：[`STAGE_A_RETROSPECTIVE_EXECUTIVE_SUMMARY.md`](../../STAGE_A_RETROSPECTIVE_EXECUTIVE_SUMMARY.md)

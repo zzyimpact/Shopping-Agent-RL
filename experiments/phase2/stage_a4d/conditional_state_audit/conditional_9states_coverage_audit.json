@@ -1,0 +1,1418 @@
+{
+  "Phase1_2659": {
+    "dataset_name": "Phase1-Frozen-2659",
+    "n_records": 2659,
+    "ref_epoch_multiplier": 4.0,
+    "states": {
+      "S1_pre_initial_search": {
+        "state_id": "S1_pre_initial_search",
+        "state_title": "1. 初始搜索前 (Turn-0 Initial Query)",
+        "unique_tasks_supervised": 2659,
+        "unique_tasks_masked_context": 0,
+        "supervised_turns": 2659,
+        "masked_context_turns": 0,
+        "thought_tokens": 149965,
+        "action_tokens": 55596,
+        "eos_tokens": 2659,
+        "total_supervised_tokens": 208220,
+        "closed_loop_buy_records": 2659,
+        "partial_no_buy_records": 0,
+        "cum_turn_exposures_at_ref_epochs": 10636.0,
+        "cum_token_exposures_at_ref_epochs": 832880.0,
+        "branch_position_breakdown": {
+          "turn0_unbranched": 2659
+        },
+        "origin_breakdown": {
+          "phase1_frozen_teacher": 2659
+        },
+        "supervised_actions_distribution": {
+          "search:price_noisy": 1385,
+          "search:clean": 1274
+        },
+        "masked_context_actions_distribution": {}
+      },
+      "S2_p1_target_visible_list": {
+        "state_id": "S2_p1_target_visible_list",
+        "state_title": "2. 目标商品在列表首屏可见 (P1 Visible Selection)",
+        "unique_tasks_supervised": 2597,
+        "unique_tasks_masked_context": 0,
+        "supervised_turns": 2598,
+        "masked_context_turns": 0,
+        "thought_tokens": 190517,
+        "action_tokens": 43801,
+        "eos_tokens": 2598,
+        "total_supervised_tokens": 236916,
+        "closed_loop_buy_records": 2597,
+        "partial_no_buy_records": 0,
+        "cum_turn_exposures_at_ref_epochs": 10392.0,
+        "cum_token_exposures_at_ref_epochs": 947664.0,
+        "branch_position_breakdown": {
+          "turn0_unbranched": 2598
+        },
+        "origin_breakdown": {
+          "phase1_frozen_teacher": 2598
+        },
+        "supervised_actions_distribution": {
+          "pick_target(rank1)": 1660,
+          "pick_target(rank2_5)": 555,
+          "pick_target(rank6_20)": 307,
+          "non_target_or_nav:list_initial_selection(rank1)": 20,
+          "non_target_or_nav:list_back_to_search_for_rewrite(rank1)": 18,
+          "non_target_or_nav:list_initial_selection(rank2_5)": 13,
+          "non_target_or_nav:pagination_click(rank1)": 5,
+          "non_target_or_nav:list_back_to_search_for_rewrite(rank2_5)": 5,
+          "non_target_or_nav:list_back_to_search_for_rewrite(rank6_20)": 4,
+          "non_target_or_nav:list_initial_selection(rank6_20)": 4,
+          "non_target_or_nav:other_or_unknown(rank1)": 3,
+          "non_target_or_nav:pagination_click(rank2_5)": 2,
+          "non_target_or_nav:pagination_click(rank6_20)": 1,
+          "non_target_or_nav:other_or_unknown(rank2_5)": 1
+        },
+        "masked_context_actions_distribution": {}
+      },
+      "S3_entered_mismatched_item": {
+        "state_id": "S3_entered_mismatched_item",
+        "state_title": "3. 已进入明确/可辨识错品 (Mismatched Item Rejection)",
+        "unique_tasks_supervised": 69,
+        "unique_tasks_masked_context": 0,
+        "supervised_turns": 142,
+        "masked_context_turns": 0,
+        "thought_tokens": 8222,
+        "action_tokens": 1486,
+        "eos_tokens": 142,
+        "total_supervised_tokens": 9850,
+        "closed_loop_buy_records": 69,
+        "partial_no_buy_records": 0,
+        "cum_turn_exposures_at_ref_epochs": 568.0,
+        "cum_token_exposures_at_ref_epochs": 39400.0,
+        "branch_position_breakdown": {
+          "turn0_unbranched": 142
+        },
+        "origin_breakdown": {
+          "phase1_frozen_teacher": 142
+        },
+        "supervised_actions_distribution": {
+          "exit_mismatched_item_to_search[same_cat_attr_or_spec_mismatch]": 45,
+          "subpage_inspection_click[same_cat_attr_or_spec_mismatch]": 27,
+          "option_selection[same_cat_attr_or_spec_mismatch]": 22,
+          "exit_mismatched_item_to_search[hard_cat_or_minprice_conflict]": 13,
+          "other_or_unknown[same_cat_attr_or_spec_mismatch]": 9,
+          "exit_mismatched_item_to_list[same_cat_attr_or_spec_mismatch]": 9,
+          "option_selection[hard_cat_or_minprice_conflict]": 7,
+          "subpage_inspection_click[hard_cat_or_minprice_conflict]": 4,
+          "other_or_unknown[hard_cat_or_minprice_conflict]": 3,
+          "exit_mismatched_item_to_list[hard_cat_or_minprice_conflict]": 2,
+          "purchase_closure[same_cat_attr_or_spec_mismatch]": 1
+        },
+        "masked_context_actions_distribution": {}
+      },
+      "S4_entered_matching_item_soft_ambiguity": {
+        "state_id": "S4_entered_matching_item_soft_ambiguity",
+        "state_title": "4. 已进入满足主要要求的正确商品 (Initial Eval & Soft/Range Ambiguity)",
+        "unique_tasks_supervised": 2655,
+        "unique_tasks_masked_context": 0,
+        "supervised_turns": 5841,
+        "masked_context_turns": 0,
+        "thought_tokens": 309001,
+        "action_tokens": 62348,
+        "eos_tokens": 5841,
+        "total_supervised_tokens": 377190,
+        "closed_loop_buy_records": 2655,
+        "partial_no_buy_records": 0,
+        "cum_turn_exposures_at_ref_epochs": 23364.0,
+        "cum_token_exposures_at_ref_epochs": 1508760.0,
+        "branch_position_breakdown": {
+          "turn0_unbranched": 5841
+        },
+        "origin_breakdown": {
+          "phase1_frozen_teacher": 5841
+        },
+        "supervised_actions_distribution": {
+          "purchase_closure[clean_price_match]": 2132,
+          "option_selection[clean_price_match]": 1904,
+          "option_selection[wide_price_range_gt_budget]": 1270,
+          "purchase_closure[wide_price_range_gt_budget]": 393,
+          "subpage_inspection_click[wide_price_range_gt_budget]": 66,
+          "subpage_inspection_click[clean_price_match]": 65,
+          "exit_target_or_reasonable_item[clean_price_match]": 10,
+          "exit_target_or_reasonable_item[wide_price_range_gt_budget]": 1
+        },
+        "masked_context_actions_distribution": {}
+      },
+      "S5_matching_item_unselected_options": {
+        "state_id": "S5_matching_item_unselected_options",
+        "state_title": "5. 已进入正确商品但仍有未选规格 (Option Completion)",
+        "unique_tasks_supervised": 2655,
+        "unique_tasks_masked_context": 0,
+        "supervised_turns": 3366,
+        "masked_context_turns": 0,
+        "thought_tokens": 185914,
+        "action_tokens": 46239,
+        "eos_tokens": 3366,
+        "total_supervised_tokens": 235519,
+        "closed_loop_buy_records": 2655,
+        "partial_no_buy_records": 0,
+        "cum_turn_exposures_at_ref_epochs": 13464.0,
+        "cum_token_exposures_at_ref_epochs": 942076.0,
+        "branch_position_breakdown": {
+          "turn0_unbranched": 3366
+        },
+        "origin_breakdown": {
+          "phase1_frozen_teacher": 3366
+        },
+        "supervised_actions_distribution": {
+          "option_selection[first_opt(sel=0)]": 3366
+        },
+        "masked_context_actions_distribution": {}
+      },
+      "S6_matching_item_specs_ready_closure": {
+        "state_id": "S6_matching_item_specs_ready_closure",
+        "state_title": "6. 正确商品、规格已选齐且预算满足 (Decisive Buy Closure)",
+        "unique_tasks_supervised": 2654,
+        "unique_tasks_masked_context": 0,
+        "supervised_turns": 2654,
+        "masked_context_turns": 0,
+        "thought_tokens": 133770,
+        "action_tokens": 18578,
+        "eos_tokens": 2654,
+        "total_supervised_tokens": 155002,
+        "closed_loop_buy_records": 2654,
+        "partial_no_buy_records": 0,
+        "cum_turn_exposures_at_ref_epochs": 10616.0,
+        "cum_token_exposures_at_ref_epochs": 620008.0,
+        "branch_position_breakdown": {
+          "turn0_unbranched": 2654
+        },
+        "origin_breakdown": {
+          "phase1_frozen_teacher": 2654
+        },
+        "supervised_actions_distribution": {
+          "purchase_closure[price_clean,ctrl=False]": 2241,
+          "purchase_closure[price_jump_or_wide,ctrl=False]": 413
+        },
+        "masked_context_actions_distribution": {}
+      },
+      "S7_after_subpage_inspected": {
+        "state_id": "S7_after_subpage_inspected",
+        "state_title": "7. 已查验必要子页后的下一步决策 (Post-Subpage Next Move)",
+        "unique_tasks_supervised": 135,
+        "unique_tasks_masked_context": 0,
+        "supervised_turns": 376,
+        "masked_context_turns": 0,
+        "thought_tokens": 20991,
+        "action_tokens": 3678,
+        "eos_tokens": 376,
+        "total_supervised_tokens": 25045,
+        "closed_loop_buy_records": 135,
+        "partial_no_buy_records": 0,
+        "cum_turn_exposures_at_ref_epochs": 1504.0,
+        "cum_token_exposures_at_ref_epochs": 100180.0,
+        "branch_position_breakdown": {
+          "turn0_unbranched": 376
+        },
+        "origin_breakdown": {
+          "phase1_frozen_teacher": 376
+        },
+        "supervised_actions_distribution": {
+          "option_selection[tgt=True,seen=1]": 119,
+          "purchase_closure[tgt=True,seen=1]": 93,
+          "option_selection[tgt=True,seen=2]": 49,
+          "subpage_inspection_click[tgt=True,seen=1]": 37,
+          "purchase_closure[tgt=True,seen=2]": 27,
+          "option_selection[tgt=True,seen=3]": 24,
+          "subpage_inspection_click[tgt=True,seen=2]": 9,
+          "purchase_closure[tgt=True,seen=3]": 9,
+          "subpage_inspection_click[tgt=False,seen=1]": 3,
+          "subpage_inspection_click[tgt=False,seen=2]": 2,
+          "exit_mismatched_item_to_search[tgt=False,seen=1]": 1,
+          "exit_target_or_reasonable_item[tgt=True,seen=3]": 1,
+          "exit_mismatched_item_to_list[tgt=False,seen=1]": 1,
+          "exit_target_or_reasonable_item[tgt=True,seen=1]": 1
+        },
+        "masked_context_actions_distribution": {}
+      },
+      "S8_list_after_wrong_item_exit": {
+        "state_id": "S8_list_after_wrong_item_exit",
+        "state_title": "8. 错品退出后回到列表 (Post-Exit List Reselection)",
+        "unique_tasks_supervised": 10,
+        "unique_tasks_masked_context": 0,
+        "supervised_turns": 14,
+        "masked_context_turns": 0,
+        "thought_tokens": 928,
+        "action_tokens": 206,
+        "eos_tokens": 14,
+        "total_supervised_tokens": 1148,
+        "closed_loop_buy_records": 10,
+        "partial_no_buy_records": 0,
+        "cum_turn_exposures_at_ref_epochs": 56.0,
+        "cum_token_exposures_at_ref_epochs": 4592.0,
+        "branch_position_breakdown": {
+          "turn0_unbranched": 14
+        },
+        "origin_breakdown": {
+          "phase1_frozen_teacher": 14
+        },
+        "supervised_actions_distribution": {
+          "list_reselection_after_exit[picked_tgt=True,reenter_old=False]": 9,
+          "pagination_click[picked_tgt=False,reenter_old=False]": 3,
+          "list_reselection_after_exit[picked_tgt=True,reenter_old=True]": 1,
+          "list_reselection_after_exit[picked_tgt=False,reenter_old=False]": 1
+        },
+        "masked_context_actions_distribution": {}
+      },
+      "S9_post_query_rewrite_closure": {
+        "state_id": "S9_post_query_rewrite_closure",
+        "state_title": "9. 查询改写并获得新结果后 (Post-Rewrite Shopping Closure)",
+        "unique_tasks_supervised": 138,
+        "unique_tasks_masked_context": 0,
+        "supervised_turns": 770,
+        "masked_context_turns": 0,
+        "thought_tokens": 45136,
+        "action_tokens": 8782,
+        "eos_tokens": 770,
+        "total_supervised_tokens": 54688,
+        "closed_loop_buy_records": 138,
+        "partial_no_buy_records": 0,
+        "cum_turn_exposures_at_ref_epochs": 3080.0,
+        "cum_token_exposures_at_ref_epochs": 218752.0,
+        "branch_position_breakdown": {
+          "turn0_unbranched": 770
+        },
+        "origin_breakdown": {
+          "phase1_frozen_teacher": 770
+        },
+        "supervised_actions_distribution": {
+          "option_selection": 188,
+          "purchase_closure": 138,
+          "list_reselection_after_exit": 103,
+          "pagination_click": 96,
+          "list_initial_selection": 78,
+          "list_back_to_search_for_rewrite": 62,
+          "subpage_inspection_click": 27,
+          "exit_mismatched_item_to_search": 24,
+          "other_or_unknown": 20,
+          "return_from_subpage_to_detail": 16,
+          "exit_subpage_to_search": 8,
+          "exit_target_or_reasonable_item": 5,
+          "exit_mismatched_item_to_list": 4,
+          "query_repeat_or_low_gain": 1
+        },
+        "masked_context_actions_distribution": {}
+      }
+    }
+  },
+  "View3_A4a_119": {
+    "dataset_name": "View3-A4a-rev1",
+    "n_records": 119,
+    "ref_epoch_multiplier": 2.0,
+    "states": {
+      "S1_pre_initial_search": {
+        "state_id": "S1_pre_initial_search",
+        "state_title": "1. 初始搜索前 (Turn-0 Initial Query)",
+        "unique_tasks_supervised": 68,
+        "unique_tasks_masked_context": 51,
+        "supervised_turns": 68,
+        "masked_context_turns": 51,
+        "thought_tokens": 3728,
+        "action_tokens": 1340,
+        "eos_tokens": 68,
+        "total_supervised_tokens": 5136,
+        "closed_loop_buy_records": 65,
+        "partial_no_buy_records": 3,
+        "cum_turn_exposures_at_ref_epochs": 136.0,
+        "cum_token_exposures_at_ref_epochs": 10272.0,
+        "branch_position_breakdown": {
+          "turn0_unbranched": 68
+        },
+        "origin_breakdown": {
+          "historical_tier1_v22_reprojected": 68
+        },
+        "supervised_actions_distribution": {
+          "search:price_noisy": 38,
+          "search:clean": 30
+        },
+        "masked_context_actions_distribution": {
+          "search:price_noisy": 28,
+          "search:clean": 23
+        }
+      },
+      "S2_p1_target_visible_list": {
+        "state_id": "S2_p1_target_visible_list",
+        "state_title": "2. 目标商品在列表首屏可见 (P1 Visible Selection)",
+        "unique_tasks_supervised": 73,
+        "unique_tasks_masked_context": 33,
+        "supervised_turns": 73,
+        "masked_context_turns": 33,
+        "thought_tokens": 6436,
+        "action_tokens": 1228,
+        "eos_tokens": 73,
+        "total_supervised_tokens": 7737,
+        "closed_loop_buy_records": 63,
+        "partial_no_buy_records": 10,
+        "cum_turn_exposures_at_ref_epochs": 146.0,
+        "cum_token_exposures_at_ref_epochs": 15474.0,
+        "branch_position_breakdown": {
+          "branch_entry_turn": 13,
+          "turn0_unbranched": 60
+        },
+        "origin_breakdown": {
+          "teacher_delta": 4,
+          "teacher_alpha": 8,
+          "historical_tier1_v22_reprojected": 61
+        },
+        "supervised_actions_distribution": {
+          "pick_target(rank1)": 39,
+          "pick_target(rank2_5)": 19,
+          "pick_target(rank6_20)": 11,
+          "non_target_or_nav:list_initial_selection(rank1)": 2,
+          "non_target_or_nav:list_back_to_search_for_rewrite(rank6_20)": 1,
+          "non_target_or_nav:list_initial_selection(rank2_5)": 1
+        },
+        "masked_context_actions_distribution": {
+          "pick_target(rank1)": 11,
+          "pick_target(rank2_5)": 6,
+          "non_target_or_nav:list_initial_selection(rank6_20)": 5,
+          "pick_target(rank6_20)": 4,
+          "non_target_or_nav:list_initial_selection(rank2_5)": 3,
+          "non_target_or_nav:list_initial_selection(rank1)": 2,
+          "non_target_or_nav:list_back_to_search_for_rewrite(rank6_20)": 1,
+          "non_target_or_nav:list_back_to_search_for_rewrite(rank1)": 1
+        }
+      },
+      "S3_entered_mismatched_item": {
+        "state_id": "S3_entered_mismatched_item",
+        "state_title": "3. 已进入明确/可辨识错品 (Mismatched Item Rejection)",
+        "unique_tasks_supervised": 13,
+        "unique_tasks_masked_context": 3,
+        "supervised_turns": 16,
+        "masked_context_turns": 3,
+        "thought_tokens": 1489,
+        "action_tokens": 112,
+        "eos_tokens": 16,
+        "total_supervised_tokens": 1617,
+        "closed_loop_buy_records": 12,
+        "partial_no_buy_records": 1,
+        "cum_turn_exposures_at_ref_epochs": 32.0,
+        "cum_token_exposures_at_ref_epochs": 3234.0,
+        "branch_position_breakdown": {
+          "branch_entry_turn": 8,
+          "post_branch_suffix": 2,
+          "turn0_unbranched": 6
+        },
+        "origin_breakdown": {
+          "teacher_delta": 10,
+          "historical_tier1_v22_reprojected": 6
+        },
+        "supervised_actions_distribution": {
+          "exit_mismatched_item_to_list[same_cat_attr_or_spec_mismatch]": 5,
+          "exit_mismatched_item_to_search[same_cat_attr_or_spec_mismatch]": 4,
+          "subpage_inspection_click[same_cat_attr_or_spec_mismatch]": 4,
+          "exit_mismatched_item_to_list[hard_cat_or_minprice_conflict]": 1,
+          "exit_mismatched_item_to_search[hard_cat_or_minprice_conflict]": 1,
+          "subpage_inspection_click[hard_cat_or_minprice_conflict]": 1
+        },
+        "masked_context_actions_distribution": {
+          "subpage_inspection_click[same_cat_attr_or_spec_mismatch]": 1,
+          "exit_mismatched_item_to_list[same_cat_attr_or_spec_mismatch]": 1,
+          "exit_mismatched_item_to_list[hard_cat_or_minprice_conflict]": 1
+        }
+      },
+      "S4_entered_matching_item_soft_ambiguity": {
+        "state_id": "S4_entered_matching_item_soft_ambiguity",
+        "state_title": "4. 已进入满足主要要求的正确商品 (Initial Eval & Soft/Range Ambiguity)",
+        "unique_tasks_supervised": 88,
+        "unique_tasks_masked_context": 23,
+        "supervised_turns": 88,
+        "masked_context_turns": 24,
+        "thought_tokens": 6404,
+        "action_tokens": 1115,
+        "eos_tokens": 88,
+        "total_supervised_tokens": 7607,
+        "closed_loop_buy_records": 79,
+        "partial_no_buy_records": 9,
+        "cum_turn_exposures_at_ref_epochs": 176.0,
+        "cum_token_exposures_at_ref_epochs": 15214.0,
+        "branch_position_breakdown": {
+          "post_branch_suffix": 18,
+          "branch_entry_turn": 5,
+          "turn0_unbranched": 65
+        },
+        "origin_breakdown": {
+          "teacher_delta": 8,
+          "teacher_delta_gamma": 8,
+          "teacher_alpha": 5,
+          "historical_tier1_v22_reprojected": 67
+        },
+        "supervised_actions_distribution": {
+          "option_selection[clean_price_match]": 58,
+          "option_selection[wide_price_range_gt_budget]": 20,
+          "subpage_inspection_click[clean_price_match]": 7,
+          "subpage_inspection_click[wide_price_range_gt_budget]": 3
+        },
+        "masked_context_actions_distribution": {
+          "option_selection[clean_price_match]": 8,
+          "option_selection[wide_price_range_gt_budget]": 7,
+          "subpage_inspection_click[clean_price_match]": 5,
+          "subpage_inspection_click[wide_price_range_gt_budget]": 4
+        }
+      },
+      "S5_matching_item_unselected_options": {
+        "state_id": "S5_matching_item_unselected_options",
+        "state_title": "5. 已进入正确商品但仍有未选规格 (Option Completion)",
+        "unique_tasks_supervised": 106,
+        "unique_tasks_masked_context": 27,
+        "supervised_turns": 144,
+        "masked_context_turns": 40,
+        "thought_tokens": 10176,
+        "action_tokens": 1736,
+        "eos_tokens": 144,
+        "total_supervised_tokens": 12056,
+        "closed_loop_buy_records": 93,
+        "partial_no_buy_records": 13,
+        "cum_turn_exposures_at_ref_epochs": 288.0,
+        "cum_token_exposures_at_ref_epochs": 24112.0,
+        "branch_position_breakdown": {
+          "post_branch_suffix": 37,
+          "branch_entry_turn": 15,
+          "turn0_unbranched": 92
+        },
+        "origin_breakdown": {
+          "teacher_delta": 26,
+          "teacher_delta_gamma": 15,
+          "teacher_alpha": 9,
+          "historical_tier1_v22_reprojected": 94
+        },
+        "supervised_actions_distribution": {
+          "option_selection[first_opt(sel=0)]": 97,
+          "option_selection[multi_opt_cont(sel=1,1val=False)]": 21,
+          "option_selection[multi_opt_cont(sel=1,1val=True)]": 14,
+          "subpage_inspection_click[first_opt(sel=0)]": 12
+        },
+        "masked_context_actions_distribution": {
+          "subpage_inspection_click[first_opt(sel=0)]": 18,
+          "option_selection[first_opt(sel=0)]": 16,
+          "option_selection[multi_opt_cont(sel=1,1val=False)]": 4,
+          "option_selection[multi_opt_cont(sel=1,1val=True)]": 2
+        }
+      },
+      "S6_matching_item_specs_ready_closure": {
+        "state_id": "S6_matching_item_specs_ready_closure",
+        "state_title": "6. 正确商品、规格已选齐且预算满足 (Decisive Buy Closure)",
+        "unique_tasks_supervised": 97,
+        "unique_tasks_masked_context": 10,
+        "supervised_turns": 102,
+        "masked_context_turns": 13,
+        "thought_tokens": 8591,
+        "action_tokens": 739,
+        "eos_tokens": 102,
+        "total_supervised_tokens": 9432,
+        "closed_loop_buy_records": 96,
+        "partial_no_buy_records": 1,
+        "cum_turn_exposures_at_ref_epochs": 204.0,
+        "cum_token_exposures_at_ref_epochs": 18864.0,
+        "branch_position_breakdown": {
+          "post_branch_suffix": 34,
+          "branch_entry_turn": 3,
+          "turn0_unbranched": 65
+        },
+        "origin_breakdown": {
+          "teacher_delta": 28,
+          "teacher_delta_gamma": 6,
+          "teacher_alpha": 1,
+          "historical_tier1_v22_reprojected": 67
+        },
+        "supervised_actions_distribution": {
+          "purchase_closure[price_clean,ctrl=False]": 71,
+          "purchase_closure[price_jump_or_wide,ctrl=False]": 23,
+          "purchase_closure[price_jump_or_wide,ctrl=True]": 2,
+          "option_selection[price_clean,ctrl=False]": 2,
+          "subpage_inspection_click[price_jump_or_wide,ctrl=False]": 1,
+          "subpage_inspection_click[price_clean,ctrl=False]": 1,
+          "option_selection[price_jump_or_wide,ctrl=True]": 1,
+          "option_selection[price_jump_or_wide,ctrl=False]": 1
+        },
+        "masked_context_actions_distribution": {
+          "subpage_inspection_click[price_clean,ctrl=False]": 3,
+          "subpage_inspection_click[price_jump_or_wide,ctrl=False]": 3,
+          "purchase_closure[price_clean,ctrl=False]": 3,
+          "purchase_closure[price_jump_or_wide,ctrl=False]": 2,
+          "subpage_inspection_click[price_jump_or_wide,ctrl=True]": 2
+        }
+      },
+      "S7_after_subpage_inspected": {
+        "state_id": "S7_after_subpage_inspected",
+        "state_title": "7. 已查验必要子页后的下一步决策 (Post-Subpage Next Move)",
+        "unique_tasks_supervised": 25,
+        "unique_tasks_masked_context": 16,
+        "supervised_turns": 51,
+        "masked_context_turns": 17,
+        "thought_tokens": 4597,
+        "action_tokens": 511,
+        "eos_tokens": 51,
+        "total_supervised_tokens": 5159,
+        "closed_loop_buy_records": 23,
+        "partial_no_buy_records": 2,
+        "cum_turn_exposures_at_ref_epochs": 102.0,
+        "cum_token_exposures_at_ref_epochs": 10318.0,
+        "branch_position_breakdown": {
+          "post_branch_suffix": 36,
+          "branch_entry_turn": 3,
+          "turn0_unbranched": 12
+        },
+        "origin_breakdown": {
+          "teacher_delta": 32,
+          "teacher_delta_gamma": 7,
+          "historical_tier1_v22_reprojected": 12
+        },
+        "supervised_actions_distribution": {
+          "option_selection[tgt=True,seen=2]": 18,
+          "purchase_closure[tgt=True,seen=2]": 13,
+          "purchase_closure[tgt=True,seen=1]": 9,
+          "option_selection[tgt=True,seen=1]": 8,
+          "subpage_inspection_click[tgt=True,seen=1]": 2,
+          "subpage_inspection_click[tgt=False,seen=1]": 1
+        },
+        "masked_context_actions_distribution": {
+          "subpage_inspection_click[tgt=True,seen=1]": 13,
+          "purchase_closure[tgt=True,seen=2]": 2,
+          "option_selection[tgt=True,seen=1]": 2
+        }
+      },
+      "S8_list_after_wrong_item_exit": {
+        "state_id": "S8_list_after_wrong_item_exit",
+        "state_title": "8. 错品退出后回到列表 (Post-Exit List Reselection)",
+        "unique_tasks_supervised": 8,
+        "unique_tasks_masked_context": 0,
+        "supervised_turns": 8,
+        "masked_context_turns": 0,
+        "thought_tokens": 856,
+        "action_tokens": 136,
+        "eos_tokens": 8,
+        "total_supervised_tokens": 1000,
+        "closed_loop_buy_records": 8,
+        "partial_no_buy_records": 0,
+        "cum_turn_exposures_at_ref_epochs": 16.0,
+        "cum_token_exposures_at_ref_epochs": 2000.0,
+        "branch_position_breakdown": {
+          "post_branch_suffix": 6,
+          "branch_entry_turn": 2
+        },
+        "origin_breakdown": {
+          "teacher_delta": 8
+        },
+        "supervised_actions_distribution": {
+          "list_reselection_after_exit[picked_tgt=True,reenter_old=False]": 7,
+          "list_reselection_after_exit[picked_tgt=False,reenter_old=False]": 1
+        },
+        "masked_context_actions_distribution": {}
+      },
+      "S9_post_query_rewrite_closure": {
+        "state_id": "S9_post_query_rewrite_closure",
+        "state_title": "9. 查询改写并获得新结果后 (Post-Rewrite Shopping Closure)",
+        "unique_tasks_supervised": 24,
+        "unique_tasks_masked_context": 13,
+        "supervised_turns": 81,
+        "masked_context_turns": 24,
+        "thought_tokens": 7474,
+        "action_tokens": 991,
+        "eos_tokens": 81,
+        "total_supervised_tokens": 8546,
+        "closed_loop_buy_records": 21,
+        "partial_no_buy_records": 3,
+        "cum_turn_exposures_at_ref_epochs": 162.0,
+        "cum_token_exposures_at_ref_epochs": 17092.0,
+        "branch_position_breakdown": {
+          "post_branch_suffix": 57,
+          "branch_entry_turn": 2,
+          "turn0_unbranched": 22
+        },
+        "origin_breakdown": {
+          "teacher_delta": 24,
+          "teacher_delta_gamma": 33,
+          "historical_tier1_v22_reprojected": 24
+        },
+        "supervised_actions_distribution": {
+          "option_selection": 27,
+          "purchase_closure": 21,
+          "list_initial_selection": 13,
+          "list_reselection_after_exit": 6,
+          "subpage_inspection_click": 6,
+          "return_from_subpage_to_detail": 4,
+          "exit_mismatched_item_to_search": 2,
+          "list_back_to_search_for_rewrite": 1,
+          "exit_subpage_to_search": 1
+        },
+        "masked_context_actions_distribution": {
+          "list_reselection_after_exit": 6,
+          "return_from_subpage_to_detail": 5,
+          "option_selection": 4,
+          "subpage_inspection_click": 4,
+          "purchase_closure": 3,
+          "list_initial_selection": 2
+        }
+      }
+    }
+  },
+  "View_A4b_248_DirA": {
+    "dataset_name": "View-A4b-Primary-rev1 (Direction A)",
+    "n_records": 248,
+    "ref_epoch_multiplier": 2.0,
+    "states": {
+      "S1_pre_initial_search": {
+        "state_id": "S1_pre_initial_search",
+        "state_title": "1. 初始搜索前 (Turn-0 Initial Query)",
+        "unique_tasks_supervised": 88,
+        "unique_tasks_masked_context": 160,
+        "supervised_turns": 88,
+        "masked_context_turns": 160,
+        "thought_tokens": 4779,
+        "action_tokens": 1815,
+        "eos_tokens": 88,
+        "total_supervised_tokens": 6682,
+        "closed_loop_buy_records": 84,
+        "partial_no_buy_records": 4,
+        "cum_turn_exposures_at_ref_epochs": 176.0,
+        "cum_token_exposures_at_ref_epochs": 13364.0,
+        "branch_position_breakdown": {
+          "turn0_unbranched": 88
+        },
+        "origin_breakdown": {
+          "historical_tier1_v22_reprojected": 88
+        },
+        "supervised_actions_distribution": {
+          "search:price_noisy": 55,
+          "search:clean": 33
+        },
+        "masked_context_actions_distribution": {
+          "search:price_noisy": 81,
+          "search:clean": 79
+        }
+      },
+      "S2_p1_target_visible_list": {
+        "state_id": "S2_p1_target_visible_list",
+        "state_title": "2. 目标商品在列表首屏可见 (P1 Visible Selection)",
+        "unique_tasks_supervised": 116,
+        "unique_tasks_masked_context": 84,
+        "supervised_turns": 116,
+        "masked_context_turns": 85,
+        "thought_tokens": 12008,
+        "action_tokens": 1937,
+        "eos_tokens": 116,
+        "total_supervised_tokens": 14061,
+        "closed_loop_buy_records": 85,
+        "partial_no_buy_records": 31,
+        "cum_turn_exposures_at_ref_epochs": 232.0,
+        "cum_token_exposures_at_ref_epochs": 28122.0,
+        "branch_position_breakdown": {
+          "branch_entry_turn": 42,
+          "turn0_unbranched": 74
+        },
+        "origin_breakdown": {
+          "teacher_alpha": 28,
+          "teacher_delta": 13,
+          "historical_tier1_v22_reprojected": 75
+        },
+        "supervised_actions_distribution": {
+          "pick_target(rank1)": 46,
+          "pick_target(rank6_20)": 31,
+          "pick_target(rank2_5)": 24,
+          "non_target_or_nav:list_initial_selection(rank1)": 7,
+          "non_target_or_nav:list_initial_selection(rank2_5)": 4,
+          "non_target_or_nav:list_back_to_search_for_rewrite(rank6_20)": 1,
+          "non_target_or_nav:list_back_to_search_for_rewrite(rank2_5)": 1,
+          "non_target_or_nav:pagination_click(rank2_5)": 1,
+          "non_target_or_nav:list_initial_selection(rank6_20)": 1
+        },
+        "masked_context_actions_distribution": {
+          "non_target_or_nav:list_initial_selection(rank1)": 22,
+          "pick_target(rank1)": 19,
+          "non_target_or_nav:list_initial_selection(rank2_5)": 13,
+          "non_target_or_nav:list_initial_selection(rank6_20)": 13,
+          "pick_target(rank2_5)": 8,
+          "pick_target(rank6_20)": 6,
+          "non_target_or_nav:list_back_to_search_for_rewrite(rank6_20)": 3,
+          "non_target_or_nav:list_back_to_search_for_rewrite(rank1)": 1
+        }
+      },
+      "S3_entered_mismatched_item": {
+        "state_id": "S3_entered_mismatched_item",
+        "state_title": "3. 已进入明确/可辨识错品 (Mismatched Item Rejection)",
+        "unique_tasks_supervised": 78,
+        "unique_tasks_masked_context": 16,
+        "supervised_turns": 88,
+        "masked_context_turns": 24,
+        "thought_tokens": 8714,
+        "action_tokens": 711,
+        "eos_tokens": 88,
+        "total_supervised_tokens": 9513,
+        "closed_loop_buy_records": 67,
+        "partial_no_buy_records": 11,
+        "cum_turn_exposures_at_ref_epochs": 176.0,
+        "cum_token_exposures_at_ref_epochs": 19026.0,
+        "branch_position_breakdown": {
+          "branch_entry_turn": 56,
+          "post_branch_suffix": 13,
+          "turn0_unbranched": 19
+        },
+        "origin_breakdown": {
+          "teacher_delta": 57,
+          "historical_tier1_v22_reprojected": 19,
+          "teacher_alpha": 8,
+          "teacher_delta_gamma": 4
+        },
+        "supervised_actions_distribution": {
+          "exit_mismatched_item_to_list[same_cat_attr_or_spec_mismatch]": 41,
+          "exit_mismatched_item_to_search[same_cat_attr_or_spec_mismatch]": 15,
+          "exit_mismatched_item_to_list[hard_cat_or_minprice_conflict]": 9,
+          "subpage_inspection_click[same_cat_attr_or_spec_mismatch]": 8,
+          "exit_mismatched_item_to_search[hard_cat_or_minprice_conflict]": 7,
+          "option_selection[same_cat_attr_or_spec_mismatch]": 7,
+          "subpage_inspection_click[hard_cat_or_minprice_conflict]": 1
+        },
+        "masked_context_actions_distribution": {
+          "exit_mismatched_item_to_search[same_cat_attr_or_spec_mismatch]": 14,
+          "option_selection[same_cat_attr_or_spec_mismatch]": 5,
+          "subpage_inspection_click[same_cat_attr_or_spec_mismatch]": 2,
+          "exit_mismatched_item_to_list[same_cat_attr_or_spec_mismatch]": 2,
+          "exit_mismatched_item_to_list[hard_cat_or_minprice_conflict]": 1
+        }
+      },
+      "S4_entered_matching_item_soft_ambiguity": {
+        "state_id": "S4_entered_matching_item_soft_ambiguity",
+        "state_title": "4. 已进入满足主要要求的正确商品 (Initial Eval & Soft/Range Ambiguity)",
+        "unique_tasks_supervised": 175,
+        "unique_tasks_masked_context": 39,
+        "supervised_turns": 176,
+        "masked_context_turns": 41,
+        "thought_tokens": 14534,
+        "action_tokens": 2473,
+        "eos_tokens": 176,
+        "total_supervised_tokens": 17183,
+        "closed_loop_buy_records": 161,
+        "partial_no_buy_records": 14,
+        "cum_turn_exposures_at_ref_epochs": 352.0,
+        "cum_token_exposures_at_ref_epochs": 34366.0,
+        "branch_position_breakdown": {
+          "branch_entry_turn": 7,
+          "post_branch_suffix": 84,
+          "turn0_unbranched": 85
+        },
+        "origin_breakdown": {
+          "teacher_alpha": 7,
+          "teacher_delta": 58,
+          "teacher_delta_gamma": 24,
+          "historical_tier1_v22_reprojected": 87
+        },
+        "supervised_actions_distribution": {
+          "option_selection[clean_price_match]": 106,
+          "option_selection[wide_price_range_gt_budget]": 59,
+          "subpage_inspection_click[clean_price_match]": 8,
+          "subpage_inspection_click[wide_price_range_gt_budget]": 3
+        },
+        "masked_context_actions_distribution": {
+          "option_selection[wide_price_range_gt_budget]": 17,
+          "option_selection[clean_price_match]": 11,
+          "subpage_inspection_click[clean_price_match]": 6,
+          "subpage_inspection_click[wide_price_range_gt_budget]": 5,
+          "exit_target_or_reasonable_item[clean_price_match]": 1,
+          "exit_target_or_reasonable_item[wide_price_range_gt_budget]": 1
+        }
+      },
+      "S5_matching_item_unselected_options": {
+        "state_id": "S5_matching_item_unselected_options",
+        "state_title": "5. 已进入正确商品但仍有未选规格 (Option Completion)",
+        "unique_tasks_supervised": 204,
+        "unique_tasks_masked_context": 43,
+        "supervised_turns": 268,
+        "masked_context_turns": 59,
+        "thought_tokens": 21595,
+        "action_tokens": 3449,
+        "eos_tokens": 268,
+        "total_supervised_tokens": 25312,
+        "closed_loop_buy_records": 180,
+        "partial_no_buy_records": 24,
+        "cum_turn_exposures_at_ref_epochs": 536.0,
+        "cum_token_exposures_at_ref_epochs": 50624.0,
+        "branch_position_breakdown": {
+          "branch_entry_turn": 26,
+          "post_branch_suffix": 125,
+          "turn0_unbranched": 117
+        },
+        "origin_breakdown": {
+          "teacher_alpha": 17,
+          "teacher_delta": 95,
+          "teacher_delta_gamma": 37,
+          "historical_tier1_v22_reprojected": 119
+        },
+        "supervised_actions_distribution": {
+          "option_selection[first_opt(sel=0)]": 187,
+          "option_selection[multi_opt_cont(sel=1,1val=False)]": 43,
+          "option_selection[multi_opt_cont(sel=1,1val=True)]": 24,
+          "subpage_inspection_click[first_opt(sel=0)]": 14
+        },
+        "masked_context_actions_distribution": {
+          "option_selection[first_opt(sel=0)]": 29,
+          "subpage_inspection_click[first_opt(sel=0)]": 21,
+          "option_selection[multi_opt_cont(sel=1,1val=False)]": 4,
+          "option_selection[multi_opt_cont(sel=1,1val=True)]": 3,
+          "exit_target_or_reasonable_item[first_opt(sel=0)]": 2
+        }
+      },
+      "S6_matching_item_specs_ready_closure": {
+        "state_id": "S6_matching_item_specs_ready_closure",
+        "state_title": "6. 正确商品、规格已选齐且预算满足 (Decisive Buy Closure)",
+        "unique_tasks_supervised": 186,
+        "unique_tasks_masked_context": 17,
+        "supervised_turns": 196,
+        "masked_context_turns": 21,
+        "thought_tokens": 17540,
+        "action_tokens": 1420,
+        "eos_tokens": 196,
+        "total_supervised_tokens": 19156,
+        "closed_loop_buy_records": 184,
+        "partial_no_buy_records": 2,
+        "cum_turn_exposures_at_ref_epochs": 392.0,
+        "cum_token_exposures_at_ref_epochs": 38312.0,
+        "branch_position_breakdown": {
+          "branch_entry_turn": 5,
+          "post_branch_suffix": 107,
+          "turn0_unbranched": 84
+        },
+        "origin_breakdown": {
+          "teacher_alpha": 2,
+          "teacher_delta": 85,
+          "teacher_delta_gamma": 23,
+          "historical_tier1_v22_reprojected": 86
+        },
+        "supervised_actions_distribution": {
+          "purchase_closure[price_clean,ctrl=False]": 120,
+          "purchase_closure[price_jump_or_wide,ctrl=False]": 57,
+          "purchase_closure[price_jump_or_wide,ctrl=True]": 6,
+          "option_selection[price_jump_or_wide,ctrl=False]": 3,
+          "subpage_inspection_click[price_jump_or_wide,ctrl=False]": 3,
+          "option_selection[price_jump_or_wide,ctrl=True]": 3,
+          "option_selection[price_clean,ctrl=False]": 2,
+          "subpage_inspection_click[price_clean,ctrl=False]": 1,
+          "purchase_closure[price_clean,ctrl=True]": 1
+        },
+        "masked_context_actions_distribution": {
+          "subpage_inspection_click[price_clean,ctrl=False]": 5,
+          "purchase_closure[price_jump_or_wide,ctrl=False]": 4,
+          "purchase_closure[price_clean,ctrl=False]": 4,
+          "subpage_inspection_click[price_jump_or_wide,ctrl=False]": 3,
+          "subpage_inspection_click[price_jump_or_wide,ctrl=True]": 2,
+          "exit_target_or_reasonable_item[price_jump_or_wide,ctrl=True]": 2,
+          "exit_target_or_reasonable_item[price_jump_or_wide,ctrl=False]": 1
+        }
+      },
+      "S7_after_subpage_inspected": {
+        "state_id": "S7_after_subpage_inspected",
+        "state_title": "7. 已查验必要子页后的下一步决策 (Post-Subpage Next Move)",
+        "unique_tasks_supervised": 31,
+        "unique_tasks_masked_context": 18,
+        "supervised_turns": 62,
+        "masked_context_turns": 19,
+        "thought_tokens": 5520,
+        "action_tokens": 617,
+        "eos_tokens": 62,
+        "total_supervised_tokens": 6199,
+        "closed_loop_buy_records": 29,
+        "partial_no_buy_records": 2,
+        "cum_turn_exposures_at_ref_epochs": 124.0,
+        "cum_token_exposures_at_ref_epochs": 12398.0,
+        "branch_position_breakdown": {
+          "post_branch_suffix": 47,
+          "branch_entry_turn": 3,
+          "turn0_unbranched": 12
+        },
+        "origin_breakdown": {
+          "teacher_delta": 38,
+          "teacher_delta_gamma": 12,
+          "historical_tier1_v22_reprojected": 12
+        },
+        "supervised_actions_distribution": {
+          "option_selection[tgt=True,seen=2]": 20,
+          "purchase_closure[tgt=True,seen=2]": 17,
+          "purchase_closure[tgt=True,seen=1]": 10,
+          "option_selection[tgt=True,seen=1]": 9,
+          "subpage_inspection_click[tgt=True,seen=1]": 4,
+          "subpage_inspection_click[tgt=False,seen=1]": 1,
+          "exit_mismatched_item_to_list[tgt=False,seen=1]": 1
+        },
+        "masked_context_actions_distribution": {
+          "subpage_inspection_click[tgt=True,seen=1]": 15,
+          "purchase_closure[tgt=True,seen=2]": 2,
+          "option_selection[tgt=True,seen=1]": 2
+        }
+      },
+      "S8_list_after_wrong_item_exit": {
+        "state_id": "S8_list_after_wrong_item_exit",
+        "state_title": "8. 错品退出后回到列表 (Post-Exit List Reselection)",
+        "unique_tasks_supervised": 45,
+        "unique_tasks_masked_context": 1,
+        "supervised_turns": 47,
+        "masked_context_turns": 1,
+        "thought_tokens": 4567,
+        "action_tokens": 789,
+        "eos_tokens": 47,
+        "total_supervised_tokens": 5403,
+        "closed_loop_buy_records": 43,
+        "partial_no_buy_records": 2,
+        "cum_turn_exposures_at_ref_epochs": 94.0,
+        "cum_token_exposures_at_ref_epochs": 10806.0,
+        "branch_position_breakdown": {
+          "post_branch_suffix": 40,
+          "branch_entry_turn": 2,
+          "turn0_unbranched": 5
+        },
+        "origin_breakdown": {
+          "teacher_delta": 41,
+          "teacher_delta_gamma": 1,
+          "historical_tier1_v22_reprojected": 5
+        },
+        "supervised_actions_distribution": {
+          "list_reselection_after_exit[picked_tgt=True,reenter_old=False]": 44,
+          "list_reselection_after_exit[picked_tgt=False,reenter_old=False]": 1,
+          "list_reselection_after_exit[picked_tgt=True,reenter_old=True]": 1,
+          "pagination_click[picked_tgt=False,reenter_old=False]": 1
+        },
+        "masked_context_actions_distribution": {
+          "list_reselection_after_exit[picked_tgt=True,reenter_old=True]": 1
+        }
+      },
+      "S9_post_query_rewrite_closure": {
+        "state_id": "S9_post_query_rewrite_closure",
+        "state_title": "9. 查询改写并获得新结果后 (Post-Rewrite Shopping Closure)",
+        "unique_tasks_supervised": 68,
+        "unique_tasks_masked_context": 20,
+        "supervised_turns": 240,
+        "masked_context_turns": 58,
+        "thought_tokens": 21911,
+        "action_tokens": 2967,
+        "eos_tokens": 240,
+        "total_supervised_tokens": 25118,
+        "closed_loop_buy_records": 62,
+        "partial_no_buy_records": 6,
+        "cum_turn_exposures_at_ref_epochs": 480.0,
+        "cum_token_exposures_at_ref_epochs": 50236.0,
+        "branch_position_breakdown": {
+          "post_branch_suffix": 175,
+          "branch_entry_turn": 5,
+          "turn0_unbranched": 60
+        },
+        "origin_breakdown": {
+          "teacher_delta": 82,
+          "teacher_delta_gamma": 94,
+          "historical_tier1_v22_reprojected": 62,
+          "teacher_alpha": 2
+        },
+        "supervised_actions_distribution": {
+          "option_selection": 81,
+          "purchase_closure": 62,
+          "list_reselection_after_exit": 40,
+          "list_initial_selection": 28,
+          "subpage_inspection_click": 11,
+          "return_from_subpage_to_detail": 9,
+          "exit_mismatched_item_to_search": 3,
+          "exit_mismatched_item_to_list": 3,
+          "list_back_to_search_for_rewrite": 2,
+          "exit_subpage_to_search": 1
+        },
+        "masked_context_actions_distribution": {
+          "list_reselection_after_exit": 12,
+          "query_repeat_or_low_gain": 8,
+          "subpage_inspection_click": 7,
+          "return_from_subpage_to_detail": 7,
+          "option_selection": 7,
+          "exit_mismatched_item_to_search": 5,
+          "purchase_closure": 4,
+          "list_back_to_search_for_rewrite": 3,
+          "list_initial_selection": 2,
+          "other_or_unknown": 1,
+          "exit_target_or_reasonable_item": 1,
+          "exit_subpage_to_search": 1
+        }
+      }
+    }
+  },
+  "View_A4d_SurgicalClean_248_DirB": {
+    "dataset_name": "View-A4d-SurgicalClean-248 (Direction B Primary)",
+    "n_records": 248,
+    "ref_epoch_multiplier": 2.0,
+    "states": {
+      "S1_pre_initial_search": {
+        "state_id": "S1_pre_initial_search",
+        "state_title": "1. 初始搜索前 (Turn-0 Initial Query)",
+        "unique_tasks_supervised": 36,
+        "unique_tasks_masked_context": 212,
+        "supervised_turns": 36,
+        "masked_context_turns": 212,
+        "thought_tokens": 2050,
+        "action_tokens": 633,
+        "eos_tokens": 36,
+        "total_supervised_tokens": 2719,
+        "closed_loop_buy_records": 34,
+        "partial_no_buy_records": 2,
+        "cum_turn_exposures_at_ref_epochs": 72.0,
+        "cum_token_exposures_at_ref_epochs": 5438.0,
+        "branch_position_breakdown": {
+          "turn0_unbranched": 36
+        },
+        "origin_breakdown": {
+          "historical_tier1_v22_reprojected": 36
+        },
+        "supervised_actions_distribution": {
+          "search:clean": 36
+        },
+        "masked_context_actions_distribution": {
+          "search:price_noisy": 133,
+          "search:clean": 79
+        }
+      },
+      "S2_p1_target_visible_list": {
+        "state_id": "S2_p1_target_visible_list",
+        "state_title": "2. 目标商品在列表首屏可见 (P1 Visible Selection)",
+        "unique_tasks_supervised": 107,
+        "unique_tasks_masked_context": 93,
+        "supervised_turns": 107,
+        "masked_context_turns": 94,
+        "thought_tokens": 11310,
+        "action_tokens": 1784,
+        "eos_tokens": 107,
+        "total_supervised_tokens": 13201,
+        "closed_loop_buy_records": 78,
+        "partial_no_buy_records": 29,
+        "cum_turn_exposures_at_ref_epochs": 214.0,
+        "cum_token_exposures_at_ref_epochs": 26402.0,
+        "branch_position_breakdown": {
+          "branch_entry_turn": 78,
+          "turn0_unbranched": 27,
+          "post_branch_suffix": 2
+        },
+        "origin_breakdown": {
+          "teacher_alpha": 28,
+          "teacher_delta": 13,
+          "historical_tier1_v22_reprojected": 66
+        },
+        "supervised_actions_distribution": {
+          "pick_target(rank1)": 46,
+          "pick_target(rank6_20)": 32,
+          "pick_target(rank2_5)": 25,
+          "non_target_or_nav:list_back_to_search_for_rewrite(rank6_20)": 1,
+          "non_target_or_nav:list_initial_selection(rank1)": 1,
+          "non_target_or_nav:list_back_to_search_for_rewrite(rank2_5)": 1,
+          "non_target_or_nav:pagination_click(rank2_5)": 1
+        },
+        "masked_context_actions_distribution": {
+          "non_target_or_nav:list_initial_selection(rank1)": 26,
+          "pick_target(rank1)": 19,
+          "non_target_or_nav:list_initial_selection(rank2_5)": 17,
+          "non_target_or_nav:list_initial_selection(rank6_20)": 14,
+          "pick_target(rank2_5)": 8,
+          "pick_target(rank6_20)": 6,
+          "non_target_or_nav:list_back_to_search_for_rewrite(rank6_20)": 3,
+          "non_target_or_nav:list_back_to_search_for_rewrite(rank1)": 1
+        }
+      },
+      "S3_entered_mismatched_item": {
+        "state_id": "S3_entered_mismatched_item",
+        "state_title": "3. 已进入明确/可辨识错品 (Mismatched Item Rejection)",
+        "unique_tasks_supervised": 69,
+        "unique_tasks_masked_context": 19,
+        "supervised_turns": 78,
+        "masked_context_turns": 31,
+        "thought_tokens": 8162,
+        "action_tokens": 602,
+        "eos_tokens": 78,
+        "total_supervised_tokens": 8842,
+        "closed_loop_buy_records": 58,
+        "partial_no_buy_records": 11,
+        "cum_turn_exposures_at_ref_epochs": 156.0,
+        "cum_token_exposures_at_ref_epochs": 17684.0,
+        "branch_position_breakdown": {
+          "branch_entry_turn": 59,
+          "post_branch_suffix": 15,
+          "turn0_unbranched": 4
+        },
+        "origin_breakdown": {
+          "teacher_delta": 57,
+          "historical_tier1_v22_reprojected": 9,
+          "teacher_alpha": 8,
+          "teacher_delta_gamma": 4
+        },
+        "supervised_actions_distribution": {
+          "exit_mismatched_item_to_list[same_cat_attr_or_spec_mismatch]": 42,
+          "exit_mismatched_item_to_search[same_cat_attr_or_spec_mismatch]": 15,
+          "exit_mismatched_item_to_list[hard_cat_or_minprice_conflict]": 9,
+          "exit_mismatched_item_to_search[hard_cat_or_minprice_conflict]": 7,
+          "option_selection[same_cat_attr_or_spec_mismatch]": 3,
+          "subpage_inspection_click[same_cat_attr_or_spec_mismatch]": 2
+        },
+        "masked_context_actions_distribution": {
+          "exit_mismatched_item_to_search[same_cat_attr_or_spec_mismatch]": 10,
+          "subpage_inspection_click[same_cat_attr_or_spec_mismatch]": 9,
+          "option_selection[same_cat_attr_or_spec_mismatch]": 8,
+          "exit_mismatched_item_to_list[same_cat_attr_or_spec_mismatch]": 2,
+          "exit_mismatched_item_to_list[hard_cat_or_minprice_conflict]": 1,
+          "subpage_inspection_click[hard_cat_or_minprice_conflict]": 1
+        }
+      },
+      "S4_entered_matching_item_soft_ambiguity": {
+        "state_id": "S4_entered_matching_item_soft_ambiguity",
+        "state_title": "4. 已进入满足主要要求的正确商品 (Initial Eval & Soft/Range Ambiguity)",
+        "unique_tasks_supervised": 175,
+        "unique_tasks_masked_context": 39,
+        "supervised_turns": 176,
+        "masked_context_turns": 41,
+        "thought_tokens": 14572,
+        "action_tokens": 2461,
+        "eos_tokens": 176,
+        "total_supervised_tokens": 17209,
+        "closed_loop_buy_records": 161,
+        "partial_no_buy_records": 14,
+        "cum_turn_exposures_at_ref_epochs": 352.0,
+        "cum_token_exposures_at_ref_epochs": 34418.0,
+        "branch_position_breakdown": {
+          "branch_entry_turn": 9,
+          "post_branch_suffix": 132,
+          "turn0_unbranched": 35
+        },
+        "origin_breakdown": {
+          "teacher_alpha": 7,
+          "teacher_delta": 58,
+          "teacher_delta_gamma": 24,
+          "historical_tier1_v22_reprojected": 87
+        },
+        "supervised_actions_distribution": {
+          "option_selection[clean_price_match]": 105,
+          "option_selection[wide_price_range_gt_budget]": 60,
+          "subpage_inspection_click[clean_price_match]": 8,
+          "subpage_inspection_click[wide_price_range_gt_budget]": 3
+        },
+        "masked_context_actions_distribution": {
+          "option_selection[wide_price_range_gt_budget]": 17,
+          "option_selection[clean_price_match]": 11,
+          "subpage_inspection_click[clean_price_match]": 6,
+          "subpage_inspection_click[wide_price_range_gt_budget]": 5,
+          "exit_target_or_reasonable_item[clean_price_match]": 1,
+          "exit_target_or_reasonable_item[wide_price_range_gt_budget]": 1
+        }
+      },
+      "S5_matching_item_unselected_options": {
+        "state_id": "S5_matching_item_unselected_options",
+        "state_title": "5. 已进入正确商品但仍有未选规格 (Option Completion)",
+        "unique_tasks_supervised": 204,
+        "unique_tasks_masked_context": 46,
+        "supervised_turns": 265,
+        "masked_context_turns": 62,
+        "thought_tokens": 21532,
+        "action_tokens": 3419,
+        "eos_tokens": 265,
+        "total_supervised_tokens": 25216,
+        "closed_loop_buy_records": 180,
+        "partial_no_buy_records": 24,
+        "cum_turn_exposures_at_ref_epochs": 530.0,
+        "cum_token_exposures_at_ref_epochs": 50432.0,
+        "branch_position_breakdown": {
+          "branch_entry_turn": 28,
+          "post_branch_suffix": 187,
+          "turn0_unbranched": 50
+        },
+        "origin_breakdown": {
+          "teacher_alpha": 17,
+          "teacher_delta": 95,
+          "teacher_delta_gamma": 34,
+          "historical_tier1_v22_reprojected": 119
+        },
+        "supervised_actions_distribution": {
+          "option_selection[first_opt(sel=0)]": 187,
+          "option_selection[multi_opt_cont(sel=1,1val=False)]": 43,
+          "option_selection[multi_opt_cont(sel=1,1val=True)]": 24,
+          "subpage_inspection_click[first_opt(sel=0)]": 11
+        },
+        "masked_context_actions_distribution": {
+          "option_selection[first_opt(sel=0)]": 29,
+          "subpage_inspection_click[first_opt(sel=0)]": 24,
+          "option_selection[multi_opt_cont(sel=1,1val=False)]": 4,
+          "option_selection[multi_opt_cont(sel=1,1val=True)]": 3,
+          "exit_target_or_reasonable_item[first_opt(sel=0)]": 2
+        }
+      },
+      "S6_matching_item_specs_ready_closure": {
+        "state_id": "S6_matching_item_specs_ready_closure",
+        "state_title": "6. 正确商品、规格已选齐且预算满足 (Decisive Buy Closure)",
+        "unique_tasks_supervised": 186,
+        "unique_tasks_masked_context": 17,
+        "supervised_turns": 196,
+        "masked_context_turns": 21,
+        "thought_tokens": 17564,
+        "action_tokens": 1420,
+        "eos_tokens": 196,
+        "total_supervised_tokens": 19180,
+        "closed_loop_buy_records": 184,
+        "partial_no_buy_records": 2,
+        "cum_turn_exposures_at_ref_epochs": 392.0,
+        "cum_token_exposures_at_ref_epochs": 38360.0,
+        "branch_position_breakdown": {
+          "branch_entry_turn": 5,
+          "post_branch_suffix": 157,
+          "turn0_unbranched": 34
+        },
+        "origin_breakdown": {
+          "teacher_alpha": 2,
+          "teacher_delta": 85,
+          "teacher_delta_gamma": 23,
+          "historical_tier1_v22_reprojected": 86
+        },
+        "supervised_actions_distribution": {
+          "purchase_closure[price_clean,ctrl=False]": 119,
+          "purchase_closure[price_jump_or_wide,ctrl=False]": 58,
+          "purchase_closure[price_jump_or_wide,ctrl=True]": 6,
+          "option_selection[price_jump_or_wide,ctrl=False]": 3,
+          "subpage_inspection_click[price_jump_or_wide,ctrl=False]": 3,
+          "option_selection[price_jump_or_wide,ctrl=True]": 3,
+          "option_selection[price_clean,ctrl=False]": 2,
+          "subpage_inspection_click[price_clean,ctrl=False]": 1,
+          "purchase_closure[price_clean,ctrl=True]": 1
+        },
+        "masked_context_actions_distribution": {
+          "subpage_inspection_click[price_clean,ctrl=False]": 5,
+          "purchase_closure[price_jump_or_wide,ctrl=False]": 4,
+          "purchase_closure[price_clean,ctrl=False]": 4,
+          "subpage_inspection_click[price_jump_or_wide,ctrl=False]": 3,
+          "subpage_inspection_click[price_jump_or_wide,ctrl=True]": 2,
+          "exit_target_or_reasonable_item[price_jump_or_wide,ctrl=True]": 2,
+          "exit_target_or_reasonable_item[price_jump_or_wide,ctrl=False]": 1
+        }
+      },
+      "S7_after_subpage_inspected": {
+        "state_id": "S7_after_subpage_inspected",
+        "state_title": "7. 已查验必要子页后的下一步决策 (Post-Subpage Next Move)",
+        "unique_tasks_supervised": 31,
+        "unique_tasks_masked_context": 20,
+        "supervised_turns": 59,
+        "masked_context_turns": 23,
+        "thought_tokens": 5436,
+        "action_tokens": 600,
+        "eos_tokens": 59,
+        "total_supervised_tokens": 6095,
+        "closed_loop_buy_records": 29,
+        "partial_no_buy_records": 2,
+        "cum_turn_exposures_at_ref_epochs": 118.0,
+        "cum_token_exposures_at_ref_epochs": 12190.0,
+        "branch_position_breakdown": {
+          "post_branch_suffix": 48,
+          "branch_entry_turn": 3,
+          "turn0_unbranched": 8
+        },
+        "origin_breakdown": {
+          "teacher_delta": 38,
+          "teacher_delta_gamma": 9,
+          "historical_tier1_v22_reprojected": 12
+        },
+        "supervised_actions_distribution": {
+          "option_selection[tgt=True,seen=2]": 20,
+          "purchase_closure[tgt=True,seen=2]": 17,
+          "purchase_closure[tgt=True,seen=1]": 10,
+          "option_selection[tgt=True,seen=1]": 9,
+          "exit_mismatched_item_to_list[tgt=False,seen=1]": 2,
+          "subpage_inspection_click[tgt=True,seen=1]": 1
+        },
+        "masked_context_actions_distribution": {
+          "subpage_inspection_click[tgt=True,seen=1]": 18,
+          "purchase_closure[tgt=True,seen=2]": 2,
+          "option_selection[tgt=True,seen=1]": 2,
+          "subpage_inspection_click[tgt=False,seen=1]": 1
+        }
+      },
+      "S8_list_after_wrong_item_exit": {
+        "state_id": "S8_list_after_wrong_item_exit",
+        "state_title": "8. 错品退出后回到列表 (Post-Exit List Reselection)",
+        "unique_tasks_supervised": 46,
+        "unique_tasks_masked_context": 1,
+        "supervised_turns": 48,
+        "masked_context_turns": 1,
+        "thought_tokens": 4657,
+        "action_tokens": 806,
+        "eos_tokens": 48,
+        "total_supervised_tokens": 5511,
+        "closed_loop_buy_records": 44,
+        "partial_no_buy_records": 2,
+        "cum_turn_exposures_at_ref_epochs": 96.0,
+        "cum_token_exposures_at_ref_epochs": 11022.0,
+        "branch_position_breakdown": {
+          "post_branch_suffix": 44,
+          "branch_entry_turn": 2,
+          "turn0_unbranched": 2
+        },
+        "origin_breakdown": {
+          "teacher_delta": 41,
+          "teacher_delta_gamma": 1,
+          "historical_tier1_v22_reprojected": 6
+        },
+        "supervised_actions_distribution": {
+          "list_reselection_after_exit[picked_tgt=True,reenter_old=False]": 45,
+          "list_reselection_after_exit[picked_tgt=False,reenter_old=False]": 1,
+          "list_reselection_after_exit[picked_tgt=True,reenter_old=True]": 1,
+          "pagination_click[picked_tgt=False,reenter_old=False]": 1
+        },
+        "masked_context_actions_distribution": {
+          "list_reselection_after_exit[picked_tgt=True,reenter_old=True]": 1
+        }
+      },
+      "S9_post_query_rewrite_closure": {
+        "state_id": "S9_post_query_rewrite_closure",
+        "state_title": "9. 查询改写并获得新结果后 (Post-Rewrite Shopping Closure)",
+        "unique_tasks_supervised": 65,
+        "unique_tasks_masked_context": 21,
+        "supervised_turns": 223,
+        "masked_context_turns": 64,
+        "thought_tokens": 20882,
+        "action_tokens": 2746,
+        "eos_tokens": 223,
+        "total_supervised_tokens": 23851,
+        "closed_loop_buy_records": 59,
+        "partial_no_buy_records": 6,
+        "cum_turn_exposures_at_ref_epochs": 446.0,
+        "cum_token_exposures_at_ref_epochs": 47702.0,
+        "branch_position_breakdown": {
+          "post_branch_suffix": 204,
+          "branch_entry_turn": 6,
+          "turn0_unbranched": 13
+        },
+        "origin_breakdown": {
+          "teacher_delta": 82,
+          "teacher_delta_gamma": 89,
+          "historical_tier1_v22_reprojected": 50,
+          "teacher_alpha": 2
+        },
+        "supervised_actions_distribution": {
+          "option_selection": 78,
+          "purchase_closure": 59,
+          "list_reselection_after_exit": 35,
+          "list_initial_selection": 28,
+          "subpage_inspection_click": 7,
+          "return_from_subpage_to_detail": 7,
+          "exit_mismatched_item_to_search": 3,
+          "exit_mismatched_item_to_list": 3,
+          "list_back_to_search_for_rewrite": 2,
+          "exit_subpage_to_search": 1
+        },
+        "masked_context_actions_distribution": {
+          "list_reselection_after_exit": 13,
+          "subpage_inspection_click": 11,
+          "return_from_subpage_to_detail": 9,
+          "query_repeat_or_low_gain": 8,
+          "option_selection": 7,
+          "purchase_closure": 4,
+          "exit_mismatched_item_to_search": 4,
+          "list_back_to_search_for_rewrite": 3,
+          "list_initial_selection": 2,
+          "other_or_unknown": 1,
+          "exit_target_or_reasonable_item": 1,
+          "exit_subpage_to_search": 1
+        }
+      }
+    }
+  }
+}

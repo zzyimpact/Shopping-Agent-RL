@@ -1,0 +1,58 @@
+{
+  "contract_id": "STAGE_A4D_EVALUATION_AND_STOPPING_CONTRACT_DRAFT_V1",
+  "approval_status": "draft_pending_stage_a4d_review_gate",
+  "formal_execution_authorized": false,
+  "dataset": "Dev-SP-256 v1.1 (256 tasks; diagnostic_only=true, merge_into_formal_results=false)",
+  "prohibited_splits": [
+    "Milestone-TEST-1343",
+    "Fresh Holdout"
+  ],
+  "harness_contract": "Harness V2.2 (v2.2-v2_default, M5=off; Harness V2.3 anti-loop guard strictly excluded to avoid environment confounding)",
+  "inference_backend": "Local Apple Silicon GPU MLX 8-bit (q8_0), temperature=0.7, top_p=0.95, max_steps=30",
+  "schedule_design": {
+    "mode": "Direct Dual-Schedule Paired Evaluation (Schedule 1 base_seed=1 + Schedule 2 base_seed=2 = 512 trajectories)",
+    "rationale": "Single-seed S1->S2 conditional gating suffers +/-2.5 pp T=0.7 sampling noise (e.g., M1-Final scored 60.55% on S1 vs 55.47% on S2, while A4a scored 60.94% on S1 vs 64.06% on S2) and induces asymmetric winner's-curse selection bias at zero Colab CU savings.",
+    "catastrophic_s1_circuit_breaker_only": "Abort S2 ONLY if S1 exhibits catastrophic runtime/training failure: R_succ < 55.0% OR NonBuy > 14.0% OR invalid_action_exhausted > 5 episodes.",
+    "local_gpu_thermal_discipline": "5-minute rest after every ~30 minutes of active GPU work, strictly at episode completion boundary after disk flush."
+  },
+  "reused_paired_baselines": [
+    "E1 (Frozen Phase I Anchor, 512 MLX Q8 traj: R_succ=60.94%, WB=24.41%, TF=8.59%, NB=6.05%, multi_opt=41.94%, single_opt=67.01%)",
+    "E1-A4a (Async-Bug Low-Dose Reference, 512 MLX Q8 traj: R_succ=62.50%, WB=23.83%, TF=8.40%, NB=5.27%, multi_opt=55.65%, single_opt=64.69%)",
+    "M1-Final (High-Dose Same-Pool Lossless Reference, 512 MLX Q8 traj: R_succ=58.01%, WB=12.30%, TF=8.59%, NB=21.09%, multi_opt=48.39%, single_opt=61.08%)",
+    "M1-31 & M2-30 (Schedule 1 Mid-Schedule Dose Curve References: 57.42% / 59.38%, NB=16.41% / 16.80%)"
+  ],
+  "pre_frozen_4tier_outcome_and_stopping_rules": {
+    "Outcome_1_Full_Low_Dose_Success_Promote_to_Primary_Stage_C_Init": {
+      "criteria_2seed_512": [
+        "2-Seed R_succ >= 62.50% (at least matching E1-A4a and >= +1.56 pp over E1 60.94%)",
+        "NonBuy <= 8.50% (<= +2.45 pp over E1 6.05%, avoiding the 16%-21% M1-31/M1-Final surge)",
+        "WrongBuy <= 21.50% (at least -2.9 pp reduction vs E1 24.41%)",
+        "multi_opt R_succ >= 50.00% (>= +8.0 pp over E1 41.94%)",
+        "single_opt R_succ >= 64.00% (limiting single_opt loss to <= 3.0 pp vs E1 67.01%)",
+        "Repeat same-subpage clicks <= 45 per 256-task seed (vs E1 16.5, M1-Final 154.5) & Turn-0 price noise <= 25.0%"
+      ],
+      "decision": "Close Stage A; promote E1-A4d as the Primary Stage C On-Policy GRPO initial policy pi_0 (keeping frozen E1 as clean anchor control)."
+    },
+    "Outcome_2_Controlled_Tradeoff_Valuable_RL_Secondary_Seed_Candidate": {
+      "criteria_2seed_512": [
+        "2-Seed R_succ in [60.50%, 62.50%) (statistically tied with E1/A4a)",
+        "NonBuy <= 10.00% (hesitation bounded to < half of M1-Final's 21.09%)",
+        "Genuine capability shift: WrongBuy <= 20.50% OR E1-dual-fail hard-task rescues >= +6 tasks over E1 OR multi_opt >= 50.0%"
+      ],
+      "decision": "Close Stage A; keep Frozen E1 as Primary Stage C GRPO pi_0, and retain E1-A4d as Secondary Comparison Seed for small-scale Stage C G=8 reward-variance probe (testing whether higher corrective exploration diversity increases non-zero GRPO group variance on E1-all-fail tasks)."
+    },
+    "Outcome_3_Tie_Without_Structural_Gain": {
+      "criteria_2seed_512": [
+        "2-Seed R_succ in [60.00%, 62.50%) AND WrongBuy > 21.50% (low dose simply leaves model too close to E1 without meaningful B-class wrong-item rejection)"
+      ],
+      "decision": "Close Stage A; confirms low-dose lossless SFT preserves normal closure (and C-class options if multi_opt improves) but cannot instill discriminative wrong-item exit without trajectory-level outcome feedback. Enter Stage C with Frozen E1 as sole clean lossless pi_0."
+    },
+    "Outcome_4_Early_Hesitation_Even_at_Low_Dose": {
+      "criteria_2seed_512": [
+        "NonBuy > 10.00% OR 2-Seed R_succ < 60.00% OR E1-steady-win -> NonBuy regressions >= 12 tasks/seed"
+      ],
+      "decision": "Close Stage A immediately with zero further SFT retries; falsifies the hypothesis that dose reduction alone prevents Item-#1 exit over-generalization under offline token-level CE, and enter Stage C directly from Frozen E1."
+    },
+    "absolute_stage_a_termination_rule": "Regardless of Outcome 1/2/3/4, Stage A offline SFT closes permanently after this single experiment. Zero post-hoc LR grid search, zero checkpoint shopping, and zero extra SFT data rounds."
+  }
+}

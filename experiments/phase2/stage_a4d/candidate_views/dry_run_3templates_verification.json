@@ -1,0 +1,63 @@
+{
+  "governance_report": {
+    "status": "passed",
+    "violation_count": 0,
+    "checked_count": 248,
+    "unique_task_count": 248,
+    "governance_registry_path": "experiments/phase2/governance/task_governance_registry.csv.gz",
+    "governance_registry_sha256": "ffcd13ebe355bcfef440572552125a0f4fbc8308f74b608955e722bc2330a889",
+    "allow_converted_single": false,
+    "verified_converted_single_count": 0,
+    "role_counts": {
+      "train_pool_v2_official_sp": 248
+    },
+    "master_pool_path": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a4d/candidate_views/master_pool_a4d_surgical_clean_draft.jsonl",
+    "master_pool_sha256": "f6a518f5b5696479309f373b2cb0f0c80bed55fcf91467609e71b21f21dd49f7",
+    "master_pool_sha256_bound": true,
+    "selection_manifest_path": "/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL/experiments/phase2/stage_a4d/candidate_views/selection_manifest_view_a4d_surgical_clean_248_draft.json",
+    "selection_manifest_sha256": "c748c04cc9b4528f98660ad59a4f5b4e0e483ebba9c10e00404a6585b405640e",
+    "manifest_approval_status": "draft_pending_stage_a4d_review_gate",
+    "require_formal_approval": false
+  },
+  "three_template_dry_run": {
+    "empty_think_all_turns": {
+      "samples": 248,
+      "unique_tasks": 248,
+      "supervised_turns": 901,
+      "supervised_tokens": 91309,
+      "thought_tokens": 78854,
+      "action_tokens": 11554,
+      "eos_tokens": 901,
+      "total_input_tokens": 1311067,
+      "max_seq_len": 18767,
+      "rejected_over_length_count": 0,
+      "projected_view_sha256": "da5b98777d3a6b28d0ea48fae7fd7a03022b0e3d45a19493dc0df5f58e884054"
+    },
+    "no_think": {
+      "samples": 248,
+      "unique_tasks": 248,
+      "supervised_turns": 901,
+      "supervised_tokens": 91309,
+      "thought_tokens": 78854,
+      "action_tokens": 11554,
+      "eos_tokens": 901,
+      "total_input_tokens": 1305355,
+      "max_seq_len": 18679,
+      "rejected_over_length_count": 0,
+      "projected_view_sha256": "475f5a6ed7476c7c1f755c07e348429dd57f7cff378d3c4d5ea08e0933e4cd12"
+    },
+    "eval_policy_last_turn_only": {
+      "samples": 248,
+      "unique_tasks": 248,
+      "supervised_turns": 901,
+      "supervised_tokens": 91309,
+      "thought_tokens": 78854,
+      "action_tokens": 11554,
+      "eos_tokens": 901,
+      "total_input_tokens": 1306315,
+      "max_seq_len": 18683,
+      "rejected_over_length_count": 0,
+      "projected_view_sha256": "efcc3ce905c048fcd7adc60a8668f128c6f0a983ba62900ddd4186394cc02702"
+    }
+  }
+}

@@ -1,0 +1,222 @@
+{
+  "schema_version": "stage_a4d_delivery_zips_manifest_v1.0",
+  "generated_at": "2026-12-22T05:43:02.216538+00:00",
+  "guardrail_and_isolation_checks": {
+    "fail_closed_draft_block_verified": true,
+    "fail_closed_error_message": "FORMAL_TRAINING_NOT_APPROVED: manifest approval_status='draft_pending_stage_a4d_review_gate' (must be 'approved_for_formal_training')",
+    "candidate_unique_tasks": 248,
+    "governance_violation_count": 0,
+    "partition_overlaps": {
+      "heldout_19_overlap": 0,
+      "dev_sp_256_overlap": 0,
+      "milestone_test_1343_overlap": 0,
+      "fresh_holdout_overlap": 0
+    }
+  },
+  "design_review_zip": {
+    "zip_path": "/Users/zzy/Desktop/Coding/shop-rl/Phase2-StageA4d-Design-Review.zip",
+    "size_bytes": 1200968,
+    "sha256": "7714293130a8353e5ce6ca9267de82fb48b0415a5f5c4edc839e7f7e60a84e3d",
+    "file_count": 24,
+    "crc_testzip": "PASS",
+    "full_extract_sha256_verify": "PASS",
+    "secret_scan_hits": 0,
+    "members": {
+      "docs/phase2/STAGE_A4D_FINAL_LOW_DOSE_SFT_DESIGN_PROPOSAL.md": {
+        "size_bytes": 88676,
+        "sha256": "d6ec786797f7e081115ed88cc224c422aec77b0dc500ccdf7edc8c3149d63404"
+      },
+      "experiments/phase2/stage_a4d/STAGE_A4D_PI_DECISION_MEMO.md": {
+        "size_bytes": 5009,
+        "sha256": "288223d9b903d628b007e9b43366d29cd123e88ca487dffe8fdefe6a1595c208"
+      },
+      "docs/phase2/STAGE_A_COMPREHENSIVE_RETROSPECTIVE_ERRATA_AND_ADDENDUM_A4D.md": {
+        "size_bytes": 26037,
+        "sha256": "eb8fa7fcc3de115f5e53d39a9c14a6ff498c4ce2c5a3db7906c103f345723c47"
+      },
+      "docs/phase2/STAGE_A_COMPREHENSIVE_RETROSPECTIVE_REPORT.md": {
+        "size_bytes": 76622,
+        "sha256": "954a8a85d863f9c06cd2dbe360cc93afb293355858c679c6e7073a2a07c326f7"
+      },
+      "STAGE_A_RETROSPECTIVE_EXECUTIVE_SUMMARY.md": {
+        "size_bytes": 11057,
+        "sha256": "fadb2ff8493bca77c8b3369f2c5f4e5d962c156f0b32a3c324ea5c41205f7413"
+      },
+      "experiments/phase2/stage_a_retrospective/STAGE_A_NEXT_STEP_ROADMAP_MEMO.md": {
+        "size_bytes": 24614,
+        "sha256": "93fa1391e78c2473f6dac232455e9645625a81bb5fbebb5126cf94583c886b62"
+      },
+      "experiments/phase2/stage_a_retrospective/evidence_index.md": {
+        "size_bytes": 12854,
+        "sha256": "afe5a83c357cf844a3fe1bcc78f8d488c8b6045833c0e0c3306cb90cfae38a73"
+      },
+      "experiments/phase2/stage_a_retrospective/evidence_index.json": {
+        "size_bytes": 19758,
+        "sha256": "56558b4e8a5a5afdac096cbe3ea1358472423df68f218b8af595d6bae4da8551"
+      },
+      "docs/phase2/README.md": {
+        "size_bytes": 15139,
+        "sha256": "8c6fbd6e5ebd31303b8214270312e8db3be182df346ec44ae8269849309648b8"
+      },
+      "collab/phase2/STATUS.md": {
+        "size_bytes": 47820,
+        "sha256": "7d36e6ad1b5d66b0e5343e7222eab719e55bb3ea0b9e019a1b674606cbc9a30a"
+      },
+      "experiments/phase2/stage_a4d/README.md": {
+        "size_bytes": 3702,
+        "sha256": "1dec1a85b60b1643bde7d3554fcadf4d60d4e64c17206662632614dc00984840"
+      },
+      "experiments/phase2/stage_a4d/contracts/A4D_TRAINING_EXPERIMENT_CONTRACT_DRAFT.json": {
+        "size_bytes": 3561,
+        "sha256": "324bba0edc0cd8f36861ed6877ab2686b67fb0cb425affd3af56085e0a098af3"
+      },
+      "experiments/phase2/stage_a4d/contracts/A4D_EVALUATION_AND_STOPPING_CONTRACT_DRAFT.json": {
+        "size_bytes": 4752,
+        "sha256": "e2beac6f952553d78f22eac7c8b984ead5e2abe318161cbc26b95a5fe22eae2c"
+      },
+      "experiments/phase2/stage_a4d/candidate_views/candidate_views_comparison.json": {
+        "size_bytes": 10241,
+        "sha256": "039f163915ba4b651ea003e7abe54ef5209223c634cb298e9c987b616c163f94"
+      },
+      "experiments/phase2/stage_a4d/conditional_state_audit/conditional_9states_coverage_summary.csv": {
+        "size_bytes": 10634,
+        "sha256": "ab4c9bc021ac9d4b01328e4688bf523c988ffebd98f6a18c669e44c95cfa6496"
+      },
+      "experiments/phase2/stage_a4d/training_dose_and_budget/low_dose_schedule_comparison.csv": {
+        "size_bytes": 1759,
+        "sha256": "59a9b49ca152c9e93276cbeab872e9a0c940e02d8bb8a3f47ea61c8227bf4c67"
+      },
+      "experiments/phase2/stage_a4d/training_dose_and_budget/colab_l4_resource_budget.json": {
+        "size_bytes": 2196,
+        "sha256": "994acd1116e3b8e1ed381ca6cfcc4ea2d58de3099467f87c9fc577f08ce5dd0d"
+      },
+      "experiments/phase2/stage_a4d/errata_and_cross_review/purchase_and_reach_funnel.csv": {
+        "size_bytes": 2074,
+        "sha256": "350606fcbe529e77c4547d5d0fb7f106d9948385065772dce479d538d2f1b0d5"
+      },
+      "experiments/phase2/stage_a4d/figures/fig01_a4d_conditional_states_and_item1_prior.png": {
+        "size_bytes": 502660,
+        "sha256": "6599417f374ebce601bea0debe00506b6a987ced49db2895828726bdbd7051fc"
+      },
+      "experiments/phase2/stage_a4d/figures/fig01_a4d_conditional_states_and_item1_prior.svg": {
+        "size_bytes": 232457,
+        "sha256": "bcbdfb5aa37999916f0a3f3c703d6f6b11fe50627175f250a8a7f9628d647861"
+      },
+      "experiments/phase2/stage_a4d/figures/fig01_a4d_conditional_states_and_item1_prior.pdf": {
+        "size_bytes": 53900,
+        "sha256": "5cb5f2a4b701cddecc67b182660886573c90da4dabfd62371986fc04bdf0d9e4"
+      },
+      "experiments/phase2/stage_a4d/figures/fig02_a4d_low_dose_schedule_and_dose_gap.png": {
+        "size_bytes": 450576,
+        "sha256": "93fee7f247df95bfa342af1587672b24365a17552bbedd3af345cd3d89a8f2a8"
+      },
+      "experiments/phase2/stage_a4d/figures/fig02_a4d_low_dose_schedule_and_dose_gap.svg": {
+        "size_bytes": 193414,
+        "sha256": "c22692f4d26bfa6053c677d0f8195ea6da911a98a2d8b20cd47b119db2b5549d"
+      },
+      "experiments/phase2/stage_a4d/figures/fig02_a4d_low_dose_schedule_and_dose_gap.pdf": {
+        "size_bytes": 55242,
+        "sha256": "0fa7583832070489f646b0736e46033ede304614ada824e0e0b4e6d238c47587"
+      }
+    }
+  },
+  "design_evidence_zip": {
+    "zip_path": "/Users/zzy/Desktop/Coding/shop-rl/Phase2-StageA4d-Design-Evidence.zip",
+    "size_bytes": 1065113,
+    "sha256": "fd1844fa27840f8ea9ed2cc2be92a02db30c10b0369feea830f726fc6dcae1b8",
+    "file_count": 22,
+    "crc_testzip": "PASS",
+    "full_extract_sha256_verify": "PASS",
+    "secret_scan_hits": 0,
+    "members": {
+      "experiments/phase2/stage_a4d/README.md": {
+        "size_bytes": 3702,
+        "sha256": "1dec1a85b60b1643bde7d3554fcadf4d60d4e64c17206662632614dc00984840"
+      },
+      "experiments/phase2/stage_a4d/evidence_citations_index.json": {
+        "size_bytes": 6275,
+        "sha256": "13161209aaf45c8afd91add548090984c40358088d89444ff7b827e967dda43c"
+      },
+      "experiments/phase2/stage_a4d/scripts/01_verify_retrospective_errata_and_cross_review.py": {
+        "size_bytes": 29392,
+        "sha256": "050b43e6b1efe3ca33fc3b8b94e80021af2820c0cded9be106a1aaf5863b99cb"
+      },
+      "experiments/phase2/stage_a4d/scripts/02_audit_conditional_states_and_candidate_views.py": {
+        "size_bytes": 41485,
+        "sha256": "c9f97eb1f5c2dbb94492dbc50fe0583442a453da1c3543045891c92f0441a38f"
+      },
+      "experiments/phase2/stage_a4d/scripts/03_derive_low_dose_sft_configs_and_budget.py": {
+        "size_bytes": 32158,
+        "sha256": "a6f2f1ab1c6c8693dac55a6367342da36f61eed36d2368605a4e635a33ac22bb"
+      },
+      "experiments/phase2/stage_a4d/scripts/04_generate_a4d_figures.py": {
+        "size_bytes": 14765,
+        "sha256": "b4478c7f9f69d1404f00161f6c95260551a03b4f305eb7de06ff720aaca3b6f8"
+      },
+      "experiments/phase2/stage_a4d/scripts/05_build_and_verify_a4d_delivery_zips.py": {
+        "size_bytes": 11451,
+        "sha256": "85070faef959f9a98826ec1b56569d5ab546f827cc1f3b2d71b5f068b6fb7526"
+      },
+      "experiments/phase2/stage_a4d/errata_and_cross_review/wp_a4d_1_verification_results.json": {
+        "size_bytes": 33047,
+        "sha256": "209ffbdcdabc1c455db9e9191ec7f2fe1293241d96442d8c8289b163dead8673"
+      },
+      "experiments/phase2/stage_a4d/errata_and_cross_review/purchase_and_reach_funnel.csv": {
+        "size_bytes": 2074,
+        "sha256": "350606fcbe529e77c4547d5d0fb7f106d9948385065772dce479d538d2f1b0d5"
+      },
+      "experiments/phase2/stage_a4d/conditional_state_audit/conditional_9states_coverage_audit.json": {
+        "size_bytes": 58691,
+        "sha256": "57dd46d95adf5590f7ffd4490773528f048ea169c6e05747f63f87f7f054dc5c"
+      },
+      "experiments/phase2/stage_a4d/conditional_state_audit/conditional_9states_coverage_summary.csv": {
+        "size_bytes": 10634,
+        "sha256": "ab4c9bc021ac9d4b01328e4688bf523c988ffebd98f6a18c669e44c95cfa6496"
+      },
+      "experiments/phase2/stage_a4d/candidate_views/candidate_views_comparison.json": {
+        "size_bytes": 10241,
+        "sha256": "039f163915ba4b651ea003e7abe54ef5209223c634cb298e9c987b616c163f94"
+      },
+      "experiments/phase2/stage_a4d/candidate_views/dry_run_3templates_verification.json": {
+        "size_bytes": 2527,
+        "sha256": "8a071b7dda8286805dbffcdfdd0848966a8a8f38f5b6d48c895c4868f6279148"
+      },
+      "experiments/phase2/stage_a4d/candidate_views/surgical_mask_revision_ledger.json": {
+        "size_bytes": 31362,
+        "sha256": "93e82ac1335e5af0953e3ba35f488d55b4d0dac564dc657d674437ddcc6c31bc"
+      },
+      "experiments/phase2/stage_a4d/candidate_views/selection_manifest_view_a4d_surgical_clean_248_draft.json": {
+        "size_bytes": 10435,
+        "sha256": "c748c04cc9b4528f98660ad59a4f5b4e0e483ebba9c10e00404a6585b405640e"
+      },
+      "experiments/phase2/stage_a4d/candidate_views/master_pool_a4d_surgical_clean_draft.jsonl": {
+        "size_bytes": 6128276,
+        "sha256": "f6a518f5b5696479309f373b2cb0f0c80bed55fcf91467609e71b21f21dd49f7"
+      },
+      "experiments/phase2/stage_a4d/training_dose_and_budget/low_dose_schedule_comparison.json": {
+        "size_bytes": 23043,
+        "sha256": "427e94ca694349b3146b5a44b6e019d03a4a274dcb223e793f38bef8a2ae4230"
+      },
+      "experiments/phase2/stage_a4d/training_dose_and_budget/low_dose_schedule_comparison.csv": {
+        "size_bytes": 1759,
+        "sha256": "59a9b49ca152c9e93276cbeab872e9a0c940e02d8bb8a3f47ea61c8227bf4c67"
+      },
+      "experiments/phase2/stage_a4d/training_dose_and_budget/colab_l4_resource_budget.json": {
+        "size_bytes": 2196,
+        "sha256": "994acd1116e3b8e1ed381ca6cfcc4ea2d58de3099467f87c9fc577f08ce5dd0d"
+      },
+      "experiments/phase2/stage_a4d/contracts/A4D_TRAINING_EXPERIMENT_CONTRACT_DRAFT.json": {
+        "size_bytes": 3561,
+        "sha256": "324bba0edc0cd8f36861ed6877ab2686b67fb0cb425affd3af56085e0a098af3"
+      },
+      "experiments/phase2/stage_a4d/contracts/A4D_EVALUATION_AND_STOPPING_CONTRACT_DRAFT.json": {
+        "size_bytes": 4752,
+        "sha256": "e2beac6f952553d78f22eac7c8b984ead5e2abe318161cbc26b95a5fe22eae2c"
+      },
+      "experiments/phase2/stage_a_retrospective/evidence_index.json": {
+        "size_bytes": 19758,
+        "sha256": "56558b4e8a5a5afdac096cbe3ea1358472423df68f218b8af595d6bae4da8551"
+      }
+    }
+  }
+}

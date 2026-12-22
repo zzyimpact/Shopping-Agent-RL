@@ -1,0 +1,1172 @@
+[
+  {
+    "record_id": "sftv2_a31_delta_case_a31_008",
+    "task_id": "848362503632",
+    "data_origin": "teacher_delta_gamma",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 6,
+        "rule": "zero_info_2nd_subpage",
+        "action": "click[features]"
+      },
+      {
+        "turn": 7,
+        "rule": "zero_info_2nd_subpage_return",
+        "action": "click[< prev]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a31_delta_case_a31_047",
+    "task_id": "908343721593",
+    "data_origin": "teacher_delta_gamma",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 6,
+        "rule": "zero_info_2nd_subpage",
+        "action": "click[description]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a31_hist_hist_a31_001",
+    "task_id": "933384818814",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[20元 12厘米 铝框 滚珠轴承 散热风扇 全新]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a31_hist_hist_a31_002",
+    "task_id": "905817846002",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 1,
+        "rule": "hist_nontarget_click",
+        "action": "click[940188742784]"
+      },
+      {
+        "turn": 2,
+        "rule": "hist_nontarget_detail",
+        "action": "click[description]"
+      },
+      {
+        "turn": 3,
+        "rule": "hist_masked_subpage_return",
+        "action": "click[< prev]"
+      },
+      {
+        "turn": 4,
+        "rule": "hist_nontarget_detail",
+        "action": "click[features]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a31_hist_hist_a31_005",
+    "task_id": "741781745253",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[PS5游戏 150-200元 包邮 空运]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a31_hist_hist_a31_006",
+    "task_id": "915284927040",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[6000元左右 透明水晶 电古筝 智能便携]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a31_hist_hist_a31_007",
+    "task_id": "615244745396",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[玉色染料 1元]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a31_hist_hist_a31_009",
+    "task_id": "760727723859",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[旅行便携咖啡液 收纳包 吸管杯 170元]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a31_hist_hist_a31_010",
+    "task_id": "754271393812",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[黑白配色 运动鞋 700元左右]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a31_hist_hist_a31_012",
+    "task_id": "823134178448",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[高精度高质量加工 铝合金板 薄板 5元]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a31_hist_hist_a31_014",
+    "task_id": "686757232361",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[女生金手镯 3万 足金]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a31_hist_hist_a31_015",
+    "task_id": "13840120878",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[天然鱼籽 去角质啫喱 40元]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a31_hist_hist_a31_017",
+    "task_id": "642432857717",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[Cezanne 睫毛膏 卷翘 拉长 60元以内]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a31_hist_hist_a31_020",
+    "task_id": "723990187879",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[翻领角机 包邮 50元]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a31_hist_hist_a31_021",
+    "task_id": "815632343736",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[地狱色琉璃配珠 皇冠骷髅头 DIY手串 50元]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a31_hist_hist_a31_022",
+    "task_id": "910767494863",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[白色帆布单肩包 女 大容量 可调节肩带 学生 日常 50元]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a31_hist_hist_a31_023",
+    "task_id": "762139114671",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[中大型犬幼犬 皇家 狗粮 70元以内]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a31_hist_hist_a31_024",
+    "task_id": "747895383755",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[方形 黑色 logo 防丢器 小米 50元左右]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a31_hist_hist_a31_026",
+    "task_id": "733540596650",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[2025新款 黑色 女生 增发量 假发片 50元左右]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a31_hist_hist_a31_027",
+    "task_id": "738854365497",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[黑色 秋冬 加绒 网球连衣短裙 160元]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a31_hist_hist_a31_029",
+    "task_id": "926809484974",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[乒乓球底板 高爆发力 芳碳 横拍 Butterfly DHS 540元]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a31_hist_hist_a31_030",
+    "task_id": "831402051694",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[搭配正餐 普洱茶饮 100元左右]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a31_hist_hist_a31_031",
+    "task_id": "933365354243",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[小功率大容量全自动制冰机 象牙白 600元]"
+      },
+      {
+        "turn": 1,
+        "rule": "hist_nontarget_click",
+        "action": "click[933475542516]"
+      },
+      {
+        "turn": 2,
+        "rule": "hist_nontarget_detail",
+        "action": "click[description]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a31_hist_hist_a31_033",
+    "task_id": "829900186972",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[粉色豹纹印花健身上衣 80元左右]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a31_hist_hist_a31_034",
+    "task_id": "571636773851",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[唾液尿液酸碱度测试纸 20元]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a31_hist_hist_a31_035",
+    "task_id": "920718511111",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[飞利浦 户外便携 卡拉OK 广场舞 无线音箱 3000元以内]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a31_hist_hist_a31_037",
+    "task_id": "919426509895",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[白色 天丝亚麻线 夏季编织 5元]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a31_hist_hist_a31_039",
+    "task_id": "721163622968",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[清清葆奶伴 两盒 90元左右]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a31_hist_hist_a31_040",
+    "task_id": "710304047492",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 1,
+        "rule": "hist_nontarget_click",
+        "action": "click[939830603973]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a31_hist_hist_a31_044",
+    "task_id": "593667319789",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[2.5升 玉米酒 60元左右]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a31_hist_hist_a31_046",
+    "task_id": "650851901608",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[蓝条斑马设计 修容盘 包邮 15元左右]"
+      },
+      {
+        "turn": 4,
+        "rule": "hist_nontarget_detail",
+        "action": "click[description]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a31_hist_hist_a31_047",
+    "task_id": "846496576152",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[白色鹿角桌面收纳架 5元]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a31_hist_hist_a31_049",
+    "task_id": "905163550992",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[孕妇可用 象牙白 CC霜 200元以内]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a31_hist_hist_a31_050",
+    "task_id": "945271728618",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[单色鼻影修容 20-40元]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a31_hist_hist_a31_052",
+    "task_id": "885719736818",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[兰思诺乳头膏 100元]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a31_hist_hist_a31_053",
+    "task_id": "923999056974",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[日本原单 Yonex 黄色 羽毛球包 多功能 尼龙 140元]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a31_hist_hist_a31_054",
+    "task_id": "915954272334",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[白色速干透气运动短裤 5XL 70元以内]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a31_hist_hist_a31_055",
+    "task_id": "720193463093",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[缝纫机复领专用正压脚 10元以内]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a31_hist_hist_a31_060",
+    "task_id": "612252483130",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[Insta360 全景相机 摩托车 防抖 官方标配 2700元以内]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a31_hist_hist_a31_061",
+    "task_id": "842395007203",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[泰国进口 一只装 乳胶枕 180元左右]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a31_hist_hist_a31_067",
+    "task_id": "936916206095",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[人体工学坐姿矫正办公室久坐记忆棉坐垫 110元]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a31_hist_hist_a31_069",
+    "task_id": "693061600957",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[白色咖啡机 1800元左右]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a32_delta_case_a32_064",
+    "task_id": "794748678902",
+    "data_origin": "teacher_delta_gamma",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 6,
+        "rule": "zero_info_2nd_subpage",
+        "action": "click[description]"
+      },
+      {
+        "turn": 7,
+        "rule": "zero_info_2nd_subpage_return",
+        "action": "click[< prev]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a32_hist_hist_a32_mp_01",
+    "task_id": "914140650575",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[15码 米白色 真皮 小皮鞋 60元以内]"
+      },
+      {
+        "turn": 2,
+        "rule": "hist_nontarget_click",
+        "action": "click[784170991211]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a32_hist_hist_a32_mp_02",
+    "task_id": "612286499377",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[米色汉服鞋 春夏 90元以内]"
+      },
+      {
+        "turn": 1,
+        "rule": "hist_nontarget_click",
+        "action": "click[761606732281]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a32_hist_hist_a32_mp_03",
+    "task_id": "886768366857",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[海尔 商用冰柜 大容量 节能 温控 3000-3500元]"
+      },
+      {
+        "turn": 1,
+        "rule": "hist_nontarget_click",
+        "action": "click[568277675056]"
+      },
+      {
+        "turn": 2,
+        "rule": "hist_nontarget_detail",
+        "action": "click[2024年新品sc-412s（晶釉蓝+钛灰）强力推荐]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a32_hist_hist_a32_mp_04",
+    "task_id": "846919549857",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[CLIO 自然色 气垫 340元]"
+      },
+      {
+        "turn": 1,
+        "rule": "hist_nontarget_click",
+        "action": "click[539853019031]"
+      },
+      {
+        "turn": 2,
+        "rule": "hist_nontarget_detail",
+        "action": "click[features]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a32_hist_hist_a32_mp_05",
+    "task_id": "855880582094",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 1,
+        "rule": "hist_nontarget_click",
+        "action": "click[898595517759]"
+      },
+      {
+        "turn": 2,
+        "rule": "hist_nontarget_detail",
+        "action": "click[features]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a32_hist_hist_a32_mp_07",
+    "task_id": "763210911178",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": false,
+    "changes": [
+      {
+        "turn": 1,
+        "rule": "hist_nontarget_click",
+        "action": "click[774426520002]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a32_hist_hist_a32_mp_08",
+    "task_id": "895669784725",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[蓝绿色 布鞋 女 35码 80元]"
+      },
+      {
+        "turn": 1,
+        "rule": "hist_nontarget_click",
+        "action": "click[903718291501]"
+      },
+      {
+        "turn": 2,
+        "rule": "hist_nontarget_detail",
+        "action": "click[青颜-绿色]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a32_hist_hist_a32_mp_09",
+    "task_id": "901837009292",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": false,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[高光修容液 灰调 浅棕 25-40元]"
+      },
+      {
+        "turn": 1,
+        "rule": "hist_nontarget_click",
+        "action": "click[900050624352]"
+      },
+      {
+        "turn": 2,
+        "rule": "hist_nontarget_detail",
+        "action": "click[soft tan｜现货48小时内发 小猴子同款]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a32_hist_hist_a32_mp_10",
+    "task_id": "941175150882",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[夏季白色绣花鞋女透气 60元]"
+      },
+      {
+        "turn": 1,
+        "rule": "hist_nontarget_click",
+        "action": "click[939828701078]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a32_hist_hist_a32_mp_11",
+    "task_id": "640384532586",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[星光色 颈椎按摩仪 700元左右]"
+      },
+      {
+        "turn": 1,
+        "rule": "hist_nontarget_click",
+        "action": "click[864550291039]"
+      },
+      {
+        "turn": 3,
+        "rule": "hist_nontarget_detail",
+        "action": "click[features]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a32_hist_hist_a32_mp_12",
+    "task_id": "936045347714",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 1,
+        "rule": "hist_nontarget_click",
+        "action": "click[923177846043]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a32_hist_hist_a32_mp_13",
+    "task_id": "615296813917",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[银色 全金属 吃鸡 游戏手柄 30元左右]"
+      },
+      {
+        "turn": 1,
+        "rule": "hist_nontarget_click",
+        "action": "click[611884452300]"
+      },
+      {
+        "turn": 4,
+        "rule": "hist_nontarget_click",
+        "action": "click[764618014539]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a32_hist_hist_a32_mp_14",
+    "task_id": "934179141184",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": false,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[别墅大门口 40cm 新中式 太阳能感应 防水 壁灯 欧普 雷士 150元]"
+      },
+      {
+        "turn": 1,
+        "rule": "hist_nontarget_click",
+        "action": "click[826184756008]"
+      },
+      {
+        "turn": 4,
+        "rule": "hist_nontarget_click",
+        "action": "click[681687788536]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a32_hist_hist_a32_mp_15",
+    "task_id": "872242128131",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": false,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[艾本德 F-34-6-38 转子 50ml 适配器]"
+      },
+      {
+        "turn": 1,
+        "rule": "hist_nontarget_click",
+        "action": "click[871852323379]"
+      },
+      {
+        "turn": 2,
+        "rule": "hist_nontarget_detail",
+        "action": "click[f-34-6-38用50ml适配器]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a32_hist_hist_a32_mp_16",
+    "task_id": "916597152503",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[周大福 足金 碎碎冰 手镯 11000元内]"
+      },
+      {
+        "turn": 1,
+        "rule": "hist_nontarget_click",
+        "action": "click[915204735623]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a32_hist_hist_a32_mp_17",
+    "task_id": "773465869157",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": false,
+    "in_view_a4d_surgical_clean_248": false,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[女童130码浅蓝色上衣春夏运动透气巴拉巴拉 80元左右]"
+      },
+      {
+        "turn": 1,
+        "rule": "hist_nontarget_click",
+        "action": "click[942889623505]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a32_hist_hist_a32_mp_18",
+    "task_id": "7811697499",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": false,
+    "in_view_a4d_surgical_clean_248": false,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[军绿色 快攻型 乒乓球底板 190元]"
+      },
+      {
+        "turn": 1,
+        "rule": "hist_nontarget_click",
+        "action": "click[892551614188]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a32_hist_hist_a32_mp_19",
+    "task_id": "741953775589",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": false,
+    "in_view_a4d_surgical_clean_248": false,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[绿联 M.2 NVMe SATA双协议硬盘盒 65元]"
+      },
+      {
+        "turn": 1,
+        "rule": "hist_nontarget_click",
+        "action": "click[629239042224]"
+      },
+      {
+        "turn": 2,
+        "rule": "hist_nontarget_detail",
+        "action": "click[【双协议nvme | sata】]"
+      },
+      {
+        "turn": 3,
+        "rule": "hist_nontarget_detail",
+        "action": "click[pcie接口【nvme协议-10gbps】配type-c数据线]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a32_hist_hist_a32_mp_20",
+    "task_id": "702218286155",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": false,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 1,
+        "rule": "hist_nontarget_click",
+        "action": "click[726301569125]"
+      },
+      {
+        "turn": 2,
+        "rule": "hist_nontarget_detail",
+        "action": "click[粉晶04#自然色]"
+      },
+      {
+        "turn": 3,
+        "rule": "hist_nontarget_detail",
+        "action": "click[description]"
+      },
+      {
+        "turn": 4,
+        "rule": "hist_masked_subpage_return",
+        "action": "click[< prev]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a32_hist_hist_a32_mp_21",
+    "task_id": "788240626661",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": false,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 1,
+        "rule": "hist_nontarget_click",
+        "action": "click[851363194269]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a32_hist_hist_a32_mp_22",
+    "task_id": "685573351336",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": false,
+    "in_view_a4d_surgical_clean_248": false,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[泰国进口 天然乳胶枕 护颈椎 助眠 10-12cm 抗菌 600元以内]"
+      },
+      {
+        "turn": 1,
+        "rule": "hist_nontarget_click",
+        "action": "click[14666460731]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a32_hist_hist_a32_nt1_01",
+    "task_id": "859714596014",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[黑色 自动闭门器 液压缓冲 定位型 60-80KG 320元]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a32_hist_hist_a32_nt1_02",
+    "task_id": "574244034337",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[商用冷饮机 四缸独立制冷 自动搅拌 全铜 5000元以内]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a32_hist_hist_a32_nt1_03",
+    "task_id": "897787206452",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[白色 桑蚕丝毛线 手工编织 机器织造 钩织 130元]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a32_hist_hist_a32_nt1_04",
+    "task_id": "632020339932",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[棕黑色 阴影粉饼 60元左右]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a32_hist_hist_a32_nt1_05",
+    "task_id": "933998240182",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": true,
+    "in_view_a4d_surgical_clean_248": true,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[异形绝缘玻璃纤维零件 10元]"
+      }
+    ]
+  },
+  {
+    "record_id": "sftv2_a32_hist_hist_a32_nt1_08",
+    "task_id": "848297464804",
+    "data_origin": "historical_tier1_v22_reprojected",
+    "in_view_a4b_orig": false,
+    "in_view_a4d_surgical_clean_248": false,
+    "changes": [
+      {
+        "turn": 0,
+        "rule": "turn0_price_noise",
+        "action": "search[FOX 27.5寸 160mm 行程 110x15 BOOST 可调阻尼 锁死 快速回弹 山地车前叉 2400元]"
+      }
+    ]
+  }
+]

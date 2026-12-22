@@ -1,0 +1,84 @@
+{
+  "contract_id": "STAGE_A4D_FINAL_LOW_DOSE_SFT_TRAINING_CONTRACT_DRAFT_V1",
+  "approval_status": "draft_pending_stage_a4d_review_gate",
+  "formal_execution_authorized": false,
+  "research_model_name": "E1-A4d-SurgicalClean-LowDose",
+  "alternative_single_variable_model_name": "E1-A4d-RawA4bView-LowDose (if PI selects Direction A)",
+  "starting_checkpoint": {
+    "model_name": "Frozen Phase I E1 (Qwen3-8B BF16 + Phase I SFT LoRA adapter)",
+    "base_sample_sha256": "8ca1a7b2f4b57d714a426bbc2804405273f840c68b7ba8831ceb7a3896d313ea",
+    "pre_train_lora_exact_sha256": "73188e527bc27c24b956423f2724d51d3df5640e80560713031fa328974eb9d9",
+    "pre_train_lora_l2_norm": 19.852876,
+    "stacking_on_a4a_m1_m2_prohibited": true
+  },
+  "data_view_primary": {
+    "view_id": "view_a4d_surgical_clean_248",
+    "draft_pool_jsonl": "experiments/phase2/stage_a4d/candidate_views/master_pool_a4d_surgical_clean_draft.jsonl",
+    "draft_manifest_json": "experiments/phase2/stage_a4d/candidate_views/selection_manifest_view_a4d_surgical_clean_248_draft.json",
+    "projected_view_sha256_empty_think": "da5b98777d3a6b28d0ea48fae7fd7a03022b0e3d45a19493dc0df5f58e884054",
+    "unique_tasks": 248,
+    "samples": 248,
+    "supervised_turns_per_epoch": 901,
+    "supervised_tokens_per_epoch": 91309,
+    "thought_tokens_per_epoch": 78854,
+    "action_tokens_per_epoch": 11554,
+    "eos_tokens_per_epoch": 901,
+    "total_input_tokens_per_epoch": 1311067,
+    "max_seq_len_tokens": 18767
+  },
+  "sft_v2_frozen_architecture_and_loss": {
+    "assistant_prefix_mode": "empty_think_all_turns",
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "lora_target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "trainable_lora_tensors": 288,
+    "precision": "bf16",
+    "max_length": 32768,
+    "loss_normalization": "TRL global-active-token-mean cross-entropy over assistant Thought + Action + <|im_end|>, zero special token reweighting",
+    "activation_offloading_backend": "pytorch_sync_save_on_cpu (torch.autograd.graph.save_on_cpu(pin_memory=True)); TRL async offload_activations=False strictly enforced"
+  },
+  "low_dose_optimizer_and_schedule": {
+    "per_device_train_batch_size": 1,
+    "gradient_accumulation_steps": 8,
+    "effective_batch_size": 8,
+    "num_train_epochs": 2.0,
+    "exact_optimizer_steps": 62,
+    "tail_partial_batch_steps": 0,
+    "cumulative_sample_exposures": 496,
+    "cumulative_supervised_tokens": 182618,
+    "cumulative_input_tokens": 2622134,
+    "peak_learning_rate": 6.5e-06,
+    "lr_scheduler_type": "linear",
+    "warmup_ratio": 0.032,
+    "exact_warmup_steps": 2,
+    "exact_cumulative_lr_sum": 0.0002015,
+    "weight_decay": 0.01,
+    "adam_betas": [
+      0.9,
+      0.999
+    ],
+    "adam_epsilon": 1e-08,
+    "max_grad_norm": 1.0,
+    "seed": 42
+  },
+  "pre_train_and_runtime_gates": {
+    "cpu_1step_smoke_required_before_gpu": true,
+    "grad_parity_gate": "1-sample exact CUDA vs sync save_on_cpu gradient check: cosine_similarity >= 0.9999 and abs_loss_diff <= 1e-4 before step 1",
+    "vram_ceiling_gate_mb": 21800,
+    "intermediate_checkpoint_persistence": "Save & push step_031 (1.0 Ep) and step_062 (2.0 Ep Final) to private HF repo with immediate SHA-256 readback verification before releasing runtime; step_031 is forensic-only and NOT eligible for Dev-SP-256 cherry-picking",
+    "expected_lora_delta_l2_interval": [
+      0.2781,
+      0.3667
+    ],
+    "no_post_hoc_lr_tuning_for_norm_targeting": true
+  }
+}

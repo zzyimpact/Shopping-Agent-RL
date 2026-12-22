@@ -1,0 +1,940 @@
+{
+  "schema_version": "stage-a4d-wp1-verification-v1",
+  "cross_review_3_1_purchase_and_reach_funnel": {
+    "funnel_rows": [
+      {
+        "group_id": "E1_2seed_512",
+        "label": "E1 (2-Seed, 512)",
+        "n_trajectories": 512,
+        "purchase_count": 481,
+        "non_buy_count": 31,
+        "success_count": 312,
+        "wrong_buy_count": 125,
+        "target_fail_count": 44,
+        "p_buy_pct": 93.95,
+        "p_non_buy_pct": 6.05,
+        "p_success_pct": 60.94,
+        "p_success_given_buy_pct": 64.86,
+        "p_wrong_buy_given_buy_pct": 25.99,
+        "p_target_fail_given_buy_pct": 9.15,
+        "target_reach_count": 371,
+        "p_reach_target_pct": 72.46,
+        "p_buy_given_reach_target_pct": 97.3,
+        "p_success_given_reach_target_pct": 83.29,
+        "equivalent_substitute_success_count": 3
+      },
+      {
+        "group_id": "A4a_2seed_512",
+        "label": "E1-A4a (2-Seed, 512)",
+        "n_trajectories": 512,
+        "purchase_count": 485,
+        "non_buy_count": 27,
+        "success_count": 320,
+        "wrong_buy_count": 122,
+        "target_fail_count": 43,
+        "p_buy_pct": 94.73,
+        "p_non_buy_pct": 5.27,
+        "p_success_pct": 62.5,
+        "p_success_given_buy_pct": 65.98,
+        "p_wrong_buy_given_buy_pct": 25.15,
+        "p_target_fail_given_buy_pct": 8.87,
+        "target_reach_count": 373,
+        "p_reach_target_pct": 72.85,
+        "p_buy_given_reach_target_pct": 97.59,
+        "p_success_given_reach_target_pct": 85.25,
+        "equivalent_substitute_success_count": 2
+      },
+      {
+        "group_id": "M1_Final_2seed_512",
+        "label": "M1-Final (2-Seed, 512)",
+        "n_trajectories": 512,
+        "purchase_count": 404,
+        "non_buy_count": 108,
+        "success_count": 297,
+        "wrong_buy_count": 63,
+        "target_fail_count": 44,
+        "p_buy_pct": 78.91,
+        "p_non_buy_pct": 21.09,
+        "p_success_pct": 58.01,
+        "p_success_given_buy_pct": 73.51,
+        "p_wrong_buy_given_buy_pct": 15.59,
+        "p_target_fail_given_buy_pct": 10.89,
+        "target_reach_count": 371,
+        "p_reach_target_pct": 72.46,
+        "p_buy_given_reach_target_pct": 91.37,
+        "p_success_given_reach_target_pct": 78.71,
+        "equivalent_substitute_success_count": 5
+      },
+      {
+        "group_id": "M2_Final_2seed_512",
+        "label": "M2-Final* (2-Seed, 512)",
+        "n_trajectories": 512,
+        "purchase_count": 396,
+        "non_buy_count": 116,
+        "success_count": 299,
+        "wrong_buy_count": 66,
+        "target_fail_count": 31,
+        "p_buy_pct": 77.34,
+        "p_non_buy_pct": 22.66,
+        "p_success_pct": 58.4,
+        "p_success_given_buy_pct": 75.51,
+        "p_wrong_buy_given_buy_pct": 16.67,
+        "p_target_fail_given_buy_pct": 7.83,
+        "target_reach_count": 363,
+        "p_reach_target_pct": 70.9,
+        "p_buy_given_reach_target_pct": 90.63,
+        "p_success_given_reach_target_pct": 81.27,
+        "equivalent_substitute_success_count": 4
+      },
+      {
+        "group_id": "E0_S1_256",
+        "label": "E0-Base (S1, 256)",
+        "n_trajectories": 256,
+        "purchase_count": 210,
+        "non_buy_count": 46,
+        "success_count": 132,
+        "wrong_buy_count": 54,
+        "target_fail_count": 24,
+        "p_buy_pct": 82.03,
+        "p_non_buy_pct": 17.97,
+        "p_success_pct": 51.56,
+        "p_success_given_buy_pct": 62.86,
+        "p_wrong_buy_given_buy_pct": 25.71,
+        "p_target_fail_given_buy_pct": 11.43,
+        "target_reach_count": 178,
+        "p_reach_target_pct": 69.53,
+        "p_buy_given_reach_target_pct": 89.33,
+        "p_success_given_reach_target_pct": 73.6,
+        "equivalent_substitute_success_count": 1
+      },
+      {
+        "group_id": "E1_S1_256",
+        "label": "E1 (S1, 256)",
+        "n_trajectories": 256,
+        "purchase_count": 240,
+        "non_buy_count": 16,
+        "success_count": 155,
+        "wrong_buy_count": 66,
+        "target_fail_count": 19,
+        "p_buy_pct": 93.75,
+        "p_non_buy_pct": 6.25,
+        "p_success_pct": 60.55,
+        "p_success_given_buy_pct": 64.58,
+        "p_wrong_buy_given_buy_pct": 27.5,
+        "p_target_fail_given_buy_pct": 7.92,
+        "target_reach_count": 181,
+        "p_reach_target_pct": 70.7,
+        "p_buy_given_reach_target_pct": 97.79,
+        "p_success_given_reach_target_pct": 85.08,
+        "equivalent_substitute_success_count": 1
+      },
+      {
+        "group_id": "A4a_S1_256",
+        "label": "E1-A4a (S1, 256)",
+        "n_trajectories": 256,
+        "purchase_count": 244,
+        "non_buy_count": 12,
+        "success_count": 156,
+        "wrong_buy_count": 66,
+        "target_fail_count": 22,
+        "p_buy_pct": 95.31,
+        "p_non_buy_pct": 4.69,
+        "p_success_pct": 60.94,
+        "p_success_given_buy_pct": 63.93,
+        "p_wrong_buy_given_buy_pct": 27.05,
+        "p_target_fail_given_buy_pct": 9.02,
+        "target_reach_count": 182,
+        "p_reach_target_pct": 71.09,
+        "p_buy_given_reach_target_pct": 98.9,
+        "p_success_given_reach_target_pct": 85.71,
+        "equivalent_substitute_success_count": 0
+      },
+      {
+        "group_id": "M1_31_S1_256",
+        "label": "M1-31 (S1, 256)",
+        "n_trajectories": 256,
+        "purchase_count": 214,
+        "non_buy_count": 42,
+        "success_count": 147,
+        "wrong_buy_count": 45,
+        "target_fail_count": 22,
+        "p_buy_pct": 83.59,
+        "p_non_buy_pct": 16.41,
+        "p_success_pct": 57.42,
+        "p_success_given_buy_pct": 68.69,
+        "p_wrong_buy_given_buy_pct": 21.03,
+        "p_target_fail_given_buy_pct": 10.28,
+        "target_reach_count": 183,
+        "p_reach_target_pct": 71.48,
+        "p_buy_given_reach_target_pct": 92.9,
+        "p_success_given_reach_target_pct": 79.78,
+        "equivalent_substitute_success_count": 1
+      },
+      {
+        "group_id": "M2_30_S1_256",
+        "label": "M2-30 (S1, 256)",
+        "n_trajectories": 256,
+        "purchase_count": 213,
+        "non_buy_count": 43,
+        "success_count": 152,
+        "wrong_buy_count": 40,
+        "target_fail_count": 21,
+        "p_buy_pct": 83.2,
+        "p_non_buy_pct": 16.8,
+        "p_success_pct": 59.38,
+        "p_success_given_buy_pct": 71.36,
+        "p_wrong_buy_given_buy_pct": 18.78,
+        "p_target_fail_given_buy_pct": 9.86,
+        "target_reach_count": 182,
+        "p_reach_target_pct": 71.09,
+        "p_buy_given_reach_target_pct": 93.96,
+        "p_success_given_reach_target_pct": 82.42,
+        "equivalent_substitute_success_count": 2
+      },
+      {
+        "group_id": "M1_Final_S1_256",
+        "label": "M1-Final (S1, 256)",
+        "n_trajectories": 256,
+        "purchase_count": 202,
+        "non_buy_count": 54,
+        "success_count": 155,
+        "wrong_buy_count": 28,
+        "target_fail_count": 19,
+        "p_buy_pct": 78.91,
+        "p_non_buy_pct": 21.09,
+        "p_success_pct": 60.55,
+        "p_success_given_buy_pct": 76.73,
+        "p_wrong_buy_given_buy_pct": 13.86,
+        "p_target_fail_given_buy_pct": 9.41,
+        "target_reach_count": 186,
+        "p_reach_target_pct": 72.66,
+        "p_buy_given_reach_target_pct": 92.47,
+        "p_success_given_reach_target_pct": 82.26,
+        "equivalent_substitute_success_count": 2
+      },
+      {
+        "group_id": "M2_Final_S1_256",
+        "label": "M2-Final* (S1, 256)",
+        "n_trajectories": 256,
+        "purchase_count": 202,
+        "non_buy_count": 54,
+        "success_count": 145,
+        "wrong_buy_count": 38,
+        "target_fail_count": 19,
+        "p_buy_pct": 78.91,
+        "p_non_buy_pct": 21.09,
+        "p_success_pct": 56.64,
+        "p_success_given_buy_pct": 71.78,
+        "p_wrong_buy_given_buy_pct": 18.81,
+        "p_target_fail_given_buy_pct": 9.41,
+        "target_reach_count": 181,
+        "p_reach_target_pct": 70.7,
+        "p_buy_given_reach_target_pct": 92.27,
+        "p_success_given_reach_target_pct": 80.11,
+        "equivalent_substitute_success_count": 0
+      },
+      {
+        "group_id": "E1_S2_256",
+        "label": "E1 (S2, 256)",
+        "n_trajectories": 256,
+        "purchase_count": 241,
+        "non_buy_count": 15,
+        "success_count": 157,
+        "wrong_buy_count": 59,
+        "target_fail_count": 25,
+        "p_buy_pct": 94.14,
+        "p_non_buy_pct": 5.86,
+        "p_success_pct": 61.33,
+        "p_success_given_buy_pct": 65.15,
+        "p_wrong_buy_given_buy_pct": 24.48,
+        "p_target_fail_given_buy_pct": 10.37,
+        "target_reach_count": 190,
+        "p_reach_target_pct": 74.22,
+        "p_buy_given_reach_target_pct": 96.84,
+        "p_success_given_reach_target_pct": 81.58,
+        "equivalent_substitute_success_count": 2
+      },
+      {
+        "group_id": "A4a_S2_256",
+        "label": "E1-A4a (S2, 256)",
+        "n_trajectories": 256,
+        "purchase_count": 241,
+        "non_buy_count": 15,
+        "success_count": 164,
+        "wrong_buy_count": 56,
+        "target_fail_count": 21,
+        "p_buy_pct": 94.14,
+        "p_non_buy_pct": 5.86,
+        "p_success_pct": 64.06,
+        "p_success_given_buy_pct": 68.05,
+        "p_wrong_buy_given_buy_pct": 23.24,
+        "p_target_fail_given_buy_pct": 8.71,
+        "target_reach_count": 191,
+        "p_reach_target_pct": 74.61,
+        "p_buy_given_reach_target_pct": 96.34,
+        "p_success_given_reach_target_pct": 84.82,
+        "equivalent_substitute_success_count": 2
+      },
+      {
+        "group_id": "M1_Final_S2_256",
+        "label": "M1-Final (S2, 256)",
+        "n_trajectories": 256,
+        "purchase_count": 202,
+        "non_buy_count": 54,
+        "success_count": 142,
+        "wrong_buy_count": 35,
+        "target_fail_count": 25,
+        "p_buy_pct": 78.91,
+        "p_non_buy_pct": 21.09,
+        "p_success_pct": 55.47,
+        "p_success_given_buy_pct": 70.3,
+        "p_wrong_buy_given_buy_pct": 17.33,
+        "p_target_fail_given_buy_pct": 12.38,
+        "target_reach_count": 185,
+        "p_reach_target_pct": 72.27,
+        "p_buy_given_reach_target_pct": 90.27,
+        "p_success_given_reach_target_pct": 75.14,
+        "equivalent_substitute_success_count": 3
+      },
+      {
+        "group_id": "M2_Final_S2_256",
+        "label": "M2-Final (S2, 256)",
+        "n_trajectories": 256,
+        "purchase_count": 194,
+        "non_buy_count": 62,
+        "success_count": 154,
+        "wrong_buy_count": 28,
+        "target_fail_count": 12,
+        "p_buy_pct": 75.78,
+        "p_non_buy_pct": 24.22,
+        "p_success_pct": 60.16,
+        "p_success_given_buy_pct": 79.38,
+        "p_wrong_buy_given_buy_pct": 14.43,
+        "p_target_fail_given_buy_pct": 6.19,
+        "target_reach_count": 182,
+        "p_reach_target_pct": 71.09,
+        "p_buy_given_reach_target_pct": 89.01,
+        "p_success_given_reach_target_pct": 82.42,
+        "equivalent_substitute_success_count": 4
+      }
+    ],
+    "selection_effect_diagnostics": {
+      "e1_s1_vs_m1_final_s1": {
+        "cand_bought_n": 202,
+        "e1_r_succ_on_cand_bought_pct": 65.35,
+        "cand_r_succ_on_cand_bought_pct": 76.73,
+        "cand_abstained_n": 54,
+        "e1_r_succ_on_cand_abstained_pct": 42.59,
+        "e1_wrong_buy_on_cand_abstained_pct": 38.89
+      },
+      "e1_s2_vs_m1_final_s2": {
+        "cand_bought_n": 202,
+        "e1_r_succ_on_cand_bought_pct": 65.84,
+        "cand_r_succ_on_cand_bought_pct": 70.3,
+        "cand_abstained_n": 54,
+        "e1_r_succ_on_cand_abstained_pct": 44.44,
+        "e1_wrong_buy_on_cand_abstained_pct": 37.04
+      },
+      "e1_s1_vs_m2_final_s1": {
+        "cand_bought_n": 202,
+        "e1_r_succ_on_cand_bought_pct": 63.37,
+        "cand_r_succ_on_cand_bought_pct": 71.78,
+        "cand_abstained_n": 54,
+        "e1_r_succ_on_cand_abstained_pct": 50.0,
+        "e1_wrong_buy_on_cand_abstained_pct": 29.63
+      },
+      "e1_s2_vs_m2_final_s2": {
+        "cand_bought_n": 194,
+        "e1_r_succ_on_cand_bought_pct": 65.98,
+        "cand_r_succ_on_cand_bought_pct": 79.38,
+        "cand_abstained_n": 62,
+        "e1_r_succ_on_cand_abstained_pct": 46.77,
+        "e1_wrong_buy_on_cand_abstained_pct": 33.87
+      }
+    }
+  },
+  "cross_review_3_2_detail_page_and_item1_priors": {
+    "Phase1-Frozen-2659": {
+      "n_records": 2659,
+      "target_detail_supervised": {
+        "purchase_closure": 2654,
+        "exit_any": 13,
+        "subpage_inspection_click": 177,
+        "option_selection": 3366
+      },
+      "non_target_detail_supervised": {
+        "purchase_closure": 1,
+        "exit_any": 69,
+        "exit_to_list": 11,
+        "exit_to_search": 58,
+        "subpage_inspection_click": 31,
+        "option_selection": 29
+      },
+      "detail_masked_by_target": {},
+      "first_visited_item1_positional_prior": {
+        "records_with_supervised_item1_detail": 2578,
+        "outcomes": {
+          "supervised_buy_item1": 2499,
+          "supervised_exit_item1": 68,
+          "supervised_partial_stay_option_patch_item1": 11
+        },
+        "buy_pct": 96.94,
+        "exit_pct": 2.64,
+        "partial_stay_pct": 0.43,
+        "item1_buy_to_exit_ratio": 36.75,
+        "first_supervised_action_on_item1": {
+          "option_selection": 2438,
+          "subpage_inspection_click": 116,
+          "exit_target_or_reasonable_item": 2,
+          "exit_mismatched_item_to_search": 19,
+          "exit_mismatched_item_to_list": 3
+        }
+      }
+    },
+    "View3-A4a-rev1": {
+      "n_records": 119,
+      "target_detail_supervised": {
+        "purchase_closure": 96,
+        "exit_any": 0,
+        "subpage_inspection_click": 14,
+        "option_selection": 136
+      },
+      "non_target_detail_supervised": {
+        "purchase_closure": 0,
+        "exit_any": 11,
+        "exit_to_list": 6,
+        "exit_to_search": 5,
+        "subpage_inspection_click": 5,
+        "option_selection": 0
+      },
+      "detail_masked_by_target": {
+        "target_item": {
+          "subpage_inspection_click": 26,
+          "purchase_closure": 5,
+          "option_selection": 22
+        },
+        "non_target_item": {
+          "subpage_inspection_click": 1,
+          "exit_mismatched_item_to_list": 2
+        }
+      },
+      "first_visited_item1_positional_prior": {
+        "records_with_supervised_item1_detail": 91,
+        "outcomes": {
+          "supervised_exit_item1": 10,
+          "supervised_buy_item1": 68,
+          "supervised_partial_stay_option_patch_item1": 13
+        },
+        "buy_pct": 74.73,
+        "exit_pct": 10.99,
+        "partial_stay_pct": 14.29,
+        "item1_buy_to_exit_ratio": 6.8,
+        "first_supervised_action_on_item1": {
+          "exit_mismatched_item_to_list": 6,
+          "subpage_inspection_click": 11,
+          "option_selection": 72,
+          "exit_mismatched_item_to_search": 2
+        }
+      }
+    },
+    "View-A4b-Primary-rev1": {
+      "n_records": 248,
+      "target_detail_supervised": {
+        "purchase_closure": 184,
+        "exit_any": 0,
+        "subpage_inspection_click": 18,
+        "option_selection": 262
+      },
+      "non_target_detail_supervised": {
+        "purchase_closure": 0,
+        "exit_any": 72,
+        "exit_to_list": 50,
+        "exit_to_search": 22,
+        "subpage_inspection_click": 9,
+        "option_selection": 7
+      },
+      "detail_masked_by_target": {
+        "target_item": {
+          "option_selection": 36,
+          "subpage_inspection_click": 31,
+          "purchase_closure": 8,
+          "exit_target_or_reasonable_item": 5
+        },
+        "non_target_item": {
+          "subpage_inspection_click": 2,
+          "exit_mismatched_item_to_list": 3,
+          "exit_mismatched_item_to_search": 14,
+          "option_selection": 5
+        }
+      },
+      "first_visited_item1_positional_prior": {
+        "records_with_supervised_item1_detail": 177,
+        "outcomes": {
+          "supervised_partial_stay_option_patch_item1": 27,
+          "supervised_exit_item1": 67,
+          "supervised_buy_item1": 83
+        },
+        "buy_pct": 46.89,
+        "exit_pct": 37.85,
+        "partial_stay_pct": 15.25,
+        "item1_buy_to_exit_ratio": 1.239,
+        "first_supervised_action_on_item1": {
+          "option_selection": 100,
+          "subpage_inspection_click": 14,
+          "exit_mismatched_item_to_list": 46,
+          "exit_mismatched_item_to_search": 17
+        }
+      }
+    }
+  },
+  "cross_review_3_3_union_and_stubborn_core": {
+    "n_dev_tasks": 256,
+    "s1_7model_oracle_union": {
+      "count": 226,
+      "pct": 88.28
+    },
+    "all_11runs_oracle_union": {
+      "count": 237,
+      "pct": 92.58
+    },
+    "s1_30_stubborn_core": {
+      "count": 30,
+      "solved_in_existing_s2_count": 11,
+      "solved_in_s2_details": [
+        {
+          "task_id": "940081924857",
+          "dev_seq": "D006",
+          "is_multi_opt": true,
+          "s2_solvers": [
+            "a4a_s2"
+          ]
+        },
+        {
+          "task_id": "798983721712",
+          "dev_seq": "D022",
+          "is_multi_opt": false,
+          "s2_solvers": [
+            "e1_s2",
+            "m2_final_s2"
+          ]
+        },
+        {
+          "task_id": "896491763606",
+          "dev_seq": "D055",
+          "is_multi_opt": false,
+          "s2_solvers": [
+            "m2_final_s2"
+          ]
+        },
+        {
+          "task_id": "40630109508",
+          "dev_seq": "D070",
+          "is_multi_opt": false,
+          "s2_solvers": [
+            "m1_final_s2"
+          ]
+        },
+        {
+          "task_id": "586202716632",
+          "dev_seq": "D098",
+          "is_multi_opt": false,
+          "s2_solvers": [
+            "e1_s2",
+            "a4a_s2"
+          ]
+        },
+        {
+          "task_id": "771722702696",
+          "dev_seq": "D114",
+          "is_multi_opt": false,
+          "s2_solvers": [
+            "a4a_s2"
+          ]
+        },
+        {
+          "task_id": "819280760840",
+          "dev_seq": "D154",
+          "is_multi_opt": false,
+          "s2_solvers": [
+            "e1_s2",
+            "a4a_s2",
+            "m2_final_s2"
+          ]
+        },
+        {
+          "task_id": "630219253169",
+          "dev_seq": "D166",
+          "is_multi_opt": false,
+          "s2_solvers": [
+            "m2_final_s2"
+          ]
+        },
+        {
+          "task_id": "901038200378",
+          "dev_seq": "D222",
+          "is_multi_opt": true,
+          "s2_solvers": [
+            "m1_final_s2",
+            "m2_final_s2"
+          ]
+        },
+        {
+          "task_id": "814668508783",
+          "dev_seq": "D243",
+          "is_multi_opt": true,
+          "s2_solvers": [
+            "m2_final_s2"
+          ]
+        },
+        {
+          "task_id": "940439182172",
+          "dev_seq": "D253",
+          "is_multi_opt": false,
+          "s2_solvers": [
+            "e1_s2",
+            "m2_final_s2"
+          ]
+        }
+      ],
+      "static_blind_kw0_bm25_top5_count": 27,
+      "static_blind_kw0_bm25_rank1_count": 15,
+      "student_e1_s1_actual_p1_recalled_count": 27,
+      "any_s1_model_actual_p1_recalled_count": 30,
+      "any_s1_model_reached_target_count": 22,
+      "single_opt_count": 17,
+      "multi_opt_count": 13
+    },
+    "all_11runs_19_stubborn_core": {
+      "count": 19,
+      "pct": 7.42,
+      "task_ids": [
+        "612865296386",
+        "641980176246",
+        "941766010655",
+        "852821209447",
+        "868369165780",
+        "770453056890",
+        "694597987626",
+        "638794206068",
+        "764018443438",
+        "704856480883",
+        "875195500331",
+        "579165017066",
+        "640229521671",
+        "738050144680",
+        "20185053190",
+        "663466370511",
+        "846469488362",
+        "740350011254",
+        "902281949891"
+      ],
+      "single_opt_count": 9,
+      "multi_opt_count": 10,
+      "static_blind_kw0_bm25_top5_count": 17,
+      "any_11run_actual_p1_recalled_count": 19,
+      "any_11run_reached_target_count": 17
+    }
+  },
+  "cross_review_4_roadmap_cleaning_arithmetic": {
+    "baseline_view_a4b": {
+      "total_records": 248,
+      "records_with_supervised_buy": 184,
+      "records_with_supervised_buy_pct": 74.19,
+      "records_without_supervised_buy": 64,
+      "product_detail_supervised_buys": 184,
+      "product_detail_supervised_exits": 72,
+      "product_detail_buy_to_exit_ratio": 2.5556
+    },
+    "exact_decomposition_of_64_no_buy_records": {
+      "formal_B_Exit_alpha_count": 8,
+      "other_exit_without_buy_count": 3,
+      "total_chain4_exit_without_buy_count": 11,
+      "other_local_patches_without_exit_or_buy_count": 53,
+      "formal_B_Exit_alpha_records": [
+        {
+          "record_id": "sftv2_a32_alpha_case_a32_009",
+          "task_id": "927990441178",
+          "data_origin": "teacher_alpha",
+          "sample_type": "single_step_patch",
+          "is_formal_B_Exit_alpha": true,
+          "pd_exits_in_record": 1,
+          "supervised_action_classes": [
+            "exit_mismatched_item_to_list"
+          ]
+        },
+        {
+          "record_id": "sftv2_a32_alpha_case_a32_010",
+          "task_id": "889647289756",
+          "data_origin": "teacher_alpha",
+          "sample_type": "single_step_patch",
+          "is_formal_B_Exit_alpha": true,
+          "pd_exits_in_record": 1,
+          "supervised_action_classes": [
+            "exit_mismatched_item_to_search"
+          ]
+        },
+        {
+          "record_id": "sftv2_a32_alpha_case_a32_043",
+          "task_id": "761850470369",
+          "data_origin": "teacher_alpha",
+          "sample_type": "single_step_patch",
+          "is_formal_B_Exit_alpha": true,
+          "pd_exits_in_record": 1,
+          "supervised_action_classes": [
+            "exit_mismatched_item_to_list"
+          ]
+        },
+        {
+          "record_id": "sftv2_a32_alpha_case_a32_044",
+          "task_id": "942698504197",
+          "data_origin": "teacher_alpha",
+          "sample_type": "single_step_patch",
+          "is_formal_B_Exit_alpha": true,
+          "pd_exits_in_record": 1,
+          "supervised_action_classes": [
+            "exit_mismatched_item_to_list"
+          ]
+        },
+        {
+          "record_id": "sftv2_a32_alpha_case_a32_045",
+          "task_id": "918565703445",
+          "data_origin": "teacher_alpha",
+          "sample_type": "single_step_patch",
+          "is_formal_B_Exit_alpha": true,
+          "pd_exits_in_record": 1,
+          "supervised_action_classes": [
+            "exit_mismatched_item_to_list"
+          ]
+        },
+        {
+          "record_id": "sftv2_a32_alpha_case_a32_098",
+          "task_id": "842810182741",
+          "data_origin": "teacher_alpha",
+          "sample_type": "single_step_patch",
+          "is_formal_B_Exit_alpha": true,
+          "pd_exits_in_record": 1,
+          "supervised_action_classes": [
+            "exit_mismatched_item_to_search"
+          ]
+        },
+        {
+          "record_id": "sftv2_a32_alpha_case_a32_099",
+          "task_id": "937651776476",
+          "data_origin": "teacher_alpha",
+          "sample_type": "single_step_patch",
+          "is_formal_B_Exit_alpha": true,
+          "pd_exits_in_record": 1,
+          "supervised_action_classes": [
+            "exit_mismatched_item_to_list"
+          ]
+        },
+        {
+          "record_id": "sftv2_a32_alpha_case_a32_100",
+          "task_id": "802907306639",
+          "data_origin": "teacher_alpha",
+          "sample_type": "single_step_patch",
+          "is_formal_B_Exit_alpha": true,
+          "pd_exits_in_record": 1,
+          "supervised_action_classes": [
+            "exit_mismatched_item_to_list"
+          ]
+        }
+      ],
+      "other_exit_without_buy_records": [
+        {
+          "record_id": "sftv2_a31_hist_hist_a31_040",
+          "task_id": "710304047492",
+          "data_origin": "historical_tier1_v22_reprojected",
+          "sample_type": "historical_anchor_v22_reprojected",
+          "is_formal_B_Exit_alpha": false,
+          "pd_exits_in_record": 2,
+          "supervised_action_classes": [
+            "query_initial_search",
+            "list_initial_selection",
+            "exit_mismatched_item_to_search",
+            "query_rewrite_effective",
+            "exit_mismatched_item_to_search",
+            "query_rewrite_effective",
+            "option_selection"
+          ]
+        },
+        {
+          "record_id": "sftv2_a32_delta_case_a32_084",
+          "task_id": "941038135245",
+          "data_origin": "teacher_delta",
+          "sample_type": "multi_step_recovery",
+          "is_formal_B_Exit_alpha": false,
+          "pd_exits_in_record": 1,
+          "supervised_action_classes": [
+            "exit_mismatched_item_to_list",
+            "list_reselection_after_exit",
+            "option_selection",
+            "option_selection"
+          ]
+        },
+        {
+          "record_id": "sftv2_a32_hist_hist_a32_mp_16",
+          "task_id": "916597152503",
+          "data_origin": "historical_tier1_v22_reprojected",
+          "sample_type": "historical_anchor_v22_reprojected",
+          "is_formal_B_Exit_alpha": false,
+          "pd_exits_in_record": 1,
+          "supervised_action_classes": [
+            "query_initial_search",
+            "list_initial_selection",
+            "exit_mismatched_item_to_list",
+            "list_reselection_after_exit",
+            "option_selection",
+            "option_selection"
+          ]
+        }
+      ]
+    },
+    "counterfactual_delete_8_formal_B_Exit_alpha": {
+      "remaining_records": 240,
+      "with_buy_pct": 76.67,
+      "remaining_pd_exits": 64,
+      "new_buy_to_exit_ratio": 2.875
+    },
+    "counterfactual_delete_all_11_exit_without_buy": {
+      "remaining_records": 237,
+      "with_buy_pct": 77.64,
+      "remaining_pd_exits_actual": 60,
+      "new_buy_to_exit_ratio_actual": 3.0667,
+      "new_buy_to_exit_ratio_assuming_1_exit_each": 3.0164
+    },
+    "arithmetic_conclusion": "Deleting 8 formal B_Exit_alpha (or all 11 exit-without-buy records) only raises supervised-buy record share from 74.19% to 76.67% (or 77.64%, far below 90%) and only shifts product-detail Buy:Exit from 2.56:1 to 2.88:1 (or 3.07:1 / 3.02:1, far below 8:1-10:1). Moreover, 53 of the 64 no-buy records are A-alpha/C-alpha local positive patches or masked-final-buy multi-step recoveries that do NOT supervise abstention."
+  },
+  "cross_review_2_engineering_and_metric_reconciliation": {
+    "nll_267_vs_heldout_19": {
+      "common_267_composition": {
+        "View3_shared": 119,
+        "A3_2_new_M1_trained": 129,
+        "Heldout_19_unseen_all_models": 19,
+        "total": 267
+      },
+      "clarification": "Only Heldout-19 (19 tasks, 4,527 supervised tokens) is strictly held out from all trained models (E1, A4a, M1, M2); the 267-task set is the common teacher-forced NLL diagnostic set."
+    },
+    "cos_sim_0_3921_provenance": {
+      "measured_in": "Stage A4b isolated CUDA gradient-parity experiment (a4b-diag-l4-v2, 4 real samples, Qwen3-8B BF16 + E1 adapter, TRL 1.12.0 async OffloadActivations + use_reentrant=False vs exact reference)",
+      "a4a_relationship": "Indirect code-path & telemetry inference (A4a ran under the same TRL 1.12.0 async offload flag and exhibited elevated grad_norm 3.45-9.19 hitting clip=1.0 and 7.4x EOS NLL rise, but step-by-step gradient cosine similarity was not directly measured during A4a training)."
+    },
+    "straight_4step_14_5_vs_no_exit_direct_23_8": {
+      "Phase1_Frozen_2659": {
+        "strict_4step_pct": 70.7,
+        "no_exit_no_rewrite_direct_buy_pct": 94.51
+      },
+      "View3_A4a_rev1": {
+        "strict_4step_count": 31,
+        "strict_4step_pct": 26.05,
+        "no_exit_no_rewrite_direct_buy_count": 54,
+        "no_exit_no_rewrite_direct_buy_pct": 45.38
+      },
+      "View_A4b_Primary_rev1": {
+        "strict_4step_count": 36,
+        "strict_4step_pct": 14.52,
+        "no_exit_no_rewrite_direct_buy_count": 59,
+        "no_exit_no_rewrite_direct_buy_pct": 23.79
+      }
+    },
+    "m2_tail_sampling_reconciliation": {
+      "steps_1_to_90_exact": {
+        "samples": 714,
+        "supervised_tokens": 259326,
+        "epochs_exact": 6.0
+      },
+      "steps_91_to_93_tail": {
+        "samples": 24,
+        "supervised_tokens": 8196,
+        "note": "optimizer_steps.jsonl records exact batch token totals (3007, 2906, 2283) -> exact total 267,522 tokens, but does not log per-batch record_ids; per-capability/action exposures using 738/119 = 6.2017x are labeled as epoch-average estimates."
+      },
+      "action_exposure_estimates_and_bounds": {
+        "purchase_closure": {
+          "per_epoch_turns": 96,
+          "exact_6_full_epochs_turns": 576,
+          "uniform_6_2017_estimate": 595.4,
+          "min_possible_exact": 577,
+          "max_possible_if_1_per_rec": 600
+        },
+        "exit_mismatched_item_to_list": {
+          "per_epoch_turns": 6,
+          "exact_6_full_epochs_turns": 36,
+          "uniform_6_2017_estimate": 37.2,
+          "min_possible_exact": 36,
+          "max_possible_if_1_per_rec": 42
+        },
+        "exit_mismatched_item_to_search": {
+          "per_epoch_turns": 5,
+          "exact_6_full_epochs_turns": 30,
+          "uniform_6_2017_estimate": 31.0,
+          "min_possible_exact": 30,
+          "max_possible_if_1_per_rec": 35
+        },
+        "subpage_inspection_click": {
+          "per_epoch_turns": 19,
+          "exact_6_full_epochs_turns": 114,
+          "uniform_6_2017_estimate": 117.8,
+          "min_possible_exact": 114,
+          "max_possible_if_1_per_rec": 133
+        },
+        "query_initial_search": {
+          "per_epoch_turns": 68,
+          "exact_6_full_epochs_turns": 408,
+          "uniform_6_2017_estimate": 421.7,
+          "min_possible_exact": 408,
+          "max_possible_if_1_per_rec": 432
+        },
+        "query_rewrite_effective": {
+          "per_epoch_turns": 24,
+          "exact_6_full_epochs_turns": 144,
+          "uniform_6_2017_estimate": 148.8,
+          "min_possible_exact": 144,
+          "max_possible_if_1_per_rec": 168
+        }
+      }
+    },
+    "cross_report_metric_nuances": {
+      "terminal_4class_wrong_buy": "100% identical across A4c and Retrospective on all 11 runs; differs by 1/512 episode on A4a S2 in A4b (task 699412033778: A4a bought target 699412033778 with r_option=0.5; A4c/Retrospective correctly classify as target_item_purchase_failure [WB=56/256, 2-seed 23.83%], whereas A4b's Page-1 regex missed target entry and counted WB=57/256 [2-seed 24.02%]).",
+      "first_search_price_noise": "A4b/A4c report raw PRICE_NOISE_RE hits (e.g. M1-Final S1 109/256 = 42.58%, 2-seed 41.41%); Retrospective separately reports raw regex hits and semantic price noise excluding physical unit ranges like 25-45kg (M1-Final S1 108/256 = 42.19%, 2-seed 41.02%).",
+      "repeat_subpage_clicks": "Identical on 8 of 11 runs; differs slightly on M1-31 S1 (35 in A4c vs 30 in Retro), M1-Final S2 (152 vs 149; 2-seed mean 154.5 vs 153.0), and M2-Final S2 (142 vs 132; 2-seed mean 128.5 vs 123.5) because M4's subpage invalid-action prompt contains the literal substring '\"buy now\"', which caused Retrospective's line-217 heuristic ('\"buy now\"' in pre_obs.lower()) to reset cur_item on subpage return turns after an M4 subpage block. A4b/A4c's page_before=='product_detail' tracker (35 / 154.5 / 128.5) is the exact physical repeat count.",
+      "thought_vs_action_token_split": {
+        "View3-A4a-rev1": {
+          "authoritative_sft_v2_data_spans": {
+            "supervised_turns": 484,
+            "total_supervised_tokens": 43221,
+            "thought_tokens": 36347,
+            "action_tokens": 6390,
+            "eos_tokens": 484,
+            "total_input_tokens": 555886
+          },
+          "retrospective_profile_regex_split": {
+            "supervised_turns": 484,
+            "total_supervised_tokens": 43221,
+            "thought_tokens": 35863,
+            "action_tokens": 6874,
+            "eos_tokens": 484
+          },
+          "reason": "Total supervised tokens and EOS tokens match 100% identically; sft_v2_data.py splits at content.rfind('Action:') (keeping the preceding newline ~1 tok/turn in thought_span), whereas 01_build_training_data_profiles.py attached the preceding newline to action_str."
+        },
+        "View-A4b-Primary-rev1": {
+          "authoritative_sft_v2_data_spans": {
+            "supervised_turns": 989,
+            "total_supervised_tokens": 98022,
+            "thought_tokens": 83797,
+            "action_tokens": 13236,
+            "eos_tokens": 989,
+            "total_input_tokens": 1317159
+          },
+          "retrospective_profile_regex_split": {
+            "supervised_turns": 989,
+            "total_supervised_tokens": 98022,
+            "thought_tokens": 82809,
+            "action_tokens": 14224,
+            "eos_tokens": 989
+          },
+          "reason": "Total supervised tokens and EOS tokens match 100% identically; sft_v2_data.py splits at content.rfind('Action:') (keeping the preceding newline ~1 tok/turn in thought_span), whereas 01_build_training_data_profiles.py attached the preceding newline to action_str."
+        }
+      }
+    }
+  }
+}

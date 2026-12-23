@@ -485,3 +485,13 @@
 - **Open decisions**：严格停止于 **Stage A Final Closeout Review Gate**（Stage A 离线 SFT 永久关闭），等待负责人审批 Stage C Online RL 初始策略（推荐 `A4d-Final` 主起点 + 冻结 `E1` 锚点对照）与 Harness 版本（V2.2 vs V2.3）授权。
 - **Deviation from DESIGN.md**：None（Phase I 冻结合同与 TEST/Fresh Holdout 零改动、零接触）。
 - **Next command**：等待负责人审阅双 ZIP 交付并下达 Stage C Online RL 授权指令。
+
+
+### 2026-12-23 · Antigravity → 项目负责人 · Stage A4d Rev 1.1 补充：`A4d-Step31`（Epoch 1 / Checkpoint 1）双种子 512 轨本地 MLX 8-bit 评测与收官交付更新
+
+- **Implemented**：
+  - 按负责人指令于北京时间 `2026-12-23 03:00` 准点启动 `a4d_final_formal_lossless_v1` 的 Epoch 1 权重 `step_031`（SHA-256 `b1ca2131...`，`‖ΔW‖₂ = 0.281105`，`∑lr = 1.4777e-4`）本地 MLX 8-bit 转换（`qwen3-8b-e1-a4d-step031-mlx-q8`，核验与 `E1`/`A4d-Final` 均不同）及双种子 512 轨评测，全程采用 **`15 分钟 GPU + 10 分钟散热`**（`--thermal-rest-interval-s 900 --thermal-rest-duration-s 600`，轮内 6+5=11 次冷却 + 10 分钟跨轮冷却，总墙钟 `5h 08m 29s`，0 基础设施错，0 热告警，0 Colab GPU 消耗）。
+  - **核心实测结果（`A4d-Step31` 双种子 512 轨）**：**`R_succ = 64.06% (328/512)`**（S1 `63.67%` / S2 `64.45%`, CI `[58.98%, 69.14%]`）、**`BothWin = 131`**（全 Stage A 最高）、`Pass@2 = 197`、**`NonBuy = 6.25%`**（S1/S2 均为 `6.25%`）、`WrongBuy = 21.09%`、**`multi_opt = 53.23%`**（相对 `E1` `+11.29 pp` 显著, CI `[+2.42, +20.16]`）、**`single_opt = 67.53%`**、**`repeat_same_subpage_clicks = 26.0 / 256`**（S1=33/S2=19，较 `A4d-Final 45.0` 降低 `-42.2%`）、`E1稳胜120→NB = 4/2`（保持率 `89.6%`）、`T0PN = 25.20% (129/512)`。
+  - 升级全量分析、5 组图表与交互浏览器至 **9 模型 / 15 运行（3,840 轨）**，更新收官报告、Stage A 研究总结、决策备忘录、`STATUS.md`、`README.md` 与双交付 ZIP（包含 `A4d-Final` 与 `A4d-Step31` 共 1,024 轨原生轨迹与散热记录）。
+- **Validation**：见下方新提交前实测 `pytest tests/phase2/`、`tools/handoff.py --verify` 及双 ZIP 校验清单 `experiments/phase2/stage_a4d/DELIVERY_ZIPS_MANIFEST_FINAL.json`。
+- **Open decisions**：严格停驻于 **Stage A Final Closeout Review Gate**，请负责人从 `A4d-Final`（预绑定正式 Tier 1）与 `A4d-Step31`（最高 `R_succ 64.06%` / `BothWin 131` / `NonBuy 6.25%` / `RepSub 26.0`）中拍板 Stage C RL 实际主初始权重（并保留冻结 `E1` 为锚点对照）。

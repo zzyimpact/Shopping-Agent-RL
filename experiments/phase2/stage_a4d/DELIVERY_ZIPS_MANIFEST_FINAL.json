@@ -3,21 +3,21 @@
   "stage": "Phase II — Stage A4d Final Lossless Low-Dose SFT & Stage A Closeout",
   "review_zip": {
     "zip_path": "/Users/zzy/Desktop/Coding/shop-rl/Phase2-StageA4d-Review.zip",
-    "bytes": 3796274,
-    "mib": 3.62,
-    "file_count": 52,
-    "sha256": "62769d8c3fa6acdf4e79f377cf87959d5d6f890811402148c179d73ec4fdc73d",
+    "bytes": 3862011,
+    "mib": 3.683,
+    "file_count": 60,
+    "sha256": "4268423cf73fbb8054bb8928b468033abfa1e96f1394c9f37b56fd5a6efba720",
     "crc_verified": true,
     "full_extract_verified": true,
     "secret_scan_hits": 0,
     "members": [
       {
         "arcname": "docs/phase2/STAGE_A4D_TRAINING_EVALUATION_AND_CLOSEOUT_REPORT.md",
-        "bytes": 30627
+        "bytes": 35280
       },
       {
         "arcname": "docs/phase2/STAGE_A_FINAL_RESEARCH_SUMMARY.md",
-        "bytes": 8677
+        "bytes": 8963
       },
       {
         "arcname": "docs/phase2/STAGE_A4D_APPROVED_EXPERIMENT_PLAN.md",
@@ -49,7 +49,7 @@
       },
       {
         "arcname": "experiments/phase2/stage_a4d/STAGE_A_CLOSEOUT_AND_STAGE_C_INIT_DECISION_MEMO.md",
-        "bytes": 4502
+        "bytes": 5882
       },
       {
         "arcname": "experiments/phase2/stage_a4d/STAGE_A4D_PI_DECISION_MEMO.md",
@@ -57,7 +57,7 @@
       },
       {
         "arcname": "experiments/phase2/stage_a4d/README.md",
-        "bytes": 4491
+        "bytes": 4870
       },
       {
         "arcname": "experiments/phase2/stage_a4d/evidence_citations_index.json",
@@ -65,11 +65,11 @@
       },
       {
         "arcname": "collab/phase2/STATUS.md",
-        "bytes": 49923
+        "bytes": 50090
       },
       {
         "arcname": "collab/HANDOFF.md",
-        "bytes": 64018
+        "bytes": 66192
       },
       {
         "arcname": "experiments/phase2/stage_a4d/contracts/A4D_APPROVED_TRAINING_CONTRACT.json",
@@ -124,16 +124,24 @@
         "bytes": 147888
       },
       {
+        "arcname": "experiments/phase2/stage_a4d/training/a4d_step031/provenance_binding.json",
+        "bytes": 1619
+      },
+      {
+        "arcname": "experiments/phase2/stage_a4d/training/a4d_step031/mlx_conversion_identity.json",
+        "bytes": 1539
+      },
+      {
         "arcname": "experiments/phase2/stage_a4d/analysis/stage_a4d_verdict.json",
-        "bytes": 2741
+        "bytes": 4641
       },
       {
         "arcname": "experiments/phase2/stage_a4d/analysis/stage_a4d_full_analysis.json",
-        "bytes": 176265
+        "bytes": 196757
       },
       {
         "arcname": "experiments/phase2/stage_a4d/analysis/unified_capability_matrix_8models_13runs.csv",
-        "bytes": 2561
+        "bytes": 2927
       },
       {
         "arcname": "experiments/phase2/stage_a4d/figures/fig01_a4d_conditional_states_and_item1_prior.png",
@@ -145,19 +153,19 @@
       },
       {
         "arcname": "experiments/phase2/stage_a4d/figures/fig01_dev256_per_task_heatmap_8models.png",
-        "bytes": 298734
+        "bytes": 291845
       },
       {
         "arcname": "experiments/phase2/stage_a4d/figures/fig01_dev256_per_task_heatmap_8models.svg",
-        "bytes": 174562
+        "bytes": 182756
       },
       {
         "arcname": "experiments/phase2/stage_a4d/figures/fig02_4x4_transitions_and_dual_channels_a4d.png",
-        "bytes": 456107
+        "bytes": 465588
       },
       {
         "arcname": "experiments/phase2/stage_a4d/figures/fig02_4x4_transitions_and_dual_channels_a4d.svg",
-        "bytes": 204016
+        "bytes": 206992
       },
       {
         "arcname": "experiments/phase2/stage_a4d/figures/fig02_a4d_low_dose_schedule_and_dose_gap.png",
@@ -169,11 +177,11 @@
       },
       {
         "arcname": "experiments/phase2/stage_a4d/figures/fig03_dose_behavior_frontier_stage_a_final.png",
-        "bytes": 549276
+        "bytes": 581906
       },
       {
         "arcname": "experiments/phase2/stage_a4d/figures/fig03_dose_behavior_frontier_stage_a_final.svg",
-        "bytes": 300415
+        "bytes": 305170
       },
       {
         "arcname": "experiments/phase2/stage_a4d/figures/fig04_data_cleaning_and_5model_nll.png",
@@ -185,15 +193,15 @@
       },
       {
         "arcname": "experiments/phase2/stage_a4d/figures/fig05_capability_slices_and_verdict_dashboard.png",
-        "bytes": 510273
+        "bytes": 517579
       },
       {
         "arcname": "experiments/phase2/stage_a4d/figures/fig05_capability_slices_and_verdict_dashboard.svg",
-        "bytes": 298436
+        "bytes": 301346
       },
       {
         "arcname": "experiments/phase2/stage_a4d/figures/interactive_task_explorer_stage_a_final.html",
-        "bytes": 818508
+        "bytes": 932781
       },
       {
         "arcname": "eval_summaries/dev256_sched1_a4d_final/summary.json",
@@ -218,15 +226,39 @@
       {
         "arcname": "eval_summaries/dev256_sched2_a4d_final/thermal_rest_summary.json",
         "bytes": 4265
+      },
+      {
+        "arcname": "eval_summaries/dev256_sched1_a4d_step031/summary.json",
+        "bytes": 2555
+      },
+      {
+        "arcname": "eval_summaries/dev256_sched1_a4d_step031/eval_identity.json",
+        "bytes": 5068
+      },
+      {
+        "arcname": "eval_summaries/dev256_sched1_a4d_step031/thermal_rest_summary.json",
+        "bytes": 5054
+      },
+      {
+        "arcname": "eval_summaries/dev256_sched2_a4d_step031/summary.json",
+        "bytes": 2554
+      },
+      {
+        "arcname": "eval_summaries/dev256_sched2_a4d_step031/eval_identity.json",
+        "bytes": 5071
+      },
+      {
+        "arcname": "eval_summaries/dev256_sched2_a4d_step031/thermal_rest_summary.json",
+        "bytes": 4269
       }
     ]
   },
   "native_traces_zip": {
     "zip_path": "/Users/zzy/Desktop/Coding/shop-rl/Phase2-StageA4d-Native-Traces.zip",
-    "bytes": 4063067,
-    "mib": 3.875,
-    "file_count": 55,
-    "sha256": "8ffcf1d4c48455e6e786098762d8c68db2e70f9f1c4a9d11ff87ea38a8ead821",
+    "bytes": 6839975,
+    "mib": 6.523,
+    "file_count": 81,
+    "sha256": "8a000996754c0ccd98d654f490685e7f5196f47a5b0ed9dad10ac87594920acc",
     "crc_verified": true,
     "full_extract_verified": true,
     "secret_scan_hits": 0,
@@ -320,8 +352,100 @@
         "bytes": 1087100
       },
       {
+        "arcname": "native_eval/dev256_sched1_a4d_step031/config.json",
+        "bytes": 1080
+      },
+      {
+        "arcname": "native_eval/dev256_sched1_a4d_step031/eval/episodes.jsonl",
+        "bytes": 466812
+      },
+      {
+        "arcname": "native_eval/dev256_sched1_a4d_step031/eval/eval_identity.json",
+        "bytes": 5068
+      },
+      {
+        "arcname": "native_eval/dev256_sched1_a4d_step031/eval/responses.jsonl",
+        "bytes": 3088755
+      },
+      {
+        "arcname": "native_eval/dev256_sched1_a4d_step031/eval/summary.json",
+        "bytes": 2555
+      },
+      {
+        "arcname": "native_eval/dev256_sched1_a4d_step031/eval/thermal_rest_log.jsonl",
+        "bytes": 6846
+      },
+      {
+        "arcname": "native_eval/dev256_sched1_a4d_step031/eval/thermal_rest_summary.json",
+        "bytes": 5054
+      },
+      {
+        "arcname": "native_eval/dev256_sched1_a4d_step031/eval/turns.jsonl",
+        "bytes": 13803212
+      },
+      {
+        "arcname": "native_eval/dev256_sched1_a4d_step031/metrics.jsonl",
+        "bytes": 2586
+      },
+      {
+        "arcname": "native_eval/dev256_sched1_a4d_step031/run_manifest.json",
+        "bytes": 2755
+      },
+      {
+        "arcname": "native_eval/dev256_sched1_a4d_step031_eval.log",
+        "bytes": 1140439
+      },
+      {
+        "arcname": "native_eval/dev256_sched2_a4d_step031/config.json",
+        "bytes": 1120
+      },
+      {
+        "arcname": "native_eval/dev256_sched2_a4d_step031/eval/episodes.jsonl",
+        "bytes": 465063
+      },
+      {
+        "arcname": "native_eval/dev256_sched2_a4d_step031/eval/eval_identity.json",
+        "bytes": 5071
+      },
+      {
+        "arcname": "native_eval/dev256_sched2_a4d_step031/eval/responses.jsonl",
+        "bytes": 2935966
+      },
+      {
+        "arcname": "native_eval/dev256_sched2_a4d_step031/eval/summary.json",
+        "bytes": 2554
+      },
+      {
+        "arcname": "native_eval/dev256_sched2_a4d_step031/eval/thermal_rest_log.jsonl",
+        "bytes": 5710
+      },
+      {
+        "arcname": "native_eval/dev256_sched2_a4d_step031/eval/thermal_rest_summary.json",
+        "bytes": 4269
+      },
+      {
+        "arcname": "native_eval/dev256_sched2_a4d_step031/eval/turns.jsonl",
+        "bytes": 12860312
+      },
+      {
+        "arcname": "native_eval/dev256_sched2_a4d_step031/metrics.jsonl",
+        "bytes": 2585
+      },
+      {
+        "arcname": "native_eval/dev256_sched2_a4d_step031/run_manifest.json",
+        "bytes": 2799
+      },
+      {
+        "arcname": "native_eval/dev256_sched2_a4d_step031_eval.log",
+        "bytes": 1108596
+      },
+      {
         "arcname": "runtime_logs/shopsim_v22_56118.log",
         "bytes": 667468
+      },
+      {
+        "arcname": "runtime_logs/shopsim_v22_step031_56118.log",
+        "bytes": 656586
       },
       {
         "arcname": "runtime_logs/a4d_cpu_smoke.log",
@@ -336,44 +460,52 @@
         "bytes": 1484
       },
       {
-        "arcname": "training_provenance/cpu_smoke_report.json",
+        "arcname": "training_provenance/a4d_final/cpu_smoke_report.json",
         "bytes": 2276
       },
       {
-        "arcname": "training_provenance/mlx_conversion_identity.json",
+        "arcname": "training_provenance/a4d_final/mlx_conversion_identity.json",
         "bytes": 1538
       },
       {
-        "arcname": "training_provenance/nll_a4d_final.json",
+        "arcname": "training_provenance/a4d_final/nll_a4d_final.json",
         "bytes": 147888
       },
       {
-        "arcname": "training_provenance/optimizer_steps.jsonl",
+        "arcname": "training_provenance/a4d_final/optimizer_steps.jsonl",
         "bytes": 25977
       },
       {
-        "arcname": "training_provenance/persistence_verification.json",
+        "arcname": "training_provenance/a4d_final/persistence_verification.json",
         "bytes": 3168
       },
       {
-        "arcname": "training_provenance/provenance_binding.json",
+        "arcname": "training_provenance/a4d_final/provenance_binding.json",
         "bytes": 2552
       },
       {
-        "arcname": "training_provenance/resolved_runtime_config.json",
+        "arcname": "training_provenance/a4d_final/resolved_runtime_config.json",
         "bytes": 4814
       },
       {
-        "arcname": "training_provenance/sft_v2_init_report.json",
+        "arcname": "training_provenance/a4d_final/sft_v2_init_report.json",
         "bytes": 1219
       },
       {
-        "arcname": "training_provenance/sft_v2_train_summary.json",
+        "arcname": "training_provenance/a4d_final/sft_v2_train_summary.json",
         "bytes": 3796
       },
       {
-        "arcname": "training_provenance/train.log",
+        "arcname": "training_provenance/a4d_final/train.log",
         "bytes": 4763
+      },
+      {
+        "arcname": "training_provenance/a4d_step031/mlx_conversion_identity.json",
+        "bytes": 1539
+      },
+      {
+        "arcname": "training_provenance/a4d_step031/provenance_binding.json",
+        "bytes": 1619
       },
       {
         "arcname": "frozen_training_data/a4d_final_data_quality_audit_ledger.json",
@@ -405,19 +537,19 @@
       },
       {
         "arcname": "reproducible_code_and_analysis/experiments/phase2/stage_a4d/analysis/stage_a4d_verdict.json",
-        "bytes": 2741
+        "bytes": 4641
       },
       {
         "arcname": "reproducible_code_and_analysis/experiments/phase2/stage_a4d/analysis/stage_a4d_full_analysis.json",
-        "bytes": 176265
+        "bytes": 196757
       },
       {
         "arcname": "reproducible_code_and_analysis/experiments/phase2/stage_a4d/analysis/per_task_alignment_dev256_8models_13runs.json",
-        "bytes": 6282533
+        "bytes": 7192131
       },
       {
         "arcname": "reproducible_code_and_analysis/experiments/phase2/stage_a4d/analysis/unified_capability_matrix_8models_13runs.csv",
-        "bytes": 2561
+        "bytes": 2927
       },
       {
         "arcname": "reproducible_code_and_analysis/experiments/phase2/stage_a4d/scripts/06_build_final_approved_view_a4d_rev1.py",
@@ -425,15 +557,15 @@
       },
       {
         "arcname": "reproducible_code_and_analysis/experiments/phase2/stage_a4d/scripts/07_analyze_a4d_full_comparison.py",
-        "bytes": 55671
+        "bytes": 62003
       },
       {
         "arcname": "reproducible_code_and_analysis/experiments/phase2/stage_a4d/scripts/08_generate_a4d_visualizations_and_explorer.py",
-        "bytes": 34791
+        "bytes": 35315
       },
       {
         "arcname": "reproducible_code_and_analysis/experiments/phase2/stage_a4d/scripts/09_build_and_verify_a4d_final_zips.py",
-        "bytes": 11073
+        "bytes": 11723
       },
       {
         "arcname": "reproducible_code_and_analysis/scripts/phase2/colab_a4d_sft_v2_runner.py",
@@ -446,6 +578,10 @@
       {
         "arcname": "reproducible_code_and_analysis/scripts/phase2/stage_a4d_pull_and_convert_mlx.py",
         "bytes": 8012
+      },
+      {
+        "arcname": "reproducible_code_and_analysis/scripts/phase2/stage_a4d_convert_step031_mlx.py",
+        "bytes": 5364
       },
       {
         "arcname": "reproducible_code_and_analysis/tests/phase2/test_stage_a4d_contracts_and_data.py",

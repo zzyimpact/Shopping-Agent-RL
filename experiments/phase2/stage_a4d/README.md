@@ -1,7 +1,8 @@
 # Stage A4d — Final Lossless Low-Dose SFT & Stage A Closeout Artifacts
 
 - **Current Gate**: **COMPLETED — Stopped at Stage A Final Closeout Review Gate** (Stage A offline data scaling & SFT optimization permanently closed; awaiting PI authorization for Stage C Online RL).
-- **Pre-Frozen 4-Tier Verdict**: **`Tier_1_Promote_Primary_Stage_C_Init` (第一档)** — Recommend **`E1-A4d-SurgicalClean-LowDose` (`A4d-Final`)** as Primary Stage C RL initial policy, retaining Frozen Phase I **`E1`** as Anchor Control (`Dev-SP-256 v1.1` 2-Seed 512-traj: `R_succ = 63.67%`, `NonBuy = 7.42%`, `WrongBuy = 20.51%`, `multi_opt = 52.42%`, `single_opt = 67.27%`, `RepSub = 45.0/256`, `T0PN = 23.83%`).
+- **Pre-Frozen 4-Tier Verdict**: **`Tier_1_Promote_Primary_Stage_C_Init` (第一档)** on pre-bound **`A4d-Final` (`step_062`)** (`R_succ = 63.67%`, `NonBuy = 7.42%`, `WrongBuy = 20.51%`, `multi_opt = 52.42%`, `single_opt = 67.27%`, `RepSub = 45.0/256`, `T0PN = 23.83%`).
+- **PI-Authorized Supplemental Mid-Training Calibration (`A4d-Step31`, Epoch 1, `‖ΔW‖=0.281`)**: Dual-seed 512-traj MLX 8-bit (`15m/10m` thermal rest, 0 errors): **`R_succ = 64.06%`** (`S1 63.67% / S2 64.45%`), **`BothWin = 131`**, `NonBuy = 6.25%`, `WrongBuy = 21.09%`, `multi_opt = 53.23%`, `single_opt = 67.53%`, **`RepSub = 26.0/256`**, `T0PN = 25.20% (129/512)`, `E1 steady-win retention = 89.6% (S1/S2→NB = 4/2)`. Both checkpoints sit on a flat, robust low-dose Pareto plateau (`+0.39 pp`, CI `[-3.71, +4.49]`).
 
 ## Authoritative Closeout Documents
 1. Formal Training, Evaluation & Closeout Report: [`../../../docs/phase2/STAGE_A4D_TRAINING_EVALUATION_AND_CLOSEOUT_REPORT.md`](../../../docs/phase2/STAGE_A4D_TRAINING_EVALUATION_AND_CLOSEOUT_REPORT.md)

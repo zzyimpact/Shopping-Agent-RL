@@ -4,9 +4,9 @@
 
 | 字段 | 当前状态 |
 |---|---|
-| **更新时间** | 2026-12-22 CST (+08:00) |
-| **当前阶段** | **Phase II — Stage A4d Final Lossless Low-Dose SFT Completed · Stage A Permanently Closed** |
-| **状态** | **STOPPED AT STAGE A FINAL CLOSEOUT REVIEW GATE（预冻结裁决：第一档 Tier 1，推荐 `A4d-Final` 为 Stage C RL 主初始策略并保留冻结 `E1` 为锚点对照；不再启动任何后续 SFT，未经授权不启动 Stage C RL 训练，严禁接触 TEST/Fresh Holdout）** |
+| **更新时间** | 2026-12-23 CST (+08:00) |
+| **当前阶段** | **Phase II — Stage A4d Final Lossless Low-Dose SFT (Rev 1.1 含 A4d-Step31 双种子校准) · Stage A Permanently Closed** |
+| **状态** | **STOPPED AT STAGE A FINAL CLOSEOUT REVIEW GATE（预绑定正式裁决：`A4d-Final` 第一档 Tier 1 [`63.67%`]；追加授权 Epoch-1 校准点 `A4d-Step31` 双种子实测 **`64.06%`** [`BothWin 131`, `NonBuy 6.25%`, `RepSub 26.0/256`, `E1稳胜保持 89.6%`]；建议负责人于两者中选定 Stage C RL 主起点并保留冻结 `E1` 为锚点对照；不再启动后续 SFT，严禁接触 TEST/Fresh Holdout）** |
 | **唯一活跃项目目录** | `/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL` |
 | **唯一活跃开发分支** | `main`（本地提交领先 `origin/main`，按规范维护本地版本记录） |
 | **Harness V2.2 冻结版本** | `v2.2-v2_default`（代码冻结 commit：`c31475b`，评测执行代码基线：`438607e` / tag `phase2-harness-v2.2`，`harness_config_sha256`：`7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9`） |

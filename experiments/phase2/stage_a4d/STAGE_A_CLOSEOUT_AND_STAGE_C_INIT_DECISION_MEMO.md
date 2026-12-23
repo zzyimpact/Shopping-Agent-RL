@@ -24,12 +24,16 @@
     6. `repeat_same_subpage_clicks = 45.0 / 256 ≤ 45.0`（S1 `33` / S2 `57`，**精确压线通过**）
     7. `turn0_real_price_noise = 23.83% ≤ 25.0%`（较 `M1-Final 39.84%` 降低 `-16.01 pp`）
 
-### 推荐的 Stage C RL 初始策略配置
-1. **主初始策略（Primary Init）**：**`E1-A4d-SurgicalClean-LowDose`（`A4d-Final`）**
+### 推荐的 Stage C RL 初始策略配置（含 `A4d-Step31` 补充校准对照）
+1. **预绑定正式第一档主初始策略**：**`E1-A4d-SurgicalClean-LowDose`（`A4d-Final`, `step_062`）**
    - 权威权重（HF 私有仓已回读验证）：`stage_a4d/a4d_final_v1/checkpoints/final`（`adapter_model.safetensors` SHA-256 `f66e055c47ba9bfba385e693a9fffd08bb21ec358b24e7de7954074de3843732`）。
-   - 核心优势：全 Stage A 最高 `R_succ (63.67%)`、最高 `BothWin (126/256)`、最高 `Pass@2 (200/256 = 78.1%)`、最高 `P(Reach) (75.0%)`、最高 `opt_exceeds_budget (59.5%)`、统计显著 `multi_opt` 增益与健康无损 `EOS NLL (1.8e-5)`，且 `Pass@2` 探索空间充足（极适合作为 GRPO/RLVR 的高起点策略）。
-2. **锚点对照起点（Anchor Control）**：**冻结 Phase I `E1`**
-   - 保留 `E1` 作为 Stage C 实验矩阵中的标准对照锚点，确保后续 RL 报告既能衡量“相对 `A4d-Final` 的增益”，也能衡量“相对 Phase I 冻结基线的总增益”。
+   - 核心优势：唯一严格按预冻结合同 **7/7 通过 Tier 1**（`R_succ 63.67%`, `Pass@2 200/256 = 78.1%`, `WrongBuy 20.51%`, `T0PN 23.83%`, `opt_exceeds_budget 59.5%`, `EOS NLL 1.8e-5`）；唯需关注重复子页点击 `45.0 / 256`（S1=33/S2=57）压线。
+2. **追加授权中期校准备选主起点**：**`E1-A4d-SurgicalClean-LowDose-Step031`（`A4d-Step31`, `Epoch 1 / step_031`, `‖ΔW‖=0.281`）**
+   - 权威权重（HF 私有仓已备份校验）：`stage_a4d/a4d_final_v1/checkpoints/step_031`（`adapter_model.safetensors` SHA-256 `b1ca213107a7a6917f4f2b08c523d1af6d934cc97c4e2ebe5bb85ff73800c345`）。
+   - 核心亮点：双种子 512 轨达到全 Stage A 最高 **`R_succ = 64.06%`**（S1 `63.67%` / S2 `64.45%`, CI `[58.98%, 69.14%]`）、最高 **`BothWin = 131`**、最高 **`single_opt = 67.53%`**、最高 **`P(Reach) = 76.17%`**、最高 **`E1稳胜120保持率 = 89.6%`（`S1/S2→NB = 4/2`）**、`multi_opt = 53.23% (+11.29 pp 显著)`、**`NonBuy = 6.25%`**，且**重复子页点击仅 `26.0 / 256`（S1=33/S2=19），比 `A4d-Final` 低 `-42.2%` 完全无压线风险**；机械对照 Tier 1 规则时仅首搜价噪 `129/512 = 25.20%` 距 `25.00%` 差 1 轨。
+   - **选型建议**：遵循合同严谨性，正式裁决仍记录为 `A4d-Final`（Tier 1）；但在进入 Stage C Online RL 时，若负责人优先看重**更低的非购买率与子页循环洁净度及更高跨种子稳定性**，授权改用 **`A4d-Step31`** 作为实际 RL 起始权重同样具备极强实证依据（两者均为 `‖ΔW‖ ∈ [0.28, 0.37]` 稳健低剂量平台上的近等价点，配对差仅 `+0.39 pp`, CI `[-3.71, +4.49]`）。
+3. **锚点对照起点（Anchor Control）**：**冻结 Phase I `E1`**
+   - 保留 `E1` 作为 Stage C 实验矩阵中的标准对照锚点，确保后续 RL 报告既能衡量“相对 A4d 的增益”，也能衡量“相对 Phase I 冻结基线的总增益”。
 
 ---
 

@@ -54,12 +54,14 @@ MODEL_COLS = [
     ("m2_30_s1", "M2-30 (S1)"),
     ("m1_final_s1", "M1-F (S1)"),
     ("m2_final_s1", "M2-F* (S1)"),
-    ("a4d_s1", "A4d (S1)"),
+    ("a4d_s31_s1", "A4d-31 (S1)"),
+    ("a4d_s1", "A4d-F (S1)"),
     ("e1_s2", "E1 (S2)"),
     ("a4a_s2", "A4a (S2)"),
     ("m1_final_s2", "M1-F (S2)"),
     ("m2_final_s2", "M2-F* (S2)"),
-    ("a4d_s2", "A4d (S2)"),
+    ("a4d_s31_s2", "A4d-31 (S2)"),
+    ("a4d_s2", "A4d-F (S2)"),
 ]
 T4_TO_INT = {
     "success": 0,
@@ -98,9 +100,9 @@ def make_fig01_heatmap(tasks: list[dict[str, Any]]) -> None:
 
     ax.set_xticks(range(len(MODEL_COLS)))
     ax.set_xticklabels([lbl for _, lbl in MODEL_COLS], fontsize=9.5, fontweight="bold", rotation=25, ha="right")
-    ax.axvline(7.5, color="#FFFFFF", linewidth=2.5)
+    ax.axvline(8.5, color="#FFFFFF", linewidth=2.5)
     ax.axvline(6.5, color="#FEF08A", linewidth=1.2, linestyle="--")
-    ax.axvline(11.5, color="#FEF08A", linewidth=1.2, linestyle="--")
+    ax.axvline(12.5, color="#FEF08A", linewidth=1.2, linestyle="--")
 
     # Group separators for E1 2-seed proxy (120 / 72 / 64)
     ax.axhline(119.5, color="#FFFFFF", linewidth=2.0)
@@ -109,10 +111,10 @@ def make_fig01_heatmap(tasks: list[dict[str, Any]]) -> None:
     ax.set_yticklabels(["E1 双种子稳胜\n(120题)", "E1 单种子波动\n(72题)", "E1 双种子均败\n(64题)"], fontsize=10, fontweight="bold")
 
     ax.set_title(
-        "Stage A 收官全景：Dev-SP-256 v1.1 逐题 8 模型 × 13 正式运行（3,328 轨）四类终局热图",
+        "Stage A 收官全景：Dev-SP-256 v1.1 逐题 9 模型 × 15 正式运行（3,840 轨）四类终局热图",
         fontsize=13, fontweight="bold", pad=14,
     )
-    ax.set_xlabel("左侧：Schedule 1 (base_seed=1，8 模型) | 右侧：Schedule 2 (base_seed=1001，5 模型)；黄虚线标出 A4d-Final；*M2-F 含 Colab L4 FP8 分片", fontsize=9, labelpad=8)
+    ax.set_xlabel("左侧：Schedule 1 (base_seed=1，9 模型) | 右侧：Schedule 2 (base_seed=1001，6 模型)；黄虚线标出 A4d-Step31 与 A4d-Final；*M2-F 含 Colab L4 FP8 分片", fontsize=8.8, labelpad=8)
 
     patches = [
         mpatches.Patch(color=COL_SUCC, label="成功购买 (Success)"),
@@ -158,8 +160,8 @@ def make_fig02_transitions(report: dict[str, Any]) -> None:
 
     # Panel 4: Dual-channel bar chart (WB->S vs S->NB vs Net)
     ax4 = axes[3]
-    names = ["E1→A4a", "E1→A4d\n(本轮)", "E1→M1-F", "M1-F→A4d"]
-    keys4 = ["E1_to_A4a", "E1_to_A4d", "E1_to_M1_Final", "M1_Final_to_A4d"]
+    names = ["E1→A4a", "E1→A4d\nStep31", "E1→A4d\nFinal", "E1→M1-F", "M1→A4d\nStep31"]
+    keys4 = ["E1_to_A4a", "E1_to_A4d_Step31", "E1_to_A4d", "E1_to_M1_Final", "M1_Final_to_A4d_Step31"]
     wb_s = [tr[k]["WB_to_S"] for k in keys4]
     nb_s = [tr[k]["NB_to_S"] for k in keys4]
     s_nb = [-tr[k]["S_to_NB"] for k in keys4]
@@ -194,9 +196,11 @@ def make_fig03_dose_frontier(report: dict[str, Any]) -> None:
     pts = [
         (0.000, "E1-SFT", ds["E1-SFT"]["R_succ_pct"], ds["E1-SFT"]["NonBuy_pct"], ds["E1-SFT"]["WrongBuy_pct"],
          ds["E1-SFT"]["repeat_same_subpage_clicks_mean_per_256"], ds["E1-SFT"]["turn0_price_noise_corrected_sem_pct"], True, "#1D4ED8"),
+        (0.281, "A4d-Step31\n(Ep1)", ds["A4d-Step31"]["R_succ_pct"], ds["A4d-Step31"]["NonBuy_pct"], ds["A4d-Step31"]["WrongBuy_pct"],
+         ds["A4d-Step31"]["repeat_same_subpage_clicks_mean_per_256"], ds["A4d-Step31"]["turn0_price_noise_corrected_sem_pct"], True, "#0284C7"),
         (0.351, "E1-A4a", ds["E1-A4a"]["R_succ_pct"], ds["E1-A4a"]["NonBuy_pct"], ds["E1-A4a"]["WrongBuy_pct"],
          ds["E1-A4a"]["repeat_same_subpage_clicks_mean_per_256"], ds["E1-A4a"]["turn0_price_noise_corrected_sem_pct"], True, "#0D9488"),
-        (0.365, "A4d-Final\n(本轮)", ds["A4d-Final"]["R_succ_pct"], ds["A4d-Final"]["NonBuy_pct"], ds["A4d-Final"]["WrongBuy_pct"],
+        (0.365, "A4d-Final\n(Ep2)", ds["A4d-Final"]["R_succ_pct"], ds["A4d-Final"]["NonBuy_pct"], ds["A4d-Final"]["WrongBuy_pct"],
          ds["A4d-Final"]["repeat_same_subpage_clicks_mean_per_256"], ds["A4d-Final"]["turn0_price_noise_corrected_sem_pct"], True, "#15803D"),
         (0.840, "M1-31 (S1)", pr["m1_31_s1"]["R_succ_pct"], pr["m1_31_s1"]["NonBuy_pct"], pr["m1_31_s1"]["WrongBuy_pct"],
          pr["m1_31_s1"]["repeat_same_subpage_clicks_per_256"], pr["m1_31_s1"]["turn0_price_noise_corrected_sem_pct"], False, "#F59E0B"),
@@ -359,24 +363,25 @@ def make_fig05_slices_and_verdict(report: dict[str, Any]) -> None:
     models = [
         ("E1-SFT", "#1D4ED8"),
         ("E1-A4a", "#0D9488"),
+        ("A4d-Step31", "#0284C7"),
         ("A4d-Final", "#15803D"),
         ("M1-Final", "#DC2626"),
         ("M2-Final*", "#7C3AED"),
     ]
     x = np.arange(len(slices))
-    w = 0.16
+    w = 0.135
     for mi, (mn, col) in enumerate(models):
         vals = [sb[sk]["dual_seed"][mn]["R_succ_pct"] for sk, _ in slices]
-        offset = (mi - 2) * w
-        bars = ax.bar(x + offset, vals, width=w, color=col, label=mn, edgecolor="#0F172A" if mn == "A4d-Final" else "none", linewidth=0.8)
-        if mn == "A4d-Final":
+        offset = (mi - 2.5) * w
+        bars = ax.bar(x + offset, vals, width=w, color=col, label=mn, edgecolor="#0F172A" if "A4d" in mn else "none", linewidth=0.7)
+        if mn == "A4d-Step31":
             for b, v in zip(bars, vals):
-                ax.text(b.get_x() + b.get_width() / 2, v + 1.1, f"{v:.1f}", ha="center", va="bottom", fontsize=7.8, fontweight="bold", color="#15803D")
+                ax.text(b.get_x() + b.get_width() / 2, v + 1.1, f"{v:.1f}", ha="center", va="bottom", fontsize=7.2, fontweight="bold", color="#0284C7")
     ax.set_xticks(x)
     ax.set_xticklabels([sl for _, sl in slices], fontsize=9)
-    ax.set_ylim(0, 112)
+    ax.set_ylim(0, 114)
     ax.set_ylabel("双种子 512 轨严格成功率 R_succ (%)", fontsize=9.5)
-    ax.set_title("A. 5 个双种子模型在 6 大固定难度与结构切片上的表现", fontsize=11, fontweight="bold")
+    ax.set_title("A. 6 个双种子模型在 6 大固定难度与结构切片上的表现", fontsize=11, fontweight="bold")
     ax.grid(axis="y", alpha=0.5)
     ax.legend(fontsize=8.5, ncol=3, loc="upper right")
 
@@ -496,8 +501,8 @@ def build_interactive_html(tasks: list[dict[str, Any]]) -> None:
 </style>
 </head>
 <body>
-<h1>Phase II Stage A 收官 — Dev-SP-256 v1.1 逐题 8 模型 × 13 运行交互浏览器</h1>
-<div class="sub">覆盖全部 256 题 × 13 正式评测运行（Schedule 1 全 8 模型 + Schedule 2 五模型 = 3,328 轨，0 基础设施错误）。绿色表头标示本轮正式模型 <b>A4d-Final (63.67% 双种子，Tier 1)</b>；*M2-Final S1 索引 202..255 及 S2 全部采用 Colab L4 FP8 8-bit。点击任意色块查看该题全部 13 运行详情。</div>
+<h1>Phase II Stage A 收官 — Dev-SP-256 v1.1 逐题 9 模型 × 15 运行交互浏览器</h1>
+<div class="sub">覆盖全部 256 题 × 15 正式评测运行（Schedule 1 全 9 模型 + Schedule 2 六模型 = 3,840 轨，0 基础设施错误）。绿色表头标示本轮 Stage A4d 两个双种子检查点：<b>A4d-Step31 (64.06%, Ep1 补充校准)</b> 与 <b>A4d-Final (63.67%, 预绑定 Tier 1)</b>；*M2-Final S1 索引 202..255 及 S2 全部采用 Colab L4 FP8 8-bit。点击任意色块查看该题全部 15 运行详情。</div>
 
 <div class="bar">
   <label>E1 双种子分层
@@ -551,7 +556,7 @@ def build_interactive_html(tasks: list[dict[str, Any]]) -> None:
     <tr>
       <th>#</th>
       <th class="left">Task ID & 指令摘要</th>
-      {"".join(f'<th class="{"sep " if i==8 else ""}{"a4d" if "a4d" in rk else ""}">{lbl}</th>' for i, (rk, lbl) in enumerate(MODEL_COLS))}
+      {"".join(f'<th class="{"sep " if i==9 else ""}{"a4d" if "a4d" in rk else ""}">{lbl}</th>' for i, (rk, lbl) in enumerate(MODEL_COLS))}
     </tr>
   </thead>
   <tbody id="tb"></tbody>
@@ -636,7 +641,7 @@ function render() {{
     let tags = (t.mo ? '<span class="tag tag-mo">多规格</span>' : '') + (t.oj ? '<span class="tag tag-oj">超预算</span>' : '');
     let cells = COLS.map(([rk], i) => {{
       const x = t.m[rk];
-      return `<td class="${{i===8?'sep':''}}"><span class="cell c-${{x.t4}}">${{SHORT[x.t4]}} ${{x.s}}</span></td>`;
+      return `<td class="${{i===9?'sep':''}}"><span class="cell c-${{x.t4}}">${{SHORT[x.t4]}} ${{x.s}}</span></td>`;
     }}).join("");
     tr.innerHTML = `<td>${{t.seq}}</td><td class="left"><b>${{t.tid}}</b> ${{tags}}<div style="color:#475569;max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${{t.ins}}</div></td>${{cells}}`;
     tr.onclick = () => showDetail(t);

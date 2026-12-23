@@ -97,6 +97,8 @@ def collect_review_entries() -> list[tuple[Path, str]]:
         "experiments/phase2/stage_a4d/training/a4d_final/persistence_verification.json",
         "experiments/phase2/stage_a4d/training/a4d_final/provenance_binding.json",
         "experiments/phase2/stage_a4d/training/a4d_final/nll_a4d_final.json",
+        "experiments/phase2/stage_a4d/training/a4d_step031/provenance_binding.json",
+        "experiments/phase2/stage_a4d/training/a4d_step031/mlx_conversion_identity.json",
         # Structured evaluation & verdict outputs
         "experiments/phase2/stage_a4d/analysis/stage_a4d_verdict.json",
         "experiments/phase2/stage_a4d/analysis/stage_a4d_full_analysis.json",
@@ -111,7 +113,12 @@ def collect_review_entries() -> list[tuple[Path, str]]:
             add(fp)
 
     # Eval summaries & thermal summaries (small JSONs useful directly in Review)
-    for sched in ("dev256_sched1_a4d_final", "dev256_sched2_a4d_final"):
+    for sched in (
+        "dev256_sched1_a4d_final",
+        "dev256_sched2_a4d_final",
+        "dev256_sched1_a4d_step031",
+        "dev256_sched2_a4d_step031",
+    ):
         for fn in ("summary.json", "eval_identity.json", "thermal_rest_summary.json"):
             add(RUNS_DIR / sched / "eval" / fn, f"eval_summaries/{sched}/{fn}")
 
@@ -125,8 +132,13 @@ def collect_native_traces_entries() -> list[tuple[Path, str]]:
         assert src.is_file(), f"Missing native trace file: {src}"
         entries.append((src, arc))
 
-    # 1. All new dual-seed native evaluation traces, logs, configs & thermal logs
-    for sched in ("dev256_sched1_a4d_final", "dev256_sched2_a4d_final"):
+    # 1. All new dual-seed native evaluation traces, logs, configs & thermal logs (A4d-Final + A4d-Step31 = 1,024 traj)
+    for sched in (
+        "dev256_sched1_a4d_final",
+        "dev256_sched2_a4d_final",
+        "dev256_sched1_a4d_step031",
+        "dev256_sched2_a4d_step031",
+    ):
         base = RUNS_DIR / sched
         for fp in sorted(base.rglob("*")):
             if fp.is_file():
@@ -135,16 +147,24 @@ def collect_native_traces_entries() -> list[tuple[Path, str]]:
         if eval_log.is_file():
             add(eval_log, f"native_eval/{eval_log.name}")
 
-    for extra_log in ("shopsim_v22_56118.log", "a4d_cpu_smoke.log", "a4d_formal_train.log", "hf_inputs_manifest.json"):
+    for extra_log in (
+        "shopsim_v22_56118.log",
+        "shopsim_v22_step031_56118.log",
+        "a4d_cpu_smoke.log",
+        "a4d_formal_train.log",
+        "hf_inputs_manifest.json",
+    ):
         p = RUNS_DIR / extra_log
         if p.is_file():
             add(p, f"runtime_logs/{extra_log}")
 
     # 2. Complete training provenance, optimizer steps, NLL & persistence files
-    tr_dir = REPO_ROOT / "experiments/phase2/stage_a4d/training/a4d_final"
-    for fp in sorted(tr_dir.rglob("*")):
-        if fp.is_file():
-            add(fp, f"training_provenance/{fp.relative_to(tr_dir)}")
+    for sub in ("a4d_final", "a4d_step031"):
+        tr_dir = REPO_ROOT / f"experiments/phase2/stage_a4d/training/{sub}"
+        if tr_dir.is_dir():
+            for fp in sorted(tr_dir.rglob("*")):
+                if fp.is_file():
+                    add(fp, f"training_provenance/{sub}/{fp.relative_to(tr_dir)}")
 
     # 3. Final frozen training dataset, manifests, audit ledger & dry-run reports
     data_dir = REPO_ROOT / "experiments/phase2/stage_a4d/data"
@@ -167,6 +187,7 @@ def collect_native_traces_entries() -> list[tuple[Path, str]]:
         "scripts/phase2/colab_a4d_sft_v2_runner.py",
         "scripts/phase2/stage_a4d_pack_and_upload_inputs.py",
         "scripts/phase2/stage_a4d_pull_and_convert_mlx.py",
+        "scripts/phase2/stage_a4d_convert_step031_mlx.py",
         "tests/phase2/test_stage_a4d_contracts_and_data.py",
     ]:
         add(REPO_ROOT / rel, f"reproducible_code_and_analysis/{rel}")

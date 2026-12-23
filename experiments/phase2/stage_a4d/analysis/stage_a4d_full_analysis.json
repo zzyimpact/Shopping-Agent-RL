@@ -1,8 +1,8 @@
 {
-  "schema_version": "stage-a4d-full-analysis-v1",
-  "total_models": 8,
-  "total_runs": 13,
-  "total_trajectories": 3328,
+  "schema_version": "stage-a4d-full-analysis-v2",
+  "total_models": 9,
+  "total_runs": 15,
+  "total_trajectories": 3840,
   "verdict": {
     "schema_version": "stage-a4d-formal-verdict-v1",
     "contract_ref": "experiments/phase2/stage_a4d/contracts/A4D_APPROVED_EVALUATION_AND_STOPPING_CONTRACT.json",
@@ -99,7 +99,84 @@
       }
     },
     "tier2_passed": false,
-    "disclaimer": "Engineering decision gate applied strictly per pre-frozen contract without post-hoc modification; NOT a statistical significance claim. Stage A offline SFT closes permanently regardless of tier."
+    "disclaimer": "Engineering decision gate applied strictly per pre-frozen contract without post-hoc modification; NOT a statistical significance claim. Stage A offline SFT closes permanently regardless of tier.",
+    "supplemental_a4d_step031_diagnostic_gate_check": {
+      "role": "PI-authorized supplemental mid-training dose-calibration checkpoint (Epoch 1, step_031, delta_L2=0.281105); does not alter pre-bound formal contract checkpoint A4d-Final (step_062).",
+      "tier": "Tier_2_Retain_Secondary_RL_Init_Primary_Remains_E1",
+      "tier4_triggered": false,
+      "tier4_checks": {
+        "R_succ_lt_60.0": {
+          "value": 64.06,
+          "triggered": false
+        },
+        "NonBuy_gt_10.0": {
+          "value": 6.25,
+          "triggered": false
+        },
+        "E1_steady_win_120_to_NonBuy_ge_12": {
+          "s1": 4,
+          "s2": 2,
+          "max": 4,
+          "triggered": false
+        }
+      },
+      "tier1_passed": false,
+      "tier1_checks": {
+        "R_succ_ge_62.5": {
+          "value": 64.06,
+          "passed": true
+        },
+        "NonBuy_le_8.5": {
+          "value": 6.25,
+          "passed": true
+        },
+        "WrongBuy_le_21.5": {
+          "value": 21.09,
+          "passed": true
+        },
+        "multi_opt_R_succ_ge_50.0": {
+          "value": 53.23,
+          "passed": true
+        },
+        "single_opt_R_succ_ge_64.0": {
+          "value": 67.53,
+          "passed": true
+        },
+        "repeat_same_subpage_clicks_mean_per_256_le_45.0": {
+          "value": 26.0,
+          "passed": true
+        },
+        "turn0_real_price_noise_pct_le_25.0": {
+          "value": 25.2,
+          "passed": false
+        }
+      },
+      "tier2_passed": true,
+      "tier2_core": {
+        "R_succ_ge_60.5": {
+          "value": 64.06,
+          "passed": true
+        },
+        "NonBuy_le_10.0": {
+          "value": 6.25,
+          "passed": true
+        }
+      },
+      "tier2_struct": {
+        "WrongBuy_le_20.5": {
+          "value": 21.09,
+          "passed": false
+        },
+        "E1_dual_fail_64_to_BothWin_ge_6": {
+          "value": 6,
+          "passed": true
+        },
+        "multi_opt_R_succ_ge_50.0": {
+          "value": 53.23,
+          "passed": true
+        }
+      }
+    }
   },
   "dual_seed_summary": {
     "E1-SFT": {
@@ -425,6 +502,87 @@
       "E1_dual_fail_64_S2_succ": 17,
       "E1_dual_fail_64_BothWin": 10,
       "E1_dual_fail_64_PassAt2": 25
+    },
+    "A4d-Step31": {
+      "label": "A4d-Step31 (2-Seed 512)",
+      "n": 512,
+      "R_succ_pct": 64.06,
+      "R_succ_count": 328,
+      "WrongBuy_pct": 21.09,
+      "WrongBuy_count": 108,
+      "TargetBuyFail_pct": 8.59,
+      "TargetBuyFail_count": 44,
+      "NonBuy_pct": 6.25,
+      "NonBuy_count": 32,
+      "Buy_rate_pct": 93.75,
+      "P_S_given_Buy_pct": 68.33,
+      "P_Reach_pct": 76.17,
+      "P_Buy_given_Reach_pct": 96.67,
+      "P_S_given_Reach_pct": 83.59,
+      "P_S_given_Reach_and_Buy_pct": 86.47,
+      "first_p1_recall_pct": 94.92,
+      "any_p1_recall_pct": 96.68,
+      "query_rewrite_rate_pct": 4.69,
+      "rewrite_improved_recall_count": 13,
+      "turn0_price_noise_corrected_sem_pct": 25.2,
+      "turn0_price_noise_corrected_sem_count": 129,
+      "turn0_price_noise_legacy_sem_pct": 25.59,
+      "turn0_price_noise_legacy_regex_pct": 26.56,
+      "wrong_first_click_pct": 25.2,
+      "exited_wrong_item_pct": 5.27,
+      "exited_wrong_given_wrong_first_pct": 19.38,
+      "exited_wrong_recovery_to_target_pct": 59.26,
+      "exited_wrong_recovery_to_succ_pct": 48.15,
+      "target_mis_exit_count": 15,
+      "target_mis_exit_pct": 2.93,
+      "target_mis_exit_fail_count": 14,
+      "subpage_clicks_total": 95,
+      "repeat_same_subpage_clicks_total": 52,
+      "repeat_same_subpage_clicks_per_256": 26.0,
+      "opt_osc_total": 70,
+      "m4_interventions_total": 89,
+      "max_steps_count": 23,
+      "loop_aborted_count": 1,
+      "mean_steps": 5.811,
+      "r_strict_pct": 66.97,
+      "r_loose_pct": 79.02,
+      "r_option_pct": 67.64,
+      "r_price_pct": 90.04,
+      "S1_R_succ_pct": 63.67,
+      "S2_R_succ_pct": 64.45,
+      "S1_NonBuy_pct": 6.25,
+      "S2_NonBuy_pct": 6.25,
+      "S1_WrongBuy_pct": 21.09,
+      "S2_WrongBuy_pct": 21.09,
+      "seed_gap_pp": -0.78,
+      "R_succ_ci95_pct": [
+        58.98,
+        69.14
+      ],
+      "BothWin_count": 131,
+      "BothWin_pct": 51.17,
+      "PassAt2_count": 197,
+      "PassAt2_pct": 76.95,
+      "OnlyS1_count": 32,
+      "OnlyS2_count": 34,
+      "BothFail_count": 59,
+      "multi_opt_R_succ_pct": 53.23,
+      "multi_opt_S1_pct": 50.0,
+      "multi_opt_S2_pct": 56.45,
+      "single_opt_R_succ_pct": 67.53,
+      "single_opt_S1_pct": 68.04,
+      "single_opt_S2_pct": 67.01,
+      "repeat_same_subpage_clicks_mean_per_256": 26.0,
+      "E1_steady_win_120_S1_succ": 106,
+      "E1_steady_win_120_S2_succ": 109,
+      "E1_steady_win_120_BothWin": 98,
+      "E1_steady_win_120_to_NonBuy_S1": 4,
+      "E1_steady_win_120_to_NonBuy_S2": 2,
+      "E1_steady_win_120_to_NonBuy_any": 5,
+      "E1_dual_fail_64_S1_succ": 16,
+      "E1_dual_fail_64_S2_succ": 16,
+      "E1_dual_fail_64_BothWin": 6,
+      "E1_dual_fail_64_PassAt2": 26
     },
     "A4d-Final": {
       "label": "A4d-Final (2-Seed 512)",
@@ -859,6 +1017,56 @@
         62.89
       ]
     },
+    "a4d_s31_s1": {
+      "label": "A4d-Step31 (S1)",
+      "n": 256,
+      "R_succ_pct": 63.67,
+      "R_succ_count": 163,
+      "WrongBuy_pct": 21.09,
+      "WrongBuy_count": 54,
+      "TargetBuyFail_pct": 8.98,
+      "TargetBuyFail_count": 23,
+      "NonBuy_pct": 6.25,
+      "NonBuy_count": 16,
+      "Buy_rate_pct": 93.75,
+      "P_S_given_Buy_pct": 67.92,
+      "P_Reach_pct": 76.56,
+      "P_Buy_given_Reach_pct": 95.92,
+      "P_S_given_Reach_pct": 82.65,
+      "P_S_given_Reach_and_Buy_pct": 86.17,
+      "first_p1_recall_pct": 94.92,
+      "any_p1_recall_pct": 97.27,
+      "query_rewrite_rate_pct": 5.47,
+      "rewrite_improved_recall_count": 9,
+      "turn0_price_noise_corrected_sem_pct": 28.52,
+      "turn0_price_noise_corrected_sem_count": 73,
+      "turn0_price_noise_legacy_sem_pct": 28.91,
+      "turn0_price_noise_legacy_regex_pct": 29.69,
+      "wrong_first_click_pct": 26.56,
+      "exited_wrong_item_pct": 5.86,
+      "exited_wrong_given_wrong_first_pct": 22.06,
+      "exited_wrong_recovery_to_target_pct": 66.67,
+      "exited_wrong_recovery_to_succ_pct": 60.0,
+      "target_mis_exit_count": 7,
+      "target_mis_exit_pct": 2.73,
+      "target_mis_exit_fail_count": 7,
+      "subpage_clicks_total": 56,
+      "repeat_same_subpage_clicks_total": 33,
+      "repeat_same_subpage_clicks_per_256": 33.0,
+      "opt_osc_total": 43,
+      "m4_interventions_total": 39,
+      "max_steps_count": 11,
+      "loop_aborted_count": 0,
+      "mean_steps": 5.965,
+      "r_strict_pct": 66.91,
+      "r_loose_pct": 78.93,
+      "r_option_pct": 67.77,
+      "r_price_pct": 90.23,
+      "R_succ_ci95_pct": [
+        57.81,
+        69.53
+      ]
+    },
     "a4d_s1": {
       "label": "A4d-Final (S1)",
       "n": 256,
@@ -1107,6 +1315,56 @@
       "R_succ_ci95_pct": [
         54.3,
         66.02
+      ]
+    },
+    "a4d_s31_s2": {
+      "label": "A4d-Step31 (S2)",
+      "n": 256,
+      "R_succ_pct": 64.45,
+      "R_succ_count": 165,
+      "WrongBuy_pct": 21.09,
+      "WrongBuy_count": 54,
+      "TargetBuyFail_pct": 8.2,
+      "TargetBuyFail_count": 21,
+      "NonBuy_pct": 6.25,
+      "NonBuy_count": 16,
+      "Buy_rate_pct": 93.75,
+      "P_S_given_Buy_pct": 68.75,
+      "P_Reach_pct": 75.78,
+      "P_Buy_given_Reach_pct": 97.42,
+      "P_S_given_Reach_pct": 84.54,
+      "P_S_given_Reach_and_Buy_pct": 86.77,
+      "first_p1_recall_pct": 94.92,
+      "any_p1_recall_pct": 96.09,
+      "query_rewrite_rate_pct": 3.91,
+      "rewrite_improved_recall_count": 4,
+      "turn0_price_noise_corrected_sem_pct": 21.88,
+      "turn0_price_noise_corrected_sem_count": 56,
+      "turn0_price_noise_legacy_sem_pct": 22.27,
+      "turn0_price_noise_legacy_regex_pct": 23.44,
+      "wrong_first_click_pct": 23.83,
+      "exited_wrong_item_pct": 4.69,
+      "exited_wrong_given_wrong_first_pct": 16.39,
+      "exited_wrong_recovery_to_target_pct": 50.0,
+      "exited_wrong_recovery_to_succ_pct": 33.33,
+      "target_mis_exit_count": 8,
+      "target_mis_exit_pct": 3.12,
+      "target_mis_exit_fail_count": 7,
+      "subpage_clicks_total": 39,
+      "repeat_same_subpage_clicks_total": 19,
+      "repeat_same_subpage_clicks_per_256": 19.0,
+      "opt_osc_total": 27,
+      "m4_interventions_total": 50,
+      "max_steps_count": 12,
+      "loop_aborted_count": 1,
+      "mean_steps": 5.656,
+      "r_strict_pct": 67.03,
+      "r_loose_pct": 79.11,
+      "r_option_pct": 67.51,
+      "r_price_pct": 89.84,
+      "R_succ_ci95_pct": [
+        58.59,
+        70.31
       ]
     },
     "a4d_s2": {
@@ -1511,6 +1769,56 @@
         62.87
       ]
     },
+    "a4d_s31_s1": {
+      "label": "a4d_s31_s1 (MLX-202 strict)",
+      "n": 202,
+      "R_succ_pct": 62.38,
+      "R_succ_count": 126,
+      "WrongBuy_pct": 23.76,
+      "WrongBuy_count": 48,
+      "TargetBuyFail_pct": 7.92,
+      "TargetBuyFail_count": 16,
+      "NonBuy_pct": 5.94,
+      "NonBuy_count": 12,
+      "Buy_rate_pct": 94.06,
+      "P_S_given_Buy_pct": 66.32,
+      "P_Reach_pct": 75.25,
+      "P_Buy_given_Reach_pct": 95.39,
+      "P_S_given_Reach_pct": 82.89,
+      "P_S_given_Reach_and_Buy_pct": 86.9,
+      "first_p1_recall_pct": 94.55,
+      "any_p1_recall_pct": 97.03,
+      "query_rewrite_rate_pct": 5.94,
+      "rewrite_improved_recall_count": 8,
+      "turn0_price_noise_corrected_sem_pct": 29.7,
+      "turn0_price_noise_corrected_sem_count": 60,
+      "turn0_price_noise_legacy_sem_pct": 30.2,
+      "turn0_price_noise_legacy_regex_pct": 31.19,
+      "wrong_first_click_pct": 29.21,
+      "exited_wrong_item_pct": 6.93,
+      "exited_wrong_given_wrong_first_pct": 23.73,
+      "exited_wrong_recovery_to_target_pct": 64.29,
+      "exited_wrong_recovery_to_succ_pct": 57.14,
+      "target_mis_exit_count": 7,
+      "target_mis_exit_pct": 3.47,
+      "target_mis_exit_fail_count": 7,
+      "subpage_clicks_total": 33,
+      "repeat_same_subpage_clicks_total": 16,
+      "repeat_same_subpage_clicks_per_256": 20.28,
+      "opt_osc_total": 43,
+      "m4_interventions_total": 30,
+      "max_steps_count": 8,
+      "loop_aborted_count": 0,
+      "mean_steps": 5.99,
+      "r_strict_pct": 65.58,
+      "r_loose_pct": 77.84,
+      "r_option_pct": 66.67,
+      "r_price_pct": 90.59,
+      "R_succ_ci95_pct": [
+        55.94,
+        68.81
+      ]
+    },
     "a4d_s1": {
       "label": "a4d_s1 (MLX-202 strict)",
       "n": 202,
@@ -1733,6 +2041,147 @@
           ],
           "sig_nonzero": true
         }
+      },
+      "A4d_Step31_vs_E1": {
+        "R_succ": {
+          "n_tasks": 256,
+          "diff_pp": 3.12,
+          "ci95_pp": [
+            -1.17,
+            7.23
+          ],
+          "sig_nonzero": false
+        },
+        "NonBuy": {
+          "n_tasks": 256,
+          "diff_pp": 0.2,
+          "ci95_pp": [
+            -2.34,
+            2.54
+          ],
+          "sig_nonzero": false
+        },
+        "WrongBuy": {
+          "n_tasks": 256,
+          "diff_pp": -3.32,
+          "ci95_pp": [
+            -7.03,
+            0.59
+          ],
+          "sig_nonzero": false
+        },
+        "multi_opt_R_succ": {
+          "n_tasks": 62,
+          "diff_pp": 11.29,
+          "ci95_pp": [
+            2.42,
+            20.16
+          ],
+          "sig_nonzero": true
+        },
+        "single_opt_R_succ": {
+          "n_tasks": 194,
+          "diff_pp": 0.52,
+          "ci95_pp": [
+            -4.12,
+            5.15
+          ],
+          "sig_nonzero": false
+        }
+      },
+      "A4d_Step31_vs_A4d_Final": {
+        "R_succ": {
+          "n_tasks": 256,
+          "diff_pp": 0.39,
+          "ci95_pp": [
+            -3.71,
+            4.49
+          ],
+          "sig_nonzero": false
+        },
+        "NonBuy": {
+          "n_tasks": 256,
+          "diff_pp": -1.17,
+          "ci95_pp": [
+            -3.71,
+            1.37
+          ],
+          "sig_nonzero": false
+        },
+        "WrongBuy": {
+          "n_tasks": 256,
+          "diff_pp": 0.59,
+          "ci95_pp": [
+            -2.93,
+            4.1
+          ],
+          "sig_nonzero": false
+        },
+        "multi_opt_R_succ": {
+          "n_tasks": 62,
+          "diff_pp": 0.81,
+          "ci95_pp": [
+            -7.26,
+            9.68
+          ],
+          "sig_nonzero": false
+        },
+        "single_opt_R_succ": {
+          "n_tasks": 194,
+          "diff_pp": 0.26,
+          "ci95_pp": [
+            -4.38,
+            4.9
+          ],
+          "sig_nonzero": false
+        }
+      },
+      "A4d_Step31_vs_M1_Final": {
+        "R_succ": {
+          "n_tasks": 256,
+          "diff_pp": 6.05,
+          "ci95_pp": [
+            1.37,
+            10.74
+          ],
+          "sig_nonzero": true
+        },
+        "NonBuy": {
+          "n_tasks": 256,
+          "diff_pp": -14.84,
+          "ci95_pp": [
+            -18.75,
+            -10.94
+          ],
+          "sig_nonzero": true
+        },
+        "WrongBuy": {
+          "n_tasks": 256,
+          "diff_pp": 8.79,
+          "ci95_pp": [
+            4.69,
+            12.89
+          ],
+          "sig_nonzero": true
+        },
+        "multi_opt_R_succ": {
+          "n_tasks": 62,
+          "diff_pp": 4.84,
+          "ci95_pp": [
+            -4.03,
+            12.9
+          ],
+          "sig_nonzero": false
+        },
+        "single_opt_R_succ": {
+          "n_tasks": 194,
+          "diff_pp": 6.44,
+          "ci95_pp": [
+            1.03,
+            11.86
+          ],
+          "sig_nonzero": true
+        }
       }
     },
     "s1_256": {
@@ -1831,6 +2280,42 @@
         "new_win_ref_fail": 39,
         "new_fail_ref_win": 24,
         "mcnemar_exact_p": 0.076926
+      },
+      "A4d_Step31_vs_E1": {
+        "n_tasks": 256,
+        "diff_pp": 3.12,
+        "ci95_pp": [
+          -2.73,
+          9.38
+        ],
+        "sig_nonzero": false,
+        "new_win_ref_fail": 35,
+        "new_fail_ref_win": 27,
+        "mcnemar_exact_p": 0.374152
+      },
+      "A4d_Step31_vs_A4d_Final": {
+        "n_tasks": 256,
+        "diff_pp": -1.17,
+        "ci95_pp": [
+          -6.64,
+          4.3
+        ],
+        "sig_nonzero": false,
+        "new_win_ref_fail": 25,
+        "new_fail_ref_win": 28,
+        "mcnemar_exact_p": 0.783846
+      },
+      "A4d_Step31_vs_M2_Final_strict_mlx202": {
+        "n_tasks": 202,
+        "diff_pp": 6.44,
+        "ci95_pp": [
+          -0.5,
+          13.37
+        ],
+        "sig_nonzero": false,
+        "new_win_ref_fail": 34,
+        "new_fail_ref_win": 21,
+        "mcnemar_exact_p": 0.104789
       }
     }
   },
@@ -1873,6 +2358,11 @@
           "WrongBuy_pct": 14.84,
           "NonBuy_pct": 21.09
         },
+        "a4d_s31_s1": {
+          "R_succ_pct": 63.67,
+          "WrongBuy_pct": 21.09,
+          "NonBuy_pct": 6.25
+        },
         "a4d_s1": {
           "R_succ_pct": 64.84,
           "WrongBuy_pct": 19.53,
@@ -1899,6 +2389,11 @@
           "R_succ_pct": 58.4,
           "WrongBuy_pct": 12.89,
           "NonBuy_pct": 22.66
+        },
+        "A4d-Step31": {
+          "R_succ_pct": 64.06,
+          "WrongBuy_pct": 21.09,
+          "NonBuy_pct": 6.25
         },
         "A4d-Final": {
           "R_succ_pct": 63.67,
@@ -1945,6 +2440,11 @@
           "WrongBuy_pct": 15.46,
           "NonBuy_pct": 21.13
         },
+        "a4d_s31_s1": {
+          "R_succ_pct": 68.04,
+          "WrongBuy_pct": 20.62,
+          "NonBuy_pct": 6.19
+        },
         "a4d_s1": {
           "R_succ_pct": 70.1,
           "WrongBuy_pct": 19.59,
@@ -1971,6 +2471,11 @@
           "R_succ_pct": 60.05,
           "WrongBuy_pct": 13.92,
           "NonBuy_pct": 22.68
+        },
+        "A4d-Step31": {
+          "R_succ_pct": 67.53,
+          "WrongBuy_pct": 21.39,
+          "NonBuy_pct": 5.93
         },
         "A4d-Final": {
           "R_succ_pct": 67.27,
@@ -2017,6 +2522,11 @@
           "WrongBuy_pct": 12.9,
           "NonBuy_pct": 20.97
         },
+        "a4d_s31_s1": {
+          "R_succ_pct": 50.0,
+          "WrongBuy_pct": 22.58,
+          "NonBuy_pct": 6.45
+        },
         "a4d_s1": {
           "R_succ_pct": 48.39,
           "WrongBuy_pct": 19.35,
@@ -2043,6 +2553,11 @@
           "R_succ_pct": 53.23,
           "WrongBuy_pct": 9.68,
           "NonBuy_pct": 22.58
+        },
+        "A4d-Step31": {
+          "R_succ_pct": 53.23,
+          "WrongBuy_pct": 20.16,
+          "NonBuy_pct": 7.26
         },
         "A4d-Final": {
           "R_succ_pct": 52.42,
@@ -2089,6 +2604,11 @@
           "WrongBuy_pct": 4.69,
           "NonBuy_pct": 21.88
         },
+        "a4d_s31_s1": {
+          "R_succ_pct": 56.25,
+          "WrongBuy_pct": 15.62,
+          "NonBuy_pct": 6.25
+        },
         "a4d_s1": {
           "R_succ_pct": 57.81,
           "WrongBuy_pct": 17.19,
@@ -2115,6 +2635,11 @@
           "R_succ_pct": 60.94,
           "WrongBuy_pct": 4.69,
           "NonBuy_pct": 23.44
+        },
+        "A4d-Step31": {
+          "R_succ_pct": 60.16,
+          "WrongBuy_pct": 16.41,
+          "NonBuy_pct": 4.69
         },
         "A4d-Final": {
           "R_succ_pct": 59.38,
@@ -2161,6 +2686,11 @@
           "WrongBuy_pct": 20.25,
           "NonBuy_pct": 18.99
         },
+        "a4d_s31_s1": {
+          "R_succ_pct": 54.43,
+          "WrongBuy_pct": 26.58,
+          "NonBuy_pct": 6.33
+        },
         "a4d_s1": {
           "R_succ_pct": 62.03,
           "WrongBuy_pct": 20.25,
@@ -2187,6 +2717,11 @@
           "R_succ_pct": 48.73,
           "WrongBuy_pct": 16.46,
           "NonBuy_pct": 23.42
+        },
+        "A4d-Step31": {
+          "R_succ_pct": 56.33,
+          "WrongBuy_pct": 24.05,
+          "NonBuy_pct": 5.7
         },
         "A4d-Final": {
           "R_succ_pct": 59.49,
@@ -2233,6 +2768,11 @@
           "WrongBuy_pct": 2.91,
           "NonBuy_pct": 10.68
         },
+        "a4d_s31_s1": {
+          "R_succ_pct": 92.23,
+          "WrongBuy_pct": 3.88,
+          "NonBuy_pct": 0.97
+        },
         "a4d_s1": {
           "R_succ_pct": 91.26,
           "WrongBuy_pct": 3.88,
@@ -2259,6 +2799,11 @@
           "R_succ_pct": 83.01,
           "WrongBuy_pct": 3.4,
           "NonBuy_pct": 10.68
+        },
+        "A4d-Step31": {
+          "R_succ_pct": 90.29,
+          "WrongBuy_pct": 4.37,
+          "NonBuy_pct": 1.94
         },
         "A4d-Final": {
           "R_succ_pct": 86.89,
@@ -2305,6 +2850,11 @@
           "WrongBuy_pct": 11.54,
           "NonBuy_pct": 30.77
         },
+        "a4d_s31_s1": {
+          "R_succ_pct": 63.46,
+          "WrongBuy_pct": 17.31,
+          "NonBuy_pct": 11.54
+        },
         "a4d_s1": {
           "R_succ_pct": 71.15,
           "WrongBuy_pct": 13.46,
@@ -2331,6 +2881,11 @@
           "R_succ_pct": 63.46,
           "WrongBuy_pct": 8.65,
           "NonBuy_pct": 24.04
+        },
+        "A4d-Step31": {
+          "R_succ_pct": 66.35,
+          "WrongBuy_pct": 18.27,
+          "NonBuy_pct": 7.69
         },
         "A4d-Final": {
           "R_succ_pct": 68.27,
@@ -2377,6 +2932,11 @@
           "WrongBuy_pct": 13.79,
           "NonBuy_pct": 27.59
         },
+        "a4d_s31_s1": {
+          "R_succ_pct": 58.62,
+          "WrongBuy_pct": 24.14,
+          "NonBuy_pct": 6.9
+        },
         "a4d_s1": {
           "R_succ_pct": 55.17,
           "WrongBuy_pct": 31.03,
@@ -2403,6 +2963,11 @@
           "R_succ_pct": 43.1,
           "WrongBuy_pct": 12.07,
           "NonBuy_pct": 41.38
+        },
+        "A4d-Step31": {
+          "R_succ_pct": 53.45,
+          "WrongBuy_pct": 29.31,
+          "NonBuy_pct": 6.9
         },
         "A4d-Final": {
           "R_succ_pct": 55.17,
@@ -2449,6 +3014,11 @@
           "WrongBuy_pct": 34.72,
           "NonBuy_pct": 26.39
         },
+        "a4d_s31_s1": {
+          "R_succ_pct": 25.0,
+          "WrongBuy_pct": 47.22,
+          "NonBuy_pct": 9.72
+        },
         "a4d_s1": {
           "R_succ_pct": 26.39,
           "WrongBuy_pct": 41.67,
@@ -2475,6 +3045,11 @@
           "R_succ_pct": 25.69,
           "WrongBuy_pct": 29.86,
           "NonBuy_pct": 31.25
+        },
+        "A4d-Step31": {
+          "R_succ_pct": 29.17,
+          "WrongBuy_pct": 43.75,
+          "NonBuy_pct": 11.11
         },
         "A4d-Final": {
           "R_succ_pct": 30.56,
@@ -2521,6 +3096,11 @@
           "WrongBuy_pct": 4.17,
           "NonBuy_pct": 18.33
         },
+        "a4d_s31_s1": {
+          "R_succ_pct": 88.33,
+          "WrongBuy_pct": 5.0,
+          "NonBuy_pct": 3.33
+        },
         "a4d_s1": {
           "R_succ_pct": 88.33,
           "WrongBuy_pct": 5.0,
@@ -2547,6 +3127,11 @@
           "R_succ_pct": 80.0,
           "WrongBuy_pct": 3.33,
           "NonBuy_pct": 13.75
+        },
+        "A4d-Step31": {
+          "R_succ_pct": 89.58,
+          "WrongBuy_pct": 4.58,
+          "NonBuy_pct": 2.5
         },
         "A4d-Final": {
           "R_succ_pct": 86.25,
@@ -2593,6 +3178,11 @@
           "WrongBuy_pct": 22.22,
           "NonBuy_pct": 19.44
         },
+        "a4d_s31_s1": {
+          "R_succ_pct": 56.94,
+          "WrongBuy_pct": 23.61,
+          "NonBuy_pct": 9.72
+        },
         "a4d_s1": {
           "R_succ_pct": 58.33,
           "WrongBuy_pct": 27.78,
@@ -2619,6 +3209,11 @@
           "R_succ_pct": 50.0,
           "WrongBuy_pct": 18.06,
           "NonBuy_pct": 28.47
+        },
+        "A4d-Step31": {
+          "R_succ_pct": 56.25,
+          "WrongBuy_pct": 25.69,
+          "NonBuy_pct": 9.03
         },
         "A4d-Final": {
           "R_succ_pct": 59.03,
@@ -2665,6 +3260,11 @@
           "WrongBuy_pct": 26.56,
           "NonBuy_pct": 28.12
         },
+        "a4d_s31_s1": {
+          "R_succ_pct": 25.0,
+          "WrongBuy_pct": 48.44,
+          "NonBuy_pct": 7.81
+        },
         "a4d_s1": {
           "R_succ_pct": 28.12,
           "WrongBuy_pct": 37.5,
@@ -2691,6 +3291,11 @@
           "R_succ_pct": 27.34,
           "WrongBuy_pct": 25.0,
           "NonBuy_pct": 32.81
+        },
+        "A4d-Step31": {
+          "R_succ_pct": 25.0,
+          "WrongBuy_pct": 46.88,
+          "NonBuy_pct": 10.16
         },
         "A4d-Final": {
           "R_succ_pct": 26.56,
@@ -2737,6 +3342,11 @@
           "WrongBuy_pct": 15.62,
           "NonBuy_pct": 21.88
         },
+        "a4d_s31_s1": {
+          "R_succ_pct": 46.88,
+          "WrongBuy_pct": 31.25,
+          "NonBuy_pct": 6.25
+        },
         "a4d_s1": {
           "R_succ_pct": 46.88,
           "WrongBuy_pct": 15.62,
@@ -2763,6 +3373,11 @@
           "R_succ_pct": 51.56,
           "WrongBuy_pct": 12.5,
           "NonBuy_pct": 21.88
+        },
+        "A4d-Step31": {
+          "R_succ_pct": 53.12,
+          "WrongBuy_pct": 25.0,
+          "NonBuy_pct": 7.81
         },
         "A4d-Final": {
           "R_succ_pct": 50.0,
@@ -2809,6 +3424,11 @@
           "WrongBuy_pct": 14.06,
           "NonBuy_pct": 26.56
         },
+        "a4d_s31_s1": {
+          "R_succ_pct": 67.19,
+          "WrongBuy_pct": 23.44,
+          "NonBuy_pct": 3.12
+        },
         "a4d_s1": {
           "R_succ_pct": 60.94,
           "WrongBuy_pct": 29.69,
@@ -2835,6 +3455,11 @@
           "R_succ_pct": 55.47,
           "WrongBuy_pct": 13.28,
           "NonBuy_pct": 27.34
+        },
+        "A4d-Step31": {
+          "R_succ_pct": 67.97,
+          "WrongBuy_pct": 21.09,
+          "NonBuy_pct": 5.47
         },
         "A4d-Final": {
           "R_succ_pct": 64.06,
@@ -2881,6 +3506,114 @@
         "S_to_WB": 28,
         "S_to_TBF": 13,
         "net_success_delta": 14
+      },
+      "E1_to_A4d_Step31": {
+        "n": 512,
+        "matrix": {
+          "success": {
+            "success": 259,
+            "wrong_item_purchase_failure": 28,
+            "target_item_purchase_failure": 13,
+            "non_buy_termination": 12
+          },
+          "wrong_item_purchase_failure": {
+            "success": 44,
+            "wrong_item_purchase_failure": 67,
+            "target_item_purchase_failure": 7,
+            "non_buy_termination": 7
+          },
+          "target_item_purchase_failure": {
+            "success": 15,
+            "wrong_item_purchase_failure": 5,
+            "target_item_purchase_failure": 21,
+            "non_buy_termination": 3
+          },
+          "non_buy_termination": {
+            "success": 10,
+            "wrong_item_purchase_failure": 8,
+            "target_item_purchase_failure": 3,
+            "non_buy_termination": 10
+          }
+        },
+        "WB_to_S": 44,
+        "TBF_to_S": 15,
+        "NB_to_S": 10,
+        "S_to_NB": 12,
+        "S_to_WB": 28,
+        "S_to_TBF": 13,
+        "net_success_delta": 16
+      },
+      "A4d_Step31_to_A4d_Final": {
+        "n": 512,
+        "matrix": {
+          "success": {
+            "success": 268,
+            "wrong_item_purchase_failure": 31,
+            "target_item_purchase_failure": 15,
+            "non_buy_termination": 14
+          },
+          "wrong_item_purchase_failure": {
+            "success": 27,
+            "wrong_item_purchase_failure": 66,
+            "target_item_purchase_failure": 6,
+            "non_buy_termination": 9
+          },
+          "target_item_purchase_failure": {
+            "success": 19,
+            "wrong_item_purchase_failure": 1,
+            "target_item_purchase_failure": 19,
+            "non_buy_termination": 5
+          },
+          "non_buy_termination": {
+            "success": 12,
+            "wrong_item_purchase_failure": 7,
+            "target_item_purchase_failure": 3,
+            "non_buy_termination": 10
+          }
+        },
+        "WB_to_S": 27,
+        "TBF_to_S": 19,
+        "NB_to_S": 12,
+        "S_to_NB": 14,
+        "S_to_WB": 31,
+        "S_to_TBF": 15,
+        "net_success_delta": -2
+      },
+      "M1_Final_to_A4d_Step31": {
+        "n": 512,
+        "matrix": {
+          "success": {
+            "success": 244,
+            "wrong_item_purchase_failure": 31,
+            "target_item_purchase_failure": 17,
+            "non_buy_termination": 5
+          },
+          "wrong_item_purchase_failure": {
+            "success": 22,
+            "wrong_item_purchase_failure": 34,
+            "target_item_purchase_failure": 3,
+            "non_buy_termination": 4
+          },
+          "target_item_purchase_failure": {
+            "success": 18,
+            "wrong_item_purchase_failure": 10,
+            "target_item_purchase_failure": 12,
+            "non_buy_termination": 4
+          },
+          "non_buy_termination": {
+            "success": 44,
+            "wrong_item_purchase_failure": 33,
+            "target_item_purchase_failure": 12,
+            "non_buy_termination": 19
+          }
+        },
+        "WB_to_S": 22,
+        "TBF_to_S": 18,
+        "NB_to_S": 44,
+        "S_to_NB": 5,
+        "S_to_WB": 31,
+        "S_to_TBF": 17,
+        "net_success_delta": 31
       },
       "A4a_to_A4d": {
         "n": 512,

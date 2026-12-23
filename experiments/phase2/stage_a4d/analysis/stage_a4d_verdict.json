@@ -94,5 +94,82 @@
     }
   },
   "tier2_passed": false,
-  "disclaimer": "Engineering decision gate applied strictly per pre-frozen contract without post-hoc modification; NOT a statistical significance claim. Stage A offline SFT closes permanently regardless of tier."
+  "disclaimer": "Engineering decision gate applied strictly per pre-frozen contract without post-hoc modification; NOT a statistical significance claim. Stage A offline SFT closes permanently regardless of tier.",
+  "supplemental_a4d_step031_diagnostic_gate_check": {
+    "role": "PI-authorized supplemental mid-training dose-calibration checkpoint (Epoch 1, step_031, delta_L2=0.281105); does not alter pre-bound formal contract checkpoint A4d-Final (step_062).",
+    "tier": "Tier_2_Retain_Secondary_RL_Init_Primary_Remains_E1",
+    "tier4_triggered": false,
+    "tier4_checks": {
+      "R_succ_lt_60.0": {
+        "value": 64.06,
+        "triggered": false
+      },
+      "NonBuy_gt_10.0": {
+        "value": 6.25,
+        "triggered": false
+      },
+      "E1_steady_win_120_to_NonBuy_ge_12": {
+        "s1": 4,
+        "s2": 2,
+        "max": 4,
+        "triggered": false
+      }
+    },
+    "tier1_passed": false,
+    "tier1_checks": {
+      "R_succ_ge_62.5": {
+        "value": 64.06,
+        "passed": true
+      },
+      "NonBuy_le_8.5": {
+        "value": 6.25,
+        "passed": true
+      },
+      "WrongBuy_le_21.5": {
+        "value": 21.09,
+        "passed": true
+      },
+      "multi_opt_R_succ_ge_50.0": {
+        "value": 53.23,
+        "passed": true
+      },
+      "single_opt_R_succ_ge_64.0": {
+        "value": 67.53,
+        "passed": true
+      },
+      "repeat_same_subpage_clicks_mean_per_256_le_45.0": {
+        "value": 26.0,
+        "passed": true
+      },
+      "turn0_real_price_noise_pct_le_25.0": {
+        "value": 25.2,
+        "passed": false
+      }
+    },
+    "tier2_passed": true,
+    "tier2_core": {
+      "R_succ_ge_60.5": {
+        "value": 64.06,
+        "passed": true
+      },
+      "NonBuy_le_10.0": {
+        "value": 6.25,
+        "passed": true
+      }
+    },
+    "tier2_struct": {
+      "WrongBuy_le_20.5": {
+        "value": 21.09,
+        "passed": false
+      },
+      "E1_dual_fail_64_to_BothWin_ge_6": {
+        "value": 6,
+        "passed": true
+      },
+      "multi_opt_R_succ_ge_50.0": {
+        "value": 53.23,
+        "passed": true
+      }
+    }
+  }
 }

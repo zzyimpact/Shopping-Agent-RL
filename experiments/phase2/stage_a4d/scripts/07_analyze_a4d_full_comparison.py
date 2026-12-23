@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
-"""WP-A4d.6: Complete Multi-Model Paired Evaluation Analysis, Pre-Frozen 4-Tier Verdict,
+"""WP-A4d.6 (Updated with PI-authorized A4d-Step31 Epoch-1 Supplemental Dual-Seed Eval):
+Complete Multi-Model Paired Evaluation Analysis, Pre-Frozen 4-Tier Verdict,
 5-Model Common-267 NLL Comparison, and Representative Verbatim Casebook for Stage A4d.
 
-Covers all 8 models / 13 formal runs (3,328 Dev-SP-256 v1.1 trajectories, 0 infra errors):
-  S1 (8 models): E0-Base, E1-SFT, E1-A4a, M1-31, M2-30, M1-Final, M2-Final*, A4d-Final
-  S2 (5 models): E1-SFT, E1-A4a, M1-Final, M2-Final*, A4d-Final
+Covers all 9 models / 15 formal runs (3,840 Dev-SP-256 v1.1 trajectories, 0 infra errors):
+  S1 (9 models): E0-Base, E1-SFT, E1-A4a, M1-31, M2-30, M1-Final, M2-Final*, A4d-Step31, A4d-Final
+  S2 (6 models): E1-SFT, E1-A4a, M1-Final, M2-Final*, A4d-Step31, A4d-Final
   *M2-Final mixed backend explicitly disclosed (S1 0..201 MLX-8bit; S1 202..255 & S2 Colab L4 FP8),
    with strict same-backend MLX-202 subset reported side-by-side.
 
-Strictly applies the pre-frozen priority-ordered 4-tier verdict rules from
-`experiments/phase2/stage_a4d/contracts/A4D_APPROVED_EVALUATION_AND_STOPPING_CONTRACT.json`
-(Priority: Tier 4 -> Tier 1 -> Tier 2 -> Tier 3) with zero post-hoc threshold edits.
+Pre-bound formal verdict checkpoint remains `A4d-Final` (step_062); `A4d-Step31` (step_031, Epoch 1,
+delta_L2=0.281105) is evaluated under identical dual-seed rules as a PI-authorized supplemental
+dose-calibration diagnostic checkpoint and checked against the same 4-tier thresholds transparently.
 """
 from __future__ import annotations
 
@@ -69,21 +70,24 @@ RUN_REGISTRY = [
     ("m2_30_s1", "M2-30", "S1", 1, "mlx_q8", WS_ROOT / "phase2-stage-a4c-runs/dev256_sched1_m2_step030/eval"),
     ("m1_final_s1", "M1-Final", "S1", 1, "mlx_q8", WS_ROOT / "phase2-stage-a4b-runs/dev256_sched1_m1_primary/eval"),
     ("m2_final_s1", "M2-Final", "S1", 1, "mixed_mlx202_fp8_54", WS_ROOT / "phase2-stage-a4b-runs/dev256_sched1_m2_budget_ctrl_merged/eval"),
+    ("a4d_s31_s1", "A4d-Step31", "S1", 1, "mlx_q8", WS_ROOT / "phase2-stage-a4d-runs/dev256_sched1_a4d_step031/eval"),
     ("a4d_s1", "A4d-Final", "S1", 1, "mlx_q8", WS_ROOT / "phase2-stage-a4d-runs/dev256_sched1_a4d_final/eval"),
     ("e1_s2", "E1-SFT", "S2", 1001, "mlx_q8", WS_ROOT / "phase2-stage-a4a-runs/dev256_sched2_e1_orig/eval"),
     ("a4a_s2", "E1-A4a", "S2", 1001, "mlx_q8", WS_ROOT / "phase2-stage-a4a-runs/dev256_sched2_e1_a4a_v1/eval"),
     ("m1_final_s2", "M1-Final", "S2", 1001, "mlx_q8", WS_ROOT / "phase2-stage-a4b-runs/dev256_sched2_m1_primary/eval"),
     ("m2_final_s2", "M2-Final", "S2", 1001, "colab_l4_fp8", WS_ROOT / "phase2-stage-a4b-runs/dev256_sched2_m2_budget_ctrl/eval"),
+    ("a4d_s31_s2", "A4d-Step31", "S2", 1001, "mlx_q8", WS_ROOT / "phase2-stage-a4d-runs/dev256_sched2_a4d_step031/eval"),
     ("a4d_s2", "A4d-Final", "S2", 1001, "mlx_q8", WS_ROOT / "phase2-stage-a4d-runs/dev256_sched2_a4d_final/eval"),
 ]
 
-S1_KEYS = ["e0_s1", "e1_s1", "a4a_s1", "m1_31_s1", "m2_30_s1", "m1_final_s1", "m2_final_s1", "a4d_s1"]
-S2_KEYS = ["e1_s2", "a4a_s2", "m1_final_s2", "m2_final_s2", "a4d_s2"]
+S1_KEYS = ["e0_s1", "e1_s1", "a4a_s1", "m1_31_s1", "m2_30_s1", "m1_final_s1", "m2_final_s1", "a4d_s31_s1", "a4d_s1"]
+S2_KEYS = ["e1_s2", "a4a_s2", "m1_final_s2", "m2_final_s2", "a4d_s31_s2", "a4d_s2"]
 DUAL_MODELS = [
     ("E1-SFT", "e1_s1", "e1_s2"),
     ("E1-A4a", "a4a_s1", "a4a_s2"),
     ("M1-Final", "m1_final_s1", "m1_final_s2"),
     ("M2-Final*", "m2_final_s1", "m2_final_s2"),
+    ("A4d-Step31", "a4d_s31_s1", "a4d_s31_s2"),
     ("A4d-Final", "a4d_s1", "a4d_s2"),
 ]
 FOUR_CLASS_ORDER = ["success", "wrong_item_purchase_failure", "target_item_purchase_failure", "non_buy_termination"]
@@ -648,6 +652,27 @@ def main() -> int:
                 "NonBuy": paired_dual_diff("a4d_s1", "a4d_s2", "m2_final_s1", "m2_final_s2", "non_buy"),
                 "WrongBuy": paired_dual_diff("a4d_s1", "a4d_s2", "m2_final_s1", "m2_final_s2", "wrong_buy"),
             },
+            "A4d_Step31_vs_E1": {
+                "R_succ": paired_dual_diff("a4d_s31_s1", "a4d_s31_s2", "e1_s1", "e1_s2", "r_succ"),
+                "NonBuy": paired_dual_diff("a4d_s31_s1", "a4d_s31_s2", "e1_s1", "e1_s2", "non_buy"),
+                "WrongBuy": paired_dual_diff("a4d_s31_s1", "a4d_s31_s2", "e1_s1", "e1_s2", "wrong_buy"),
+                "multi_opt_R_succ": paired_dual_diff("a4d_s31_s1", "a4d_s31_s2", "e1_s1", "e1_s2", "r_succ", multi_opt_tids),
+                "single_opt_R_succ": paired_dual_diff("a4d_s31_s1", "a4d_s31_s2", "e1_s1", "e1_s2", "r_succ", single_opt_tids),
+            },
+            "A4d_Step31_vs_A4d_Final": {
+                "R_succ": paired_dual_diff("a4d_s31_s1", "a4d_s31_s2", "a4d_s1", "a4d_s2", "r_succ"),
+                "NonBuy": paired_dual_diff("a4d_s31_s1", "a4d_s31_s2", "a4d_s1", "a4d_s2", "non_buy"),
+                "WrongBuy": paired_dual_diff("a4d_s31_s1", "a4d_s31_s2", "a4d_s1", "a4d_s2", "wrong_buy"),
+                "multi_opt_R_succ": paired_dual_diff("a4d_s31_s1", "a4d_s31_s2", "a4d_s1", "a4d_s2", "r_succ", multi_opt_tids),
+                "single_opt_R_succ": paired_dual_diff("a4d_s31_s1", "a4d_s31_s2", "a4d_s1", "a4d_s2", "r_succ", single_opt_tids),
+            },
+            "A4d_Step31_vs_M1_Final": {
+                "R_succ": paired_dual_diff("a4d_s31_s1", "a4d_s31_s2", "m1_final_s1", "m1_final_s2", "r_succ"),
+                "NonBuy": paired_dual_diff("a4d_s31_s1", "a4d_s31_s2", "m1_final_s1", "m1_final_s2", "non_buy"),
+                "WrongBuy": paired_dual_diff("a4d_s31_s1", "a4d_s31_s2", "m1_final_s1", "m1_final_s2", "wrong_buy"),
+                "multi_opt_R_succ": paired_dual_diff("a4d_s31_s1", "a4d_s31_s2", "m1_final_s1", "m1_final_s2", "r_succ", multi_opt_tids),
+                "single_opt_R_succ": paired_dual_diff("a4d_s31_s1", "a4d_s31_s2", "m1_final_s1", "m1_final_s2", "r_succ", single_opt_tids),
+            },
         },
         "s1_256": {
             "A4d_vs_E0": paired_s1_diff("a4d_s1", "e0_s1"),
@@ -658,6 +683,9 @@ def main() -> int:
             "A4d_vs_M1_Final": paired_s1_diff("a4d_s1", "m1_final_s1"),
             "A4d_vs_M2_Final_all256": paired_s1_diff("a4d_s1", "m2_final_s1"),
             "A4d_vs_M2_Final_strict_mlx202": paired_s1_diff("a4d_s1", "m2_final_s1", tids_202),
+            "A4d_Step31_vs_E1": paired_s1_diff("a4d_s31_s1", "e1_s1"),
+            "A4d_Step31_vs_A4d_Final": paired_s1_diff("a4d_s31_s1", "a4d_s1"),
+            "A4d_Step31_vs_M2_Final_strict_mlx202": paired_s1_diff("a4d_s31_s1", "m2_final_s1", tids_202),
         },
     }
 
@@ -704,6 +732,9 @@ def main() -> int:
     transitions_4x4 = {
         "dual_512": {
             "E1_to_A4d": build_4x4_matrix(get_dual_rows("e1_s1", "e1_s2"), get_dual_rows("a4d_s1", "a4d_s2")),
+            "E1_to_A4d_Step31": build_4x4_matrix(get_dual_rows("e1_s1", "e1_s2"), get_dual_rows("a4d_s31_s1", "a4d_s31_s2")),
+            "A4d_Step31_to_A4d_Final": build_4x4_matrix(get_dual_rows("a4d_s31_s1", "a4d_s31_s2"), get_dual_rows("a4d_s1", "a4d_s2")),
+            "M1_Final_to_A4d_Step31": build_4x4_matrix(get_dual_rows("m1_final_s1", "m1_final_s2"), get_dual_rows("a4d_s31_s1", "a4d_s31_s2")),
             "A4a_to_A4d": build_4x4_matrix(get_dual_rows("a4a_s1", "a4a_s2"), get_dual_rows("a4d_s1", "a4d_s2")),
             "M1_Final_to_A4d": build_4x4_matrix(get_dual_rows("m1_final_s1", "m1_final_s2"), get_dual_rows("a4d_s1", "a4d_s2")),
             "M2_Final_to_A4d": build_4x4_matrix(get_dual_rows("m2_final_s1", "m2_final_s2"), get_dual_rows("a4d_s1", "a4d_s2")),
@@ -929,12 +960,51 @@ def main() -> int:
     for tid in unc_fail[:2]:
         cases.append(collect_case(tid, "unchanged_stubborn_all_fail", "跨模型顽固双败题（离线SFT均未突破）"))
 
+    # Also compute identical 4-tier gate diagnostic for PI-authorized supplemental A4d-Step31
+    def eval_4tier(m_dict: dict[str, Any], role_note: str) -> dict[str, Any]:
+        r_s = m_dict["R_succ_pct"]
+        nb_p = m_dict["NonBuy_pct"]
+        wb_p = m_dict["WrongBuy_pct"]
+        mo_p = m_dict["multi_opt_R_succ_pct"]
+        so_p = m_dict["single_opt_R_succ_pct"]
+        rsp_m = m_dict["repeat_same_subpage_clicks_mean_per_256"]
+        pn_p = m_dict["turn0_price_noise_corrected_sem_pct"]
+        sw1 = m_dict["E1_steady_win_120_to_NonBuy_S1"]
+        sw2 = m_dict["E1_steady_win_120_to_NonBuy_S2"]
+        dfbw = m_dict["E1_dual_fail_64_BothWin"]
+        c4 = {
+            "R_succ_lt_60.0": {"value": r_s, "triggered": r_s < 60.0},
+            "NonBuy_gt_10.0": {"value": nb_p, "triggered": nb_p > 10.0},
+            "E1_steady_win_120_to_NonBuy_ge_12": {"s1": sw1, "s2": sw2, "max": max(sw1, sw2), "triggered": max(sw1, sw2) >= 12},
+        }
+        trig4 = any(x["triggered"] for x in c4.values())
+        c1 = {
+            "R_succ_ge_62.5": {"value": r_s, "passed": r_s >= 62.5},
+            "NonBuy_le_8.5": {"value": nb_p, "passed": nb_p <= 8.5},
+            "WrongBuy_le_21.5": {"value": wb_p, "passed": wb_p <= 21.5},
+            "multi_opt_R_succ_ge_50.0": {"value": mo_p, "passed": mo_p >= 50.0},
+            "single_opt_R_succ_ge_64.0": {"value": so_p, "passed": so_p >= 64.0},
+            "repeat_same_subpage_clicks_mean_per_256_le_45.0": {"value": rsp_m, "passed": rsp_m <= 45.0},
+            "turn0_real_price_noise_pct_le_25.0": {"value": pn_p, "passed": pn_p <= 25.0},
+        }
+        pass1 = (not trig4) and all(x["passed"] for x in c1.values())
+        c2_core = {"R_succ_ge_60.5": {"value": r_s, "passed": r_s >= 60.5}, "NonBuy_le_10.0": {"value": nb_p, "passed": nb_p <= 10.0}}
+        c2_st = {"WrongBuy_le_20.5": {"value": wb_p, "passed": wb_p <= 20.5}, "E1_dual_fail_64_to_BothWin_ge_6": {"value": dfbw, "passed": dfbw >= 6}, "multi_opt_R_succ_ge_50.0": {"value": mo_p, "passed": mo_p >= 50.0}}
+        pass2 = (not trig4) and (not pass1) and all(x["passed"] for x in c2_core.values()) and any(x["passed"] for x in c2_st.values())
+        tier = "Tier_4_Explicit_Reject" if trig4 else ("Tier_1_Promote_Primary_Stage_C_Init" if pass1 else ("Tier_2_Retain_Secondary_RL_Init_Primary_Remains_E1" if pass2 else "Tier_3_Do_Not_Promote_Primary_Remains_E1"))
+        return {"role": role_note, "tier": tier, "tier4_triggered": trig4, "tier4_checks": c4, "tier1_passed": pass1, "tier1_checks": c1, "tier2_passed": pass2, "tier2_core": c2_core, "tier2_struct": c2_st}
+
+    verdict_obj["supplemental_a4d_step031_diagnostic_gate_check"] = eval_4tier(
+        dual_seed_summary["A4d-Step31"],
+        "PI-authorized supplemental mid-training dose-calibration checkpoint (Epoch 1, step_031, delta_L2=0.281105); does not alter pre-bound formal contract checkpoint A4d-Final (step_062).",
+    )
+
     # Save structured outputs
     full_report = {
-        "schema_version": "stage-a4d-full-analysis-v1",
-        "total_models": 8,
-        "total_runs": 13,
-        "total_trajectories": 13 * 256,
+        "schema_version": "stage-a4d-full-analysis-v2",
+        "total_models": 9,
+        "total_runs": 15,
+        "total_trajectories": 15 * 256,
         "verdict": verdict_obj,
         "dual_seed_summary": dual_seed_summary,
         "per_run_summary": per_run_summary,
@@ -974,8 +1044,8 @@ def main() -> int:
     print(f"PRE-FROZEN 4-TIER VERDICT: {verdict_tier}")
     print(f"  {verdict_zh}")
     print("=" * 80)
-    print("\n--- 2-SEED 512-TRAJECTORY COMPARISON ---")
-    for mname in ("E1-SFT", "E1-A4a", "A4d-Final", "M1-Final", "M2-Final*"):
+    print("\n--- 2-SEED 512-TRAJECTORY COMPARISON (6 DUAL-SEED MODELS) ---")
+    for mname in ("E1-SFT", "E1-A4a", "A4d-Step31", "A4d-Final", "M1-Final", "M2-Final*"):
         d = dual_seed_summary[mname]
         print(
             f"{mname:10s} | R_succ={d['R_succ_pct']:5.2f}% (S1 {d['S1_R_succ_pct']:5.2f} / S2 {d['S2_R_succ_pct']:5.2f}, CI {d['R_succ_ci95_pct']}) "
@@ -985,6 +1055,12 @@ def main() -> int:
             f"| rsp/256={d['repeat_same_subpage_clicks_mean_per_256']:5.1f} T0PN={d['turn0_price_noise_corrected_sem_pct']:5.2f}% "
             f"| E1SW->NB(S1/S2)={d['E1_steady_win_120_to_NonBuy_S1']}/{d['E1_steady_win_120_to_NonBuy_S2']} E1DF->BW={d['E1_dual_fail_64_BothWin']}"
         )
+
+    print("\n--- SUPPLEMENTAL A4d-Step31 DIAGNOSTIC 4-TIER GATE CHECK ---")
+    s31_g = verdict_obj["supplemental_a4d_step031_diagnostic_gate_check"]
+    print(f"  A4d-Step31 Diagnostic Tier: {s31_g['tier']}")
+    for k, v in s31_g["tier1_checks"].items():
+        print(f"    {k:48s}: {v['value']} -> {'PASS' if v['passed'] else 'FAIL'}")
 
     print("\n--- TIER 1 GATE CHECKS ---")
     for k, v in t1_checks.items():

@@ -1,0 +1,38 @@
+# Phase II Milestone-TEST-1343 evaluation config for remote CUDA BF16 GPUs + Harness V2.2.
+#
+# - Uses frozen Harness V2.2 official default preset (`v2_default`, version `v2.2-v2_default`,
+#   `harness_config_sha256 = 7b12670c359962ca767a8ee61b50f8dba7cd6300b972b5aa4c218036fc14a1d9`,
+#   M5 OFF, option_oscillation_mode="off", truthful M3 single-value UI wording,
+#   M4 alternating-search guard).
+# - Mirrors the Phase I formal generation contract (`temperature=0.7, top_p=0.8, top_k=20,
+#   min_p=0.0, max_new_tokens=512, max_context_tokens=32768, enable_thinking=false,
+#   max_action_steps=30, seed=1, reward_alpha=1.0`).
+# - `formal_evaluation: false` is required because `scripts/eval_policy.py` intentionally
+#   forbids combining Harness V2 with frozen Phase I `formal_evaluation: true`.
+# - `merge_into_formal_results: false` prevents mixing Harness V2.2 results with Phase I V1
+#   formal TEST results.
+scenario: single_persona
+seed: 1
+base_seed: 1
+sampling_seed_strategy: per_episode_manifest_index_v1
+environment_rng_strategy: test_runtime_task_session_sha256_v1
+context_boundary_strategy: remaining_context_budget_v1
+max_action_steps: 30
+reward_alpha: 1.0
+use_model_defaults: false
+formal_evaluation: false
+diagnostic_only: false
+merge_into_formal_results: false
+allow_dev_manifest: false
+backend: torch
+harness: v2_default
+generation:
+  chat_template_kwargs:
+    enable_thinking: false
+  max_new_tokens: 512
+  max_context_tokens: 32768
+  do_sample: true
+  temperature: 0.7
+  top_p: 0.8
+  top_k: 20
+  min_p: 0.0

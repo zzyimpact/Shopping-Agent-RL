@@ -14,6 +14,7 @@
 | 文档 | 定位 |
 | --- | --- |
 | [`STATUS.md`](STATUS.md) | 当前权威工程状态、Harness V2.2 身份、本地 E0/E1 评测启动命令与验证基线 |
+| [`FULLTEST_V22_EVAL_HANDOFF.md`](FULLTEST_V22_EVAL_HANDOFF.md) | **老师侧 GPU Agent 任务交接单**：Harness V2.2 + ShopSimulator V2 协议下 `A4d-Step31` / `E1` / `E0` 的 `Milestone-TEST-1343` 全量评测与 GitHub Release 交付规范（配套 `configs/experiments/phase2_test_cuda_v2_2.yaml`） |
 | [`docs/phase2/README.md`](../../docs/phase2/README.md) | Phase II 全部工程规范与研究报告索引 |
 | [`docs/phase2/WP6_MODEL_EVALUATION_AND_RESEARCH_REPORT.md`](../../docs/phase2/WP6_MODEL_EVALUATION_AND_RESEARCH_REPORT.md) | WP6 真实模型研究报告与 Teacher Data V2 前置建议（V2.1 归档） |
 | [`docs/phase2/WP6_INTEGRATION_AND_INFERENCE_REPORT.md`](../../docs/phase2/WP6_INTEGRATION_AND_INFERENCE_REPORT.md) | WP6 集成收尾、Overlay 接入与 Apple GPU MLX 推理准入报告 |

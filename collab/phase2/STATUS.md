@@ -4,7 +4,8 @@
 
 | 字段 | 当前状态 |
 |---|---|
-| **更新时间** | 2026-12-23 CST (+08:00) |
+| **更新时间** | 2026-12-28 CST (+08:00) |
+| **老师侧 V2.2 TEST 交接单** | [`FULLTEST_V22_EVAL_HANDOFF.md`](FULLTEST_V22_EVAL_HANDOFF.md)（`A4d-Step31 > E1 > E0`，输入 Release：`phase2-v22-fulltest-inputs-v1`，配置：[`configs/experiments/phase2_test_cuda_v2_2.yaml`](../../configs/experiments/phase2_test_cuda_v2_2.yaml)） |
 | **当前阶段** | **Phase II — Stage A4d Final Lossless Low-Dose SFT (Rev 1.1 含 A4d-Step31 双种子校准) · Stage A Permanently Closed** |
 | **状态** | **STOPPED AT STAGE A FINAL CLOSEOUT REVIEW GATE（预绑定正式裁决：`A4d-Final` 第一档 Tier 1 [`63.67%`]；追加授权 Epoch-1 校准点 `A4d-Step31` 双种子实测 **`64.06%`** [`BothWin 131`, `NonBuy 6.25%`, `RepSub 26.0/256`, `E1稳胜保持 89.6%`]；建议负责人于两者中选定 Stage C RL 主起点并保留冻结 `E1` 为锚点对照；不再启动后续 SFT，严禁接触 TEST/Fresh Holdout）** |
 | **唯一活跃项目目录** | `/Users/zzy/Desktop/Coding/shop-rl/Shopping-Agent-RL` |

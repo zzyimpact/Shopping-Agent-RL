@@ -17,5 +17,6 @@ sulab（4 × RTX 4090 D，与他人共用）上评测与训练用的脚本，部
 | `run_grpo_midevals.sh` | T-014 中途观察：GRPO 中间 checkpoint（SFT-init 26、Direct 14）在固定 128 题上各评一次，每卡一个，参数同 E0/E1；只看趋势，不挑 checkpoint |
 | `run_fulltest_queue.sh` | 完整测试集队列（方案 B，学生 2026-11-23）：SFT-50/SFT-25 与两条 GRPO 最终模型各在自己的卡上评 1343 题（参数同 E0/E1）；有卡空出时把剩余最多的评测对半拆出分片；TEST 服务故障时重启并续跑（每段最多 6 次）；各段完成后合并 |
 | `run_sft_ablation.sh` | T-005 数据量消融：每卡一个子集（frac050、frac025），等卡空出后用 `code-sft`（`COMMIT=` 指定）单卡训练，参数同 E1，完成后用 `code-sulab` 评固定 128 题；不重试 |
+| [`phase2_v22_fulltest/`](phase2_v22_fulltest/README.md) | Phase II Harness V2.2 的 TEST-1343 全量评测（A4d-Step31 / E1 / E0）：服务、评测、停片、合并、自检脚本与进度、续跑步骤 |
 
 约定（collab/README.md 红线 9）：不调用 `nvidia-smi`，用 `torch.cuda.mem_get_info` 查剩余显存；按 GPU UUID 绑卡；不抢他人排队任务的卡。
